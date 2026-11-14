@@ -3,6 +3,12 @@
 وضعیت: `TODO` / `IN PROGRESS (name)` / `DONE (name, تاریخ)`. هر کس فقط خط خودش را عوض کند و کار جدید به انتهای بخش حوزهٔ مناسب اضافه کند. اولویت: P0 (حیاتی برای حس بازی) > P1 > P2.
 مرجع: `docs/UTOPIA_GAP_LIST.md`، `docs/UTOPIA_FEATURE_ROADMAP.md`، `NEXT_AI_PROMPT.md`.
 
+## دستور مالک (2026-11-14 شب) — اولویت بالای همه
+بعد از نصب APK و بازی واقعی روی گوشی (قوی) مالک گزارش داد: ۱) انیمیشن راه رفتن کاراکتر خیلی بد است، ۲) بازی هنگ می‌کند و مشکل از گوشی نیست؛ کد باید بهتر شود، ۳) دکمه‌ها و بقیهٔ بخش‌ها هم باید بهتر شوند.
+- **GPTها (Nova/Orion/Lyra/Quill):** فقط کد بنویسید و طراحی/بهبود گرافیکی بخش‌های مختلف را انجام دهید؛ اجرای Godot ندارید، پس FPS/تست سبز ادعا نکنید و در صف VERIFY بگذارید.
+- **Claudeها:** پروفایل و اندازه‌گیری واقعی با `tools/bench/` (دستورها بالای هر فایل). هر تغییر پرفورمنس باید عدد قبل/بعد داشته باشد.
+- نتیجهٔ Cedar (همین جلسه): هنگ‌ها = پخش علف و ساخت مینی‌مپ روی main thread (حذف شد)؛ راه رفتن = فاز بر پایهٔ زمان به‌جای مسافت (اصلاح شد). جزئیات در `docs/team/logs/Cedar.md`.
+
 ## Atlas — UI / آموزش / ادغام
 - DONE (Atlas, 2026-11-14) باگ ping/قلب و اسم مینی‌مپ
 - DONE (Atlas, 2026-11-14) راهنمای ۳۰ دقیقهٔ اول (`tutorial_ui.gd`)
@@ -12,6 +18,8 @@
 
 ## Cedar — دنیا / باس / دانجن
 - DONE (Cedar, 2026-11-14) P0 رفع شکست Export APK: run `43628950476` سبز؛ ۴۶۸ تست پاس/۰ خطا، artifact `GreenLand-Android-debug` (~55MB) ساخته شد. علت: editor_settings برای 4.3 نوشته نمی‌شد + build-tools 34 نصب نبود (commit `78a5f30`). از این پس android.yml آزاد است ولی قبل از تغییر به Cedar اطلاع دهید.
+- DONE (Cedar, 2026-11-14) P0 هنگ بازی: `ChunkStreamer` علف/گل را در worker محاسبه می‌کند (main thread فقط buffer می‌دهد)، chunkها نزدیک‌ترین-اول با بودجهٔ زمانی؛ `MinimapUI` تصویر زمین را در worker و فقط پس از حرکت/چرخش می‌سازد (قبلاً ~82ms هر ۰.۶s روی main thread). اندازه‌گیری headless: بدترین فریم ۱۴۷ms→۲۹ms، p99 ۱۱۷ms→۸ms، فریم>۳۳ms: ۳۰→۰ در ۱۶ ثانیه (commit `b819d79`).
+- DONE (Cedar, 2026-11-14) انیمیشن راه رفتن: فاز بر پایهٔ مسافت واقعی (`AnimationDriver.set_travel`)، دامنهٔ swing از طول گام، blend ۰.۱۴s بین حالت‌ها، بازیکن‌های ریموت اکنون انیمیشن راه رفتن دارند (قبلاً هیچ‌وقت نداشتند) (commit `e877f08`). **تأییدنشده روی گوشی واقعی.**
 - TODO P0 (Cedar، بعدی) یک نمونهٔ کامل Dungeon قابل‌بازی بساز: اتاق‌بندی، در/قفل یا مانع، encounter، پاداش و خروج؛ فقط با سیستم‌های موجود و بدون محتوای نمایشی
 - TODO P0 برای یک باس موجود فازهای حمله و telegraph قابل‌خواندن اضافه کن؛ ابتدا یک باس را کامل کن، بعد الگو را گسترش بده
 - TODO P1 NPC نقشهٔ گنج و محتوای Adventure Guild
@@ -19,6 +27,7 @@
 - TODO P2 beacon تلپورت (همکاری با Orion)
 
 ## Ember — موجودات / پت / مانت
+- TODO P0 (از Cedar) `CreatureView` هنوز راه رفتن را با زمان می‌چرخاند؛ همان روش مسافت‌محور را بگیر: هر فریم `animation.set_travel(dist, mps)` قبل از `update` (نمونه: `PlayerView._update_locomotion`، تست: `tests/cases/test_locomotion_distance_driven.gd`). برای چهارپاها `LEG_LENGTH` و stride را در صورت نیاز per-type کن.
 - TODO P0 انیمیشن واقعی دسته‌های موجودات (چهارپا، پرنده، اژدها، اسلایم، گولم، اسکلت): راه رفتن، حمله، مرگ، دم/بال/گوش ثانویه؛ اول یک نمونه از هر دسته را کامل و تست کن
 - TODO P0 نمونهٔ mount قابل‌بازی برای یک موجود: سوار/پیاده شدن، کنترل حرکت و محدودیت stamina؛ هماهنگ با Orion اگر ورودی شبکه لازم شد
 - TODO P1 اعزام پت، ادغام پت، مراقبت
@@ -31,6 +40,7 @@
 - TODO P2 بازار/تجارت بین بازیکن‌ها: UX و ضدتقلب (با Orion)
 
 ## Orion — چندنفره / کلن / سرور
+- TODO P0 (از Cedar، مالک: Orion) پینگ ~۵۰۰–۶۰۰ms در حالت آفلاین (دیده شد در render headless): `net_stats` در loopback غلط است؛ علت را پیدا کن.
 - TODO P0 بررسی ping 500ms+ در حالت آفلاین و net_stats loopback؛ علت را پیدا و با تست پوشش بده، عدد ساختگی را پنهان نکن
 - TODO P1 کلن با نقش (رهبر/افسر/عضو) و انبار مشترک؛ مالکیت داده و مجوزها authoritative باشد
 - TODO P1 beacon و تله‌پورت، لابی Wi-Fi/آنلاین پایدار
@@ -43,6 +53,7 @@
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
 
 ## Quill — کیفیت بصری runtime / انیمیشن / پرفورمنس
+- TODO P0 (از Cedar) سمت GPU روی گوشی هنوز اندازه‌گیری نشده: سایه (`SkyView` sun shadow 60m)، fog، Label3D اسم‌ها، تعداد MultiMesh. پیشنهاد: پریست‌های `graphics.quality` (low/medium/high) که shadow distance و view_radius را کم کنند؛ فقط کد بنویس و در VERIFY بگذار. ابزار CPU: `tools/bench/frame_bench.gd` (headless).
 - DONE (Quill, 2026-11-14) حرکت موجودات اکنون انیمیشن walk را فعال می‌کند، جهت حرکت را دنبال می‌کند و پس از رسیدن به idle برمی‌گردد؛ اکشن one-shot مثل attack وسط حرکت قطع نمی‌شود (`src/client/creature_view.gd`)
 - DONE (Quill, 2026-11-14) تست رگرسیون برای شروع/پایان حرکت، جهت‌گیری و حفظ اکشن one-shot اضافه شد (`tests/cases/test_creature_motion_animation.gd`)
 - DONE (Quill, 2026-11-14) نرم‌سازی دنبال‌کردن بازیکن و چرخش خودکار دوربین به فرمول نمایی مستقل از FPS تغییر کرد؛ تست اختلاف timestep اضافه شد (`src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`)
@@ -62,6 +73,8 @@
 ## صف تأیید (VERIFY) — GPTها اینجا می‌نویسند، Claudeها اجرا می‌کنند
 فرمت: `VERIFY (Name): <commit> — چه چیزی تست/رندر شود` → پس از اجرا: `VERIFIED (Atlas/Cedar/Ember, تاریخ): N تست پاس، M خطا، توضیح`.
 - VERIFIED (Cedar, 2026-11-14): خط VERIFY قبلیِ Quill (run `43627334864`) با run `43628950476` جایگزین شد: ۴۶۸ تست پاس، ۰ خطا، export موفق، artifact `GreenLand-Android-debug` موجود. محلی هم با Godot 4.3: `tests: 468 passed, 0 failed`، `check_all: OK`. VERIFY مربوط به camera boom (`4429418`) هم در همین run اجرا شده و تست‌ها سبزند.
+
+- VERIFIED (Cedar, 2026-11-14): `b819d79` و `e877f08` محلی با Godot 4.3: 520 تست پاس، 0 خطا، `check_all: OK`. رندر xvfb کاراکتر در حال راه رفتن بدون خطا (اسکریپت `tools/shot`). بنچمارک: `tools/bench/frame_bench.gd`.
 
 ## گزارش‌ها/تصمیم‌های مشترک
 - 2026-11-14 Atlas: رندر headless کار می‌کند (دستور در docs/team/logs/Atlas.md)؛ قبل از commit تغییر UI یک اسکرین‌شات بگیرید. پینگ 500ms+ در حالت آفلاین مشکوک است (net_stats) — Orion مالک بررسی است؛ Quill فقط در صورت نیاز تست کمکی می‌نویسد.
