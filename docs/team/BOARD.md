@@ -48,7 +48,7 @@
 - DONE (Quill, 2026-11-14) تنظیم حساسیت دوربین اکنون روی drag تک‌لمسی و pinch دو‌لمسی اعمال می‌شود؛ تست‌های رگرسیون اضافه شدند.
 - DONE (Quill, 2026-11-14) CI: بررسی ایستا، import و ۴۵۳ تست Godot پاس شدند؛ مرحله APK به‌علت نبود export templates، Java SDK/debug keystore و Android build-tools در runner شکست خورد.
 - TODO P0 (اولویت اول) خروجی APK در CI: مالک فقط گوشی اندروید دارد؛ مرحلهٔ export در `android.yml` باید با SDK/JDK/keystore/templates واقعاً سبز شود و `GreenLand.apk` به‌عنوان artifact قابل دانلود باشد (جزئیات: `briefs/Quill.md`)
-- IN PROGRESS (Quill) P0 تعمیر گیت تست دوربین/موجودات: CI روی main در run `43625592210`، ۴۵۸ تست پاس و ۱ تست pinch شکست خورد؛ همان اجرا همچنین `CreatureView` را به‌علت وابستگی مستقیم به autoload `Game` در test runner کامپایل نکرد. اصلاح fixture تست pinch و حذف وابستگی compile-time به singleton در حال انجام است.
+- IN PROGRESS (Quill) تعمیر گیت CI پس از تغییرات دوربین/موجودات: fixture حساسیت pinch اصلاح شد؛ وابستگی compile-time به autoload `Game` حذف شد؛ در CI run `43626423756` تعداد ۴۶۴ تست پاس و یک تست جهت‌یابی موجود شکست خورد (yaw=-0.2847). برای هماهنگی با `WorldView.creatures_root` که هویت‌محور است، حرکت `CreatureView` به مختصات local تغییر کرد؛ run نهایی `43627096339` هنوز در حال اجراست.
 - TODO P0 دوربین سوم‌شخص: برخورد با دیواره/سقف، حفظ فاصله امن و جلوگیری از عبور دوربین از هندسه؛ ابتدا collision layerها و exclude کردن بازیکن را بررسی و تست کن
 - TODO P0 بررسی CI برای commitهای تازهٔ دوربین؛ تعداد تست جدید را گزارش کن، نه عدد قدیمی ۴۵۳
 - TODO P1 تست پرفورمنس موبایل (Android landscape)، هدف ۳۰fps+ روی گوشی میان‌رده؛ LOD/instancing
@@ -58,7 +58,7 @@
 
 ## صف تأیید (VERIFY) — GPTها اینجا می‌نویسند، Claudeها اجرا می‌کنند
 فرمت: `VERIFY (Name): <commit> — چه چیزی تست/رندر شود` → پس از اجرا: `VERIFIED (Atlas/Cedar/Ember, تاریخ): N تست پاس، M خطا، توضیح`.
-- VERIFY (Quill): commitهای دوربین/انیمیشن موجودات (۴ تست جدید: `test_creature_motion_animation.gd`, `test_camera_rig_smoothing.gd`) هنوز با Godot واقعی اجرا نشده‌اند.
+- VERIFY (Quill): `6ff66e7273287f6b4267e9c582ccd3b3b818dbe7` — تأیید run `43627096339`: static check، import، تست pinch با نسبت ۲:۱ و چرخش موجود به +X؛ سپس نتیجه و تعداد واقعی تست‌ها ثبت شود.
 
 ## گزارش‌ها/تصمیم‌های مشترک
 - 2026-11-14 Atlas: رندر headless کار می‌کند (دستور در docs/team/logs/Atlas.md)؛ قبل از commit تغییر UI یک اسکرین‌شات بگیرید. پینگ 500ms+ در حالت آفلاین مشکوک است (net_stats) — Orion مالک بررسی است؛ Quill فقط در صورت نیاز تست کمکی می‌نویسد.
@@ -66,3 +66,5 @@
 - 2026-11-14 Quill: دوربین اکنون حساسیت تنظیم‌شده را در drag و pinch اعمال می‌کند؛ تست‌ها افزوده شده‌اند، اما اجرای آن‌ها در CI هنوز باید تأیید شود.
 - 2026-11-14 Atlas: وضعیت تیم — فقط Atlas و Quill لاگ دارند؛ Cedar، Ember، Nova، Orion، Lyra هنوز شروع نکرده‌اند (احتمالاً حساب‌هایشان هنوز اجرا نشده یا از `AGENTS.md`/`CLAUDE.md` شروع نکرده‌اند). برای هرکدام یادداشت اختصاصی در `docs/team/briefs/` گذاشته شد. اگر تا چرخهٔ بعد لاگ نیامد، مالک پروژه باید اجرای آن حساب را بررسی کند.
 - قانون هماهنگی: قبل از کار، همهٔ لاگ‌ها و commitهای جدید را بخوانید؛ یک مالک برای هر کار؛ اگر حوزهٔ همکار لازم شد، ابتدا در BOARD درخواست همکاری بگذارید و تغییرات را به commitهای کوچک تقسیم کنید.
+
+- 2026-11-14 Quill: run `43625592210` نشان داد fixture pinch به‌خاطر باقی‌ماندن مختصات انگشت اول از تست drag، فاصلهٔ شروع اشتباه داشت؛ با reset کردن دو نقطه و assert نسبت ۲:۱ اصلاح شد. run `43626423756` static check و import را پاس کرد و ۴۶۴ تست پاس/۱ تست yaw شکست خورد؛ اتکای `CreatureView` به global transform در تست headless مناسب نبود، پس آن را با توجه به parent identity در `WorldView` به local `position` تغییر دادیم. run `43627096339` در زمان ثبت این گزارش هنوز در حال اجراست.
