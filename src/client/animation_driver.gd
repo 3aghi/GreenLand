@@ -22,6 +22,8 @@ const ONE_SHOT_TIME := {
 	"cast": 0.70,
 }
 const DEATH_TIME := 0.75
+const BLEND_TIME := 0.14          # cross-fade between states, seconds
+const LEG_LENGTH := 0.9           # used to derive swing amplitude from stride length
 
 var parts: Dictionary = {}
 var state: String = "idle"
@@ -31,6 +33,15 @@ var _rest: Dictionary = {}
 var _phase: float = 0.0
 var _clock: float = 0.0
 var _state_time: float = 0.0
+# Distance-driven locomotion: when the owner reports how far it really moved this frame, the walk cycle advances
+# by distance (no foot sliding at any speed) and the swing amplitude follows the stride length.
+var _travel_active := false
+var _travel_dist := 0.0
+var _travel_speed := 0.0
+# Cross-fade: pose of the previous frame, blended into the new state's pose for BLEND_TIME.
+var _from_pose: Dictionary = {}
+var _last_pose: Dictionary = {}
+var _blend := 1.0
 
 func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
@@ -46,8 +57,28 @@ func set_state(p_state: String, p_speed: float) -> void:
 		return
 	if is_busy() and p_state in ["idle", "walk", "run"]:
 		return
+	_begin_blend()
 	state = p_state
 	_state_time = 0.0
+
+## Report real horizontal travel for the coming update() (metres moved this frame, and speed in m/s).
+## Call every frame while moving; the report is consumed by the next update().
+func set_travel(distance: float, metres_per_second: float) -> void:
+	_travel_active = true
+	_travel_dist = maxf(distance, 0.0)
+	_travel_speed = maxf(metres_per_second, 0.0)
+
+## Stride length (metres per full leg cycle) for a given ground speed.
+static func stride_for_speed(mps: float) -> float:
+	return clampf(0.9 + 0.35 * mps, 1.0, 3.4)
+
+## Leg swing (radians) that matches a stride length with LEG_LENGTH legs, so feet do not slide.
+static func swing_for_stride(stride: float) -> float:
+	return asin(clampf(stride / (4.0 * LEG_LENGTH), 0.1, 0.92))
+
+func _begin_blend() -> void:
+	_from_pose = _last_pose.duplicate()
+	_blend = 0.0
 
 func is_busy() -> bool:
 	return state in ONE_SHOT_TIME and _state_time < float(ONE_SHOT_TIME[state])
@@ -85,6 +116,21 @@ func update(dt: float) -> void:
 			_pose_death()
 		_:
 			_pose_idle()
+	_apply_blend(dt)
+	_travel_active = false
+
+## Cross-fade from the previous pose and remember this frame's pose for the next transition.
+func _apply_blend(dt: float) -> void:
+	if _blend < 1.0:
+		_blend = minf(_blend + dt / BLEND_TIME, 1.0)
+		var w := _blend * _blend * (3.0 - 2.0 * _blend)
+		for k in _rest:
+			var n := parts[k] as Node3D
+			if n == null or not _from_pose.has(k): continue
+			n.rotation = (_from_pose[k] as Vector3).lerp(n.rotation, w)
+	for k in _rest:
+		var n2 := parts[k] as Node3D
+		if n2 != null: _last_pose[k] = n2.rotation
 
 func _reset_pose() -> void:
 	for k in _rest:
@@ -113,7 +159,12 @@ func _pose_idle() -> void:
 	_add("hips", Vector3(0, sin(_clock * 1.1) * 0.02, 0))
 
 func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
-	_phase += dt * (base_freq + clampf(speed, 0.0, 12.0) * 0.45)
+	if _travel_active:
+		var stride := stride_for_speed(_travel_speed)
+		_phase += TAU * _travel_dist / stride
+		amplitude = swing_for_stride(stride)
+	else:
+		_phase += dt * (base_freq + clampf(speed, 0.0, 12.0) * 0.45)
 	var s := sin(_phase)
 	var c := cos(_phase)
 	var bounce := absf(s) * amplitude * 0.10

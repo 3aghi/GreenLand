@@ -15,6 +15,15 @@ var animation := AnimationDriver.new()
 var _target_position := Vector3.ZERO
 var _target_yaw := 0.0
 var _has_target := false
+# Locomotion is derived from real displacement (works for the local player and remote players alike).
+const MOVE_START_SPEED := 0.6      # m/s (smoothed) to start walking
+const MOVE_STOP_SPEED := 0.25      # m/s (smoothed) to go back to idle
+const RUN_SPEED := 5.6             # m/s and above plays the run cycle
+const TELEPORT_SPEED := 30.0       # a jump this fast is a teleport/respawn, not locomotion
+var _prev_pos := Vector3.ZERO
+var _has_prev := false
+var _move_speed := 0.0
+var _locomoting := false
 
 func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id: String = "starter") -> void:
 	player_id = p_id
@@ -48,13 +57,38 @@ func set_remote_target(pos: Vector3, yaw: float) -> void:
 	_target_yaw = yaw
 	_has_target = true
 
-func set_motion(moving: bool, speed: float = 1.0) -> void:
-	if not moving:
+## Deprecated: locomotion now follows real displacement (see _update_locomotion). Kept so older callers compile.
+func set_motion(_moving: bool, _speed: float = 1.0) -> void:
+	pass
+
+## Horizontal speed (m/s) used for locomotion, smoothed. Exposed for tests/tools.
+func current_move_speed() -> float:
+	return _move_speed
+
+func _update_locomotion(delta: float) -> void:
+	var cur := position   # local == world: PlayerViews live under an identity-transformed Players root
+	if not _has_prev or delta <= 0.0:
+		_prev_pos = cur
+		_has_prev = true
+		return
+	var dist := Vector2(cur.x - _prev_pos.x, cur.z - _prev_pos.z).length()
+	_prev_pos = cur
+	var mps := dist / delta
+	if mps > TELEPORT_SPEED:
+		_move_speed = 0.0
+		_locomoting = false
 		animation.set_state("idle", 0.0)
-	elif speed > 1.35:
-		animation.set_state("run", speed)
+		return
+	_move_speed = lerpf(_move_speed, mps, 1.0 - exp(-14.0 * delta))
+	if _locomoting:
+		if _move_speed < MOVE_STOP_SPEED: _locomoting = false
+	elif _move_speed > MOVE_START_SPEED:
+		_locomoting = true
+	if _locomoting:
+		animation.set_state("run" if _move_speed > RUN_SPEED else "walk", _move_speed)
+		animation.set_travel(dist, _move_speed)
 	else:
-		animation.set_state("walk", speed)
+		animation.set_state("idle", 0.0)
 
 func set_action(action: String) -> void:
 	# Map generic actions to richer one-shots when possible
@@ -93,6 +127,12 @@ func show_held(slot: String, data: GameData) -> void:
 	_held_timer = 4.0
 	_refresh_held(data)
 
+## The Game autoload, resolved at runtime so this script also compiles in the standalone test runner.
+func _game_data() -> GameData:
+	var tree := Engine.get_main_loop() as SceneTree
+	var game := tree.root.get_node_or_null("Game") if tree != null else null
+	return game.get("data") as GameData if game != null else null
+
 func _refresh_held(data: GameData) -> void:
 	var item_id := str(_equip.get(_held_slot, ""))
 	if item_id.is_empty(): item_id = str(_equip.get("weapon" if _held_slot == "tool" else "tool", ""))
@@ -120,16 +160,17 @@ func attach_equipment(slot: String, visual: Node3D) -> void:
 	socket.add_child(visual)
 
 func _process(delta: float) -> void:
-	animation.update(delta)
 	if _held_timer > 0.0:
 		_held_timer -= delta
 		if _held_timer <= 0.0 and _held_slot != "weapon":
 			_held_slot = "weapon"
-			_refresh_held(Game.data)
+			_refresh_held(_game_data())
 	if _has_target:
 		var weight := 1.0 - exp(-REMOTE_SMOOTH * delta)
 		global_position = global_position.lerp(_target_position, weight)
 		rotation.y = lerp_angle(rotation.y, _target_yaw, weight)
+	_update_locomotion(delta)
+	animation.update(delta)
 
 func _create_name_tag() -> void:
 	name_tag = Label3D.new()

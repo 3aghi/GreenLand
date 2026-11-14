@@ -71,8 +71,8 @@ func _test_animation(t: TestCtx) -> void:
 		drv.update(0.05)
 	t.check(absf(leg.rotation.x) > 0.01, "walking swings the legs")
 	drv.set_state("idle", 0.0)
-	drv.update(0.05)
-	drv.update(0.05)
+	for i in 6:
+		drv.update(0.05)   # idle fades in over AnimationDriver.BLEND_TIME
 	t.check(absf(leg.rotation.x) < 0.001, "idle leaves the legs at rest")
 	drv.set_state("attack", 0.0)
 	t.check(drv.is_busy(), "attack is a running one-shot")

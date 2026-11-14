@@ -66,9 +66,7 @@ func _process(delta: float) -> void:
 		speed = top_speed * clampf(input_dir.length(), 0.45, 1.0)
 		_step(direction * speed * delta)
 		facing_yaw = atan2(-direction.x, -direction.z)
-		local_view.set_motion(true, 1.0 if speed < WALK_SPEED + 0.1 else 1.5)
-	else:
-		local_view.set_motion(false)
+	# Walk/run animation follows the avatar's real displacement (PlayerView._update_locomotion).
 	var jump_offset := 0.0
 	if jump_clock >= 0.0: jump_offset = sin(PI * jump_clock / JUMP_TIME) * JUMP_HEIGHT
 	local_view.global_position = predicted_position + Vector3(0.0, jump_offset, 0.0)
