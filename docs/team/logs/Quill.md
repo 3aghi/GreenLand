@@ -114,3 +114,21 @@ REUSE REVIEW: No third-party GitHub code was imported. The project already has a
 TESTS: Not run locally; no Godot runtime is available in this GPT session. Actions runs triggered for the runtime/test commits were still initializing when this log was prepared; no green result is claimed. A Claude with Godot must run import + `tests/run_tests.gd` and render horse/wolf models.
 
 NEXT: Ember should review species-specific rig parts, secondary motion and clip quality after Quill's integration; avoid changing the `CreatureView` integration without coordination. Atlas/Cedar should continue their playable survival/build vertical slices from the Utopia gap roadmap. Do not claim phone FPS or visual quality without an Android device render.
+
+## 2026-11-15 — Quill — stop gameplay input behind HUD panels
+
+OWNER REQUEST: Continue the existing GreenLand project (no rewrite/replacement) and make the on-screen mobile controls function as a complete action-RPG HUD. Atlas owns HUD visuals/layout and the main-menu/UI pass; Quill owns touch-control runtime integration.
+
+AUDIT: `AppFlow` creates the joystick and HUD before welcome, then binds `PlayerController` after the local player is ready. `UiKit.blocked` already marks modal/chat focus, but `PlayerController` continued reading joystick and keyboard input while blocked. A held joystick could keep moving the player behind an inventory/chat panel; a held action button could continue repeating its `held` signal.
+
+DONE: Extracted movement sampling into `_movement_input()` and made it return zero while the HUD is blocked. The block also cancels the active joystick touch and clears its sprint latch. `RoundButton` now cancels a held press without emitting a click when a modal opens, releasing the finger claim so it cannot repeat an action behind the panel.
+
+FILES: `src/client/player_controller.gd`, `src/ui/virtual_joystick.gd`, `src/ui/round_button.gd`, `tests/cases/test_mobile_controls.gd`, `docs/team/BOARD.md`.
+
+COMMITS: `6bf374b` (movement input gate), `5a61f3d` (joystick cancellation), `469e65b` (held action cancellation), `b7d9fb9` (regression tests).
+
+TESTS: Added focused regression checks for modal movement suppression, joystick/sprint-latch reset, fresh input after panel close, and action-button touch-claim release. Not run locally because this GPT session has no Godot runtime; CI/Claude must verify. No green result is claimed.
+
+COORDINATION: Atlas owns the next P0 HUD pass: audit all on-screen controls against `docs/UI_REFERENCE.md` at Android landscape sizes, confirm every button remains reachable and wired to an actual gameplay/UI action, and render the gameplay HUD. Owner wording about the HUD while the Android keyboard/chat is open needs one clarification before choosing hide-vs-visible behavior; do not guess.
+
+NEXT: Atlas — full HUD layout/interaction pass. Quill — continue mobile touch lifecycle and runtime quality after Atlas's UI pass, preserving the current HUD/action architecture.
