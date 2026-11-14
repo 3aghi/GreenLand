@@ -25,7 +25,7 @@ func run(t: TestCtx) -> void:
 	# One-shot actions remain authoritative while the creature continues moving.
 	view.animation.set_state("attack", 1.0)
 	var phase_before_action := view.animation._phase
-	view.set_target(Vector3(100, 0, 0))
+	view.set_target(Vector3(1000, 0, 0))
 	view._process(0.016)
 	t.eq(view.animation.state, "attack", "movement does not interrupt attack one-shot")
 	t.check(absf(view.animation._phase - phase_before_action) < 0.0001, "attack does not advance locomotion phase")
