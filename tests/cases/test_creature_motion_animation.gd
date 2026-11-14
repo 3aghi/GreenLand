@@ -3,17 +3,12 @@ extends RefCounted
 
 func run(t: TestCtx) -> void:
 	var view := CreatureView.new()
-	# CreatureView uses global_position; add it to the active tree so the test
-	# exercises the same transform path as the runtime scene.
-	var tree := Engine.get_main_loop() as SceneTree
-	if tree != null:
-		tree.root.add_child(view)
 	view.set_target(Vector3(0, 0, -5))
 	view._process(0.016)
 	t.eq(view.animation.state, "walk", "moving creature enters walk animation")
 	t.check(absf(view.rotation.y) < 0.01, "creature facing forward -Z keeps zero yaw")
 
-	view.set_target(view.global_position)
+	view.set_target(view.position)
 	view._process(0.016)
 	t.eq(view.animation.state, "idle", "creature returns to idle on arrival")
 

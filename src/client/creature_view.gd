@@ -57,7 +57,7 @@ func _get_game_data() -> Variant:
 ## Animation is switched in _process so an active one-shot action can finish first.
 func set_target(pos: Vector3) -> void:
 	_target = pos
-	var direction := pos - global_position
+	var direction := pos - position
 	direction.y = 0.0
 	_has_target = direction.length_squared() > ARRIVAL_DISTANCE * ARRIVAL_DISTANCE
 	if _has_target:
@@ -119,15 +119,15 @@ func hit() -> void:
 
 func _process(delta: float) -> void:
 	if _has_target:
-		var direction := _target - global_position
+		var direction := _target - position
 		direction.y = 0.0
 		if direction.length_squared() > 0.0004:
 			_target_yaw = atan2(-direction.x, -direction.z)
 		var weight := 1.0 - exp(-SMOOTH * delta)
-		global_position = global_position.lerp(_target, weight)
+		position = position.lerp(_target, weight)
 		rotation.y = lerp_angle(rotation.y, _target_yaw, weight)
-		if global_position.distance_to(_target) <= ARRIVAL_DISTANCE:
-			global_position = _target
+		if position.distance_to(_target) <= ARRIVAL_DISTANCE:
+			position = _target
 			_has_target = false
 	animation.update(delta)
 	if not animation.is_busy():
