@@ -1,22 +1,24 @@
 # STATUS: DONE
 # PHASE: 1
 # DEPENDS:
-# SPEC: Third-person orbit camera: touch drag to rotate, pinch to zoom, smoothing, never below
-#   terrain, auto-recentre behind the avatar while moving.
+# SPEC: Third-person orbit camera: touch drag to rotate, pinch to zoom, smoothing, terrain-aware
+#   boom retraction, never below terrain, auto-recentre behind the avatar while moving.
 # API:
-#   var camera: Camera3D                       # created in _ready and made current
-#   var terrain_height: Callable               # (x: float, z: float) -> float ; optional, keeps the camera above ground
-#   func follow(pos: Vector3, facing_yaw: float, moving: bool) -> void   # call every frame from the controller
-#   func move_basis() -> Basis                 # joystick basis: stick up = -Z of this basis (flat, yaw only)
-#   func snap_to_target() -> void              # jump without smoothing (after teleport / spawn)
-# NOTES: facing_yaw uses the same convention as the player "yaw" field: forward = Basis(UP, yaw) * -Z.
-#   Only touches that reach _unhandled_input rotate the camera, so UI controls (joystick, buttons)
-#   that accept their touches never turn it. Mouse wheel zooms on desktop.
+#   var camera: Camera3D
+#   var terrain_height: Callable               # (x: float, z: float) -> float ; optional terrain sampler
+#   func follow(pos: Vector3, facing_yaw: float, moving: bool) -> void
+#   func move_basis() -> Basis
+#   func snap_to_target() -> void
+# NOTES: facing_yaw uses the same convention as player yaw: forward = Basis(UP, yaw) * -Z.
+#   Only unhandled touches rotate the camera, so accepted UI touches do not turn it.
+#   Terrain sampling retracts the boom before the camera enters a hillside. Wall/ceiling physics
+#   obstruction requires collision geometry; the current streamed world has no physics colliders.
 class_name CameraRig
 extends Node3D
 
 const MIN_DISTANCE := 3.0
 const MAX_DISTANCE := 16.0
+const MIN_COLLISION_DISTANCE := 1.0
 const MIN_PITCH := 0.12
 const MAX_PITCH := 1.35
 const PIVOT_HEIGHT := 1.6
@@ -26,6 +28,11 @@ const RECENTRE_DELAY := 1.5
 const RECENTRE_SPEED := 2.0
 const FOLLOW_SMOOTH := 10.0
 const GROUND_MARGIN := 0.6
+const BOOM_TERRAIN_CLEARANCE := 0.45
+const BOOM_SAMPLE_SPACING := 0.75
+const BOOM_RETRACT_PADDING := 0.2
+const BOOM_RETRACT_SPEED := 24.0
+const BOOM_EXTEND_SPEED := 5.0
 
 var camera: Camera3D = null
 var terrain_height: Callable = Callable()
@@ -43,8 +50,10 @@ var _idle_drag_time: float = 99.0
 var _touches: Dictionary = {}      # finger index -> position
 var _pinch_last: float = -1.0
 var _first: bool = true
+var _resolved_distance: float = 7.2
 
 func _ready() -> void:
+	_resolved_distance = distance
 	camera = Camera3D.new()
 	camera.far = 400.0
 	camera.near = 0.1
@@ -70,19 +79,28 @@ func move_basis() -> Basis:
 
 func _process(delta: float) -> void:
 	_idle_drag_time += delta
-	var follow_weight := 1.0 - exp(-FOLLOW_SMOOTH * maxf(delta, 0.0))
+	var safe_delta := maxf(delta, 0.0)
+	var follow_weight := 1.0 - exp(-FOLLOW_SMOOTH * safe_delta)
 	_smoothed = _smoothed.lerp(_target, follow_weight)
 	if _moving and _idle_drag_time > RECENTRE_DELAY:
-		var recenter_weight := 1.0 - exp(-RECENTRE_SPEED * maxf(delta, 0.0))
+		var recenter_weight := 1.0 - exp(-RECENTRE_SPEED * safe_delta)
 		yaw = lerp_angle(yaw, _facing_yaw, recenter_weight)
-	_update_camera_transform()
+	_update_camera_transform(safe_delta)
 
-func _update_camera_transform() -> void:
+func _update_camera_transform(delta: float = 0.0) -> void:
 	if camera == null or not camera.is_inside_tree():
 		return
 	var pivot := _smoothed + Vector3(0, PIVOT_HEIGHT, 0)
 	var dir := Basis(Vector3.UP, yaw) * Vector3(0, sin(pitch), cos(pitch))
-	var cam_pos := pivot + dir * distance
+	var safe_distance := _terrain_safe_distance(pivot, dir, distance)
+	if delta <= 0.0:
+		_resolved_distance = safe_distance
+	else:
+		var retracting := safe_distance < _resolved_distance
+		var response_speed := BOOM_RETRACT_SPEED if retracting else BOOM_EXTEND_SPEED
+		var boom_weight := 1.0 - exp(-response_speed * delta)
+		_resolved_distance = lerpf(_resolved_distance, safe_distance, boom_weight)
+	var cam_pos := pivot + dir * _resolved_distance
 	var floor_y := Rules.WATER_LEVEL + 0.3
 	if terrain_height.is_valid():
 		floor_y = maxf(floor_y, float(terrain_height.call(cam_pos.x, cam_pos.z)) + GROUND_MARGIN)
@@ -90,6 +108,25 @@ func _update_camera_transform() -> void:
 		cam_pos.y = floor_y
 	camera.global_position = cam_pos
 	camera.look_at(pivot, Vector3.UP)
+
+## Finds the first terrain ridge along the camera boom and retracts before it.
+## Sampling is bounded so the cost stays predictable on mobile devices.
+func _terrain_safe_distance(pivot: Vector3, direction: Vector3, desired_distance: float) -> float:
+	if not terrain_height.is_valid() or desired_distance <= MIN_COLLISION_DISTANCE:
+		return desired_distance
+	var sample_count := clampi(int(ceil(desired_distance / BOOM_SAMPLE_SPACING)), 4, 32)
+	for sample_index in range(1, sample_count + 1):
+		var fraction := float(sample_index) / float(sample_count)
+		var sample_pos := pivot + direction * desired_distance * fraction
+		var terrain_y := float(terrain_height.call(sample_pos.x, sample_pos.z))
+		if sample_pos.y < terrain_y + BOOM_TERRAIN_CLEARANCE:
+			var last_safe_fraction := float(sample_index - 1) / float(sample_count)
+			return clampf(
+				desired_distance * last_safe_fraction - BOOM_RETRACT_PADDING,
+				MIN_COLLISION_DISTANCE,
+				desired_distance
+			)
+	return desired_distance
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
