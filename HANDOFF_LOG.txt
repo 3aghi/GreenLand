@@ -399,3 +399,5 @@ KNOWN PROBLEMS : still procedural primitives (stiff A-pose, no real rig/skinning
 
 056 - Claude (GitHub session): zip extracted into repo root (project.godot at root, CI android.yml builds APK). Fixed UI bugs: HUD ping icon no longer overlaps heart gauge (vitals_ui.gd); minimap area name auto-shrinks to fit width (minimap_ui.gd). Godot 4.3 headless: 415 tests pass, check_all OK. Not tested on phone/rendered.
 057 - Claude (GitHub session): first-30-minutes tutorial banner (src/ui/tutorial_ui.gd, wired in hud_ui.gd): shows next unfinished starter quest with hint+progress, closable, hides when done; tutorial.* keys in en/fa; tests/cases/test_v056_tutorial.gd. Godot 4.3 headless: 453 tests pass, check_all OK. Not visually rendered/phone-tested (banner at top-centre y~92; check overlap with HUD at 960px width).
+
+--- از 057 به بعد گزارش‌ها در docs/team/logs/<name>.md نوشته می‌شود (نه اینجا) ---
