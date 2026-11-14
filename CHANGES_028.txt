@@ -1,0 +1,23 @@
+GreenLand v028
+
+GODOT 4.7
+- project.godot features list now includes "4.7".
+- Docs and prompts updated to mention Godot 4.3–4.7.
+- Still uses GL Compatibility renderer (recommended for mobile).
+
+GAMEPLAY
+- Animal pen wool production interval shortened for clearer feedback.
+- Farm / pet production systems (egg, milk, wool, hunger, stamina fields) already present and active.
+- Character female improvements from v027 retained.
+- Crossbow model and denser world retained.
+
+HOW TO OPEN ON GODOT 4.7
+1. Unzip
+2. Open the GreenLand folder in Godot 4.7
+3. Let it re-import (first open may take a minute)
+4. Create a NEW character (Female + bun hair) and NEW world to see latest changes
+
+NEXT FOCUS
+- Stronger night protection around campfire / hearth
+- Mount stamina drain while riding + simple fly for dragons
+- More farm product variety and UI feedback

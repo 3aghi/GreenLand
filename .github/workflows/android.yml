@@ -1,0 +1,28 @@
+name: Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  android-debug:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Import project resources
+        run: godot --headless --editor --path . --import
+      - name: Run GDScript tests
+        run: godot --headless --path . -s res://tests/run_tests.gd
+      - name: Export Android debug APK
+        run: mkdir -p build && godot --headless --path . --export-debug "Android" build/GreenLand.apk
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GreenLand-Android-debug
+          path: build/GreenLand.apk
+          if-no-files-found: error

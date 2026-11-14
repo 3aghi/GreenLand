@@ -1,0 +1,132 @@
+# STATUS: DONE
+# PHASE: 0
+# DEPENDS: src/sim/sim_system.gd, src/sim/rules.gd
+# SPEC: Hunger, thirst and health. Food and water drain over time; at zero the player takes
+#   damage, when both are above 30 health regenerates. Death respawns the player at the spawn
+#   point with half stats. Sends a private EVT_VITALS to each player once per second.
+#   Phase 2 will add temperature, status effects and sleep through other systems.
+class_name SurvivalSystem
+extends SimSystem
+
+const FOOD_DRAIN_PER_S := 0.11
+const WATER_DRAIN_PER_S := 0.17
+const REGEN_PER_S := 1.5
+const STARVE_DAMAGE_PER_S := 1.2
+const VITALS_EVERY_TICKS := 20
+const BODY_TEMP_MIN := 0.0
+const BODY_TEMP_MAX := 100.0
+const COLD_DAMAGE_PER_S := 0.65
+const HEAT_DAMAGE_PER_S := 0.45
+const CAMPFIRE_WARMTH_RADIUS := 8.0
+
+func tick(sim: Simulation, dt: float) -> void:
+	var announce := sim.world.tick % VITALS_EVERY_TICKS == 0
+	for pid in sim.world.players:
+		var p: Dictionary = sim.world.players[pid]
+		var drain_scale := 0.6 if StatusEffectSystem.has(p, "well_fed") else 1.0
+		SurvivalSystem.regen_stamina(p, dt)
+		var food := maxf(0.0, float(p["food"]) - FOOD_DRAIN_PER_S * drain_scale * dt)
+		var water := maxf(0.0, float(p["water"]) - WATER_DRAIN_PER_S * dt)
+		var hp := float(p["hp"])
+		# Lightweight temperature/wetness survival loop. Heat sources and shelter matter,
+		# while rain and night make exposed travel more dangerous.
+		var weather := str(sim.world.flags.get("weather", "clear"))
+		var body_temp := float(p.get("body_temp", 50.0))
+		var wetness := float(p.get("wetness", 0.0))
+		var pos: Vector3 = p.get("pos", Vector3.ZERO)
+		var near_fire := false
+		for sid in sim.world.structures:
+			var structure: Dictionary = sim.world.structures[sid]
+			if str(structure.get("building_id", structure.get("type", ""))) not in ["campfire", "bonfire"]: continue
+			var fire_pos: Vector3 = structure.get("pos", Vector3.ZERO)
+			if Vector2(pos.x - fire_pos.x, pos.z - fire_pos.z).length() <= CAMPFIRE_WARMTH_RADIUS:
+				near_fire = true
+				break
+		var ambient_target := 50.0
+		var warmth := 0.0
+		for slot in p.get("equip", {}):
+			var iid := str(p["equip"].get(slot, ""))
+			if iid.is_empty(): continue
+			warmth += float(sim.data.get_def("items", iid).get("warmth", 0.0))
+		ambient_target = clampf(ambient_target + warmth * 0.4, 0.0, 100.0)
+		if TimeSystem.is_night(sim.world.hour): ambient_target -= 12.0
+		if weather == "rain": ambient_target -= 8.0
+		if weather == "storm": ambient_target -= 16.0
+		if weather == "fog": ambient_target -= 4.0
+		if near_fire: ambient_target += 30.0
+		if weather in ["rain", "storm"] and not near_fire: wetness = minf(100.0, wetness + 2.0 * dt)
+		else: wetness = maxf(0.0, wetness - (3.0 if near_fire else 0.35) * dt)
+		ambient_target -= wetness * 0.12
+		body_temp = move_toward(body_temp, clampf(ambient_target, 0.0, 100.0), 2.4 * dt)
+		if body_temp < 12.0: hp -= COLD_DAMAGE_PER_S * (12.0 - body_temp) / 12.0 * dt
+		elif body_temp > 92.0: hp -= HEAT_DAMAGE_PER_S * (body_temp - 92.0) / 8.0 * dt
+		p["body_temp"] = body_temp
+		p["wetness"] = wetness
+		if food <= 0.0 or water <= 0.0:
+			hp -= STARVE_DAMAGE_PER_S * dt
+		elif food > 30.0 and water > 30.0:
+			hp = minf(float(p.get("max_hp", Rules.PLAYER_MAX_HP)), hp + REGEN_PER_S * dt)
+		if StatusEffectSystem.has(p, "regen"):
+			hp = minf(float(p.get("max_hp", Rules.PLAYER_MAX_HP)), hp + Rules.REGEN_PER_S_EFFECT * dt)
+		p["food"] = food
+		p["water"] = water
+		p["hp"] = hp
+		if hp <= 0.0:
+			_die(sim, p)
+		elif announce:
+			sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": hp, "food": food, "water": water, "body_temp": body_temp, "wetness": wetness, "near_fire": near_fire, "stamina": float(p.get("stamina", 100.0)), "to": pid})
+
+func _die(sim: Simulation, p: Dictionary) -> void:
+	var death: Dictionary = sim.data.get_def("progression", "death")
+	var coins := int(p["inv"].get("coin", 0))
+	var lost := int(float(coins) * float(death.get("coin_loss_fraction", 0.1)))
+	if lost > 0: InventoryOps.remove(p["inv"], "coin", lost)
+	p["hp"] = float(p.get("max_hp", Rules.PLAYER_MAX_HP)) * float(death.get("respawn_hp_fraction", 0.6))
+	p["food"] = 50.0
+	p["water"] = 50.0
+	p["body_temp"] = 50.0
+	p["wetness"] = 0.0
+	p["pos"] = _respawn_point(sim, p)
+	sim.emit_event({"type": Ids.EVT_PLAYER_DIED, "player": p["id"], "coins_lost": lost})
+	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": p["id"], "inv": p["inv"].duplicate(true), "hotbar": p.get("hotbar", []).duplicate(true), "to": p["id"]})
+	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": p["id"], "pos": p["pos"], "yaw": p["yaw"], "to": p["id"]})
+
+## Respawn priority: bound sleeping bag/bed/sign → any owned respawn structure → world spawn.
+func _respawn_point(sim: Simulation, p: Dictionary) -> Vector3:
+	var bound := str(p.get("respawn_id", ""))
+	if not bound.is_empty() and sim.world.structures.has(bound):
+		var st0: Dictionary = sim.world.structures[bound]
+		if str(st0.get("owner", "")) == str(p.get("id", "")):
+			var pos0: Vector3 = st0.get("pos", Vector3.ZERO)
+			return Vector3(pos0.x + 1.5, TerrainSampler.height_at(sim.world.world_seed, pos0.x + 1.5, pos0.z), pos0.z)
+	# Prefer bed / sleeping_bag / home_sign over hearth
+	var preferred := ["sleeping_bag", "bed", "home_sign", "hearth_cornerstone"]
+	for prefer in preferred:
+		for sid in sim.world.structures:
+			var st: Dictionary = sim.world.structures[sid]
+			if str(st.get("owner", "")) != str(p.get("id", "")): continue
+			if str(st.get("building_id", "")) != prefer: continue
+			if not bool(sim.data.get_def("buildings", prefer).get("respawn", false)): continue
+			var pos: Vector3 = st.get("pos", Vector3.ZERO)
+			return Vector3(pos.x + 1.5, TerrainSampler.height_at(sim.world.world_seed, pos.x + 1.5, pos.z), pos.z)
+	for sid in sim.world.structures:
+		var st2: Dictionary = sim.world.structures[sid]
+		if str(st2.get("owner", "")) != str(p.get("id", "")): continue
+		if bool(sim.data.get_def("buildings", str(st2.get("building_id", ""))).get("respawn", false)):
+			var pos2: Vector3 = st2.get("pos", Vector3.ZERO)
+			return Vector3(pos2.x + 1.5, TerrainSampler.height_at(sim.world.world_seed, pos2.x + 1.5, pos2.z), pos2.z)
+	return sim.spawn_point()
+
+
+static func spend_stamina(player: Dictionary, amount: float) -> bool:
+	var s := float(player.get("stamina", Rules.STAMINA_MAX))
+	if s < amount:
+		return false
+	player["stamina"] = maxf(0.0, s - amount)
+	return true
+
+static func regen_stamina(player: Dictionary, dt: float) -> void:
+	var s := float(player.get("stamina", Rules.STAMINA_MAX))
+	if s >= Rules.STAMINA_MAX:
+		return
+	player["stamina"] = minf(Rules.STAMINA_MAX, s + Rules.STAMINA_REGEN_PER_S * dt)

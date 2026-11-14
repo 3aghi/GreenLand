@@ -1,0 +1,398 @@
+GREEN LAND - HANDOFF LOG
+========================
+This is the shared notebook between AI sessions. Every session MUST:
+  1. read the LAST 2 entries before doing anything,
+  2. append ONE new entry at the very bottom when finished (never edit old entries),
+  3. then run  python tools/make_zip.py  and hand over the new zip.
+
+Entry template (copy it):
+--------------------------------------------------------------------
+ENTRY NNN  |  AI: <ChatGPT / Claude / other>  |  Zip in: GreenLand_handoff_XXX  |  Zip out: GreenLand_handoff_YYY
+WORKED ON      : <phase and area, e.g. "Phase 1 - terrain + world generator">
+FILES DONE     : <paths set to STATUS: DONE>
+FILES PARTIAL  : <paths set to PARTIAL, and what is missing in each>
+FILES CHANGED  : <existing files modified, and why>
+CONTRACT CHANGES: <any public API/data/protocol change; must also be in docs/DECISIONS.md. "none" if none>
+DATA CHANGED   : <new/changed data/*.json tables, localization keys>
+TESTS          : <tests added; result of tools/check_all.py; did you run Godot? yes/no>
+KNOWN PROBLEMS : <bugs, risks, things you were unsure about, untested assumptions>
+NEXT STEPS     : <the exact next 5-10 files/tasks the next AI should take, in order>
+NOTES TO NEXT AI: <anything else: tricky parts, ideas, warnings>
+--------------------------------------------------------------------
+
+ENTRY 001  |  AI: Claude  |  Zip in: (none, project created from scratch)  |  Zip out: GreenLand_handoff_001
+WORKED ON      : Phase 0 - project skeleton and foundation.
+FILES DONE     : (see docs/PROGRESS.md for the exact list; all files with "STATUS: DONE")
+                 core: ids.gd, game_data.gd, save_system.gd, event_bus.gd, game.gd
+                 sim: world_state.gd, rules.gd, sim_system.gd, simulation.gd, inventory_ops.gd, loot_roller.gd,
+                      systems/time_system.gd, systems/movement_system.gd, systems/survival_system.gd, systems/gather_system.gd
+                 net: protocol.gd, transport.gd, loopback_transport.gd, game_host.gd, game_client.gd
+                 client: boot.gd (smoke test scene, scenes/main.tscn points to it for now)
+FILES PARTIAL  : none.
+                 About 90 other files under src/ are STATUS: EMPTY stubs. Each stub has a full SPEC in its header, so the
+                 next AI can implement them from the header alone.
+FILES CHANGED  : none.
+CONTRACT CHANGES: none. Contracts are in docs/01_ARCHITECTURE.md, docs/03_NETWORKING.md and docs/DECISIONS.md.
+DATA CHANGED   : data/*.json generated: 40 items, 18 recipes, 10 resource nodes, 5 creatures, 13 buildings, 6 biomes,
+                 5 rarities, 8 skills, 15 loot tables, 3 quests, 1 shop. localization en.json and fa.json: 125 keys each.
+                 data/README.md explains the format.
+TESTS          : - tests/cases/test_core_roundtrip.gd exists (template, covers handshake, gather, snapshot round trip).
+                 - tools/check_all.py: lint_gd reports 0 errors, validate_data reports 0 errors.
+                 - GODOT WAS NOT AVAILABLE in the authoring environment. NO GDScript has been compiled or run.
+                 - tests/run_tests.gd has never been executed.
+KNOWN PROBLEMS : - All GDScript is unexecuted. Most likely trouble spots: class_name reference cycles between Simulation and
+                   the systems, typed-array assignments, match patterns on Ids constants, signal lambdas in tests.
+                 - project.godot, scenes/main.tscn and icon.svg are hand-written and have not been opened by Godot.
+                 - NOT WRITTEN YET: export_presets.cfg (Android export) and .github/workflows/android.yml. Do not assume they exist.
+                 - No fonts are included. Persian text needs assets/fonts/Vazirmatn-Regular.ttf (OFL license) added by a human.
+                 - Persian strings are only in localization files. boot.gd uses English on purpose.
+NEXT STEPS     : 1. Open the project in Godot 4.3 (if available) or run tools/check_all.py. Fix every compile error. Record each fix here.
+                 2. python tools/progress.py --next 8   (lists the next implementable files in dependency order)
+                 3. Phase 1 playable path, in this order:
+                    terrain_sampler -> world_generator -> placeholder_factory -> asset_catalog -> camera_rig ->
+                    virtual_joystick -> world_view -> terrain_mesh_builder -> player_view -> player_controller ->
+                    resource_node_view -> inventory_system -> crafting_system -> building_rules -> building_system -> hud pieces
+                 4. Create export_presets.cfg for Android and .github/workflows/android.yml (the APK build). Record in DECISIONS if the export settings differ from the defaults.
+NOTES TO NEXT AI: Keep src/sim/ free of Nodes. When you add a command or event: add its constant to src/core/ids.gd, handle it in
+                 GameClient._apply_event if it changes state, document it in docs/03_NETWORKING.md, and add a test.
+                 The smoke test in boot.gd logs SELF-TEST PASSED on screen when the foundation works. Keep it.
+
+ENTRY 002  |  AI: Claude  |  Zip in: GreenLand_handoff_001  |  Zip out: GreenLand_handoff_002
+WORKED ON      : Phase 1 - client helpers (placeholder art, camera, sky, water, vfx, animation, interaction, autosave) + handover tooling.
+FILES DONE     : src/client/animation_driver.gd, camera_rig.gd, interaction_finder.gd, placeholder_factory.gd,
+                 sky_view.gd, vfx_manager.gd, water_view.gd, src/core/autosave.gd
+FILES PARTIAL  : none.
+FILES CHANGED  : tools/make_zip.py (now refuses to build unless PROMPT.txt exists and its "CURRENT STATE (handoff NNN)" equals
+                 the new zip number, and the last log entry says Zip out NNN; also copies the prompt to dist/PROMPT_for_next_AI_NNN.txt).
+                 PROMPT.txt (STEP 4 now orders each AI to update PROMPT.txt and ship it inside the zip; CURRENT STATE rewritten).
+                 data/localization/en.json + fa.json (2 keys added, sorted).
+CONTRACT CHANGES: D012 (prompt inside every zip) and D013 (client helper contracts) in docs/DECISIONS.md.
+DATA CHANGED   : localization keys ui.water, ui.interact (en + fa, now 127 keys each).
+TESTS          : tests/cases/test_client_helpers.gd (SkyView.compute, InteractionFinder.pick, PlaceholderFactory for every content id,
+                 AnimationDriver states). python tools/check_all.py: OK, 0 errors.
+                 GODOT WAS NOT AVAILABLE AGAIN. Nothing was compiled or run. tests/run_tests.gd has still never been executed.
+KNOWN PROBLEMS : - All new code is unexecuted. Likeliest trouble: Variant-to-typed conversions in PlaceholderFactory loops (for p in [Vector3...]),
+                   `static var _mat_cache`, Basis.looking_at in SkyView._apply, the water shader (never compiled), CPUParticles3D.restart().
+                 - Nodes created with Node3D.new() in tests are freed manually; if Godot reports leaks, check test_client_helpers.gd.
+                 - Nothing instantiates these classes yet: no scene uses them until world_view/app_flow exist.
+                 - Autosave needs a node added to the game scene (AppFlow); it also needs `enabled` managed there.
+                 - Still missing: export_presets.cfg and .github/workflows/android.yml, fonts (Vazirmatn).
+NEXT STEPS     : 1. If Godot is available: import, run tests, fix compile errors (record each).
+                 2. terrain_sampler -> world_generator -> asset_catalog -> virtual_joystick -> world_view -> terrain_mesh_builder ->
+                    player_view -> player_controller -> resource_node_view -> structure_view
+                 3. inventory_system -> crafting_system -> building_rules -> building_system -> hud pieces
+                 4. core: localization.gd, settings_store.gd, input_setup.gd, game_log.gd (needed by UI).
+                 5. export_presets.cfg + android workflow.
+                 6. Wire SkyView, WaterView, VfxManager, CameraRig, InteractionFinder, Autosave into world_view/app_flow:
+                    sky.bind(client, camera), water.bind(camera), vfx.bind(client), finder.client = Game.client, camera.terrain_height = sampler callable.
+NOTES TO NEXT AI: PROMPT.txt must be updated and shipped in the zip (make_zip enforces it). Facing convention: forward = Basis(UP, yaw) * -Z
+                 for players, camera and placeholders (nose points to -Z). Creatures use leg_l/leg_r as FRONT legs, leg_bl/leg_br as back.
+
+ENTRY 003  |  AI: ChatGPT  |  Zip in: GreenLand_handoff_002  |  Zip out: GreenLand_handoff_003
+WORKED ON      : Phase 1 - visual catalog, player/resource/structure views and core client utilities.
+FILES DONE     : src/client/asset_catalog.gd, src/client/player_view.gd, src/client/resource_node_view.gd,
+                 src/client/structure_view.gd, src/core/game_log.gd, src/core/input_setup.gd,
+                 src/core/localization.gd, src/core/perf_monitor.gd
+FILES PARTIAL  : none.
+FILES CHANGED  : docs/PROGRESS.md regenerated by tools/progress.py. PROMPT.txt CURRENT STATE updated for handoff 003.
+CONTRACT CHANGES: none.
+DATA CHANGED   : none. Existing localization tables are consumed by Localization; no keys added.
+TESTS          : tests/cases/test_client_foundation.gd added. python tools/check_all.py: OK, 0 errors, 0 warnings.
+                 Godot executable was not available; import and tests/run_tests.gd were NOT run.
+KNOWN PROBLEMS : All new GDScript remains uncompiled in Godot. AssetCatalog catalog schema is intentionally permissive
+                 and expects optional res://assets/catalog.json entries. ResourceNodeView currently renders individual
+                 placeholder visuals (the API preserves a straightforward route to MultiMesh batching later); visual
+                 effects and remote interpolation need in-engine verification. PerfMonitor draw/render monitor names
+                 and Android input behavior need Godot 4.3 validation.
+NEXT STEPS     : 1. Open/import in Godot 4.3 and fix every parser/type/runtime error; run tests/run_tests.gd.
+                 2. Implement src/client/world_view.gd and wire the views to GameClient.mirror/events.
+                 3. Implement src/core/platform_utils.gd and src/core/settings_store.gd.
+                 4. Implement src/sim/systems/inventory_system.gd with authoritative command validation and tests.
+                 5. Implement src/sim/terrain_sampler.gd, then continue with action_buttons_ui, crafting_ui and loading_ui.
+                 6. Keep progressing toward terrain/world generation and the first playable offline slice.
+NOTES TO NEXT AI: Check the runtime behavior of static class helpers and Node3D view lifecycles before expanding them.
+                 No Android APK has been built. Keep original art and the server-authoritative simulation architecture.
+
+ENTRY 004  |  AI: ChatGPT  |  Zip in: GreenLand_handoff_003  |  Zip out: GreenLand_handoff_004
+WORKED ON      : Phases 1-5 completion pass: assembled offline gameplay, survival progression, exploration, LAN multiplayer and dedicated-server foundations; added Android export/CI and Persian font baseline.
+FILES DONE     : `tools/progress.py` reports all 113 tracked GDScript files STATUS: DONE (21 phase 0, 47 phase 1, 21 phase 2, 6 phase 3, 10 phase 4, 8 phase 5). Implemented/wired WorldView and NPC view; inventory/crafting/cooking/building/storage/equipment/combat/creature AI/taming/farming/weather/quests/trading/fishing/mounts/enchanting/dungeon/exploration systems; HUD, inventory/build/market/equipment/pets/quests/world-map/chat/LAN/online UI; ENetTransport, LAN discovery, session manager, interest manager, prediction, snapshot codec, net stats; AccountStore, ServerConfig, WorldPersistence, AntiCheat, AdminConsole, DedicatedServer and AuthClient. Added `scenes/server.tscn`, `scenes/smoke_test.tscn`, Android export preset/workflow and `assets/fonts/NotoSansArabicUI-Regular.ttf` with OFL license.
+FILES PARTIAL  : none in the tracked-file status table. Runtime status remains unverified because Godot is unavailable in the authoring environment; do not interpret 113/113 as a compiled or production-ready game.
+FILES CHANGED  : Extensive wiring across `src/client/app_flow.gd`, `src/client/world_view.gd`, `src/core/game.gd`, `src/core/ids.gd`, `src/sim/simulation.gd`, all affected simulation systems, `src/net/game_host.gd`, `src/net/game_client.gd`, `src/ui/hud_ui.gd`, `project.godot`, data tables and localization. Added `export_presets.cfg`, `.github/workflows/android.yml`, `docs/ANDROID_BUILD.md`, and `assets/ui/default_theme.tres`. Regenerated `docs/PROGRESS.md`.
+CONTRACT CHANGES: D020-D030 in `docs/DECISIONS.md`. New commands/events cover equipment, combat, taming, pet commands, trading, cooking, fishing, mounting, enchanting, dungeons, chat, discoveries, weather, quests and mount state. LAN/online transport and account-ticket behavior are documented in `docs/03_NETWORKING.md`.
+DATA CHANGED   : `data/items.json` now includes burnt_food, coin, reef_fish, shore_fish, deep_fish, enchant_stone and saddle; tool items declare their equipment slot. English and Persian localization now have 230 keys each. `tools/validate_data.py`: 0 errors.
+TESTS          : Added `test_equipment_combat.gd`, `test_taming_farming.gd`, `test_cooking.gd`, `test_quests_weather.gd`, `test_trade_npc.gd`, `test_phase3_systems.gd`, `test_gather_tools.gd`, `test_phase4_networking.gd`, and `test_phase5_server.gd`; updated core roundtrip for required tool equipment. `python tools/check_all.py`: OK, 0 static lint errors/warnings and 0 data errors. Godot executable unavailable: import, GDScript test runner, scene launch, Android export and device tests were NOT run.
+KNOWN PROBLEMS : - Highest priority: all GDScript remains uncompiled/unexecuted in Godot 4.3. ENetMultiplayerPeer, PacketPeerUDP discovery, Android export preset, shader, worker-thread terrain mesh, and numerous typed Variant conversions need real runtime verification.
+                 - LAN discovery uses UDP broadcast and may be blocked by Android/hotspot routing; manual IP fallback is provided. ENet is not encrypted. Do not expose public servers without VPN/encrypted tunnel or a reviewed transport-encryption layer.
+                 - Dedicated server validates one-time tickets from local AccountStore. No public HTTPS auth web service is bundled; AuthClient requires an external endpoint sharing/issuing tickets recognized by the server. Local CLI account creation/issue-token is for private testing only.
+                 - SnapshotCodec is tested as a utility but not wired into periodic delta replication; welcome still sends full snapshots. Single starter island only; no boats or full archipelago. Art is generated placeholders and there are no final sound assets.
+                 - The Android workflow uses a Godot CI container and has not been executed. Release keystore is intentionally absent.
+NEXT STEPS     : 1. Install/use Godot 4.3 and run `godot --headless --editor --path . --import`; fix all parser/resource errors first.
+                 2. Run `godot --headless --path . -s res://tests/run_tests.gd`; fix every failing test and add regression tests for each fix.
+                 3. Launch `scenes/main.tscn`; verify terrain/chunks, camera/touch, HUD, gathering/tools, inventory, crafting/cooking, building/storage, survival, combat, pets, trader, fishing, mounts, dungeon and save/restore.
+                 4. Test LAN host/join on two physical Android devices on Wi-Fi and hotspot; verify UDP discovery, manual IP, chat, interest filtering, ping, disconnect and reconnect.
+                 5. Run `scenes/server.tscn` headless; verify `--create-account`, `--issue-token`, one-time token validation, ban/revoke, anti-cheat, autosave and world reload.
+                 6. Review the auth trust boundary: provide a production HTTPS auth service that issues tickets recognized by AccountStore, and add a VPN/encrypted tunnel or reviewed ENet encryption before public exposure.
+                 7. Wire SnapshotCodec into periodic delta replication only after full-snapshot LAN tests are stable.
+                 8. Execute `.github/workflows/android.yml` or export with the Android preset; install the debug APK on a phone and fix device-specific issues.
+                 9. Phase 6: expand from one island to an archipelago, implement boats/watercraft, replace placeholders with original art/audio/animations, and profile low-end Android performance.
+NOTES TO NEXT AI: `tools/check_all.py` is static only; do not mistake its green result for a Godot compile. Read this entry and ENTRY 003 before coding. Preserve the 113-file status contracts and update this prompt/log for the next zip. `docs/ANDROID_BUILD.md` documents Android, LAN and dedicated-server commands. The prompt inside every handoff zip must be updated to that zip number.
+
+
+2026-11-12 handoff 005:
+- Fixed the startup font dependency: removed the eager project-wide Theme resource reference; UIThemeBuilder now attempts dynamic TTF loading and safely falls back to the engine font.
+- Replaced BuildingRules yaw snapping with an explicit round-to-quarter-turn calculation to avoid the reported parser/runtime complaint around line 16.
+- Added male/female character selection to the main menu and persisted the choice in SettingsStore.
+- Added gender/outfit fields to the HELLO handshake and authoritative player snapshot, including LAN/online join paths.
+- Added distinct procedural male/female avatar proportions and palette-based outfit visuals.
+- Added a wardrobe concept catalog and copied the five owner-provided concept sheets into assets/skins/concepts/. They are reference boards, not rigged in-game meshes.
+- Added a character-profile handshake test. Static checks pass; no Godot executable is available here, so engine import/parse/device run remains unverified.
+
+ENTRY 006  |  AI: Claude  |  Zip in: GreenLand_handoff_005  |  Zip out: GreenLand_handoff_006
+WORKED ON      : Parser-error hotfix after the user's first Godot run.
+FILES DONE     : (no status changes)
+FILES PARTIAL  : none
+FILES CHANGED  : src/sim/systems/enchant_system.gd (affix typed String), src/net/game_client.gd (4 creature event vars typed Dictionary),
+                 src/ui/crafting_ui.gd (recipe typed Dictionary), tools/lint_gd.py (2 new Variant-inference rules), docs/VERSION.txt (restored to a bare number so make_zip works), PROMPT.txt.
+CONTRACT CHANGES: none
+DATA CHANGED   : none
+TESTS          : python tools/check_all.py OK. Godot still NOT run by the AI; only the user's report was the evidence.
+KNOWN PROBLEMS : More Godot-4 parser/type errors are likely (never compiled by an AI). Variant inference through untyped function returns or lambdas cannot be linted statically.
+NEXT STEPS     : Ask the user for the next Godot error text, fix the whole family; then follow ENTRY 004 NEXT STEPS.
+NOTES TO NEXT AI: See "HANDOFF 006 - NEWEST NOTE" in PROMPT.txt.
+
+ENTRY 007  |  AI: Claude  |  Zip in: GreenLand_handoff_006  |  Zip out: GreenLand_handoff_007
+WORKED ON      : First real Godot run (4.7.2 installed in the workspace from GitHub). Parser/runtime fixes until import, tests and a rendered scene were clean.
+FILES DONE     : (no status changes)
+FILES PARTIAL  : none
+FILES CHANGED  : src/net/interest_manager.gd (Variant typed), src/ui/virtual_joystick.gd + app_flow.gd + player_controller.gd (class VirtualJoystick -> TouchJoystick, native name clash),
+                 src/core/platform_utils.gd (DisplayServer.screen_set_keep_on), src/ui/chat_ui.gd (invalid := on member), src/client/terrain_mesh_builder.gd (triangle winding; ground was culled),
+                 src/client/interaction_finder.gd (no direct autoload identifiers, so tests compile), tests/cases/test_phase5_server.gd (failure message shows error), PROMPT.txt.
+CONTRACT CHANGES: none (class rename TouchJoystick is internal).
+DATA CHANGED   : none
+TESTS          : godot 4.7.2 --import: 0 errors. run_tests.gd: 194 passed, 0 failed (test_phase5_server failed once, then passed in 3 reruns; probably leftover user:// account state, investigate if it returns).
+                 Main scene: new game starts headless (1 player, 59 nodes) and renders under xvfb (screenshot checked). check_all OK.
+KNOWN PROBLEMS : - Not tested: touch controls on a phone, hand gameplay (gather/craft/build), LAN, dedicated server, Android export/APK.
+                 - Hills look spiky/jagged at distance (terrain STEP 2 m with strong noise); cosmetic. Sea colour is bright.
+                 - "ObjectDB instances leaked at exit" warnings in tests and scene (harmless but worth cleaning).
+NEXT STEPS     : 1. Ask the user for any phone error text. 2. Drive gameplay headless (send CMD_GATHER/CRAFT/PLACE via Game.client) to test the loop. 3. Android export (needs Android SDK/templates). 4. Terrain smoothing. 5. ENTRY 004 NEXT STEPS 4-9.
+NOTES TO NEXT AI: See "HANDOFF 007 - NEWEST NOTE" in PROMPT.txt.
+
+
+================================================================================
+HANDOFF 008 (interim) - HUD rewrite, smooth terrain, procedural characters
+================================================================================
+Why: the owner ran handoff 007 on an Android phone: the character could not walk and quality was poor.
+ROOT CAUSE of "cannot walk": TouchJoystick and most HUD controls were positioned with `Control.position`
+after set_anchors_preset(); position is NOT anchor-relative, so they were off-screen. All HUD now uses UiKit.place().
+Also: Godot only emulates ONE mouse from touch, so GUI Buttons cannot be pressed while the joystick finger is down.
+RoundButton and TouchJoystick therefore read raw InputEventScreenTouch/Drag in _input (UiKit.claim() gives each finger one owner).
+Done:
+- Terrain: white-noise heights replaced by smooth value noise (TerrainSampler._noise); smooth-shaded chunk mesh with biome vertex colours.
+- HUD: src/ui/{ui_kit,ui_icons,round_button,virtual_joystick,hud_ui,hotbar_ui,vitals_ui,minimap_ui,action_buttons_ui}.gd (see docs/UI_REFERENCE.md).
+- Panels are wrapped by AppFlow._present() (centred styled window); UiKit.blocked is true while one is open.
+- Characters: src/client/character_builder.gd builds male/female fantasy characters from data/outfits.json (10 outfits, hair/skin/eyes/ears via CharacterLook).
+  Look is packed into the existing outfit string "royalty#h1c4s0e6r1" (no protocol change).
+- Walk 4.6 / sprint 6.7 m/s (server limit 7), client refuses water, cosmetic jump, wave emote.
+- Screenshot harness: tools/shot/shot.tscn (needs xvfb + godot 4.3 with --rendering-driver opengl3).
+
+
+================================================================================
+HANDOFF 008 (final) - gameplay, progression and content expansion
+================================================================================
+Owner's priority: GAMEPLAY first, graphics later. This is meant to become a real long-term Utopia-Origin-style game (original content only).
+DONE in this session (all tests: 215 passed, 0 failed; python tools/validate_data.py: 0 errors):
+- ProgressionSystem (src/sim/systems/progression_system.gd): starter kit, XP/levels (max_hp scales), skill xp, crit, death penalty/respawn, durability wear/break/repair, hotbar autofill.
+- Content (data/*.json, en+fa): 109 items, 66 recipes, 12 creatures, 17 resource nodes, 20 buildings, 16 quests, bigger harbor_trader shop. See data/README.md "Content added in handoff 008".
+- Status effects swift/strength/regen wired in MovementSystem, CombatSystem, SurvivalSystem and the client PlayerController.
+- Client: floating damage numbers (crit gold), level-up / item-broken / death toasts, vitals bar scales with max_hp, hotbar refreshes on a timer (initial snapshot has no event), placeholder 3D looks for all new creatures and nodes.
+KNOWN PROBLEMS / TODO for the next AI (ordered by value):
+ 1. Planting: crop_field building produces wheat on an interval; seeds (wheat_seed, carrot_seed) are not yet planted by the player. Build a real farming loop (CMD_PLANT / growth stages / harvest) in a new FarmingSystem.
+ 2. Skill/burst buttons on the HUD currently only call interact. Add a skill system (data/skills.json + abilities with cooldown, e.g. power strike, dash, heal pulse) and bind ActionButtonsUI.
+ 3. Repair UI: server has CMD_REPAIR; no button yet (put in the equipment panel). Durability bars on hotbar slots (player.dur / items.durability).
+ 4. Death overlay with respawn countdown; hurt screen flash on EVT_PLAYER_HURT.
+ 5. Character creator screen with 3D preview (CharacterLook / CharacterBuilder.look_options()).
+ 6. Pets/mounts: taming roles farm/companion exist; add pet follow/combat, mount speeds for cow/horse-like creatures.
+ 7. HUD visual nits: backpack icon looks like a padlock, horseshoe icon like a donut, chat strip overlaps joystick, ID label empty, minimap area label overlaps rim.
+ 8. More world content: dungeons/caves, bosses, weather effects on gameplay, NPC quest givers, trading UI polish, base defence.
+ 9. Android export + real phone test (never done by an AI). Online server later.
+ 10. Graphics pass after gameplay: terrain textures, trees, water shader, character polish.
+HOW TO TEST: godot --headless --path . --script tests/run_tests.gd ; python tools/validate_data.py ; screenshots: xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/shot/shot.tscn -- out.png female starter 4
+
+
+================================================================================
+HANDOFF 009 - systems round (written WITHOUT playing the game; 240 headless tests pass)
+================================================================================
+The owner asked: research Utopia: Origin, then write many more gameplay systems. Research result + status table: docs/UTOPIA_FEATURE_ROADMAP.md.
+NEW SERVER SYSTEMS (src/sim/systems, all registered in simulation.gd, covered by tests/cases/test_gameplay_systems.gd):
+- FarmingSystem: crop_field plots, plant/harvest via CMD_INTERACT or CMD_PLANT, stage sync (EVT_STRUCTURE_UPDATED), rain bonus.
+- AbilitySystem: CMD_USE_ABILITY, 6 abilities (data/abilities.json), cooldowns in player.cooldowns.
+- BeaconSystem: 4 world beacons seeded on the first tick, discovery by walking, CMD_BEACON_TRAVEL for coins, EVT_BEACON_MENU.
+- PvpSystem: peace/chaos (min level 10), CMD_SET_PVP, CMD_ATTACK_PLAYER.
+- PetSystem: companion pets attack hostile creatures, gain xp/levels (EVT_PET_LEVEL).
+- Encumbrance (src/sim/encumbrance.gd): carry weight -> client speed multiplier.
+- Respawn at own hearth cornerstone (SurvivalSystem._respawn_point).
+- CombatSystem.deal_damage(...) is the shared damage/kill/loot function; use it for any new damage source.
+NEW CLIENT: skill buttons A/B on the HUD (ActionButtonsUI, cooldown ring), SkillsUI panel (gem button), BeaconUI travel panel, peace/chaos badge toggles PvP, player targets in InteractionFinder, crop plants + beacon/hearth/anvil/mill/alchemy/bed/fence/stone-wall placeholder visuals, beacon glow lights.
+NOT PLAYED BY ANY AI: all UI/visuals were only compile-checked with one headless screenshot. First job for the next AI: run the game, walk to a crop field / beacon, try the skill buttons, fix bugs.
+Known gaps: skill slots are session-only; weight not shown in inventory; no build-menu entries verified for new buildings (check BuildMenuUI lists data/buildings.json automatically); pet evolution/expeditions; treasure chests; more dungeons; shop prices for new crops; weapon upgrade station.
+
+==================== HANDOFF 010 ====================
+UPDATE: Godot 4.3 was later installed (download from GitHub works) and verified: import OK, validator 0 errors,
+249 tests pass (5 water/fishing tests were fixed to find the shore dynamically: tests use shore_pos()),
+game boots under xvfb and the icon panels were screenshot-checked (inventory, crafting, build, equipment).
+tools/shot/shot.gd takes a 7th arg = panel name: ... shot.tscn -- out.png female starter 4 x x inventory
+Still unverified: taming/stun gameplay, quests/pets/market/skills/beacon panels visually, phone RTL.
+Original note (before verification): FIRST STEPS FOR THE NEXT AI:
+  1) godot --headless --path . --import   (new class_names: ItemTile, PanelKit must be registered)
+  2) python3 tools/validate_data.py        (was 0 errors)
+  3) godot --headless --path . -s tests/run_tests.gd   (last known: 240 passed before the 010 edits)
+  4) run the game / tools/shot screenshot and fix any GDScript parse errors listed below.
+
+What changed since 009
+- RTL fix: project.godot [internationalization] root_node_layout_direction=1 + HudUI layout_direction=LTR
+  (HUD was mirrored under Persian locale). Not verified on the user's phone.
+- Island: TerrainSampler ISLAND_RADIUS 280, mountains/lake/volcano; WorldGrowthSystem lazily generates
+  chunks around players (WorldGenerator.ensure_around). view_radius 2/3/4 in app_flow.
+- Graphics: shadows, filmic tonemap, MultiMesh grass/flowers (chunk_streamer._scatter_grass).
+- 3D held items: HeldItemBuilder + PlayerView.show_held; 2D vector icons in UI.
+- Taming: stun with club (weapon stun:true) -> creature stunned 45 s -> CMD_TAME_FEED with favourite food
+  (taming.foods[0]=1.0 progress, others 0.6, / difficulty). requires_stun per creature. EVT_CREATURE_STATE
+  updates the client mirror; CreatureView.set_tame_state shows "ZZZ [##---]". "feed" action in
+  InteractionFinder / ActionButtonsUI._feed_target. NEEDS TESTS (stun, feed progress, wrong food, not_stunned).
+- ICON PANELS (user request: every HUD button's panel shows items/options as pictures with names):
+  * src/ui/item_tile.gd  ItemTile: touch tile (rounded rarity border, vector icon, name under it, count badge,
+    selected/dimmed). ItemTile.make(kind,name,tint,border,badge) / ItemTile.for_item(data,id,count).
+  * src/ui/panel_kit.gd  PanelKit.scaffold/close_button/clear/action_button helpers.
+  * UiIcons.item_icon(item_id, category) picks specific glyphs (pickaxe, sword, apple, drumstick, drop...).
+  * Rewritten with tiles: InventoryUI (tabs + grid + detail + Use/Drop), CraftingUI (card per recipe:
+    output tile <- input tiles with have/need; also FIXED bug: it read recipe["ingredients"], data uses
+    "inputs"/"outputs"), EquipmentUI (slot tiles + wearable grid), MarketUI (buy/sell grids with prices),
+    BuildMenuUI (category tiles, building tiles, cost tiles, Place button), PetsUI (cards), QuestUI (cards
+    with progress bar + reward tiles), SkillsUI (ability cards, A/B binding), BeaconUI (travel tiles).
+  * No new localization keys were added (all reuse existing ones).
+  * Not yet converted: world_map_ui, settings_ui, pause menu, chat.
+Known TODO
+- PlaceholderFactory visuals for brown_horse, white_horse, bull, grey_wolf, corn_patch, soybean_patch,
+  sugar_cane_patch, beehive, potato_patch (generic fallback is used now).
+- Tests for taming/stun; weight indicator in inventory; persist skill slots; HUD nits (backpack icon looks
+  like a padlock, horseshoe like a donut, chat strip overlaps joystick, minimap label overlaps rim).
+
+==================== HANDOFF 010b (module system for parallel AIs) ====================
+Added auto-loaded modules: data/modules/*.json (GameData._merge_modules), data/localization/modules/<n>.<lang>.json
+(Localization._load_strings), src/sim/modules/*.gd (Simulation._load_module_systems; examples prefixed _example),
+generic client hooks "mirror_flags"/"player_fields" in GameClient._apply_event, validator merges modules.
+tests/cases/test_modules.gd. MERGE_RULES.txt + WORK_PACKETS/*.txt (0_polish, A..G) tell parallel AIs what to build.
+Status: 253 tests pass. Delete the _example files if unwanted.
+
+ENTRY 011  |  AI: ChatGPT  |  Zip in: GreenLand_handoff_010  |  Zip out: GreenLand_handoff_011
+WORKED ON      : Phase 2/6 content expansion and procedural item models.
+FILES DONE     : data/modules/gl_expansion.json; data/localization/modules/gl_expansion.en.json; data/localization/modules/gl_expansion.fa.json; src/client/item_model_factory.gd; tests/cases/test_gl_expansion.gd; docs/DEVELOPMENT_011.md; WORK_PACKETS/ and MERGE_RULES.txt.
+FILES PARTIAL  : Runtime validation, Android performance and visual inspection were not done.
+FILES CHANGED  : src/ui/action_buttons_ui.gd (saved HUD skill bindings); src/ui/inventory_ui.gd (weight readout); src/client/placeholder_factory.gd (additional low-poly creature/crop/node models); src/ui/ui_icons.gd (more 2D glyph mappings); docs/PROGRESS.md.
+CONTRACT CHANGES: none.
+DATA CHANGED   : 36 gl_ items, 12 recipes, 8 crop seeds, 10 tameable creatures, 8 resource nodes and 5 buildings; matching en/fa localization modules.
+TESTS          : `python3 tools/validate_data.py` passed. Godot import/test runner was NOT run. This entry reconciles the unlogged 011 archive that arrived as `GreenLand_handoff_011_working.zip`.
+KNOWN PROBLEMS : The 3D item model factory was only an API and was not connected to the item inspect UI. Godot compilation and Android layout remained unverified.
+NEXT STEPS     : 1. Read the user's backpack and pet screenshots. 2. Redesign InventoryUI/PetsUI to match their information architecture. 3. Connect 2D item icons and 3D item previews. 4. Add pet progression/merge/skills and role-specific capture tools. 5. Integrate mount load capacity. 6. Run static checks and Godot tests if the engine is available.
+NOTES TO NEXT AI: The previous 011 working archive had docs/VERSION.txt still set to 007 and no matching handoff entry; this pass repairs version/log continuity. The content is original; do not copy Utopia art.
+
+ENTRY 012  |  AI: ChatGPT  |  Zip in: GreenLand_handoff_011  |  Zip out: GreenLand_handoff_012
+WORKED ON      : Phase 2/3/6 — screenshot-driven backpack and pet stable, capture tools, pet progression and mount cargo.
+FILES DONE     : src/sim/modules/petui_management_system.gd; src/ui/model_preview.gd; tests/cases/test_petui_management.gd; data/modules/petui_capture.json; data/modules/petui_profiles.json; data/localization/modules/petui.en.json; data/localization/modules/petui.fa.json; docs/REFERENCE_UI_012.md; docs/DEVELOPMENT_012.md; CHANGES_012.txt.
+FILES PARTIAL  : Godot runtime verification and phone landscape visual check are outstanding. Procedural models are stand-ins; armor is not fully attached to the preview rig. Pet hunger/happiness, storage, production, expeditions and advanced mount abilities remain future work.
+FILES CHANGED  : src/ui/inventory_ui.gd (split backpack, weight, equipment and item 3D preview); src/ui/pets_ui.gd (companion/mount/merge stable and stats/actions); src/client/app_flow.gd (panel sizes); src/ui/action_buttons_ui.gd + src/client/creature_view.gd (capture-ready action/label); src/sim/systems/taming_system.gd (food -> capture-ready instead of instant ownership); src/sim/systems/pet_system.gd (star scaling and XP mirror refresh); src/sim/encumbrance.gd (mount cargo bonus); src/sim/systems/movement_system.gd (host encumbrance validation); src/sim/systems/creature_ai_system.gd (companion guard aura); src/ui/ui_icons.gd (snare/collar glyphs); docs/03_NETWORKING.md; docs/DECISIONS.md; docs/UTOPIA_FEATURE_ROADMAP.md; PROMPT.txt; NEXT_AI_PROMPT.txt; docs/PROGRESS.md.
+CONTRACT CHANGES: D031 records namespaced petui_* commands, role-specific capture items, star fusion, guard aura, mount cargo field and existing event upsert/despawn semantics.
+DATA CHANGED   : 2 new items (petui_snare, petui_collar), 2 recipes, mount profiles, and matching Persian/English localization keys. Total merged data: 169 items, 90 recipes, 30 nodes, 26 creatures, 27 buildings, 15 crops and 6 abilities.
+TESTS          : Added `test_petui_management.gd` for capture by role, feed/XP, rename, star fusion, pounce/mend cooldowns, guard damage reduction, mount capacity, host movement speed and release; updated `test_taming_farming.gd` for the new capture-tool flow. `python3 tools/check_all.py`: PASS — 0 indent changes, 0 static lint errors/warnings, 0 data errors. Godot import and `tests/run_tests.gd` were NOT run because Godot is not installed in this environment.
+KNOWN PROBLEMS : GDScript parser/runtime compilation is unverified. New SubViewport previews and 820x610 / 860x610 panel sizes need a rendered screenshot and real Android landscape test. Item models remain generic category silhouettes; character armor attachment is not complete.
+NEXT STEPS     : 1. Install Godot 4.3+ and import the project. 2. Run all tests and fix parser/type/runtime issues. 3. Render inventory/pets panels at 1280x720 and check phone landscape/RTL/touch. 4. Complete pet hunger/happiness and stable storage. 5. Implement farm animal timed production with UI. 6. Add companion gather/carry/expedition jobs. 7. Add mount stamina/jump/swim/fly and mounted combat. 8. Continue boss/dungeon/archipelago gameplay. 9. Only then upgrade models, rigging and animation.
+NOTES TO NEXT AI: Read docs/REFERENCE_UI_012.md before asking for the screenshots again. The original Utopia: Origin screenshots are not included in the ZIP; all useful layout observations are documented. This is an integrated full-project archive with shared UI/simulation edits already applied, not a parallel delta.
+
+
+ENTRY 013  |  AI: ChatGPT  |  Zip in: GreenLand_handoff_012  |  Zip out: GreenLand_handoff_013
+WORKED ON      : Pet care, timed farm products and collection UI.
+FILES DONE     : src/sim/modules/petui_management_system.gd; src/sim/systems/farming_system.gd; tests/cases/test_petui_management.gd; docs/DEVELOPMENT_013.md.
+FILES CHANGED  : src/ui/pets_ui.gd; data/localization/en.json; data/localization/fa.json; docs/03_NETWORKING.md; docs/DECISIONS.md; PROMPT.txt; NEXT_AI_PROMPT.txt.
+CONTRACT CHANGES: D032; added owner-only `petui_collect_products(creature_id)`; pet care and product storage are included in existing creature snapshots/upsert events.
+GAMEPLAY       : Hunger/happiness/stamina meters, chicken egg and cow milk storage, five-minute production, per-pet storage cap, collect-to-inventory, woolpuff-only pen wool output.
+TESTS          : Added care/production/collection assertions. `python3 tools/check_all.py` PASS: 156 GDScript files, 0 static lint errors/warnings, 0 data/localization errors. Godot import and runtime tests NOT RUN (Godot unavailable).
+KNOWN GAPS     : Need Godot parser/runtime verification, coop/stable/feed trough, pet storage/expeditions and mount stamina abilities.
+NEXT STEPS     : Run Godot import/tests first; fix all failures; then implement coop/stable and mount gameplay before graphics polish.
+
+
+ENTRY 014  |  AI: ChatGPT  |  Zip in: GreenLand_handoff_013  |  Zip out: GreenLand_handoff_014
+WORKED ON      : Character lobby redesign and expandable circular minimap.
+FILES DONE     : src/ui/main_menu_ui.gd; src/ui/minimap_ui.gd; docs/DEVELOPMENT_014.md; CHANGES_014.txt.
+FILES CHANGED  : PROMPT.txt; NEXT_AI_PROMPT.txt; docs/VERSION.txt (bumped by make_zip.py).
+CONTRACT CHANGES: none. Existing AppFlow signals, character settings, save flow and minimap mirror data are preserved.
+TESTS          : python3 tools/check_all.py PASS — 156 GDScript files, 0 static lint errors/warnings, 0 data/localization errors. Godot import, runtime tests and Android rendering NOT RUN because Godot is unavailable.
+KNOWN GAPS     : SubViewport preview, landscape responsiveness, touch behavior and Persian RTL need real Godot/device verification. Lobby rankings/rewards/VIP/missions are placeholders, not backend features.
+NEXT STEPS     : Run Godot 4.3+ import and full tests; fix parser/runtime issues; capture 1280x720 and Android screenshots; then continue world visuals, companion presentation and real social/lobby services.
+
+
+ENTRY 018  |  AI: ChatGPT  |  Zip in: GreenLand_handoff_016  |  Zip out: GreenLand_handoff_018
+WORKED ON      : Original creature roster, regional resources/food loops, procedural creature/node models and shared UI polish.
+FILES DONE     : data/items.json; data/recipes.json; data/resource_nodes.json; data/biomes.json; data/loot_tables.json; data/creatures.json; src/client/placeholder_factory.gd; src/sim/terrain_sampler.gd; src/sim/systems/fishing_system.gd; docs/DEVELOPMENT_018.md; CHANGES_017.txt.
+FILES CHANGED  : src/ui/round_button.gd; src/ui/ui_theme_builder.gd; data/localization/en.json; data/localization/fa.json; docs/UTOPIA_FEATURE_ROADMAP.md; PROMPT.txt; docs/VERSION.txt.
+GAMEPLAY       : Frost Lynx (6 feed), Mossback Turtle (7 feed), Cinder Hawk (9 feed); new frost peak biome; rare reef Thunderfin; regional gather nodes; three species feed recipes, two dishes and a tonic.
+UI             : Shared circular HUD buttons now have shadow/highlight/pressed feedback; shared standard buttons have stronger border and hover/pressed/focus/disabled states.
+TESTS          : `python3 tools/check_all.py` PASS — 0 data errors, 0 GDScript lint errors, 1 pre-existing localization warning. Independent cross-reference check found no missing recipe inputs/outputs, loot tables, biome node IDs or creature IDs. Godot import/runtime tests NOT RUN (Godot unavailable).
+KNOWN GAPS     : Godot parser/runtime and Android layout remain unverified. New meshes are original low-poly placeholders, not final rigged art. Full inventory/pets UI redesign remains outstanding.
+NEXT STEPS     : Run Godot 4.3+ import and tests; fix any parser/runtime issues; inspect UI at 1280x720 and Android landscape; then finish pet stable/expeditions, mount stamina/flying/swimming and dungeon/boss content.
+NOTES TO NEXT AI: Read docs/DEVELOPMENT_018.md and CHANGES_017.txt. Continue with existing data-driven systems; do not replace the existing Ember Drake or duplicate pet care/management systems.
+
+
+ENTRY 019  |  AI: ChatGPT  |  Zip in: GreenLand_handoff_018  |  Zip out: GreenLand_handoff_019
+WORKED ON      : Second dragon mount and rare ingredient progression for both GreenLand dragons.
+FILES DONE     : data/items.json; data/recipes.json; data/creatures.json; data/biomes.json; data/loot_tables.json; data/localization/en.json; data/localization/fa.json; src/client/placeholder_factory.gd; CHANGES_019.txt; docs/DEVELOPMENT_019.md.
+GAMEPLAY       : Added Glacial Wyrm with 10-feed taming, rare Uncommon Meat Feed drops, three-ingredient Ember Drake feed, and Frost Lotus/Deep Fish/Uncommon Meat Feed recipe for the ice dragon.
+TESTS          : `python3 tools/check_all.py` PASS — 0 data errors, 0 GDScript lint errors, 1 pre-existing localization warning. Godot import/runtime and Android rendering NOT RUN (Godot unavailable).
+KNOWN GAPS     : Procedural dragons are low-poly placeholders; full wing/flight animation, mounted flight control and final textures remain future work.
+NEXT STEPS     : Verify in Godot, then implement flight/stamina/mounted combat and continue the full inventory/pet UI redesign.
+NOTES TO NEXT AI: Preserve both original dragons and the existing Ember Drake taming progress. Read docs/DEVELOPMENT_019.md.
+
+ENTRY 020  |  AI: ChatGPT  |  Zip in: GreenLand_handoff_019  |  Zip out: GreenLand_handoff_020
+WORKED ON      : Contextual hand gathering, short gather animation and semantic 2D inventory icon families.
+FILES DONE     : src/ui/ui_icons.gd; src/ui/action_buttons_ui.gd; src/client/player_controller.gd; src/client/animation_driver.gd; docs/DEVELOPMENT_020.md; CHANGES_020.txt.
+GAMEPLAY       : Resource targets now highlight a dedicated hand action; the sword remains combat-only; gathering uses the existing server-authoritative command and plays a reach animation.
+UI             : Added original vector item pictograms for plant, mushroom, fish, ore, stone, wood, crystal, shell, feather, egg, bottle, grain and dragon item families.
+TESTS          : python3 tools/check_all.py PASS — 0 data errors, 0 GDScript lint errors, 1 pre-existing localization warning. Godot runtime/Android touch tests NOT RUN.
+KNOWN GAPS     : Per-item art is currently vector silhouette families, not individually hand-painted PNGs. Pickup toast/shrink feedback and the researched treasure-map/aquarium/animal-production/expedition features remain future work.
+NEXT STEPS     : Test contextual hand in Godot; add item-acquired icon toast and node pickup feedback; then implement treasure hunting, ornamental fish tanks and animal production.
+NOTES TO NEXT AI: Keep the sword combat button separate from the contextual hand button. Do not replace server-side gather validation.
+
+ENTRY 021  |  AI: ChatGPT  |  Zip in: GreenLand_handoff_020  |  Zip out: GreenLand_handoff_021
+WORKED ON      : Phase 2/3/6/7 - treasure hunting, ornamental fish/aquarium, companion expeditions, farm outputs and lightweight visual uplift.
+FILES DONE     : tests/cases/test_world_activities.gd; docs/DEVELOPMENT_021.md; CHANGES_021.txt.
+FILES PARTIAL  : src/ui/world_activities_ui.gd (feature panel wired; Godot runtime/layout validation remains); src/sim/modules/greenland_world_activities.gd (host-authoritative activity loops added; Godot runtime validation remains).
+FILES CHANGED  : src/client/character_builder.gd (avatar anatomy/clothing details and shadows); src/client/placeholder_factory.gd (wildlife/resource/aquarium models); src/client/terrain_mesh_builder.gd (1.28m terrain mesh step); src/client/structure_view.gd + src/client/world_view.gd (aquarium fish rendering); src/net/game_client.gd (mirror tick sync); src/ui/toast_ui.gd + hud_ui.gd (pickup icon toast); src/ui/world_activities_ui.gd + app_flow.gd (activity panel); src/sim/modules/petui_management_system.gd (pig/rabbit products); src/sim/systems/pet_system.gd (expedition companion exclusion); src/sim/systems/fishing_system.gd (bait-gated ornamental fish); data/items.json, recipes.json, buildings.json, creatures.json, loot_tables.json, localization/fa.json and en.json; docs/03_NETWORKING.md, docs/DECISIONS.md, docs/UTOPIA_FEATURE_ROADMAP.md, PROMPT.txt.
+CONTRACT CHANGES: D033; namespaced gl_treasure_decode, gl_treasure_search, gl_expedition_start, gl_expedition_claim, gl_aquarium_stock and gl_aquarium_collect; player/creature/structure snapshot fields documented in docs/03_NETWORKING.md.
+DATA CHANGED   : 12 new item definitions, 3 recipes, 1 aquarium building, rabbit farm taming and rare treasure-map loot entries; 637 matching English/Persian localization keys total.
+TESTS          : Added test_world_activities.gd for treasure decode/dig, aquarium stock/collect and icon mappings. `python tools/check_all.py`: PASS (0 indent changes, 0 lint errors, 0 data errors; one pre-existing world_map_ui Persian literal warning). Godot import and tests/run_tests.gd NOT RUN because Godot is unavailable in this environment.
+KNOWN PROBLEMS : Runtime/compile remains unverified. Aquarium visual update, marker navigation on uneven terrain, expedition hide/return and phone UI need Godot testing. Terrain density may affect low-end phones. Icon art remains original vector pictogram families, not unique painted sprites; all 3D models remain procedural low-poly placeholders.
+NEXT STEPS     : 1. Run Godot 4.7.2 import and full tests. 2. Fix parser/runtime/test issues. 3. Test treasure map decode/dig on the generated island and verify no unreachable markers. 4. Test aquarium build/stock/collect with multiple tanks and visible fish counts. 5. Test companion expedition timer/hide/return and pet care interactions. 6. Render HUD/activity/inventory at 1280x720 and on Android landscape. 7. Profile 1.28m terrain on low-end hardware. 8. Continue stable/feed trough/manure, mount stamina/flight and boss/dungeon depth.
+NOTES TO NEXT AI: Read docs/DEVELOPMENT_021.md and D033. Do not duplicate `GreenlandWorldActivities` or `PetManagementSystem`; extend those modules. Preserve the original two dragons and all prior Utopia-inspired but original systems. Next prompt is PROMPT.txt inside this archive.
+
+
+ENTRY 047  |  AI: Claude  |  Zip in: GreenLand_handoff_046  |  Zip out: GreenLand_handoff_047
+WORKED ON      : First real Godot 4.7.2 run of v046 (import, tests, rendered launch), bug fixing.
+FIXED          : 4 parse errors that stopped the game loading (Simulation.ok() argument, EVT_CREATURE_HURT, Variant inference in boss_system); look_at-before-add_child in main menu and ModelPreview; bosses spawned non-existent creature ids; dungeon loot was repeatable on every re-enter/exit; 5 quests could never complete (tame_first, night_survivor, build_home, map_explorer, dungeon_clear); missing `farming` skill made wheat_feed/production_basket uncraftable; 117 missing Persian strings + 7 missing keys; validate_data.py false positives.
+TESTS          : Godot import OK; tests/run_tests.gd 393 passed, 0 failed (14 stale tests updated, test_v046_regressions.gd added); check_all.py 0 errors.
+KNOWN PROBLEMS : smoke_test boot.gd harness is stale (targets far nodes). Android export/phone not tested. HUD ping label overlaps heart icon, minimap place-name clipped by buttons.
+
+
+ENTRY 048  |  AI: Claude  |  Zip in: GreenLand_fixed_047  |  Zip out: GreenLand_fixed_048
+WORKED ON      : Female/male survivor redesign pass (character_builder.gd, data/outfits.json).
+CHANGED        : natural default look (warm skin, auburn ponytail, brown eyes, human ears); starter outfit is now a clothed tunic+trousers+boots (was near-naked/barefoot, near-white); skin no longer over-exposed; head/limbs/arms thicker; face rebuilt (small eyes, lashes, brows, nose, lips, no blob cheekbones); hair cap/fringe/ponytail rebuilt (ponytail previously swung into the face); smaller shoulders and hips; duplicate belts removed.
+TESTS          : Godot 4.7.2 394 passed, 0 failed; check_all 0 errors. Visual check via headless render (tools: dbg charshot) only; not tested on phone.
+KNOWN PROBLEMS : still procedural primitives (stiff A-pose, no real rig/skinning); final 3D art is planned for later.
+
+049 - Graphics pass: creature_models.gd, plant_models.gd (rare plants glow), weapon_models.gd (bevelled blades, bows, axes, picks; hooked via HeldItemBuilder.build). 394 tests pass, check_all OK. Pending: female character redesign, game-code gaps. No zip delivered yet (user request).
+049b - Female character pass: smooth lathe legs, hip caps, waist/belt fit, neck/collar, smaller bust spheres, wider arm pose. 394 tests pass.
+049c - Character: forearm elbow bend (fore node), hands moved onto forearm, boot/calf seam fixed. 394 tests pass.
+050 - Starter kit (bread3, bandage2, torch2, apple4, wooden_club1) in data/progression.json + test_v049_starter.gd. Character .glb swap pending: user's model is 5x90MB files, cannot upload; do later.
+051 - Female character now uses imported assets/characters/scifi_girl.glb (Scifi Girl v.01 by patrix, CC BY-NC-SA 4.0, private/non-commercial use; credited in assets/CREDITS.md). Static unrigged mesh (~370k verts): only whole-body motion animates, outfits/look options do not apply to her; procedural character remains for male. Rotated PI/2 to face -Z. TODO: perf test on phone, decimate/rig (Mixamo auto-rigger) if needed. Fire Emblem model deliberately NOT used (commercial IP).
+052 - Imported female is now skinned: tools/rig_scifi_girl.gd bakes skeleton+weights into assets/characters/scifi_girl_rigged.scn (tools/rerig.sh re-bakes from source_assets/scifi_girl.glb, not shipped in zip). src/client/rig_sync.gd copies AnimationDriver pivots onto bones (elbow/knee derived). Walk/run/attack verified by render; arm shoulder skin a little swollen, skirt can stretch at run. Creature animation improvements still TODO.
+053 - Re-sent scifi_girl.glb was byte-identical (no extra animations/skins inside: static mesh only). All needed data already baked into assets/characters/scifi_girl_rigged.scn + textures; the source glb is NOT needed to run the game (only to re-bake with tools/rerig.sh). Animation states verified by render: idle, walk, run, attack, gather, mine, chop, cast, hurt, death.
+054 - ModelOverride drop-in model system (assets/models/), AnimationDriver plays imported clips; test_v053_model_override.gd. 415 tests pass.
+055 - Size diet: removed dist/ old zips, scifi textures downscaled to 512px; zip < 25 MB for GitHub upload.

@@ -1,0 +1,21 @@
+GreenLand v040 — Portal safe zones + portal shops (Utopia-style)
+
+SAFE ZONE
+- Radius ~18m around beacons, portal shops, hearth
+- Players in safe zone cannot be killed (PvP attack fails with safe_zone)
+- Chaos players outside can still be attacked from sanctuary
+- player.in_safe_zone synced; nametag WHITE in safe, green peace, red chaos
+
+PORTAL SHOPS
+- Each world beacon seeds a portal_shop stall nearby
+- Interact opens MarketUI with portal_vendor stock
+- NPC entries registered for TradeSystem proximity
+
+MAP
+- Portal markers remain; shops are structures near portals
+
+TEST
+1. New world (re-seed beacons + shops)
+2. Walk to a portal → name turns white
+3. Interact with shop stall → buy/sell
+4. PvP chaos player cannot kill you inside the zone

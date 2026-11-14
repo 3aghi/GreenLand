@@ -1,0 +1,882 @@
+{
+  "items": {
+    "gl_blueberry": {
+      "name_key": "item.gl_blueberry",
+      "category": "food",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.1,
+      "icon": "items/gl_blueberry",
+      "food": 8,
+      "water": 3
+    },
+    "gl_strawberry": {
+      "name_key": "item.gl_strawberry",
+      "category": "food",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.1,
+      "icon": "items/gl_strawberry",
+      "food": 7,
+      "water": 4
+    },
+    "gl_mushroom": {
+      "name_key": "item.gl_mushroom",
+      "category": "food",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.1,
+      "icon": "items/gl_mushroom",
+      "food": 5
+    },
+    "gl_honey": {
+      "name_key": "item.gl_honey",
+      "category": "food",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 0.2,
+      "icon": "items/gl_honey",
+      "food": 18,
+      "water": 2
+    },
+    "gl_raw_fish": {
+      "name_key": "item.gl_raw_fish",
+      "category": "food",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.4,
+      "icon": "items/gl_raw_fish",
+      "food": 12
+    },
+    "gl_smoked_fish": {
+      "name_key": "item.gl_smoked_fish",
+      "category": "food",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 0.4,
+      "icon": "items/gl_smoked_fish",
+      "food": 28
+    },
+    "gl_herb": {
+      "name_key": "item.gl_herb",
+      "category": "material",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.1,
+      "icon": "items/gl_herb"
+    },
+    "gl_fiber_bundle": {
+      "name_key": "item.gl_fiber_bundle",
+      "category": "material",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.3,
+      "icon": "items/gl_fiber_bundle"
+    },
+    "gl_copper_ingot": {
+      "name_key": "item.gl_copper_ingot",
+      "category": "material",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 1.0,
+      "icon": "items/gl_copper_ingot"
+    },
+    "gl_silver_ore": {
+      "name_key": "item.gl_silver_ore",
+      "category": "material",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 1.2,
+      "icon": "items/gl_silver_ore"
+    },
+    "gl_silver_ingot": {
+      "name_key": "item.gl_silver_ingot",
+      "category": "material",
+      "rarity": "rare",
+      "stack": 99,
+      "weight": 1.0,
+      "icon": "items/gl_silver_ingot"
+    },
+    "gl_obsidian": {
+      "name_key": "item.gl_obsidian",
+      "category": "material",
+      "rarity": "rare",
+      "stack": 99,
+      "weight": 0.8,
+      "icon": "items/gl_obsidian"
+    },
+    "gl_crystal_shard": {
+      "name_key": "item.gl_crystal_shard",
+      "category": "material",
+      "rarity": "rare",
+      "stack": 99,
+      "weight": 0.5,
+      "icon": "items/gl_crystal_shard"
+    },
+    "gl_cloth": {
+      "name_key": "item.gl_cloth",
+      "category": "material",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.3,
+      "icon": "items/gl_cloth"
+    },
+    "gl_leather": {
+      "name_key": "item.gl_leather",
+      "category": "material",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 0.5,
+      "icon": "items/gl_leather"
+    },
+    "gl_fertilizer": {
+      "name_key": "item.gl_fertilizer",
+      "category": "material",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.5,
+      "icon": "items/gl_fertilizer"
+    },
+    "gl_blueberry_seed": {
+      "name_key": "item.gl_blueberry_seed",
+      "category": "seed",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.01,
+      "icon": "items/gl_blueberry_seed"
+    },
+    "gl_strawberry_seed": {
+      "name_key": "item.gl_strawberry_seed",
+      "category": "seed",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.01,
+      "icon": "items/gl_strawberry_seed"
+    },
+    "gl_corn_seed": {
+      "name_key": "item.gl_corn_seed",
+      "category": "seed",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.01,
+      "icon": "items/gl_corn_seed"
+    },
+    "gl_tomato_seed": {
+      "name_key": "item.gl_tomato_seed",
+      "category": "seed",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.01,
+      "icon": "items/gl_tomato_seed"
+    },
+    "gl_cotton_seed": {
+      "name_key": "item.gl_cotton_seed",
+      "category": "seed",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.01,
+      "icon": "items/gl_cotton_seed"
+    },
+    "gl_pumpkin_seed": {
+      "name_key": "item.gl_pumpkin_seed",
+      "category": "seed",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 0.02,
+      "icon": "items/gl_pumpkin_seed"
+    },
+    "gl_rice_seed": {
+      "name_key": "item.gl_rice_seed",
+      "category": "seed",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.01,
+      "icon": "items/gl_rice_seed"
+    },
+    "gl_cocoa_seed": {
+      "name_key": "item.gl_cocoa_seed",
+      "category": "seed",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 0.01,
+      "icon": "items/gl_cocoa_seed"
+    },
+    "gl_corn": {
+      "name_key": "item.gl_corn",
+      "category": "food",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.2,
+      "icon": "items/gl_corn",
+      "food": 15
+    },
+    "gl_tomato": {
+      "name_key": "item.gl_tomato",
+      "category": "food",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.15,
+      "icon": "items/gl_tomato",
+      "food": 8,
+      "water": 5
+    },
+    "gl_pumpkin": {
+      "name_key": "item.gl_pumpkin",
+      "category": "food",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 1.0,
+      "icon": "items/gl_pumpkin",
+      "food": 25
+    },
+    "gl_rice": {
+      "name_key": "item.gl_rice",
+      "category": "material",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.1,
+      "icon": "items/gl_rice"
+    },
+    "gl_cotton": {
+      "name_key": "item.gl_cotton",
+      "category": "material",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.1,
+      "icon": "items/gl_cotton"
+    },
+    "gl_cocoa": {
+      "name_key": "item.gl_cocoa",
+      "category": "food",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 0.2,
+      "icon": "items/gl_cocoa",
+      "food": 6
+    },
+    "gl_berry_pie": {
+      "name_key": "item.gl_berry_pie",
+      "category": "food",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 0.5,
+      "icon": "items/gl_berry_pie",
+      "food": 38,
+      "effects": {
+        "regen": 2,
+        "duration_s": 180
+      }
+    },
+    "gl_herbal_tea": {
+      "name_key": "item.gl_herbal_tea",
+      "category": "food",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 0.25,
+      "icon": "items/gl_herbal_tea",
+      "food": 6,
+      "water": 25,
+      "effects": {
+        "stamina_regen": 2,
+        "duration_s": 120
+      }
+    },
+    "gl_fish_stew": {
+      "name_key": "item.gl_fish_stew",
+      "category": "food",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 0.6,
+      "icon": "items/gl_fish_stew",
+      "food": 45,
+      "effects": {
+        "regen": 3,
+        "duration_s": 180
+      }
+    },
+    "gl_rope_ladder": {
+      "name_key": "item.gl_rope_ladder",
+      "category": "material",
+      "rarity": "common",
+      "stack": 99,
+      "weight": 1.0,
+      "icon": "items/gl_rope_ladder"
+    },
+    "gl_taming_kibble": {
+      "name_key": "item.gl_taming_kibble",
+      "category": "food",
+      "rarity": "rare",
+      "stack": 99,
+      "weight": 0.2,
+      "icon": "items/gl_taming_kibble",
+      "food": 10
+    },
+    "gl_pet_biscuit": {
+      "name_key": "item.gl_pet_biscuit",
+      "category": "food",
+      "rarity": "uncommon",
+      "stack": 99,
+      "weight": 0.1,
+      "icon": "items/gl_pet_biscuit",
+      "food": 5
+    }
+  },
+  "recipes": {
+    "gl_copper_ingot": {
+      "station": "furnace",
+      "inputs": {
+        "copper_ore": 3
+      },
+      "outputs": {
+        "gl_copper_ingot": 1
+      },
+      "seconds": 8,
+      "skill": "crafting",
+      "min_level": 1,
+      "xp": 8
+    },
+    "gl_silver_ingot": {
+      "station": "furnace",
+      "inputs": {
+        "gl_silver_ore": 3
+      },
+      "outputs": {
+        "gl_silver_ingot": 1
+      },
+      "seconds": 12,
+      "skill": "crafting",
+      "min_level": 1,
+      "xp": 12
+    },
+    "gl_cloth": {
+      "station": "workbench",
+      "inputs": {
+        "gl_cotton": 4
+      },
+      "outputs": {
+        "gl_cloth": 1
+      },
+      "seconds": 5,
+      "skill": "crafting",
+      "min_level": 1,
+      "xp": 5
+    },
+    "gl_leather": {
+      "station": "workbench",
+      "inputs": {
+        "leather": 2,
+        "gl_herb": 1
+      },
+      "outputs": {
+        "gl_leather": 1
+      },
+      "seconds": 6,
+      "skill": "crafting",
+      "min_level": 1,
+      "xp": 6
+    },
+    "gl_fertilizer": {
+      "station": "none",
+      "inputs": {
+        "bone": 2,
+        "gl_herb": 1
+      },
+      "outputs": {
+        "gl_fertilizer": 2
+      },
+      "seconds": 4,
+      "skill": "crafting",
+      "min_level": 1,
+      "xp": 5
+    },
+    "gl_smoked_fish": {
+      "station": "campfire",
+      "inputs": {
+        "gl_raw_fish": 2,
+        "wood": 1
+      },
+      "outputs": {
+        "gl_smoked_fish": 2
+      },
+      "seconds": 10,
+      "skill": "crafting",
+      "min_level": 1,
+      "xp": 10
+    },
+    "gl_berry_pie": {
+      "station": "campfire",
+      "inputs": {
+        "gl_blueberry": 3,
+        "flour": 1
+      },
+      "outputs": {
+        "gl_berry_pie": 1
+      },
+      "seconds": 12,
+      "skill": "cooking",
+      "min_level": 1,
+      "xp": 12
+    },
+    "gl_herbal_tea": {
+      "station": "campfire",
+      "inputs": {
+        "gl_herb": 2,
+        "fresh_water": 1
+      },
+      "outputs": {
+        "gl_herbal_tea": 2
+      },
+      "seconds": 8,
+      "skill": "cooking",
+      "min_level": 1,
+      "xp": 8
+    },
+    "gl_fish_stew": {
+      "station": "campfire",
+      "inputs": {
+        "gl_raw_fish": 2,
+        "potato": 1,
+        "gl_herb": 1
+      },
+      "outputs": {
+        "gl_fish_stew": 1
+      },
+      "seconds": 15,
+      "skill": "cooking",
+      "min_level": 1,
+      "xp": 15
+    },
+    "gl_taming_kibble": {
+      "station": "campfire",
+      "inputs": {
+        "gl_corn": 2,
+        "egg": 1,
+        "gl_herb": 1
+      },
+      "outputs": {
+        "gl_taming_kibble": 2
+      },
+      "seconds": 10,
+      "skill": "cooking",
+      "min_level": 1,
+      "xp": 10
+    },
+    "gl_pet_biscuit": {
+      "station": "campfire",
+      "inputs": {
+        "gl_blueberry": 2,
+        "honey": 1
+      },
+      "outputs": {
+        "gl_pet_biscuit": 2
+      },
+      "seconds": 7,
+      "skill": "cooking",
+      "min_level": 1,
+      "xp": 7
+    },
+    "gl_rope_ladder": {
+      "station": "workbench",
+      "inputs": {
+        "rope": 6,
+        "plank": 4
+      },
+      "outputs": {
+        "gl_rope_ladder": 1
+      },
+      "seconds": 8,
+      "skill": "crafting",
+      "min_level": 1,
+      "xp": 8
+    }
+  },
+  "crops": {
+    "gl_blueberry_seed": {
+      "crop": "gl_blueberry",
+      "grow_seconds": 180,
+      "yield_min": 3,
+      "yield_max": 5,
+      "seed_min": 1,
+      "seed_max": 2,
+      "xp": 10
+    },
+    "gl_strawberry_seed": {
+      "crop": "gl_strawberry",
+      "grow_seconds": 120,
+      "yield_min": 3,
+      "yield_max": 6,
+      "seed_min": 1,
+      "seed_max": 2,
+      "xp": 10
+    },
+    "gl_corn_seed": {
+      "crop": "gl_corn",
+      "grow_seconds": 150,
+      "yield_min": 2,
+      "yield_max": 4,
+      "seed_min": 1,
+      "seed_max": 2,
+      "xp": 10
+    },
+    "gl_tomato_seed": {
+      "crop": "gl_tomato",
+      "grow_seconds": 135,
+      "yield_min": 3,
+      "yield_max": 5,
+      "seed_min": 1,
+      "seed_max": 2,
+      "xp": 10
+    },
+    "gl_cotton_seed": {
+      "crop": "gl_cotton",
+      "grow_seconds": 210,
+      "yield_min": 3,
+      "yield_max": 5,
+      "seed_min": 1,
+      "seed_max": 2,
+      "xp": 10
+    },
+    "gl_pumpkin_seed": {
+      "crop": "gl_pumpkin",
+      "grow_seconds": 240,
+      "yield_min": 1,
+      "yield_max": 3,
+      "seed_min": 1,
+      "seed_max": 2,
+      "xp": 10
+    },
+    "gl_rice_seed": {
+      "crop": "gl_rice",
+      "grow_seconds": 165,
+      "yield_min": 4,
+      "yield_max": 7,
+      "seed_min": 1,
+      "seed_max": 2,
+      "xp": 10
+    },
+    "gl_cocoa_seed": {
+      "crop": "gl_cocoa",
+      "grow_seconds": 300,
+      "yield_min": 2,
+      "yield_max": 4,
+      "seed_min": 1,
+      "seed_max": 2,
+      "xp": 10
+    }
+  },
+  "creatures": {
+    "gl_fox": {
+      "name_key": "creature.gl_fox",
+      "behavior": "neutral",
+      "hp": 24,
+      "speed": 4.0,
+      "damage": 4,
+      "loot_table": "loot_rabbit",
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "gl_pet_biscuit",
+          "berry"
+        ],
+        "difficulty": 3,
+        "role": "companion",
+        "requires_stun": true
+      },
+      "night_only": false,
+      "size": 0.65
+    },
+    "gl_turtle": {
+      "name_key": "creature.gl_turtle",
+      "behavior": "passive",
+      "hp": 38,
+      "speed": 1.2,
+      "damage": 0,
+      "loot_table": "loot_rabbit",
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "gl_herb",
+          "berry"
+        ],
+        "difficulty": 2,
+        "role": "companion",
+        "requires_stun": false
+      },
+      "night_only": false,
+      "size": 0.8
+    },
+    "gl_deer": {
+      "name_key": "creature.gl_deer",
+      "behavior": "passive",
+      "hp": 30,
+      "speed": 4.4,
+      "damage": 0,
+      "loot_table": "loot_rabbit",
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "gl_blueberry",
+          "berry"
+        ],
+        "difficulty": 4,
+        "role": "mount",
+        "requires_stun": true
+      },
+      "night_only": false,
+      "size": 1.1
+    },
+    "gl_moose": {
+      "name_key": "creature.gl_moose",
+      "behavior": "neutral",
+      "hp": 75,
+      "speed": 3.4,
+      "damage": 10,
+      "loot_table": "loot_rabbit",
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "gl_corn",
+          "gl_taming_kibble"
+        ],
+        "difficulty": 6,
+        "role": "mount",
+        "requires_stun": true
+      },
+      "night_only": false,
+      "size": 1.6
+    },
+    "gl_owl": {
+      "name_key": "creature.gl_owl",
+      "behavior": "passive",
+      "hp": 18,
+      "speed": 5.0,
+      "damage": 0,
+      "loot_table": "loot_rabbit",
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "gl_pet_biscuit"
+        ],
+        "difficulty": 4,
+        "role": "companion",
+        "requires_stun": true
+      },
+      "night_only": false,
+      "size": 0.55
+    },
+    "gl_scorpion": {
+      "name_key": "creature.gl_scorpion",
+      "behavior": "hostile",
+      "hp": 52,
+      "speed": 3.6,
+      "damage": 12,
+      "loot_table": "loot_rabbit",
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "gl_taming_kibble"
+        ],
+        "difficulty": 7,
+        "role": "companion",
+        "requires_stun": true
+      },
+      "night_only": false,
+      "size": 0.9
+    },
+    "gl_crystal_golem": {
+      "name_key": "creature.gl_crystal_golem",
+      "behavior": "hostile",
+      "hp": 180,
+      "speed": 2.0,
+      "damage": 18,
+      "loot_table": "loot_rabbit",
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "gl_taming_kibble"
+        ],
+        "difficulty": 10,
+        "role": "companion",
+        "requires_stun": true
+      },
+      "night_only": false,
+      "size": 1.8
+    },
+    "gl_forest_boar": {
+      "name_key": "creature.gl_forest_boar",
+      "behavior": "neutral",
+      "hp": 46,
+      "speed": 3.5,
+      "damage": 8,
+      "loot_table": "loot_rabbit",
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "gl_corn",
+          "berry"
+        ],
+        "difficulty": 4,
+        "role": "farm",
+        "requires_stun": true
+      },
+      "night_only": false,
+      "size": 1.0
+    },
+    "gl_goat": {
+      "name_key": "creature.gl_goat",
+      "behavior": "passive",
+      "hp": 32,
+      "speed": 3.0,
+      "damage": 0,
+      "loot_table": "loot_rabbit",
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "gl_herb",
+          "gl_strawberry"
+        ],
+        "difficulty": 3,
+        "role": "farm",
+        "requires_stun": false
+      },
+      "night_only": false,
+      "size": 0.85
+    },
+    "gl_swan": {
+      "name_key": "creature.gl_swan",
+      "behavior": "passive",
+      "hp": 20,
+      "speed": 3.8,
+      "damage": 0,
+      "loot_table": "loot_rabbit",
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "gl_herb"
+        ],
+        "difficulty": 3,
+        "role": "companion",
+        "requires_stun": false
+      },
+      "night_only": false,
+      "size": 0.7
+    }
+  },
+  "resource_nodes": {
+    "gl_blueberry_bush": {
+      "name_key": "node.gl_blueberry_bush",
+      "loot_table": "loot_berry_bush",
+      "hits": 3,
+      "respawn_seconds": 150,
+      "tool": "axe",
+      "tool_tier": 0
+    },
+    "gl_honey_hive": {
+      "name_key": "node.gl_honey_hive",
+      "loot_table": "loot_berry_bush",
+      "hits": 4,
+      "respawn_seconds": 240,
+      "tool": "axe",
+      "tool_tier": 0
+    },
+    "gl_cotton_patch": {
+      "name_key": "node.gl_cotton_patch",
+      "loot_table": "loot_wheat_patch",
+      "hits": 2,
+      "respawn_seconds": 180,
+      "tool": "sickle",
+      "tool_tier": 0
+    },
+    "gl_copper_cluster": {
+      "name_key": "node.gl_copper_cluster",
+      "loot_table": "loot_iron_vein",
+      "hits": 5,
+      "respawn_seconds": 180,
+      "tool": "pickaxe",
+      "tool_tier": 0
+    },
+    "gl_silver_cluster": {
+      "name_key": "node.gl_silver_cluster",
+      "loot_table": "loot_iron_vein",
+      "hits": 7,
+      "respawn_seconds": 300,
+      "tool": "pickaxe",
+      "tool_tier": 1
+    },
+    "gl_obsidian_cluster": {
+      "name_key": "node.gl_obsidian_cluster",
+      "loot_table": "loot_crystal_node",
+      "hits": 8,
+      "respawn_seconds": 360,
+      "tool": "pickaxe",
+      "tool_tier": 1
+    },
+    "gl_herb_patch": {
+      "name_key": "node.gl_herb_patch",
+      "loot_table": "loot_mushroom_patch",
+      "hits": 2,
+      "respawn_seconds": 120,
+      "tool": "sickle",
+      "tool_tier": 0
+    },
+    "gl_ancient_tree": {
+      "name_key": "node.gl_ancient_tree",
+      "loot_table": "loot_oak_tree",
+      "hits": 9,
+      "respawn_seconds": 480,
+      "tool": "axe",
+      "tool_tier": 0
+    }
+  },
+  "buildings": {
+    "gl_cooking_pot": {
+      "name_key": "building.gl_cooking_pot",
+      "cost": {
+        "stone": 12,
+        "iron_ingot": 2,
+        "gl_copper_ingot": 1
+      },
+      "category": "utility",
+      "size": 1.2,
+      "station": "cooking_pot"
+    },
+    "gl_greenhouse": {
+      "name_key": "building.gl_greenhouse",
+      "cost": {
+        "plank": 30,
+        "sand": 12,
+        "rope": 8
+      },
+      "category": "farm",
+      "size": 4.0,
+      "crop_plots": 8
+    },
+    "gl_animal_trough": {
+      "name_key": "building.gl_animal_trough",
+      "cost": {
+        "plank": 8,
+        "stone": 4
+      },
+      "category": "farm",
+      "size": 1.0
+    },
+    "gl_pet_house": {
+      "name_key": "building.gl_pet_house",
+      "cost": {
+        "plank": 12,
+        "fiber": 6
+      },
+      "category": "utility",
+      "size": 2.0
+    },
+    "gl_trophy_stand": {
+      "name_key": "building.gl_trophy_stand",
+      "cost": {
+        "plank": 8,
+        "gl_cloth": 2
+      },
+      "category": "decoration",
+      "size": 1.0
+    }
+  }
+}

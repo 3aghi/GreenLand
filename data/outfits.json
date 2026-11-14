@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "note": "Procedural outfit recipes for CharacterBuilder. Colours were sampled by eye from the owner's concept boards (assets/skins/concepts). gender-specific keys under 'female'/'male' override the shared keys.",
+  "outfits": {
+    "starter": {
+      "name_en": "Survivor",
+      "suit": "#8A6A45",
+      "trim": "#5E4630",
+      "boots": "#5B4631",
+      "gloves": "",
+      "glow": "",
+      "material": "cloth",
+      "sleeves": "none",
+      "legs": "loincloth",
+      "torso": "crop",
+      "parts": [
+        "wrist_wraps"
+      ],
+      "female": {
+        "torso": "suit",
+        "legs": "long",
+        "sleeves": "short",
+        "suit": "#4E7B5C",
+        "trim": "#8A6238",
+        "boots": "#4A3626"
+      },
+      "male": {
+        "torso": "suit",
+        "legs": "long",
+        "sleeves": "short",
+        "suit": "#7A6A48",
+        "trim": "#5E4630",
+        "boots": "#4A3626"
+      }
+    },
+    "royalty": {
+      "name_en": "Royalty",
+      "suit": "#6A1E2C",
+      "trim": "#D9B65B",
+      "boots": "#2B1A16",
+      "gloves": "",
+      "glow": "",
+      "material": "velvet",
+      "sleeves": "long",
+      "legs": "long",
+      "torso": "coat",
+      "parts": [
+        "crown",
+        "cape",
+        "belt",
+        "gold_trim"
+      ],
+      "female": {
+        "legs": "gown",
+        "torso": "bodice",
+        "parts": [
+          "tiara",
+          "veil",
+          "gold_trim",
+          "train"
+        ]
+      },
+      "male": {
+        "legs": "coat_tails",
+        "parts": [
+          "crown",
+          "cape",
+          "belt",
+          "gold_trim",
+          "shoulder_pads"
+        ]
+      }
+    },
+    "celestial_guard": {
+      "name_en": "Celestial Guard",
+      "suit": "#C9D5E6",
+      "trim": "#5FA8E6",
+      "boots": "#E8EEF6",
+      "gloves": "#E8EEF6",
+      "glow": "#7FD8FF",
+      "material": "pearl",
+      "sleeves": "long",
+      "legs": "long",
+      "torso": "suit",
+      "parts": [
+        "shoulder_pads",
+        "chest_plate",
+        "glow_lines",
+        "belt",
+        "halo"
+      ]
+    },
+    "elite_ops": {
+      "name_en": "Elite Ops",
+      "suit": "#1D2128",
+      "trim": "#4A5360",
+      "boots": "#101216",
+      "gloves": "#15181D",
+      "glow": "",
+      "material": "tactical",
+      "sleeves": "long",
+      "legs": "long",
+      "torso": "suit",
+      "parts": [
+        "chest_plate",
+        "shoulder_pads",
+        "belt",
+        "pouches",
+        "knee_pads"
+      ]
+    },
+    "cyber_chrome": {
+      "name_en": "Cyber Chrome",
+      "suit": "#2C3744",
+      "trim": "#9AA7B5",
+      "boots": "#202833",
+      "gloves": "#9AA7B5",
+      "glow": "#3FE6F5",
+      "material": "chrome",
+      "sleeves": "long",
+      "legs": "long",
+      "torso": "suit",
+      "parts": [
+        "glow_lines",
+        "shoulder_pads",
+        "backpack",
+        "visor"
+      ]
+    },
+    "desert_explorer": {
+      "name_en": "Desert Explorer",
+      "suit": "#A88B64",
+      "trim": "#6B5238",
+      "boots": "#4D3B29",
+      "gloves": "#6B5238",
+      "glow": "",
+      "material": "leather",
+      "sleeves": "long",
+      "legs": "long",
+      "torso": "suit",
+      "parts": [
+        "scarf",
+        "belt",
+        "pouches",
+        "shoulder_pads",
+        "goggles"
+      ],
+      "female": {
+        "parts": [
+          "mask",
+          "belt",
+          "pouches",
+          "shoulder_pads"
+        ]
+      }
+    },
+    "urban_tech": {
+      "name_en": "Urban Tech",
+      "suit": "#23252C",
+      "trim": "#8A8F9C",
+      "boots": "#14151A",
+      "gloves": "#14151A",
+      "glow": "",
+      "material": "cloth",
+      "sleeves": "long",
+      "legs": "long",
+      "torso": "suit",
+      "parts": [
+        "hoodie_hood",
+        "bag_strap"
+      ]
+    },
+    "nightlife": {
+      "name_en": "Nightlife",
+      "suit": "#3F1F58",
+      "trim": "#C96BD6",
+      "boots": "#2A1438",
+      "gloves": "#3F1F58",
+      "glow": "#D68BFF",
+      "material": "latex",
+      "sleeves": "long",
+      "legs": "long",
+      "torso": "suit",
+      "parts": [
+        "glow_lines",
+        "belt"
+      ]
+    },
+    "wilderness_hunter": {
+      "name_en": "Wilderness Hunter",
+      "suit": "#4F5E3C",
+      "trim": "#6B4A2B",
+      "boots": "#3A2B1D",
+      "gloves": "#3A2B1D",
+      "glow": "",
+      "material": "cloth",
+      "sleeves": "long",
+      "legs": "long",
+      "torso": "suit",
+      "parts": [
+        "quiver",
+        "belt",
+        "pouches",
+        "ghillie"
+      ]
+    },
+    "sports_tech": {
+      "name_en": "Sports Tech",
+      "suit": "#5A6067",
+      "trim": "#8AF03C",
+      "boots": "#8AF03C",
+      "gloves": "#8AF03C",
+      "glow": "",
+      "material": "lycra",
+      "sleeves": "long",
+      "legs": "long",
+      "torso": "suit",
+      "parts": [
+        "racing_stripes"
+      ]
+    }
+  },
+  "look_options": {
+    "hair_styles": [
+      "short",
+      "long",
+      "bun",
+      "ponytail",
+      "bob"
+    ],
+    "hair_colors": [
+      "#2B1B12",
+      "#5B3A22",
+      "#A8743A",
+      "#E6C46A",
+      "#C9CED6",
+      "#E8EEFF",
+      "#7A5CFF",
+      "#FF7FB5",
+      "#3CC8B4",
+      "#D63A3A"
+    ],
+    "skin_tones": [
+      "#F5D5C0",
+      "#EBC09A",
+      "#D9A074",
+      "#B97A52",
+      "#8A5638",
+      "#5E3A28"
+    ],
+    "eye_colors": [
+      "#5A3A24",
+      "#3A7FD0",
+      "#3FBF7A",
+      "#9A5CE0",
+      "#E0A93A",
+      "#E05A8A",
+      "#7FE0F0",
+      "#C0C6D0"
+    ],
+    "ears": [
+      "human",
+      "elf",
+      "bunny"
+    ],
+    "defaults": {
+      "female": {
+        "hair_style": 3,
+        "hair_color": 2,
+        "skin": 1,
+        "eyes": 0,
+        "ears": 0
+      },
+      "male": {
+        "hair_style": 0,
+        "hair_color": 1,
+        "skin": 1,
+        "eyes": 1,
+        "ears": 0
+      }
+    }
+  }
+}

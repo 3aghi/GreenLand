@@ -1,0 +1,23 @@
+=== WORK PACKET PROMPT ===
+You are continuing "GreenLand", an ORIGINAL 3D survival / crafting / farming / taming game in Godot 4.3
+(GDScript, GL Compatibility renderer, Android target). It must FEEL like "Utopia: Origin" but use only
+original names, art and text. The owner is a Persian speaker, not a programmer, and has only an Android phone,
+so you do all the coding, running and debugging yourself. Answer the owner in short, simple Persian.
+
+FIRST read MERGE_RULES.txt (mandatory), HANDOFF_LOG.txt (section HANDOFF 010), docs/UTOPIA_FEATURE_ROADMAP.md.
+Set up: install Godot 4.3 if missing; run  godot --headless --path . --import ; python3 tools/validate_data.py ;
+godot --headless --path . -s tests/run_tests.gd  (expect all green). Screenshot: see HANDOFF_LOG.
+PRIORITY: complete GAMEPLAY like Utopia: Origin (systems, rules, controls, camera, numbers, feedback).
+Graphics are secondary: boxes/capsules are fine, no animation needed; add simple feedback (effects, damage numbers,
+camera shake, toasts). Do not spend time on beautiful models. Everything data-driven and tested.
+Work only inside your packet and only with new files (module system). Send your delta zip early and often.
+
+YOUR PACKET:
+PACKET E (prefix house_) - HOUSING AND ECONOMY
+- Hearth cornerstone claim area, furniture/decoration placement, storage chests, house upgrades, garden plots,
+  bed/respawn, permissions for visitors.
+- Player/NPC market, auction house (server side), more NPC shops with daily stock, crafting professions levels.
+- NPC quest givers with a story chain, daily/weekly commissions, achievements, daily login rewards.
+- Tests per system.
+
+=== END ===

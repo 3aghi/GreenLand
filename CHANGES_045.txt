@@ -1,0 +1,11 @@
+GreenLand v045 — Full Utopia gap batch
+
+Magic draw: lightning, heal, wall, short fly + UI (Skills → Draw Magic)
+Modular build: floor/wall/door/roof/stairs
+Tame: collar/snare capture after feed ready
+Livestock produce + collect_produce
+Raft on water
+Fur coat warmth
+Treasure map dig
+Boss altars + bosses
+Tutorial tip toasts

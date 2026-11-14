@@ -1,0 +1,119 @@
+PROMPT FOR THE NEXT AI SESSION
+==============================
+
+Copy everything between the lines below into a new chat, and attach the newest GreenLand_handoff_NNN.zip.
+(The newest prompt is always inside the zip as PROMPT.txt. Each AI session updates it before making the zip.)
+
+-----------------------------------------------------------------------
+You are continuing "Green Land", an original mobile survival and building game made in Godot 4.3–4.7 (GDScript). It must run on Android phones, offline, over Wi-Fi/hotspot, and later online. The game is inspired by the genre of Utopia: Origin, but it must not copy that game's names, models, textures, sounds or code. Mechanics and ideas only.
+
+The attached zip is the whole project. The user will test an APK on their phone. The user does not read code, so only report what they need to know.
+
+STEP 1 - Read before you write any code, in this order:
+ a. HANDOFF_LOG.txt. Read the LAST TWO entries. Follow their NEXT STEPS unless the user asks otherwise.
+ b. docs/01_ARCHITECTURE.md, docs/03_NETWORKING.md, docs/DECISIONS.md.
+ c. data/README.md if you will touch any data.
+ d. The header block at the top of each .gd file you will touch (STATUS, PHASE, DEPENDS, SPEC, API). The header is the contract for that file.
+ e. Run: python tools/progress.py --next 8   (lists the next files whose dependencies are ready)
+
+STEP 2 - Rules that must not be broken
+ - GDScript 4.3, TABS for indentation, class_name on every script, typed variables where practical.
+ - Nothing in src/sim/ may use Node, scenes, UI signals, sockets, or files outside user://.
+ - Clients never apply gameplay rules. They send commands (Ids.CMD_*) and read GameClient.mirror.
+ - A new command: normally add the constant to src/core/ids.gd, register a handler in a SimSystem, and validate on the server (reach, cost, ownership). For packet/module systems, follow MERGE_RULES.txt: namespaced commands may use the packet prefix (for example petui_*) and must be documented in docs/03_NETWORKING.md and docs/DECISIONS.md.
+ - A new event that changes state: add the constant to ids.gd, handle it in GameClient._apply_event, and document it in docs/03_NETWORKING.md.
+ - Numbers and content go in data/*.json. Player text goes in data/localization/en.json AND fa.json.
+ - Do not change a public contract (API, event, command, data field, file format) without adding an entry to docs/DECISIONS.md.
+ - Original content only. No Utopia: Origin names, models, textures, sounds, UI art or code.
+
+STEP 3 - Work
+ - Do about 8 files in one session, in the order given by NEXT STEPS, unless the user asks for something else.
+ - When a file is complete, change its header to "# STATUS: DONE" and remove the "TODO(AI)" lines. If it is unfinished, use "# STATUS: PARTIAL" and write what is missing in the log.
+ - Add a test in tests/cases/test_<name>.gd for each system you add. Copy tests/cases/test_core_roundtrip.gd as the template.
+ - Run: python tools/check_all.py. It must pass. Fix every ERROR it reports.
+ - If you can run Godot (godot --headless --editor --path . --import, then godot --headless --path . -s res://tests/run_tests.gd), do it and record the result. If you cannot, say so plainly in the log.
+
+STEP 4 - Handover (mandatory, the last thing you do)
+ 1. Append ONE new entry at the very bottom of HANDOFF_LOG.txt, using the template at the top of that file. Never edit earlier entries. Be honest in KNOWN PROBLEMS: list what you did not run or are unsure about.
+ 2. UPDATE THIS FILE (PROMPT.txt in the project root) for the next AI: change the line "CURRENT STATE (handoff NNN)" to the number of the zip you are about to create, and rewrite the CURRENT STATE section so it is true after your work. Keep everything else in this prompt, including this rule. The zip MUST contain the updated PROMPT.txt: tools/make_zip.py refuses to build if PROMPT.txt is missing or its number is wrong.
+ 3. Run: python tools/make_zip.py   (creates dist/GreenLand_handoff_NNN.zip, which contains PROMPT.txt; a copy is also saved as dist/PROMPT_for_next_AI_NNN.txt)
+ 4. Give the user the new zip and a short message in Persian with three points: what is finished, what is partial, and what the next AI should do first. Also tell the user that the next prompt is inside the zip as PROMPT.txt.
+
+CURRENT STATE (handoff 021)
+ - This archive continues the complete GreenLand Godot project from handoff 020; preserve all previous survival, crafting, farming, fishing, pet care, Ember Drake and Glacial Wyrm systems.
+ - Current merged data totals: 200 items, 104 recipes, 37 resource nodes, 31 creatures, 28 buildings, 7 biomes, 15 crops and 6 abilities. English/Persian localization contains 637 keys per language.
+ - Handoff 020 provides contextual hand gathering, short pickup animation and semantic 2D vector icon families. Handoff 021 adds an item pictogram to the in-game gained-item toast.
+ - Handoff 021 adds host-authoritative treasure decode/dig (`gl_treasure_decode`, `gl_treasure_search`), ornamental fish and bait, aquarium construction/stock/collect, and three-minute companion expeditions (`gl_expedition_start`, `gl_expedition_claim`). Read D033 and docs/03_NETWORKING.md before changing these contracts.
+ - Farm animal production extends the existing PetManagementSystem: chicken eggs, cow milk, pig truffles and rabbit fur; rabbit is now a tameable farm pet. Do not create a second pet-care/product system.
+ - Visual pass remains deliberately lightweight and procedural: survivor anatomy/clothing details, creature silhouettes, improved trees/rocks/plants, slightly denser terrain and cast shadows. This is still placeholder low-poly art, not final models or textures.
+ - `python tools/check_all.py` passes with 0 indentation changes, 0 GDScript lint errors and 0 data errors. One pre-existing Persian literal warning remains in `src/ui/world_map_ui.gd`.
+ - CRITICAL: no Godot executable was available in handoff 021. Godot import/compile, `tests/run_tests.gd`, screenshot rendering, Android export and phone tests were NOT run. Static checks are not proof of engine validity.
+ - FIRST task: run Godot 4.7.2 (or Godot 4.3–4.7+) import and the full test suite. Fix parser/type/runtime failures before adding more features. Specifically verify treasure marker coordinates, aquarium structure/fish refresh, expedition hide/return, and the new world-activity test.
+ - Then test the game on a low-end Android phone. Terrain mesh density is now 1.28m over 32m chunks; profile frame time/memory and revert to 1.6m if performance regresses.
+ - Next gameplay priorities: animal coop/stable/feed trough and manure/compost; longer expedition routes and treasure clue triangulation; mount stamina/jump/swim/flight and mounted combat; additional bosses/dungeons; only after gameplay is stable, replace procedural stand-ins with original rigged models, textures and animations.
+ - Do not claim APK readiness, final graphics, or a completed Utopia-equivalent game. The project remains an original low-poly survival game under active development.
+-----------------------------------------------------------------------
+
+
+## HANDOFF 007 - NEWEST NOTE (READ FIRST)
+A real Godot 4.7.2 (the user's version, phone) WAS installed and used in handoff 007: it can be downloaded in the workspace with
+  curl -sSL -o g.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip   (GitHub is reachable; try it first, do not assume no Godot).
+Verified in 007: `godot --headless --path . --import` has 0 errors; `godot --headless --path . -s res://tests/run_tests.gd` = 194 passed, 0 failed; the main scene starts a new game headless and under xvfb-run (`--rendering-driver opengl3`) and a screenshot showed terrain, trees, avatar and HUD.
+Fixed in 007: Variant-inference warnings-as-errors (interest_manager), class name VirtualJoystick clashed with a native Godot 4.7 class (renamed TouchJoystick), OS.set_keep_screen_on (removed in 4.x -> DisplayServer.screen_set_keep_on), a `:=` on a member var in chat_ui, terrain triangles had counter-clockwise winding so the ground was invisible from above (Godot front face is clockwise).
+Gotchas: in `-s` scripts autoloads (Game, EventBus) are NOT visible at compile time; scenes started normally do see them. Scripts that must be testable in run_tests.gd should use get_node_or_null("/root/Game"). Godot 4.7 may add new native class names: avoid generic class_name values.
+Still unverified: touch input on a phone, gathering/crafting/building by hand, LAN on two devices, dedicated server, Android export/APK.
+
+## HANDOFF 006 - NOTE
+The user ran the game in Godot and got: Parser Error "Cannot infer the type of 'affix' variable because the value doesn't have a set type" (enchant_system.gd). Fixed it and 5 similar `var x := dict.get(...)` / `:= CONST_ARRAY[i]` cases. tools/lint_gd.py now flags these two patterns. In Godot 4, `:=` fails when the right side is Variant (Dictionary.get, untyped Array/Dictionary indexing): always write `var x: Type = ...` or wrap in str()/int()/float()/`as Type`. Expect more parser errors of this family; ask the user to paste each one and fix the whole family, not just the one line.
+
+## HANDOFF 005 - IMPORTANT CURRENT TASKS
+1. First run Godot Editor import on this project. The previous user screenshots showed startup errors for the custom theme's NotoSansArabicUI TTF reference and a BuildingRules snap expression. The project-wide custom Theme reference has now been removed; UIThemeBuilder uses FontFile.load_dynamic_font() with fallback, and BuildingRules uses roundf() for quarter-turn snapping. Confirm in Godot 4.3–4.7+ / 4.7.2 and fix any remaining errors.
+2. Main menu now offers Male/Female selection. Choice is stored in user settings and transmitted in HELLO as gender/outfit; Simulation persists those fields in player snapshots and WorldView renders them. Keep this compatible with existing clients (defaults to male/starter).
+3. Five owner-provided character concept sheets are in assets/skins/concepts/. assets/skins/catalog.json lists ten outfits and proposed crafting requirements. These sheets are concept references only, not finished character models/textures. Current game uses procedural placeholder avatars and palette outfits.
+4. Current menu intentionally keeps non-starter outfits disabled until authoritative crafting/purchase unlocks are implemented. Do not unlock premium outfits client-side in online play. Implement server-authoritative unlock transaction, consume required materials/currency, persist wardrobe ownership, and enable only owned outfits.
+5. Run `python3 tools/check_all.py`, then `godot --headless --editor --path . --import`, then `godot --headless --path . -s res://tests/run_tests.gd`, and finally launch on Android. Report actual engine results; do not claim runtime success from static lint.
+
+
+HANDOFF 008 - NEWEST NOTE (read this first)
+-------------------------------------------
+The owner wants a REAL long-term game similar in feel to Utopia: Origin (3D survival, crafting, farming, taming, building; original content only), not a demo. Gameplay and code come before graphics.
+Read HANDOFF_LOG.txt "HANDOFF 008 (final)" for state and the ordered TODO list, docs/UI_REFERENCE.md for the HUD layout (the original screenshots are NOT supplied; everything learned from them is written there),
+data/README.md for the data rules and how to add items/creatures/nodes. The owner speaks Persian, has only an Android phone and does not read code: keep reports short and non-technical.
+Do substantial real coding each session (systems, data, client feedback, tests), keep all tests green, and update HANDOFF_LOG.txt + this prompt + the zip BEFORE the usage limit runs out.
+
+HANDOFF 009 NOTE: also read docs/UTOPIA_FEATURE_ROADMAP.md (what Utopia: Origin has vs what we have) and the HANDOFF 009 section in HANDOFF_LOG.txt. The previous session wrote many systems blind; your first task is to RUN the game and fix bugs, then continue the roadmap.
+
+[010] Read HANDOFF_LOG.txt "HANDOFF 010" first: the last batch (taming, big island, icon panels) was written
+without being able to run Godot. Import, validate, run tests, then fix compile errors before adding features.
+
+
+HANDOFF 013 ADDITIONS
+- Persistent pet care meters: hunger, happiness and stamina; care updates every 60 in-game seconds.
+- Chicken egg and cow milk production is stored per pet every five in-game minutes when care thresholds are met (20-unit per-pet cap).
+- New owner-only `petui_collect_products` command transfers stored products into player inventory. PetsUI shows care meters, stored product counts and a farm-pet Collect action.
+- Animal pens now produce wool only from woolpuff pets, not every farm-role animal.
+- Added test assertions for hunger decay, egg generation, collection and store clearing.
+- `python3 tools/check_all.py` passes. Godot import/test/runtime remains UNVERIFIED because the engine is unavailable. Read `docs/DEVELOPMENT_013.md` and decision D032.
+
+
+HANDOFF 014 UPDATE — READ `docs/DEVELOPMENT_014.md`
+- The title screen is now a touch-first character lobby with a live procedural 3D preview. Preserve the existing AppFlow signals and character settings keys.
+- The HUD minimap expands to a large centered map when tapped and collapses when tapped again.
+- First verify Godot import/runtime and Android landscape rendering; static lint alone does not prove SubViewport rendering or touch behavior.
+
+
+HANDOFF 018 UPDATE — READ `docs/DEVELOPMENT_018.md` AND `CHANGES_018.txt`
+- Added original Frost Lynx, Mossback Turtle and Cinder Hawk creatures with distinct tame-feed recipes and regional habitats.
+- Added Frost Lotus, Glimmer Mushroom, Thunderfin, Seaweed, Moss, Mossback Scale and Cinder Hawk Feather resources, nodes and food/tonic recipes.
+- Added a cold mountain-peak biome in TerrainSampler; new harvest nodes and creature meshes are procedural low-poly.
+- Improved shared RoundButton depth/pressed feedback and Button/OptionButton theme.
+- `python3 tools/check_all.py` passes; one existing Persian hardcoded-string warning remains. Godot engine import/runtime tests and Android visual tests were not run because Godot is unavailable.
+- Next: install/use Godot and run import + test suite; fix parser/runtime issues first. Then complete full-screen backpack/pet UI layout, pet stable/expeditions, mount stamina/flying/swimming and more dungeons/bosses.
+
+
+HANDOFF 019 UPDATE — READ `docs/DEVELOPMENT_019.md` AND `CHANGES_019.txt`
+- Added the second original dragon mount, Glacial Wyrm, with a bespoke low-poly model, Frost Highlands habitat and 10-feed capture progression.
+- Ember Drake's feed now uses Dragon Grass + Ember Fish + rare Uncommon Meat Feed. The rare meat feed drops from dangerous creatures.
+- Glacial Wyrm Feed uses Frost Lotus + Deep Fish + Uncommon Meat Feed.
+- `python3 tools/check_all.py` passes with zero data errors and zero GDScript lint errors; one pre-existing Persian hardcoded-string warning remains. Godot runtime/Android tests remain outstanding.
+- Next: run Godot import/tests, inspect UI on landscape Android, then continue full inventory/pet UI redesign, stable/expeditions, mount flight/stamina and more bosses/dungeons.

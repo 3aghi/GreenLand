@@ -1,0 +1,40 @@
+{
+  "items": {
+    "petui_snare": {
+      "name_key": "item.petui_snare",
+      "category": "tool",
+      "rarity": "uncommon",
+      "stack": 10,
+      "weight": 0.6,
+      "icon": "items/petui_snare"
+    },
+    "petui_collar": {
+      "name_key": "item.petui_collar",
+      "category": "tool",
+      "rarity": "uncommon",
+      "stack": 10,
+      "weight": 0.4,
+      "icon": "items/petui_collar"
+    }
+  },
+  "recipes": {
+    "petui_snare": {
+      "station": "workbench",
+      "inputs": {"rope": 3, "fiber": 4, "plank": 2},
+      "outputs": {"petui_snare": 1},
+      "seconds": 6.0,
+      "skill": "crafting",
+      "min_level": 2,
+      "xp": 18
+    },
+    "petui_collar": {
+      "station": "workbench",
+      "inputs": {"iron_ingot": 1, "leather": 2, "rope": 1},
+      "outputs": {"petui_collar": 1},
+      "seconds": 7.0,
+      "skill": "crafting",
+      "min_level": 3,
+      "xp": 22
+    }
+  }
+}

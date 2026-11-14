@@ -1,0 +1,89 @@
+# STATUS: DONE
+# PHASE: 7
+# DEPENDS: equipment_system.gd, data/progression.json ("pvp")
+# SPEC: Peace/Chaos like Utopia: Origin. Safe zones around beacons/portal shops:
+#   - Target in safe zone cannot be damaged (name shows white / safe).
+#   - Attacker in safe zone MAY still hit a chaos player outside the zone.
+#   Both must have pvp enabled unless rules below. Death via SurvivalSystem.
+class_name PvpSystem
+extends SimSystem
+
+func setup(sim: Simulation) -> void:
+	sim.register_command(Ids.CMD_SET_PVP, _cmd_set)
+	sim.register_command(Ids.CMD_ATTACK_PLAYER, _cmd_attack)
+
+## Portal / shop safe radius (Utopia Origin style sanctuary).
+static func safe_radius(sim: Simulation) -> float:
+	return float(sim.data.get_def("progression", "pvp").get("safe_zone_radius", 18.0))
+
+static func is_in_safe_zone(sim: Simulation, pos: Vector3) -> bool:
+	var r := safe_radius(sim)
+	for sid in sim.world.structures:
+		var st: Dictionary = sim.world.structures[sid]
+		var bid := str(st.get("building_id", ""))
+		var def := sim.data.get_def("buildings", bid)
+		if not (bool(def.get("beacon", false)) or bool(def.get("safe_zone", false)) or bid in ["beacon", "portal_shop", "hearth_cornerstone"]):
+			continue
+		var spos: Vector3 = st.get("pos", Vector3.ZERO)
+		if Vector2(pos.x - spos.x, pos.z - spos.z).length() <= r:
+			return true
+	# NPC shop flags
+	var npcs: Dictionary = sim.world.flags.get("npcs", {})
+	for nid in npcs:
+		var n: Dictionary = npcs[nid]
+		if not bool(n.get("safe_zone", true)):
+			continue
+		var npos: Vector3 = n.get("pos", Vector3.ZERO)
+		if Vector2(pos.x - npos.x, pos.z - npos.z).length() <= r * 0.7:
+			return true
+	return false
+
+func _cmd_set(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var cfg := sim.data.get_def("progression", "pvp")
+	var player: Dictionary = sim.world.players[pid]
+	var enabled := bool(cmd.get("enabled", false))
+	if enabled and int(player.get("level", 1)) < int(cfg.get("min_level", 10)): return Simulation.fail("pvp_locked")
+	if not enabled and sim.world.tick < int(player.get("pvp_lock_tick", 0)): return Simulation.fail("pvp_cooldown")
+	player["pvp"] = enabled
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"pvp": enabled}, "to": pid})
+	return Simulation.ok()
+
+func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var target_id := str(cmd.get("target_player", ""))
+	if target_id == pid or not sim.world.players.has(target_id): return Simulation.fail("no_such_player")
+	var cfg := sim.data.get_def("progression", "pvp")
+	var player: Dictionary = sim.world.players[pid]
+	var target: Dictionary = sim.world.players[target_id]
+	if not bool(player.get("pvp", false)): return Simulation.fail("peace")
+	# Target must be chaos OR attacker is hitting from sanctuary into chaos (Utopia-style)
+	if not bool(target.get("pvp", false)): return Simulation.fail("peace")
+	if not str(player.get("dungeon", "")).is_empty() or not str(target.get("dungeon", "")).is_empty(): return Simulation.fail("in_dungeon")
+	if float(target.get("hp", 0.0)) <= 0.0: return Simulation.fail("already_dead")
+	var stats := EquipmentSystem.stats_of(sim, pid)
+	var pos: Vector3 = player.get("pos", Vector3.ZERO)
+	var tpos: Vector3 = target.get("pos", Vector3.ZERO)
+	# Safe zone: cannot kill someone standing at portal/shop
+	if is_in_safe_zone(sim, tpos):
+		return Simulation.fail("safe_zone")
+	if Vector2(pos.x - tpos.x, pos.z - tpos.z).length() > float(stats.reach) + 0.8: return Simulation.fail("too_far")
+	if sim.world.tick < int(player.get("attack_next_tick", 0)): return Simulation.fail("cooldown")
+	player["attack_next_tick"] = sim.world.tick + maxi(1, int(float(stats.speed) * Simulation.TICK_RATE))
+	var lock := sim.world.tick + int(float(cfg.get("toggle_cooldown_s", 120.0)) * Simulation.TICK_RATE)
+	player["pvp_lock_tick"] = lock
+	target["pvp_lock_tick"] = lock
+	var target_stats := EquipmentSystem.stats_of(sim, target_id)
+	var crit := ProgressionSystem.crit_roll(sim, player)
+	var raw := float(stats.damage) * ProgressionSystem.damage_bonus(sim, player) * float(cfg.get("damage_mult", 0.6))
+	if StatusEffectSystem.has(player, "strength"): raw *= Rules.STRENGTH_MULT
+	if crit: raw *= float(sim.data.get_def("progression", "combat").get("crit_multiplier", 1.75))
+	var damage := roundf(maxf(1.0, raw - float(target_stats.armor) * 0.5))
+	ProgressionSystem.wear(sim, pid, "weapon")
+	target["hp"] = maxf(0.0, float(target.get("hp", 1.0)) - damage)
+	sim.emit_event({"type": Ids.EVT_PLAYER_HURT, "player": target_id, "damage": damage, "cause": pid})
+	sim.emit_event({"type": Ids.EVT_VITALS, "player": target_id, "hp": target["hp"], "food": target["food"], "water": target["water"], "to": target_id})
+	if float(target["hp"]) <= 0.0:
+		var kills: Dictionary = player.get("kills", {})
+		kills["player"] = int(kills.get("player", 0)) + 1
+		player["kills"] = kills
+		player["xp"] = int(player.get("xp", 0)) + int(cfg.get("kill_xp", 25))
+	return Simulation.ok()

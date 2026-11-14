@@ -1,0 +1,13 @@
+GREENLAND 020 — WORLD GATHER HAND PROMPT + ITEM ICON PASS
+
+- Resource gathering now uses the contextual hand button instead of changing the combat button into a pickaxe.
+- The hand button becomes highlighted when a gatherable plant, tree, rock, ore node or other resource is in reach.
+- Gathering sends the existing authoritative gather command and plays a short original reach-and-pick animation.
+- Combat remains on the sword button; drinking keeps a water/drop context icon; feeding and structure interaction use the hand.
+- Added distinct original vector silhouettes for inventory icons: leaves/herbs, mushrooms, fish, ore, stone, wood, crystals, shells, feathers, eggs, bottles, grains and dragon-related items.
+- All existing 149 item definitions now resolve to a semantic 2D icon family rather than a generic material gem wherever the item ID identifies its type.
+- Existing 3D world resource models remain separate and are not replaced by the 2D inventory pictograms.
+- No save schema or network protocol changes.
+
+VALIDATION
+- Static JSON and GDScript checks run after edits. Godot runtime and touch-device layout still require an actual Godot 4.3+ run.

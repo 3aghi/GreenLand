@@ -1,0 +1,119 @@
+# STATUS: DONE
+# PHASE: 1
+# DEPENDS: sim/inventory_ops.gd, sim/simulation.gd, sim/terrain_sampler.gd
+# SPEC: Authoritative item use, drop and hotbar assignment with private inventory updates.
+# API: func setup(sim: Simulation) -> void
+class_name InventorySystem
+extends SimSystem
+
+func setup(sim: Simulation) -> void:
+	sim.register_command(Ids.CMD_USE_ITEM, _cmd_use_item)
+	sim.register_command(Ids.CMD_DRINK_WATER, _cmd_drink_water)
+	sim.register_command(Ids.CMD_DROP_ITEM, _cmd_drop_item)
+	sim.register_command(Ids.CMD_MOVE_ITEM, _cmd_move_item)
+
+func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	var item_id := str(cmd.get("item_id", ""))
+	var def := sim.data.get_def("items", item_id)
+	if def.is_empty(): return Simulation.fail("unknown_item")
+	if InventoryOps.count(player["inv"], item_id) < 1: return Simulation.fail("missing_item")
+	if str(def.get("place_vehicle", "")) == "raft":
+		InventoryOps.remove(player["inv"], item_id, 1)
+		player["vehicle"] = "raft"
+		_emit_inventory(sim, pid, player)
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": "raft"}, "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "Boarded raft — move on water", "to": pid})
+		return Simulation.ok()
+	if str(def.get("use", "")) == "dig_treasure":
+		InventoryOps.remove(player["inv"], item_id, 1)
+		var loot_roll := sim.rng.randf()
+		var loot_id := "coin"
+		var amt := 15
+		if loot_roll > 0.85:
+			loot_id = "crystal"; amt = 2
+		elif loot_roll > 0.6:
+			loot_id = "iron_ingot"; amt = 3
+		elif loot_roll > 0.35:
+			loot_id = "gold_ore"; amt = 4
+		else:
+			amt = 20 + int(sim.rng.randf() * 30)
+		InventoryOps.add(player["inv"], loot_id, amt)
+		_emit_inventory(sim, pid, player)
+		sim.emit_event({"type": "toast", "player": pid, "text": "Treasure found!", "to": pid})
+		return Simulation.ok()
+	if str(def.get("use", "")) == "recall_home":
+		InventoryOps.remove(player["inv"], item_id, 1)
+		var dest := _recall_point(sim, player)
+		player["pos"] = dest
+		player["last_move_tick"] = sim.world.tick
+		_emit_inventory(sim, pid, player)
+		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": dest, "yaw": player.get("yaw", 0.0), "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "Returned home", "to": pid})
+		return Simulation.ok()
+	var food := float(def.get("food", 0.0))
+	var water := float(def.get("water", 0.0))
+	var heal := float(def.get("heal", 0.0))
+	if food <= 0.0 and water <= 0.0 and heal <= 0.0: return Simulation.fail("not_usable")
+	InventoryOps.remove(player["inv"], item_id, 1)
+	player["food"] = clampf(float(player.get("food", 0.0)) + food, 0.0, 100.0)
+	player["water"] = clampf(float(player.get("water", 0.0)) + water, 0.0, 100.0)
+	player["hp"] = clampf(float(player.get("hp", 0.0)) + heal, 0.0, float(player.get("max_hp", Rules.PLAYER_MAX_HP)))
+	var effects: Dictionary = def.get("effects", {})
+	for effect_id in effects: StatusEffectSystem.apply(sim, pid, str(effect_id), float(effects[effect_id]))
+	_emit_inventory(sim, pid, player)
+	sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": player["hp"], "food": player["food"], "water": player["water"], "to": pid})
+	return Simulation.ok()
+
+func _cmd_drop_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	var item_id := str(cmd.get("item_id", ""))
+	var amount := int(cmd.get("amount", 1))
+	if not sim.data.has_def("items", item_id): return Simulation.fail("unknown_item")
+	if amount < 1 or amount > 99: return Simulation.fail("bad_amount")
+	if not InventoryOps.remove(player["inv"], item_id, amount): return Simulation.fail("missing_item")
+	_emit_inventory(sim, pid, player)
+	return Simulation.ok()
+
+func _cmd_move_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	var item_id := str(cmd.get("item_id", ""))
+	var slot := int(cmd.get("slot", -1))
+	if not item_id.is_empty() and not sim.data.has_def("items", item_id): return Simulation.fail("unknown_item")
+	if slot < 0 or slot >= 10: return Simulation.fail("bad_slot")
+	if not item_id.is_empty() and InventoryOps.count(player["inv"], item_id) < 1: return Simulation.fail("missing_item")
+	var hotbar: Array = player.get("hotbar", [])
+	while hotbar.size() < 10: hotbar.append("")
+	hotbar[slot] = item_id
+	player["hotbar"] = hotbar
+	_emit_inventory(sim, pid, player)
+	return Simulation.ok()
+
+func _emit_inventory(sim: Simulation, pid: String, player: Dictionary) -> void:
+	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
+
+func _cmd_drink_water(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	var pos: Vector3 = player.get("pos", Vector3.ZERO)
+	var forward := Basis(Vector3.UP, float(player.get("yaw", 0.0))) * Vector3(0.0, 0.0, -1.0)
+	var probe := pos + forward * 1.5
+	if not TerrainSampler.is_water(sim.world.world_seed, probe.x, probe.z): return Simulation.fail("no_water")
+	player["water"] = clampf(float(player.get("water", 0.0)) + 25.0, 0.0, 100.0)
+	sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": player["hp"], "food": player["food"], "water": player["water"], "to": pid})
+	return Simulation.ok()
+
+
+func _recall_point(sim: Simulation, p: Dictionary) -> Vector3:
+	var bound := str(p.get("respawn_id", ""))
+	if not bound.is_empty() and sim.world.structures.has(bound):
+		var st: Dictionary = sim.world.structures[bound]
+		var pos: Vector3 = st.get("pos", Vector3.ZERO)
+		return Vector3(pos.x + 1.5, TerrainSampler.height_at(sim.world.world_seed, pos.x + 1.5, pos.z), pos.z)
+	for sid in sim.world.structures:
+		var st2: Dictionary = sim.world.structures[sid]
+		if str(st2.get("owner", "")) != str(p.get("id", "")): continue
+		var bid := str(st2.get("building_id", ""))
+		if bool(sim.data.get_def("buildings", bid).get("respawn", false)):
+			var pos2: Vector3 = st2.get("pos", Vector3.ZERO)
+			return Vector3(pos2.x + 1.5, TerrainSampler.height_at(sim.world.world_seed, pos2.x + 1.5, pos2.z), pos2.z)
+	return sim.spawn_point()

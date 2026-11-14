@@ -1,0 +1,72 @@
+{
+  "1": {
+    "id": 1,
+    "name_key": "map.1",
+    "seed_offset": 7919,
+    "portal_cost": 2,
+    "display_name": "Emerald Reach"
+  },
+  "2": {
+    "id": 2,
+    "name_key": "map.2",
+    "seed_offset": 15838,
+    "portal_cost": 2,
+    "display_name": "Coral Shore"
+  },
+  "3": {
+    "id": 3,
+    "name_key": "map.3",
+    "seed_offset": 23757,
+    "portal_cost": 3,
+    "display_name": "Pine Highlands"
+  },
+  "4": {
+    "id": 4,
+    "name_key": "map.4",
+    "seed_offset": 31676,
+    "portal_cost": 3,
+    "display_name": "Ember Isles"
+  },
+  "5": {
+    "id": 5,
+    "name_key": "map.5",
+    "seed_offset": 39595,
+    "portal_cost": 3,
+    "display_name": "Mistwood Vale"
+  },
+  "6": {
+    "id": 6,
+    "name_key": "map.6",
+    "seed_offset": 47514,
+    "portal_cost": 4,
+    "display_name": "Sunken Reefs"
+  },
+  "7": {
+    "id": 7,
+    "name_key": "map.7",
+    "seed_offset": 55433,
+    "portal_cost": 4,
+    "display_name": "Iron Ridges"
+  },
+  "8": {
+    "id": 8,
+    "name_key": "map.8",
+    "seed_offset": 63352,
+    "portal_cost": 4,
+    "display_name": "Frost Lotus Marsh"
+  },
+  "9": {
+    "id": 9,
+    "name_key": "map.9",
+    "seed_offset": 71271,
+    "portal_cost": 5,
+    "display_name": "Storm Capes"
+  },
+  "10": {
+    "id": 10,
+    "name_key": "map.10",
+    "seed_offset": 79190,
+    "portal_cost": 5,
+    "display_name": "Origin Peak"
+  }
+}

@@ -1,0 +1,16 @@
+GreenLand v035 — Female secondary motion (walk/run)
+
+CHARACTER RIG
+- Female: chest pivot with bust meshes
+- Female: hips pivot with hip mass
+- Bound into AnimationDriver parts meta
+
+ANIMATION
+- Idle: soft chest breath + slight hip sway + hair
+- Walk/Run: chest bounce on each step (stronger when running)
+- Walk/Run: hip sway opposite to leg phase
+- Hair: stronger pitch/yaw/roll sway when running
+
+TEST
+- New Female character, walk and sprint in third person
+- Should see natural chest/hip/hair motion

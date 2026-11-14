@@ -1,0 +1,30 @@
+GreenLand v024 — Art Concepts + Visual Roadmap
+
+ART CONCEPTS ADDED (high-poly reference)
+- assets/concepts/character_highpoly_v1.jpg — Main player character upgraded to high-poly quality
+- assets/concepts/scene_highpoly_v2.jpg — Full town + castle + fountain scene matching character quality
+- assets/concepts/ember_drake_concept.jpg — Ember Drake mount (fire dragon)
+- assets/concepts/glacial_wyrm_concept.jpg — Glacial Wyrm mount (ice dragon)
+- assets/concepts/frost_lynx_concept.jpg — Frost Lynx companion
+- assets/concepts/mossback_turtle_concept.jpg — Mossback Turtle companion/farm
+
+DATA
+- creatures.json: added "visual_note" and "art_priority": "high" for the four key creatures above.
+  These notes point to the concept images so future model work can match the approved look.
+
+GAMEPLAY DIRECTION (Utopia Origin feel)
+- Keep host-authoritative simulation.
+- Next priorities remain: pet hunger/happiness + stable UI, farm production cycles with clear feedback,
+  mount stamina and movement abilities, more satisfying gather/combat feedback (toasts, numbers, light shake).
+- Graphics stay secondary until gameplay systems are solid on device. Concepts are the target style
+  for when real high-poly / mid-poly meshes are authored.
+
+VALIDATION
+- Data validation expected clean after merge.
+- No Godot binary in this environment → no import/runtime/screenshot verification.
+- tools/check_all.py should be run after merging into the full tree.
+
+HANDOFF
+- Copy these concept images and the updated creatures.json into the main project.
+- Update PROMPT.txt with the new art targets.
+- Continue small verified steps: code → validate → (when Godot available) import + test.

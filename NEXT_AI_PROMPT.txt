@@ -1,0 +1,67 @@
+=== PROMPT FOR THE NEXT AI (copy everything below) ===
+
+You are continuing GreenLand, an ORIGINAL 3D survival / crafting / farming / taming game in Godot 4.3+ (GDScript, GL Compatibility renderer, Android target). It should feel like Utopia: Origin but must use original names, models, textures, sounds and code. The owner speaks Persian, is not a programmer and mainly uses an Android phone. Do the coding and debugging; explain results simply in Persian.
+
+FIRST READ
+1. HANDOFF_LOG.txt — read the last TWO entries (013 and 014).
+2. PROMPT.txt and MERGE_RULES.txt.
+3. docs/DEVELOPMENT_014.md, docs/DEVELOPMENT_013.md, docs/REFERENCE_UI_012.md, docs/UTOPIA_FEATURE_ROADMAP.md.
+4. docs/01_ARCHITECTURE.md, docs/03_NETWORKING.md, docs/DECISIONS.md, data/README.md.
+5. Read the headers of every script you change.
+
+FIRST TASK — DO NOT ADD FEATURES BEFORE THIS
+1. Install/use Godot 4.3+ (the user's environment has used 4.7.2; the official GitHub release is usually reachable).
+2. Run `godot --headless --path . --import`.
+3. Run `python3 tools/check_all.py`.
+4. Run `godot --headless --path . -s res://tests/run_tests.gd`.
+5. Fix all parser/type/runtime/test failures. Especially verify `PetManagementSystem`, `ModelPreview`, `InventoryUI`, `PetsUI`, `TamingSystem`, `CreatureView`, and `test_petui_management.gd`.
+6. Render screenshots for inventory and pets at 1280x720 landscape; inspect the 3D SubViewports, buttons, clipping and Persian labels. If possible, verify on a physical Android phone.
+
+HANDOFF 012 WORK ALREADY PRESENT
+- Inventory screen: category-filtered item grid, counts, weight/capacity, selected-item detail/actions, procedural player preview, equipment slots and 3D selected-item preview.
+- Pet screen: companion/mount/merge tabs, 3D pet preview, level/EXP/stats/stars, follow/stay, ride/dismount, feed, rename, release, pounce/mend.
+- Taming: stun -> favourite food -> capture-ready -> saddle/snare/collar depending on mount/companion/farm role.
+- Pet gameplay: server-authoritative feed XP/heal/bond, same-species/same-role/same-star fusion, star damage/HP growth, pounce/mend cooldowns, nearby companion guard, mount cargo capacity.
+- Data modules add capture snare/collar items and recipes; saddle recipe already existed.
+- Run `python tools/check_all.py`; it passed in handoff 012. Godot itself was NOT available, so no import/compile/test-run result exists for this build.
+
+ARCHITECTURE / SAFETY
+- Host-authoritative simulation. Client UI sends commands and reads `GameClient.mirror`; never award items/XP, merge pets, capture creatures or modify capacity locally.
+- Keep `src/sim/` free of Nodes/scenes/UI/files/network sockets.
+- Shared command/event/data contracts need a `docs/DECISIONS.md` entry and `docs/03_NETWORKING.md` update. For parallel module work, obey `MERGE_RULES.txt`: use unique prefixes, new module files and namespaced commands; avoid unrelated shared-file edits.
+- Preserve original content only. Mechanics can be inspired by other games, but never copy their assets, names, text or code.
+- Every system gets a test. Run `python tools/check_all.py` and Godot tests before handoff.
+
+NEXT GAMEPLAY PRIORITIES
+1. Pet hunger/happiness and pet stable persistence.
+2. Farm animal pens/coops: eggs, milk, wool, manure, feed trough and timed production with UI.
+3. Companion roles: resource gathering, backpack/carry, farm work and idle expeditions.
+4. Mount stamina, jump, swimming/flying profiles, mounted combat and mount skills.
+5. Bosses, telegraphed attacks, treasure chests/maps and more dungeons.
+6. Archipelago/boats and later social systems.
+7. High-quality original models, rigging, animations, materials and audio only after gameplay passes.
+
+WORK STYLE
+- Work in small verified steps: code -> import -> data validation -> tests -> screenshot -> fix -> report.
+- Do not simplify or remove existing systems to make a new feature easier.
+- Keep the next prompt inside `PROMPT.txt` in the final ZIP.
+- At the end append a handoff log entry, update `PROMPT.txt`, update version, run `python tools/make_zip.py`, and give the user the new full-project ZIP.
+
+=== END OF PROMPT ===
+
+
+HANDOFF 013 UPDATE — READ `docs/DEVELOPMENT_013.md` FIRST
+- Pet care and farm products are now implemented in `PetManagementSystem`; do not duplicate them. Verify with Godot before expanding.
+- New command: `petui_collect_products`. New persistent fields: `pet_hunger`, `pet_happiness`, `pet_stamina`, `pet_products`, `pet_last_product_tick`.
+- First task: run `godot --headless --path . --import`, `python3 tools/check_all.py`, and `godot --headless --path . -s res://tests/run_tests.gd`. Fix parser/runtime failures.
+- Then build a real coop/stable/feed-trough system with capacity and UI; add manure/compost; add pet storage and expedition/work assignments; implement mount stamina and movement abilities.
+- Do not claim Godot tests passed unless executed. Preserve all handoff 012 features and verify save migration.
+
+
+HANDOFF 014 UI NOTES
+- MainMenuUI now contains a character SubViewport preview and lobby navigation. Validate camera framing, responsive sizing and all touch targets before changing its layout.
+- MinimapUI expands on tap/click and collapses on a second tap/click; do not remove its expanded state or marker projection scaling.
+- Rankings/daily rewards/VIP/missions are visual placeholders and must not be represented as live services.
+
+
+016 PRIORITY: Expand the Ember Drake taming chain, then add other original creature-specific feed recipes, fish/plant resources and biome distribution. Verify command/UI integration before claiming completion.

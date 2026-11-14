@@ -1,0 +1,16 @@
+GreenLand v025 — denser world + better trees + full package
+
+CHANGES
+- WorldGenerator DENSITY raised from 0.55 → 0.90 so the island feels less empty (more trees, bushes, rocks, plants).
+- Oak tree procedural model improved: thicker trunk, extra branches, more foliage spheres, richer green tones.
+- Kept all previous systems, concepts, and data updates.
+- Full project package ready to open in Godot 4.3+.
+
+STILL CONCEPT ONLY
+- High-poly character / dragons / detailed town scenes remain reference images in assets/concepts/.
+- Live game continues to use light procedural meshes so it runs smoothly on phones.
+
+NEXT
+- Further shape improvements to player and other trees/creatures.
+- Pet hunger + farm feedback.
+- Mount stamina.

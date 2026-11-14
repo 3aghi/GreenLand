@@ -1,0 +1,17 @@
+GreenLand v041 — Play modes architecture (Solo / Wi-Fi / Online)
+
+LOBBY
+- Main menu PLAY MODES:
+  1 Solo Offline (new / continue)
+  2 Local Wi-Fi Host/Join
+  3 Online World
+- Clear Solo start buttons
+
+LAN ACCOUNTS
+- Player id = lan_<username> so reconnect restores the same character on that host
+- Replacing session kicks old connection for same username
+
+DOCS
+- docs/PLAY_MODES.md
+
+Note: Solo offline does not need multiplayer trading focus.

@@ -1,0 +1,7 @@
+GREENLAND 015 - SURVIVAL FOUNDATION + WORLD MAP
+
+- Replaced the small discovery list map with a large live world map panel.
+- Added biome-colored map sampling, live resource markers, player location, legend filters, drag pan and mouse-wheel zoom; touch drag is supported.
+- New characters now spawn without a starter kit or equipped weapon/tool.
+- Bare hands can slowly harvest trees, while crafted axes remain faster; pickaxes and other specialist tools remain progression gates.
+- Existing crop, plant, mineral, crafting, cooking, farming and facility data were preserved.

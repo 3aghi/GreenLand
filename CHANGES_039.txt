@@ -1,0 +1,19 @@
+GreenLand v039 — Sleeping bag / home respawn + recall (Utopia-style)
+
+RESPAWN ITEMS
+- sleeping_bag: placeable, interact to bind respawn
+- bed: now respawn=true, bind on interact
+- home_sign: placeable respawn marker
+- Priority on death: bound id → bag/bed/sign → hearth → world spawn
+
+RECALL
+- recall_scroll consumable teleports to bound home/bed
+
+MAP
+- Green Home/Bed markers for your respawn structures
+- Bound point highlighted
+
+MODELS
+- sleeping_bag and home_sign procedural meshes
+
+Also still present from earlier Utopia gap work: portals, night danger, flying mounts, clans, magic, 100 levels.

@@ -1,0 +1,20 @@
+GreenLand v033 — 3D tools, armor, weapons, character detail
+
+HELD WEAPONS / TOOLS (HeldItemBuilder rewrite)
+- Better metal/wood/leather materials (specular, roughness)
+- Sword: grip, full guard, highlighted blade, tip, pommel
+- Axe / war axe: haft, bit edge, dual head option
+- Pickaxe: points + highlights
+- Crossbow: stock, prod, tips, string, stirrup
+- Bow: recurve limbs + grip + string
+- Spear, club, torch refined
+- Higher cylinder segment counts
+
+ARMOR (inventory preview)
+- Shoulder pads, collar, waist band, chest ridge
+
+CHARACTER
+- Female torso lathe segments 22 → 26 (smoother silhouette)
+- Previous face/bun/proportion work retained
+
+TEST: equip sword, axe, bow, crossbow, armor pieces; inspect Female character in new world on Godot 4.7

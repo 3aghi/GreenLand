@@ -1,0 +1,25 @@
+GREENLAND 017 — NEW CREATURES, BIOME RESOURCES, FOOD AND UI POLISH
+
+GAMEPLAY / CONTENT
+- Added three original tameable species with distinct roles and feed chains:
+  * Frost Lynx — companion from the new Frost Highlands mountain-peak biome; requires Frost Lynx Feed.
+  * Mossback Turtle — slow defensive companion around coral reefs; requires Mossback Feed.
+  * Cinder Hawk — hostile flying mount around Ember Isle; requires Cinder Hawk Feed.
+- Added Frost Lotus, Glimmer Mushroom, Thunderfin, Mossback Scale, Cinder Hawk Feather, Seaweed and Moss.
+- Added harvestable frost lotus, glow mushroom, seaweed, moss and hawk-nest resource nodes with loot tables.
+- Added Glimmer Stew, Thunderfin Skewer and Frost Lotus Tonic, plus three species-specific feed recipes.
+- Thunderfin can be caught rarely in coral-reef waters; Frost Highlands is now a distinct cold mountain-peak biome.
+- Added original procedural low-poly 3D models for Frost Lynx, Mossback Turtle, Cinder Hawk and the new harvestable plants/nests.
+
+UI POLISH
+- Improved circular HUD button depth, outer shadow, highlight ring and pressed feedback.
+- Refined shared Button/OptionButton theme with clearer borders, hover/pressed states, focus color and disabled text color.
+
+PRESERVED
+- Existing save schema and server-authoritative systems remain additive.
+- Existing Ember Drake, inventory, recipes, fishing, taming and mount systems were preserved.
+
+VALIDATION
+- `python3 tools/check_all.py`: PASS; 0 data errors, 0 GDScript lint errors. One existing localization warning remains in `src/ui/world_map_ui.gd`.
+- Cross-reference validation: no missing recipe ingredients/outputs, loot tables, biome node IDs or creature IDs.
+- Godot import/runtime and Android visual tests were not run because Godot is not installed in this environment.

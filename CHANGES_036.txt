@@ -1,0 +1,25 @@
+GreenLand v036 — 100 levels + tiered unlocks (Utopia-style)
+
+PROGRESSION
+- max_level: 60 → 100
+- xp_growth softened to 1.18 for a long climb
+- Milestone unlocks at 5,10,15,20,25,30,40,50,60,70,80,90,100 with toast text
+- Skill max_level: 100
+
+CRAFT / GEAR TIERS (player_level + skill min_level)
+- 1–4: stone / wood / leather
+- 5–9: copper tools & armor
+- 10–17: iron gear, bows, saddle
+- 18–30: steel, war axe, potions
+- 35–50: rare feeds, treasure tools
+- 55–65: Mythril set (original)
+- 75: Legend Bow
+- 90: Dragon Plate
+
+ABILITIES
+- Spread unlock levels; added Iron Skin 40, Berserk 55, Earthquake 70, Phoenix Pulse 85, Legend Strike 95
+
+CRAFTING RULE
+- Recipes now require both skill min_level AND player_level
+
+English-only strings for new content.

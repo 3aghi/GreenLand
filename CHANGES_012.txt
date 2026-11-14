@@ -1,0 +1,43 @@
+GreenLand 012 — screenshot-driven backpack + pet stable + taming pass
+
+ADDED
+- docs/REFERENCE_UI_012.md: full written extraction of the two supplied screenshots so the next AI does not need them.
+- src/ui/model_preview.gd: reusable SubViewport 3D preview for player, creature and selected inventory item.
+- src/sim/modules/petui_management_system.gd: host-authoritative pet capture, feeding, rename, merge, release, pounce/mend skills, mount cargo bonus and companion guard aura.
+- data/modules/petui_capture.json: petui_snare + petui_collar items and crafting recipes; existing saddle is reused for mounts.
+- data/modules/petui_profiles.json: profile-driven mount carry bonuses.
+- data/localization/modules/petui.en.json + petui.fa.json: all new panel/tool labels in both languages.
+- tests/cases/test_petui_management.gd: capture by role, feeding, rename, star merge, skills/cooldown, mount cargo, companion guard, host movement speed and release cases.
+- tests/cases/test_taming_farming.gd: updated to the new capture-ready -> collar flow.
+
+UPDATED
+- src/ui/inventory_ui.gd: split backpack layout, category grid, weight/capacity, 3D avatar preview, equipment slots, clothes/armor tabs, selected-item 3D preview.
+- src/ui/pets_ui.gd: companion/mount/merge tabs, creature 3D preview, stats/EXP/stars, follow/stay, ride/dismount, feed, rename, release, pounce/mend.
+- src/client/app_flow.gd: larger landscape modal sizes for the new inventory/pet panels.
+- src/ui/action_buttons_ui.gd + src/client/creature_view.gd: capture-ready feedback and role-specific capture tool action.
+- src/sim/systems/taming_system.gd: food fills progress to 100%; capture is a separate action instead of instant ownership.
+- src/sim/systems/pet_system.gd: pet stars scale companion damage and max HP; pet XP snapshots refresh the client.
+- src/sim/encumbrance.gd + src/sim/systems/movement_system.gd: mount carry bonus is part of capacity and host/client overweight speed calculations.
+- src/sim/systems/creature_ai_system.gd: nearby follow-mode companion star rank reduces creature damage to its owner.
+- src/sim/systems/movement_system.gd: host movement validation now uses the same encumbrance speed multiplier as client prediction.
+- src/ui/ui_icons.gd: capture snare and collar 2D glyph mappings.
+- docs/UTOPIA_FEATURE_ROADMAP.md, docs/03_NETWORKING.md, docs/DECISIONS.md: research, mechanics and command/event contracts.
+
+Utopia: Origin mechanics researched from public official pages and adapted as original game rules:
+- weaken/stun -> favourite food -> capture-ready -> role tool;
+- saddle for mounts, snare for combat companions, collar for farm animals;
+- mount cargo capacity;
+- timed animal production as a future work item (not claimed complete).
+
+VALIDATION
+- `python3 tools/check_all.py`: PASS (fix_indent 0 changes; GDScript static lint 0 errors/0 warnings; data validation 0 errors).
+- Current data totals: 169 items, 90 recipes, 30 resource nodes, 26 creatures, 27 buildings, 15 crops, 6 abilities.
+- Godot import / GDScript compilation / `tests/run_tests.gd`: NOT RUN. Godot executable is not installed in this authoring container. The new automated test file is written but has not been executed.
+- Android touch layout, 3D preview rendering, and device performance: NOT VERIFIED.
+
+KNOWN LIMITATIONS
+- Procedural item models are category-level stand-ins; they are now visible in the selected-item preview but are not final unique art for every item.
+- Character preview shows the procedural avatar and gear slots; armor pieces are not yet fully attached to the UI preview rig.
+- Pet hunger/happiness, pet storage, farm production UI, gathering/carry pet jobs, expeditions, mount stamina/jump/swim/fly and mounted attacks remain unfinished.
+- The 820x610 bag and 860x610 pet windows must be visually checked on the actual phone landscape resolution.
+- Run Godot import and all tests before claiming runtime verification.

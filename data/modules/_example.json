@@ -1,0 +1,5 @@
+{
+  "items": {
+    "example_berry_jam": {"name_key": "item.example_berry_jam", "category": "food", "rarity": "common", "stack": 20, "food": 20, "water": 0}
+  }
+}

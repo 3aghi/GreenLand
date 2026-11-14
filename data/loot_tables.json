@@ -1,0 +1,922 @@
+{
+  "loot_oak_tree": {
+    "entries": [
+      {
+        "item": "wood",
+        "min": 3,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "item": "resin",
+        "min": 1,
+        "max": 1,
+        "chance": 0.15
+      },
+      {
+        "item": "fiber",
+        "min": 1,
+        "max": 2,
+        "chance": 0.3
+      }
+    ]
+  },
+  "loot_pine_tree": {
+    "entries": [
+      {
+        "item": "wood",
+        "min": 3,
+        "max": 5,
+        "chance": 1.0
+      },
+      {
+        "item": "resin",
+        "min": 1,
+        "max": 2,
+        "chance": 0.35
+      }
+    ]
+  },
+  "loot_boulder": {
+    "entries": [
+      {
+        "item": "stone",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "flint",
+        "min": 1,
+        "max": 1,
+        "chance": 0.25
+      }
+    ]
+  },
+  "loot_iron_vein": {
+    "entries": [
+      {
+        "item": "iron_ore",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "coal",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      },
+      {
+        "item": "stone",
+        "min": 1,
+        "max": 1,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_berry_bush": {
+    "entries": [
+      {
+        "item": "berry",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "fiber",
+        "min": 1,
+        "max": 1,
+        "chance": 0.2
+      }
+    ]
+  },
+  "loot_sunpetal": {
+    "entries": [
+      {
+        "item": "sunpetal",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_moonbloom": {
+    "entries": [
+      {
+        "item": "moonbloom",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_reed": {
+    "entries": [
+      {
+        "item": "fiber",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_clay": {
+    "entries": [
+      {
+        "item": "clay",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "sand",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_coral": {
+    "entries": [
+      {
+        "item": "shell",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_woolpuff": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "wool",
+        "min": 1,
+        "max": 3,
+        "chance": 0.8
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 1,
+        "chance": 0.3
+      }
+    ]
+  },
+  "loot_tusk_boar": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.7
+      },
+      {
+        "item": "bone",
+        "min": 1,
+        "max": 1,
+        "chance": 0.4
+      }
+    ]
+  },
+  "loot_shadow_wolf": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.8
+      },
+      {
+        "item": "bone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.6
+      },
+      {
+        "item": "moonbloom",
+        "min": 1,
+        "max": 1,
+        "chance": 0.08
+      }
+    ]
+  },
+  "loot_sky_stag": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "hide",
+        "min": 2,
+        "max": 3,
+        "chance": 0.9
+      },
+      {
+        "item": "bone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_reef_ray": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "shell",
+        "min": 1,
+        "max": 1,
+        "chance": 0.4
+      }
+    ]
+  },
+  "loot_copper_vein": {
+    "entries": [
+      {
+        "item": "copper_ore",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "stone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_gold_vein": {
+    "entries": [
+      {
+        "item": "gold_ore",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "stone",
+        "min": 1,
+        "max": 1,
+        "chance": 0.4
+      },
+      {
+        "item": "crystal",
+        "min": 1,
+        "max": 1,
+        "chance": 0.08
+      }
+    ]
+  },
+  "loot_crystal_node": {
+    "entries": [
+      {
+        "item": "crystal",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "stone",
+        "min": 1,
+        "max": 1,
+        "chance": 0.3
+      }
+    ]
+  },
+  "loot_wheat_patch": {
+    "entries": [
+      {
+        "item": "wheat",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "item": "wheat_seed",
+        "min": 1,
+        "max": 2,
+        "chance": 0.6
+      }
+    ]
+  },
+  "loot_carrot_patch": {
+    "entries": [
+      {
+        "item": "carrot",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "carrot_seed",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_apple_tree": {
+    "entries": [
+      {
+        "item": "apple",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "item": "wood",
+        "min": 1,
+        "max": 2,
+        "chance": 0.4
+      },
+      {
+        "item": "stick",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_mushroom_patch": {
+    "entries": [
+      {
+        "item": "mushroom",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_chicken": {
+    "entries": [
+      {
+        "item": "egg",
+        "min": 1,
+        "max": 2,
+        "chance": 0.7
+      },
+      {
+        "item": "feather",
+        "min": 1,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "raw_meat",
+        "min": 1,
+        "max": 1,
+        "chance": 0.8
+      }
+    ]
+  },
+  "loot_pig": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 1,
+        "chance": 0.6
+      }
+    ]
+  },
+  "loot_cow": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.9
+      },
+      {
+        "item": "milk",
+        "min": 1,
+        "max": 1,
+        "chance": 0.5
+      },
+      {
+        "item": "bone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.4
+      }
+    ]
+  },
+  "loot_rabbit": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 1,
+        "max": 1,
+        "chance": 0.9
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 1,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_brown_bear": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 3,
+        "max": 5,
+        "chance": 1.0
+      },
+      {
+        "item": "bear_pelt",
+        "min": 1,
+        "max": 1,
+        "chance": 0.8
+      },
+      {
+        "item": "bone",
+        "min": 1,
+        "max": 3,
+        "chance": 0.7
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_night_slime": {
+    "entries": [
+      {
+        "item": "slime_gel",
+        "min": 1,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "coin",
+        "min": 1,
+        "max": 6,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_rock_golem": {
+    "entries": [
+      {
+        "item": "stone",
+        "min": 4,
+        "max": 8,
+        "chance": 1.0
+      },
+      {
+        "item": "golem_core",
+        "min": 1,
+        "max": 1,
+        "chance": 0.35
+      },
+      {
+        "item": "iron_ore",
+        "min": 1,
+        "max": 3,
+        "chance": 0.6
+      },
+      {
+        "item": "copper_ore",
+        "min": 1,
+        "max": 3,
+        "chance": 0.5
+      },
+      {
+        "item": "coin",
+        "min": 5,
+        "max": 20,
+        "chance": 0.8
+      },
+      {
+        "item": "uncommon_meat_feed",
+        "min": 1,
+        "max": 1,
+        "chance": 0.16
+      },
+      {
+        "item": "weathered_map",
+        "min": 1,
+        "max": 1,
+        "chance": 0.1
+      }
+    ]
+  },
+  "loot_corn_patch": {
+    "entries": [
+      {
+        "item": "corn",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "item": "corn_seed",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_soybean_patch": {
+    "entries": [
+      {
+        "item": "soybean",
+        "min": 3,
+        "max": 5,
+        "chance": 1.0
+      },
+      {
+        "item": "soybean_seed",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_sugar_cane_patch": {
+    "entries": [
+      {
+        "item": "sugar_cane",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_beehive": {
+    "entries": [
+      {
+        "item": "honey",
+        "min": 1,
+        "max": 3,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_potato_patch": {
+    "entries": [
+      {
+        "item": "potato",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "item": "potato_seed",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_brown_horse": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.8
+      },
+      {
+        "item": "bone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.4
+      }
+    ]
+  },
+  "loot_white_horse": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "hide",
+        "min": 2,
+        "max": 3,
+        "chance": 0.9
+      },
+      {
+        "item": "bone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.4
+      }
+    ]
+  },
+  "loot_bull": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 3,
+        "max": 5,
+        "chance": 1.0
+      },
+      {
+        "item": "hide",
+        "min": 2,
+        "max": 3,
+        "chance": 0.9
+      },
+      {
+        "item": "bone",
+        "min": 1,
+        "max": 3,
+        "chance": 0.6
+      }
+    ]
+  },
+  "loot_grey_wolf": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.7
+      },
+      {
+        "item": "bone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_dragon_grass": {
+    "drops": [
+      {
+        "item": "dragon_grass",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_ember_drake": {
+    "drops": [
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 5,
+        "chance": 0.8
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 3,
+        "chance": 0.65
+      },
+      {
+        "item": "crystal",
+        "min": 1,
+        "max": 2,
+        "chance": 0.18
+      },
+      {
+        "item": "uncommon_meat_feed",
+        "min": 1,
+        "max": 1,
+        "chance": 0.22
+      }
+    ]
+  },
+  "loot_frost_lotus": {
+    "entries": [
+      {
+        "item": "frost_lotus",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_glimmer_mushroom": {
+    "entries": [
+      {
+        "item": "glimmer_mushroom",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_mossback_shell": {
+    "entries": [
+      {
+        "item": "mossback_scale",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_frost_lynx": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "item": "hide",
+        "min": 1,
+        "max": 2,
+        "chance": 0.8
+      },
+      {
+        "item": "frost_lotus",
+        "min": 1,
+        "max": 1,
+        "chance": 0.15
+      }
+    ]
+  },
+  "loot_mossback_turtle": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "mossback_scale",
+        "min": 1,
+        "max": 3,
+        "chance": 0.8
+      }
+    ]
+  },
+  "loot_cinder_hawk": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "hawk_feather",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "item": "ember_fish",
+        "min": 1,
+        "max": 1,
+        "chance": 0.12
+      },
+      {
+        "item": "uncommon_meat_feed",
+        "min": 1,
+        "max": 1,
+        "chance": 0.12
+      },
+      {
+        "item": "weathered_map",
+        "min": 1,
+        "max": 1,
+        "chance": 0.08
+      }
+    ]
+  },
+  "loot_hawk_nest": {
+    "entries": [
+      {
+        "item": "hawk_feather",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "item": "ember_fish",
+        "min": 1,
+        "max": 1,
+        "chance": 0.08
+      },
+      {
+        "item": "weathered_map",
+        "min": 1,
+        "max": 1,
+        "chance": 0.05
+      }
+    ]
+  },
+  "loot_seaweed": {
+    "entries": [
+      {
+        "item": "seaweed",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_moss": {
+    "entries": [
+      {
+        "item": "moss",
+        "min": 1,
+        "max": 3,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_glacial_wyrm": {
+    "entries": [
+      {
+        "item": "raw_meat",
+        "min": 4,
+        "max": 7,
+        "chance": 1.0
+      },
+      {
+        "item": "frost_lotus",
+        "min": 2,
+        "max": 4,
+        "chance": 0.8
+      },
+      {
+        "item": "uncommon_meat_feed",
+        "min": 1,
+        "max": 2,
+        "chance": 0.65
+      },
+      {
+        "item": "weathered_map",
+        "min": 1,
+        "max": 1,
+        "chance": 0.16
+      },
+      {
+        "item": "treasure_scroll",
+        "min": 1,
+        "max": 1,
+        "chance": 0.22
+      }
+    ]
+  }
+}

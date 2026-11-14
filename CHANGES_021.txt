@@ -1,0 +1,28 @@
+GREENLAND 021 — ACTIVITY LOOP + VISUAL REFINEMENT
+
+NEW GAMEPLAY
+- Added three ornamental fish species: Glassfin, Moon Koi and Coral Betta.
+- Ornamental bait now increases the chance to catch one of the special fish; bait is consumed on a special catch.
+- Added Aquarium building with a low-poly glass tank visual, six-fish storage, stock/collect interaction through the World Activities panel.
+- Added treasure progression: craftable treasure scroll/map, compass, map decoding and a world marker; travel to the marker and dig for coins, ore and occasional rare flora.
+- Added companion expeditions: dispatch one owned tamed companion for three in-game minutes, then claim materials and a chance at a treasure map. The pet returns to follow mode after claiming.
+- Expanded farm pet production: pigs can produce truffles and rabbits can produce rabbit fur, using the existing care/production cycle.
+- Added new crafting recipes for bait, aquarium glass, treasure scroll, weathered map and treasure compass.
+- Added rare treasure scroll drops to high-tier creature loot tables when those tables are present.
+
+UI
+- Added a dedicated World Activities panel shortcut in the left HUD dock.
+- Panel includes map decoding, treasure digging, pet expedition, aquarium stocking and fish collection.
+- Uses the existing mobile-friendly panel/theme and host-authoritative game commands.
+
+VISUAL PASS
+- Refined the actual player placeholder used by PlayerView: clearer ears/face, hair volume, belt detail, field backpack, shoulder guards, sleeve and boot cuffs.
+- Refined generic wildlife silhouette with muzzle, ears, neck ruff, paws and more species-distinct tails.
+- Existing bespoke dragon and special creature models remain intact.
+- Oak canopy uses more layered foliage; meadow/terrain chunk sampling is denser while keeping simple materials and low-poly meshes.
+
+VALIDATION
+- tools/validate_data.py: 0 errors.
+- tools/lint_gd.py: 0 errors, 1 pre-existing warning in src/ui/world_map_ui.gd (inline Persian literal).
+- Godot runtime not available in the build environment, so project launch, shader rendering and touch-device layout were not executed here.
+- No save schema migration was required; all new player/pet/building state is additive dictionary data.

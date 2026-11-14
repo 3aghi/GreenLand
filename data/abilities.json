@@ -1,0 +1,152 @@
+{
+  "power_strike": {
+    "name_key": "ability.power_strike",
+    "desc_key": "ability.power_strike.desc",
+    "icon": "sword",
+    "kind": "strike",
+    "unlock_level": 1,
+    "cooldown_s": 6,
+    "damage_mult": 2.2
+  },
+  "dash": {
+    "name_key": "ability.dash",
+    "desc_key": "ability.dash.desc",
+    "icon": "wing",
+    "kind": "dash",
+    "unlock_level": 5,
+    "cooldown_s": 8,
+    "distance": 6
+  },
+  "heal_pulse": {
+    "name_key": "ability.heal_pulse",
+    "desc_key": "ability.heal_pulse.desc",
+    "icon": "heart",
+    "kind": "heal",
+    "unlock_level": 10,
+    "cooldown_s": 20,
+    "heal": 30,
+    "pet_heal": 40,
+    "radius": 8
+  },
+  "whirlwind": {
+    "name_key": "ability.whirlwind",
+    "desc_key": "ability.whirlwind.desc",
+    "icon": "burst",
+    "kind": "aoe",
+    "unlock_level": 18,
+    "cooldown_s": 10,
+    "damage_mult": 0.9,
+    "radius": 4
+  },
+  "battle_cry": {
+    "name_key": "ability.battle_cry",
+    "desc_key": "ability.battle_cry.desc",
+    "icon": "burst",
+    "kind": "buff",
+    "unlock_level": 25,
+    "cooldown_s": 45,
+    "effect": "strength",
+    "seconds": 20
+  },
+  "second_wind": {
+    "name_key": "ability.second_wind",
+    "desc_key": "ability.second_wind.desc",
+    "icon": "drop",
+    "kind": "restore",
+    "unlock_level": 30,
+    "cooldown_s": 90,
+    "food": 40,
+    "water": 40
+  },
+  "iron_skin": {
+    "name_key": "ability.iron_skin",
+    "desc_key": "ability.iron_skin.desc",
+    "icon": "shield",
+    "kind": "buff",
+    "unlock_level": 40,
+    "cooldown_s": 40,
+    "effect": "iron_skin",
+    "seconds": 12
+  },
+  "berserk": {
+    "name_key": "ability.berserk",
+    "desc_key": "ability.berserk.desc",
+    "icon": "sword",
+    "kind": "buff",
+    "unlock_level": 55,
+    "cooldown_s": 50,
+    "effect": "strength",
+    "seconds": 15
+  },
+  "earthquake": {
+    "name_key": "ability.earthquake",
+    "desc_key": "ability.earthquake.desc",
+    "icon": "aoe",
+    "kind": "aoe",
+    "unlock_level": 70,
+    "cooldown_s": 35,
+    "radius": 6.0,
+    "damage_mult": 2.8
+  },
+  "phoenix_pulse": {
+    "name_key": "ability.phoenix_pulse",
+    "desc_key": "ability.phoenix_pulse.desc",
+    "icon": "heal",
+    "kind": "heal",
+    "unlock_level": 85,
+    "cooldown_s": 45,
+    "amount": 55
+  },
+  "legend_strike": {
+    "name_key": "ability.legend_strike",
+    "desc_key": "ability.legend_strike.desc",
+    "icon": "sword",
+    "kind": "strike",
+    "unlock_level": 95,
+    "cooldown_s": 20,
+    "damage_mult": 3.5
+  },
+  "draw_lightning": {
+    "name_key": "ability.draw_lightning",
+    "effect": "damage_aoe",
+    "power": 35,
+    "radius": 6.0,
+    "cost_food": 8,
+    "cost_water": 5,
+    "cooldown_ticks": 50,
+    "draw": "lightning",
+    "min_level": 5
+  },
+  "draw_heal": {
+    "name_key": "ability.draw_heal",
+    "effect": "heal",
+    "power": 40,
+    "cost_food": 6,
+    "cost_water": 4,
+    "cooldown_ticks": 45,
+    "draw": "circle",
+    "min_level": 3
+  },
+  "draw_wall": {
+    "name_key": "ability.draw_wall",
+    "effect": "barrier",
+    "power": 8,
+    "duration_s": 12,
+    "cost_food": 10,
+    "cost_water": 6,
+    "cooldown_ticks": 80,
+    "draw": "triangle",
+    "min_level": 8
+  },
+  "draw_fly": {
+    "name_key": "ability.draw_fly",
+    "effect": "short_fly",
+    "power": 6,
+    "duration_s": 4,
+    "cost_food": 12,
+    "cost_water": 8,
+    "cooldown_ticks": 100,
+    "draw": "v",
+    "min_level": 12
+  }
+}

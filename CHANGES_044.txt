@@ -1,0 +1,13 @@
+GreenLand v044 — Utopia research + Stamina + Tree climb
+
+RESEARCH
+- docs/UTOPIA_GAP_LIST.md full gap list vs Utopia Origin
+
+ADDED (solo priority #1–2)
+- Stamina 0–100, regen, gather costs stamina, HUD green gauge
+- CMD_CLIMB: climb nearest tree, night predators ignore climbers; move to drop down
+
+NEXT UP (from list)
+- Magic drawing UI
+- Modular house pieces
+- Production livestock baskets

@@ -1,0 +1,208 @@
+{
+  "meadow": {
+    "name_key": "biome.meadow",
+    "temperature": 21,
+    "color": "#6CBB50",
+    "nodes": {
+      "oak_tree": 1.2,
+      "boulder": 0.5,
+      "berry_bush": 0.7,
+      "sunpetal_patch": 0.6,
+      "clay_bank": 0.15,
+      "wheat_patch": 0.4,
+      "carrot_patch": 0.3,
+      "apple_tree": 0.3,
+      "mushroom_patch": 0.2,
+      "copper_vein": 0.1,
+      "corn_patch": 0.25,
+      "soybean_patch": 0.25,
+      "potato_patch": 0.2,
+      "beehive": 0.06,
+      "sugar_cane_patch": 0.1
+    },
+    "creatures": {
+      "woolpuff": 6,
+      "tusk_boar": 2,
+      "sky_stag": 0.3,
+      "chicken": 3,
+      "pig": 2,
+      "cow": 2,
+      "rabbit": 3,
+      "night_slime": 1.5,
+      "brown_horse": 1.6,
+      "white_horse": 0.3,
+      "bull": 0.8,
+      "sheep": 2.0,
+      "wolf": 0.8,
+      "boar": 1.0,
+      "imp": 0.5,
+      "skeleton": 0.4,
+      "horse": 0.6
+    }
+  },
+  "shore": {
+    "name_key": "biome.shore",
+    "temperature": 24,
+    "color": "#E8D59A",
+    "nodes": {
+      "reed_patch": 0.8,
+      "boulder": 0.2,
+      "clay_bank": 0.3,
+      "sugar_cane_patch": 0.2,
+      "seaweed_patch": 0.25,
+      "moss_patch": 0.12
+    },
+    "creatures": {
+      "woolpuff": 1,
+      "chicken": 0.5,
+      "sheep": 2.0,
+      "cow": 1.0,
+      "pig": 1.2,
+      "wolf": 0.8,
+      "boar": 1.0,
+      "imp": 0.5,
+      "skeleton": 0.4,
+      "horse": 0.6
+    }
+  },
+  "rocky_hills": {
+    "name_key": "biome.rocky_hills",
+    "temperature": 14,
+    "color": "#8E949C",
+    "nodes": {
+      "boulder": 1.2,
+      "iron_vein": 0.35,
+      "pine_tree": 0.3,
+      "copper_vein": 0.5,
+      "gold_vein": 0.12,
+      "crystal_node": 0.08
+    },
+    "creatures": {
+      "tusk_boar": 2,
+      "brown_bear": 0.6,
+      "rock_golem": 0.5,
+      "night_slime": 0.5,
+      "grey_wolf": 0.6,
+      "frost_lynx": 0.35,
+      "chicken": 2.0,
+      "sheep": 1.5,
+      "cow": 1.0,
+      "pig": 1.2,
+      "wolf": 0.8,
+      "boar": 1.0,
+      "imp": 0.5,
+      "skeleton": 0.4
+    }
+  },
+  "pine_forest": {
+    "name_key": "biome.pine_forest",
+    "temperature": 12,
+    "color": "#2E7A4A",
+    "nodes": {
+      "pine_tree": 2.0,
+      "berry_bush": 0.5,
+      "moonbloom_plant": 0.15,
+      "boulder": 0.3,
+      "mushroom_patch": 0.5,
+      "apple_tree": 0.1,
+      "copper_vein": 0.1,
+      "beehive": 0.08,
+      "potato_patch": 0.1,
+      "glimmer_mushroom_patch": 0.25
+    },
+    "creatures": {
+      "tusk_boar": 3,
+      "shadow_wolf": 2,
+      "brown_bear": 1.2,
+      "rabbit": 2,
+      "night_slime": 1,
+      "grey_wolf": 1.0,
+      "frost_lynx": 0.18,
+      "chicken": 2.0,
+      "sheep": 1.5,
+      "cow": 1.0,
+      "pig": 1.2,
+      "wolf": 1.5,
+      "boar": 1.0,
+      "imp": 0.5,
+      "skeleton": 0.4
+    }
+  },
+  "ember_isle": {
+    "name_key": "biome.ember_isle",
+    "temperature": 33,
+    "color": "#5A4A44",
+    "nodes": {
+      "boulder": 1.0,
+      "iron_vein": 0.8,
+      "gold_vein": 0.3,
+      "crystal_node": 0.2,
+      "copper_vein": 0.4,
+      "dragon_grass_patch": 0.22,
+      "hawk_nest": 0.12
+    },
+    "creatures": {
+      "tusk_boar": 1,
+      "rock_golem": 1,
+      "ember_drake": 0.18,
+      "cinder_hawk": 0.28,
+      "chicken": 2.0,
+      "sheep": 1.5,
+      "cow": 1.0,
+      "pig": 1.2,
+      "wolf": 0.8,
+      "boar": 1.0,
+      "imp": 0.5,
+      "skeleton": 0.4
+    }
+  },
+  "coral_reef": {
+    "name_key": "biome.coral_reef",
+    "temperature": 20,
+    "color": "#2F8FD6",
+    "nodes": {
+      "coral_cluster": 1.0,
+      "mossback_shell": 0.25,
+      "seaweed_patch": 0.9,
+      "moss_patch": 0.22
+    },
+    "creatures": {
+      "reef_ray": 4,
+      "mossback_turtle": 0.8,
+      "chicken": 2.0,
+      "sheep": 1.5,
+      "cow": 1.0,
+      "pig": 1.2,
+      "wolf": 0.8,
+      "boar": 1.0,
+      "imp": 0.5,
+      "skeleton": 0.4
+    }
+  },
+  "frost_highlands": {
+    "name_key": "biome.frost_highlands",
+    "temperature": -8,
+    "color": "#A8D8E8",
+    "nodes": {
+      "frost_lotus_patch": 0.65,
+      "glimmer_mushroom_patch": 0.12,
+      "boulder": 0.5,
+      "iron_vein": 0.2,
+      "crystal_node": 0.25
+    },
+    "creatures": {
+      "frost_lynx": 1.1,
+      "brown_bear": 0.25,
+      "shadow_wolf": 0.45,
+      "glacial_wyrm": 0.08,
+      "chicken": 2.0,
+      "sheep": 1.5,
+      "cow": 1.0,
+      "pig": 1.2,
+      "wolf": 0.8,
+      "boar": 1.0,
+      "imp": 0.5,
+      "skeleton": 0.4
+    }
+  }
+}

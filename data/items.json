@@ -1,0 +1,2183 @@
+{
+  "wood": {
+    "name_key": "item.wood",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/wood",
+    "weight": 0.6
+  },
+  "plank": {
+    "name_key": "item.plank",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/plank",
+    "weight": 0.5
+  },
+  "stone": {
+    "name_key": "item.stone",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/stone",
+    "weight": 1.0
+  },
+  "soil": {
+    "name_key": "item.soil",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/soil",
+    "weight": 0.8
+  },
+  "sand": {
+    "name_key": "item.sand",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/sand",
+    "weight": 0.7
+  },
+  "fiber": {
+    "name_key": "item.fiber",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/fiber",
+    "weight": 0.2
+  },
+  "resin": {
+    "name_key": "item.resin",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/resin",
+    "weight": 0.2
+  },
+  "flint": {
+    "name_key": "item.flint",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/flint",
+    "weight": 0.2
+  },
+  "clay": {
+    "name_key": "item.clay",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/clay",
+    "weight": 0.6
+  },
+  "iron_ore": {
+    "name_key": "item.iron_ore",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/iron_ore",
+    "weight": 0.9
+  },
+  "iron_ingot": {
+    "name_key": "item.iron_ingot",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/iron_ingot",
+    "weight": 1.0
+  },
+  "coal": {
+    "name_key": "item.coal",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/coal",
+    "weight": 0.5
+  },
+  "shell": {
+    "name_key": "item.shell",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/shell",
+    "weight": 0.2
+  },
+  "hide": {
+    "name_key": "item.hide",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/hide",
+    "weight": 0.2
+  },
+  "bone": {
+    "name_key": "item.bone",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/bone",
+    "weight": 0.2
+  },
+  "wool": {
+    "name_key": "item.wool",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/wool",
+    "weight": 0.2
+  },
+  "sunpetal": {
+    "name_key": "item.sunpetal",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/sunpetal",
+    "weight": 0.2
+  },
+  "moonbloom": {
+    "name_key": "item.moonbloom",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 99,
+    "icon": "items/moonbloom",
+    "weight": 0.2
+  },
+  "rope": {
+    "name_key": "item.rope",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/rope",
+    "weight": 0.2
+  },
+  "fresh_water": {
+    "name_key": "item.fresh_water",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/fresh_water",
+    "water": 30,
+    "weight": 0.3
+  },
+  "berry": {
+    "name_key": "item.berry",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/berry",
+    "food": 12,
+    "weight": 0.3
+  },
+  "raw_meat": {
+    "name_key": "item.raw_meat",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/raw_meat",
+    "food": 10,
+    "weight": 0.3
+  },
+  "cooked_meat": {
+    "name_key": "item.cooked_meat",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/cooked_meat",
+    "food": 32,
+    "heal": 6,
+    "effects": {
+      "well_fed": 120
+    },
+    "weight": 0.3
+  },
+  "berry_jam": {
+    "name_key": "item.berry_jam",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/berry_jam",
+    "food": 22,
+    "water": 6,
+    "effects": {
+      "well_fed": 180
+    },
+    "weight": 0.3
+  },
+  "torch": {
+    "name_key": "item.torch",
+    "category": "tool",
+    "rarity": "common",
+    "stack": 20,
+    "icon": "items/torch",
+    "light_radius": 8,
+    "durability": 120,
+    "weight": 1.5
+  },
+  "stone_axe": {
+    "name_key": "item.stone_axe",
+    "category": "tool",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/stone_axe",
+    "tool": "axe",
+    "tier": 1,
+    "power": 2,
+    "slot": "tool",
+    "durability": 120,
+    "weight": 1.5
+  },
+  "stone_pickaxe": {
+    "name_key": "item.stone_pickaxe",
+    "category": "tool",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/stone_pickaxe",
+    "tool": "pickaxe",
+    "tier": 1,
+    "power": 2,
+    "slot": "tool",
+    "durability": 120,
+    "weight": 1.5
+  },
+  "stone_sickle": {
+    "name_key": "item.stone_sickle",
+    "category": "tool",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/stone_sickle",
+    "tool": "sickle",
+    "tier": 1,
+    "power": 2,
+    "slot": "tool",
+    "durability": 120,
+    "weight": 1.5
+  },
+  "iron_axe": {
+    "name_key": "item.iron_axe",
+    "category": "tool",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/iron_axe",
+    "tool": "axe",
+    "tier": 2,
+    "power": 4,
+    "slot": "tool",
+    "durability": 180,
+    "weight": 1.5
+  },
+  "iron_pickaxe": {
+    "name_key": "item.iron_pickaxe",
+    "category": "tool",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/iron_pickaxe",
+    "tool": "pickaxe",
+    "tier": 2,
+    "power": 4,
+    "slot": "tool",
+    "durability": 180,
+    "weight": 1.5
+  },
+  "fishing_rod": {
+    "name_key": "item.fishing_rod",
+    "category": "tool",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/fishing_rod",
+    "tool": "fishing_rod",
+    "tier": 1,
+    "slot": "tool",
+    "durability": 120,
+    "weight": 1.5
+  },
+  "saddle": {
+    "name_key": "item.saddle",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 10,
+    "icon": "items/saddle",
+    "weight": 0.2
+  },
+  "wooden_spear": {
+    "name_key": "item.wooden_spear",
+    "category": "weapon",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/wooden_spear",
+    "slot": "weapon",
+    "damage": 7,
+    "reach": 2.4,
+    "speed": 1.1,
+    "durability": 100,
+    "weight": 2.5
+  },
+  "short_bow": {
+    "name_key": "item.short_bow",
+    "category": "weapon",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/short_bow",
+    "slot": "weapon",
+    "damage": 9,
+    "ranged": true,
+    "ammo": "arrow",
+    "durability": 160,
+    "weight": 2.5
+  },
+  "arrow": {
+    "name_key": "item.arrow",
+    "category": "ammo",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/arrow",
+    "damage": 3,
+    "weight": 0.2
+  },
+  "storm_blade": {
+    "name_key": "item.storm_blade",
+    "category": "weapon",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "items/storm_blade",
+    "slot": "weapon",
+    "damage": 22,
+    "reach": 2.8,
+    "speed": 1.0,
+    "durability": 160,
+    "weight": 2.5
+  },
+  "tidecaller_bow": {
+    "name_key": "item.tidecaller_bow",
+    "category": "weapon",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "items/tidecaller_bow",
+    "slot": "weapon",
+    "damage": 30,
+    "ranged": true,
+    "ammo": "arrow",
+    "durability": 160,
+    "weight": 2.5
+  },
+  "hide_vest": {
+    "name_key": "item.hide_vest",
+    "category": "armor",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/hide_vest",
+    "slot": "chest",
+    "armor": 4,
+    "warmth": 2,
+    "durability": 140,
+    "weight": 4.5
+  },
+  "iron_helmet": {
+    "name_key": "item.iron_helmet",
+    "category": "armor",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/iron_helmet",
+    "slot": "head",
+    "armor": 5,
+    "durability": 200,
+    "weight": 2.0
+  },
+  "dawn_cuirass": {
+    "name_key": "item.dawn_cuirass",
+    "category": "armor",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "items/dawn_cuirass",
+    "slot": "chest",
+    "armor": 14,
+    "warmth": 4,
+    "durability": 200,
+    "weight": 4.5
+  },
+  "burnt_food": {
+    "name_key": "item.burnt_food",
+    "category": "junk",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/burnt_food",
+    "weight": 0.2
+  },
+  "coin": {
+    "name_key": "item.coin",
+    "category": "currency",
+    "rarity": "common",
+    "stack": 9999,
+    "icon": "items/coin",
+    "weight": 0.0
+  },
+  "reef_fish": {
+    "name_key": "item.reef_fish",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/reef_fish",
+    "food": 14,
+    "weight": 0.3
+  },
+  "shore_fish": {
+    "name_key": "item.shore_fish",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/shore_fish",
+    "food": 10,
+    "weight": 0.3
+  },
+  "deep_fish": {
+    "name_key": "item.deep_fish",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/deep_fish",
+    "food": 22,
+    "heal": 2,
+    "weight": 0.3
+  },
+  "enchant_stone": {
+    "name_key": "item.enchant_stone",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/enchant_stone",
+    "weight": 0.2
+  },
+  "copper_ore": {
+    "name_key": "item.copper_ore",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/copper_ore",
+    "weight": 0.9
+  },
+  "copper_ingot": {
+    "name_key": "item.copper_ingot",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/copper_ingot",
+    "weight": 1.0
+  },
+  "gold_ore": {
+    "name_key": "item.gold_ore",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/gold_ore",
+    "weight": 1.0
+  },
+  "gold_ingot": {
+    "name_key": "item.gold_ingot",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/gold_ingot",
+    "weight": 1.4
+  },
+  "steel_ingot": {
+    "name_key": "item.steel_ingot",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/steel_ingot",
+    "weight": 1.2
+  },
+  "crystal": {
+    "name_key": "item.crystal",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 99,
+    "icon": "items/crystal",
+    "weight": 0.2
+  },
+  "leather": {
+    "name_key": "item.leather",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/leather",
+    "weight": 0.2
+  },
+  "feather": {
+    "name_key": "item.feather",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/feather",
+    "weight": 0.2
+  },
+  "egg": {
+    "name_key": "item.egg",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/egg",
+    "weight": 0.2
+  },
+  "milk": {
+    "name_key": "item.milk",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/milk",
+    "weight": 0.2
+  },
+  "slime_gel": {
+    "name_key": "item.slime_gel",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/slime_gel",
+    "weight": 0.2
+  },
+  "golem_core": {
+    "name_key": "item.golem_core",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 99,
+    "icon": "items/golem_core",
+    "weight": 2.0
+  },
+  "bear_pelt": {
+    "name_key": "item.bear_pelt",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/bear_pelt",
+    "weight": 0.2
+  },
+  "stick": {
+    "name_key": "item.stick",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/stick",
+    "weight": 0.2
+  },
+  "flour": {
+    "name_key": "item.flour",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/flour",
+    "weight": 0.2
+  },
+  "cloth": {
+    "name_key": "item.cloth",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/cloth",
+    "weight": 0.2
+  },
+  "nails": {
+    "name_key": "item.nails",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/nails",
+    "weight": 0.2
+  },
+  "charcoal": {
+    "name_key": "item.charcoal",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/charcoal",
+    "weight": 0.2
+  },
+  "copper_axe": {
+    "name_key": "item.copper_axe",
+    "category": "tool",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/copper_axe",
+    "tool": "axe",
+    "tier": 2,
+    "power": 4,
+    "slot": "tool",
+    "durability": 160,
+    "weight": 1.5
+  },
+  "copper_pickaxe": {
+    "name_key": "item.copper_pickaxe",
+    "category": "tool",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/copper_pickaxe",
+    "tool": "pickaxe",
+    "tier": 2,
+    "power": 4,
+    "slot": "tool",
+    "durability": 160,
+    "weight": 1.5
+  },
+  "copper_sickle": {
+    "name_key": "item.copper_sickle",
+    "category": "tool",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/copper_sickle",
+    "tool": "sickle",
+    "tier": 2,
+    "power": 3,
+    "slot": "tool",
+    "durability": 160,
+    "weight": 1.5
+  },
+  "steel_axe": {
+    "name_key": "item.steel_axe",
+    "category": "tool",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/steel_axe",
+    "tool": "axe",
+    "tier": 3,
+    "power": 6,
+    "slot": "tool",
+    "durability": 420,
+    "weight": 1.5
+  },
+  "steel_pickaxe": {
+    "name_key": "item.steel_pickaxe",
+    "category": "tool",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/steel_pickaxe",
+    "tool": "pickaxe",
+    "tier": 3,
+    "power": 6,
+    "slot": "tool",
+    "durability": 420,
+    "weight": 1.5
+  },
+  "steel_sickle": {
+    "name_key": "item.steel_sickle",
+    "category": "tool",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/steel_sickle",
+    "tool": "sickle",
+    "tier": 3,
+    "power": 5,
+    "slot": "tool",
+    "durability": 420,
+    "weight": 1.5
+  },
+  "copper_sword": {
+    "name_key": "item.copper_sword",
+    "category": "weapon",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/copper_sword",
+    "slot": "weapon",
+    "damage": 12,
+    "durability": 200,
+    "reach": 2.5,
+    "speed": 1.1,
+    "weight": 2.5
+  },
+  "iron_sword": {
+    "name_key": "item.iron_sword",
+    "category": "weapon",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/iron_sword",
+    "slot": "weapon",
+    "damage": 16,
+    "durability": 280,
+    "reach": 2.6,
+    "speed": 1.05,
+    "weight": 2.5
+  },
+  "steel_sword": {
+    "name_key": "item.steel_sword",
+    "category": "weapon",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/steel_sword",
+    "slot": "weapon",
+    "damage": 21,
+    "durability": 420,
+    "reach": 2.7,
+    "speed": 1.0,
+    "weight": 2.5
+  },
+  "stone_club": {
+    "name_key": "item.stone_club",
+    "category": "weapon",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/stone_club",
+    "slot": "weapon",
+    "damage": 9,
+    "durability": 150,
+    "reach": 2.2,
+    "speed": 0.8,
+    "weight": 2.5,
+    "stun": true
+  },
+  "iron_spear": {
+    "name_key": "item.iron_spear",
+    "category": "weapon",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/iron_spear",
+    "slot": "weapon",
+    "damage": 13,
+    "durability": 260,
+    "reach": 2.9,
+    "speed": 1.1,
+    "weight": 2.5
+  },
+  "war_axe": {
+    "name_key": "item.war_axe",
+    "category": "weapon",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/war_axe",
+    "slot": "weapon",
+    "damage": 19,
+    "durability": 350,
+    "reach": 2.4,
+    "speed": 0.85,
+    "weight": 2.5
+  },
+  "hunter_bow": {
+    "name_key": "item.hunter_bow",
+    "category": "weapon",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/hunter_bow",
+    "slot": "weapon",
+    "damage": 15,
+    "durability": 300,
+    "ranged": true,
+    "ammo": "arrow",
+    "weight": 2.5
+  },
+  "iron_arrow": {
+    "name_key": "item.iron_arrow",
+    "category": "ammo",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/iron_arrow",
+    "damage": 6,
+    "weight": 0.2
+  },
+  "leather_cap": {
+    "name_key": "item.leather_cap",
+    "category": "armor",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/leather_cap",
+    "slot": "head",
+    "armor": 2,
+    "warmth": 0,
+    "durability": 160,
+    "weight": 2.0
+  },
+  "leather_tunic": {
+    "name_key": "item.leather_tunic",
+    "category": "armor",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/leather_tunic",
+    "slot": "chest",
+    "armor": 4,
+    "warmth": 1,
+    "durability": 200,
+    "weight": 4.5
+  },
+  "leather_pants": {
+    "name_key": "item.leather_pants",
+    "category": "armor",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/leather_pants",
+    "slot": "legs",
+    "armor": 3,
+    "warmth": 0,
+    "durability": 180,
+    "weight": 3.0
+  },
+  "leather_boots": {
+    "name_key": "item.leather_boots",
+    "category": "armor",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/leather_boots",
+    "slot": "feet",
+    "armor": 2,
+    "warmth": 0,
+    "durability": 160,
+    "weight": 2.0
+  },
+  "copper_helm": {
+    "name_key": "item.copper_helm",
+    "category": "armor",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/copper_helm",
+    "slot": "head",
+    "armor": 4,
+    "warmth": 0,
+    "durability": 200,
+    "weight": 2.0
+  },
+  "copper_plate": {
+    "name_key": "item.copper_plate",
+    "category": "armor",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/copper_plate",
+    "slot": "chest",
+    "armor": 7,
+    "warmth": 0,
+    "durability": 260,
+    "weight": 4.5
+  },
+  "copper_greaves": {
+    "name_key": "item.copper_greaves",
+    "category": "armor",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/copper_greaves",
+    "slot": "legs",
+    "armor": 5,
+    "warmth": 0,
+    "durability": 220,
+    "weight": 3.0
+  },
+  "copper_sabatons": {
+    "name_key": "item.copper_sabatons",
+    "category": "armor",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/copper_sabatons",
+    "slot": "feet",
+    "armor": 3,
+    "warmth": 0,
+    "durability": 180,
+    "weight": 2.0
+  },
+  "steel_helm": {
+    "name_key": "item.steel_helm",
+    "category": "armor",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/steel_helm",
+    "slot": "head",
+    "armor": 7,
+    "warmth": 0,
+    "durability": 260,
+    "weight": 2.0
+  },
+  "steel_plate": {
+    "name_key": "item.steel_plate",
+    "category": "armor",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/steel_plate",
+    "slot": "chest",
+    "armor": 12,
+    "warmth": 0,
+    "durability": 360,
+    "weight": 4.5
+  },
+  "steel_greaves": {
+    "name_key": "item.steel_greaves",
+    "category": "armor",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/steel_greaves",
+    "slot": "legs",
+    "armor": 9,
+    "warmth": 0,
+    "durability": 300,
+    "weight": 3.0
+  },
+  "steel_sabatons": {
+    "name_key": "item.steel_sabatons",
+    "category": "armor",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/steel_sabatons",
+    "slot": "feet",
+    "armor": 5,
+    "warmth": 0,
+    "durability": 220,
+    "weight": 2.0
+  },
+  "wheat": {
+    "name_key": "item.wheat",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/wheat",
+    "food": 4,
+    "weight": 0.3
+  },
+  "carrot": {
+    "name_key": "item.carrot",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/carrot",
+    "food": 10,
+    "heal": 1,
+    "weight": 0.3
+  },
+  "apple": {
+    "name_key": "item.apple",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/apple",
+    "food": 14,
+    "heal": 2,
+    "weight": 0.3
+  },
+  "mushroom": {
+    "name_key": "item.mushroom",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/mushroom",
+    "food": 8,
+    "weight": 0.3
+  },
+  "bread": {
+    "name_key": "item.bread",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/bread",
+    "food": 30,
+    "heal": 2,
+    "effects": {
+      "well_fed": 180
+    },
+    "weight": 0.3
+  },
+  "roast_egg": {
+    "name_key": "item.roast_egg",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/roast_egg",
+    "food": 22,
+    "heal": 3,
+    "effects": {
+      "well_fed": 180
+    },
+    "weight": 0.3
+  },
+  "fish_stew": {
+    "name_key": "item.fish_stew",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/fish_stew",
+    "food": 38,
+    "heal": 8,
+    "effects": {
+      "well_fed": 180
+    },
+    "weight": 0.3
+  },
+  "mushroom_soup": {
+    "name_key": "item.mushroom_soup",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/mushroom_soup",
+    "food": 28,
+    "heal": 6,
+    "effects": {
+      "well_fed": 180
+    },
+    "weight": 0.3
+  },
+  "apple_pie": {
+    "name_key": "item.apple_pie",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 99,
+    "icon": "items/apple_pie",
+    "food": 40,
+    "heal": 10,
+    "effects": {
+      "well_fed": 180
+    },
+    "weight": 0.3
+  },
+  "cooked_fish": {
+    "name_key": "item.cooked_fish",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/cooked_fish",
+    "food": 26,
+    "heal": 5,
+    "effects": {
+      "well_fed": 180
+    },
+    "weight": 0.3
+  },
+  "hearty_stew": {
+    "name_key": "item.hearty_stew",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 99,
+    "icon": "items/hearty_stew",
+    "food": 50,
+    "heal": 14,
+    "effects": {
+      "well_fed": 180
+    },
+    "weight": 0.3
+  },
+  "wheat_seed": {
+    "name_key": "item.wheat_seed",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/wheat_seed",
+    "weight": 0.2
+  },
+  "carrot_seed": {
+    "name_key": "item.carrot_seed",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/carrot_seed",
+    "weight": 0.2
+  },
+  "bandage": {
+    "name_key": "item.bandage",
+    "category": "consumable",
+    "rarity": "common",
+    "stack": 30,
+    "icon": "items/bandage",
+    "heal": 20,
+    "weight": 0.3
+  },
+  "repair_kit": {
+    "name_key": "item.repair_kit",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "stack": 30,
+    "icon": "items/repair_kit",
+    "weight": 0.3
+  },
+  "health_potion": {
+    "name_key": "item.health_potion",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "stack": 30,
+    "icon": "items/health_potion",
+    "heal": 50,
+    "weight": 0.3
+  },
+  "swift_potion": {
+    "name_key": "item.swift_potion",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "stack": 30,
+    "icon": "items/swift_potion",
+    "effects": {
+      "swift": 90
+    },
+    "weight": 0.3
+  },
+  "strength_potion": {
+    "name_key": "item.strength_potion",
+    "category": "consumable",
+    "rarity": "rare",
+    "stack": 30,
+    "icon": "items/strength_potion",
+    "effects": {
+      "strength": 90
+    },
+    "weight": 0.3
+  },
+  "regen_potion": {
+    "name_key": "item.regen_potion",
+    "category": "consumable",
+    "rarity": "rare",
+    "stack": 30,
+    "icon": "items/regen_potion",
+    "heal": 10,
+    "effects": {
+      "regen": 60
+    },
+    "weight": 0.3
+  },
+  "pumpkin": {
+    "name_key": "item.pumpkin",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/pumpkin",
+    "food": 16,
+    "heal": 1,
+    "weight": 0.3
+  },
+  "pumpkin_seed": {
+    "name_key": "item.pumpkin_seed",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/pumpkin_seed",
+    "weight": 0.2
+  },
+  "sunpetal_seed": {
+    "name_key": "item.sunpetal_seed",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/sunpetal_seed",
+    "weight": 0.2
+  },
+  "potato": {
+    "name_key": "item.potato",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/potato",
+    "food": 9,
+    "weight": 0.3
+  },
+  "potato_seed": {
+    "name_key": "item.potato_seed",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/potato_seed",
+    "weight": 0.2
+  },
+  "pumpkin_soup": {
+    "name_key": "item.pumpkin_soup",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/pumpkin_soup",
+    "food": 34,
+    "heal": 8,
+    "effects": {
+      "well_fed": 180
+    },
+    "weight": 0.3
+  },
+  "baked_potato": {
+    "name_key": "item.baked_potato",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/baked_potato",
+    "food": 24,
+    "heal": 3,
+    "effects": {
+      "well_fed": 120
+    },
+    "weight": 0.3
+  },
+  "stamina_stew": {
+    "name_key": "item.stamina_stew",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 99,
+    "icon": "items/stamina_stew",
+    "food": 44,
+    "heal": 10,
+    "effects": {
+      "well_fed": 240,
+      "swift": 60
+    },
+    "weight": 0.3
+  },
+  "wooden_club": {
+    "name_key": "item.wooden_club",
+    "category": "weapon",
+    "rarity": "common",
+    "stack": 1,
+    "damage": 4,
+    "stun_tool": true,
+    "weight": 2.0,
+    "stun": true
+  },
+  "corn": {
+    "name_key": "item.corn",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/corn",
+    "weight": 0.25,
+    "food": 12
+  },
+  "soybean": {
+    "name_key": "item.soybean",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/soybean",
+    "weight": 0.25,
+    "food": 6
+  },
+  "sugar_cane": {
+    "name_key": "item.sugar_cane",
+    "category": "food",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/sugar_cane",
+    "weight": 0.25,
+    "food": 5
+  },
+  "honey": {
+    "name_key": "item.honey",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/honey",
+    "weight": 0.25,
+    "food": 18,
+    "heal": 4
+  },
+  "apple_jam": {
+    "name_key": "item.apple_jam",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/apple_jam",
+    "weight": 0.25,
+    "food": 40,
+    "heal": 4
+  },
+  "egg_crepe": {
+    "name_key": "item.egg_crepe",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/egg_crepe",
+    "weight": 0.25,
+    "food": 45,
+    "heal": 5
+  },
+  "pork_bun": {
+    "name_key": "item.pork_bun",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/pork_bun",
+    "weight": 0.25,
+    "food": 70,
+    "heal": 8,
+    "effects": {
+      "well_fed": 180
+    }
+  },
+  "corn_soup": {
+    "name_key": "item.corn_soup",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/corn_soup",
+    "weight": 0.25,
+    "food": 36,
+    "heal": 6
+  },
+  "honey_toast": {
+    "name_key": "item.honey_toast",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 99,
+    "icon": "items/honey_toast",
+    "weight": 0.25,
+    "food": 60,
+    "heal": 12,
+    "effects": {
+      "well_fed": 240,
+      "regen": 30
+    }
+  },
+  "meat_feed": {
+    "name_key": "item.meat_feed",
+    "category": "consumable",
+    "rarity": "common",
+    "stack": 50,
+    "weight": 0.3
+  },
+  "corn_seed": {
+    "name_key": "item.corn_seed",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/corn_seed",
+    "weight": 0.25
+  },
+  "soybean_seed": {
+    "name_key": "item.soybean_seed",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/soybean_seed",
+    "weight": 0.25
+  },
+  "dragon_grass": {
+    "name_key": "item.dragon_grass",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 30,
+    "weight": 0.2,
+    "icon": "items/dragon_grass"
+  },
+  "ember_fish": {
+    "name_key": "item.ember_fish",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 30,
+    "weight": 0.5,
+    "icon": "items/ember_fish",
+    "food": 8,
+    "heal": 2
+  },
+  "spiced_meat_feed": {
+    "name_key": "item.spiced_meat_feed",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 30,
+    "weight": 0.4,
+    "icon": "items/spiced_meat_feed"
+  },
+  "ember_drake_feed": {
+    "name_key": "item.ember_drake_feed",
+    "category": "food",
+    "rarity": "epic",
+    "stack": 20,
+    "weight": 1.0,
+    "icon": "items/ember_drake_feed",
+    "food": 35,
+    "heal": 12
+  },
+  "frost_lotus": {
+    "name_key": "item.frost_lotus",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 30,
+    "icon": "items/frost_lotus",
+    "weight": 0.2
+  },
+  "glimmer_mushroom": {
+    "name_key": "item.glimmer_mushroom",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 50,
+    "icon": "items/glimmer_mushroom",
+    "weight": 0.15
+  },
+  "thunderfin": {
+    "name_key": "item.thunderfin",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/thunderfin",
+    "weight": 0.7
+  },
+  "mossback_scale": {
+    "name_key": "item.mossback_scale",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 50,
+    "icon": "items/mossback_scale",
+    "weight": 0.5
+  },
+  "hawk_feather": {
+    "name_key": "item.hawk_feather",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 50,
+    "icon": "items/hawk_feather",
+    "weight": 0.1
+  },
+  "frost_lynx_feed": {
+    "name_key": "item.frost_lynx_feed",
+    "category": "feed",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/frost_lynx_feed",
+    "weight": 0.5
+  },
+  "mossback_feed": {
+    "name_key": "item.mossback_feed",
+    "category": "feed",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/mossback_feed",
+    "weight": 0.5
+  },
+  "cinder_hawk_feed": {
+    "name_key": "item.cinder_hawk_feed",
+    "category": "feed",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/cinder_hawk_feed",
+    "weight": 0.5
+  },
+  "glimmer_stew": {
+    "name_key": "item.glimmer_stew",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 20,
+    "icon": "items/glimmer_stew",
+    "weight": 0.3,
+    "food": 38,
+    "heal": 8,
+    "effects": {
+      "well_fed": 180
+    }
+  },
+  "thunderfin_skewer": {
+    "name_key": "item.thunderfin_skewer",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/thunderfin_skewer",
+    "weight": 0.3,
+    "food": 42,
+    "heal": 9,
+    "effects": {
+      "well_fed": 180,
+      "swift": 35
+    }
+  },
+  "frost_lotus_tonic": {
+    "name_key": "item.frost_lotus_tonic",
+    "category": "consumable",
+    "rarity": "rare",
+    "stack": 10,
+    "icon": "items/frost_lotus_tonic",
+    "weight": 0.2,
+    "heal": 14,
+    "effects": {
+      "regen": 90
+    }
+  },
+  "seaweed": {
+    "name_key": "item.seaweed",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/seaweed",
+    "weight": 0.2
+  },
+  "moss": {
+    "name_key": "item.moss",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/moss",
+    "weight": 0.2
+  },
+  "uncommon_meat_feed": {
+    "name_key": "item.uncommon_meat_feed",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 30,
+    "icon": "items/uncommon_meat_feed",
+    "weight": 0.35
+  },
+  "glacial_wyrm_feed": {
+    "name_key": "item.glacial_wyrm_feed",
+    "category": "feed",
+    "rarity": "epic",
+    "stack": 20,
+    "icon": "items/glacial_wyrm_feed",
+    "weight": 0.5
+  },
+  "weathered_map": {
+    "name_key": "item.weathered_map",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/map",
+    "weight": 0.1
+  },
+  "treasure_scroll": {
+    "name_key": "item.treasure_scroll",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 5,
+    "icon": "items/scroll",
+    "weight": 0.1
+  },
+  "gold_coin": {
+    "name_key": "item.gold_coin",
+    "category": "currency",
+    "rarity": "uncommon",
+    "stack": 999,
+    "icon": "items/coin",
+    "weight": 0.01
+  },
+  "glassfin": {
+    "name_key": "item.glassfin",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/fish",
+    "weight": 0.2,
+    "ornamental_fish": true,
+    "food": 2
+  },
+  "moon_koi": {
+    "name_key": "item.moon_koi",
+    "category": "food",
+    "rarity": "epic",
+    "stack": 10,
+    "icon": "items/fish",
+    "weight": 0.3,
+    "ornamental_fish": true,
+    "food": 2
+  },
+  "coral_betta": {
+    "name_key": "item.coral_betta",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/fish",
+    "weight": 0.2,
+    "ornamental_fish": true,
+    "food": 2
+  },
+  "ornamental_bait": {
+    "name_key": "item.ornamental_bait",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 30,
+    "icon": "items/seed",
+    "weight": 0.1
+  },
+  "truffle": {
+    "name_key": "item.truffle",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/mushroom",
+    "weight": 0.3
+  },
+  "rabbit_fur": {
+    "name_key": "item.rabbit_fur",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/feather",
+    "weight": 0.2
+  },
+  "aquarium_glass": {
+    "name_key": "item.aquarium_glass",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/gem",
+    "weight": 0.5
+  },
+  "treasure_compass": {
+    "name_key": "item.treasure_compass",
+    "category": "tool",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/map",
+    "weight": 0.5
+  },
+  "expedition_token": {
+    "name_key": "item.expedition_token",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/scroll",
+    "weight": 0.1
+  },
+  "mythril_ingot": {
+    "name_key": "item.mythril_ingot",
+    "category": "material",
+    "rarity": "epic",
+    "stack": 50,
+    "icon": "ingot",
+    "weight": 1.2
+  },
+  "mythril_sword": {
+    "name_key": "item.mythril_sword",
+    "category": "weapon",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "sword",
+    "weight": 3.0,
+    "damage": 28
+  },
+  "mythril_axe": {
+    "name_key": "item.mythril_axe",
+    "category": "tool",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "axe",
+    "weight": 3.5,
+    "tool": "axe"
+  },
+  "mythril_pickaxe": {
+    "name_key": "item.mythril_pickaxe",
+    "category": "tool",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "pickaxe",
+    "weight": 3.5,
+    "tool": "pickaxe"
+  },
+  "mythril_helm": {
+    "name_key": "item.mythril_helm",
+    "category": "armor",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "helm",
+    "weight": 2.0,
+    "slot": "head",
+    "armor": 12
+  },
+  "mythril_plate": {
+    "name_key": "item.mythril_plate",
+    "category": "armor",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "armor",
+    "weight": 5.0,
+    "slot": "chest",
+    "armor": 22
+  },
+  "mythril_greaves": {
+    "name_key": "item.mythril_greaves",
+    "category": "armor",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "pants",
+    "weight": 3.0,
+    "slot": "legs",
+    "armor": 14
+  },
+  "mythril_sabatons": {
+    "name_key": "item.mythril_sabatons",
+    "category": "armor",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "boots",
+    "weight": 2.0,
+    "slot": "feet",
+    "armor": 10
+  },
+  "legend_bow": {
+    "name_key": "item.legend_bow",
+    "category": "weapon",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "bow",
+    "weight": 2.5,
+    "ranged": true,
+    "damage": 32
+  },
+  "dragon_plate": {
+    "name_key": "item.dragon_plate",
+    "category": "armor",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "armor",
+    "weight": 6.0,
+    "slot": "chest",
+    "armor": 30
+  },
+  "iron_plate": {
+    "name_key": "item.iron_plate",
+    "category": "armor",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "armor",
+    "weight": 4.5,
+    "slot": "chest",
+    "armor": 10
+  },
+  "iron_greaves": {
+    "name_key": "item.iron_greaves",
+    "category": "armor",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "pants",
+    "weight": 3.0,
+    "slot": "legs",
+    "armor": 7
+  },
+  "iron_sabatons": {
+    "name_key": "item.iron_sabatons",
+    "category": "armor",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "boots",
+    "weight": 2.0,
+    "slot": "feet",
+    "armor": 5
+  },
+  "steel_knife": {
+    "name_key": "item.steel_knife",
+    "category": "weapon",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "sword",
+    "weight": 1.2,
+    "damage": 14
+  },
+  "steel_spear": {
+    "name_key": "item.steel_spear",
+    "category": "weapon",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "spear",
+    "weight": 2.8,
+    "damage": 18
+  },
+  "reinforced_shield": {
+    "name_key": "item.reinforced_shield",
+    "category": "armor",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "shield",
+    "weight": 3.5,
+    "slot": "offhand",
+    "armor": 8
+  },
+  "traveler_cloak": {
+    "name_key": "item.traveler_cloak",
+    "category": "armor",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "cape",
+    "weight": 1.5,
+    "slot": "chest",
+    "armor": 6
+  },
+  "frost_arrow": {
+    "name_key": "item.frost_arrow",
+    "category": "ammo",
+    "rarity": "rare",
+    "stack": 99,
+    "icon": "arrow",
+    "weight": 0.05,
+    "damage": 6
+  },
+  "survival_pack": {
+    "name_key": "item.survival_pack",
+    "category": "armor",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "bag",
+    "weight": 2.0,
+    "slot": "back",
+    "armor": 2
+  },
+  "golden_amulet": {
+    "name_key": "item.golden_amulet",
+    "category": "armor",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "gem",
+    "weight": 0.4,
+    "slot": "neck",
+    "armor": 3
+  },
+  "hunter_trap": {
+    "name_key": "item.hunter_trap",
+    "category": "tool",
+    "rarity": "rare",
+    "stack": 10,
+    "icon": "trap",
+    "weight": 1.5
+  },
+  "ember_arrow": {
+    "name_key": "item.ember_arrow",
+    "category": "ammo",
+    "rarity": "epic",
+    "stack": 99,
+    "icon": "arrow",
+    "weight": 0.05,
+    "damage": 8
+  },
+  "chain_coif": {
+    "name_key": "item.chain_coif",
+    "category": "armor",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "helm",
+    "weight": 2.2,
+    "slot": "head",
+    "armor": 9
+  },
+  "ring_of_vigor": {
+    "name_key": "item.ring_of_vigor",
+    "category": "armor",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "ring",
+    "weight": 0.2,
+    "slot": "ring",
+    "armor": 2
+  },
+  "heavy_crossbow": {
+    "name_key": "item.heavy_crossbow",
+    "category": "weapon",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "bow",
+    "weight": 4.0,
+    "ranged": true,
+    "damage": 24
+  },
+  "crystal_lens": {
+    "name_key": "item.crystal_lens",
+    "category": "tool",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "gem",
+    "weight": 0.5
+  },
+  "silver_saber": {
+    "name_key": "item.silver_saber",
+    "category": "weapon",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "sword",
+    "weight": 2.5,
+    "damage": 22
+  },
+  "ranger_hood": {
+    "name_key": "item.ranger_hood",
+    "category": "armor",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "helm",
+    "weight": 1.0,
+    "slot": "head",
+    "armor": 8
+  },
+  "storm_bolt": {
+    "name_key": "item.storm_bolt",
+    "category": "ammo",
+    "rarity": "epic",
+    "stack": 50,
+    "icon": "arrow",
+    "weight": 0.08,
+    "damage": 10
+  },
+  "master_repair_kit": {
+    "name_key": "item.master_repair_kit",
+    "category": "consumable",
+    "rarity": "epic",
+    "stack": 20,
+    "icon": "kit",
+    "weight": 0.5
+  },
+  "adamant_shard": {
+    "name_key": "item.adamant_shard",
+    "category": "material",
+    "rarity": "epic",
+    "stack": 50,
+    "icon": "ore",
+    "weight": 0.8
+  },
+  "mythril_sickle": {
+    "name_key": "item.mythril_sickle",
+    "category": "tool",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "sickle",
+    "weight": 2.0,
+    "tool": "sickle"
+  },
+  "mythril_spear": {
+    "name_key": "item.mythril_spear",
+    "category": "weapon",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "spear",
+    "weight": 3.0,
+    "damage": 26
+  },
+  "mythril_shield": {
+    "name_key": "item.mythril_shield",
+    "category": "armor",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "shield",
+    "weight": 4.0,
+    "slot": "offhand",
+    "armor": 14
+  },
+  "mythril_gauntlets": {
+    "name_key": "item.mythril_gauntlets",
+    "category": "armor",
+    "rarity": "epic",
+    "stack": 1,
+    "icon": "gloves",
+    "weight": 1.5,
+    "slot": "hands",
+    "armor": 8
+  },
+  "titan_blade": {
+    "name_key": "item.titan_blade",
+    "category": "weapon",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "sword",
+    "weight": 4.0,
+    "damage": 34
+  },
+  "shadow_cloak": {
+    "name_key": "item.shadow_cloak",
+    "category": "armor",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "cape",
+    "weight": 1.8,
+    "slot": "chest",
+    "armor": 12
+  },
+  "storm_greatbow": {
+    "name_key": "item.storm_greatbow",
+    "category": "weapon",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "bow",
+    "weight": 3.5,
+    "ranged": true,
+    "damage": 36
+  },
+  "aegis_plate": {
+    "name_key": "item.aegis_plate",
+    "category": "armor",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "armor",
+    "weight": 6.5,
+    "slot": "chest",
+    "armor": 28
+  },
+  "crown_of_isles": {
+    "name_key": "item.crown_of_isles",
+    "category": "armor",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "crown",
+    "weight": 1.2,
+    "slot": "head",
+    "armor": 16
+  },
+  "dragon_helm": {
+    "name_key": "item.dragon_helm",
+    "category": "armor",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "helm",
+    "weight": 2.5,
+    "slot": "head",
+    "armor": 18
+  },
+  "dragon_greaves": {
+    "name_key": "item.dragon_greaves",
+    "category": "armor",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "pants",
+    "weight": 4.0,
+    "slot": "legs",
+    "armor": 20
+  },
+  "dragon_gauntlets": {
+    "name_key": "item.dragon_gauntlets",
+    "category": "armor",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "gloves",
+    "weight": 2.0,
+    "slot": "hands",
+    "armor": 12
+  },
+  "crown_of_origin": {
+    "name_key": "item.crown_of_origin",
+    "category": "armor",
+    "rarity": "legendary",
+    "stack": 1,
+    "icon": "crown",
+    "weight": 1.0,
+    "slot": "head",
+    "armor": 20
+  },
+  "sleeping_bag": {
+    "name_key": "item.sleeping_bag",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 5,
+    "icon": "bag",
+    "weight": 2.0,
+    "place_building": "sleeping_bag"
+  },
+  "home_sign": {
+    "name_key": "item.home_sign",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 10,
+    "icon": "sign",
+    "weight": 1.0,
+    "place_building": "home_sign"
+  },
+  "recall_scroll": {
+    "name_key": "item.recall_scroll",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "stack": 20,
+    "icon": "scroll",
+    "weight": 0.2,
+    "use": "recall_home"
+  },
+  "bed": {
+    "name_key": "item.bed",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 5,
+    "icon": "bed",
+    "weight": 4.0,
+    "place_building": "bed"
+  },
+  "collar": {
+    "name_key": "item.collar",
+    "category": "tool",
+    "rarity": "common",
+    "stack": 20,
+    "weight": 0.5,
+    "tame_capture": true
+  },
+  "snare": {
+    "name_key": "item.snare",
+    "category": "tool",
+    "rarity": "common",
+    "stack": 20,
+    "weight": 0.4,
+    "tame_capture": true
+  },
+  "wheat_feed": {
+    "name_key": "item.wheat_feed",
+    "category": "consumable",
+    "rarity": "common",
+    "stack": 50,
+    "weight": 0.3
+  },
+  "raft": {
+    "name_key": "item.raft",
+    "category": "vehicle",
+    "rarity": "uncommon",
+    "stack": 1,
+    "weight": 8.0,
+    "place_vehicle": "raft"
+  },
+  "treasure_map": {
+    "name_key": "item.treasure_map",
+    "category": "quest",
+    "rarity": "uncommon",
+    "stack": 10,
+    "weight": 0.1,
+    "use": "dig_treasure"
+  },
+  "fur_coat": {
+    "name_key": "item.fur_coat",
+    "category": "armor",
+    "rarity": "uncommon",
+    "stack": 1,
+    "slot": "chest",
+    "armor": 4,
+    "warmth": 25,
+    "weight": 3.0
+  },
+  "linen_shirt": {
+    "name_key": "item.linen_shirt",
+    "category": "armor",
+    "rarity": "common",
+    "stack": 1,
+    "slot": "chest",
+    "armor": 1,
+    "warmth": 5,
+    "weight": 1.0
+  },
+  "milk_bottle": {
+    "name_key": "item.milk_bottle",
+    "category": "food",
+    "rarity": "common",
+    "stack": 20,
+    "food": 15,
+    "water": 10,
+    "heal": 5,
+    "weight": 0.5
+  },
+  "floor_wood": {
+    "name_key": "item.floor_wood",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "floor_wood"
+  },
+  "wall_wood": {
+    "name_key": "item.wall_wood",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "wall_wood"
+  },
+  "door_wood": {
+    "name_key": "item.door_wood",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "door_wood"
+  },
+  "roof_wood": {
+    "name_key": "item.roof_wood",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "roof_wood"
+  },
+  "stairs_wood": {
+    "name_key": "item.stairs_wood",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "stairs_wood"
+  },
+  "production_basket": {
+    "name_key": "item.production_basket",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "production_basket"
+  },
+  "fang": {
+    "name_key": "item.fang",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 20,
+    "weight": 0.2
+  }
+}

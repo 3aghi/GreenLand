@@ -1,0 +1,28 @@
+MERGE RULES - several AIs work in parallel on GreenLand, each returns a SMALL zip, the owner extracts all zips
+into one folder. Follow these rules so nothing collides.
+
+1. NEVER edit shared files: simulation.gd, ids.gd, game_client.gd, app_flow.gd, data/*.json (core tables),
+   data/localization/en.json|fa.json, GameData, Localization. If you absolutely need a change there, write it
+   in CHANGES.txt under "SHARED EDIT REQUEST" with the exact lines; the integrator applies it.
+2. Add content ONLY through modules (auto-loaded, no registration needed):
+   - Data: data/modules/<packet>_<topic>.json  =  {"items": {...}, "recipes": {...}, "creatures": {...}, ...}
+           Ids must be NEW and prefixed with your packet letter-name (e.g. farm_, pet_, combat_, world_, house_).
+           Duplicate ids are an error. New table names are allowed (they are created on load).
+   - Text:  data/localization/modules/<packet>_<topic>.en.json and .fa.json (flat "key": "text"; both required).
+   - Systems: src/sim/modules/<packet>_<name>.gd  (extends SimSystem; auto-registered; use setup()/tick()
+              and sim.register_command with command ids that start with your prefix, e.g. "farm_water").
+   - Events to the client: sim.emit_event({... "type": "farm_x", "mirror_flags": {...}}) or
+              {"player": pid, "player_fields": {...}} - GameClient merges these into the mirror automatically.
+   - Client/UI: new files only, e.g. src/ui/<packet>_*.gd, src/client/<packet>_*.gd. Hook UI to the game with
+              EventBus signals or a node added to the HUD by a small file of yours; list the one line the
+              integrator must add in CHANGES.txt.
+3. Tests: tests/cases/test_<packet>_*.gd (new files only). Every test must pass: run import, validator, tests.
+4. Deliver a zip of ONLY the new/changed files, same folder structure, max 10 MB, plus CHANGES.txt
+   (what you added, ids, commands, events, SHARED EDIT REQUESTs, how to try it, what is untested).
+   Name: GreenLand_<packet>_delta.zip. Send it BEFORE you run out of usage; send partial work early.
+5. Gameplay first, graphics later: simple boxes/capsules, no animations. Give cheap feedback instead:
+   hit effect, floating damage numbers, camera shake, sound id, toasts. Keep visual code separate from rules so
+   models can be swapped later.
+
+INTEGRATOR (last AI): extract all deltas in order packet-0, A, B, C, D, E, F, apply SHARED EDIT REQUESTs, run
+import + validate + tests + screenshots, fix conflicts, then ship GreenLand_handoff_011.zip.

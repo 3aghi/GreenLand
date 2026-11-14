@@ -1,0 +1,373 @@
+{
+  "campfire": {
+    "name_key": "building.campfire",
+    "cost": {
+      "wood": 3,
+      "stone": 2
+    },
+    "category": "utility",
+    "size": 1.0,
+    "station": "campfire",
+    "light_radius": 9
+  },
+  "workbench": {
+    "name_key": "building.workbench",
+    "cost": {
+      "plank": 6,
+      "rope": 2
+    },
+    "category": "utility",
+    "size": 2.0,
+    "station": "workbench"
+  },
+  "furnace": {
+    "name_key": "building.furnace",
+    "cost": {
+      "stone": 12,
+      "clay": 4
+    },
+    "category": "utility",
+    "size": 2.0,
+    "station": "furnace"
+  },
+  "garden": {
+    "name_key": "building.garden",
+    "cost": {
+      "soil": 4,
+      "sunpetal": 3
+    },
+    "category": "production",
+    "size": 2.0,
+    "produces": "sunpetal",
+    "interval_s": 25
+  },
+  "well": {
+    "name_key": "building.well",
+    "cost": {
+      "stone": 8,
+      "sand": 3
+    },
+    "category": "utility",
+    "size": 1.5,
+    "gives_water": true
+  },
+  "hut": {
+    "name_key": "building.hut",
+    "cost": {
+      "wood": 10,
+      "stone": 6,
+      "sand": 4
+    },
+    "category": "shelter",
+    "size": 3.0,
+    "sleeps": 2
+  },
+  "storage_chest": {
+    "name_key": "building.storage_chest",
+    "cost": {
+      "plank": 5
+    },
+    "category": "utility",
+    "size": 1.0,
+    "slots": 24
+  },
+  "animal_pen": {
+    "name_key": "building.animal_pen",
+    "cost": {
+      "plank": 8,
+      "rope": 3
+    },
+    "category": "production",
+    "size": 4.0
+  },
+  "dock": {
+    "name_key": "building.dock",
+    "cost": {
+      "plank": 12,
+      "rope": 4
+    },
+    "category": "travel",
+    "size": 3.0,
+    "needs_shore": true
+  },
+  "wood_foundation": {
+    "name_key": "building.wood_foundation",
+    "cost": {
+      "plank": 4
+    },
+    "category": "piece",
+    "size": 2.0,
+    "snap": true
+  },
+  "wood_wall": {
+    "name_key": "building.wood_wall",
+    "cost": {
+      "plank": 3
+    },
+    "category": "piece",
+    "size": 2.0,
+    "snap": true
+  },
+  "wood_roof": {
+    "name_key": "building.wood_roof",
+    "cost": {
+      "plank": 3
+    },
+    "category": "piece",
+    "size": 2.0,
+    "snap": true
+  },
+  "wood_door": {
+    "name_key": "building.wood_door",
+    "cost": {
+      "plank": 2
+    },
+    "category": "piece",
+    "size": 2.0,
+    "snap": true
+  },
+  "anvil": {
+    "name_key": "building.anvil",
+    "cost": {
+      "iron_ingot": 5,
+      "plank": 2
+    },
+    "category": "utility",
+    "size": 1.2,
+    "station": "anvil"
+  },
+  "bed": {
+    "name_key": "building.bed",
+    "cost": {
+      "plank": 4,
+      "cloth": 3,
+      "feather": 4
+    },
+    "category": "shelter",
+    "size": 1.8,
+    "sleeps": 1,
+    "respawn": true,
+    "bind_on_interact": true
+  },
+  "stone_wall": {
+    "name_key": "building.stone_wall",
+    "cost": {
+      "stone": 8,
+      "clay": 2
+    },
+    "category": "shelter",
+    "size": 2.0
+  },
+  "fence": {
+    "name_key": "building.fence",
+    "cost": {
+      "wood": 3,
+      "rope": 1
+    },
+    "category": "shelter",
+    "size": 1.5
+  },
+  "crop_field": {
+    "name_key": "building.crop_field",
+    "cost": {
+      "soil": 6,
+      "plank": 2
+    },
+    "category": "production",
+    "size": 2.0,
+    "crop_plots": 4
+  },
+  "mill": {
+    "name_key": "building.mill",
+    "cost": {
+      "plank": 10,
+      "stone": 6,
+      "rope": 4
+    },
+    "category": "utility",
+    "size": 2.5,
+    "station": "mill"
+  },
+  "alchemy_table": {
+    "name_key": "building.alchemy_table",
+    "cost": {
+      "plank": 6,
+      "crystal": 2,
+      "clay": 3
+    },
+    "category": "utility",
+    "size": 1.6,
+    "station": "alchemy_table"
+  },
+  "beacon": {
+    "name_key": "building.beacon",
+    "cost": {
+      "stone": 30,
+      "plank": 4,
+      "crystal": 2
+    },
+    "category": "utility",
+    "size": 1.6,
+    "beacon": true,
+    "light_radius": 14
+  },
+  "hearth_cornerstone": {
+    "name_key": "building.hearth_cornerstone",
+    "cost": {
+      "wood": 60,
+      "stone": 60
+    },
+    "category": "shelter",
+    "size": 2.0,
+    "respawn": true,
+    "light_radius": 10
+  },
+  "aquarium": {
+    "name_key": "building.aquarium",
+    "cost": {
+      "plank": 12,
+      "aquarium_glass": 8,
+      "stone": 4
+    },
+    "category": "utility",
+    "size": 2.0,
+    "max_fish": 6
+  },
+  "sleeping_bag": {
+    "name_key": "building.sleeping_bag",
+    "cost": {
+      "cloth": 6,
+      "leather": 2
+    },
+    "category": "shelter",
+    "size": 1.2,
+    "respawn": true,
+    "bind_on_interact": true,
+    "sleeps": 1
+  },
+  "home_sign": {
+    "name_key": "building.home_sign",
+    "cost": {
+      "plank": 4,
+      "nails": 2
+    },
+    "category": "shelter",
+    "size": 1.0,
+    "respawn": true,
+    "bind_on_interact": true
+  },
+  "portal_shop": {
+    "name_key": "building.portal_shop",
+    "cost": {
+      "wood": 40,
+      "stone": 20,
+      "plank": 10
+    },
+    "category": "travel",
+    "size": 2.5,
+    "safe_zone": true,
+    "shop": true,
+    "shop_id": "portal_vendor"
+  },
+  "map_portal": {
+    "name_key": "building.map_portal",
+    "cost": {
+      "stone": 20,
+      "crystal": 2
+    },
+    "category": "travel",
+    "size": 2.0,
+    "map_portal": true,
+    "safe_zone": true
+  },
+  "floor_wood": {
+    "name_key": "building.floor_wood",
+    "cost": {
+      "plank": 4
+    },
+    "category": "house",
+    "size": 2.0,
+    "modular": true
+  },
+  "wall_wood": {
+    "name_key": "building.wall_wood",
+    "cost": {
+      "plank": 3
+    },
+    "category": "house",
+    "size": 2.0,
+    "modular": true
+  },
+  "door_wood": {
+    "name_key": "building.door_wood",
+    "cost": {
+      "plank": 4,
+      "nails": 2
+    },
+    "category": "house",
+    "size": 1.5,
+    "modular": true
+  },
+  "roof_wood": {
+    "name_key": "building.roof_wood",
+    "cost": {
+      "plank": 5
+    },
+    "category": "house",
+    "size": 2.2,
+    "modular": true
+  },
+  "stairs_wood": {
+    "name_key": "building.stairs_wood",
+    "cost": {
+      "plank": 6
+    },
+    "category": "house",
+    "size": 2.0,
+    "modular": true
+  },
+  "window_wood": {
+    "name_key": "building.window_wood",
+    "cost": {
+      "plank": 3
+    },
+    "category": "house",
+    "size": 1.5,
+    "modular": true
+  },
+  "production_basket": {
+    "name_key": "building.production_basket",
+    "cost": {
+      "cloth": 4,
+      "plank": 2
+    },
+    "category": "farm",
+    "size": 1.2,
+    "production": true
+  },
+  "boat_dock": {
+    "name_key": "building.boat_dock",
+    "cost": {
+      "plank": 20,
+      "rope": 4
+    },
+    "category": "travel",
+    "size": 3.0
+  },
+  "boss_altar": {
+    "name_key": "building.boss_altar",
+    "cost": {
+      "stone": 80
+    },
+    "category": "special",
+    "size": 3.0
+  },
+  "dungeon_entrance": {
+    "name_key": "building.dungeon_entrance",
+    "cost": {
+      "stone": 50
+    },
+    "category": "special",
+    "size": 2.5
+  }
+}

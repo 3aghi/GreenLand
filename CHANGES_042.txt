@@ -1,0 +1,21 @@
+GreenLand v042 — Local Wi-Fi multiplayer focus (Online paused)
+
+MENU
+- Online button disabled with toast (no dedicated server planned yet)
+- Solo + Local Wi-Fi are the active paths
+
+Wi-Fi LOBBY
+- Clear Host / Join sections
+- Shows local IP addresses for host to share
+- Server name + port
+- Continue previous Wi-Fi world (slot lan_world)
+- Username = account on that host
+
+HOST
+- start_lan_host_ex(name, port, server_name, load_save)
+- Saves to lan_world via Game.current_slot
+- Stable lan_<username> player ids (reconnect restores character)
+
+JOIN
+- Scan network or manual IP (hotspot often 192.168.43.1)
+- Same username restores inventory on that host

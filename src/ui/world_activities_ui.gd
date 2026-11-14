@@ -1,0 +1,122 @@
+# STATUS: PARTIAL
+# PHASE: 6
+# Mobile-friendly utility panel for treasure maps, companion expeditions and aquarium inventory.
+class_name WorldActivitiesUI
+extends Control
+
+var client: GameClient
+var _body: VBoxContainer
+var _status: Label
+var _pet_select: OptionButton
+var _map_button: Button
+var _claim_button: Button
+var _fish_select: OptionButton
+var _aquarium_select: OptionButton
+var _tank_fish_select: OptionButton
+var _pet_ids: Array[String] = []
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var outer := PanelContainer.new()
+	outer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	outer.offset_left = 18; outer.offset_top = 18; outer.offset_right = -18; outer.offset_bottom = -18
+	add_child(outer)
+	_body = VBoxContainer.new(); _body.add_theme_constant_override("separation", 10); outer.add_child(_body)
+	var header := HBoxContainer.new(); _body.add_child(header)
+	var title := Label.new(); title.text = Localization.tr_key("ui.activities"); title.add_theme_font_size_override("font_size", 24); title.size_flags_horizontal = Control.SIZE_EXPAND_FILL; header.add_child(title)
+	var close := Button.new(); close.text = "✕"; close.pressed.connect(queue_free); header.add_child(close)
+	_status = Label.new(); _status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _body.add_child(_status)
+	_add_section(Localization.tr_key("ui.treasure"), Localization.tr_key("ui.treasure_hint"))
+	_map_button = Button.new(); _map_button.text = Localization.tr_key("ui.decode_map"); _map_button.pressed.connect(_decode_treasure); _body.add_child(_map_button)
+	var dig := Button.new(); dig.text = Localization.tr_key("ui.dig_treasure"); dig.pressed.connect(_treasure); _body.add_child(dig)
+	_add_section(Localization.tr_key("ui.expedition"), Localization.tr_key("ui.expedition_hint"))
+	_pet_select = OptionButton.new(); _body.add_child(_pet_select)
+	var row := HBoxContainer.new(); _body.add_child(row)
+	var start := Button.new(); start.text = Localization.tr_key("ui.start_expedition"); start.size_flags_horizontal = Control.SIZE_EXPAND_FILL; start.pressed.connect(_start_expedition); row.add_child(start)
+	_claim_button = Button.new(); _claim_button.text = Localization.tr_key("ui.claim_expedition"); _claim_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _claim_button.pressed.connect(_claim_expedition); row.add_child(_claim_button)
+	_add_section(Localization.tr_key("ui.aquarium"), Localization.tr_key("ui.aquarium_hint"))
+	_aquarium_select = OptionButton.new(); _body.add_child(_aquarium_select)
+	_fish_select = OptionButton.new(); _body.add_child(_fish_select)
+	var stock := Button.new(); stock.text = Localization.tr_key("ui.add_fish"); stock.pressed.connect(_stock_fish); _body.add_child(stock)
+	_tank_fish_select = OptionButton.new(); _body.add_child(_tank_fish_select)
+	var collect := Button.new(); collect.text = Localization.tr_key("ui.remove_fish"); collect.pressed.connect(_collect_fish); _body.add_child(collect)
+	_body.add_child(PanelKit.close_button(self))
+
+func _add_section(title: String, desc: String) -> void:
+	var label := Label.new(); label.text = title; label.add_theme_font_size_override("font_size", 18); label.add_theme_color_override("font_color", Color("#F1D58C")); _body.add_child(label)
+	var hint := Label.new(); hint.text = desc; hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; hint.add_theme_color_override("font_color", Color("#C4D3D5")); _body.add_child(hint)
+
+func bind(p_client: GameClient) -> void:
+	client = p_client
+	if client != null and not client.event_received.is_connected(_on_event): client.event_received.connect(_on_event)
+	_refresh()
+
+func _refresh() -> void:
+	if client == null: return
+	_pet_select.clear(); _pet_ids.clear()
+	for cid in client.mirror.creatures:
+		var pet: Dictionary = client.mirror.creatures[cid]
+		if bool(pet.get("alive", true)) and bool(pet.get("tamed", false)) and str(pet.get("owner", "")) == client.player_id:
+			_pet_ids.append(str(cid)); _pet_select.add_item(str(pet.get("pet_name", pet.get("type", cid))))
+	if _pet_ids.is_empty(): _pet_select.add_item(Localization.tr_key("ui.no_pets"))
+	_fish_select.clear()
+	var p: Dictionary = client.mirror.players.get(client.player_id, {})
+	var inv: Dictionary = p.get("inv", {})
+	for id in ["glassfin", "moon_koi", "coral_betta"]:
+		if int(inv.get(id, 0)) > 0:
+			var fish_name := Localization.tr_key(str(Game.data.get_def("items", id).get("name_key", id)))
+			_fish_select.add_item("%s × %d" % [fish_name, int(inv[id])])
+			_fish_select.set_item_metadata(_fish_select.item_count - 1, id)
+	if _fish_select.item_count == 0: _fish_select.add_item(Localization.tr_key("ui.no_ornamental_fish"))
+	_aquarium_select.clear()
+	var selected_aquarium: Dictionary = {}
+	for sid in client.mirror.structures:
+		var st: Dictionary = client.mirror.structures[sid]
+		if str(st.get("building_id", "")) == "aquarium" and str(st.get("owner", "")) == client.player_id:
+			_aquarium_select.add_item(Localization.tr_key("ui.aquarium_named", [str(sid)]))
+			_aquarium_select.set_item_metadata(_aquarium_select.item_count - 1, str(sid))
+			if selected_aquarium.is_empty(): selected_aquarium = st
+	if _aquarium_select.item_count == 0: _aquarium_select.add_item(Localization.tr_key("ui.build_aquarium_first"))
+	_tank_fish_select.clear()
+	var tank_fish: Dictionary = selected_aquarium.get("aquarium_fish", {})
+	for fish_id in tank_fish:
+		if int(tank_fish[fish_id]) <= 0: continue
+		var tank_name := Localization.tr_key(str(Game.data.get_def("items", str(fish_id)).get("name_key", fish_id)))
+		_tank_fish_select.add_item("%s × %d" % [tank_name, int(tank_fish[fish_id])])
+		_tank_fish_select.set_item_metadata(_tank_fish_select.item_count - 1, str(fish_id))
+	if _tank_fish_select.item_count == 0: _tank_fish_select.add_item(Localization.tr_key("ui.aquarium_empty"))
+	var exp: Dictionary = p.get("gl_expedition", {})
+	_claim_button.disabled = exp.is_empty() or not bool(exp.get("ready", false))
+	var marker: Vector3 = p.get("treasure_marker", Vector3.ZERO)
+	var marker_text := Localization.tr_key("ui.no_treasure_marker") if marker == Vector3.ZERO else "X %.0f · Z %.0f" % [marker.x, marker.z]
+	_status.text = "%s: %d | %s: %d | %s: %d | %s" % [Localization.tr_key("item.weathered_map"), int(inv.get("weathered_map", 0)), Localization.tr_key("ui.ornamental_fish"), int(inv.get("glassfin", 0)) + int(inv.get("moon_koi", 0)) + int(inv.get("coral_betta", 0)), Localization.tr_key("ui.companions"), _pet_ids.size(), marker_text]
+
+func _decode_treasure() -> void:
+	_send({"type": "gl_treasure_decode"})
+func _treasure() -> void:
+	_send({"type": "gl_treasure_search"})
+func _start_expedition() -> void:
+	if _pet_ids.is_empty(): return
+	_send({"type": "gl_expedition_start", "creature_id": _pet_ids[_pet_select.selected]})
+func _claim_expedition() -> void:
+	_send({"type": "gl_expedition_claim"})
+func _stock_fish() -> void:
+	if _fish_select.item_count == 0 or _aquarium_select.item_count == 0: return
+	var item := str(_fish_select.get_item_metadata(_fish_select.selected))
+	var sid := str(_aquarium_select.get_item_metadata(_aquarium_select.selected))
+	if item.is_empty() or sid.is_empty(): return
+	_send({"type": "gl_aquarium_stock", "structure_id": sid, "item_id": item})
+func _collect_fish() -> void:
+	if _tank_fish_select.item_count == 0 or _aquarium_select.item_count == 0: return
+	var item := str(_tank_fish_select.get_item_metadata(_tank_fish_select.selected))
+	var sid := str(_aquarium_select.get_item_metadata(_aquarium_select.selected))
+	if item.is_empty() or sid.is_empty(): return
+	_send({"type": "gl_aquarium_collect", "structure_id": sid, "item_id": item})
+func _send(cmd: Dictionary) -> void:
+	if client != null and client.connected: client.send_command(cmd)
+func _on_event(ev: Dictionary) -> void:
+	if str(ev.get("player", "")) != client.player_id: return
+	if str(ev.get("type", "")).begins_with("gl_") or str(ev.get("type", "")) in [Ids.EVT_INVENTORY, Ids.EVT_PLAYER_STATE, Ids.EVT_STRUCTURE_UPDATED]:
+		_refresh()
+func _exit_tree() -> void:
+	if client != null and client.event_received.is_connected(_on_event): client.event_received.disconnect(_on_event)

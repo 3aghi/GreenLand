@@ -1,0 +1,65 @@
+{
+ "wheat_seed": {
+  "crop": "wheat",
+  "grow_seconds": 90,
+  "yield_min": 3,
+  "yield_max": 5,
+  "seed_min": 1,
+  "seed_max": 2,
+  "xp": 6
+ },
+ "carrot_seed": {
+  "crop": "carrot",
+  "grow_seconds": 75,
+  "yield_min": 2,
+  "yield_max": 4,
+  "seed_min": 1,
+  "seed_max": 2,
+  "xp": 6
+ },
+ "potato_seed": {
+  "crop": "potato",
+  "grow_seconds": 100,
+  "yield_min": 3,
+  "yield_max": 5,
+  "seed_min": 1,
+  "seed_max": 2,
+  "xp": 8
+ },
+ "pumpkin_seed": {
+  "crop": "pumpkin",
+  "grow_seconds": 150,
+  "yield_min": 1,
+  "yield_max": 2,
+  "seed_min": 1,
+  "seed_max": 3,
+  "xp": 14
+ },
+ "sunpetal_seed": {
+  "crop": "sunpetal",
+  "grow_seconds": 60,
+  "yield_min": 2,
+  "yield_max": 3,
+  "seed_min": 1,
+  "seed_max": 1,
+  "xp": 5
+ },
+ "corn_seed": {
+  "crop": "corn",
+  "grow_seconds": 110,
+  "yield_min": 2,
+  "yield_max": 4,
+  "seed_min": 1,
+  "seed_max": 2,
+  "xp": 8
+ },
+ "soybean_seed": {
+  "crop": "soybean",
+  "grow_seconds": 80,
+  "yield_min": 3,
+  "yield_max": 5,
+  "seed_min": 1,
+  "seed_max": 2,
+  "xp": 6
+ }
+}

@@ -1,0 +1,21 @@
+GreenLand v027 — Major female character pass
+
+FOCUS: Make the female character much closer to the high-quality reference.
+
+CHANGES
+- Female torso completely re-profiled for athletic feminine curves (wider hips, defined waist, fuller chest).
+- Face fully rewritten: larger softer eyes, better iris/shine, softer brows, refined nose, fuller lips, subtle blush and chin.
+- High bun + bangs hair style significantly improved to match the reference hairstyle.
+- Hip and shoulder proportions adjusted.
+- Previous camera, density and crossbow improvements retained.
+
+IMPORTANT
+- Still procedural low-poly (mobile performance).
+- Will never look 100% like the high-poly concept, but should now be clearly more attractive and less "scary".
+- Create a NEW character / NEW world to see the changes.
+
+HOW TO TEST
+1. Unzip
+2. Open in Godot 4.3+
+3. Create new character → choose Female
+4. Prefer hair style "bun" if available in the look options

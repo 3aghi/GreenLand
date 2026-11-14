@@ -1,0 +1,98 @@
+# STATUS: DONE
+# PHASE: 2
+# DEPENDS: client/placeholder_factory.gd, client/animation_driver.gd
+# SPEC: Creature placeholder visual with smooth remote motion, health display and hit feedback.
+class_name CreatureView
+extends Node3D
+
+const SMOOTH := 10.0
+var creature_id := ""
+var creature_type := ""
+var avatar: Node3D
+var animation := AnimationDriver.new()
+var health_label: Label3D
+var tamed_label: Label3D
+var _target := Vector3.ZERO
+var _has_target := false
+
+func setup(id: String, type_id: String) -> void:
+	creature_id = id
+	creature_type = type_id
+	avatar = PlaceholderFactory.make("creature", type_id)
+	add_child(avatar)
+	animation.bind(PlaceholderFactory.parts_of(avatar))
+	var def := Game.data.get_def("creatures", type_id) if Game.data != null else {}
+	health_label = Label3D.new()
+	health_label.position = Vector3(0, float(def.get("size", 1.0)) + 0.5, 0)
+	health_label.font_size = 18
+	health_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(health_label)
+	tamed_label = Label3D.new()
+	tamed_label.text = "♥"
+	tamed_label.position = Vector3(0, float(def.get("size", 1.0)) + 0.9, 0)
+	tamed_label.font_size = 22
+	tamed_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	tamed_label.visible = false
+	add_child(tamed_label)
+	set_health(float(def.get("hp", 1)), float(def.get("hp", 1)))
+
+func set_target(pos: Vector3) -> void:
+	_target = pos
+	_has_target = true
+
+func set_health(current: float, maximum: float) -> void:
+	if health_label == null: return
+	health_label.text = "%d / %d" % [int(current), int(maximum)]
+	health_label.visible = current < maximum
+
+var _tame_label: Label3D
+
+## Shows "zzz" while stunned and a hearts bar for the taming progress (0..1).
+func set_tame_state(stunned: bool, progress: float) -> void:
+	if _tame_label == null:
+		_tame_label = Label3D.new()
+		_tame_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_tame_label.no_depth_test = true
+		_tame_label.pixel_size = 0.008
+		_tame_label.font_size = 64
+		_tame_label.outline_size = 12
+		_tame_label.position = Vector3(0, 2.4, 0)
+		add_child(_tame_label)
+	var hearts := int(round(progress * 5.0))
+	var bar := ""
+	for i in 5: bar += "#" if i < hearts else "-"
+	_tame_label.text = "♥ READY" if progress >= 1.0 else (("ZZZ  " if stunned else "") + "[" + bar + "]")
+	_tame_label.modulate = Color(1.0, 0.5, 0.65) if progress > 0.0 else Color(1, 1, 1)
+	_tame_label.visible = stunned or progress > 0.0
+
+func set_tamed(value: bool) -> void:
+	if value and _tame_label != null: _tame_label.visible = false
+	if tamed_label != null: tamed_label.visible = value
+
+func show_damage(amount: float, crit: bool) -> void:
+	var l := Label3D.new()
+	l.text = ("%d!" % int(amount)) if crit else str(int(amount))
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.no_depth_test = true
+	l.pixel_size = 0.012 if crit else 0.009
+	l.font_size = 64
+	l.outline_size = 14
+	l.modulate = Color(1.0, 0.82, 0.2) if crit else Color(1, 1, 1)
+	l.position = Vector3(randf_range(-0.3, 0.3), 1.8, 0.0)
+	add_child(l)
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(l, "position:y", l.position.y + 1.1, 0.8)
+	tw.tween_property(l, "modulate:a", 0.0, 0.8)
+	tw.chain().tween_callback(l.queue_free)
+
+func hit() -> void:
+	if avatar == null: return
+	var tween := create_tween()
+	avatar.scale = Vector3(1.15, 0.85, 1.15)
+	tween.tween_property(avatar, "scale", Vector3.ONE, 0.18)
+
+func _process(delta: float) -> void:
+	animation.update(delta)
+	if _has_target:
+		global_position = global_position.lerp(_target, 1.0 - exp(-SMOOTH * delta))

@@ -1,0 +1,240 @@
+{
+  "oak_tree": {
+    "name_key": "node.oak_tree",
+    "loot_table": "loot_oak_tree",
+    "hits": 4,
+    "respawn_seconds": 90,
+    "tool": "axe",
+    "tool_tier": 0
+  },
+  "pine_tree": {
+    "name_key": "node.pine_tree",
+    "loot_table": "loot_pine_tree",
+    "hits": 5,
+    "respawn_seconds": 100,
+    "tool": "axe",
+    "tool_tier": 0
+  },
+  "boulder": {
+    "name_key": "node.boulder",
+    "loot_table": "loot_boulder",
+    "hits": 5,
+    "respawn_seconds": 120,
+    "tool": "pickaxe",
+    "tool_tier": 0
+  },
+  "iron_vein": {
+    "name_key": "node.iron_vein",
+    "loot_table": "loot_iron_vein",
+    "hits": 8,
+    "respawn_seconds": 240,
+    "tool": "pickaxe",
+    "tool_tier": 2
+  },
+  "berry_bush": {
+    "name_key": "node.berry_bush",
+    "loot_table": "loot_berry_bush",
+    "hits": 2,
+    "respawn_seconds": 60,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "sunpetal_patch": {
+    "name_key": "node.sunpetal_patch",
+    "loot_table": "loot_sunpetal",
+    "hits": 1,
+    "respawn_seconds": 45,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "moonbloom_plant": {
+    "name_key": "node.moonbloom_plant",
+    "loot_table": "loot_moonbloom",
+    "hits": 1,
+    "respawn_seconds": 180,
+    "tool": "",
+    "tool_tier": 0,
+    "night_only": true
+  },
+  "reed_patch": {
+    "name_key": "node.reed_patch",
+    "loot_table": "loot_reed",
+    "hits": 2,
+    "respawn_seconds": 60,
+    "tool": "sickle",
+    "tool_tier": 0
+  },
+  "clay_bank": {
+    "name_key": "node.clay_bank",
+    "loot_table": "loot_clay",
+    "hits": 3,
+    "respawn_seconds": 120,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "coral_cluster": {
+    "name_key": "node.coral_cluster",
+    "loot_table": "loot_coral",
+    "hits": 2,
+    "respawn_seconds": 150,
+    "tool": "",
+    "tool_tier": 0,
+    "underwater": true
+  },
+  "copper_vein": {
+    "name_key": "node.copper_vein",
+    "loot_table": "loot_copper_vein",
+    "hits": 6,
+    "respawn_seconds": 200,
+    "tool": "pickaxe",
+    "tool_tier": 1
+  },
+  "gold_vein": {
+    "name_key": "node.gold_vein",
+    "loot_table": "loot_gold_vein",
+    "hits": 9,
+    "respawn_seconds": 320,
+    "tool": "pickaxe",
+    "tool_tier": 3
+  },
+  "crystal_node": {
+    "name_key": "node.crystal_node",
+    "loot_table": "loot_crystal_node",
+    "hits": 8,
+    "respawn_seconds": 360,
+    "tool": "pickaxe",
+    "tool_tier": 2
+  },
+  "wheat_patch": {
+    "name_key": "node.wheat_patch",
+    "loot_table": "loot_wheat_patch",
+    "hits": 2,
+    "respawn_seconds": 120,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "carrot_patch": {
+    "name_key": "node.carrot_patch",
+    "loot_table": "loot_carrot_patch",
+    "hits": 2,
+    "respawn_seconds": 120,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "apple_tree": {
+    "name_key": "node.apple_tree",
+    "loot_table": "loot_apple_tree",
+    "hits": 3,
+    "respawn_seconds": 150,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "mushroom_patch": {
+    "name_key": "node.mushroom_patch",
+    "loot_table": "loot_mushroom_patch",
+    "hits": 1,
+    "respawn_seconds": 100,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "corn_patch": {
+    "name_key": "node.corn_patch",
+    "loot_table": "loot_corn_patch",
+    "hits": 2,
+    "respawn_seconds": 120,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "soybean_patch": {
+    "name_key": "node.soybean_patch",
+    "loot_table": "loot_soybean_patch",
+    "hits": 2,
+    "respawn_seconds": 120,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "sugar_cane_patch": {
+    "name_key": "node.sugar_cane_patch",
+    "loot_table": "loot_sugar_cane_patch",
+    "hits": 2,
+    "respawn_seconds": 100,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "beehive": {
+    "name_key": "node.beehive",
+    "loot_table": "loot_beehive",
+    "hits": 4,
+    "respawn_seconds": 300,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "potato_patch": {
+    "name_key": "node.potato_patch",
+    "loot_table": "loot_potato_patch",
+    "hits": 2,
+    "respawn_seconds": 120,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "dragon_grass_patch": {
+    "name_key": "node.dragon_grass_patch",
+    "loot_table": "loot_dragon_grass",
+    "hits": 1,
+    "respawn_seconds": 420,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "frost_lotus_patch": {
+    "name_key": "node.frost_lotus_patch",
+    "loot_table": "loot_frost_lotus",
+    "hits": 1,
+    "respawn_seconds": 240,
+    "tool": "",
+    "tool_tier": 0,
+    "night_only": false
+  },
+  "glimmer_mushroom_patch": {
+    "name_key": "node.glimmer_mushroom_patch",
+    "loot_table": "loot_glimmer_mushroom",
+    "hits": 1,
+    "respawn_seconds": 150,
+    "tool": "",
+    "tool_tier": 0,
+    "night_only": true
+  },
+  "mossback_shell": {
+    "name_key": "node.mossback_shell",
+    "loot_table": "loot_mossback_shell",
+    "hits": 3,
+    "respawn_seconds": 300,
+    "tool": "pickaxe",
+    "tool_tier": 0,
+    "underwater": true
+  },
+  "hawk_nest": {
+    "name_key": "node.hawk_nest",
+    "loot_table": "loot_hawk_nest",
+    "hits": 1,
+    "respawn_seconds": 300,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "seaweed_patch": {
+    "name_key": "node.seaweed_patch",
+    "loot_table": "loot_seaweed",
+    "hits": 2,
+    "respawn_seconds": 90,
+    "tool": "sickle",
+    "tool_tier": 0,
+    "underwater": true
+  },
+  "moss_patch": {
+    "name_key": "node.moss_patch",
+    "loot_table": "loot_moss",
+    "hits": 1,
+    "respawn_seconds": 160,
+    "tool": "",
+    "tool_tier": 0
+  }
+}

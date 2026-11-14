@@ -1,0 +1,563 @@
+{
+  "woolpuff": {
+    "name_key": "creature.woolpuff",
+    "behavior": "passive",
+    "hp": 14,
+    "speed": 2.0,
+    "damage": 0,
+    "loot_table": "loot_woolpuff",
+    "tameable": true,
+    "taming": {
+      "foods": [
+        "berry"
+      ],
+      "difficulty": 1,
+      "role": "farm",
+      "requires_stun": false
+    },
+    "night_only": false,
+    "size": 1.0
+  },
+  "tusk_boar": {
+    "name_key": "creature.tusk_boar",
+    "behavior": "neutral",
+    "hp": 30,
+    "speed": 3.2,
+    "damage": 6,
+    "loot_table": "loot_tusk_boar",
+    "tameable": true,
+    "taming": {
+      "foods": [
+        "berry",
+        "cooked_meat"
+      ],
+      "difficulty": 3,
+      "role": "companion",
+      "requires_stun": true
+    },
+    "night_only": false,
+    "size": 1.2
+  },
+  "shadow_wolf": {
+    "name_key": "creature.shadow_wolf",
+    "behavior": "hostile",
+    "hp": 40,
+    "speed": 4.4,
+    "damage": 9,
+    "loot_table": "loot_shadow_wolf",
+    "tameable": false,
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    },
+    "night_only": true,
+    "avoids_light": true,
+    "size": 1.1
+  },
+  "sky_stag": {
+    "name_key": "creature.sky_stag",
+    "behavior": "passive",
+    "hp": 60,
+    "speed": 5.0,
+    "damage": 0,
+    "loot_table": "loot_sky_stag",
+    "tameable": true,
+    "taming": {
+      "foods": [
+        "sunpetal"
+      ],
+      "difficulty": 5,
+      "role": "mount",
+      "requires_stun": true
+    },
+    "night_only": false,
+    "rideable": true,
+    "size": 1.6
+  },
+  "reef_ray": {
+    "name_key": "creature.reef_ray",
+    "behavior": "passive",
+    "hp": 25,
+    "speed": 3.0,
+    "damage": 0,
+    "loot_table": "loot_reef_ray",
+    "tameable": false,
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    },
+    "night_only": false,
+    "underwater": true,
+    "size": 1.4
+  },
+  "chicken": {
+    "name_key": "creature.chicken",
+    "behavior": "passive",
+    "hp": 6,
+    "speed": 2.4,
+    "damage": 0,
+    "loot_table": "loot_chicken",
+    "tameable": true,
+    "night_only": false,
+    "size": 0.6,
+    "taming": {
+      "foods": [
+        "wheat",
+        "wheat_seed"
+      ],
+      "difficulty": 1,
+      "role": "farm",
+      "requires_stun": false
+    },
+    "default_role": "livestock"
+  },
+  "pig": {
+    "name_key": "creature.pig",
+    "behavior": "passive",
+    "hp": 16,
+    "speed": 2.2,
+    "damage": 0,
+    "loot_table": "loot_pig",
+    "tameable": true,
+    "night_only": false,
+    "size": 0.9,
+    "taming": {
+      "foods": [
+        "carrot",
+        "apple"
+      ],
+      "difficulty": 1,
+      "role": "farm",
+      "requires_stun": false
+    },
+    "default_role": "livestock"
+  },
+  "cow": {
+    "name_key": "creature.cow",
+    "behavior": "passive",
+    "hp": 26,
+    "speed": 1.8,
+    "damage": 0,
+    "loot_table": "loot_cow",
+    "tameable": true,
+    "night_only": false,
+    "size": 1.4,
+    "taming": {
+      "foods": [
+        "wheat",
+        "carrot"
+      ],
+      "difficulty": 2,
+      "role": "farm",
+      "requires_stun": true
+    },
+    "default_role": "livestock"
+  },
+  "rabbit": {
+    "name_key": "creature.rabbit",
+    "behavior": "passive",
+    "hp": 5,
+    "speed": 4.2,
+    "damage": 0,
+    "loot_table": "loot_rabbit",
+    "tameable": true,
+    "night_only": false,
+    "size": 0.5,
+    "taming": {
+      "role": "farm",
+      "foods": [
+        "berry",
+        "carrot"
+      ],
+      "difficulty": 2.2,
+      "required_feed_count": 3,
+      "requires_stun": false
+    }
+  },
+  "brown_bear": {
+    "name_key": "creature.brown_bear",
+    "behavior": "neutral",
+    "hp": 70,
+    "speed": 3.4,
+    "damage": 12,
+    "loot_table": "loot_brown_bear",
+    "tameable": false,
+    "night_only": false,
+    "size": 1.6
+  },
+  "night_slime": {
+    "name_key": "creature.night_slime",
+    "behavior": "hostile",
+    "hp": 20,
+    "speed": 2.0,
+    "damage": 4,
+    "loot_table": "loot_night_slime",
+    "tameable": false,
+    "night_only": true,
+    "size": 0.8
+  },
+  "rock_golem": {
+    "name_key": "creature.rock_golem",
+    "behavior": "hostile",
+    "hp": 140,
+    "speed": 1.8,
+    "damage": 20,
+    "loot_table": "loot_rock_golem",
+    "tameable": false,
+    "night_only": false,
+    "size": 2.0
+  },
+  "brown_horse": {
+    "name_key": "creature.brown_horse",
+    "behavior": "passive",
+    "hp": 55,
+    "speed": 6.0,
+    "damage": 0,
+    "loot_table": "loot_brown_horse",
+    "tameable": true,
+    "night_only": false,
+    "size": 1.5,
+    "xp": 15,
+    "taming": {
+      "foods": [
+        "carrot",
+        "wheat",
+        "apple"
+      ],
+      "difficulty": 3,
+      "role": "mount",
+      "requires_stun": true
+    },
+    "rideable": true
+  },
+  "white_horse": {
+    "name_key": "creature.white_horse",
+    "behavior": "passive",
+    "hp": 60,
+    "speed": 6.8,
+    "damage": 0,
+    "loot_table": "loot_white_horse",
+    "tameable": true,
+    "night_only": false,
+    "size": 1.5,
+    "xp": 25,
+    "taming": {
+      "foods": [
+        "apple",
+        "sunpetal",
+        "honey"
+      ],
+      "difficulty": 5,
+      "role": "mount",
+      "requires_stun": true
+    },
+    "rideable": true
+  },
+  "bull": {
+    "name_key": "creature.bull",
+    "behavior": "neutral",
+    "hp": 80,
+    "speed": 4.6,
+    "damage": 10,
+    "loot_table": "loot_bull",
+    "tameable": true,
+    "night_only": false,
+    "size": 1.7,
+    "xp": 20,
+    "taming": {
+      "foods": [
+        "wheat",
+        "corn"
+      ],
+      "difficulty": 4,
+      "role": "mount",
+      "requires_stun": true
+    },
+    "rideable": true
+  },
+  "grey_wolf": {
+    "name_key": "creature.grey_wolf",
+    "behavior": "neutral",
+    "hp": 45,
+    "speed": 4.8,
+    "damage": 8,
+    "loot_table": "loot_grey_wolf",
+    "tameable": true,
+    "night_only": false,
+    "size": 1.1,
+    "xp": 20,
+    "taming": {
+      "foods": [
+        "meat_feed",
+        "raw_meat",
+        "cooked_meat"
+      ],
+      "difficulty": 4,
+      "role": "companion",
+      "requires_stun": true
+    }
+  },
+  "ember_drake": {
+    "name_key": "creature.ember_drake",
+    "behavior": "hostile",
+    "hp": 260,
+    "speed": 4.8,
+    "damage": 22,
+    "loot_table": "loot_ember_drake",
+    "tameable": true,
+    "night_only": false,
+    "size": 2.8,
+    "xp": 180,
+    "rideable": true,
+    "taming": {
+      "foods": [
+        "ember_drake_feed"
+      ],
+      "difficulty": 8,
+      "role": "mount",
+      "requires_stun": true,
+      "required_feed_count": 8,
+      "capture_tool": "saddle",
+      "habitat": "ember_isle",
+      "bond_label": "ember_bond"
+    },
+    "visual_note": "High-poly concept: muscular red-orange dragon with glowing ember scales, lava cracks, powerful wings. See assets/concepts/ember_drake_concept.jpg",
+    "art_priority": "high",
+    "can_fly": true
+  },
+  "frost_lynx": {
+    "name_key": "creature.frost_lynx",
+    "behavior": "neutral",
+    "hp": 78,
+    "speed": 5.2,
+    "damage": 14,
+    "loot_table": "loot_frost_lynx",
+    "tameable": true,
+    "night_only": false,
+    "size": 1.25,
+    "xp": 65,
+    "taming": {
+      "foods": [
+        "frost_lynx_feed"
+      ],
+      "difficulty": 6,
+      "role": "companion",
+      "requires_stun": true,
+      "required_feed_count": 6,
+      "capture_tool": "snare",
+      "habitat": "frost_highlands"
+    },
+    "visual_note": "High-poly concept: sleek white-blue lynx with frost-tipped fur, glowing blue eyes and claws. See assets/concepts/frost_lynx_concept.jpg",
+    "art_priority": "high"
+  },
+  "mossback_turtle": {
+    "name_key": "creature.mossback_turtle",
+    "behavior": "neutral",
+    "hp": 155,
+    "speed": 1.5,
+    "damage": 12,
+    "loot_table": "loot_mossback_turtle",
+    "tameable": true,
+    "night_only": false,
+    "underwater": true,
+    "size": 1.9,
+    "xp": 90,
+    "taming": {
+      "foods": [
+        "mossback_feed"
+      ],
+      "difficulty": 5,
+      "role": "companion",
+      "requires_stun": true,
+      "required_feed_count": 7,
+      "capture_tool": "snare",
+      "habitat": "coral_reef"
+    },
+    "visual_note": "High-poly concept: large moss-covered turtle with living plants on shell, earthy green tones. See assets/concepts/mossback_turtle_concept.jpg",
+    "art_priority": "high"
+  },
+  "cinder_hawk": {
+    "name_key": "creature.cinder_hawk",
+    "behavior": "hostile",
+    "hp": 92,
+    "speed": 6.4,
+    "damage": 17,
+    "loot_table": "loot_cinder_hawk",
+    "tameable": true,
+    "night_only": false,
+    "size": 1.45,
+    "xp": 110,
+    "rideable": true,
+    "taming": {
+      "foods": [
+        "cinder_hawk_feed"
+      ],
+      "difficulty": 7,
+      "role": "mount",
+      "requires_stun": true,
+      "required_feed_count": 9,
+      "capture_tool": "saddle",
+      "habitat": "ember_isle"
+    },
+    "can_fly": true
+  },
+  "glacial_wyrm": {
+    "name_key": "creature.glacial_wyrm",
+    "behavior": "hostile",
+    "hp": 320,
+    "speed": 4.6,
+    "damage": 27,
+    "loot_table": "loot_glacial_wyrm",
+    "tameable": true,
+    "night_only": false,
+    "size": 3.0,
+    "xp": 240,
+    "rideable": true,
+    "taming": {
+      "foods": [
+        "glacial_wyrm_feed"
+      ],
+      "difficulty": 9,
+      "role": "mount",
+      "requires_stun": true,
+      "required_feed_count": 10,
+      "capture_tool": "saddle",
+      "habitat": "frost_highlands",
+      "bond_label": "glacial_bond"
+    },
+    "visual_note": "High-poly concept: crystalline blue-white ice dragon with frost patterns and translucent wings. See assets/concepts/glacial_wyrm_concept.jpg",
+    "art_priority": "high",
+    "can_fly": true
+  },
+  "imp": {
+    "name_key": "creature.imp",
+    "hp": 25,
+    "damage": 8,
+    "speed": 4.5,
+    "behavior": "hostile",
+    "night_only": true,
+    "tameable": false,
+    "loot": {
+      "slime_gel": 1,
+      "coin": 2
+    }
+  },
+  "skeleton": {
+    "name_key": "creature.skeleton",
+    "hp": 40,
+    "damage": 12,
+    "speed": 3.2,
+    "behavior": "hostile",
+    "night_only": true,
+    "tameable": false,
+    "loot": {
+      "bone": 2,
+      "coin": 3
+    }
+  },
+  "sheep": {
+    "name_key": "creature.sheep",
+    "hp": 30,
+    "damage": 2,
+    "speed": 3.0,
+    "behavior": "passive",
+    "tameable": true,
+    "default_role": "livestock",
+    "taming": {
+      "foods": [
+        "wheat_feed",
+        "wheat"
+      ],
+      "difficulty": 1.2,
+      "required_feed_count": 3,
+      "requires_stun": true
+    },
+    "loot": {
+      "wool": 2,
+      "raw_meat": 1
+    }
+  },
+  "horse": {
+    "name_key": "creature.horse",
+    "hp": 60,
+    "damage": 5,
+    "speed": 7.5,
+    "behavior": "passive",
+    "tameable": true,
+    "rideable": true,
+    "default_role": "mount",
+    "taming": {
+      "foods": [
+        "wheat_feed",
+        "carrot"
+      ],
+      "difficulty": 2.0,
+      "required_feed_count": 5,
+      "requires_stun": true
+    },
+    "loot": {
+      "hide": 2,
+      "raw_meat": 2
+    }
+  },
+  "wolf": {
+    "name_key": "creature.wolf",
+    "hp": 45,
+    "damage": 14,
+    "speed": 5.5,
+    "behavior": "hostile",
+    "tameable": true,
+    "default_role": "companion",
+    "taming": {
+      "foods": [
+        "meat_feed",
+        "raw_meat"
+      ],
+      "difficulty": 2.5,
+      "required_feed_count": 4,
+      "requires_stun": true
+    },
+    "loot": {
+      "hide": 2,
+      "raw_meat": 2,
+      "fang": 1
+    }
+  },
+  "boar": {
+    "name_key": "creature.boar",
+    "hp": 55,
+    "damage": 10,
+    "speed": 4.0,
+    "behavior": "neutral",
+    "tameable": true,
+    "taming": {
+      "foods": [
+        "wheat_feed"
+      ],
+      "difficulty": 1.8,
+      "required_feed_count": 4,
+      "requires_stun": true
+    },
+    "loot": {
+      "hide": 1,
+      "raw_meat": 3
+    }
+  },
+  "ancient_golem": {
+    "name_key": "creature.ancient_golem",
+    "hp": 200,
+    "damage": 22,
+    "speed": 2.2,
+    "behavior": "hostile",
+    "boss": true,
+    "tameable": false,
+    "loot": {
+      "golem_core": 1,
+      "stone": 20,
+      "crystal": 3,
+      "coin": 40
+    }
+  }
+}

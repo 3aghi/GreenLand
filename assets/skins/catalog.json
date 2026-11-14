@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "note": "Concept-sheet references only. Each image is a moodboard, not a rigged character model or an individually cut skin texture.",
+  "base_characters": {
+    "male": {"label_fa": "مرد", "label_en": "Male", "available": true},
+    "female": {"label_fa": "زن", "label_en": "Female", "available": true}
+  },
+  "outfits": [
+    {"id":"starter","name_fa":"لباس بقا","name_en":"Survivor","rarity":"common","unlock":{"type":"default"},"concept":"skin_collection_base_character.jpg"},
+    {"id":"royalty","name_fa":"اشرافی","name_en":"Royalty","rarity":"legendary","unlock":{"type":"craft","recipe":"royal_insignia","requirements":{"gold_coin":250,"silk_fabric":12}},"concept":"skin_collection_elite_outfits.jpg"},
+    {"id":"celestial_guard","name_fa":"نگهبان آسمانی","name_en":"Celestial Guard","rarity":"epic","unlock":{"type":"craft","recipe":"celestial_armor","requirements":{"moon_shard":18,"silver_ingot":10}},"concept":"skin_collection_elite_outfits.jpg"},
+    {"id":"elite_ops","name_fa":"نیروهای ویژه","name_en":"Elite Ops","rarity":"rare","unlock":{"type":"craft","recipe":"tactical_kit","requirements":{"iron_ingot":20,"leather":15}},"concept":"skin_collection_survival_crafting.jpg"},
+    {"id":"cyber_chrome","name_fa":"کروم سایبر","name_en":"Cyber Chrome","rarity":"legendary","unlock":{"type":"craft","recipe":"cyber_core","requirements":{"crystal":25,"iron_ingot":15}},"concept":"skin_collection_elite_outfits.jpg"},
+    {"id":"desert_explorer","name_fa":"کاوشگر صحرا","name_en":"Desert Explorer","rarity":"common","unlock":{"type":"craft","recipe":"desert_cloak","requirements":{"cloth":10,"leather":8}},"concept":"skin_collection_survival_crafting.jpg"},
+    {"id":"urban_tech","name_fa":"تک‌ویر شهری","name_en":"Urban Tech","rarity":"rare","unlock":{"type":"craft","recipe":"urban_kit","requirements":{"iron_ingot":12,"cloth":12}},"concept":"skin_collection_survival_crafting.jpg"},
+    {"id":"nightlife","name_fa":"شب‌گرد","name_en":"Nightlife","rarity":"epic","unlock":{"type":"craft","recipe":"night_silk","requirements":{"moon_shard":10,"silk_fabric":15}},"concept":"skin_collection_survival_crafting.jpg"},
+    {"id":"wilderness_hunter","name_fa":"شکارچی طبیعت","name_en":"Wilderness Hunter","rarity":"common","unlock":{"type":"craft","recipe":"hunter_gear","requirements":{"leather":18,"wood":12}},"concept":"skin_collection_survival_crafting.jpg"},
+    {"id":"sports_tech","name_fa":"فناوری ورزشی","name_en":"Sports Tech","rarity":"rare","unlock":{"type":"craft","recipe":"agility_suit","requirements":{"cloth":16,"crystal":5}},"concept":"skin_collection_survival_crafting.jpg"}
+  ]
+}

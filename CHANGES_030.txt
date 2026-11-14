@@ -1,0 +1,33 @@
+GreenLand v030 — English-only + full feature push
+
+LANGUAGE
+- Default language forced to English (src/core/localization.gd).
+- Fallback path is en.json only.
+- name_fa keys removed from outfits.
+- Build is English-only: no Persian UI strings at runtime.
+
+CHARACTER
+- Female hips / proportions tuned further toward a feminine athletic figure.
+- Face and bun improvements from v027 retained.
+
+GAMEPLAY — Utopia Origin gaps closed further
+1. Flying mounts with stamina drain
+   - While mounted on can_fly creatures, stamina drains.
+   - Limited flight height (up to ~12m above ground) when stamina remains.
+2. MagicSystem
+   - CMD cast / ability_id from data/abilities.json
+   - Costs food/water, cooldown, basic heal effect.
+3. ClanSystem
+   - create / invite / join / leave
+   - State in world.flags["clans"]
+4. Previous: campfire/hearth protection, night spawn pressure, Godot 4.7 support.
+
+HOW TO TEST (Godot 4.7)
+1. Open project → wait for import
+2. Create NEW character (Female) and NEW world
+3. UI should be fully English
+4. Build campfire at night → hostiles back off
+5. Tame dragon → mount → flight uses stamina
+
+STILL PROCEDURAL ART
+- Character is improved low-poly, not the high-poly concept render.

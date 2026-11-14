@@ -1,0 +1,8 @@
+GreenLand v046 — Deeper Utopia parity pass
+
+- Creatures: imp, skeleton, sheep, horse, wolf, boar, ancient_golem + livestock taming data
+- Night: more spawns, forced imps/skeletons
+- Dungeons: 3 ruins (starter, crystal cavern, bone crypt) with bosses + loot on exit
+- Combat: stamina cost, map check, club stun_tool, boss loot bonus, def.loot drops
+- Quests: tame, night, map, dungeon, build home
+- Dungeon entrance markers + models

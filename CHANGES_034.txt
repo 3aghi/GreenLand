@@ -1,0 +1,19 @@
+GreenLand v034 — Character action animations
+
+AnimationDriver expanded one-shots and locomotion:
+- attack: wind-up → strike → recover
+- chop: side axe swing
+- mine: overhead pick
+- cast: both arms raise for magic
+- gather: deeper reach
+- walk/run: stronger leg/arm swing, bounce, cape/hair
+- hurt/death: more readable impact/fall
+- wave: improved
+
+Wiring:
+- PlayerView set_motion uses run when speed > 1.35
+- Controller maps swing/gather to chop or mine based on held tool
+- held_tool_kind() helper on PlayerView
+- cast action available from HUD action id "cast"
+
+TEST on Godot 4.7: walk, sprint, swing with sword/axe/pickaxe, gather, emote wave

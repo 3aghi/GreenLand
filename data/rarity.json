@@ -1,0 +1,27 @@
+{
+  "common": {
+    "name_key": "rarity.common",
+    "color": "#9AA3AD",
+    "stat_multiplier": 1.0
+  },
+  "uncommon": {
+    "name_key": "rarity.uncommon",
+    "color": "#4CAF50",
+    "stat_multiplier": 1.15
+  },
+  "rare": {
+    "name_key": "rarity.rare",
+    "color": "#3F8CFF",
+    "stat_multiplier": 1.35
+  },
+  "epic": {
+    "name_key": "rarity.epic",
+    "color": "#A855F7",
+    "stat_multiplier": 1.65
+  },
+  "legendary": {
+    "name_key": "rarity.legendary",
+    "color": "#F59E0B",
+    "stat_multiplier": 2.0
+  }
+}

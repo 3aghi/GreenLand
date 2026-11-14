@@ -1,0 +1,78 @@
+# STATUS: DONE
+# PHASE: 0
+# DEPENDS: src/sim/sim_system.gd, src/sim/rules.gd, src/sim/terrain_sampler.gd, src/sim/systems/vehicle_system.gd
+# SPEC: Command 'move' {pos: Vector3, yaw: float}. The client moves its own avatar immediately
+#   (prediction) and reports the position; the server accepts it only if it is physically
+#   reachable since the last accepted report (speed limit, mount speed and authoritative encumbrance). A rejected move sends the player a
+#   private EVT_PLAYER_TELEPORT back to the last good position. Accepted positions are
+#   broadcast as EVT_PLAYER_MOVED at 10 Hz. Phase 1 adds terrain/water checks via TerrainSampler.
+class_name MovementSystem
+extends SimSystem
+
+var _last_sent: Dictionary = {}
+
+func setup(sim: Simulation) -> void:
+	sim.register_command(Ids.CMD_MOVE, _cmd_move)
+
+func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var p: Dictionary = sim.world.players[pid]
+	var target = cmd.get("pos", null)
+	if typeof(target) != TYPE_VECTOR3:
+		return Simulation.fail("bad_pos")
+	var target_pos: Vector3 = target
+	var ticks := maxi(1, sim.world.tick - int(p["last_move_tick"]))
+	var move_speed := Rules.MAX_MOVE_SPEED
+	if StatusEffectSystem.has(p, "swift"): move_speed *= Rules.SWIFT_MULT
+	var mount_id := str(p.get("mount_id", ""))
+	var flying := false
+	var will_check_fly := not mount_id.is_empty() and sim.world.creatures.has(mount_id)
+	if not mount_id.is_empty() and sim.world.creatures.has(mount_id):
+		var mount: Dictionary = sim.world.creatures[mount_id]
+		var mdef := sim.data.get_def("creatures", str(mount.get("type", "")))
+		move_speed = float(mdef.get("speed", move_speed)) * 1.15
+		# Flying mounts (dragons) — Utopia-style limited flight with stamina
+		flying = bool(p.get("mount_can_fly", false)) or bool(mdef.get("can_fly", false))
+		if flying:
+			var stam := float(mount.get("pet_stamina", 100.0))
+			if stam <= 0.0:
+				flying = false  # exhausted → grounded
+			else:
+				mount["pet_stamina"] = maxf(0.0, stam - 0.8 * float(ticks) * Simulation.TICK_DT)
+				# allow modest height above terrain while flying
+				var ground_y := TerrainSampler.height_at(sim.world.world_seed, target_pos.x, target_pos.z)
+				var desired_y := float(cmd.get("fly_y", ground_y + 4.0))
+				target_pos.y = clampf(desired_y, ground_y + 0.5, ground_y + 12.0)
+	if not flying:
+		if TerrainSampler.is_water(sim.world.world_seed, target_pos.x, target_pos.z):
+			sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": p["pos"], "yaw": p["yaw"], "to": pid})
+			return Simulation.fail("water")
+		target_pos.y = TerrainSampler.height_at(sim.world.world_seed, target_pos.x, target_pos.z)
+	# Carry weight is authoritative on the host as well as in client prediction.
+	move_speed *= Encumbrance.speed_mult(sim.data, p)
+	var allowed := move_speed * float(ticks) * Simulation.TICK_DT + Rules.MOVE_SLACK
+	var cur: Vector3 = p["pos"]
+	var dist := cur.distance_to(target_pos) if not flying else Vector2(cur.x - target_pos.x, cur.z - target_pos.z).length()
+	if dist > allowed:
+		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": cur, "yaw": p["yaw"], "to": pid})
+		return Simulation.fail("too_fast")
+	p["pos"] = target_pos
+	if bool(p.get("climbing", false)):
+		p["climbing"] = false
+		p.erase("climb_node")
+	if not mount_id.is_empty() and sim.world.creatures.has(mount_id):
+		sim.world.creatures[mount_id]["pos"] = target_pos
+		sim.emit_event({"type": Ids.EVT_CREATURE_MOVED, "creature": mount_id, "pos": target_pos})
+	p["yaw"] = float(cmd.get("yaw", p["yaw"]))
+	p["last_move_tick"] = sim.world.tick
+	p["last_input_seq"] = int(cmd.get("_seq", p.get("last_input_seq", 0)))
+	return Simulation.ok()
+
+func tick(sim: Simulation, _dt: float) -> void:
+	if sim.world.tick % 2 != 0:
+		return
+	for pid in sim.world.players:
+		var p: Dictionary = sim.world.players[pid]
+		var pos: Vector3 = p["pos"]
+		if not _last_sent.has(pid) or _last_sent[pid] != pos:
+			_last_sent[pid] = pos
+			sim.emit_event({"type": Ids.EVT_PLAYER_MOVED, "player": pid, "pos": pos, "yaw": p["yaw"], "ack_seq": int(p.get("last_input_seq", 0))})

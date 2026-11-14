@@ -1,0 +1,64 @@
+# STATUS: DONE
+# PHASE: 2
+# DEPENDS: sim/systems/inventory_system.gd
+# SPEC: Authoritative equipment slots and aggregated combat/defence/warmth statistics.
+# API: setup(sim); static func stats_of(sim, pid) -> Dictionary
+class_name EquipmentSystem
+extends SimSystem
+
+func setup(sim: Simulation) -> void:
+	sim.register_command(Ids.CMD_EQUIP, _cmd_equip)
+	sim.register_command(Ids.CMD_UNEQUIP, _cmd_unequip)
+
+func _cmd_equip(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var item_id := str(cmd.get("item_id", ""))
+	var def := sim.data.get_def("items", item_id)
+	if def.is_empty(): return Simulation.fail("unknown_item")
+	var slot := str(cmd.get("slot", def.get("slot", "")))
+	if slot.is_empty() or str(def.get("slot", "")) != slot: return Simulation.fail("wrong_slot")
+	var player: Dictionary = sim.world.players[pid]
+	if InventoryOps.count(player["inv"], item_id) < 1: return Simulation.fail("missing_item")
+	var equip: Dictionary = player.get("equip", {})
+	var previous := str(equip.get(slot, ""))
+	if not previous.is_empty(): InventoryOps.add(player["inv"], previous, 1)
+	InventoryOps.remove(player["inv"], item_id, 1)
+	equip[slot] = item_id
+	player["equip"] = equip
+	_emit(sim, pid, player)
+	return Simulation.ok()
+
+func _cmd_unequip(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var slot := str(cmd.get("slot", ""))
+	var player: Dictionary = sim.world.players[pid]
+	var equip: Dictionary = player.get("equip", {})
+	if not equip.has(slot): return Simulation.fail("empty_slot")
+	InventoryOps.add(player["inv"], str(equip[slot]), 1)
+	equip.erase(slot)
+	_emit(sim, pid, player)
+	return Simulation.ok()
+
+static func stats_of(sim: Simulation, pid: String) -> Dictionary:
+	var player: Dictionary = sim.world.players.get(pid, {})
+	var result := {"damage": 2.0, "armor": 0.0, "warmth": 0.0, "reach": 2.0, "speed": 1.0}
+	for slot in player.get("equip", {}):
+		var item_id := str(player["equip"][slot])
+		var def := sim.data.get_def("items", item_id)
+		var rarity := str(def.get("rarity", "common"))
+		var multiplier := float(sim.data.get_def("rarity", rarity).get("stat_multiplier", 1.0))
+		result["damage"] = float(result.damage) + float(def.get("damage", 0.0)) * multiplier
+		result["armor"] = float(result.armor) + float(def.get("armor", 0.0)) * multiplier
+		result["warmth"] = float(result.warmth) + float(def.get("warmth", 0.0)) * multiplier
+		if slot == "weapon":
+			result["reach"] = float(def.get("reach", result.reach))
+			result["speed"] = float(def.get("speed", result.speed))
+	var affixes: Dictionary = player.get("affixes", {})
+	for slot in affixes:
+		var affix: Dictionary = affixes[slot]
+		var power := float(affix.get("power", 1.0))
+		if slot == "weapon": result["damage"] = float(result.damage) + 3.0 * power
+		if slot in ["head", "chest", "legs", "feet"]: result["armor"] = float(result.armor) + power
+	return result
+
+func _emit(sim: Simulation, pid: String, player: Dictionary) -> void:
+	sim.emit_event({"type": Ids.EVT_EQUIPMENT, "player": pid, "equip": player["equip"].duplicate(true), "dur": player.get("dur", {}).duplicate(true), "stats": stats_of(sim, pid), "to": pid})
+	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})

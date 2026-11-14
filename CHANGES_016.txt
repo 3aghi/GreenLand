@@ -1,0 +1,18 @@
+GreenLand 016 — Creature taming progression and Ember Drake expedition
+
+ADDED
+- Added the Ember Drake as a rare hostile flying/mount creature in Ember Isle.
+- Added Dragon Grass resource patch to Ember Isle.
+- Added Ember Fish, Spiced Meat Feed and Ember Drake Feed items. Ember Fish is a rare catch in volcanic-island waters.
+- Added two-stage feed crafting: cooking-pot preparation followed by workbench creature feed.
+- Ember Drake taming requires 8 crafted feed portions after it is stunned; each portion is consumed and progress is saved on the creature.
+- Added rare-drake loot table.
+- Added an original procedural low-poly 3D Ember Drake model with wings, horns, tail and glowing eyes.
+
+PRESERVED
+- Existing tame flow, capture tools, companion ownership and mount saddle behavior.
+- Existing save data remains additive; new creature fields are initialized only as used.
+
+NOTES
+- The Ember Drake is a new original GreenLand creature inspired by the multi-ingredient, multi-feed taming loop described for Utopia: Origin. It is not a copied game asset.
+- New item icon paths intentionally use the existing procedural/fallback item model pipeline until dedicated art assets are authored.

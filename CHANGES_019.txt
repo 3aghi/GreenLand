@@ -1,0 +1,16 @@
+GREENLAND 019 — GLACIAL WYRM AND THREE-INGREDIENT DRAGON FEED PROGRESSION
+
+- Added a second original dragon mount: Glacial Wyrm, a rare hostile ice dragon in the Frost Highlands.
+- Added an original low-poly 3D Glacial Wyrm model with ice-blue body, crown horns, glowing plates and broad wings.
+- Added Glacial Wyrm Feed; taming requires 10 portions after the existing stun step and uses the existing saddle/capture progression.
+- Added Uncommon Meat Feed as a rare drop from Rock Golems, Cinder Hawks and Ember Drakes, plus Glacial Wyrm loot.
+- Updated Ember Drake Feed to use the three-part Dragon Grass + Ember Fish + Uncommon Meat Feed recipe, bringing the first dragon's resource loop closer to the official Molten Dragon ingredient pattern.
+- Added Glacial Wyrm Feed recipe using Frost Lotus + Deep Fish + Uncommon Meat Feed.
+- Existing save data, tame system and previous creature/food systems remain additive.
+
+REFERENCE
+- Official Utopia: Origin guide lists Molten Dragon feed as Elf Fish + Dragon Grass + Uncommon Meat Feed and places it in Flowfire Desert. GreenLand uses original species, item names and models; only the progression pattern is referenced.
+
+VALIDATION
+- `python3 tools/check_all.py`: PASS; 0 data errors and 0 GDScript lint errors. One pre-existing hardcoded-Persian localization warning remains.
+- Godot engine import/runtime and Android visual tests remain unverified because Godot is unavailable in this environment.

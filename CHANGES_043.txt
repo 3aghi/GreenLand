@@ -1,0 +1,20 @@
+GreenLand v043 — 10 maps + portal travel (Utopia-style)
+
+MAPS 1–10 (data/maps.json)
+1 Emerald Reach … 10 Origin Peak
+Each map has its own resource seed (seed_offset) so depleted nodes on one map do not empty the others.
+
+TRAVEL
+- Ring of Map Portals near spawn
+- Interact → Map Travel UI → pick map 1–10 (coin cost)
+- CMD_MAP_TRAVEL requires standing at map_portal or beacon
+- player.map_id switches; resources filtered by map_id
+
+SYSTEMS
+- WorldGenerator chunk keys per map; spawn_node tags map_id
+- Gather rejects wrong_map
+- Client only shows entities on current map (map_id 0 = hub portals always visible)
+- HUD shows "Map N" and map display name
+
+TEST
+New world → walk to glowing portals near spawn → Travel → other map → gather different resource layout

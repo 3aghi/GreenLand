@@ -1,0 +1,17 @@
+GreenLand v023
+
+BUG FIX
+- Fixed FishingSystem parser failure: removed a second local declaration of `player` in `_cmd_reel`.
+  The existing player dictionary is reused, allowing the global FishingSystem class to parse.
+
+3D MODEL SHAPE PASS
+- Improved the player silhouette with clearer pelvis/hip volume, shoulder transitions, neck blending,
+  deltoid and elbow forms, knee/calf shaping, cheekbones and nose bridge.
+- Improved common wildlife silhouettes with shoulder and haunch masses, leg joints and paw/toe forms.
+- Kept the procedural low-poly approach and shared materials for mobile-friendly rendering.
+
+VALIDATION
+- tools/check_all.py: OK
+- GDScript lint: 159 files, 0 errors, 1 existing warning in src/ui/world_map_ui.gd:51.
+- Data validation: 0 errors.
+- Godot runtime is not installed in this environment; project launch, parser import and in-game visual/touch checks could not be run here.

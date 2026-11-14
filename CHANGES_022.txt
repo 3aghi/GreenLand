@@ -1,0 +1,18 @@
+GREENLAND 022 — SURVIVAL DEPTH / WEATHER EXPOSURE
+
+NEW GAMEPLAY
+- Added persistent body temperature and wetness values to player state (additive save fields; legacy saves default safely).
+- Night, rain, storms and fog now influence ambient exposure; rain/storm gradually soak an exposed player.
+- Campfires and bonfires provide a local warmth zone and accelerate drying.
+- Severe cold and heat now cause gradual health damage; normal temperature remains safe.
+- Vitals events now include body_temp, wetness and near_fire so the HUD can render temperature and exposure indicators without a protocol change.
+- Death/respawn resets temperature and wetness to safe values.
+
+DESIGN
+- Tuned as a lightweight survival loop for low-end/mobile devices: no per-frame work, no new nodes or shaders, simulation-side checks only.
+- Existing saves remain compatible; all state is defaulted on first tick.
+
+VALIDATION
+- tools/lint_gd.py: 0 errors, 1 pre-existing warning in src/ui/world_map_ui.gd (inline Persian literal).
+- tools/validate_data.py: 0 errors (200 items, 104 recipes, 37 resource nodes, 31 creatures, 28 buildings).
+- Godot runtime is not installed in this build environment; launch and touch UI still require in-engine verification.

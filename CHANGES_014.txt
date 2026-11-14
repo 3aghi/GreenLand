@@ -1,0 +1,15 @@
+GreenLand 014 — fantasy character lobby + expandable minimap
+
+ADDED / UPDATED
+- Rebuilt src/ui/main_menu_ui.gd as a touch-first character lobby with live procedural 3D character preview, profile/name, gender/outfit selection, side navigation, footer shortcuts, settings, continue and Start Adventure.
+- Updated src/ui/minimap_ui.gd: tap/click expands the round map into a large centered overlay with wider terrain radius; tap/click again collapses it. Existing player, resource, creature and structure markers remain visible.
+- Added docs/DEVELOPMENT_014.md.
+
+PRESERVED
+- AppFlow menu signals and single-player / save / LAN / online entry flows.
+- CharacterBuilder, saved gender/outfit/name settings, existing minimap data source and game simulation contracts.
+- No save migration or networking protocol changes.
+
+VALIDATION
+- python3 tools/check_all.py: PASS (156 GDScript files, 0 lint errors/warnings, 0 data/localization errors).
+- Godot import/runtime/tests and Android visual verification: NOT RUN; Godot is unavailable in this build environment.

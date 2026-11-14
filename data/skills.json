@@ -1,0 +1,56 @@
+{
+  "gathering": {
+    "name_key": "skill.gathering",
+    "max_level": 100,
+    "xp_base": 40,
+    "xp_growth": 1.18
+  },
+  "crafting": {
+    "name_key": "skill.crafting",
+    "max_level": 100,
+    "xp_base": 40,
+    "xp_growth": 1.18
+  },
+  "combat": {
+    "name_key": "skill.combat",
+    "max_level": 100,
+    "xp_base": 40,
+    "xp_growth": 1.18
+  },
+  "taming": {
+    "name_key": "skill.taming",
+    "max_level": 100,
+    "xp_base": 40,
+    "xp_growth": 1.18
+  },
+  "cooking": {
+    "name_key": "skill.cooking",
+    "max_level": 100,
+    "xp_base": 40,
+    "xp_growth": 1.18
+  },
+  "building": {
+    "name_key": "skill.building",
+    "max_level": 100,
+    "xp_base": 40,
+    "xp_growth": 1.18
+  },
+  "survival": {
+    "name_key": "skill.survival",
+    "max_level": 100,
+    "xp_base": 40,
+    "xp_growth": 1.18
+  },
+  "fishing": {
+    "name_key": "skill.fishing",
+    "max_level": 100,
+    "xp_base": 40,
+    "xp_growth": 1.18
+  },
+  "farming": {
+    "name_key": "skill.farming",
+    "max_level": 100,
+    "xp_base": 40,
+    "xp_growth": 1.18
+  }
+}

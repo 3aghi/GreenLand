@@ -1,0 +1,509 @@
+{
+  "first_wood": {
+    "name_key": "quest.first_wood",
+    "desc_key": "quest.first_wood.desc",
+    "objectives": [
+      {
+        "type": "gather",
+        "item": "wood",
+        "count": 5
+      }
+    ],
+    "rewards": {
+      "xp": 20,
+      "items": {
+        "fiber": 3
+      }
+    }
+  },
+  "first_tool": {
+    "name_key": "quest.first_tool",
+    "desc_key": "quest.first_tool.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "stone_axe",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 30,
+      "items": {
+        "stone": 5
+      }
+    }
+  },
+  "first_fire": {
+    "name_key": "quest.first_fire",
+    "desc_key": "quest.first_fire.desc",
+    "objectives": [
+      {
+        "type": "build",
+        "building": "campfire",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 40,
+      "items": {
+        "berry": 5
+      }
+    }
+  },
+  "first_hunt": {
+    "name_key": "quest.first_hunt",
+    "desc_key": "quest.first_hunt.desc",
+    "objectives": [
+      {
+        "type": "kill",
+        "creature": "tusk_boar",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 50,
+      "items": {
+        "cooked_meat": 2,
+        "bandage": 2
+      }
+    }
+  },
+  "copper_age": {
+    "name_key": "quest.copper_age",
+    "desc_key": "quest.copper_age.desc",
+    "objectives": [
+      {
+        "type": "gather",
+        "item": "copper_ore",
+        "count": 6
+      }
+    ],
+    "rewards": {
+      "xp": 60,
+      "items": {
+        "coal": 4
+      }
+    }
+  },
+  "smelter": {
+    "name_key": "quest.smelter",
+    "desc_key": "quest.smelter.desc",
+    "objectives": [
+      {
+        "type": "build",
+        "building": "furnace",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 60,
+      "items": {
+        "clay": 4
+      }
+    }
+  },
+  "copper_tools": {
+    "name_key": "quest.copper_tools",
+    "desc_key": "quest.copper_tools.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "copper_pickaxe",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 80,
+      "items": {
+        "copper_ingot": 2
+      }
+    }
+  },
+  "farmer": {
+    "name_key": "quest.farmer",
+    "desc_key": "quest.farmer.desc",
+    "objectives": [
+      {
+        "type": "build",
+        "building": "crop_field",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 70,
+      "items": {
+        "wheat_seed": 6,
+        "carrot_seed": 4
+      }
+    }
+  },
+  "baker": {
+    "name_key": "quest.baker",
+    "desc_key": "quest.baker.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "bread",
+        "count": 2
+      }
+    ],
+    "rewards": {
+      "xp": 80,
+      "items": {
+        "apple": 3
+      }
+    }
+  },
+  "armor_up": {
+    "name_key": "quest.armor_up",
+    "desc_key": "quest.armor_up.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "leather_tunic",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 70,
+      "items": {
+        "leather": 2
+      }
+    }
+  },
+  "iron_age": {
+    "name_key": "quest.iron_age",
+    "desc_key": "quest.iron_age.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "iron_sword",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 120,
+      "items": {
+        "iron_ingot": 3
+      }
+    }
+  },
+  "bear_slayer": {
+    "name_key": "quest.bear_slayer",
+    "desc_key": "quest.bear_slayer.desc",
+    "objectives": [
+      {
+        "type": "kill",
+        "creature": "brown_bear",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 150,
+      "items": {
+        "health_potion": 2
+      }
+    }
+  },
+  "herder": {
+    "name_key": "quest.herder",
+    "desc_key": "quest.herder.desc",
+    "objectives": [
+      {
+        "type": "tame",
+        "creature": "pig",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 100,
+      "items": {
+        "carrot": 5
+      }
+    }
+  },
+  "alchemist": {
+    "name_key": "quest.alchemist",
+    "desc_key": "quest.alchemist.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "swift_potion",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 120,
+      "items": {
+        "crystal": 1
+      }
+    }
+  },
+  "golem_breaker": {
+    "name_key": "quest.golem_breaker",
+    "desc_key": "quest.golem_breaker.desc",
+    "objectives": [
+      {
+        "type": "kill",
+        "creature": "rock_golem",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 250,
+      "items": {
+        "steel_ingot": 2,
+        "coin": 50
+      }
+    }
+  },
+  "steel_forged": {
+    "name_key": "quest.steel_forged",
+    "desc_key": "quest.steel_forged.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "steel_sword",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 300,
+      "items": {
+        "repair_kit": 3,
+        "coin": 80
+      }
+    }
+  },
+  "first_harvest": {
+    "name_key": "quest.first_harvest",
+    "desc_key": "quest.first_harvest.desc",
+    "objectives": [
+      {
+        "type": "harvest",
+        "item": "wheat",
+        "count": 6
+      }
+    ],
+    "rewards": {
+      "xp": 90,
+      "items": {
+        "carrot_seed": 4,
+        "potato_seed": 4
+      }
+    }
+  },
+  "pumpkin_patch": {
+    "name_key": "quest.pumpkin_patch",
+    "desc_key": "quest.pumpkin_patch.desc",
+    "objectives": [
+      {
+        "type": "harvest",
+        "item": "pumpkin",
+        "count": 2
+      }
+    ],
+    "rewards": {
+      "xp": 140,
+      "items": {
+        "milk": 2
+      }
+    }
+  },
+  "home_sweet_home": {
+    "name_key": "quest.home_sweet_home",
+    "desc_key": "quest.home_sweet_home.desc",
+    "objectives": [
+      {
+        "type": "build",
+        "building": "hearth_cornerstone",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 160,
+      "items": {
+        "repair_kit": 2
+      }
+    }
+  },
+  "beacon_builder": {
+    "name_key": "quest.beacon_builder",
+    "desc_key": "quest.beacon_builder.desc",
+    "objectives": [
+      {
+        "type": "build",
+        "building": "beacon",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 180,
+      "items": {
+        "coin": 40
+      }
+    }
+  },
+  "forager": {
+    "name_key": "quest.forager",
+    "desc_key": "quest.forager.desc",
+    "objectives": [
+      {
+        "type": "gather",
+        "item": "apple",
+        "count": 10
+      }
+    ],
+    "rewards": {
+      "xp": 60,
+      "items": {
+        "bandage": 3
+      }
+    }
+  },
+  "stun_and_tame": {
+    "name_key": "quest.stun_and_tame",
+    "desc_key": "quest.stun_and_tame.desc",
+    "objectives": [
+      {
+        "type": "tame",
+        "creature": "brown_horse",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 150,
+      "items": {
+        "saddle": 1
+      }
+    }
+  },
+  "wolf_friend": {
+    "name_key": "quest.wolf_friend",
+    "desc_key": "quest.wolf_friend.desc",
+    "objectives": [
+      {
+        "type": "tame",
+        "creature": "grey_wolf",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 180,
+      "items": {
+        "meat_feed": 4
+      }
+    }
+  },
+  "honey_hunter": {
+    "name_key": "quest.honey_hunter",
+    "desc_key": "quest.honey_hunter.desc",
+    "objectives": [
+      {
+        "type": "gather",
+        "item": "honey",
+        "count": 3
+      }
+    ],
+    "rewards": {
+      "xp": 90,
+      "items": {
+        "bread": 2
+      }
+    }
+  },
+  "tame_first": {
+    "name_key": "quest.tame_first",
+    "desc": "Tame any animal with club, feed, collar",
+    "objectives": [
+      {
+        "type": "tame",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 40,
+      "items": {
+        "wheat_feed": 5
+      }
+    },
+    "min_level": 3
+  },
+  "night_survivor": {
+    "name_key": "quest.night_survivor",
+    "desc": "Survive and kill 3 night monsters",
+    "objectives": [
+      {
+        "type": "kill",
+        "types": [
+          "imp",
+          "skeleton"
+        ],
+        "count": 3
+      }
+    ],
+    "rewards": {
+      "xp": 50,
+      "items": {
+        "torch": 5
+      }
+    },
+    "min_level": 4
+  },
+  "map_explorer": {
+    "name_key": "quest.map_explorer",
+    "desc": "Travel to Map 2 via portal",
+    "objectives": [
+      {
+        "type": "map",
+        "map_id": 2
+      }
+    ],
+    "rewards": {
+      "xp": 60,
+      "items": {
+        "coin": 20
+      }
+    },
+    "min_level": 5
+  },
+  "dungeon_clear": {
+    "name_key": "quest.dungeon_clear",
+    "desc": "Clear a ruin dungeon boss",
+    "objectives": [
+      {
+        "type": "dungeon_clear",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 80,
+      "items": {
+        "iron_ingot": 3
+      }
+    },
+    "min_level": 8
+  },
+  "build_home": {
+    "name_key": "quest.build_home",
+    "desc": "Place floor, wall, and bed",
+    "objectives": [
+      {
+        "type": "build",
+        "ids": [
+          "floor_wood",
+          "wall_wood",
+          "bed"
+        ],
+        "count": 3
+      }
+    ],
+    "rewards": {
+      "xp": 45,
+      "items": {
+        "plank": 10
+      }
+    },
+    "min_level": 2
+  }
+}

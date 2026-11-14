@@ -1,0 +1,23 @@
+GreenLand v031 — Parser fix + quality pass
+
+BUGFIX
+- Added Ids.CMD_CAST so MagicSystem parses on Godot 4.7.
+- MagicSystem only registers CMD_CAST (AbilitySystem keeps CMD_USE_ABILITY).
+- Movement: flying mounts can travel over water; stamina still drains in air.
+
+QUALITY
+- PlaceholderFactory materials: lower roughness, soft specular (less chalky look).
+- Character skin material: slightly softer, subtle emission for warmer skin.
+
+RETAINED
+- English-only default
+- Female character proportion/face/bun improvements
+- Campfire/hearth hostile flee
+- Night spawn pressure
+- Clan + Magic systems registered
+- Godot 4.7 feature flag
+
+TEST
+1. Open in Godot 4.7 — CMD_CAST error should be gone
+2. New Female character + new world
+3. Night + campfire → hostiles back away

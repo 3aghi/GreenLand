@@ -1,0 +1,16 @@
+GreenLand v037 — Complete item unlock table (levels 1–100)
+
+DATA
+- items: ~205 (added iron full set, steel knife/spear, shields, cloaks, rings, crossbow, mythril extras, dragon set pieces, endgame crowns)
+- recipes: ~134 with player_level gates
+- progression.level_items + level_unlock_table for every level that grants craft unlocks
+- docs/LEVEL_UNLOCK_TABLE.md human-readable table
+
+HIGHLIGHTS
+- 17: full iron armor
+- 21–39: steel knife/spear, shield, cloak, frost/ember arrows, heavy crossbow
+- 40–54: treasure tools path, master repair, adamant shard
+- 55–68: full mythril tools/armor/shield/gauntlets
+- 70–100: titan blade, shadow cloak, storm greatbow, aegis plate, dragon set, crown of origin
+
+Crafting still requires player_level + skill min_level.

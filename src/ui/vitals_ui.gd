@@ -1,0 +1,66 @@
+# STATUS: DONE
+# PHASE: 6
+# DEPENDS: net/game_client.gd, ui/ui_icons.gd
+# SPEC: Top-right cluster: network ping (wifi arcs + ms) and three ring gauges (health, hunger, thirst)
+#   with low-value warning colours.
+class_name VitalsUI
+extends Control
+
+const GAUGE_R := 28.0
+const KEYS := ["hp", "food", "water", "stamina"]
+const ICONS := ["heart", "drumstick", "drop", "wing"]
+const COLORS := [Color(1.0, 0.32, 0.36), Color(1.0, 0.74, 0.28), Color(0.35, 0.78, 1.0), Color(0.45, 1.0, 0.55)]
+
+var client: GameClient
+var values := [100.0, 100.0, 100.0, 100.0]
+var max_hp := 100.0
+var ping_ms := -1.0
+var _timer := 0.0
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func bind(p_client: GameClient) -> void:
+	client = p_client
+	refresh()
+
+func _process(delta: float) -> void:
+	_timer += delta
+	if _timer >= 0.2:
+		_timer = 0.0
+		refresh()
+
+func refresh() -> void:
+	if client == null: return
+	var player: Dictionary = client.mirror.players.get(client.player_id, {})
+	if player.is_empty(): return
+	for i in KEYS.size():
+		values[i] = float(player.get(KEYS[i], 100.0))
+	max_hp = maxf(1.0, float(player.get("max_hp", 100.0)))
+	ping_ms = client.net_stats.ping_ms
+	queue_redraw()
+
+func _draw() -> void:
+	var font := get_theme_default_font()
+	var w := size.x
+	var y := 40.0
+	var xs := [w - 228.0, w - 168.0, w - 108.0, w - 48.0]
+	# ping
+	var px := w - 232.0
+	var pcol := Color(0.45, 1.0, 0.5) if ping_ms >= 0.0 and ping_ms < 120.0 else (Color(1.0, 0.85, 0.3) if ping_ms >= 0.0 and ping_ms < 220.0 else Color(1.0, 0.35, 0.3))
+	for i in 3:
+		draw_arc(Vector2(px, y + 12.0), 8.0 + float(i) * 7.0, -PI * 0.8, -PI * 0.2, 10, pcol, 3.0, true)
+	draw_circle(Vector2(px, y + 12.0), 2.6, pcol)
+	var txt := ("%dms" % int(ping_ms)) if ping_ms >= 0.0 else "--"
+	draw_string_outline(font, Vector2(px - 20.0, y + 36.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 4, Color(0, 0, 0, 0.9))
+	draw_string(font, Vector2(px - 20.0, y + 36.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, pcol)
+	for i in KEYS.size():
+		var c := Vector2(xs[i], y)
+		var v := clampf(values[i] / (max_hp if i == 0 else 100.0), 0.0, 1.0)
+		var col: Color = COLORS[i]
+		if v < 0.2: col = Color(1.0, 0.25, 0.2)
+		draw_circle(c, GAUGE_R, Color(0.05, 0.07, 0.09, 0.72))
+		draw_arc(c, GAUGE_R - 2.0, 0.0, TAU, 32, Color(1, 1, 1, 0.14), 4.0, true)
+		draw_arc(c, GAUGE_R - 2.0, -PI * 0.5, -PI * 0.5 + TAU * v, 32, col, 4.5, true)
+		UiIcons.draw(self, ICONS[i], c, GAUGE_R * 0.5, col.lightened(0.1))

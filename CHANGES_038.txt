@@ -1,0 +1,18 @@
+GreenLand v038 — Full map + portal travel
+
+MAP
+- Tap minimap → full-screen world map (larger radius)
+- HUD map button also opens full map
+- Portal/beacon markers drawn in cyan when discovered
+- Tap a portal on the full map → CMD_BEACON_TRAVEL
+- Tap empty map → close
+
+TRAVEL
+- Discovered beacons can be traveled to from the map
+- If not standing at a portal, remote_surcharge coins apply (default +5)
+- Standing at a portal keeps normal cost
+
+TEST
+1. Discover beacons by walking near them
+2. Tap minimap or Map button
+3. Tap cyan Portal markers to teleport

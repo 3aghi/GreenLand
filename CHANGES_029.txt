@@ -1,0 +1,31 @@
+GreenLand v029 — Utopia Origin gap close
+
+COMPARISON
+- See docs/UTOPIA_COMPARISON.md for full table.
+
+ADDED / IMPROVED (to match Utopia Origin feel)
+1. Campfire & hearth protection
+   - Hostile/neutral creatures flee when player is near campfire, bonfire, hearth_cornerstone or hut.
+   - They will not melee-attack while the player is in the safe radius.
+
+2. Night is more dangerous
+   - Spawn attempts doubled at night.
+   - Max creature count raised slightly.
+
+3. Flying mounts
+   - ember_drake, glacial_wyrm, cinder_hawk now have can_fly = true.
+   - Mounting them sets player.mount_can_fly for client handling.
+
+4. Godot 4.7
+   - project.godot features include 4.7.
+
+STILL MISSING (future)
+- True airborne movement + stamina drain while flying
+- Large multi-phase raid bosses
+- Magic drawing skill system
+- Full clan system
+
+TEST
+- Build campfire at night → hostiles should back off.
+- Tame a dragon → mount → should report can_fly.
+- Create NEW world after opening in Godot 4.7.

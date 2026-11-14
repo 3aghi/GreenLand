@@ -1,0 +1,45 @@
+GreenLand 011 — integrated working pass
+
+ADDED
+- data/modules/gl_expansion.json
+  - 36 gl_-prefixed items, 12 recipes, 8 crops, 10 tameable creatures,
+    8 resource nodes, 5 buildings.
+- data/localization/modules/gl_expansion.en.json
+- data/localization/modules/gl_expansion.fa.json
+- src/client/item_model_factory.gd
+  - ItemModelFactory.make(item_id, definition): procedural low-poly 3D stand-in for any item.
+- tests/cases/test_gl_expansion.gd
+- docs/DEVELOPMENT_011.md
+- WORK_PACKETS/ and MERGE_RULES.txt copied from the separate work-packets archive.
+
+UPDATED (packet 0 shared-file edits)
+- src/ui/action_buttons_ui.gd: saves and restores the two HUD skill bindings.
+- src/ui/inventory_ui.gd: displays carried weight / capacity and overweight warning tint.
+- src/client/placeholder_factory.gd: specific low-poly visuals for brown/white horse, bull,
+  grey wolf, corn/soybean/sugar-cane/potato patches, beehive, plus the new gl_ resource nodes
+  and distinct colour/scale profiles for the new gl_ creatures.
+- src/ui/ui_icons.gd: expanded 2D vector glyph matching for fish, metals, gems, textiles,
+  rope, crops and related items.
+
+VALIDATION
+- `python3 tools/validate_data.py` — PASS, 0 errors.
+- Godot import / GDScript parse / automated test suite — NOT RUN: Godot 4.3 is not installed
+  in the current build environment. Do not treat the previous HANDOFF 010 result (253 tests)
+  as verification of this modified archive.
+
+SHARED EDIT REQUESTS
+- None beyond the packet-0 changes already applied in this integrated full-project archive.
+
+HOW TO TRY
+- Open the `GreenLand` folder in Godot 4.3.
+- Run `godot --headless --path . --import`
+- Run `python3 tools/validate_data.py`
+- Run `godot --headless --path . -s tests/run_tests.gd`
+- Launch `scenes/main.tscn`; inspect inventory weight, saved A/B skill slots, new crops,
+  creature placeholders, and new crafting recipes.
+
+UNTESTED
+- GDScript compilation and runtime behavior (Godot unavailable here).
+- Android phone touch/RTL layout and performance.
+- The 3D item factory is currently a reusable API; item tiles continue to display the existing
+  vector 2D icons until a world-preview/inspect panel is connected.

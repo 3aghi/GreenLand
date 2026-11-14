@@ -1,0 +1,16 @@
+GreenLand v032 — More code detail
+
+VISUAL DETAIL
+- Pine trees: extra foliage tiers + root flare
+- Campfire: stone ring, crossed logs, layered flame + glow core
+- Sword: fuller guard, fuller blade highlight, pommel
+- Axe: haft butt, bit edge, dual head for war axes
+- Character skin material softer; female collarbone mass
+- Placeholder materials keep improved roughness/specular from v031
+
+SYSTEMS
+- MagicSystem effects expanded: heal pets nearby, restore vitals, buff status, AOE damage
+- CMD_CAST fix retained
+- Flying over water retained
+
+TEST on Godot 4.7: new world, inspect campfire + pine + held sword/axe, Female character

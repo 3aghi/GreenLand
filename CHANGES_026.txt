@@ -1,0 +1,25 @@
+GreenLand v026
+
+CHARACTER
+- Female torso proportions softened and made more natural.
+- Face features (eyes, brows, mouth, nose) adjusted for a less harsh look.
+- Default camera pitch/distance/FOV tuned for a better third-person view of the character.
+
+TOOLS / WEAPONS
+- Crossbow and bow held models significantly improved (proper stock, prod, string silhouette).
+- Existing axe/pickaxe/sword models retained.
+
+WORLD
+- Node density remains at 0.90 (from v025) so the world is less empty.
+- Oak tree model remains improved.
+
+GAMEPLAY DIRECTION (next focus)
+- Farm animals: product generation (eggs, milk, wool) + feed trough feedback.
+- Mounts: stamina and basic flying profile for dragons.
+- Hearth / campfire: stronger night protection radius and clear UI feedback.
+
+HOW TO TEST
+1. Unzip
+2. Open GreenLand folder in Godot 4.3+
+3. Create a NEW world (old worlds keep old density)
+4. Check character creation (prefer Female) and held crossbow/bow

@@ -1,0 +1,10 @@
+{
+  "pet_profiles": {
+    "brown_horse": {"name_key": "creature.brown_horse", "mount_carry_bonus": 28.0, "role_label": "mount"},
+    "white_horse": {"name_key": "creature.white_horse", "mount_carry_bonus": 35.0, "role_label": "mount"},
+    "bull": {"name_key": "creature.bull", "mount_carry_bonus": 42.0, "role_label": "mount"},
+    "sky_stag": {"name_key": "creature.sky_stag", "mount_carry_bonus": 38.0, "role_label": "mount"},
+    "grey_wolf": {"name_key": "creature.grey_wolf", "mount_carry_bonus": 12.0, "role_label": "companion"},
+    "tusk_boar": {"name_key": "creature.tusk_boar", "mount_carry_bonus": 10.0, "role_label": "companion"}
+  }
+}
