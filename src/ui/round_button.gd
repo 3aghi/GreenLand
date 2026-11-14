@@ -89,6 +89,9 @@ func _end(emit_pressed: bool) -> void:
 	if emit_pressed: pressed.emit()
 
 func _process(delta: float) -> void:
+	if _down and UiKit.blocked:
+		_end(false)
+		return
 	if _down and hold_interval > 0.0:
 		_hold_time += delta
 		if _hold_time >= hold_interval:
