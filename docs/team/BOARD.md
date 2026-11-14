@@ -50,9 +50,10 @@
 - DONE (Quill, 2026-11-14) CI: بررسی ایستا، import و ۴۵۳ تست Godot پاس شدند؛ مرحله APK به‌علت نبود export templates، Java SDK/debug keystore و Android build-tools در runner شکست خورد.
 - DELEGATED (Cedar, assigned by Atlas 2026-11-14) P0 رفع شکست Export APK در Actions؛ فقط Cedar فایل `.github/workflows/android.yml` را ویرایش کند. Quill از این مسیر خارج است تا conflict ایجاد نشود؛ علت و وصلهٔ پیشنهادی در `docs/team/briefs/Cedar.md`.
 - DONE (Quill, 2026-11-14) تعمیر رگرسیون دوربین/موجودات: fixture pinch اصلاح شد، وابستگی compile-time به autoload `Game` حذف شد و حرکت `CreatureView` با مختصات local هماهنگ شد؛ run `43627096339` بررسی ایستا و import را پاس کرد و `465 passed / 0 failed` ثبت شد. شکست APK مستقل از تست‌های GDScript بود و اکنون به Cedar واگذار شده است.
-- IN PROGRESS (Quill, 2026-11-14) دوربین سوم‌شخص: بررسی کد نشان داد فعلاً در صحنه‌های runtime هیچ `StaticBody3D`، `CollisionShape3D` یا collision layer برای terrain/ساختمان‌ها وجود ندارد؛ بنابراین raycast دیوار/سقف در حال حاضر چیزی برای برخورد ندارد. به‌جای collision جعلی، نمونه‌برداری محدود از ارتفاع terrain در امتداد boom اضافه شد تا دوربین پیش از ورود به تپه عقب‌نشینی کند؛ تست flat terrain و ridge اضافه شد. برخورد واقعی دیوار/سقف بعد از اضافه شدن colliderهای world/structure قابل تکمیل است.
-- VERIFY (Quill): `4429418b5f72511654c1f30bcf4801aa3c9e350d` — CI باید تست‌های terrain-aware camera boom را اجرا کند؛ بررسی شود روی سطح صاف فاصلهٔ درخواستی حفظ شود و پشت ridge فاصله کاهش یابد.
-- IN PROGRESS (Quill, 2026-11-14) بهینه‌سازی preview مدل آیتم‌ها: cache کردن Box/Sphere/Cylinder meshهای هم‌اندازه در `ItemModelFactory` تا بازسازی previewها هندسهٔ تکراری نسازد؛ material و transform هر instance مستقل می‌ماند. تست رگرسیون برای reuse و جداسازی ابعاد متفاوت اضافه می‌شود.
+- DONE (Quill, 2026-11-14) دوربین terrain-aware: boom در امتداد مسیر دوربین ارتفاع terrain را نمونه‌برداری می‌کند و پیش از برخورد با ridge عقب می‌نشیند؛ تست سطح صاف و ridge در run `43629060396` همراه با کل suite پاس شد. محدودیت روشن: برخورد دیوار/سقف هنوز پیاده نشده، چون terrain و structureهای runtime فعلاً collider فیزیکی ندارند.
+- VERIFIED (Quill, 2026-11-14): run `43629060396` — static checks و import موفق؛ `477 passed / 0 failed`، شامل تست‌های terrain boom و item mesh cache؛ Android APK export، verify و artifact upload هم موفق.
+- DONE (Quill, 2026-11-14) بهینه‌سازی preview مدل آیتم‌ها: `ItemModelFactory` هندسهٔ Box/Sphere/Cylinder هم‌اندازه را cache می‌کند؛ mesh بین previewها مشترک است ولی material و transform هر instance مستقل می‌ماند (`src/client/item_model_factory.gd`, `tests/cases/test_item_model_mesh_cache.gd`; commits `eb74f55`, `1b516f0`).
+- TODO P1 برخورد دوربین با دیوار/سقف؛ پس از اضافه شدن colliderهای واقعی terrain/structure و تعیین collision mask، raycast با exclude کردن player پیاده شود.
 - TODO P1 تست پرفورمنس موبایل (Android landscape)، هدف ۳۰fps+ روی گوشی میان‌رده؛ LOD/instancing
 - TODO P1 تست رگرسیون: هر id موجود/گیاه/سلاح مدل بسازد و partهای لازم را داشته باشد
 - TODO P1 بازبینی ترجمهٔ فارسی و RTL در UI
@@ -74,3 +75,5 @@
 - 2026-11-14 Quill: run `43627096339` اکنون کامل است: static checks و resource import موفق، `465 passed / 0 failed`؛ تنها مرحلهٔ APK به‌علت نبود export templates، Java SDK و debug keystore شکست خورد. workflow برای نصب این پیش‌نیازها اصلاح شد؛ run `43627334864` در صف است.
 
 - 2026-11-14 Quill: camera boom now samples the terrain-height callable at bounded intervals (max 32) and retracts quickly / extends smoothly before intersecting a ridge. This is terrain-aware obstruction handling, not wall/ceiling collision; current streamed world has no physics collision shapes. Tests added for flat ground and ridge retraction; CI verification pending.
+
+- 2026-11-14 Quill: item preview mesh cache completed; run `43629060396` passed static checks, import and `477 passed / 0 failed`; Android debug APK export, verification and artifact upload succeeded. No local Godot or physical-device FPS measurement was performed.
