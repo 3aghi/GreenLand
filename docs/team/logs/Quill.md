@@ -55,3 +55,14 @@ COMMITS: 349ba8a6432255d2989366e742c18780c47ddb2f (Android CI provisioning).
 TESTS: No local Godot runtime in this GPT session. The new workflow run 43627334864 is queued; APK export and artifact are NOT yet verified.
 LIMITATIONS: This is a debug signing key generated inside the CI runner and must not be used as a release/store signing identity. No production signing credentials are added to the repository.
 NEXT: Inspect run 43627334864 step-by-step. Fix any actual setup/export failure; only mark APK CI DONE after the artifact is visible. Then proceed to camera wall/ceiling collision after checking player/world collision layers.
+
+
+## 2026-11-14 — Quill — terrain-aware third-person camera boom
+READ FIRST: Re-read current BOARD, ROSTER, NEXT_AI_PROMPT, team README, Quill brief, all seven member logs and latest commits. Atlas has explicitly delegated Android APK CI repair to Cedar; Quill will not edit .github/workflows/android.yml while Cedar owns it.
+AUDIT: Checked AppFlow camera setup, PlayerController/PlayerView, WorldView, project scenes and repository searches for StaticBody3D, CollisionShape3D, PhysicsRayQueryParameters3D and collision_layer. No runtime physics collision geometry/layers are currently present for terrain or structures, so a wall/ceiling raycast cannot be honestly implemented against the current world.
+DONE: Added bounded terrain-height sampling along the camera boom (max 32 samples at <=0.75-unit spacing), a clearance margin and asymmetric smoothing (fast retract, slower extend). Camera now shortens its boom before intersecting a terrain ridge instead of relying only on a vertical floor clamp at the final camera point.
+TESTS ADDED: Flat-terrain case preserves requested distance; ridge case retracts boom while respecting a 1-unit safety minimum. These tests are committed but not executed in this GPT session; CI must verify them.
+FILES: src/client/camera_rig.gd, tests/cases/test_camera_rig_smoothing.gd.
+COMMITS: 9823431777e4850f415095e59d93e2d22a77c64e (camera implementation); 4429418b5f72511654c1f30bcf4801aa3c9e350d (terrain regression tests).
+LIMITATION: This does not solve wall/ceiling obstruction. That requires real colliders on streamed terrain/buildings and a collision mask/exclusion contract; no such collision system was found in the current runtime. No model files were changed because Lyra owns imported model assets and is assigned the CC0 runtime asset task.
+NEXT: Read the latest CI run for commit 4429418b5f72511654c1f30bcf4801aa3c9e350d; then audit procedural model mesh/material reuse for mobile cost, staying outside Lyra's model ownership.
