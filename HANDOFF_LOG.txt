@@ -396,3 +396,5 @@ KNOWN PROBLEMS : still procedural primitives (stiff A-pose, no real rig/skinning
 053 - Re-sent scifi_girl.glb was byte-identical (no extra animations/skins inside: static mesh only). All needed data already baked into assets/characters/scifi_girl_rigged.scn + textures; the source glb is NOT needed to run the game (only to re-bake with tools/rerig.sh). Animation states verified by render: idle, walk, run, attack, gather, mine, chop, cast, hurt, death.
 054 - ModelOverride drop-in model system (assets/models/), AnimationDriver plays imported clips; test_v053_model_override.gd. 415 tests pass.
 055 - Size diet: removed dist/ old zips, scifi textures downscaled to 512px; zip < 25 MB for GitHub upload.
+
+056 - Claude (GitHub session): zip extracted into repo root (project.godot at root, CI android.yml builds APK). Fixed UI bugs: HUD ping icon no longer overlaps heart gauge (vitals_ui.gd); minimap area name auto-shrinks to fit width (minimap_ui.gd). Godot 4.3 headless: 415 tests pass, check_all OK. Not tested on phone/rendered.

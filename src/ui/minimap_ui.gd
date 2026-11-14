@@ -176,9 +176,16 @@ func _draw() -> void:
 		var f := Vector2(-sin(facing), -cos(facing))
 		var rgt := Vector2(-f.y, f.x)
 		draw_colored_polygon(PackedVector2Array([c + f * 8.0, c - f * 5.0 + rgt * 5.5, c - f * 2.0, c - f * 5.0 - rgt * 5.5]), Color.WHITE)
-	var aw := font.get_string_size(area_name, HORIZONTAL_ALIGNMENT_CENTER, -1, 15).x
-	draw_string_outline(font, Vector2(c.x - aw * 0.5, c.y + R * 0.55), area_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 5, Color(0, 0, 0, 0.9))
-	draw_string(font, Vector2(c.x - aw * 0.5, c.y + R * 0.55), area_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(1, 1, 1, 0.95))
+	# Area name: shrink the font until it fits inside the minimap width (was clipped for long names).
+	var afs := 15
+	var aw := font.get_string_size(area_name, HORIZONTAL_ALIGNMENT_CENTER, -1, afs).x
+	var amax := R * 2.0 - 8.0
+	while aw > amax and afs > 9:
+		afs -= 1
+		aw = font.get_string_size(area_name, HORIZONTAL_ALIGNMENT_CENTER, -1, afs).x
+	var aw_draw := minf(aw, amax)
+	draw_string_outline(font, Vector2(c.x - aw_draw * 0.5, c.y + R * 0.55), area_name, HORIZONTAL_ALIGNMENT_LEFT, amax, afs, 5, Color(0, 0, 0, 0.9))
+	draw_string(font, Vector2(c.x - aw_draw * 0.5, c.y + R * 0.55), area_name, HORIZONTAL_ALIGNMENT_LEFT, amax, afs, Color(1, 1, 1, 0.95))
 	var cw := font.get_string_size(_coord, HORIZONTAL_ALIGNMENT_CENTER, -1, 13).x
 	draw_string_outline(font, Vector2(c.x - cw * 0.5, c.y + R + 20.0), _coord, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0, 0, 0, 0.9))
 	draw_string(font, Vector2(c.x - cw * 0.5, c.y + R + 20.0), _coord, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.85, 0.95, 1.0))

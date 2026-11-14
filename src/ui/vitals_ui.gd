@@ -47,7 +47,8 @@ func _draw() -> void:
 	var y := 40.0
 	var xs := [w - 228.0, w - 168.0, w - 108.0, w - 48.0]
 	# ping
-	var px := w - 232.0
+	# Placed left of the first gauge (heart is at w-228); the old w-232 made the ping overlap it.
+	var px := w - 228.0 - GAUGE_R - 36.0
 	var pcol := Color(0.45, 1.0, 0.5) if ping_ms >= 0.0 and ping_ms < 120.0 else (Color(1.0, 0.85, 0.3) if ping_ms >= 0.0 and ping_ms < 220.0 else Color(1.0, 0.35, 0.3))
 	for i in 3:
 		draw_arc(Vector2(px, y + 12.0), 8.0 + float(i) * 7.0, -PI * 0.8, -PI * 0.2, 10, pcol, 3.0, true)
