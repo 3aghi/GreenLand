@@ -15,3 +15,12 @@ FILES: `src/client/creature_view.gd`, `tests/cases/test_creature_motion_animatio
 TESTS: Added regression coverage for walk/idle transitions, forward and +X facing, and preserving an attack one-shot. Tests were not executed locally because a Godot runtime was not available in this session. Check GitHub Actions before treating the change as verified.
 PROBLEMS: Imported GLB models and animation clips remain sparse; no new binary model assets were installed. Visual quality on a physical Android device remains unverified.
 NEXT: verify the new CI run; then add camera smoothing tests and review animation state coverage for birds, quadrupeds, dragons and other creature rigs. Coordinate with Lyra for licensed low-poly GLB assets and with Ember for species-specific animation clips.
+
+## 2026-11-14 22:10 — Quill — frame-rate independent camera smoothing
+READ FIRST: Re-read BOARD, ROSTER, NEXT_AI_PROMPT, docs/team/README and all seven member logs before starting. Atlas remains active on UI; no new implementation logs were present for Cedar, Ember, Nova, Orion or Lyra.
+CI AUDIT: Latest Android workflow now passes static checks, Godot resource import and all 453 GDScript tests. APK export still fails because the runner lacks Godot 4.3 Android export templates, a configured Java SDK/debug keystore and matching Android build-tools. This is an environment setup failure, not a failed GDScript test.
+DONE: Replaced delta-linear camera follow and auto-recentre interpolation with exponential weights (1 - exp(-rate * delta)); this makes the smoothing response consistent across different frame-step sizes without changing configured response rates. Added regression tests comparing one 0.1s step with ten 0.01s steps and checking snap_to_target.
+FILES: src/client/camera_rig.gd, tests/cases/test_camera_rig_smoothing.gd, docs/team/BOARD.md, docs/team/logs/Quill.md.
+TESTS: Added frame-step equivalence and snap regression coverage. Not executed locally in this session because a local Godot runtime is unavailable; CI must verify this commit. Previous run: 453 passed, 0 failed before this camera test was added.
+PROBLEMS: Android APK export remains blocked by missing CI Android export prerequisites. No runtime asset binaries were downloaded or installed.
+NEXT: Check CI results for the camera regression; then add touch drag/pinch interaction tests and inspect camera wall/ceiling clipping while preserving the terrain floor constraint.

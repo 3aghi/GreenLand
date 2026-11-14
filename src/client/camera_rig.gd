@@ -70,9 +70,11 @@ func move_basis() -> Basis:
 
 func _process(delta: float) -> void:
 	_idle_drag_time += delta
-	_smoothed = _smoothed.lerp(_target, clampf(delta * FOLLOW_SMOOTH, 0.0, 1.0))
+	var follow_weight := 1.0 - exp(-FOLLOW_SMOOTH * maxf(delta, 0.0))
+	_smoothed = _smoothed.lerp(_target, follow_weight)
 	if _moving and _idle_drag_time > RECENTRE_DELAY:
-		yaw = lerp_angle(yaw, _facing_yaw, clampf(delta * RECENTRE_SPEED, 0.0, 1.0))
+		var recenter_weight := 1.0 - exp(-RECENTRE_SPEED * maxf(delta, 0.0))
+		yaw = lerp_angle(yaw, _facing_yaw, recenter_weight)
 	_update_camera_transform()
 
 func _update_camera_transform() -> void:

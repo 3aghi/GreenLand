@@ -44,9 +44,10 @@
 ## Quill — کیفیت بصری runtime / انیمیشن / پرفورمنس
 - DONE (Quill, 2026-11-14) حرکت موجودات اکنون انیمیشن walk را فعال می‌کند، جهت حرکت را دنبال می‌کند و پس از رسیدن به idle برمی‌گردد؛ اکشن one-shot مثل attack وسط حرکت قطع نمی‌شود (`src/client/creature_view.gd`)
 - DONE (Quill, 2026-11-14) تست رگرسیون برای شروع/پایان حرکت، جهت‌گیری و حفظ اکشن one-shot اضافه شد (`tests/cases/test_creature_motion_animation.gd`)
-- IN PROGRESS (Quill) بررسی نتیجه CI برای تغییرات انیمیشن؛ اجرای محلی Godot در این نشست در دسترس نبود
+- DONE (Quill, 2026-11-14) نرم‌سازی دنبال‌کردن بازیکن و چرخش خودکار دوربین به فرمول نمایی مستقل از FPS تغییر کرد؛ تست اختلاف timestep اضافه شد (`src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`)
+- DONE (Quill, 2026-11-14) CI: بررسی ایستا و ۴۵۳ تست Godot پاس شدند؛ مرحله APK به‌علت نبود export templates، Java SDK و Android build-tools در runner شکست خورد؛ تنظیم محیط CI هنوز باز است
 - TODO P0 تست پرفورمنس موبایل (Android landscape)، هدف ۳۰fps+ روی گوشی میان‌رده؛ LOD/instancing
-- TODO P1 دوربین سوم‌شخص: نرم‌سازی مستقل از نرخ فریم و تست چرخش/زوم لمسی
+- TODO P1 دوربین سوم‌شخص: تست چرخش/زوم لمسی و برخورد دوربین با دیواره/سقف
 - TODO P1 تست رگرسیون: هر id موجود/گیاه/سلاح مدل بسازد و partهای لازم را داشته باشد
 - TODO P1 بازبینی ترجمهٔ فارسی (کلیدهای تکراری/ناهماهنگ)، RTL در UI
 - TODO P2 تست‌های تجمیعی برای ذخیره/بارگذاری دنیا و حساب‌ها
