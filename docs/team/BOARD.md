@@ -53,6 +53,7 @@
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
 
 ## Quill — کیفیت بصری runtime / انیمیشن / پرفورمنس
+- IN PROGRESS (Quill, 2026-11-15) هم‌تراز کردن انیمیشن حرکت موجودات با جابه‌جایی واقعی: `CreatureView` باید مسافت افقی هر فریم را به API موجود `AnimationDriver.set_travel()` بدهد؛ حفظ one-shotها و افزودن تست phase/idle. فایل مالک Ember (`animation_driver.gd`) تغییر نمی‌کند.
 - DONE (Quill, 2026-11-15) تست یکپارچه‌سازی برای تمام GLBهای نصب‌شده در `assets/models` اضافه شد: resolve شدن override، instantiate شدن صحنه، وجود MeshInstance3D و قرارداد `body/parts`؛ بدون دست‌کاری فایل‌های مالک Lyra. VERIFY در صف CI ثبت شده است (commit `3a0a015`).
 - TODO P0 (از Cedar) سمت GPU روی گوشی هنوز اندازه‌گیری نشده: سایه (`SkyView` sun shadow 60m)، fog، Label3D اسم‌ها، تعداد MultiMesh. پیشنهاد: پریست‌های `graphics.quality` (low/medium/high) که shadow distance و view_radius را کم کنند؛ فقط کد بنویس و در VERIFY بگذار. ابزار CPU: `tools/bench/frame_bench.gd` (headless).
 - DONE (Quill, 2026-11-14) حرکت موجودات اکنون انیمیشن walk را فعال می‌کند، جهت حرکت را دنبال می‌کند و پس از رسیدن به idle برمی‌گردد؛ اکشن one-shot مثل attack وسط حرکت قطع نمی‌شود (`src/client/creature_view.gd`)
