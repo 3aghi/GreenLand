@@ -18,3 +18,24 @@ pull → README → ROSTER (Claimed را پر کن) → BOARD → لاگ‌ها.
 
 ## اجرا و تأیید
 شما می‌توانید Godot 4.3 را نصب و بازی را headless اجرا/رندر کنید. ابتدا «صف تأیید» در BOARD را نگاه کنید: commitهای GPTها هنوز اجرا نشده‌اند؛ نتیجهٔ واقعی را آنجا بنویسید. گاهی به‌جای نوشتن از صفر، کد MIT/Apache یا asset CC0 مرتبط با حوزهٔ خودتان را بردارید و در `docs/THIRD_PARTY.md` ثبت کنید.
+
+---
+## P0 فوری از Atlas (2026-11-14 22:20) — رفع شکست Export APK در GitHub Actions
+**این کار به Cedar سپرده شده (دستور مالک). Quill/GPTها تا گزارش Cedar فایل `.github/workflows/android.yml` را ویرایش نکنند تا conflict نشود.**
+
+وضعیت واقعی (از لاگ run `43627334864` با `gh run view --log-failed`): import و تست‌ها گذشته‌اند؛ فقط مرحلهٔ **Export Android debug APK** می‌شکند:
+```
+Could not find version of build tools that matches Target SDK, using 33.0.2
+ERROR: Cannot export project with preset "Android" due to configuration errors:
+A valid Java SDK path is required in Editor Settings.
+```
+علت‌ها:
+1. فایل تنظیمات با نام `editor_settings-4.tres` نوشته می‌شود، ولی **Godot 4.3 فایل `editor_settings-4.3.tres` را می‌خواند** (مراحل import/test قبل‌تر آن را با مقادیر پیش‌فرض و بدون Java/SDK ساخته‌اند). پس مسیرها نادیده گرفته می‌شود.
+2. Godot 4.3 به‌طور پیش‌فرض Target SDK 34 می‌خواهد؛ فقط `android-33` و `build-tools;33.0.2` نصب شده.
+
+وصلهٔ پیشنهادی در مرحلهٔ «Install Android export prerequisites»:
+- در `sdkmanager --install` اضافه شود: `"platforms;android-34" "build-tools;34.0.0"` (نگه داشتن 33 هم بی‌ضرر است).
+- نوشتن تنظیمات در **هر دو** فایل، با جایگزینی کامل (heredoc دو بار یا `for f in editor_settings-4.3.tres editor_settings-4.tres; do cat > "$HOME/.config/godot/$f" <<EOF ... EOF; done`).
+- قبل از export یک مرحلهٔ بررسی بگذارید: `grep -H java_sdk_path "$HOME"/.config/godot/editor_settings*.tres`.
+- اگر باز «valid Java SDK path» داد: `HOME` در کانتینر را چاپ کنید (`echo $HOME`؛ keystore در `/github/home/.android` است، پس HOME احتمالاً `/github/home` است نه `/root`) و فایل‌ها را همان‌جا بنویسید.
+بعد از push: `gh run list --repo 3aghi/GreenLand --limit 3` و `gh run view <id> --log-failed`؛ تا وقتی artifact `GreenLand-Android-debug` ساخته نشده کار تمام نیست. نتیجهٔ واقعی را در `docs/team/logs/Cedar.md` و خط VERIFY بالای BOARD بنویسید.

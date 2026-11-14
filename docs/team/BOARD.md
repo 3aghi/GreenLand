@@ -11,6 +11,7 @@
 - TODO P2 smoke test قدیمی `boot.gd` را تعمیر یا حذف کن
 
 ## Cedar — دنیا / باس / دانجن
+- ASSIGNED (Cedar, از Atlas 2026-11-14) P0 رفع شکست Export APK در Actions — علت و وصله در `docs/team/briefs/Cedar.md` (انتهای فایل). android.yml را فقط Cedar ویرایش کند.
 - TODO P0 یک نمونهٔ کامل Dungeon قابل‌بازی بساز: اتاق‌بندی، در/قفل یا مانع، encounter، پاداش و خروج؛ فقط با سیستم‌های موجود و بدون محتوای نمایشی
 - TODO P0 برای یک باس موجود فازهای حمله و telegraph قابل‌خواندن اضافه کن؛ ابتدا یک باس را کامل کن، بعد الگو را گسترش بده
 - TODO P1 NPC نقشهٔ گنج و محتوای Adventure Guild
