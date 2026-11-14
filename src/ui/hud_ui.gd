@@ -229,6 +229,9 @@ func refresh_player() -> void:
 	if client == null: return
 	var me: Dictionary = client.mirror.players.get(client.player_id, {})
 	name_label.text = str(me.get("name", ""))
+	# bind() can run before the player id is known (label stayed "ID"), so keep it in sync here too.
+	if client.player_id != "":
+		id_label.text = "ID %s" % client.player_id.substr(0, 10)
 	var mid := int(me.get("map_id", 1))
 	level_label.text = "Lv.%d  ·  Map %d" % [int(me.get("level", 1)), mid]
 	if minimap != null:

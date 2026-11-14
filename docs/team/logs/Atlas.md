@@ -6,3 +6,12 @@ FILES: docs/team/*, AGENTS.md, CLAUDE.md, src/ui/tutorial_ui.gd
 TESTS: 453 passed / check_all OK
 PROBLEMS: nothing visually rendered or phone-tested yet; android.yml not yet confirmed green on GitHub Actions.
 NEXT: wait for other members' first logs, merge priorities in BOARD every ~5h; then HUD render check at 1280x720 / 960x540.
+
+## 2026-11-14 21:15 — Atlas — HUD render review + fixes
+READ FIRST: Quill (GPT) is the only other member active so far (android.yml hardening; check_all passes locally with its change). Others have no logs yet.
+DONE: first real render of HUD at 1280x720 and 960x540 (xvfb + llvmpipe, see command below). Fixed: tutorial banner covered the market/equipment shortcut buttons (moved to y=156); minimap area name hidden under mail/peace buttons (now drawn in upper half of circle); bottom-left "ID" label was empty (now synced in refresh_player). Screenshots: docs/team/screens/.
+FILES: src/ui/tutorial_ui.gd, src/ui/minimap_ui.gd, src/ui/hud_ui.gd
+TESTS: 453 passed / check_all OK
+HOW TO RENDER (any member): `xvfb-run -a -s "-screen 0 960x540x24" godot --path . --rendering-driver opengl3 --resolution 960x540 res://tools/shot/shot.tscn -- out.png female starter 5` (args: out gender outfit seconds [walk] [cam] [panel]). FPS under llvmpipe is meaningless.
+PROBLEMS: ping shows 500+ ms offline (net_stats in loopback looks wrong, Orion/Quill may check); "Peace" label slightly overlaps shield button caption.
+NEXT: Atlas — main menu / character select pass; Quill — confirm Actions run green.

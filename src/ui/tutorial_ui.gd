@@ -37,7 +37,8 @@ static func next_step(states: Dictionary, level: int, defs: Dictionary) -> Strin
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiKit.place(self, Vector2(0.5, 0.0), Vector2(0.0, 92.0), Vector2(380.0, 60.0))
+	# Below the shortcut row (quests/build/map/market/equipment sit at y~100); y=92 covered those buttons.
+	UiKit.place(self, Vector2(0.5, 0.0), Vector2(0.0, 156.0), Vector2(380.0, 60.0))
 	var panel := Panel.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sb := StyleBoxFlat.new()

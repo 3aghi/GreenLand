@@ -184,8 +184,10 @@ func _draw() -> void:
 		afs -= 1
 		aw = font.get_string_size(area_name, HORIZONTAL_ALIGNMENT_CENTER, -1, afs).x
 	var aw_draw := minf(aw, amax)
-	draw_string_outline(font, Vector2(c.x - aw_draw * 0.5, c.y + R * 0.55), area_name, HORIZONTAL_ALIGNMENT_LEFT, amax, afs, 5, Color(0, 0, 0, 0.9))
-	draw_string(font, Vector2(c.x - aw_draw * 0.5, c.y + R * 0.55), area_name, HORIZONTAL_ALIGNMENT_LEFT, amax, afs, Color(1, 1, 1, 0.95))
+	# Upper half of the circle: the mail/peace round buttons sit on the left/right edge of the lower half and hid the name.
+	var ay := c.y - R * 0.5
+	draw_string_outline(font, Vector2(c.x - aw_draw * 0.5, ay), area_name, HORIZONTAL_ALIGNMENT_LEFT, amax, afs, 5, Color(0, 0, 0, 0.9))
+	draw_string(font, Vector2(c.x - aw_draw * 0.5, ay), area_name, HORIZONTAL_ALIGNMENT_LEFT, amax, afs, Color(1, 1, 1, 0.95))
 	var cw := font.get_string_size(_coord, HORIZONTAL_ALIGNMENT_CENTER, -1, 13).x
 	draw_string_outline(font, Vector2(c.x - cw * 0.5, c.y + R + 20.0), _coord, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0, 0, 0, 0.9))
 	draw_string(font, Vector2(c.x - cw * 0.5, c.y + R + 20.0), _coord, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.85, 0.95, 1.0))
