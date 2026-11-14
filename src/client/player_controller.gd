@@ -42,15 +42,22 @@ func bind(p_client: GameClient, p_camera: CameraRig, p_joystick: TouchJoystick, 
 	if client != null and not client.rejected.is_connected(_on_rejected):
 		client.rejected.connect(_on_rejected)
 
-func _process(delta: float) -> void:
-	if client == null or not client.connected or local_view == null or not is_instance_valid(local_view): return
-	var input_dir := Vector2.ZERO
-	if joystick != null: input_dir = joystick.value
+## Read movement from touch/keyboard, but never move behind a modal or chat keyboard.
+func _movement_input() -> Vector2:
+	if UiKit.blocked:
+		if joystick != null:
+			joystick.cancel_touch()
+		return Vector2.ZERO
+	var input_dir := joystick.value if joystick != null else Vector2.ZERO
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): input_dir.x -= 1.0
 	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): input_dir.x += 1.0
 	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP): input_dir.y -= 1.0
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): input_dir.y += 1.0
-	input_dir = input_dir.limit_length(1.0)
+	return input_dir.limit_length(1.0)
+
+func _process(delta: float) -> void:
+	if client == null or not client.connected or local_view == null or not is_instance_valid(local_view): return
+	var input_dir := _movement_input()
 	_moving = input_dir.length_squared() > 0.01
 	if jump_clock >= 0.0:
 		jump_clock += delta
