@@ -6,6 +6,7 @@ class_name CreatureView
 extends Node3D
 
 const SMOOTH := 10.0
+const ARRIVAL_DISTANCE := 0.06
 var creature_id := ""
 var creature_type := ""
 var avatar: Node3D
@@ -13,6 +14,7 @@ var animation := AnimationDriver.new()
 var health_label: Label3D
 var tamed_label: Label3D
 var _target := Vector3.ZERO
+var _target_yaw := 0.0
 var _has_target := false
 
 func setup(id: String, type_id: String) -> void:
@@ -36,9 +38,17 @@ func setup(id: String, type_id: String) -> void:
 	add_child(tamed_label)
 	set_health(float(def.get("hp", 1)), float(def.get("hp", 1)))
 
+## Starts smooth movement and turns the creature toward its destination.
+## Animation is switched in _process so an active one-shot action can finish first.
 func set_target(pos: Vector3) -> void:
 	_target = pos
-	_has_target = true
+	var direction := pos - global_position
+	direction.y = 0.0
+	_has_target = direction.length_squared() > ARRIVAL_DISTANCE * ARRIVAL_DISTANCE
+	if _has_target:
+		_target_yaw = atan2(-direction.x, -direction.z)
+	elif not animation.is_busy():
+		animation.set_state("idle", 0.0)
 
 func set_health(current: float, maximum: float) -> void:
 	if health_label == null: return
@@ -93,6 +103,20 @@ func hit() -> void:
 	tween.tween_property(avatar, "scale", Vector3.ONE, 0.18)
 
 func _process(delta: float) -> void:
-	animation.update(delta)
 	if _has_target:
-		global_position = global_position.lerp(_target, 1.0 - exp(-SMOOTH * delta))
+		var direction := _target - global_position
+		direction.y = 0.0
+		if direction.length_squared() > 0.0004:
+			_target_yaw = atan2(-direction.x, -direction.z)
+		var weight := 1.0 - exp(-SMOOTH * delta)
+		global_position = global_position.lerp(_target, weight)
+		rotation.y = lerp_angle(rotation.y, _target_yaw, weight)
+		if global_position.distance_to(_target) <= ARRIVAL_DISTANCE:
+			global_position = _target
+			_has_target = false
+	animation.update(delta)
+	if not animation.is_busy():
+		if _has_target and animation.state != "walk":
+			animation.set_state("walk", 1.0)
+		elif not _has_target and animation.state == "walk":
+			animation.set_state("idle", 0.0)
