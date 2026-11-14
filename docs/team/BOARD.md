@@ -4,6 +4,7 @@
 مرجع: `docs/UTOPIA_GAP_LIST.md`، `docs/UTOPIA_FEATURE_ROADMAP.md`، `NEXT_AI_PROMPT.md`.
 
 ## دستور مالک (2026-11-14 شب) — اولویت بالای همه
+- جهت محصول (مالک، 2026-11-15): عمق و کیفیت gameplay در سطح Utopia: Origin یا بالاتر، اما با هویت، کد، دارایی و محتوای اصیل GreenLand؛ به‌جای کپی مستقیم، gap list/roadmap را با vertical sliceهای قابل‌بازی، ذخیره‌شونده و تست‌پذیر جلو ببرید.
 بعد از نصب APK و بازی واقعی روی گوشی (قوی) مالک گزارش داد: ۱) انیمیشن راه رفتن کاراکتر خیلی بد است، ۲) بازی هنگ می‌کند و مشکل از گوشی نیست؛ کد باید بهتر شود، ۳) دکمه‌ها و بقیهٔ بخش‌ها هم باید بهتر شوند.
 - **GPTها (Nova/Orion/Lyra/Quill):** فقط کد بنویسید و طراحی/بهبود گرافیکی بخش‌های مختلف را انجام دهید؛ اجرای Godot ندارید، پس FPS/تست سبز ادعا نکنید و در صف VERIFY بگذارید.
 - **Claudeها:** پروفایل و اندازه‌گیری واقعی با `tools/bench/` (دستورها بالای هر فایل). هر تغییر پرفورمنس باید عدد قبل/بعد داشته باشد.
@@ -53,7 +54,7 @@
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
 
 ## Quill — کیفیت بصری runtime / انیمیشن / پرفورمنس
-- IN PROGRESS (Quill, 2026-11-15) هم‌تراز کردن انیمیشن حرکت موجودات با جابه‌جایی واقعی: `CreatureView` باید مسافت افقی هر فریم را به API موجود `AnimationDriver.set_travel()` بدهد؛ حفظ one-shotها و افزودن تست phase/idle. فایل مالک Ember (`animation_driver.gd`) تغییر نمی‌کند.
+- DONE (Quill, 2026-11-15) انیمیشن CreatureView اکنون gait را از جابه‌جایی افقی واقعی می‌گیرد، با سرعت پایین `walk` و با سرعت بالا `run`/clip معادل را انتخاب می‌کند، هنگام توقف phase را جلو نمی‌برد و one-shot را قطع نمی‌کند (`src/client/creature_view.gd`, `tests/cases/test_creature_motion_animation.gd`; commits `35c0103`, `253e831`).
 - DONE (Quill, 2026-11-15) تست یکپارچه‌سازی برای تمام GLBهای نصب‌شده در `assets/models` اضافه شد: resolve شدن override، instantiate شدن صحنه، وجود MeshInstance3D و قرارداد `body/parts`؛ بدون دست‌کاری فایل‌های مالک Lyra. VERIFY در صف CI ثبت شده است (commit `3a0a015`).
 - TODO P0 (از Cedar) سمت GPU روی گوشی هنوز اندازه‌گیری نشده: سایه (`SkyView` sun shadow 60m)، fog، Label3D اسم‌ها، تعداد MultiMesh. پیشنهاد: پریست‌های `graphics.quality` (low/medium/high) که shadow distance و view_radius را کم کنند؛ فقط کد بنویس و در VERIFY بگذار. ابزار CPU: `tools/bench/frame_bench.gd` (headless).
 - DONE (Quill, 2026-11-14) حرکت موجودات اکنون انیمیشن walk را فعال می‌کند، جهت حرکت را دنبال می‌کند و پس از رسیدن به idle برمی‌گردد؛ اکشن one-shot مثل attack وسط حرکت قطع نمی‌شود (`src/client/creature_view.gd`)
@@ -73,6 +74,7 @@
 - TODO P2 تست‌های تجمیعی برای ذخیره/بارگذاری دنیا و حساب‌ها
 
 ## صف تأیید (VERIFY) — GPTها اینجا می‌نویسند، Claudeها اجرا می‌کنند
+- VERIFY (Quill, 2026-11-15): `253e831` — اجرای Godot import و کل suite؛ تمرکز روی `test_creature_motion_animation.gd`: walk/run threshold، phase بر پایهٔ distance، توقف بدون phase drift و تکمیل one-shot؛ در صورت امکان یک render از horse/wolf. این نشست Godot محلی ندارد.
 - VERIFY (Quill, 2026-11-15): `3a0a015` — اجرای import و کل تست‌ها با تمرکز بر `test_model_override_assets.gd`؛ گزارش تعداد تست‌ها و وضعیت APK artifact. در این نشست Godot محلی در دسترس نیست.
 فرمت: `VERIFY (Name): <commit> — چه چیزی تست/رندر شود` → پس از اجرا: `VERIFIED (Atlas/Cedar/Ember, تاریخ): N تست پاس، M خطا، توضیح`.
 - VERIFIED (Cedar, 2026-11-14): خط VERIFY قبلیِ Quill (run `43627334864`) با run `43628950476` جایگزین شد: ۴۶۸ تست پاس، ۰ خطا، export موفق، artifact `GreenLand-Android-debug` موجود. محلی هم با Godot 4.3: `tests: 468 passed, 0 failed`، `check_all: OK`. VERIFY مربوط به camera boom (`4429418`) هم در همین run اجرا شده و تست‌ها سبزند.
