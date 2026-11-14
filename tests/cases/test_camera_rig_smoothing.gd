@@ -1,5 +1,5 @@
 extends RefCounted
-## Camera follow and auto-recentre smoothing should be independent of frame rate.
+## Camera follow, input sensitivity and auto-recentre should behave consistently.
 
 func run(t: TestCtx) -> void:
 	var coarse := CameraRig.new()
@@ -21,9 +21,38 @@ func run(t: TestCtx) -> void:
 		fine._process(0.01)
 	t.check(absf(angle_difference(coarse.yaw, fine.yaw)) < 0.001, "camera auto-recentre is frame-rate independent")
 
+	var normal := CameraRig.new()
+	var reduced := CameraRig.new()
+	normal.sensitivity_multiplier = 1.0
+	reduced.sensitivity_multiplier = 0.5
+	normal._touches[0] = Vector2.ZERO
+	reduced._touches[0] = Vector2.ZERO
+	var drag := InputEventScreenDrag.new()
+	drag.index = 0
+	drag.position = Vector2(100.0, 50.0)
+	drag.relative = Vector2(100.0, 50.0)
+	normal._unhandled_input(drag)
+	reduced._unhandled_input(drag)
+	t.check(absf(normal.yaw - reduced.yaw * 2.0) < 0.001, "camera drag respects sensitivity setting")
+	t.check(absf((normal.pitch - 0.48) - (reduced.pitch - 0.48) * 2.0) < 0.001, "camera pitch drag respects sensitivity setting")
+
+	normal._touches[1] = Vector2(100.0, 0.0)
+	reduced._touches[1] = Vector2(100.0, 0.0)
+	normal._pinch_last = 100.0
+	reduced._pinch_last = 100.0
+	var pinch := InputEventScreenDrag.new()
+	pinch.index = 1
+	pinch.position = Vector2(120.0, 0.0)
+	pinch.relative = Vector2(20.0, 0.0)
+	normal._unhandled_input(pinch)
+	reduced._unhandled_input(pinch)
+	t.check(normal.distance < reduced.distance, "camera pinch respects sensitivity setting")
+
 	coarse.follow(Vector3(3.0, 1.0, 7.0), 0.0, false)
 	coarse.snap_to_target()
 	t.check(coarse._smoothed.is_equal_approx(Vector3(3.0, 1.0, 7.0)), "snap_to_target immediately updates the follow pivot")
 
 	coarse.free()
 	fine.free()
+	normal.free()
+	reduced.free()
