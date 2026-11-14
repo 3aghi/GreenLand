@@ -5,6 +5,42 @@ class_name ItemModelFactory
 extends RefCounted
 
 static var _materials: Dictionary = {}
+# Preview models are rebuilt as the selection changes, but their primitive geometry
+# is immutable. Reuse identical meshes so each preview only allocates its nodes.
+static var _box_meshes: Dictionary = {}
+static var _sphere_meshes: Dictionary = {}
+static var _cylinder_meshes: Dictionary = {}
+
+static func _box_mesh(size: Vector3) -> BoxMesh:
+	if _box_meshes.has(size):
+		return _box_meshes[size] as BoxMesh
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	_box_meshes[size] = mesh
+	return mesh
+
+static func _sphere_mesh(radius: float) -> SphereMesh:
+	if _sphere_meshes.has(radius):
+		return _sphere_meshes[radius] as SphereMesh
+	var mesh := SphereMesh.new()
+	mesh.radius = radius
+	mesh.height = radius * 2.0
+	mesh.radial_segments = 8
+	mesh.rings = 4
+	_sphere_meshes[radius] = mesh
+	return mesh
+
+static func _cylinder_mesh(radius: float, height: float) -> CylinderMesh:
+	var key := Vector2(radius, height)
+	if _cylinder_meshes.has(key):
+		return _cylinder_meshes[key] as CylinderMesh
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius * 0.8
+	mesh.bottom_radius = radius
+	mesh.height = height
+	mesh.radial_segments = 6
+	_cylinder_meshes[key] = mesh
+	return mesh
 
 static func _material(color: Color, metallic: bool = false) -> StandardMaterial3D:
 	var key := color.to_html() + str(metallic)
@@ -25,25 +61,13 @@ static func _mesh(parent: Node3D, mesh: Mesh, color: Color, pos: Vector3, metall
 	parent.add_child(node)
 
 static func _box(parent: Node3D, size: Vector3, color: Color, pos: Vector3, metallic: bool = false) -> void:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	_mesh(parent, mesh, color, pos, metallic)
+	_mesh(parent, _box_mesh(size), color, pos, metallic)
 
 static func _sphere(parent: Node3D, radius: float, color: Color, pos: Vector3) -> void:
-	var mesh := SphereMesh.new()
-	mesh.radius = radius
-	mesh.height = radius * 2.0
-	mesh.radial_segments = 8
-	mesh.rings = 4
-	_mesh(parent, mesh, color, pos)
+	_mesh(parent, _sphere_mesh(radius), color, pos)
 
 static func _cylinder(parent: Node3D, radius: float, height: float, color: Color, pos: Vector3, metallic: bool = false) -> void:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = radius * 0.8
-	mesh.bottom_radius = radius
-	mesh.height = height
-	mesh.radial_segments = 6
-	_mesh(parent, mesh, color, pos, metallic)
+	_mesh(parent, _cylinder_mesh(radius, height), color, pos, metallic)
 
 static func make(item_id: String, definition: Dictionary) -> Node3D:
 	var root := Node3D.new()
