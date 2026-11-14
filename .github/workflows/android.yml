@@ -9,7 +9,7 @@ on:
 jobs:
   android-debug:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     container:
       image: barichello/godot-ci:4.3
     steps:
@@ -23,8 +23,59 @@ jobs:
         run: timeout 500 godot --headless --editor --path . --import
       - name: Run GDScript tests
         run: timeout 500 godot --headless --path . -s res://tests/run_tests.gd
+      - name: Install Android export prerequisites
+        shell: sh
+        run: |
+          set -eu
+          apt-get update
+          apt-get install -y --no-install-recommends openjdk-17-jdk-headless wget unzip zip
+          export ANDROID_HOME=/opt/android-sdk
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools" /tmp/android-cli
+          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/android-command-line-tools.zip
+          unzip -q /tmp/android-command-line-tools.zip -d /tmp/android-cli
+          mv /tmp/android-cli/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> "$GITHUB_ENV"
+          echo "PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/.config/godot" "$HOME/.android"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [resource]
+          resource_name = "EditorSettings"
+          export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          EOF
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" -noprompt
+      - name: Install matching Godot 4.3 Android export templates
+        shell: sh
+        run: |
+          set -eu
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.3.stable"
+          mkdir -p "$TEMPLATE_DIR" /tmp/godot-templates
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O /tmp/godot-export-templates.tpz
+          unzip -q /tmp/godot-export-templates.tpz -d /tmp/godot-templates
+          if [ -d /tmp/godot-templates/templates ]; then
+            cp -a /tmp/godot-templates/templates/. "$TEMPLATE_DIR/"
+          else
+            cp -a /tmp/godot-templates/. "$TEMPLATE_DIR/"
+          fi
+          if [ ! -f "$TEMPLATE_DIR/version.txt" ]; then
+            printf '4.3.stable\n' > "$TEMPLATE_DIR/version.txt"
+          fi
+          test -s "$TEMPLATE_DIR/android_debug.apk"
+          test -s "$TEMPLATE_DIR/android_release.apk"
       - name: Export Android debug APK
-        run: mkdir -p build && timeout 500 godot --headless --path . --export-debug "Android" build/GreenLand.apk
+        shell: sh
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /github/home/.android/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: mkdir -p build && timeout 900 godot --headless --path . --export-debug "Android" build/GreenLand.apk
+      - name: Verify APK output
+        run: test -s build/GreenLand.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
