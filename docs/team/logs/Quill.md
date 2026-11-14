@@ -44,3 +44,14 @@ COMMITS: `f24d3ec941314ac0da6d989ac970220f9f1033f0` (pinch fixture), `a5d0501046
 TESTS: No local Godot runtime in this GPT session. Run 43626423756: static checks passed, resource import passed, 464 passed / 1 failed before the final local-transform correction. Run 43627096339 is still in progress at report time; no green result is claimed.
 PROBLEMS: Android APK export remains unconfigured: run 43622741453 had 456 tests pass but export failed for missing export templates, debug keystore, and Java SDK path. Android SDK/build-tools also need explicit setup. No APK artifact exists yet.
 NEXT: Verify run 43627096339 and record its actual test count; then prioritize a reproducible Android export setup and downloadable APK artifact. Camera wall/ceiling collision remains after checking physics collision layers and player exclusion.
+
+
+## 2026-11-14 — Quill — provision Android export in CI
+READ FIRST: Re-read current BOARD, ROSTER, NEXT_AI_PROMPT, team README, Quill brief, all seven member logs and latest main commits. Atlas remains active on UI/docs; Cedar, Ember, Nova, Orion and Lyra still have no implementation log entries.
+CI AUDIT: Run 43627096339 completed with static checks passed, resource import passed, and 465 GDScript tests passed / 0 failed. APK export failed only because Godot 4.3 Android templates, Java SDK path, Android SDK packages and debug keystore were missing.
+DONE: Updated .github/workflows/android.yml to install OpenJDK 17, Android command-line tools, platform-tools, Android 33 and build-tools 33.0.2; configure Godot editor SDK paths; create an ephemeral CI-only debug keystore; install matching official Godot 4.3 export templates; verify the APK exists before artifact upload.
+FILES: .github/workflows/android.yml, docs/team/BOARD.md, docs/team/logs/Quill.md.
+COMMITS: 349ba8a6432255d2989366e742c18780c47ddb2f (Android CI provisioning).
+TESTS: No local Godot runtime in this GPT session. The new workflow run 43627334864 is queued; APK export and artifact are NOT yet verified.
+LIMITATIONS: This is a debug signing key generated inside the CI runner and must not be used as a release/store signing identity. No production signing credentials are added to the repository.
+NEXT: Inspect run 43627334864 step-by-step. Fix any actual setup/export failure; only mark APK CI DONE after the artifact is visible. Then proceed to camera wall/ceiling collision after checking player/world collision layers.
