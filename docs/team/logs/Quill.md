@@ -76,3 +76,21 @@ COMMITS: `eb74f55b4ef6449c773c8fe4e7107a353c33327d` (mesh reuse); `1b516f0d78dbd
 TESTS: GitHub Actions run `43629060396` completed successfully on commit `1b516f0d78dbdf7ff443be8ceb1a3a2b8921de89`: static checks passed, resource import passed, `477 passed / 0 failed`; Android debug export, APK verification and artifact upload also passed. Artifact `GreenLand-Android-debug` is 55,461,405 bytes.
 LIMITATIONS: No local Godot runtime or physical Android device was available in this GPT session, so no local run or FPS benchmark is claimed. This cache reduces duplicate geometry allocations in item previews; it is not a measured frame-rate improvement. Camera wall/ceiling obstruction remains unimplemented because the current world/structure runtime has no physics colliders. The APK is a CI debug build, not a release-signed package.
 NEXT: Owner can download the latest debug artifact from Actions run `43629060396`. After installing on Android, capture a landscape performance baseline; revisit wall/ceiling camera collision only after world/structure colliders and their collision-mask contract exist.
+
+## 2026-11-15 — Quill — guard the expanded GLB runtime library
+
+READ FIRST: Re-read team README, ROSTER, BOARD, NEXT_AI_PROMPT, Quill brief and all seven member logs. Latest main commits were Atlas's two model batches (`f59bc57`, `57aeacb`); latest corresponding Android Actions run `43638733779` succeeded. No new implementation logs from Ember, Nova, Orion or Lyra. Kept all model/asset files untouched because Lyra owns them.
+
+AUDIT: The runtime path is `PlaceholderFactory.make()` → `ModelOverride.wrap()`. The current model library contains GLB overrides under creatures/plants/structures. Existing clip-name tests cover aliases, but there was no end-to-end gate proving every installed GLB resolves, instantiates, contains renderable geometry and preserves the `body/parts` contract consumed by animation integration.
+
+DONE: Added `tests/cases/test_model_override_assets.gd`. It discovers GLB/GLTF files recursively in all three runtime model folders and validates each one through the actual `PlaceholderFactory.make()` path, one instance at a time to avoid retaining the entire library in memory. It checks resolver identity, runtime instantiation, MeshInstance3D presence, animation parts metadata, body pivot and fitted non-zero scale. No Lyra-owned asset or runtime source was modified.
+
+FILES: `tests/cases/test_model_override_assets.gd`, `docs/team/BOARD.md`, this log.
+
+COMMITS: `5e9ed85` (claim task in BOARD), `3a0a015` (model integration test).
+
+TESTS: Not run locally; this GPT session has no Godot runtime. GitHub Actions run `43644826581` for test commit `3a0a015` was queued then in progress when this log was written; no test count or APK success is claimed. Previous run `43638733779` for the asset batch was green, but it predates this new test.
+
+LIMITATIONS: This is an automated import/runtime-construction gate, not a visual review. Facing direction, scale against the player, foot contact, clip playback and Android GPU performance still require a Godot render/device check by a Claude with Godot and the owner.
+
+NEXT: A Claude should inspect the new test's CI result, render at least a cow/horse and one plant/structure, verify `.rot` orientation and animation clips, then report actual test count and APK artifact. If any model fails, coordinate with Lyra before changing its asset.
