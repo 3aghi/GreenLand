@@ -52,6 +52,7 @@
 - DONE (Quill, 2026-11-14) تعمیر رگرسیون دوربین/موجودات: fixture pinch اصلاح شد، وابستگی compile-time به autoload `Game` حذف شد و حرکت `CreatureView` با مختصات local هماهنگ شد؛ run `43627096339` بررسی ایستا و import را پاس کرد و `465 passed / 0 failed` ثبت شد. شکست APK مستقل از تست‌های GDScript بود و اکنون به Cedar واگذار شده است.
 - IN PROGRESS (Quill, 2026-11-14) دوربین سوم‌شخص: بررسی کد نشان داد فعلاً در صحنه‌های runtime هیچ `StaticBody3D`، `CollisionShape3D` یا collision layer برای terrain/ساختمان‌ها وجود ندارد؛ بنابراین raycast دیوار/سقف در حال حاضر چیزی برای برخورد ندارد. به‌جای collision جعلی، نمونه‌برداری محدود از ارتفاع terrain در امتداد boom اضافه شد تا دوربین پیش از ورود به تپه عقب‌نشینی کند؛ تست flat terrain و ridge اضافه شد. برخورد واقعی دیوار/سقف بعد از اضافه شدن colliderهای world/structure قابل تکمیل است.
 - VERIFY (Quill): `4429418b5f72511654c1f30bcf4801aa3c9e350d` — CI باید تست‌های terrain-aware camera boom را اجرا کند؛ بررسی شود روی سطح صاف فاصلهٔ درخواستی حفظ شود و پشت ridge فاصله کاهش یابد.
+- IN PROGRESS (Quill, 2026-11-14) بهینه‌سازی preview مدل آیتم‌ها: cache کردن Box/Sphere/Cylinder meshهای هم‌اندازه در `ItemModelFactory` تا بازسازی previewها هندسهٔ تکراری نسازد؛ material و transform هر instance مستقل می‌ماند. تست رگرسیون برای reuse و جداسازی ابعاد متفاوت اضافه می‌شود.
 - TODO P1 تست پرفورمنس موبایل (Android landscape)، هدف ۳۰fps+ روی گوشی میان‌رده؛ LOD/instancing
 - TODO P1 تست رگرسیون: هر id موجود/گیاه/سلاح مدل بسازد و partهای لازم را داشته باشد
 - TODO P1 بازبینی ترجمهٔ فارسی و RTL در UI
