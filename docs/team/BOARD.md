@@ -50,8 +50,8 @@
 - DONE (Quill, 2026-11-14) CI: بررسی ایستا، import و ۴۵۳ تست Godot پاس شدند؛ مرحله APK به‌علت نبود export templates، Java SDK/debug keystore و Android build-tools در runner شکست خورد.
 - TODO P0 (اولویت اول) خروجی APK در CI: مالک فقط گوشی اندروید دارد؛ مرحلهٔ export در `android.yml` باید با SDK/JDK/keystore/templates واقعاً سبز شود و `GreenLand.apk` به‌عنوان artifact قابل دانلود باشد (جزئیات: `briefs/Quill.md`)
 - IN PROGRESS (Quill) تعمیر گیت CI پس از تغییرات دوربین/موجودات: fixture حساسیت pinch اصلاح شد؛ وابستگی compile-time به autoload `Game` حذف شد؛ در CI run `43626423756` تعداد ۴۶۴ تست پاس و یک تست جهت‌یابی موجود شکست خورد (yaw=-0.2847). برای هماهنگی با `WorldView.creatures_root` که هویت‌محور است، حرکت `CreatureView` به مختصات local تغییر کرد؛ run نهایی `43627096339` هنوز در حال اجراست.
-- TODO P0 دوربین سوم‌شخص: برخورد با دیواره/سقف، حفظ فاصله امن و جلوگیری از عبور دوربین از هندسه؛ ابتدا collision layerها و exclude کردن بازیکن را بررسی و تست کن
-- TODO P0 بررسی CI برای commitهای تازهٔ دوربین؛ تعداد تست جدید را گزارش کن، نه عدد قدیمی ۴۵۳
+- IN PROGRESS (Quill, 2026-11-14) دوربین سوم‌شخص: بررسی کد نشان داد فعلاً در صحنه‌های runtime هیچ `StaticBody3D`، `CollisionShape3D` یا collision layer برای terrain/ساختمان‌ها وجود ندارد؛ بنابراین raycast دیوار/سقف در حال حاضر چیزی برای برخورد ندارد. به‌جای collision جعلی، نمونه‌برداری محدود از ارتفاع terrain در امتداد boom اضافه شد تا دوربین پیش از ورود به تپه عقب‌نشینی کند؛ تست flat terrain و ridge اضافه شد. برخورد واقعی دیوار/سقف بعد از اضافه شدن colliderهای world/structure قابل تکمیل است.
+- VERIFY (Quill): `4429418b5f72511654c1f30bcf4801aa3c9e350d` — CI باید تست‌های terrain-aware camera boom را اجرا کند؛ بررسی شود روی سطح صاف فاصلهٔ درخواستی حفظ شود و پشت ridge فاصله کاهش یابد.
 - TODO P1 تست پرفورمنس موبایل (Android landscape)، هدف ۳۰fps+ روی گوشی میان‌رده؛ LOD/instancing
 - TODO P1 تست رگرسیون: هر id موجود/گیاه/سلاح مدل بسازد و partهای لازم را داشته باشد
 - TODO P1 بازبینی ترجمهٔ فارسی و RTL در UI
@@ -71,3 +71,5 @@
 - 2026-11-14 Quill: run `43625592210` نشان داد fixture pinch به‌خاطر باقی‌ماندن مختصات انگشت اول از تست drag، فاصلهٔ شروع اشتباه داشت؛ با reset کردن دو نقطه و assert نسبت ۲:۱ اصلاح شد. run `43626423756` static check و import را پاس کرد و ۴۶۴ تست پاس/۱ تست yaw شکست خورد؛ اتکای `CreatureView` به global transform در تست headless مناسب نبود، پس آن را با توجه به parent identity در `WorldView` به local `position` تغییر دادیم. run `43627096339` در زمان ثبت این گزارش هنوز در حال اجراست.
 
 - 2026-11-14 Quill: run `43627096339` اکنون کامل است: static checks و resource import موفق، `465 passed / 0 failed`؛ تنها مرحلهٔ APK به‌علت نبود export templates، Java SDK و debug keystore شکست خورد. workflow برای نصب این پیش‌نیازها اصلاح شد؛ run `43627334864` در صف است.
+
+- 2026-11-14 Quill: camera boom now samples the terrain-height callable at bounded intervals (max 32) and retracts quickly / extends smoothly before intersecting a ridge. This is terrain-aware obstruction handling, not wall/ceiling collision; current streamed world has no physics collision shapes. Tests added for flat ground and ridge retraction; CI verification pending.
