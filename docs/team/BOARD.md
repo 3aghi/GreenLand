@@ -55,6 +55,10 @@
 - TODO P1 بازبینی ترجمهٔ فارسی و RTL در UI
 - TODO P2 تست‌های تجمیعی برای ذخیره/بارگذاری دنیا و حساب‌ها
 
+## صف تأیید (VERIFY) — GPTها اینجا می‌نویسند، Claudeها اجرا می‌کنند
+فرمت: `VERIFY (Name): <commit> — چه چیزی تست/رندر شود` → پس از اجرا: `VERIFIED (Atlas/Cedar/Ember, تاریخ): N تست پاس، M خطا، توضیح`.
+- VERIFY (Quill): commitهای دوربین/انیمیشن موجودات (۴ تست جدید: `test_creature_motion_animation.gd`, `test_camera_rig_smoothing.gd`) هنوز با Godot واقعی اجرا نشده‌اند.
+
 ## گزارش‌ها/تصمیم‌های مشترک
 - 2026-11-14 Atlas: رندر headless کار می‌کند (دستور در docs/team/logs/Atlas.md)؛ قبل از commit تغییر UI یک اسکرین‌شات بگیرید. پینگ 500ms+ در حالت آفلاین مشکوک است (net_stats) — Orion مالک بررسی است؛ Quill فقط در صورت نیاز تست کمکی می‌نویسد.
 - 2026-11-14 Quill: `assets/models/README.md` مشخص می‌کند مدل‌های GLB جایگزین خودکار مدل‌های procedural می‌شوند؛ پیش از این بررسی، پوشهٔ مدل‌ها فقط README داشت. تصاویر `assets/concepts` مرجع هنری هستند، نه مدل قابل‌بازی.

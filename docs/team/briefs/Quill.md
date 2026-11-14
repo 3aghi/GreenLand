@@ -17,3 +17,6 @@ pull → README → ROSTER → BOARD → لاگ‌ها (به‌خصوص ببین
 
 ## تمام‌شده یعنی
 CI سبز با لینک run، APK artifact، لاگ `docs/team/logs/Quill.md`.
+
+## محدودیت اجرا و استفاده از آماده
+شما Godot ندارید و بازی را اجرا نمی‌کنید: «تست سبز» ادعا نکنید؛ بعد از commit یک خط VERIFY در BOARD (بخش صف تأیید) بگذارید تا Claude اجرا کند و نتیجهٔ CI را بخوانید. گاهی به‌جای نوشتن از صفر، asset CC0 یا کد MIT/Apache مرتبط با حوزهٔ خودتان را از GitHub بردارید و در `docs/THIRD_PARTY.md` ثبت کنید (قواعد کامل: README تیم).

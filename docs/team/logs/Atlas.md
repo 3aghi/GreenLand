@@ -23,3 +23,9 @@ FILES: docs/team/briefs/*, docs/team/README.md, NEXT_AI_PROMPT.md, docs/team/BOA
 TESTS: docs-only change; Godot not available in this session, nothing run.
 PROBLEMS: 5 of 7 members have not started; Quill's recent tests are unverified by CI.
 NEXT: Atlas — main menu / character select; re-sweep logs at next call.
+
+## 2026-11-14 23:05 — Atlas — rules for Godot access and reuse
+READ FIRST: re-pulled main (no new commits from others; Cedar/Ember/Nova/Orion/Lyra logs still empty).
+DONE: README section "who can run what" (Claudes can install/run Godot, GPTs cannot and must not claim green tests) + VERIFY queue in BOARD; README section on reusing CC0 assets and MIT/Apache/BSD code from GitHub with `docs/THIRD_PARTY.md` register; appended the same notes to all 7 briefs.
+PROBLEMS: Godot is NOT installed in this session and the session's network settings block package installs, so I could not install or run it; no tests/renders done. Quill's 4 new test files remain unrun (VERIFY queue).
+NEXT: Atlas — in a session with Godot allowed: run tests, work the VERIFY queue, then main menu / character select.
