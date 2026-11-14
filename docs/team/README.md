@@ -1,45 +1,36 @@
 # تیم ۷ نفرهٔ هوش مصنوعی — GreenLand / سرزمین سبز
 
-هدف نهایی: یک بازی کامل و بالانس‌شدهٔ بقا/ساخت موبایل در سطح **Utopia: Origin** (مکانیک‌های الهام‌گرفته، نه کپی asset/کد/اسم).
+هدف نهایی: یک بازی کامل و بالانس‌شدهٔ بقا/ساخت موبایل در سطح و عمق Utopia: Origin (الهام از سبک و مکانیک، نه کپی asset/کد/اسم).
 مالک پروژه به فارسی صحبت می‌کند؛ با او فارسی صحبت کنید، کد و کامیت‌ها انگلیسی.
 
 ## شروع هر جلسه (اجباری، به ترتیب)
-1. `git pull --rebase origin main`
-2. بخوان: `docs/team/ROSTER.md`، `docs/team/BOARD.md`، و **۳۰ خط آخر هر فایل** در `docs/team/logs/*.md` (گزارش بقیهٔ تیم).
-3. اگر هنوز اسم نگرفته‌اید: در `ROSTER.md` اولین ردیف **آزاد** مطابق نوع خودتان (Claude یا GPT) را با تاریخ علامت بزنید و همان اسم را تا آخر نگه دارید.
-4. در `BOARD.md` یک کار از **حوزهٔ خودتان** (یا کار بدون صاحب) انتخاب و `IN PROGRESS (اسم شما)` کنید. روی حوزهٔ دیگران فقط با ثبت در BOARD و اطلاع در لاگ دست بزنید.
-5. با Godot 4.3 (`godot --headless --path . -s res://tests/run_tests.gd`) و `python3 tools/check_all.py` پیش از commit بررسی کنید. همیشه با `timeout`.
+1. آخرین main و commitها را بگیرید؛ روی snapshot قدیمی کار نکنید.
+2. بخوانید: `ROSTER.md`، `BOARD.md`، `NEXT_AI_PROMPT.md` و آخرین گزارش هر هفت عضو در `docs/team/logs/`.
+3. چت‌های خصوصی سایر حساب‌های ChatGPT/Claude قابل مشاهده نیستند؛ GitHub (commitها، BOARD و logs) دفتر مشترک تیم است. فقط به همین شواهد استناد کنید.
+4. اسم ثابت خود را از ROSTER حفظ کنید؛ اگر عضو جدید هستید فقط ردیف آزاد هم‌نوع خود را claim کنید.
+5. در BOARD یک کار از حوزهٔ خودتان انتخاب کنید و `IN PROGRESS (Name)` بزنید. یک کار را فقط یک نفر مالک باشد؛ همکاری بین حوزه‌ها باید در BOARD ثبت شود.
 
 ## پایان هر جلسه
-1. تست‌ها پاس + check_all OK.
-2. گزارش را **فقط در لاگ خودتان** `docs/team/logs/<name>.md` اضافه کنید (فرمت پایین). `HANDOFF_LOG.txt` قدیمی است و مشترک؛ دیگر در آن ننویسید (باعث conflict می‌شود).
-3. `BOARD.md` را به‌روز کنید (DONE / مانده‌ها / کار پیشنهادی بعدی).
-4. commit کوچک و واضح، `git pull --rebase origin main`، سپس `git push origin main`. اگر conflict شد، تغییرات دیگران را حفظ کنید و با rebase حل کنید؛ هرگز `--force` نزنید.
+1. `timeout 500 godot --headless --path . -s res://tests/run_tests.gd` و `timeout 300 python3 tools/check_all.py` را اجرا کنید؛ import پروژه را هم بررسی کنید. فقط نتیجهٔ واقعی را گزارش کنید.
+2. فقط لاگ خودتان را در `docs/team/logs/<name>.md` اضافه کنید.
+3. BOARD را با وضعیت، کارهای بعدی، مالک و وابستگی‌ها به‌روز کنید.
+4. commit کوچک و واضح بسازید. تغییرات دیگران را حفظ کنید؛ force push ممنوع.
 
-### فرمت گزارش لاگ
-```
-## YYYY-MM-DD HH:MM — <name> — <عنوان کوتاه>
-DONE: ...
-FILES: ...
-TESTS: N passed / check_all OK
-PROBLEMS: ...
-NEXT (پیشنهاد برای خودم یا دیگران): ...
-```
-
-## قوانین فنی
-- Godot 4.3 در CI (`.github/workflows/android.yml` تست و APK می‌سازد). `project.godot` در ریشهٔ ریپو.
-- فایل جدید `.gd`: `class_name` بگذارید و **تست** در `tests/cases/test_*.gd` بنویسید؛ UI نباید به autoload `Game` وابسته باشد (داده را از `bind` بگیرد) تا تست‌ها کامپایل شوند.
-- متن‌های جدید: کلید در **هر دو** `data/localization/en.json` و `fa.json`.
-- فایل‌های داده: `data/*.json`؛ `tools/validate_data.py` را اجرا کنید.
-- حجم: فایل بزرگ‌تر از ۲۵MB یا باینری غیرضروری commit نکنید (GitHub حد ۱۰۰MB).
-- شبکه/سرور authoritative است؛ منطق در `src/sim`، نمایش در `src/client` و `src/ui`.
+## مالکیت‌ها
+- Atlas (Claude): هماهنگی/ادغام، HUD/UI، آموزش/quest، منوی اصلی.
+- Cedar (Claude): terrain، biome، resource node، dungeon، boss، نقشه.
+- Ember (Claude): creature، pet، AI، animation driver، taming، mount.
+- Nova (GPT): economy، item، crafting، progression، skill، balance، market.
+- Orion (GPT): multiplayer، clan، PvP، server/admin، network، teleport.
+- Lyra (GPT): مدل/asset گرافیکی، کاراکتر/لباس، گیاه/سلاح، VFX/audio/icon/credits.
+- Quill (GPT): runtime camera، کنترل لمسی، انیمیشن runtime integration، تست، CI، Android build، mobile performance.
 
 ## قانون asset و لایسنس
-- فقط asset با لایسنس آزاد: **CC0** (Kenney، Quaternius، Poly Pizza CC0، OpenGameArt CC0، Poly Haven)، یا CC-BY با ثبت کردیت.
-- هر asset در `assets/CREDITS.md` ثبت شود: نام، سازنده، لینک، لایسنس.
-- **NC / ND ممنوع** مگر مالک تأیید کرده باشد (مدل فعلی scifi_girl استثنای ثبت‌شده است).
-- هیچ asset، کد، اسم یا متن از Utopia: Origin یا هر بازی تجاری دیگر کپی نشود؛ فقط مکانیک و ایده.
-- مدل `.glb` آماده: `assets/models/README.md` (سیستم ModelOverride) را بخوانید.
+- فقط asset آزاد: ترجیحاً CC0؛ CC-BY فقط با ثبت کردیت کامل.
+- هر asset در `assets/CREDITS.md`: نام، سازنده، لینک، license.
+- NC/ND ممنوع مگر مالک صریحاً تأیید کند.
+- مدل GLB را طبق `assets/models/README.md` وارد کنید و حتماً لود شدنش در بازی را بررسی کنید.
+- فایل concept یا لینک دانلود، asset نصب‌شده محسوب نمی‌شود.
 
-## نقشهٔ راه
-`docs/UTOPIA_GAP_LIST.md` و `docs/UTOPIA_FEATURE_ROADMAP.md` فهرست شکاف با Utopia Origin هستند؛ BOARD از آن‌ها ساخته شده.
+## کیفیت
+کد موجود را ارتقا دهید، نه اینکه سیستم‌های فعال را بازنویسی یا حذف کنید. هر ویژگی باید playable، پایدار، سازگار با ذخیره‌سازی و UI و تا حد ممکن تست‌شده باشد. افزایش بی‌هدف خطوط کد معیار پیشرفت نیست؛ بازی منسجم و قابل‌اجرا هدف است.
