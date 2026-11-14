@@ -117,7 +117,11 @@ func hit() -> void:
 	avatar.scale = Vector3(1.15, 0.85, 1.15)
 	tween.tween_property(avatar, "scale", Vector3.ONE, 0.18)
 
+const RUN_SPEED := 5.6
+const MIN_TRAVEL := 0.00001
+
 func _process(delta: float) -> void:
+	var previous_position := position
 	if _has_target:
 		var direction := _target - position
 		direction.y = 0.0
@@ -129,9 +133,23 @@ func _process(delta: float) -> void:
 		if position.distance_to(_target) <= ARRIVAL_DISTANCE:
 			position = _target
 			_has_target = false
-	animation.update(delta)
+
+	# Drive the gait from actual displacement, not the requested target or elapsed time.
+	# This keeps remote creatures' feet planted when they slow down or are blocked.
+	var travel := Vector2(position.x - previous_position.x, position.z - previous_position.z).length()
+	var travel_speed := travel / delta if delta > 0.0 else 0.0
 	if not animation.is_busy():
-		if _has_target and animation.state != "walk":
-			animation.set_state("walk", 1.0)
-		elif not _has_target and animation.state == "walk":
+		if _has_target and travel > MIN_TRAVEL:
+			var locomotion := "run" if travel_speed >= RUN_SPEED else "walk"
+			animation.set_state(locomotion, travel_speed)
+		elif not _has_target and animation.state in ["walk", "run"]:
 			animation.set_state("idle", 0.0)
+
+	if animation.state in ["walk", "run"]:
+		animation.set_travel(travel, travel_speed)
+	animation.update(delta)
+
+	# A one-shot may have ended inside update(); resume locomotion without cutting it short.
+	if not animation.is_busy() and _has_target and animation.state == "idle":
+		var locomotion_after_action := "run" if travel_speed >= RUN_SPEED else "walk"
+		animation.set_state(locomotion_after_action, travel_speed)
