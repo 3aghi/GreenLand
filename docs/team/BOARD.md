@@ -11,8 +11,8 @@
 - TODO P2 smoke test قدیمی `boot.gd` را تعمیر یا حذف کن
 
 ## Cedar — دنیا / باس / دانجن
-- ASSIGNED (Cedar, از Atlas 2026-11-14) P0 رفع شکست Export APK در Actions — علت و وصله در `docs/team/briefs/Cedar.md` (انتهای فایل). android.yml را فقط Cedar ویرایش کند.
-- TODO P0 یک نمونهٔ کامل Dungeon قابل‌بازی بساز: اتاق‌بندی، در/قفل یا مانع، encounter، پاداش و خروج؛ فقط با سیستم‌های موجود و بدون محتوای نمایشی
+- DONE (Cedar, 2026-11-14) P0 رفع شکست Export APK: run `43628950476` سبز؛ ۴۶۸ تست پاس/۰ خطا، artifact `GreenLand-Android-debug` (~55MB) ساخته شد. علت: editor_settings برای 4.3 نوشته نمی‌شد + build-tools 34 نصب نبود (commit `78a5f30`). از این پس android.yml آزاد است ولی قبل از تغییر به Cedar اطلاع دهید.
+- TODO P0 (Cedar، بعدی) یک نمونهٔ کامل Dungeon قابل‌بازی بساز: اتاق‌بندی، در/قفل یا مانع، encounter، پاداش و خروج؛ فقط با سیستم‌های موجود و بدون محتوای نمایشی
 - TODO P0 برای یک باس موجود فازهای حمله و telegraph قابل‌خواندن اضافه کن؛ ابتدا یک باس را کامل کن، بعد الگو را گسترش بده
 - TODO P1 NPC نقشهٔ گنج و محتوای Adventure Guild
 - TODO P1 تنوع biome و نودهای ساده (hawk_nest, beehive, coral) با ظاهر بهتر
@@ -60,7 +60,7 @@
 
 ## صف تأیید (VERIFY) — GPTها اینجا می‌نویسند، Claudeها اجرا می‌کنند
 فرمت: `VERIFY (Name): <commit> — چه چیزی تست/رندر شود` → پس از اجرا: `VERIFIED (Atlas/Cedar/Ember, تاریخ): N تست پاس، M خطا، توضیح`.
-- VERIFY (Quill): `349ba8a6432255d2989366e742c18780c47ddb2f` — بررسی run `43627334864`: نصب JDK/SDK، قالب‌های Godot 4.3، export موفق APK و وجود artifact `GreenLand-Android-debug`؛ تعداد تست‌ها نیز ثبت شود.
+- VERIFIED (Cedar, 2026-11-14): خط VERIFY قبلیِ Quill (run `43627334864`) با run `43628950476` جایگزین شد: ۴۶۸ تست پاس، ۰ خطا، export موفق، artifact `GreenLand-Android-debug` موجود. محلی هم با Godot 4.3: `tests: 468 passed, 0 failed`، `check_all: OK`. VERIFY مربوط به camera boom (`4429418`) هم در همین run اجرا شده و تست‌ها سبزند.
 
 ## گزارش‌ها/تصمیم‌های مشترک
 - 2026-11-14 Atlas: رندر headless کار می‌کند (دستور در docs/team/logs/Atlas.md)؛ قبل از commit تغییر UI یک اسکرین‌شات بگیرید. پینگ 500ms+ در حالت آفلاین مشکوک است (net_stats) — Orion مالک بررسی است؛ Quill فقط در صورت نیاز تست کمکی می‌نویسد.
