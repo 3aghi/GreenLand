@@ -5,4 +5,56 @@ Allowed licenses: CC0, MIT, Apache-2.0, BSD, CC-BY (with credit). Not allowed wi
 
 | Name | Type | Source link | License | Files in this repo | Changes / notes | Added by |
 |------|------|-------------|---------|--------------------|-----------------|----------|
-| _(none yet)_ | | | | | | |
+| Ultimate Monsters Bundle | 3D models | https://quaternius.com (as supplied by owner as zip) | believed CC0, **unverified** (no licence file in zip) | `source_assets/model_library/ultimate_monsters/`, some copied to `assets/models/creatures/` | none (renamed to snake_case) | Atlas, 2026-11-14 |
+| Cube World Kit | 3D models | https://quaternius.com (as supplied by owner as zip) | believed CC0, **unverified** | `source_assets/model_library/cube_world_kit/`, some copied to `assets/models/` | none; "Steve" omitted (brand-like name) | Atlas, 2026-11-14 |
+| Ultimate Fantasy RTS | 3D models | https://quaternius.com (as supplied by owner as zip) | believed CC0, **unverified** | `source_assets/model_library/ultimate_fantasy_rts/`, some copied to `assets/models/` | none | Atlas, 2026-11-14 |
+| 100 Avatars R1 | 3D models | unknown author (supplied by owner as zip) | **unknown — do NOT ship until confirmed** | `source_assets/model_library/avatars_100_r1/` only (not used in game) | 2 offensive names renamed; "Mickey Mousn't" and "Toad Ripoff" omitted (look-alikes of trademarked characters) | Atlas, 2026-11-14 |
+
+## Installed in the game (game id → pack / source file)
+
+| Game file | Pack / source model |
+|---|---|
+| `assets/models/creatures/pig.glb` | cube_world_kit / pig |
+| `assets/models/creatures/sheep.glb` | cube_world_kit / sheep |
+| `assets/models/creatures/chicken.glb` | cube_world_kit / chicken |
+| `assets/models/creatures/horse.glb` | cube_world_kit / horse |
+| `assets/models/creatures/brown_horse.glb` | cube_world_kit / horse |
+| `assets/models/creatures/white_horse.glb` | cube_world_kit / horse |
+| `assets/models/creatures/wolf.glb` | cube_world_kit / wolf |
+| `assets/models/creatures/grey_wolf.glb` | cube_world_kit / wolf |
+| `assets/models/creatures/shadow_wolf.glb` | cube_world_kit / wolf |
+| `assets/models/creatures/skeleton.glb` | cube_world_kit / skeleton |
+| `assets/models/creatures/frost_lynx.glb` | cube_world_kit / cat |
+| `assets/models/creatures/imp.glb` | ultimate_monsters / demon |
+| `assets/models/creatures/woolpuff.glb` | ultimate_monsters / alpaking |
+| `assets/models/creatures/ember_drake.glb` | ultimate_monsters / dragon |
+| `assets/models/creatures/glacial_wyrm.glb` | ultimate_monsters / dragon_evolved |
+| `assets/models/creatures/rock_golem.glb` | ultimate_monsters / goleling |
+| `assets/models/creatures/ancient_golem.glb` | ultimate_monsters / goleling_evolved |
+| `assets/models/creatures/night_slime.glb` | ultimate_monsters / green_blob |
+| `assets/models/creatures/rabbit.glb` | ultimate_monsters / bunny |
+| `assets/models/creatures/cinder_hawk.glb` | ultimate_monsters / birb |
+| `assets/models/creatures/reef_ray.glb` | ultimate_monsters / fish |
+| `assets/models/plants/oak_tree.glb` | cube_world_kit / tree |
+| `assets/models/plants/pine_tree.glb` | cube_world_kit / tree_ahbew2rrgq |
+| `assets/models/plants/apple_tree.glb` | cube_world_kit / tree_s8xdt4fozz |
+| `assets/models/plants/boulder.glb` | cube_world_kit / rock |
+| `assets/models/plants/iron_vein.glb` | cube_world_kit / metal_block |
+| `assets/models/plants/gold_vein.glb` | ultimate_fantasy_rts / gold_rocks |
+| `assets/models/plants/crystal_node.glb` | cube_world_kit / big_crystal |
+| `assets/models/plants/berry_bush.glb` | cube_world_kit / bush |
+| `assets/models/plants/mushroom_patch.glb` | cube_world_kit / mushroom |
+| `assets/models/plants/sunpetal_patch.glb` | cube_world_kit / flowers |
+| `assets/models/plants/moonbloom_plant.glb` | cube_world_kit / flowers_0mxlgkye9p |
+| `assets/models/plants/reed_patch.glb` | cube_world_kit / bamboo |
+| `assets/models/plants/sugar_cane_patch.glb` | cube_world_kit / bamboo_xbpj13w3jq |
+| `assets/models/plants/dragon_grass_patch.glb` | cube_world_kit / grass |
+| `assets/models/plants/moss_patch.glb` | cube_world_kit / grass_small |
+| `assets/models/plants/frost_lotus_patch.glb` | cube_world_kit / plant |
+| `assets/models/structures/hut.glb` | ultimate_fantasy_rts / hut |
+| `assets/models/structures/storage_chest.glb` | cube_world_kit / wood_chest |
+| `assets/models/structures/mill.glb` | ultimate_fantasy_rts / windmill |
+| `assets/models/structures/dock.glb` | ultimate_fantasy_rts / dock |
+| `assets/models/structures/boat_dock.glb` | ultimate_fantasy_rts / dock |
+
+Notes: the packs face +Z, the game expects -Z, so every creature has a `<id>.rot` sidecar with `180`. This is **unverified in a render**. Horse ids, wolf ids share one source model each. Style is mixed (blocky Cube World animals vs smoother Monsters); a Lyra decision for consistency.

@@ -29,3 +29,11 @@ READ FIRST: re-pulled main (no new commits from others; Cedar/Ember/Nova/Orion/L
 DONE: README section "who can run what" (Claudes can install/run Godot, GPTs cannot and must not claim green tests) + VERIFY queue in BOARD; README section on reusing CC0 assets and MIT/Apache/BSD code from GitHub with `docs/THIRD_PARTY.md` register; appended the same notes to all 7 briefs.
 PROBLEMS: Godot is NOT installed in this session and the session's network settings block package installs, so I could not install or run it; no tests/renders done. Quill's 4 new test files remain unrun (VERIFY queue).
 NEXT: Atlas — in a session with Godot allowed: run tests, work the VERIFY queue, then main menu / character select.
+
+## 2026-11-14 — Atlas — owner-supplied model packs installed (4 zips)
+READ FIRST: pulled main (Claude members Cedar/Ember were active: anim distance-driven walk, perf, APK CI fix).
+DONE: unpacked the 4 packs (Ultimate Fantasy RTS 107, 100 Avatars R1 73, Ultimate Monsters Bundle 45, Cube World Kit 85 models). Installed 42 as drop-in overrides (21 creatures, 16 plants/nodes, 5 structures) with `.rot`=180 on creatures; all ≤ ~10k tris and <1 MB each. Stored the rest (about 300 files, ~90 MB, 4 packs) in `source_assets/model_library/` (has .gdignore, so Godot import/CI/APK ignore it) with INDEX.md. Omitted 3 brand-lookalike names (Steve, Mickey Mousn't, Toad Ripoff); renamed 2 offensive filenames. Registered everything in docs/THIRD_PARTY.md and assets/CREDITS.md. Code: `test_v053_model_override.gd` used grey_wolf as the "no override" example, which is now an override, so it uses a fake id; `ModelOverride.play_for_state` now also accepts punch/bite/headbutt for the attack state (these packs have no "attack" clip names).
+FILES: assets/models/*, source_assets/model_library/*, docs/THIRD_PARTY.md, assets/CREDITS.md, src/client/model_override.gd, tests/cases/test_v053_model_override.gd, docs/team/BOARD.md
+TESTS: NOT RUN — no Godot in this session. See VERIFY entry in BOARD.
+PROBLEMS: licence unverified (zips have no licence file; 100 Avatars author unknown, so it is not used in the game); facing (+Z vs -Z) and scale unverified in a render; mixed art style (blocky animals vs smoother monsters).
+NEXT: a Claude with Godot runs the VERIFY entry; Lyra decides style consistency.

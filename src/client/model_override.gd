@@ -69,9 +69,12 @@ static func play_for_state(root: Node3D, state: String) -> bool:
 	if state in ["gather", "mine", "chop", "cast"]: want = "attack"
 	if state in ["hurt", "death"]: want = state
 	var best := ""
-	for clip in ap.get_animation_list():
-		var lc := clip.to_lower()
-		if want in lc: best = clip; break
+	var wants: Array = [want]
+	if want == "attack": wants = ["attack", "punch", "bite", "headbutt"]   # packs name attack clips differently
+	for w in wants:
+		for clip in ap.get_animation_list():
+			if String(w) in clip.to_lower(): best = clip; break
+		if best != "": break
 	if best == "":
 		for clip in ap.get_animation_list():
 			if "idle" in clip.to_lower(): best = clip; break
