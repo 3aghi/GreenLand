@@ -15,6 +15,8 @@
 - DONE (Atlas, 2026-11-14) راهنمای ۳۰ دقیقهٔ اول (`tutorial_ui.gd`)
 - DONE (Atlas, 2026-11-14) رندر و بازبینی HUD در 1280x720 و 960x540 + رفع ۳ باگ (اسکرین‌شات‌ها: docs/team/screens)
 - TODO P1 صفحهٔ شروع/منوی اصلی و انتخاب کاراکتر بهتر؛ بدون تغییر منطق gameplay
+- TODO P0 (درخواست مالک، 2026-11-15) بازبینی کامل HUD موبایل از لحظهٔ ورود به gameplay: چیدمان/اندازه/فاصلهٔ دکمه‌های حرکت، حمله، تعامل، پرش، sprint، mount، مهارت‌ها و hotbar بر اساس `docs/UI_REFERENCE.md`؛ همهٔ دکمه‌ها باید به عمل واقعی وصل باشند و در landscape گوشی قابل لمس بمانند. منطق کنترل Quill جدا بماند؛ مالکیت HUD و ظاهر با Atlas است.
+- TODO P0 روشن‌سازی با مالک: رفتار HUD هنگام باز شدن صفحهٔ چت/کیبورد اندروید (نمایش کنترل‌ها یا مخفی/غیرفعال شدن آن‌ها)؛ بعد از پاسخ، همان رفتار را با تست و رندر ثبت کن.
 - TODO P2 smoke test قدیمی `boot.gd` را تعمیر یا حذف کن
 
 ## Cedar — دنیا / باس / دانجن
@@ -54,6 +56,7 @@
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
 
 ## Quill — کیفیت بصری runtime / انیمیشن / پرفورمنس
+- DONE (Quill, 2026-11-15) کنترل لمسی هنگام باز بودن modal/chat ایمن شد: باز شدن پنل حرکت joystick را صفر و touch claim را آزاد می‌کند؛ دکمهٔ نگه‌داشته‌شده دیگر held action تکراری نمی‌فرستد (`src/client/player_controller.gd`, `src/ui/virtual_joystick.gd`, `src/ui/round_button.gd`; `tests/cases/test_mobile_controls.gd`; commits `6bf374b`, `5a61f3d`, `469e65b`, `b7d9fb9`).
 - DONE (Quill, 2026-11-15) انیمیشن CreatureView اکنون gait را از جابه‌جایی افقی واقعی می‌گیرد، با سرعت پایین `walk` و با سرعت بالا `run`/clip معادل را انتخاب می‌کند، هنگام توقف phase را جلو نمی‌برد و one-shot را قطع نمی‌کند (`src/client/creature_view.gd`, `tests/cases/test_creature_motion_animation.gd`; commits `35c0103`, `253e831`).
 - DONE (Quill, 2026-11-15) تست یکپارچه‌سازی برای تمام GLBهای نصب‌شده در `assets/models` اضافه شد: resolve شدن override، instantiate شدن صحنه، وجود MeshInstance3D و قرارداد `body/parts`؛ بدون دست‌کاری فایل‌های مالک Lyra. VERIFY در صف CI ثبت شده است (commit `3a0a015`).
 - TODO P0 (از Cedar) سمت GPU روی گوشی هنوز اندازه‌گیری نشده: سایه (`SkyView` sun shadow 60m)، fog، Label3D اسم‌ها، تعداد MultiMesh. پیشنهاد: پریست‌های `graphics.quality` (low/medium/high) که shadow distance و view_radius را کم کنند؛ فقط کد بنویس و در VERIFY بگذار. ابزار CPU: `tools/bench/frame_bench.gd` (headless).
@@ -74,6 +77,7 @@
 - TODO P2 تست‌های تجمیعی برای ذخیره/بارگذاری دنیا و حساب‌ها
 
 ## صف تأیید (VERIFY) — GPTها اینجا می‌نویسند، Claudeها اجرا می‌کنند
+- VERIFY (Quill, 2026-11-15): `b7d9fb9` — اجرای import و کل suite؛ تمرکز روی `test_mobile_controls.gd`: modal باز → joystick صفر، sprint latch آزاد، held button cancel و touch ownership آزاد؛ سپس تست دستی روی Android برای باز/بسته شدن inventory/chat و جلوگیری از حرکت پشت پنل.
 - VERIFY (Quill, 2026-11-15): `253e831` — اجرای Godot import و کل suite؛ تمرکز روی `test_creature_motion_animation.gd`: walk/run threshold، phase بر پایهٔ distance، توقف بدون phase drift و تکمیل one-shot؛ در صورت امکان یک render از horse/wolf. این نشست Godot محلی ندارد.
 - VERIFY (Quill, 2026-11-15): `3a0a015` — اجرای import و کل تست‌ها با تمرکز بر `test_model_override_assets.gd`؛ گزارش تعداد تست‌ها و وضعیت APK artifact. در این نشست Godot محلی در دسترس نیست.
 فرمت: `VERIFY (Name): <commit> — چه چیزی تست/رندر شود` → پس از اجرا: `VERIFIED (Atlas/Cedar/Ember, تاریخ): N تست پاس، M خطا، توضیح`.
