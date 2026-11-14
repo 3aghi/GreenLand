@@ -9,17 +9,20 @@ on:
 jobs:
   android-debug:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     container:
       image: barichello/godot-ci:4.3
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Run static data and GDScript checks
+        run: timeout 300 python3 tools/check_all.py
       - name: Import project resources
-        run: godot --headless --editor --path . --import
+        run: timeout 500 godot --headless --editor --path . --import
       - name: Run GDScript tests
-        run: godot --headless --path . -s res://tests/run_tests.gd
+        run: timeout 500 godot --headless --path . -s res://tests/run_tests.gd
       - name: Export Android debug APK
-        run: mkdir -p build && godot --headless --path . --export-debug "Android" build/GreenLand.apk
+        run: mkdir -p build && timeout 500 godot --headless --path . --export-debug "Android" build/GreenLand.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
