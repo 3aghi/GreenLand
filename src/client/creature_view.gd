@@ -41,8 +41,6 @@ func setup(id: String, type_id: String) -> void:
 	add_child(tamed_label)
 	set_health(float(def.get("hp", 1)), float(def.get("hp", 1)))
 
-## Starts smooth movement and turns the creature toward its destination.
-## Animation is switched in _process so an active one-shot action can finish first.
 func _get_game_data() -> Variant:
 	# Resolve the autoload through the SceneTree instead of a compile-time
 	# singleton identifier so this view can also be loaded by the headless test runner.
@@ -55,6 +53,8 @@ func _get_game_data() -> Variant:
 				return game_node.get("data")
 	return null
 
+## Starts smooth movement and turns the creature toward its destination.
+## Animation is switched in _process so an active one-shot action can finish first.
 func set_target(pos: Vector3) -> void:
 	_target = pos
 	var direction := pos - global_position
