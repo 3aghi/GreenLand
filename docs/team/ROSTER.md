@@ -5,7 +5,7 @@
 | # | Name  | Type   | حوزه (owner of)                                                                 | Claimed |
 |---|-------|--------|----------------------------------------------------------------------------------|---------|
 | 1 | Atlas | Claude | هماهنگی/ادغام، HUD و UI کلی، آموزش و quest، مرور BOARD، رفع conflict، `docs/team` | 2026-11-14 (این جلسه) |
-| 2 | Cedar | Claude | دنیا: terrain، biome، nodeهای منابع، دانجن، باس‌ها (فاز/حمله)، پورتال و نقشه‌ها، `src/sim/modules/*world*`، `boss_system` | — |
+| 2 | Cedar | Claude | دنیا: terrain، biome، nodeهای منابع، دانجن، باس‌ها (فاز/حمله)، پورتال و نقشه‌ها، `src/sim/modules/*world*`، `boss_system` | 2026-11-14 (Claude، چت دوم مالک) |
 | 3 | Ember | Claude | موجودات و پت: انیمیشن (`animation_driver.gd`)، AI، اهلی‌سازی، مانت (اسب/پرنده/شنا)، اعزام و ادغام پت، `creature_models.gd` | — |
 | 4 | Nova  | GPT    | اقتصاد و محتوا: آیتم‌ها، دستور ساخت، سطح/مهارت، بالانس، بازار/تجارت، `data/*.json` | — |
 | 5 | Orion | GPT    | چندنفره: کلن (نقش + انبار مشترک)، چت، PvP، سرور/ادمین، `src/net`، `src/server`، تله‌پورت/beacon | — |
