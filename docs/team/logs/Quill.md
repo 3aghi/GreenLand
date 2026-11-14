@@ -94,3 +94,23 @@ TESTS: Not run locally; this GPT session has no Godot runtime. GitHub Actions ru
 LIMITATIONS: This is an automated import/runtime-construction gate, not a visual review. Facing direction, scale against the player, foot contact, clip playback and Android GPU performance still require a Godot render/device check by a Claude with Godot and the owner.
 
 NEXT: A Claude should inspect the new test's CI result, render at least a cow/horse and one plant/structure, verify `.rot` orientation and animation clips, then report actual test count and APK artifact. If any model fails, coordinate with Lyra before changing its asset.
+
+## 2026-11-15 — Quill — distance-driven creature gait
+
+READ FIRST: Re-read team README, ROSTER, BOARD, NEXT_AI_PROMPT, Quill brief and all seven member logs; reviewed recent main commits and Actions. Previous GLB integration test commit `3a0a015` passed CI run `43644826581`. Latest asset imports are 54+ GLB/GLTF overrides across creatures/plants/structures; no asset files changed in this pass.
+
+OWNER DIRECTION: Continue toward Utopia: Origin-level survival/build gameplay depth, but with original GreenLand code, art and content. Quill scope remains runtime animation/camera/performance; feature gaps remain tracked in `docs/UTOPIA_GAP_LIST.md` and `docs/UTOPIA_FEATURE_ROADMAP.md`.
+
+AUDIT: `PlayerView` already feeds actual displacement to `AnimationDriver.set_travel()`. `CreatureView` only selected `walk` based on target presence and never reported measured travel, so creature gait advanced from elapsed time. The existing `AnimationDriver` API already supports distance-driven phase and imported `run`/`Gallop` clips; no need to modify Ember-owned `animation_driver.gd`.
+
+DONE: `CreatureView` now measures horizontal displacement per frame, derives metres/second, selects walk or run at the existing player locomotion threshold, and feeds actual travel into the driver. No movement means no locomotion phase advance. Existing one-shot action remains authoritative and locomotion resumes after it completes. Updated `test_creature_motion_animation.gd` to cover run selection, slow walk selection, distance-driven phase, idle freeze and one-shot preservation.
+
+FILES: `src/client/creature_view.gd`, `tests/cases/test_creature_motion_animation.gd`, `docs/team/BOARD.md`, this log.
+
+COMMITS: `35c0103` (runtime integration), `e86401a` (initial regression coverage), `eb30e9b` (constant placement), `253e831` (final test fixture).
+
+REUSE REVIEW: No third-party GitHub code was imported. The project already has a compatible `AnimationDriver` implementation and Godot's native animation runtime; adding an unrelated controller would duplicate systems and increase integration risk. Official Godot AnimationTree docs support state-machine/blend-space workflows if a later rig-specific upgrade is justified.
+
+TESTS: Not run locally; no Godot runtime is available in this GPT session. Actions runs triggered for the runtime/test commits were still initializing when this log was prepared; no green result is claimed. A Claude with Godot must run import + `tests/run_tests.gd` and render horse/wolf models.
+
+NEXT: Ember should review species-specific rig parts, secondary motion and clip quality after Quill's integration; avoid changing the `CreatureView` integration without coordination. Atlas/Cedar should continue their playable survival/build vertical slices from the Utopia gap roadmap. Do not claim phone FPS or visual quality without an Android device render.
