@@ -23,7 +23,10 @@ func setup(id: String, type_id: String) -> void:
 	avatar = PlaceholderFactory.make("creature", type_id)
 	add_child(avatar)
 	animation.bind(PlaceholderFactory.parts_of(avatar))
-	var def := Game.data.get_def("creatures", type_id) if Game.data != null else {}
+	var def: Dictionary = {}
+	var game_data: Variant = _get_game_data()
+	if game_data != null:
+		def = game_data.get_def("creatures", type_id)
 	health_label = Label3D.new()
 	health_label.position = Vector3(0, float(def.get("size", 1.0)) + 0.5, 0)
 	health_label.font_size = 18
@@ -40,6 +43,18 @@ func setup(id: String, type_id: String) -> void:
 
 ## Starts smooth movement and turns the creature toward its destination.
 ## Animation is switched in _process so an active one-shot action can finish first.
+func _get_game_data() -> Variant:
+	# Resolve the autoload through the SceneTree instead of a compile-time
+	# singleton identifier so this view can also be loaded by the headless test runner.
+	var main_loop := Engine.get_main_loop()
+	if main_loop is SceneTree:
+		var tree := main_loop as SceneTree
+		if tree.root != null:
+			var game_node := tree.root.get_node_or_null("Game")
+			if game_node != null:
+				return game_node.get("data")
+	return null
+
 func set_target(pos: Vector3) -> void:
 	_target = pos
 	var direction := pos - global_position
