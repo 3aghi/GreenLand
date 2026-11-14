@@ -1,0 +1,16 @@
+{
+  "sfx": {},
+  "music": {
+    "map_1": "res://assets/audio/music/map_1.ogg",
+    "map_2": "res://assets/audio/music/map_2.ogg",
+    "map_3": "res://assets/audio/music/map_3.ogg",
+    "map_4": "res://assets/audio/music/map_4.ogg",
+    "map_5": "res://assets/audio/music/map_5.ogg",
+    "map_6": "res://assets/audio/music/map_6.ogg",
+    "map_7": "res://assets/audio/music/map_7.ogg",
+    "map_8": "res://assets/audio/music/map_8.ogg",
+    "map_9": "res://assets/audio/music/map_9.ogg",
+    "map_10": "res://assets/audio/music/map_10.ogg",
+    "flight": "res://assets/audio/music/flight.ogg"
+  }
+}

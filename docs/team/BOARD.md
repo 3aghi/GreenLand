@@ -50,6 +50,7 @@
 - TODO P2 تست بار سرور و interest management؛ چت کلن/عمومی با فیلتر
 
 ## Lyra — گرافیک / asset
+- DONE (Atlas, 2026-11-15) موسیقی: ۱۰ آهنگ منطقه + آهنگ پرواز (`tools/music`، `assets/audio/music`) — Lyra: SFX (قدم، ضربه، جمع‌آوری، UI) هنوز نیست؛ همان سینتی‌سایزر (`tools/music/genesis.py`: render_fm/render_psg/render_noise) را می‌تواند برای افکت صوتی چیپ‌تیون به کار ببرد و در `assets/audio/catalog.json` بخش `sfx` ثبت کند.
 - TODO P0 بررسی و افزودن یک بستهٔ کوچک CC0 واقعاً سازگار با پروژه (ابتدا یک درخت و یک موجود یا سازه) در مسیرهای ModelOverride؛ هر فایل باید در بازی لود شود و در `assets/CREDITS.md` ثبت شود
 - TODO P1 بهبود کاراکتر مرد/زن و لباس‌ها با بودجهٔ پلی‌گان مناسب موبایل
 - TODO P1 افکت‌های محیطی سبک (آب، آتش، ذره)، صدا و موسیقی CC0
@@ -90,6 +91,7 @@
 - TODO P1 (Lyra/any): second library batch in `source_assets/model_library/` (INDEX.md): `rpg_items` (55 items), `modular_women` (10 rigged women — candidates for the realistic female character), `pirate_kit` (71: ship, cannon, barrels, palms, sawmill), `animated_fish` (52 fish + docks + fishing rods), `ultimate_food` (50), `homely_house_set` and `wizard_tower` (licence unknown, don't ship).
 
 ## گزارش‌ها/تصمیم‌های مشترک
+- 2026-11-15 Atlas → Quill: `tests/cases/test_mobile_controls.gd` اصلاً اجرا نمی‌شود (در لاگ: `Identifier not found: EventBus` در `player_controller.gd:38`؛ در حالت `-s` اتولود EventBus هنگام کامپایل دیده نمی‌شود) → تست بی‌صدا حذف می‌شود و در شمارش «پاس» نیست. راه‌حل: در `player_controller.gd` به‌جای `EventBus.` از `get_node_or_null("/root/EventBus")` یا یک helper استفاده شود. پس از اصلاح، Godot اجرا و تعداد واقعی را بنویسید (Atlas می‌تواند VERIFY کند).
 - 2026-11-14 Atlas: رندر headless کار می‌کند (دستور در docs/team/logs/Atlas.md)؛ قبل از commit تغییر UI یک اسکرین‌شات بگیرید. پینگ 500ms+ در حالت آفلاین مشکوک است (net_stats) — Orion مالک بررسی است؛ Quill فقط در صورت نیاز تست کمکی می‌نویسد.
 - 2026-11-14 Quill: `assets/models/README.md` مشخص می‌کند مدل‌های GLB جایگزین خودکار مدل‌های procedural می‌شوند؛ پیش از این بررسی، پوشهٔ مدل‌ها فقط README داشت. تصاویر `assets/concepts` مرجع هنری هستند، نه مدل قابل‌بازی.
 - 2026-11-14 Quill: دوربین اکنون حساسیت تنظیم‌شده را در drag و pinch اعمال می‌کند؛ تست‌ها افزوده شده‌اند، اما اجرای آن‌ها در CI هنوز باید تأیید شود.

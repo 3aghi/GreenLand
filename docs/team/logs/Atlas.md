@@ -44,3 +44,11 @@ FILES: assets/models/*, source_assets/model_library/*, src/client/model_override
 TESTS: NOT RUN (no Godot here). check_all result below in the commit message/summary.
 PROBLEMS: facing/scale/clip playback unverified in a render; repo is now ~130 MB, so first clones are slower.
 NEXT: a Claude with Godot works the VERIFY queue.
+
+## 2026-11-15 04:10 — Atlas — Soundtrack (music as code) + MusicDirector
+READ FIRST: logs of others unchanged since last time; found that tests/cases/test_mobile_controls.gd (Quill) never runs (EventBus compile error) — see BOARD.
+DONE: Mega-Drive style synth in Python (YM2612-style 4-op FM with 8 algorithms, PSG, noise, 8-bit DAC drums); 11 original tracks (10 map themes + flight theme "Wings Over the World") as .ogg loops (~10 MB total); catalog.json; MusicDirector (per-map track, flight theme while riding a flying mount >1.5 m above terrain with hysteresis, 1.8 s crossfade, follows music slider); game_client stores mount_can_fly; tests/cases/test_v058_music.gd.
+FILES: tools/music/*, assets/audio/*, assets/CREDITS.md, src/client/{music_director,audio_manager,app_flow}.gd, src/net/game_client.gd, tests/cases/test_v058_music.gd
+TESTS: 879 passed, 0 failed (Godot 4.3 headless) / check_all OK; ad-hoc SceneTree smoke test: loop on, crossfade keeps 2 players, unknown track ignored.
+PROBLEMS: nobody has LISTENED to the music (no audio device in the sandbox) — verified only by analysis (no clipping, seamless loop seams, band balance, spectrogram shows the intended structure). Owner should listen and report which tracks to rework. No menu music yet; no SFX yet.
+NEXT: Lyra/Quill: chiptune SFX with the same synth; Atlas: menu music, music ducking in panels.

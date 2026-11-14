@@ -224,10 +224,14 @@ func _apply_event(ev: Dictionary) -> void:
 				cstate["tame_progress"] = ev["tame_progress"]
 		Ids.EVT_MOUNTED:
 			var mounted_player := _player(str(ev["player"]))
-			if not mounted_player.is_empty(): mounted_player["mount_id"] = ev["creature"]
+			if not mounted_player.is_empty():
+				mounted_player["mount_id"] = ev["creature"]
+				mounted_player["mount_can_fly"] = bool(ev.get("can_fly", false))   # MusicDirector: flight theme
 		Ids.EVT_DISMOUNTED:
 			var dismounted_player := _player(str(ev["player"]))
-			if not dismounted_player.is_empty(): dismounted_player["mount_id"] = ""
+			if not dismounted_player.is_empty():
+				dismounted_player["mount_id"] = ""
+				dismounted_player["mount_can_fly"] = false
 	# Generic hooks so module events need no edit here: "mirror_flags" {k: v} merges into mirror.flags;
 	# "player_fields" {k: v} with "player" merges into that player's dictionary.
 	if ev.has("mirror_flags") and ev["mirror_flags"] is Dictionary:

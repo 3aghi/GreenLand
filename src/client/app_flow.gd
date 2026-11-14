@@ -18,6 +18,7 @@ var actions: HudUI
 var streamer: ChunkStreamer
 var weather_view: WeatherView
 var audio_manager: AudioManager
+var music_director: MusicDirector
 var autosave: Autosave
 var status_label: Label
 var build_menu: BuildMenuUI
@@ -120,6 +121,9 @@ func _setup_game_scene(world_seed: int) -> void:
 	weather_view.bind(Game.client)
 	audio_manager = AudioManager.new()
 	game_root.add_child(audio_manager)
+	music_director = MusicDirector.new()
+	game_root.add_child(music_director)
+	music_director.bind(audio_manager, Game.client, world_seed)
 	autosave = Autosave.new()
 	autosave.enabled = Game.mode == Game.Mode.SINGLE_PLAYER or Game.mode == Game.Mode.LAN_HOST
 	game_root.add_child(autosave)

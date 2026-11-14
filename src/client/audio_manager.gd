@@ -29,10 +29,17 @@ func play_sfx(event_id: String) -> void:
 	sfx_player.volume_db = linear_to_db(maxf(0.001, float(SettingsStore.get_value("audio", "sfx", 1.0))))
 	sfx_player.play()
 
-func play_music(track_id: String) -> void:
+## Loads a music loop from the catalog (null when missing). Ogg loops are flagged to repeat seamlessly.
+func music_stream(track_id: String) -> AudioStream:
 	var path := str(catalog.get("music", {}).get(track_id, ""))
-	if path.is_empty() or not ResourceLoader.exists(path): return
+	if path.is_empty() or not ResourceLoader.exists(path): return null
 	var stream := load(path) as AudioStream
+	if stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = true
+	return stream
+
+func play_music(track_id: String) -> void:
+	var stream := music_stream(track_id)
 	if stream == null: return
 	music_player.stream = stream
 	music_player.volume_db = linear_to_db(maxf(0.001, float(SettingsStore.get_value("audio", "music", 1.0))))
