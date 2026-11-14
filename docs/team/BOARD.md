@@ -48,6 +48,7 @@
 - DONE (Quill, 2026-11-14) تنظیم حساسیت دوربین اکنون روی drag تک‌لمسی و pinch دو‌لمسی اعمال می‌شود؛ تست‌های رگرسیون اضافه شدند.
 - DONE (Quill, 2026-11-14) CI: بررسی ایستا، import و ۴۵۳ تست Godot پاس شدند؛ مرحله APK به‌علت نبود export templates، Java SDK/debug keystore و Android build-tools در runner شکست خورد.
 - TODO P0 (اولویت اول) خروجی APK در CI: مالک فقط گوشی اندروید دارد؛ مرحلهٔ export در `android.yml` باید با SDK/JDK/keystore/templates واقعاً سبز شود و `GreenLand.apk` به‌عنوان artifact قابل دانلود باشد (جزئیات: `briefs/Quill.md`)
+- IN PROGRESS (Quill) P0 تعمیر گیت تست دوربین/موجودات: CI روی main در run `43625592210`، ۴۵۸ تست پاس و ۱ تست pinch شکست خورد؛ همان اجرا همچنین `CreatureView` را به‌علت وابستگی مستقیم به autoload `Game` در test runner کامپایل نکرد. اصلاح fixture تست pinch و حذف وابستگی compile-time به singleton در حال انجام است.
 - TODO P0 دوربین سوم‌شخص: برخورد با دیواره/سقف، حفظ فاصله امن و جلوگیری از عبور دوربین از هندسه؛ ابتدا collision layerها و exclude کردن بازیکن را بررسی و تست کن
 - TODO P0 بررسی CI برای commitهای تازهٔ دوربین؛ تعداد تست جدید را گزارش کن، نه عدد قدیمی ۴۵۳
 - TODO P1 تست پرفورمنس موبایل (Android landscape)، هدف ۳۰fps+ روی گوشی میان‌رده؛ LOD/instancing
