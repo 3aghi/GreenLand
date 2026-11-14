@@ -56,6 +56,10 @@ static func build_chunk(world_seed: int, chunk: Vector2i) -> ArrayMesh:
 	mesh.surface_set_material(0, _get_material())
 	return mesh
 
+## Call once on the main thread before worker threads call build_chunk (creates the shared material).
+static func warm_up() -> void:
+	_get_material()
+
 static func _get_material() -> StandardMaterial3D:
 	if _material == null:
 		_material = StandardMaterial3D.new()

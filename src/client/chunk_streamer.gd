@@ -9,11 +9,15 @@ class MeshJob:
 	extends RefCounted
 	var mesh: ArrayMesh
 	var chunk: Vector2i
+	var scatter: Dictionary = {}   # grass / flower MultiMesh buffers, computed off the main thread
+
+const MAX_PARALLEL_JOBS := 3
+const UPLOAD_BUDGET_USEC := 3000   # main-thread time we allow per frame for finished chunks (at least one is always taken)
 
 var world_seed := 0
 var target: Node3D
 var view_radius := 2
-var upload_budget := 1
+var upload_budget := 3             # hard cap of chunks applied per frame
 var _active: Dictionary = {}
 var _pending: Array[Vector2i] = []
 var _jobs: Dictionary = {}
@@ -23,6 +27,7 @@ func configure(seed_value: int, follow_target: Node3D, radius: int = 2) -> void:
 	world_seed = seed_value
 	target = follow_target
 	view_radius = clampi(radius, 1, 6)
+	TerrainMeshBuilder.warm_up()   # create the shared material on the main thread before workers need it
 	_refresh_queue()
 
 func _process(_delta: float) -> void:
@@ -41,11 +46,14 @@ func _refresh_queue() -> void:
 		for x in range(center.x - view_radius, center.x + view_radius + 1):
 			var chunk := Vector2i(x, z)
 			if not _active.has(chunk) and not _has_job(chunk): _pending.append(chunk)
+	# Nearest chunks first, so the ground under the player appears before the far ring.
+	_pending.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		return (a - center).length_squared() < (b - center).length_squared())
 	_unload_far(center)
 
 func _start_jobs() -> void:
 	var running := _jobs.size()
-	while running < 2 and not _pending.is_empty():
+	while running < MAX_PARALLEL_JOBS and not _pending.is_empty():
 		var chunk: Vector2i = _pending.pop_front()
 		var job := MeshJob.new()
 		job.chunk = chunk
@@ -55,11 +63,14 @@ func _start_jobs() -> void:
 
 func _build_job(job: MeshJob) -> void:
 	job.mesh = TerrainMeshBuilder.build_chunk(world_seed, job.chunk)
+	job.scatter = build_scatter(world_seed, job.chunk)
 
 func _poll_jobs() -> void:
 	var uploaded := 0
+	var started := Time.get_ticks_usec()
 	for task in _jobs.keys():
 		if uploaded >= upload_budget: break
+		if uploaded > 0 and Time.get_ticks_usec() - started > UPLOAD_BUDGET_USEC: break
 		if not WorkerThreadPool.is_task_completed(int(task)): continue
 		WorkerThreadPool.wait_for_task_completion(int(task))
 		var job := _jobs[task] as MeshJob
@@ -70,7 +81,7 @@ func _poll_jobs() -> void:
 			instance.mesh = job.mesh
 			add_child(instance)
 			_active[job.chunk] = instance
-			_scatter_grass(instance, job.chunk)
+			_apply_scatter(instance, job.scatter)
 		uploaded += 1
 
 func _unload_far(center: Vector2i) -> void:
@@ -148,51 +159,72 @@ static func _flower_blob_mesh() -> ArrayMesh:
 	_flower_mesh = arr
 	return arr
 
-func _scatter_grass(chunk_node: Node3D, chunk: Vector2i) -> void:
+## Pure and thread-safe: decides where grass tufts and flowers go for one chunk and returns ready-to-upload
+## MultiMesh buffers (12 floats per instance, +4 colour floats for flowers). Deterministic per chunk and seed.
+static func build_scatter(p_world_seed: int, chunk: Vector2i) -> Dictionary:
 	var size := TerrainMeshBuilder.CHUNK_SIZE
 	var origin := Vector2(float(chunk.x) * size, float(chunk.y) * size)
-	var grass_xf: Array = []
-	var flower_xf: Array = []
-	var flower_col: Array = []
+	var grass := PackedFloat32Array()
+	var flowers := PackedFloat32Array()
+	var grass_count := 0
+	var flower_count := 0
 	var palette := [Color("#FFD84A"), Color("#FF7BAC"), Color("#FFFFFF"), Color("#B58CFF")]
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(Vector3i(chunk.x, chunk.y, world_seed))
+	rng.seed = hash(Vector3i(chunk.x, chunk.y, p_world_seed))
 	for i in GRASS_PER_CHUNK + FLOWERS_PER_CHUNK:
 		var x := origin.x + rng.randf() * size
 		var z := origin.y + rng.randf() * size
-		var h := TerrainSampler.height_at(world_seed, x, z)
+		var h := TerrainSampler.height_at(p_world_seed, x, z)
 		if h < 0.7: continue
-		var biome := TerrainSampler.biome_at(world_seed, x, z)
+		var biome := TerrainSampler.biome_at(p_world_seed, x, z)
 		if biome != "meadow" and biome != "pine_forest": continue
-		if TerrainSampler.slope_at(world_seed, x, z) > 0.55: continue
+		if TerrainSampler.slope_at(p_world_seed, x, z) > 0.55: continue
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.7, 1.3))
-		var xf := Transform3D(basis, Vector3(x, h - 0.02, z) - chunk_node.global_position)
+		var pos := Vector3(x, h - 0.02, z)
 		if i < GRASS_PER_CHUNK:
-			grass_xf.append(xf)
+			_push_transform(grass, basis, pos)
+			grass_count += 1
 		else:
-			xf.origin.y += 0.28
-			flower_xf.append(xf)
-			flower_col.append(palette[rng.randi() % palette.size()])
-	if not grass_xf.is_empty():
+			pos.y += 0.28
+			_push_transform(flowers, basis, pos)
+			var col: Color = palette[rng.randi() % palette.size()]
+			flowers.append_array(PackedFloat32Array([col.r, col.g, col.b, col.a]))
+			flower_count += 1
+	return {"grass": grass, "grass_count": grass_count, "flowers": flowers, "flower_count": flower_count}
+
+## MultiMesh buffer layout for TRANSFORM_3D: three rows of (basis row xyz, origin component).
+static func _push_transform(buffer: PackedFloat32Array, b: Basis, o: Vector3) -> void:
+	buffer.append_array(PackedFloat32Array([
+		b.x.x, b.y.x, b.z.x, o.x,
+		b.x.y, b.y.y, b.z.y, o.y,
+		b.x.z, b.y.z, b.z.z, o.z]))
+
+## Main thread: cheap. Hands the precomputed buffers to MultiMeshes.
+func _apply_scatter(chunk_node: Node3D, data: Dictionary) -> void:
+	var grass_count := int(data.get("grass_count", 0))
+	if grass_count > 0:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = _grass_blade_mesh()
-		mm.instance_count = grass_xf.size()
-		for k in grass_xf.size(): mm.set_instance_transform(k, grass_xf[k])
+		mm.instance_count = grass_count
+		mm.buffer = data["grass"]
 		var inst := MultiMeshInstance3D.new()
 		inst.multimesh = mm
 		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		chunk_node.add_child(inst)
-	if not flower_xf.is_empty():
+	var flower_count := int(data.get("flower_count", 0))
+	if flower_count > 0:
 		var fm := MultiMesh.new()
 		fm.transform_format = MultiMesh.TRANSFORM_3D
 		fm.use_colors = true
 		fm.mesh = _flower_blob_mesh()
-		fm.instance_count = flower_xf.size()
-		for k in flower_xf.size():
-			fm.set_instance_transform(k, flower_xf[k])
-			fm.set_instance_color(k, flower_col[k])
+		fm.instance_count = flower_count
+		fm.buffer = data["flowers"]
 		var finst := MultiMeshInstance3D.new()
 		finst.multimesh = fm
 		finst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		chunk_node.add_child(finst)
+
+## Kept for tools/tests: builds and applies the scatter synchronously.
+func _scatter_grass(chunk_node: Node3D, chunk: Vector2i) -> void:
+	_apply_scatter(chunk_node, build_scatter(world_seed, chunk))

@@ -33,12 +33,78 @@ func bind(p_client: GameClient) -> void:
 	_generate_map()
 	queue_redraw()
 
+const REGEN_MIN_INTERVAL := 0.35   # s between terrain re-renders
+const REGEN_MOVE_M := 2.5          # re-render after the player moved this far (world metres)
+const REGEN_YAW_RAD := 0.12        # ... or the camera turned this much
+const REDRAW_INTERVAL := 0.1       # markers/arrow redraw rate (10 Hz)
+
+var _map_task := -1                # WorkerThreadPool task id, -1 when idle
+var _map_job: MapJob = null
+var _map_center := Vector3.ZERO    # world position the current texture is centred on
+var _map_yaw := 0.0                # camera yaw the current texture was rendered with
+var _map_world_radius := WORLD_RADIUS
+var _since_regen := 0.0
+var _redraw_timer := 0.0
+
+## Result container for the background terrain render.
+class MapJob:
+	extends RefCounted
+	var image: Image
+	var center := Vector3.ZERO
+	var yaw := 0.0
+	var world_radius := 70.0
+
 func _process(delta: float) -> void:
-	_timer += delta
-	if _timer >= 0.6:
-		_timer = 0.0
-		_generate_map()
+	_since_regen += delta
+	_poll_map_task()
+	if _map_task == -1 and client != null and _since_regen >= REGEN_MIN_INTERVAL and _map_is_stale():
+		_start_map_task()
+	_redraw_timer += delta
+	if _redraw_timer >= REDRAW_INTERVAL:
+		_redraw_timer = 0.0
 		queue_redraw()
+
+func _player_pos() -> Vector3:
+	if client == null: return Vector3.ZERO
+	return client.mirror.players.get(client.player_id, {}).get("pos", Vector3.ZERO)
+
+func _current_world_radius() -> float:
+	return WORLD_RADIUS * (3.6 if expanded else 1.0)
+
+func _map_is_stale() -> bool:
+	if map_texture == null: return true
+	if not is_equal_approx(_map_world_radius, _current_world_radius()): return true
+	if absf(angle_difference(_map_yaw, camera_yaw)) > REGEN_YAW_RAD: return true
+	var p := _player_pos()
+	return Vector2(p.x - _map_center.x, p.z - _map_center.z).length() > REGEN_MOVE_M
+
+func _start_map_task() -> void:
+	_since_regen = 0.0
+	var job := MapJob.new()
+	job.center = _player_pos()
+	job.yaw = camera_yaw
+	job.world_radius = _current_world_radius()
+	_map_job = job
+	_coord = "%d, %d" % [int(job.center.x) + 5000, int(job.center.z) + 5000]
+	var world_seed := int(client.mirror.world_seed)
+	_map_task = WorkerThreadPool.add_task(Callable(self, "_render_map_job").bind(job, world_seed), false, "GreenLand minimap")
+
+func _poll_map_task() -> void:
+	if _map_task == -1 or not WorkerThreadPool.is_task_completed(_map_task): return
+	WorkerThreadPool.wait_for_task_completion(_map_task)
+	_map_task = -1
+	var job := _map_job
+	_map_job = null
+	if job == null or job.image == null: return
+	map_texture = ImageTexture.create_from_image(job.image)
+	_map_center = job.center
+	_map_yaw = job.yaw
+	_map_world_radius = job.world_radius
+	queue_redraw()
+
+func _exit_tree() -> void:
+	if _map_task != -1: WorkerThreadPool.wait_for_task_completion(_map_task)
+	_map_task = -1
 
 func _centre() -> Vector2:
 	return Vector2(size.x * 0.5, size.y * 0.5 + (0.0 if expanded else 20.0))
@@ -95,15 +161,27 @@ func _set_expanded(value: bool) -> void:
 	expanded_changed.emit(expanded)
 	queue_redraw()
 
+## Synchronous render, used on bind so the very first frame has a map. Later updates run in the background.
 func _generate_map() -> void:
 	if client == null: return
-	var player: Dictionary = client.mirror.players.get(client.player_id, {})
-	var center: Vector3 = player.get("pos", Vector3.ZERO)
-	_coord = "%d, %d" % [int(center.x) + 5000, int(center.z) + 5000]
+	var job := MapJob.new()
+	job.center = _player_pos()
+	job.yaw = camera_yaw
+	job.world_radius = _current_world_radius()
+	_coord = "%d, %d" % [int(job.center.x) + 5000, int(job.center.z) + 5000]
+	_render_map_job(job, int(client.mirror.world_seed))
+	map_texture = ImageTexture.create_from_image(job.image)
+	_map_center = job.center
+	_map_yaw = job.yaw
+	_map_world_radius = job.world_radius
+	_since_regen = 0.0
+
+## Pure terrain sampling into an Image; safe to run on a worker thread (touches no scene nodes).
+func _render_map_job(job: MapJob, world_seed: int) -> void:
 	var img := Image.create(MAP_SIZE, MAP_SIZE, false, Image.FORMAT_RGBA8)
 	var half := float(MAP_SIZE) * 0.5
-	var s := sin(camera_yaw)
-	var co := cos(camera_yaw)
+	var s := sin(job.yaw)
+	var co := cos(job.yaw)
 	for y in MAP_SIZE:
 		for x in MAP_SIZE:
 			var dx := (float(x) + 0.5 - half) / half
@@ -112,14 +190,13 @@ func _generate_map() -> void:
 				img.set_pixel(x, y, Color(0, 0, 0, 0))
 				continue
 			# rotate so that "up" on the map is the camera forward direction
-			var radius_world := WORLD_RADIUS * (3.6 if expanded else 1.0)
-			var wx := center.x + (dx * co + dy * s) * radius_world
-			var wz := center.z + (-dx * s + dy * co) * radius_world
-			var c := _color_for(TerrainSampler.biome_at(client.mirror.world_seed, wx, wz))
-			var h := TerrainSampler.height_at(client.mirror.world_seed, wx, wz)
+			var wx := job.center.x + (dx * co + dy * s) * job.world_radius
+			var wz := job.center.z + (-dx * s + dy * co) * job.world_radius
+			var c := _color_for(TerrainSampler.biome_at(world_seed, wx, wz))
+			var h := TerrainSampler.height_at(world_seed, wx, wz)
 			if h > 0.0: c = c.lightened(clampf((h - 1.5) * 0.04, -0.1, 0.25))
 			img.set_pixel(x, y, c)
-	map_texture = ImageTexture.create_from_image(img)
+	job.image = img
 
 func _draw() -> void:
 	if expanded:
@@ -132,7 +209,13 @@ func _draw() -> void:
 	draw_string(font, Vector2(size.x - 62.0, 20.0), temp_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
 	draw_circle(c, R + 4.0, Color(0.04, 0.12, 0.14, 0.85))
 	if map_texture != null:
-		draw_texture_rect(map_texture, Rect2(c - Vector2.ONE * R, Vector2.ONE * R * 2.0), false)
+		# The texture lags the player/camera by at most one background render: compensate so it glides.
+		var me := _player_pos()
+		var shift := Vector2(_map_center.x - me.x, _map_center.z - me.z) / _map_world_radius
+		shift = shift.rotated(camera_yaw) * R
+		draw_set_transform(c + shift, camera_yaw - _map_yaw, Vector2.ONE)
+		draw_texture_rect(map_texture, Rect2(-Vector2.ONE * R, Vector2.ONE * R * 2.0), false)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	draw_arc(c, R + 3.0, 0.0, TAU, 56, Color(0.7, 0.95, 0.9, 0.95), 3.0, true)
 	if client != null:
 		var player: Dictionary = client.mirror.players.get(client.player_id, {})
