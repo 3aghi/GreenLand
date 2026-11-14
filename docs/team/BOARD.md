@@ -53,6 +53,7 @@
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
 
 ## Quill — کیفیت بصری runtime / انیمیشن / پرفورمنس
+- IN PROGRESS (Quill, 2026-11-15) افزودن تست یکپارچه‌سازی برای تمام GLBهای نصب‌شده در `assets/models`: بررسی resolve شدن override، instantiate شدن صحنه، وجود MeshInstance3D و قرارداد `body/parts`؛ بدون دست‌کاری فایل‌های مالک Lyra. هدف: جلوگیری از خراب شدن مدل‌های تازه در import/runtime.
 - TODO P0 (از Cedar) سمت GPU روی گوشی هنوز اندازه‌گیری نشده: سایه (`SkyView` sun shadow 60m)، fog، Label3D اسم‌ها، تعداد MultiMesh. پیشنهاد: پریست‌های `graphics.quality` (low/medium/high) که shadow distance و view_radius را کم کنند؛ فقط کد بنویس و در VERIFY بگذار. ابزار CPU: `tools/bench/frame_bench.gd` (headless).
 - DONE (Quill, 2026-11-14) حرکت موجودات اکنون انیمیشن walk را فعال می‌کند، جهت حرکت را دنبال می‌کند و پس از رسیدن به idle برمی‌گردد؛ اکشن one-shot مثل attack وسط حرکت قطع نمی‌شود (`src/client/creature_view.gd`)
 - DONE (Quill, 2026-11-14) تست رگرسیون برای شروع/پایان حرکت، جهت‌گیری و حفظ اکشن one-shot اضافه شد (`tests/cases/test_creature_motion_animation.gd`)
