@@ -36,8 +36,14 @@ func run(t: TestCtx) -> void:
 	t.check(absf(normal.yaw - reduced.yaw * 2.0) < 0.001, "camera drag respects sensitivity setting")
 	t.check(absf((normal.pitch - 0.48) - (reduced.pitch - 0.48) * 2.0) < 0.001, "camera pitch drag respects sensitivity setting")
 
+	# Reset the first finger after the drag assertion so the pinch fixture starts
+	# from a known 100 px separation in both rigs.
+	normal._touches[0] = Vector2.ZERO
+	reduced._touches[0] = Vector2.ZERO
 	normal._touches[1] = Vector2(100.0, 0.0)
 	reduced._touches[1] = Vector2(100.0, 0.0)
+	normal.distance = 7.2
+	reduced.distance = 7.2
 	normal._pinch_last = 100.0
 	reduced._pinch_last = 100.0
 	var pinch := InputEventScreenDrag.new()
@@ -46,7 +52,9 @@ func run(t: TestCtx) -> void:
 	pinch.relative = Vector2(20.0, 0.0)
 	normal._unhandled_input(pinch)
 	reduced._unhandled_input(pinch)
-	t.check(normal.distance < reduced.distance, "camera pinch respects sensitivity setting")
+	var normal_zoom := 7.2 - normal.distance
+	var reduced_zoom := 7.2 - reduced.distance
+	t.check(absf(normal_zoom - reduced_zoom * 2.0) < 0.001, "camera pinch zoom delta scales with sensitivity")
 
 	coarse.follow(Vector3(3.0, 1.0, 7.0), 0.0, false)
 	coarse.snap_to_target()
