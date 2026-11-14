@@ -56,6 +56,20 @@ func run(t: TestCtx) -> void:
 	var reduced_zoom := 7.2 - reduced.distance
 	t.check(absf(normal_zoom - reduced_zoom * 2.0) < 0.001, "camera pinch zoom delta scales with sensitivity")
 
+	var terrain_clear := CameraRig.new()
+	terrain_clear.terrain_height = func(_x: float, _z: float) -> float: return 0.0
+	var boom_pivot := Vector3(0.0, CameraRig.PIVOT_HEIGHT, 0.0)
+	var boom_direction := Vector3(0.0, sin(0.48), cos(0.48))
+	var clear_distance := terrain_clear._terrain_safe_distance(boom_pivot, boom_direction, 7.2)
+	t.check(is_equal_approx(clear_distance, 7.2), "camera boom keeps requested distance over flat terrain")
+
+	var terrain_ridge := CameraRig.new()
+	terrain_ridge.terrain_height = func(_x: float, z: float) -> float:
+		return 4.0 if z > 2.0 and z < 5.0 else 0.0
+	var ridge_distance := terrain_ridge._terrain_safe_distance(boom_pivot, boom_direction, 7.2)
+	t.check(ridge_distance < 7.2, "camera boom retracts before crossing a terrain ridge")
+	t.check(ridge_distance >= CameraRig.MIN_COLLISION_DISTANCE, "camera boom preserves a safe minimum distance")
+
 	coarse.follow(Vector3(3.0, 1.0, 7.0), 0.0, false)
 	coarse.snap_to_target()
 	t.check(coarse._smoothed.is_equal_approx(Vector3(3.0, 1.0, 7.0)), "snap_to_target immediately updates the follow pivot")
@@ -64,3 +78,5 @@ func run(t: TestCtx) -> void:
 	fine.free()
 	normal.free()
 	reduced.free()
+	terrain_clear.free()
+	terrain_ridge.free()
