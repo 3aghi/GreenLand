@@ -42,8 +42,8 @@
 - TODO P2 آیکن‌های UI یکدست‌تر؛ بالانس ~۴۶۵ هزار رأس مدل زن برای گوشی
 
 ## Quill — کیفیت / CI / پرفورمنس
+- IN PROGRESS (Quill) سخت‌سازی workflow اندروید با timeout و اجرای check_all پیش از import/test؛ منتظر نتیجهٔ GitHub Actions
 - TODO P0 تست پرفورمنس موبایل (Android landscape)، هدف ۳۰fps+ روی گوشی میان‌رده؛ LOD/instancing
-- TODO P0 اطمینان از ساخت APK در GitHub Actions و آپلود artifact (workflow موجود: `android.yml`)
 - TODO P1 تست رگرسیون: هر id موجود/گیاه/سلاح مدل بسازد و partهای لازم را داشته باشد
 - TODO P1 بازبینی ترجمهٔ فارسی (کلیدهای تکراری/ناهماهنگ)، RTL در UI
 - TODO P2 تست‌های تجمیعی برای ذخیره/بارگذاری دنیا و حساب‌ها
