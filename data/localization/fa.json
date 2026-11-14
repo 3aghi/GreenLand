@@ -687,5 +687,16 @@
   "item.roof_wood": "سقف چوبی",
   "item.stairs_wood": "پله‌ی چوبی",
   "item.production_basket": "سبد تولید",
-  "building.boss_altar": "محراب باس"
+  "building.boss_altar": "محراب باس",
+  "tutorial.title": "راهنما",
+  "tutorial.hint.first_wood": "نزدیک یک درخت برو و با دکمهٔ عمل ۵ چوب جمع کن.",
+  "tutorial.hint.first_tool": "منوی ساخت را باز کن و یک تبر سنگی بساز.",
+  "tutorial.hint.first_fire": "یک آتش اردو بساز و بگذار؛ شب‌ها گرمت می‌کند.",
+  "tutorial.hint.first_hunt": "چماقت را بردار و یک گراز دندان‌دار شکار کن.",
+  "tutorial.hint.build_home": "کف، دیوار و تخت چوبی بگذار تا خانهٔ امن بسازی.",
+  "tutorial.hint.forager": "از درخت‌ها سیب جمع کن تا گرسنگی‌ات برطرف شود.",
+  "tutorial.hint.farmer": "یک زمین کشت بساز و بذر بکار.",
+  "tutorial.hint.first_harvest": "صبر کن گندم رشد کند و بعد برداشتش کن.",
+  "tutorial.hint.tame_first": "حیوان را با چماق بیهوش کن و با غذا اهلی‌اش کن.",
+  "tutorial.hint.night_survivor": "شب نزدیک آتش بمان و ۳ هیولای شب را شکست بده."
 }

@@ -9,10 +9,10 @@
 | 4 | Local Wi-Fi / hotspot multiplayer | 10 | 0 | 0 | 10 |
 | 5 | Online dedicated server | 8 | 0 | 0 | 8 |
 | 6 | Art, audio and polish | 22 | 1 | 0 | 23 |
-| 7 | ? | 11 | 2 | 0 | 13 |
+| 7 | ? | 12 | 2 | 0 | 14 |
 | 8 | ? | 4 | 0 | 0 | 4 |
 | 9 | ? | 9 | 0 | 0 | 9 |
-| all | | 145 | 3 | 0 | 148 |
+| all | | 146 | 3 | 0 | 149 |
 
 Weighted completion: 99.0%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 

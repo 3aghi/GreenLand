@@ -687,5 +687,16 @@
   "item.roof_wood": "Wood Roof",
   "item.stairs_wood": "Wood Stairs",
   "item.production_basket": "Production Basket",
-  "building.boss_altar": "Boss Altar"
+  "building.boss_altar": "Boss Altar",
+  "tutorial.title": "Guide",
+  "tutorial.hint.first_wood": "Walk to a tree and tap the action button to chop 5 wood.",
+  "tutorial.hint.first_tool": "Open the build/craft menu and craft a stone axe.",
+  "tutorial.hint.first_fire": "Craft and place a campfire — it keeps you warm at night.",
+  "tutorial.hint.first_hunt": "Equip your club and hunt a tusk boar for meat.",
+  "tutorial.hint.build_home": "Place a wooden floor, wall and bed to make a safe home.",
+  "tutorial.hint.forager": "Gather apples from trees to restore hunger.",
+  "tutorial.hint.farmer": "Build a crop field and plant seeds.",
+  "tutorial.hint.first_harvest": "Wait for the wheat to grow, then harvest it.",
+  "tutorial.hint.tame_first": "Stun an animal with your club, then feed it to tame it.",
+  "tutorial.hint.night_survivor": "Stay near a fire at night and defeat 3 night monsters."
 }

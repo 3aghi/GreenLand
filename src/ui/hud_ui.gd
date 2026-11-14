@@ -29,6 +29,7 @@ var shortcut_row: Array[RoundButton] = []
 var camera_yaw_source: CameraRig = null
 var peace_button: RoundButton
 var peace_text: Label
+var tutorial: TutorialUI
 var _fps_timer := 0.0
 var _last_chat := ""
 
@@ -46,6 +47,8 @@ func _ready() -> void:
 	pause.kind = "scroll"
 	pause.pressed.connect(func(): EventBus.ui_panel_requested.emit("pause"))
 	_build_chat_strip()
+	tutorial = TutorialUI.new()
+	add_child(tutorial)
 	hotbar = HotbarUI.new()
 	add_child(hotbar)
 	hotbar.backpack_pressed.connect(func(): EventBus.ui_panel_requested.emit("inventory"))
@@ -167,6 +170,7 @@ func bind(p_client: GameClient) -> void:
 	client = p_client
 	minimap.bind(client)
 	vitals.bind(client)
+	tutorial.bind(client, Game.data)
 	hotbar.bind(client, Game.data)
 	action_buttons.bind(client)
 	if not client.event_received.is_connected(_on_event): client.event_received.connect(_on_event)
@@ -247,6 +251,7 @@ func _process(delta: float) -> void:
 	if _fps_timer >= 0.5:
 		_fps_timer = 0.0
 		fps_label.text = "FPS %d" % int(Engine.get_frames_per_second())
+		if tutorial != null: tutorial.refresh()
 		if hotbar != null: hotbar.refresh()   # cheap; also covers the initial snapshot that arrives without an event
 		refresh_player()
 
