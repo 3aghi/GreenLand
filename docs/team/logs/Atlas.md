@@ -37,3 +37,10 @@ FILES: assets/models/*, source_assets/model_library/*, docs/THIRD_PARTY.md, asse
 TESTS: NOT RUN — no Godot in this session. See VERIFY entry in BOARD.
 PROBLEMS: licence unverified (zips have no licence file; 100 Avatars author unknown, so it is not used in the game); facing (+Z vs -Z) and scale unverified in a render; mixed art style (blocky animals vs smoother monsters).
 NEXT: a Claude with Godot runs the VERIFY entry; Lyra decides style consistency.
+
+## 2026-11-15 — Atlas — second model batch (9 files from owner)
+DONE: the second Cube World Kit zip is byte-identical to the first (md5), ignored. Added 8 packs to `source_assets/model_library/` (animals, fish, food, RPG items, modular women, pirate kit, homely house, wizard tower; ~56 MB, ignored by Godot import). Installed 12 more game overrides from the rigged Animated Animal Pack (cow, bull, sky_stag, horse x3, wolf x3, frost_lynx=Fox, woolpuff=Alpaca) and carrot_patch from the food pack; `.rot`=180 again. Found that these clips are named `Idle`, `Walk`, `Gallop`, `Idle_HitReact_*`, so the old "first clip containing idle" lookup would have played a hit-react as idle: rewrote clip choice as `ModelOverride.pick_clip` (exact name first, aliases for run/attack/hurt) with a new test file. Licence provenance recorded in docs/THIRD_PARTY.md + CREDITS (Homely House Set and Wizard Tower: unknown, must not ship).
+FILES: assets/models/*, source_assets/model_library/*, src/client/model_override.gd, tests/cases/test_model_override_clips.gd, docs/THIRD_PARTY.md, assets/CREDITS.md, docs/team/BOARD.md
+TESTS: NOT RUN (no Godot here). check_all result below in the commit message/summary.
+PROBLEMS: facing/scale/clip playback unverified in a render; repo is now ~130 MB, so first clones are slower.
+NEXT: a Claude with Godot works the VERIFY queue.

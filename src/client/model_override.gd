@@ -56,28 +56,40 @@ static func wrap(kind: String, id: String, procedural: Node3D) -> Node3D:
 		root.set_meta("anim_player", ap)
 		for clip in ap.get_animation_list():
 			var a := ap.get_animation(clip)
-			if a != null and ("idle" in clip.to_lower() or "walk" in clip.to_lower() or "run" in clip.to_lower()):
+			if a != null and ("idle" in clip.to_lower() or "walk" in clip.to_lower() or "run" in clip.to_lower() or "gallop" in clip.to_lower()):
 				a.loop_mode = Animation.LOOP_LINEAR
 	if procedural != null: procedural.free()
 	return root
+
+## Clip name aliases per driver state: asset packs name their clips differently (Gallop, Punch, HitReact...).
+const STATE_ALIASES := {"attack": ["attack", "punch", "bite", "headbutt"], "run": ["run", "gallop", "walk"],
+	"hurt": ["hurt", "hitreact", "hitrecieve"], "death": ["death"]}
+
+## Pure lookup (no playback): the clip for a driver state, "" if none. Exact clip names win over partial matches, so
+## "idle" picks `Idle` and not `Idle_HitReact_Left`.
+static func pick_clip(ap: AnimationPlayer, state: String) -> String:
+	var want := state
+	if state in ["gather", "mine", "chop", "cast"]: want = "attack"
+	var wants: Array = STATE_ALIASES.get(want, [want])
+	var names: Array = Array(ap.get_animation_list())
+	for w in wants:
+		for clip in names:
+			var lc := String(clip).to_lower()
+			if lc == String(w) or lc.ends_with("|" + String(w)): return String(clip)
+		for clip in names:
+			if String(w) in String(clip).to_lower(): return String(clip)
+	for clip in names:
+		var lc2 := String(clip).to_lower()
+		if lc2 == "idle" or lc2.ends_with("|idle"): return String(clip)
+	for clip in names:
+		if "idle" in String(clip).to_lower(): return String(clip)
+	return ""
 
 ## Picks the clip matching the driver state; called from AnimationDriver.update when the model has an AnimationPlayer.
 static func play_for_state(root: Node3D, state: String) -> bool:
 	var ap := root.get_meta("anim_player", null) as AnimationPlayer
 	if ap == null: return false
-	var want := state
-	if state in ["gather", "mine", "chop", "cast"]: want = "attack"
-	if state in ["hurt", "death"]: want = state
-	var best := ""
-	var wants: Array = [want]
-	if want == "attack": wants = ["attack", "punch", "bite", "headbutt"]   # packs name attack clips differently
-	for w in wants:
-		for clip in ap.get_animation_list():
-			if String(w) in clip.to_lower(): best = clip; break
-		if best != "": break
-	if best == "":
-		for clip in ap.get_animation_list():
-			if "idle" in clip.to_lower(): best = clip; break
+	var best := pick_clip(ap, state)
 	if best != "" and ap.current_animation != best: ap.play(best, 0.15)
 	return best != ""
 

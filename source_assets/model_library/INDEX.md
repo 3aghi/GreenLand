@@ -1,9 +1,85 @@
-# Model library (not imported by Godot — folder has `.gdignore` via source_assets)
+# Model library (not imported by Godot — `source_assets/` has a `.gdignore`)
 
-Ready-made GLB models for the team. To use one in the game: copy it to `assets/models/<creatures|plants|structures>/<game_id>.glb` (see `assets/models/README.md`; creatures need `<id>.rot` containing `180` because these packs face +Z), then run the Godot import and check it loads. Then record it in `assets/CREDITS.md`/`docs/THIRD_PARTY.md` if not already covered.
+Ready-made GLB models for the team. To use one in the game: copy it to `assets/models/<creatures|plants|structures>/<game_id>.glb` (see `assets/models/README.md`; creatures from these packs need `<id>.rot` containing `180`, they face +Z), run the Godot import, check it loads and looks right, then add the mapping to `docs/THIRD_PARTY.md`.
 
-Licence: see `docs/THIRD_PARTY.md` (pack provenance/licence is owner-supplied and partly unverified — read it before shipping).
+Licences/provenance: see `docs/THIRD_PARTY.md` (owner-supplied, partly unverified — check before shipping).
 
+Ideas: `rpg_items` (weapons/armor/potions for item previews), `modular_women` (female character candidates), `pirate_kit` (ship, cannon, barrels, palm trees), `animated_fish` (fishing + aquarium), `ultimate_food` (crop/food icons or nodes), `ultimate_fantasy_rts` (town buildings, walls, towers), `homely_house_set` (house + fence pieces).
+
+
+## animated_animals
+
+| file | KB | triangles | animated | clips (short) |
+|---|---|---|---|---|
+| alpaca | 1029 | 2060 | yes | Attack_Headbutt, Attack_Kick, Death, Eating, Gallop, Gallop_Jump |
+| bull | 1014 | 2418 | yes | Attack_Headbutt, Attack_Kick, Death, Eating, Gallop, Gallop_Jump |
+| cow | 1004 | 2450 | yes | Attack_Headbutt, Attack_Kick, Death, Eating, Gallop, Gallop_Jump |
+| deer | 983 | 2096 | yes | Attack_Headbutt, Attack_Kick, Death, Eating, Gallop, Gallop_Jump |
+| donkey | 1068 | 2000 | yes | Attack_Headbutt, Attack_Kick, Death, Eating, Gallop, Gallop_Jump |
+| fox | 937 | 1848 | yes | Attack, Death, Eating, Gallop, Gallop_Jump, Idle |
+| horse | 1082 | 2182 | yes | Attack_Headbutt, Attack_Kick, Death, Eating, Gallop, Gallop_Jump |
+| husky | 905 | 1920 | yes | Attack, Death, Eating, Gallop, Gallop_Jump, Idle |
+| shiba_inu | 831 | 1950 | yes | Attack, Death, Eating, Gallop, Gallop_Jump, Idle |
+| stag | 1019 | 3667 | yes | Attack_Headbutt, Attack_Kick, Death, Eating, Gallop, Gallop_Jump |
+| white_horse | 1083 | 2182 | yes | Attack_Headbutt, Attack_Kick, Death, Eating, Gallop, Gallop_Jump |
+| wolf | 963 | 1962 | yes | Attack, Death, Eating, Gallop, Gallop_Jump, Idle |
+
+## animated_fish
+
+| file | KB | triangles | animated | clips (short) |
+|---|---|---|---|---|
+| anglerfish | 178 | 1870 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| armored_catfish | 154 | 1466 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| betta | 152 | 1456 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| black_lion_fish | 208 | 1974 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| blobfish | 141 | 1316 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| blue_goldfish | 173 | 1590 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| blue_tang | 144 | 1342 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| boat | 13 | 224 | no |  |
+| butterfly_fish | 148 | 1374 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| cardinal_fish | 147 | 1388 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| clownfish | 162 | 1530 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| coral_grouper | 166 | 1588 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| cowfish | 149 | 1390 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| dock_long | 90 | 1688 | no |  |
+| dock_long_no_rope | 79 | 1484 | no |  |
+| dock_stairs | 34 | 628 | no |  |
+| dock_wide | 90 | 1688 | no |  |
+| fishing_rod | 17 | 308 | no |  |
+| fishing_rod_0yar0lg58p | 28 | 522 | no |  |
+| fishing_rod_9aohhrphe7 | 48 | 898 | no |  |
+| fishing_rod_aoabqwh68m | 63 | 1174 | no |  |
+| fishing_rod_ldlwqjn9zg | 49 | 910 | no |  |
+| flatfish | 156 | 1638 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| flower_horn | 158 | 1490 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| goblin_shark | 137 | 1270 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| goldfish | 173 | 1590 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| humphead | 150 | 1410 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| koi | 160 | 1494 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| lionfish | 202 | 1938 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| lure | 51 | 878 | no |  |
+| lure_2dkfirm95d | 49 | 872 | no |  |
+| lure_3pcaourgtu | 49 | 872 | no |  |
+| lure_h6fxsojx9b | 52 | 872 | no |  |
+| lure_jknxyvhxtd | 51 | 878 | no |  |
+| lure_swjbrn0kvz | 52 | 872 | no |  |
+| mandarin_fish | 176 | 1378 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| moorish_idol | 150 | 1428 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| parrot_fish | 146 | 1352 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| piranha | 170 | 1676 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| puffer | 232 | 2142 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| red_snapper | 151 | 1416 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| royal_gramma | 144 | 1378 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| shark | 139 | 1310 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| sunfish | 153 | 1430 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| swordfish | 147 | 1384 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| tang | 161 | 1520 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| tetra | 182 | 1386 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| tuna | 186 | 1446 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| turbot | 153 | 1626 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| worm | 16 | 240 | no |  |
+| yellow_tang | 143 | 1342 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+| zebra_clown_fish | 160 | 1530 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
 
 ## avatars_100_r1
 
@@ -170,6 +246,189 @@ Licence: see `docs/THIRD_PARTY.md` (pack provenance/licence is owner-supplied an
 | yeti | 210 | 3070 | yes | Attack, Death, HitRecieve, Idle, Jump, Run |
 | zombie | 233 | 3550 | yes | Attack, Death, HitRecieve, Idle, Jump, Run |
 
+## homely_house_set
+
+| file | KB | triangles | animated | clips (short) |
+|---|---|---|---|---|
+| bench_a | 52 | 676 | no |  |
+| bench_b | 32 | 204 | no |  |
+| boots | 45 | 644 | no |  |
+| cobblestones | 46 | 484 | no |  |
+| doormat | 30 | 180 | no |  |
+| fence_corner | 36 | 344 | no |  |
+| fence_open | 25 | 88 | no |  |
+| fence_open_long | 28 | 144 | no |  |
+| fence_open_wide_long | 25 | 88 | no |  |
+| fence_post | 24 | 56 | no |  |
+| fence_rails | 23 | 32 | no |  |
+| fence_rails_long | 23 | 32 | no |  |
+| fence_straight | 28 | 144 | no |  |
+| fence_straight_long | 30 | 200 | no |  |
+| fence_wide_long | 28 | 144 | no |  |
+| floor_base | 27 | 196 | no |  |
+| foliage_a | 31 | 260 | no |  |
+| foliage_b | 36 | 390 | no |  |
+| gate_double_left | 36 | 376 | no |  |
+| gate_double_right | 36 | 376 | no |  |
+| gate_single | 40 | 456 | no |  |
+| house | 210 | 3759 | no |  |
+| letter | 26 | 100 | no |  |
+| mailbox | 48 | 508 | no |  |
+| package | 34 | 220 | no |  |
+| tree | 32 | 276 | no |  |
+| tree_large | 36 | 384 | no |  |
+
+## modular_women
+
+| file | KB | triangles | animated | clips (short) |
+|---|---|---|---|---|
+| adventurer | 1548 | 6808 | yes | Death, Gun_Shoot, HitRecieve, HitRecieve_2, Idle, Idle_Gun |
+| animated_woman | 1494 | 6424 | yes | Death, Gun_Shoot, HitRecieve, HitRecieve_2, Idle, Idle_Gun |
+| animated_woman_niitlv9nxs | 1456 | 6108 | yes | Death, Gun_Shoot, HitRecieve, HitRecieve_2, Idle, Idle_Gun |
+| medieval | 1561 | 7276 | yes | Death, Gun_Shoot, HitRecieve, HitRecieve_2, Idle, Idle_Gun |
+| punk | 1440 | 5956 | yes | Death, Gun_Shoot, HitRecieve, HitRecieve_2, Idle, Idle_Gun |
+| sci_fi_character | 1642 | 8037 | yes | Death, Gun_Shoot, HitRecieve, HitRecieve_2, Idle, Idle_Gun |
+| soldier | 1664 | 7900 | yes | Death, Gun_Shoot, HitRecieve, HitRecieve_2, Idle, Idle_Gun |
+| suit | 1501 | 6482 | yes | Death, Gun_Shoot, HitRecieve, HitRecieve_2, Idle, Idle_Gun |
+| witch | 1552 | 6872 | yes | Death, Gun_Shoot, HitRecieve, HitRecieve_2, Idle, Idle_Gun |
+| worker | 1464 | 6112 | yes | Death, Gun_Shoot, HitRecieve, HitRecieve_2, Idle, Idle_Gun |
+
+## pirate_kit
+
+| file | KB | triangles | animated | clips (short) |
+|---|---|---|---|---|
+| anchor | 41 | 544 | no |  |
+| anne | 670 | 12368 | yes | , CharacterArmature, Dea, Duck, Idle, Jump |
+| axe | 48 | 1174 | no |  |
+| axe_fkzz6i1zjt | 58 | 1436 | no |  |
+| axe_rifle | 56 | 1408 | no |  |
+| barrel | 38 | 640 | no |  |
+| bird | 47 | 1204 | no |  |
+| bomb | 28 | 686 | no |  |
+| bucket | 35 | 532 | no |  |
+| bucket_of_fish | 142 | 3860 | no |  |
+| cannon | 95 | 2362 | no |  |
+| chest_closed | 100 | 1636 | no |  |
+| chest_gold | 300 | 7368 | no |  |
+| chicken_leg | 26 | 620 | no |  |
+| coins | 88 | 2024 | no |  |
+| cutlass | 31 | 566 | no |  |
+| dagger | 28 | 494 | no |  |
+| dock | 83 | 1912 | no |  |
+| dock_broken | 92 | 2052 | no |  |
+| fish_mackerel | 44 | 888 | no |  |
+| fish_tuna | 50 | 1040 | no |  |
+| gem_blue | 14 | 44 | no |  |
+| gem_green | 14 | 62 | no |  |
+| gem_pink | 13 | 44 | no |  |
+| gold_bag | 161 | 3954 | no |  |
+| gold_ore | 44 | 1130 | no |  |
+| henry | 624 | 11062 | yes | , CharacterArmature, Dea, Duck, Idle, Jump |
+| house | 314 | 4958 | no |  |
+| house_2kytqgs4rh | 679 | 9172 | no |  |
+| house_g7esjlfi4v | 793 | 11878 | no |  |
+| large_bone | 79 | 1680 | no |  |
+| lute | 40 | 710 | no |  |
+| mako | 861 | 13170 | yes | , CharacterArmature, Dea, Duck, Idle, Jump |
+| palm_tree | 113 | 3208 | no |  |
+| palm_tree_a6ckjyfsib | 115 | 3134 | no |  |
+| palm_tree_p0tgwyxbgr | 109 | 2924 | no |  |
+| paper | 22 | 304 | no |  |
+| pirate_captain | 650 | 10576 | yes | , CharacterArmature, Dea, Duck, Idle, Jump |
+| pistol | 57 | 1394 | no |  |
+| post | 24 | 524 | no |  |
+| prop_bottle | 24 | 204 | no |  |
+| prop_bottle_urzqb8lopz | 24 | 204 | no |  |
+| red_x | 23 | 312 | no |  |
+| rifle | 62 | 1534 | no |  |
+| rock | 27 | 763 | no |  |
+| rock_4vhwf8xubn | 26 | 709 | no |  |
+| rock_6cyts1cpil | 26 | 709 | no |  |
+| rock_bvlfuhfaui | 76 | 3072 | no |  |
+| rock_cg6ybeddtz | 27 | 713 | no |  |
+| rock_kvxsmwoftt | 26 | 716 | no |  |
+| rocks | 28 | 626 | no |  |
+| rocks_38eda0gjwz | 463 | 19960 | no |  |
+| rocks_e1rgb5i2kf | 203 | 8596 | no |  |
+| rocks_fy3szrmvue | 546 | 23714 | no |  |
+| rocks_ifu6cm2xow | 446 | 19141 | no |  |
+| sawmill | 40 | 830 | no |  |
+| shark | 515 | 6604 | yes | Swim, Swim_Bite, Swim_Fast |
+| sharky | 732 | 14594 | yes | , CharacterArmature, Dea, Duck, Idle, Jump |
+| ship | 906 | 20632 | no |  |
+| shotgun | 70 | 1682 | no |  |
+| skeleton | 646 | 11668 | yes | , CharacterArmatur, CharacterArmature, Dea, Duck, Idle |
+| skeleton_yq5atpujst | 773 | 14260 | yes | , CharacterArmatur, CharacterArmature, Dea, Duck, Idle |
+| skull | 35 | 734 | no |  |
+| skull_vgtstnrf2o | 91 | 3132 | no |  |
+| small_ship | 237 | 5578 | no |  |
+| sword | 25 | 418 | no |  |
+| sword_ds2bjini5w | 32 | 566 | no |  |
+| swords | 37 | 732 | no |  |
+| tentacle | 297 | 3874 | yes | TentacleArma, TentacleArmat, TentacleArmatur |
+| wheat_icon | 31 | 306 | no |  |
+| wood | 24 | 420 | no |  |
+
+## rpg_items
+
+| file | KB | triangles | animated | clips (short) |
+|---|---|---|---|---|
+| armor_golden | 56 | 1040 | no |  |
+| armor_leather | 17 | 288 | no |  |
+| armor_metal | 38 | 704 | no |  |
+| arrow | 16 | 224 | no |  |
+| axe_double | 82 | 1556 | no |  |
+| axe_small | 53 | 966 | no |  |
+| backpack | 211 | 3960 | no |  |
+| bag | 68 | 1232 | no |  |
+| bone | 16 | 304 | no |  |
+| book | 39 | 668 | no |  |
+| book_h3wh4fxsqx | 60 | 1060 | no |  |
+| book_lc0w7vi75u | 20 | 332 | no |  |
+| book_open | 28 | 520 | no |  |
+| chalice | 21 | 380 | no |  |
+| chest | 92 | 1696 | no |  |
+| claymore | 53 | 1031 | no |  |
+| coin | 21 | 396 | no |  |
+| coin_pouch | 24 | 414 | no |  |
+| crown | 46 | 840 | no |  |
+| dagger | 41 | 726 | no |  |
+| doublesided_hammer | 103 | 1918 | no |  |
+| fish_bone | 32 | 588 | no |  |
+| glove | 39 | 456 | no |  |
+| gold_ingots | 35 | 648 | no |  |
+| key | 16 | 284 | no |  |
+| key_bg6e1lfnso | 37 | 688 | no |  |
+| key_h5nke04hrd | 40 | 744 | no |  |
+| key_mul40qpevv | 28 | 512 | no |  |
+| knife | 39 | 736 | no |  |
+| mineral | 88 | 896 | no |  |
+| necklace | 58 | 792 | no |  |
+| necklace_jvhs8dcndz | 60 | 824 | no |  |
+| open_book | 34 | 592 | no |  |
+| open_book_1a07ai9j2d | 26 | 472 | no |  |
+| open_book_jedmpg0uir | 24 | 464 | no |  |
+| padlock | 33 | 584 | no |  |
+| parchment | 32 | 592 | no |  |
+| potion_bottle | 30 | 1584 | no |  |
+| potion_bottle_wjxyta4z96 | 31 | 1328 | no |  |
+| scroll | 53 | 956 | no |  |
+| scythe | 73 | 1310 | no |  |
+| shield_celtic_golden | 46 | 832 | no |  |
+| shield_heater | 61 | 1272 | no |  |
+| shield_heater_xohsnojsbg | 95 | 1948 | no |  |
+| shield_round | 67 | 1204 | no |  |
+| shield_round_lwajrvxcna | 59 | 1056 | no |  |
+| skull | 19 | 336 | no |  |
+| skull_coin | 30 | 568 | no |  |
+| skull_exzmhoijka | 89 | 1664 | no |  |
+| snowflake | 36 | 668 | no |  |
+| spear | 68 | 1202 | no |  |
+| star_coin | 24 | 452 | no |  |
+| sword | 48 | 830 | no |  |
+| sword_9llmh8et4k | 46 | 872 | no |  |
+| wooden_bow | 38 | 660 | no |  |
+
 ## ultimate_fantasy_rts
 
 | file | KB | triangles | animated | clips (short) |
@@ -280,6 +539,61 @@ Licence: see `docs/THIRD_PARTY.md` (pack provenance/licence is owner-supplied an
 | wooden_wall | 18 | 404 | no |  |
 | wooden_wall_l0txlurnes | 60 | 1380 | no |  |
 
+## ultimate_food
+
+| file | KB | triangles | animated | clips (short) |
+|---|---|---|---|---|
+| apple_green | 34 | 440 | no |  |
+| avocado | 17 | 256 | no |  |
+| bacon | 34 | 564 | no |  |
+| banana | 20 | 348 | no |  |
+| bottle | 15 | 220 | no |  |
+| bottle_pc8dm9ja4v | 15 | 220 | no |  |
+| bread | 28 | 412 | no |  |
+| bread_slice | 28 | 368 | no |  |
+| broccoli | 20 | 270 | no |  |
+| burger | 55 | 847 | no |  |
+| carrot | 48 | 864 | no |  |
+| cheeseburger | 37 | 588 | no |  |
+| chicken_leg | 17 | 288 | no |  |
+| chocolate_bar | 23 | 436 | no |  |
+| chopsticks | 24 | 440 | no |  |
+| cooking_pot | 14 | 260 | no |  |
+| cooking_pot_lmedeomg9l | 14 | 260 | no |  |
+| corndog | 17 | 284 | no |  |
+| croissant | 8 | 132 | no |  |
+| cupcake | 26 | 412 | no |  |
+| donut | 57 | 984 | no |  |
+| double_cheeseburger | 52 | 860 | no |  |
+| egg | 21 | 288 | no |  |
+| egg_fried | 7 | 101 | no |  |
+| eggplant | 22 | 368 | no |  |
+| fries | 20 | 324 | no |  |
+| frying_pan | 13 | 214 | no |  |
+| hotdog | 57 | 988 | no |  |
+| ice_cream | 73 | 1278 | no |  |
+| ketchup_bottle | 13 | 236 | no |  |
+| lettuce | 32 | 592 | no |  |
+| mushroom_sliced | 7 | 92 | no |  |
+| pancakes_stack | 51 | 896 | no |  |
+| pepper_green | 45 | 808 | no |  |
+| pizza | 59 | 1200 | no |  |
+| pizza_slice | 22 | 392 | no |  |
+| plate_square | 11 | 204 | no |  |
+| popsicle | 10 | 120 | no |  |
+| popsicle_chocolate | 6 | 84 | no |  |
+| pumpkin | 36 | 644 | no |  |
+| soda | 27 | 472 | no |  |
+| spoon | 10 | 128 | no |  |
+| steak | 24 | 412 | no |  |
+| sushi | 11 | 140 | no |  |
+| sushi_nigiri | 12 | 196 | no |  |
+| tentacle | 34 | 612 | no |  |
+| tomato | 26 | 344 | no |  |
+| tomato_slice | 35 | 670 | no |  |
+| turnip | 55 | 976 | no |  |
+| waffle | 58 | 1112 | no |  |
+
 ## ultimate_monsters
 
 | file | KB | triangles | animated | clips (short) |
@@ -329,3 +643,9 @@ Licence: see `docs/THIRD_PARTY.md` (pack provenance/licence is owner-supplied an
 | wizard | 87 | 1674 | yes | Bite_Front, Dance, Death, HitRecieve, Idle, Jump |
 | yeti | 108 | 2136 | yes | Bite_Front, Dance, Death, HitRecieve, Idle, Jump |
 | yeti_cerhrn8hhe | 413 | 6094 | yes | Death, Duck, HitReact, Idle, Jump, Jump_Idle |
+
+## wizard_tower
+
+| file | KB | triangles | animated | clips (short) |
+|---|---|---|---|---|
+| wizard_tower | 2848 | 24744 | no |  |
