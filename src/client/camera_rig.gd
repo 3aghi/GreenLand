@@ -1,6 +1,6 @@
 # STATUS: DONE
 # PHASE: 1
-# DEPENDS: 
+# DEPENDS:
 # SPEC: Third-person orbit camera: touch drag to rotate, pinch to zoom, smoothing, never below
 #   terrain, auto-recentre behind the avatar while moving.
 # API:
@@ -104,13 +104,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not _touches.has(sd.index):
 			return
 		_touches[sd.index] = sd.position
+		var sensitivity := maxf(sensitivity_multiplier, 0.0)
 		if _touches.size() == 1:
-			rotate_by(-sd.relative.x * DRAG_SENSITIVITY, sd.relative.y * DRAG_SENSITIVITY)
+			rotate_by(-sd.relative.x * DRAG_SENSITIVITY * sensitivity, sd.relative.y * DRAG_SENSITIVITY * sensitivity)
 		elif _touches.size() >= 2:
 			var pts: Array = _touches.values()
 			var d := (pts[0] as Vector2).distance_to(pts[1] as Vector2)
 			if _pinch_last > 0.0:
-				zoom_by(-(d - _pinch_last) * PINCH_SENSITIVITY)
+				zoom_by(-(d - _pinch_last) * PINCH_SENSITIVITY * sensitivity)
 			_pinch_last = d
 	elif event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
