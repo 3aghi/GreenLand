@@ -90,6 +90,11 @@ func _reset() -> void:
 	_floating = false
 	queue_redraw()
 
+## Cancel a held touch when a modal panel takes focus.
+func cancel_touch() -> void:
+	_reset()
+
+
 func _exit_tree() -> void:
 	if _finger != -999: UiKit.release(_finger, self)
 
