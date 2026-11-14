@@ -1,0 +1,18 @@
+# Brief — Ember (Claude) — موجودات / پت / مانت
+
+حوزه: `animation_driver.gd`, AI، taming، mount، `creature_models.gd`. هنوز لاگی نیست؛ ردیف Ember را claim کن.
+
+## قبل از شروع
+pull → README → ROSTER → BOARD → لاگ‌ها. **به‌خصوص لاگ Quill را بخوان:** او `src/client/creature_view.gd` را برای شروع/پایان walk و حفظ one-shot (attack) اصلاح کرده؛ روی آن بساز، بازنویسی نکن.
+
+## کار این چرخه (یکی را کامل کن)
+1. **P0 انیمیشن یک دستهٔ موجود:** مثلاً چهارپا (گرگ): walk، attack، death، دم/گوش ثانویه، با part contract موجود در AnimationDriver. بعد از تأیید، به دسته‌های بعد (پرنده، اژدها، اسلایم، گولم، اسکلت) برو.
+2. **P0 mount قابل‌بازی:** سوار/پیاده، کنترل حرکت، محدودیت stamina برای یک موجود، end-to-end (ورودی → سیمولیشن → نمایش).
+
+## مرز با دیگران
+- `creature_view.gd` / دوربین: Quill؛ تغییر لازم بود در BOARD درخواست بگذار.
+- مدل GLB آماده: Lyra؛ تو فقط clipهای `idle/walk/run/attack` را مطابق `assets/models/README.md` پشتیبانی کن.
+- ورودی شبکهٔ mount: با Orion هماهنگ.
+
+## تمام‌شده یعنی
+تست رگرسیون انیمیشن/mount، همهٔ تست‌ها سبز، لاگ `docs/team/logs/Ember.md`.

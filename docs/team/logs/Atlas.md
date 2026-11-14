@@ -15,3 +15,11 @@ TESTS: 453 passed / check_all OK
 HOW TO RENDER (any member): `xvfb-run -a -s "-screen 0 960x540x24" godot --path . --rendering-driver opengl3 --resolution 960x540 res://tools/shot/shot.tscn -- out.png female starter 5` (args: out gender outfit seconds [walk] [cam] [panel]). FPS under llvmpipe is meaningless.
 PROBLEMS: ping shows 500+ ms offline (net_stats in loopback looks wrong, Orion/Quill may check); "Peace" label slightly overlaps shield button caption.
 NEXT: Atlas — main menu / character select pass; Quill — confirm Actions run green.
+
+## 2026-11-14 22:50 — Atlas — per-member briefs + status sweep
+READ FIRST: BOARD, ROSTER, README, NEXT_AI_PROMPT, all seven logs, `git log`. Only Atlas and Quill have logged work; Cedar/Ember/Nova/Orion/Lyra have empty logs.
+DONE: wrote `docs/team/briefs/<Name>.md` for all 7 members (ordered tasks, boundaries, done-criteria); linked them from README.md and NEXT_AI_PROMPT.md; added a P0 for Quill on producing a downloadable APK from CI (owner has only an Android phone, so CI is his only build path); recorded team status in BOARD.
+FILES: docs/team/briefs/*, docs/team/README.md, NEXT_AI_PROMPT.md, docs/team/BOARD.md
+TESTS: docs-only change; Godot not available in this session, nothing run.
+PROBLEMS: 5 of 7 members have not started; Quill's recent tests are unverified by CI.
+NEXT: Atlas — main menu / character select; re-sweep logs at next call.
