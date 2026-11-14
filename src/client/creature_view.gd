@@ -7,6 +7,8 @@ extends Node3D
 
 const SMOOTH := 10.0
 const ARRIVAL_DISTANCE := 0.06
+const RUN_SPEED := 5.6
+const MIN_TRAVEL := 0.00001
 var creature_id := ""
 var creature_type := ""
 var avatar: Node3D
@@ -116,9 +118,6 @@ func hit() -> void:
 	var tween := create_tween()
 	avatar.scale = Vector3(1.15, 0.85, 1.15)
 	tween.tween_property(avatar, "scale", Vector3.ONE, 0.18)
-
-const RUN_SPEED := 5.6
-const MIN_TRAVEL := 0.00001
 
 func _process(delta: float) -> void:
 	var previous_position := position
