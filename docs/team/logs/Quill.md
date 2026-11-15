@@ -182,3 +182,17 @@ FOLLOW-UP TO PR #6:
 - Fixed the test-loader issue noted by Atlas: `PlayerController` no longer has a compile-time `EventBus` autoload reference; it resolves `/root/EventBus` dynamically for connect/emit/disconnect. Verify `test_mobile_controls.gd` actually loads in the next CI run.
 - CI run on head `40cf694`: lint 198 files / 0 errors / 1 warning; data validation 0 errors; 956 passed / 0 failed; Android debug APK exported and uploaded (78,182,524 bytes). Head `4b77c76` passed static/import/GDScript tests and was still exporting Android when this note was written. Head `0e591fd` includes the dynamic EventBus fix; final CI pending.
 - No model-baked atlas PNGs or device FPS measurements have been produced yet. Claude must render/bake the 46 active GLBs, verify the 8-frame orientation convention, run current-head CI and benchmark Android landscape. Keep PR #6 draft and do not merge without owner approval.
+
+## 2026-11-15 — Quill — model atlas baker and final CI handoff
+
+DONE:
+- Added `tools/bake_impostors.gd` and `tools/bake_impostors.tscn`. It loads existing GLB overrides through `PlaceholderFactory.make` / `ModelOverride`, freezes the idle animation pose, renders eight yaw views into a transparent horizontal atlas, crops transparent margins without distorting aspect ratio, and writes `assets/impostors/models/{creatures,plants,structures}/<id>.png`.
+- Atlas frames are 192×256 (1536×256 per model); frame 0 faces -Z and order matches `WorldLod.direction_frame`. Existing atlas files are skipped unless `--force` is passed. Usage/prerequisites are documented in `assets/impostors/README.md`.
+- Runtime remains unchanged by the baker tool: `WorldLod` automatically selects an 8-frame model atlas if present, otherwise uses the generic SVG fallback. No model PNGs have been generated in this session.
+
+VERIFIED: CI run `43727925871` on head `0e591fda` — Godot 4.7.2, lint 198 files / 0 errors / 1 warning, data validation 0 errors, `963 passed / 0 failed`; `test_mobile_controls.gd` now loads without the earlier EventBus compile error; Android debug APK artifact `GreenLand-Android-debug` uploaded (78,185,223 bytes). Artifact SHA256: `600c689c36dd325e3d50ead48285348cdb282bbc09b526b8e1688c4fa77ac0cd`.
+- Head `4b77c76c` also passed CI and Android APK export. Head `3160a9e` includes the initial baker and aspect-fit helper; head `283b74b` freezes the idle animation pose and documents the import prerequisite. These latest tool-only changes are still awaiting their own CI run.
+
+LIMITATIONS: No actual GLB atlas PNGs have been baked or visually reviewed; no physical Android FPS test was run by Quill. Do not describe the generic fallback as model-derived. PR #6 stays draft/open; do not merge without owner approval.
+
+NEXT: Claude should run the baker with Godot 4.7.2 under Xvfb after importing GLBs; inspect each generated PNG for correct front direction, alpha, pivot and crop; compare the 46 models against their near 3D views; fix any outliers; run full tests/check_all and Android export; then measure FPS/frame-time on the owner's phone in landscape. Preserve existing GLBs and all gameplay systems.
