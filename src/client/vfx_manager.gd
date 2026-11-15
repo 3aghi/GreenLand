@@ -1,32 +1,41 @@
 # STATUS: DONE
 # PHASE: 1
-# DEPENDS: 
-# SPEC: Pooled hit sparks, dust, level-up bursts, floating damage and loot numbers using
-#   CPUParticles3D and Label3D.
-# API:
-#   func bind(p_client: GameClient) -> void            # optional: reacts to node hit / depleted events
-#   func spark(pos: Vector3) -> void
-#   func dust(pos: Vector3) -> void
-#   func level_up(pos: Vector3) -> void
-#   func floating_text(pos: Vector3, text: String, color: Color = Color.WHITE) -> void
-# NOTES: Everything is pooled (no allocation while playing). When the pool is exhausted the oldest
-#   effect is reused. Purely visual; nothing here changes game state.
+# DEPENDS: core/ids.gd, client/graphics_quality.gd
+# SPEC: Shared pooled world feedback for combat, gathering, rewards, magic, travel and discovery.
+# API: bind, set_quality, spark, dust, level_up, heal, magic, loot, craft, harvest,
+#   discovery, quest_complete, teleport, buff, debuff, splash, tame, mount, floating_text.
+# NOTES: Presentation only. Reuses particle, label and ring pools; never mutates simulation state.
 class_name VfxManager
 extends Node3D
 
-const PARTICLE_POOL := 12
-const LABEL_POOL := 16
+const PARTICLE_POOL := 18
+const LABEL_POOL := 24
+const RING_POOL := 10
 const LABEL_LIFETIME := 1.0
+const RING_LIFETIME := 0.72
+const DEFAULT_PARTICLES := 16
 
 var client: GameClient = null
-
 var _particles: Array = []
-var _next_particle: int = 0
+var _next_particle := 0
 var _labels: Array = []
 var _label_age: Array = []
-var _next_label: int = 0
+var _next_label := 0
+var _rings: Array = []
+var _ring_age: Array = []
+var _ring_lifetime: Array = []
+var _ring_start_scale: Array = []
+var _next_ring := 0
+var _last_hp := -1.0
+var _quest_completed: Dictionary = {}
+var _quality := "high"
 
 func _ready() -> void:
+	_build_particle_pool()
+	_build_label_pool()
+	_build_ring_pool()
+
+func _build_particle_pool() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.vertex_color_use_as_albedo = true
@@ -37,92 +46,330 @@ func _ready() -> void:
 	mesh.rings = 2
 	mesh.material = mat
 	for i in PARTICLE_POOL:
-		var p := CPUParticles3D.new()
-		p.mesh = mesh
-		p.emitting = false
-		p.one_shot = true
-		p.amount = 16
-		p.explosiveness = 0.95
-		add_child(p)
-		_particles.append(p)
+		var particle := CPUParticles3D.new()
+		particle.name = "PooledParticles_%02d" % i
+		particle.mesh = mesh
+		particle.emitting = false
+		particle.one_shot = true
+		particle.amount = DEFAULT_PARTICLES
+		particle.explosiveness = 0.95
+		add_child(particle)
+		_particles.append(particle)
+
+func _build_label_pool() -> void:
 	for i in LABEL_POOL:
-		var l := Label3D.new()
-		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		l.no_depth_test = true
-		l.pixel_size = 0.01
-		l.font_size = 48
-		l.outline_size = 10
-		l.visible = false
-		add_child(l)
-		_labels.append(l)
+		var label := Label3D.new()
+		label.name = "PooledLabel_%02d" % i
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.no_depth_test = true
+		label.pixel_size = 0.01
+		label.font_size = 48
+		label.outline_size = 10
+		label.visible = false
+		add_child(label)
+		_labels.append(label)
 		_label_age.append(LABEL_LIFETIME)
 
-func bind(p_client: GameClient) -> void:
-	client = p_client
-	client.event_received.connect(_on_event)
+func _build_ring_pool() -> void:
+	var ring_mesh := TorusMesh.new()
+	ring_mesh.inner_radius = 0.42
+	ring_mesh.outer_radius = 0.50
+	ring_mesh.rings = 8
+	ring_mesh.ring_segments = 12
+	for i in RING_POOL:
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		material.albedo_color = Color(0.35, 0.85, 1.0, 0.9)
+		material.no_depth_test = true
+		var mesh_instance := MeshInstance3D.new()
+		mesh_instance.name = "PooledRing_%02d" % i
+		mesh_instance.mesh = ring_mesh
+		mesh_instance.material_override = material
+		mesh_instance.visible = false
+		add_child(mesh_instance)
+		_rings.append(mesh_instance)
+		_ring_age.append(RING_LIFETIME)
+		_ring_lifetime.append(RING_LIFETIME)
+		_ring_start_scale.append(1.0)
 
-## Reduces pooled particle work on lower-end devices without changing effect timing or gameplay.
+func bind(p_client: GameClient) -> void:
+	if client != null and client.event_received.is_connected(_on_event):
+		client.event_received.disconnect(_on_event)
+	client = p_client
+	_quest_completed.clear()
+	_last_hp = -1.0
+	if client == null:
+		return
+	if not client.event_received.is_connected(_on_event):
+		client.event_received.connect(_on_event)
+	var local_player: Dictionary = client.mirror.players.get(client.player_id, {})
+	_last_hp = float(local_player.get("hp", -1.0))
+
+## Apply the project's existing mobile quality profile to every pooled particle.
 func set_quality(level: String) -> void:
-	var amount := int(GraphicsQuality.profile_for(level)["vfx_particle_amount"])
+	_quality = level if level in ["low", "medium", "high"] else "high"
+	var amount := int(GraphicsQuality.profile_for(_quality).get("vfx_particle_amount", DEFAULT_PARTICLES))
 	for particle in _particles:
-		(particle as CPUParticles3D).amount = amount
+		(particle as CPUParticles3D).amount = maxi(2, amount)
+
+func _local_event(ev: Dictionary) -> bool:
+	if not ev.has("player"):
+		return true
+	return str(ev.get("player", "")) == client.player_id
+
+func _player_position() -> Vector3:
+	if client == null:
+		return global_position
+	var player: Dictionary = client.mirror.players.get(client.player_id, {})
+	return player.get("pos", global_position)
+
+func _node_position(node_id: String) -> Vector3:
+	if client == null:
+		return global_position
+	var node: Dictionary = client.mirror.nodes.get(node_id, {})
+	return node.get("pos", global_position)
+
+func _creature_position(creature_id: String) -> Vector3:
+	if client == null:
+		return global_position
+	var creature: Dictionary = client.mirror.creatures.get(creature_id, {})
+	return creature.get("pos", global_position)
 
 func _on_event(ev: Dictionary) -> void:
 	if client == null:
 		return
 	match str(ev.get("type", "")):
 		Ids.EVT_NODE_DAMAGED:
-			var n: Dictionary = client.mirror.nodes.get(str(ev["node"]), {})
-			if not n.is_empty():
-				spark((n["pos"] as Vector3) + Vector3(0, 1.0, 0))
+			var node_id := str(ev.get("node", ""))
+			spark(_node_position(node_id) + Vector3.UP)
 		Ids.EVT_NODE_DEPLETED:
-			var d: Dictionary = client.mirror.nodes.get(str(ev["node"]), {})
-			if not d.is_empty():
-				dust((d["pos"] as Vector3) + Vector3(0, 0.5, 0))
+			dust(_node_position(str(ev.get("node", ""))) + Vector3(0, 0.5, 0))
+			harvest(_node_position(str(ev.get("node", ""))))
+		Ids.EVT_CREATURE_DAMAGED:
+			var creature_id := str(ev.get("creature", ""))
+			var creature_pos := _creature_position(creature_id)
+			var damage := int(round(float(ev.get("damage", 0.0))))
+			var critical := bool(ev.get("crit", false))
+			if damage > 0:
+				floating_text(creature_pos + Vector3(0, 1.8, 0), str(damage) + ("!" if critical else ""), Color("#FFD45C") if critical else Color("#FFFFFF"))
+			impact(creature_pos + Vector3(0, 1.0, 0), critical)
+		Ids.EVT_CREATURE_DIED:
+			death_burst(_creature_position(str(ev.get("creature", ""))))
+		Ids.EVT_LEVEL_UP:
+			if _local_event(ev):
+				level_up(_player_position())
+		Ids.EVT_DISCOVERED:
+			if _local_event(ev):
+				discovery(_player_position(), str(ev.get("discovery", "New discovery")))
+		Ids.EVT_QUEST_UPDATED:
+			if _local_event(ev):
+				var quest_id := str(ev.get("quest_id", ""))
+				var state: Dictionary = ev.get("state", {})
+				var completed := bool(state.get("completed", false))
+				if completed and not bool(_quest_completed.get(quest_id, false)):
+					quest_complete(_player_position())
+				_quest_completed[quest_id] = completed
+		Ids.EVT_ABILITY:
+			if _local_event(ev):
+				magic(_player_position(), str(ev.get("ability", "")))
+		Ids.EVT_PLAYER_TELEPORT:
+			if _local_event(ev):
+				teleport(ev.get("pos", _player_position()))
+		Ids.EVT_VITALS:
+			if _local_event(ev):
+				var current_hp := float(ev.get("hp", _last_hp))
+				if _last_hp >= 0.0 and current_hp > _last_hp + 0.01:
+					heal(_player_position())
+				_last_hp = current_hp
+		Ids.EVT_PLAYER_HURT:
+			if _local_event(ev):
+				hurt(_player_position(), int(round(float(ev.get("damage", 0.0))))
+		Ids.EVT_CREATURE_TAMED:
+			tame(_creature_position(str(ev.get("creature", ""))))
+		Ids.EVT_MOUNTED:
+			if _local_event(ev):
+				mount(_player_position(), true)
+		Ids.EVT_DISMOUNTED:
+			if _local_event(ev):
+				mount(_player_position(), false)
+
+# -- Public reusable effect API -------------------------------------------------
 
 func spark(pos: Vector3) -> void:
-	_burst(pos, Color("#FFD36B"), 0.35, 3.5, Vector3(0, -9.0, 0), 45.0)
+	_burst(pos, Color("#FFD36B"), 0.35, 3.5, Vector3(0, -9.0, 0), 45.0, 14)
 
 func dust(pos: Vector3) -> void:
-	_burst(pos, Color("#BDB39A"), 0.8, 1.6, Vector3(0, -0.5, 0), 180.0)
+	_burst(pos, Color("#BDB39A"), 0.8, 1.6, Vector3(0, -0.5, 0), 180.0, 20)
 
 func level_up(pos: Vector3) -> void:
-	_burst(pos, Color("#7DFFB0"), 1.1, 3.0, Vector3(0, 2.0, 0), 180.0)
+	_burst(pos + Vector3.UP * 0.25, Color("#7DFFB0"), 1.1, 3.0, Vector3(0, 2.0, 0), 180.0, 24)
+	ring(pos, Color("#8DFFC0"), 2.4, 0.95)
+	floating_text(pos + Vector3(0, 2.4, 0), "LEVEL UP!", Color("#A5FFC7"))
 
-func _burst(pos: Vector3, c: Color, life: float, vel: float, grav: Vector3, spread_deg: float) -> void:
-	var p := _particles[_next_particle] as CPUParticles3D
+func heal(pos: Vector3) -> void:
+	_burst(pos, Color("#6DFFB2"), 0.9, 2.1, Vector3(0, 1.4, 0), 150.0, 18)
+	ring(pos, Color("#72FFC0"), 1.65, 0.8)
+	floating_text(pos + Vector3(0, 1.5, 0), "+", Color("#83FFC0"))
+
+func magic(pos: Vector3, ability_id: String = "") -> void:
+	var tint := _ability_color(ability_id)
+	_burst(pos + Vector3.UP * 0.7, tint, 0.85, 3.2, Vector3(0, 1.1, 0), 160.0, 22)
+	ring(pos, tint, 2.0, 0.9)
+
+func loot(pos: Vector3, amount: int = 1, item_name: String = "Loot") -> void:
+	_burst(pos + Vector3.UP * 0.25, Color("#F5D779"), 0.75, 2.4, Vector3(0, 1.5, 0), 100.0, 16)
+	floating_text(pos + Vector3(0, 1.3, 0), "+%d %s" % [amount, item_name], Color("#FFE59A"))
+
+func craft(pos: Vector3, item_name: String = "Crafted") -> void:
+	_burst(pos, Color("#A9D7FF"), 0.55, 1.8, Vector3(0, 0.8, 0), 120.0, 14)
+	floating_text(pos + Vector3(0, 1.2, 0), item_name, Color("#B9E2FF"))
+
+func harvest(pos: Vector3) -> void:
+	_burst(pos, Color("#A6D77A"), 0.7, 2.0, Vector3(0, 1.0, 0), 145.0, 18)
+	floating_text(pos + Vector3(0, 1.0, 0), "Gathered", Color("#C8F2A2"))
+
+func discovery(pos: Vector3, discovery_name: String = "New discovery") -> void:
+	_burst(pos + Vector3.UP * 0.4, Color("#7EDCFF"), 1.2, 2.6, Vector3(0, 1.8, 0), 180.0, 24)
+	ring(pos, Color("#80DFFF"), 2.8, 1.0)
+	floating_text(pos + Vector3(0, 2.0, 0), "DISCOVERED", Color("#A8E9FF"))
+
+func quest_complete(pos: Vector3) -> void:
+	_burst(pos + Vector3.UP * 0.5, Color("#F4D16D"), 1.0, 3.4, Vector3(0, 2.0, 0), 180.0, 28)
+	ring(pos, Color("#FFE08A"), 2.8, 1.0)
+	floating_text(pos + Vector3(0, 2.2, 0), "QUEST COMPLETE", Color("#FFE8A6"))
+
+func teleport(pos: Vector3) -> void:
+	_burst(pos, Color("#8CB8FF"), 0.65, 4.2, Vector3(0, 0.5, 0), 180.0, 26)
+	ring(pos, Color("#9FC7FF"), 2.5, 0.95)
+
+func buff(pos: Vector3, effect_name: String = "BUFF") -> void:
+	_burst(pos, Color("#7DFFB0"), 0.8, 2.0, Vector3(0, 1.5, 0), 130.0, 18)
+	floating_text(pos + Vector3(0, 1.7, 0), effect_name.to_upper(), Color("#A5FFC7"))
+
+func debuff(pos: Vector3, effect_name: String = "WEAKENED") -> void:
+	_burst(pos, Color("#B59AE8"), 0.8, 1.8, Vector3(0, -0.2, 0), 150.0, 18)
+	floating_text(pos + Vector3(0, 1.5, 0), effect_name.to_upper(), Color("#D0B9FF"))
+
+func splash(pos: Vector3) -> void:
+	_burst(pos, Color("#82D9F5"), 0.55, 2.6, Vector3(0, -1.5, 0), 150.0, 20)
+	ring(pos, Color("#9CEAFF"), 1.8, 0.55)
+
+func tame(pos: Vector3) -> void:
+	_burst(pos + Vector3.UP * 0.4, Color("#FF9CCB"), 0.9, 2.1, Vector3(0, 1.8, 0), 170.0, 20)
+	floating_text(pos + Vector3(0, 1.8, 0), "TAMED!", Color("#FFC0DD"))
+
+func mount(pos: Vector3, mounted: bool) -> void:
+	var tint := Color("#E8C77B") if mounted else Color("#B9D5EA")
+	_burst(pos, tint, 0.45, 1.7, Vector3(0, 0.8, 0), 130.0, 12)
+	floating_text(pos + Vector3(0, 1.3, 0), "MOUNTED" if mounted else "DISMOUNTED", tint)
+
+func hurt(pos: Vector3, damage: int = 0) -> void:
+	_burst(pos + Vector3.UP * 0.8, Color("#FF7777"), 0.35, 2.0, Vector3(0, -1.0, 0), 100.0, 12)
+	if damage > 0:
+		floating_text(pos + Vector3(0, 1.7, 0), "-%d" % damage, Color("#FF9B9B"))
+
+func impact(pos: Vector3, critical: bool = false) -> void:
+	var tint := Color("#FFE08A") if critical else Color("#D8E5F2")
+	_burst(pos, tint, 0.22, 2.8 if critical else 1.8, Vector3(0, -5.0, 0), 70.0, 10)
+
+func death_burst(pos: Vector3) -> void:
+	_burst(pos + Vector3.UP * 0.8, Color("#B8A1D9"), 0.65, 2.2, Vector3(0, 0.6, 0), 150.0, 22)
+	_ring(pos, Color("#B8A1D9"), 1.65, 0.7)
+
+func ring(pos: Vector3, tint: Color = Color.WHITE, max_scale: float = 2.0, duration: float = RING_LIFETIME) -> void:
+	var index := _next_ring
+	_next_ring = (_next_ring + 1) % RING_POOL
+	var visual := _rings[index] as MeshInstance3D
+	_ring_age[index] = 0.0
+	_ring_lifetime[index] = maxf(0.1, duration)
+	_ring_start_scale[index] = maxf(0.1, max_scale)
+	visual.global_position = pos + Vector3.UP * 0.06
+	visual.scale = Vector3.ONE * 0.12
+	visual.visible = true
+	var material := visual.material_override as StandardMaterial3D
+	material.albedo_color = Color(tint.r, tint.g, tint.b, tint.a)
+	visual.set_meta("ring_tint", tint)
+	visual.set_meta("ring_max_scale", maxf(0.1, max_scale))
+
+func _burst(pos: Vector3, tint: Color, life: float, velocity: float, gravity: Vector3, spread_deg: float, amount: int = DEFAULT_PARTICLES) -> void:
+	if _particles.is_empty():
+		return
+	var particle := _particles[_next_particle] as CPUParticles3D
 	_next_particle = (_next_particle + 1) % PARTICLE_POOL
-	p.global_position = pos
-	p.color = c
-	p.lifetime = life
-	p.initial_velocity_min = vel * 0.5
-	p.initial_velocity_max = vel
-	p.gravity = grav
-	p.spread = spread_deg
-	p.direction = Vector3.UP
-	p.restart()
-	p.emitting = true
+	particle.global_position = pos
+	particle.color = tint
+	particle.lifetime = maxf(0.1, life)
+	particle.amount = _scaled_amount(amount)
+	particle.initial_velocity_min = velocity * 0.5
+	particle.initial_velocity_max = velocity
+	particle.gravity = gravity
+	particle.spread = spread_deg
+	particle.direction = Vector3.UP
+	particle.restart()
+	particle.emitting = true
+
+func _scaled_amount(amount: int) -> int:
+	var multiplier := 1.0
+	match _quality:
+		"low": multiplier = 0.45
+		"medium": multiplier = 0.72
+	return maxi(3, int(round(float(amount) * multiplier)))
+
+func _ability_color(ability_id: String) -> Color:
+	var id := ability_id.to_lower()
+	if "heal" in id or "life" in id: return Color("#75F3B0")
+	if "fire" in id or "flame" in id: return Color("#FF985E")
+	if "ice" in id or "frost" in id: return Color("#8BE6FF")
+	if "shadow" in id or "dark" in id: return Color("#B59AE8")
+	if "light" in id or "holy" in id: return Color("#FFE58B")
+	return Color("#9BCBFF")
 
 func floating_text(pos: Vector3, text: String, color: Color = Color.WHITE) -> void:
-	var l := _labels[_next_label] as Label3D
+	if _labels.is_empty() or text.is_empty():
+		return
+	var label := _labels[_next_label] as Label3D
 	_label_age[_next_label] = 0.0
 	_next_label = (_next_label + 1) % LABEL_POOL
-	l.text = text
-	l.modulate = color
-	l.global_position = pos
-	l.visible = true
+	label.text = text
+	label.modulate = color
+	label.position = to_local(pos)
+	label.visible = true
 
 func _process(delta: float) -> void:
+	_update_labels(delta)
+	_update_rings(delta)
+
+func _update_labels(delta: float) -> void:
 	for i in LABEL_POOL:
-		var l := _labels[i] as Label3D
-		if not l.visible:
+		var label := _labels[i] as Label3D
+		if not label.visible:
 			continue
 		var age := float(_label_age[i]) + delta
 		_label_age[i] = age
 		if age >= LABEL_LIFETIME:
-			l.visible = false
+			label.visible = false
 			continue
-		l.position.y += delta * 1.2
-		var m := l.modulate
-		m.a = 1.0 - age / LABEL_LIFETIME
-		l.modulate = m
+		label.position.y += delta * 1.2
+		var tint := label.modulate
+		tint.a = 1.0 - age / LABEL_LIFETIME
+		label.modulate = tint
+
+func _update_rings(delta: float) -> void:
+	for i in RING_POOL:
+		var visual := _rings[i] as MeshInstance3D
+		if not visual.visible:
+			continue
+		var age := float(_ring_age[i]) + delta
+		_ring_age[i] = age
+		var duration := float(_ring_lifetime[i])
+		if age >= duration:
+			visual.visible = false
+			continue
+		var progress := clampf(age / duration, 0.0, 1.0)
+		var max_scale := float(_ring_start_scale[i])
+		var eased := 1.0 - pow(1.0 - progress, 2.0)
+		visual.scale = Vector3.ONE * lerpf(0.12, max_scale, eased)
+		var material := visual.material_override as StandardMaterial3D
+		var tint: Color = visual.get_meta("ring_tint", Color.WHITE)
+		material.albedo_color = Color(tint.r, tint.g, tint.b, (1.0 - progress) * tint.a)
