@@ -42,6 +42,14 @@ func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id
 		avatar.queue_free()
 	if _footstep_vfx != null: _footstep_vfx.queue_free()
 	if _weapon_trail != null: _weapon_trail.queue_free()
+	if name_tag != null: name_tag.queue_free()
+	for visual in _equipment_visuals:
+		if is_instance_valid(visual): visual.queue_free()
+	_equipment_visuals.clear()
+	for socket in equipment_points.values():
+		if is_instance_valid(socket): socket.queue_free()
+	equipment_points.clear()
+	_held_node = null
 	avatar = PlaceholderFactory.make_player(p_id, gender, outfit_id)
 	add_child(avatar)
 	AvatarCustomizationFactory.apply(avatar, appearance)
