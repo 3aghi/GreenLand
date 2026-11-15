@@ -111,3 +111,5 @@
 - 2026-11-14 Quill: camera boom now samples the terrain-height callable at bounded intervals (max 32) and retracts quickly / extends smoothly before intersecting a ridge. This is terrain-aware obstruction handling, not wall/ceiling collision; current streamed world has no physics collision shapes. Tests added for flat ground and ridge retraction; CI verification pending.
 
 - 2026-11-14 Quill: item preview mesh cache completed; run `43629060396` passed static checks, import and `477 passed / 0 failed`; Android debug APK export, verification and artifact upload succeeded. No local Godot or physical-device FPS measurement was performed.
+
+- VERIFY (Quill, 2026-11-15): `7abac62` — added the owner-provided GreenLand landscape as a full-screen lobby backdrop (`assets/lobby/green_land_lobby_backdrop.jpg`) beneath the transparent character preview; existing `LobbyAmbience` cloud/crystal motion remains enabled. Static review only; Godot import/render, mobile framing/FPS and full test suite still need verification.
