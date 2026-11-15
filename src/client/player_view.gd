@@ -35,7 +35,7 @@ var _has_prev := false
 var _move_speed := 0.0
 var _locomoting := false
 
-func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id: String = "starter") -> void:
+func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id: String = "starter", appearance: Dictionary = {}) -> void:
 	player_id = p_id
 	display_name = p_name if not p_name.is_empty() else p_id
 	if avatar != null:
