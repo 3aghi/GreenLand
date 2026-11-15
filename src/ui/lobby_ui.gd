@@ -16,6 +16,8 @@ var ip_input: LineEdit
 var hosts_list: VBoxContainer
 var status_label: Label
 var ip_label: Label
+var host_code_label: Label
+var join_code_input: LineEdit
 var continue_host_check: CheckBox
 
 func _ready() -> void:
@@ -106,6 +108,15 @@ func _ready() -> void:
 	ip_input.placeholder_text = "Host IP (manual) e.g. 192.168.43.1"
 	column.add_child(ip_input)
 
+	join_code_input = LineEdit.new()
+	join_code_input.placeholder_text = "Paste map code: GL1|192.168.1.5|47778"
+	column.add_child(join_code_input)
+	var join_code := Button.new()
+	join_code.text = "JOIN WITH MAP CODE"
+	join_code.custom_minimum_size = Vector2(0, 48)
+	join_code.pressed.connect(_join_by_code)
+	column.add_child(join_code)
+
 	var join := Button.new()
 	join.text = "JOIN host"
 	join.custom_minimum_size = Vector2(0, 48)
@@ -147,10 +158,80 @@ func _host_game() -> void:
 	SettingsStore.set_value("lan", "port", int(port_input.value))
 	var load_save := continue_host_check.button_pressed and SaveSystem.has_slot("lan_world")
 	if Game.session_manager.start_lan_host_ex(player_name, int(port_input.value), server_name, load_save):
-		status_label.text = "Host running. Share an IP above. Port %d." % int(port_input.value)
+		_refresh_host_code()
+		status_label.text = "Host running. Share the map code with phones on the same Wi-Fi / hotspot."
 		session_started.emit()
 	else:
 		status_label.text = "Host failed (error %d). Port in use? Try another." % Game.session_manager.last_error
+
+func _join_by_code() -> void:
+	var parsed := parse_join_code(join_code_input.text)
+	if not bool(parsed.get("ok", false)):
+		status_label.text = "Invalid map code. Paste GL1|IP|PORT or enter a valid IP:port."
+		return
+	ip_input.text = str(parsed["ip"])
+	port_input.value = int(parsed["port"])
+	_join_manual()
+
+func _copy_host_code() -> void:
+	var code := _first_host_code()
+	if code.is_empty():
+		status_label.text = "Start hosting while connected to Wi-Fi / hotspot first."
+		return
+	DisplayServer.clipboard_set(code)
+	status_label.text = "Map code copied: " + code
+
+func _first_host_code() -> String:
+	var addresses := _local_ipv4_addresses()
+	if addresses.is_empty():
+		return ""
+	return format_join_code(addresses[0], int(port_input.value))
+
+func _refresh_host_code() -> void:
+	var codes: Array[String] = []
+	for address in _local_ipv4_addresses():
+		codes.append(format_join_code(address, int(port_input.value)))
+	if codes.is_empty():
+		host_code_label.text = "No Wi-Fi IPv4 address found. Enable Wi-Fi / hotspot and restart host."
+	else:
+		host_code_label.text = "MAP JOIN CODE (same Wi-Fi / hotspot only):\\n" + "\\n".join(codes)
+
+func _local_ipv4_addresses() -> Array[String]:
+	var result: Array[String] = []
+	for raw_ip in IP.get_local_addresses():
+		var address := str(raw_ip)
+		if ":" in address or address.begins_with("127.") or address.begins_with("169.254."):
+			continue
+		if IP.is_valid_ip_address(address) and not result.has(address):
+			result.append(address)
+	return result
+
+static func format_join_code(address: String, port: int) -> String:
+	return "GL1|%s|%d" % [address.strip_edges(), clampi(port, 1024, 65535)]
+
+static func parse_join_code(raw_code: String) -> Dictionary:
+	var value := raw_code.strip_edges()
+	if value.is_empty():
+		return {"ok": false}
+	var address := ""
+	var port := 47778
+	if value.begins_with("GL1|"):
+		var parts := value.split("|", false)
+		if parts.size() != 3 or not parts[2].is_valid_int():
+			return {"ok": false}
+		address = parts[1].strip_edges()
+		port = int(parts[2])
+	elif value.count(":") == 1:
+		var parts := value.split(":", false)
+		if parts.size() != 2 or not parts[1].is_valid_int():
+			return {"ok": false}
+		address = parts[0].strip_edges()
+		port = int(parts[1])
+	else:
+		address = value
+	if not IP.is_valid_ip_address(address) or port < 1024 or port > 65535:
+		return {"ok": false}
+	return {"ok": true, "ip": address, "port": port}
 
 func _join_manual() -> void:
 	var player_name := _player_name()
