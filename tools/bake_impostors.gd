@@ -94,6 +94,10 @@ func _bake_all() -> void:
 			_stage.add_child(model)
 			await get_tree().process_frame
 			ModelOverride.play_for_state(model, "idle")
+			await get_tree().process_frame
+			var animation_player := model.get_meta("anim_player", null) as AnimationPlayer
+			if animation_player != null:
+				animation_player.pause()
 			var bounds := ModelOverride._aabb(model)
 			if bounds.size.length_squared() < 0.0001:
 				push_error("IMPOSTOR_BAKE has empty bounds: %s" % source_path)

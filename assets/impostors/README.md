@@ -4,9 +4,10 @@ Runtime integration is in `src/client/world_lod.gd`.
 
 ## Bake the active GLB library
 
-Use a renderer with a real 3D viewport (not the dummy headless renderer):
+First import the GLBs, then use a renderer with a real 3D viewport (not the dummy headless renderer):
 
 ```bash
+godot --headless --editor --path . --import
 xvfb-run -a godot --path . res://tools/bake_impostors.tscn
 ```
 
