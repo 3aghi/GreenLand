@@ -4,7 +4,7 @@
 ## Run with a real desktop renderer, e.g. xvfb-run -a godot --path . res://tools/bake_impostors.tscn -- --force
 extends Node
 
-const FRAME_SIZE := Vector2i(128, 256)
+const FRAME_SIZE := Vector2i(192, 256)
 const FRAME_COUNT := 8
 const MODEL_FOLDERS := {
 	"creatures": "creature",
@@ -125,9 +125,12 @@ func _bake_all() -> void:
 					model_failed = true
 					break
 				frame_image.convert(Image.FORMAT_RGBA8)
-				if frame_image.get_size() != FRAME_SIZE:
-					frame_image.resize(FRAME_SIZE.x, FRAME_SIZE.y, Image.INTERPOLATE_LANCZOS)
-				atlas.blit_rect(frame_image, Rect2i(Vector2i.ZERO, FRAME_SIZE), Vector2i(frame_index * FRAME_SIZE.x, 0))
+				var fitted_frame := _fit_frame(frame_image)
+				if fitted_frame.is_empty():
+					push_error("IMPOSTOR_BAKE could not fit model pixels: %s frame %d" % [source_path, frame_index])
+					model_failed = true
+					break
+				atlas.blit_rect(fitted_frame, Rect2i(Vector2i.ZERO, FRAME_SIZE), Vector2i(frame_index * FRAME_SIZE.x, 0))
 			if not model_failed:
 				var make_dir_error := DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output_dir))
 				if make_dir_error != OK and make_dir_error != ERR_ALREADY_EXISTS:
@@ -148,3 +151,19 @@ func _bake_all() -> void:
 				print("IMPOSTOR_BAKE saved ", output_path)
 	print("IMPOSTOR_BAKE summary baked=%d skipped=%d failed=%d" % [baked, skipped, failed])
 	get_tree().quit(1 if failed > 0 else 0)
+
+func _fit_frame(source: Image) -> Image:
+	var used := source.get_used_rect()
+	if used.size.x <= 0 or used.size.y <= 0:
+		return Image.new()
+	var cropped := source.get_region(used)
+	var fit_scale := minf((float(FRAME_SIZE.x) * 0.88) / float(cropped.get_width()), (float(FRAME_SIZE.y) * 0.88) / float(cropped.get_height()))
+	var target_size := Vector2i(
+		maxi(1, roundi(float(cropped.get_width()) * fit_scale)),
+		maxi(1, roundi(float(cropped.get_height()) * fit_scale))
+	)
+	cropped.resize(target_size.x, target_size.y, Image.INTERPOLATE_LANCZOS)
+	var fitted := Image.create(FRAME_SIZE.x, FRAME_SIZE.y, false, Image.FORMAT_RGBA8)
+	var destination := Vector2i((FRAME_SIZE.x - target_size.x) / 2, FRAME_SIZE.y - target_size.y)
+	fitted.blit_rect(cropped, Rect2i(Vector2i.ZERO, target_size), destination)
+	return fitted
