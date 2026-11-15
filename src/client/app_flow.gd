@@ -49,7 +49,6 @@ func _show_menu() -> void:
 	menu_root = MainMenuUI.new()
 	menu_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(menu_root)
-	UIThemeBuilder.apply(menu_root)
 	menu_root.new_game_requested.connect(_start_new_game)
 	menu_root.continue_requested.connect(_continue_game)
 	menu_root.settings_requested.connect(_open_settings)

@@ -1,7 +1,8 @@
 # STATUS: DONE
 # PHASE: 9
 # DEPENDS: client/character_builder.gd, core/settings_store.gd
-# SPEC: Responsive fantasy character lobby with live 3D preview and touch-first navigation.
+# SPEC: Responsive fantasy character lobby: the owner's sky-island artwork as a living backdrop, a 3D stage with the
+#   selectable hero (custom character or a ready-made 3D hero, swipe to turn, arrows to switch) and touch-first buttons.
 # Immersive character lobby inspired by premium fantasy MMO character-selection screens.
 # Uses the game's own procedural character rig; all controls remain native and touch-friendly.
 class_name MainMenuUI
@@ -19,59 +20,77 @@ var outfit_select: OptionButton
 var preview_viewport: SubViewport
 var preview_character: Node3D
 var lobby_ambience: LobbyAmbience
+var hero_index := 0
+var hero_name_label: Label
+var hero_sub_label: Label
+var hero_dots_label: Label
+var _preview_container: SubViewportContainer
+var _dragging := false
 const OUTFITS := ["starter", "royalty", "celestial_guard", "elite_ops", "cyber_chrome", "desert_explorer", "urban_tech", "nightlife", "wilderness_hunter", "sports_tech"]
 const OUTFIT_LABELS := ["Survivor", "Royalty", "Celestial Guard", "Elite Ops", "Cyber Chrome", "Desert Explorer", "Urban Tech", "Nightlife", "Wilderness Hunter", "Sports Tech"]
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	theme = LobbyPalette.build_theme()
+	hero_index = LobbyHeroes.index_of(str(SettingsStore.get_value("character", "hero", LobbyHeroes.CUSTOM)))
 	_build_backdrop()
 	_build_character_preview()
+	_build_title()
 	_build_profile()
+	_build_hero_switcher()
 	_build_side_actions()
 	_build_footer()
 	_build_start_button()
+	_refresh_preview()
 
 func _build_backdrop() -> void:
-	var bg := ColorRect.new()
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color("#07152f")
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	move_child(bg, 0)
-	var glow := ColorRect.new()
-	glow.anchor_left = 0.18
-	glow.anchor_right = 0.82
-	glow.anchor_top = 0.08
-	glow.anchor_bottom = 0.92
-	glow.color = Color(0.06, 0.22, 0.52, 0.24)
-	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(glow)
+	var backdrop := LobbyBackdrop.new()
+	backdrop.name = "Backdrop"
+	add_child(backdrop)
+	move_child(backdrop, 0)
+
+func _build_title() -> void:
 	var title := Label.new()
-	title.text = "GREEN LAND  •  THE LIVING ISLES"
-	title.position = Vector2(0, 18)
-	title.size = Vector2(420, 28)
-	title.add_theme_font_size_override("font_size", 15)
-	title.add_theme_color_override("font_color", Color(0.62, 0.84, 1.0, 0.8))
+	title.text = "GREEN LAND"
+	title.add_theme_font_size_override("font_size", 46)
+	title.add_theme_color_override("font_color", LobbyPalette.GOLD)
+	title.add_theme_color_override("font_outline_color", Color(0.25, 0.12, 0.0, 0.95))
+	title.add_theme_constant_override("outline_size", 9)
+	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.5))
+	title.add_theme_constant_override("shadow_offset_y", 4)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.anchor_left = 0.5
 	title.anchor_right = 0.5
-	title.offset_left = -210
-	title.offset_right = 210
+	title.offset_left = -260
+	title.offset_right = 260
+	title.offset_top = 8
+	title.offset_bottom = 66
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(title)
+	var sub := Label.new()
+	sub.text = "سرزمین سبز"
+	sub.add_theme_font_size_override("font_size", 17)
+	sub.add_theme_color_override("font_color", LobbyPalette.CREAM)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.anchor_left = 0.5
+	sub.anchor_right = 0.5
+	sub.offset_left = -260
+	sub.offset_right = 260
+	sub.offset_top = 64
+	sub.offset_bottom = 90
+	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(sub)
 
 func _build_character_preview() -> void:
 	var container := SubViewportContainer.new()
-	container.anchor_left = 0.25
-	container.anchor_right = 0.75
-	container.anchor_top = 0.08
-	container.anchor_bottom = 1.0
-	container.offset_top = 18
-	container.offset_bottom = -72
+	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	container.stretch = true
-	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	container.mouse_filter = Control.MOUSE_FILTER_STOP
+	container.gui_input.connect(_on_stage_input)
 	add_child(container)
+	_preview_container = container
 	preview_viewport = SubViewport.new()
-	preview_viewport.size = Vector2i(640, 720)
+	preview_viewport.size = Vector2i(1280, 720)
 	preview_viewport.transparent_bg = true
 	preview_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	container.add_child(preview_viewport)
@@ -79,53 +98,8 @@ func _build_character_preview() -> void:
 	preview_viewport.world_3d = world
 	lobby_ambience = LobbyAmbience.new()
 	lobby_ambience.name = "LobbyAmbience"
+	lobby_ambience.quality = GraphicsQuality.normalise(str(SettingsStore.get_value("graphics", "quality", "medium")))
 	preview_viewport.add_child(lobby_ambience)
-	var environment := Environment.new()
-	environment.background_mode = Environment.BG_SKY
-	var sky := Sky.new()
-	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color("#071a46")
-	sky_mat.sky_horizon_color = Color("#245b9c")
-	sky_mat.ground_bottom_color = Color("#06142b")
-	sky_mat.ground_horizon_color = Color("#153b70")
-	sky.sky_material = sky_mat
-	environment.sky = sky
-	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color(0.42, 0.58, 0.9)
-	environment.ambient_light_energy = 0.8
-	var env_node := WorldEnvironment.new()
-	env_node.environment = environment
-	preview_viewport.add_child(env_node)
-	var camera := Camera3D.new()
-	camera.position = Vector3(0, 1.45, 4.8)
-	camera.fov = 34
-	preview_viewport.add_child(camera)
-	camera.look_at(Vector3(0, 1.0, 0), Vector3.UP)
-	var key := DirectionalLight3D.new()
-	key.rotation_degrees = Vector3(-38, -28, 0)
-	key.light_energy = 1.5
-	key.shadow_enabled = true
-	preview_viewport.add_child(key)
-	var fill := OmniLight3D.new()
-	fill.position = Vector3(-2.2, 2.2, 1.0)
-	fill.light_color = Color(0.18, 0.48, 1.0)
-	fill.light_energy = 1.8
-	fill.omni_range = 8.0
-	preview_viewport.add_child(fill)
-	var floor_mesh := MeshInstance3D.new()
-	var cylinder := CylinderMesh.new()
-	cylinder.top_radius = 1.45
-	cylinder.bottom_radius = 1.7
-	cylinder.height = 0.18
-	cylinder.radial_segments = 48
-	floor_mesh.mesh = cylinder
-	var floor_mat := StandardMaterial3D.new()
-	floor_mat.albedo_color = Color("#163e72")
-	floor_mat.metallic = 0.35
-	floor_mat.roughness = 0.38
-	floor_mesh.material_override = floor_mat
-	floor_mesh.position.y = -0.1
-	preview_viewport.add_child(floor_mesh)
 	_refresh_preview()
 
 func _build_profile() -> void:
@@ -137,7 +111,7 @@ func _build_profile() -> void:
 	var profile := Label.new()
 	profile.text = "✦  ADVENTURER PROFILE"
 	profile.add_theme_font_size_override("font_size", 18)
-	profile.add_theme_color_override("font_color", Color("#a8dcff"))
+	profile.add_theme_color_override("font_color", LobbyPalette.GOLD)
 	col.add_child(profile)
 	name_input = LineEdit.new()
 	name_input.placeholder_text = "Character name"
@@ -156,6 +130,66 @@ func _build_profile() -> void:
 	outfit_select.item_selected.connect(_on_outfit_selected)
 	col.add_child(outfit_select)
 
+func _build_hero_switcher() -> void:
+	var row := HBoxContainer.new()
+	row.anchor_left = 0.5
+	row.anchor_right = 0.5
+	row.anchor_top = 1.0
+	row.anchor_bottom = 1.0
+	row.offset_left = -230
+	row.offset_right = 230
+	row.offset_top = -176
+	row.offset_bottom = -72
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 12)
+	add_child(row)
+	var prev := Button.new()
+	prev.text = "‹"
+	prev.theme_type_variation = "OrbButton"
+	prev.custom_minimum_size = Vector2(64, 64)
+	prev.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	prev.add_theme_font_size_override("font_size", 34)
+	prev.pressed.connect(_step_hero.bind(-1))
+	row.add_child(prev)
+	var names := VBoxContainer.new()
+	names.custom_minimum_size = Vector2(300, 0)
+	names.alignment = BoxContainer.ALIGNMENT_CENTER
+	names.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(names)
+	hero_name_label = Label.new()
+	hero_name_label.add_theme_font_size_override("font_size", 25)
+	hero_name_label.add_theme_color_override("font_color", LobbyPalette.GOLD)
+	hero_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	names.add_child(hero_name_label)
+	hero_sub_label = Label.new()
+	hero_sub_label.add_theme_font_size_override("font_size", 16)
+	hero_sub_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	names.add_child(hero_sub_label)
+	hero_dots_label = Label.new()
+	hero_dots_label.add_theme_font_size_override("font_size", 13)
+	hero_dots_label.add_theme_color_override("font_color", LobbyPalette.CRYSTAL)
+	hero_dots_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	names.add_child(hero_dots_label)
+	var next := Button.new()
+	next.text = "›"
+	next.theme_type_variation = "OrbButton"
+	next.custom_minimum_size = Vector2(64, 64)
+	next.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	next.add_theme_font_size_override("font_size", 34)
+	next.pressed.connect(_step_hero.bind(1))
+	row.add_child(next)
+
+func _step_hero(direction: int) -> void:
+	hero_index = LobbyHeroes.wrap_index(hero_index + direction)
+	SettingsStore.set_value("character", "hero", str(LobbyHeroes.entry(hero_index)["id"]))
+	_refresh_preview()
+
+func _on_stage_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		_dragging = (event as InputEventMouseButton).pressed
+	elif event is InputEventMouseMotion and _dragging and lobby_ambience != null:
+		lobby_ambience.turn((event as InputEventMouseMotion).relative.x * 0.012)
+
 func _build_side_actions() -> void:
 	var panel := _panel(Vector2(22, 244), Vector2(280, 0), Vector2(0, 0))
 	var col := VBoxContainer.new()
@@ -165,7 +199,7 @@ func _build_side_actions() -> void:
 	var modes := Label.new()
 	modes.text = "PLAY MODES"
 	modes.add_theme_font_size_override("font_size", 16)
-	modes.add_theme_color_override("font_color", Color("#a8dcff"))
+	modes.add_theme_color_override("font_color", LobbyPalette.GOLD)
 	col.add_child(modes)
 	# 1) Solo offline — whole world for one player
 	_add_action(col, "1  Solo Offline", func(): new_game_requested.emit(_player_name()))
@@ -198,6 +232,7 @@ func _build_footer() -> void:
 func _build_start_button() -> void:
 	var start := Button.new()
 	start.text = "▶   SOLO — NEW WORLD"
+	start.theme_type_variation = "PrimaryButton"
 	start.custom_minimum_size = Vector2(280, 74)
 	start.add_theme_font_size_override("font_size", 23)
 	start.anchor_left = 1.0
@@ -228,16 +263,6 @@ func _panel(pos: Vector2, min_size: Vector2, _unused: Vector2) -> PanelContainer
 	var panel := PanelContainer.new()
 	panel.position = pos
 	panel.custom_minimum_size = min_size
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.025, 0.07, 0.16, 0.82)
-	style.border_color = Color(0.25, 0.67, 0.95, 0.8)
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(14)
-	style.content_margin_left = 12
-	style.content_margin_right = 12
-	style.content_margin_top = 10
-	style.content_margin_bottom = 10
-	panel.add_theme_stylebox_override("panel", style)
 	add_child(panel)
 	return panel
 
@@ -249,13 +274,28 @@ func _add_action(parent: VBoxContainer, label: String, callback: Callable) -> vo
 	parent.add_child(button)
 
 func _refresh_preview() -> void:
-	if preview_viewport == null: return
-	if preview_character != null and is_instance_valid(preview_character): preview_character.queue_free()
-	var gender := "female" if gender_select != null and gender_select.selected == 1 else str(SettingsStore.get_value("character", "gender", "male"))
-	var outfit: String = OUTFITS[outfit_select.selected] if outfit_select != null and outfit_select.selected >= 0 else str(SettingsStore.get_value("character", "outfit", "starter"))
-	preview_character = CharacterBuilder.build(gender, outfit, {})
-	preview_character.position = Vector3(0, 0, 0)
-	preview_viewport.add_child(preview_character)
+	if preview_viewport == null or lobby_ambience == null: return
+	var entry := LobbyHeroes.entry(hero_index)
+	var custom := LobbyHeroes.is_custom(hero_index)
+	if hero_name_label != null:
+		hero_name_label.text = str(entry["name"])
+		hero_sub_label.text = str(entry["fa"])
+		hero_dots_label.text = LobbyHeroes.dots(hero_index)
+	if gender_select != null: gender_select.disabled = not custom
+	if outfit_select != null: outfit_select.disabled = not custom
+	var node: Node3D = null
+	if not custom:
+		node = LobbyHeroes.build_model(str(entry["path"]))
+	if node == null:
+		var gender := "female" if gender_select != null and gender_select.selected == 1 else str(SettingsStore.get_value("character", "gender", "male"))
+		var outfit: String = OUTFITS[outfit_select.selected] if outfit_select != null and outfit_select.selected >= 0 else str(SettingsStore.get_value("character", "outfit", "starter"))
+		var built := CharacterBuilder.build(gender, outfit, {})
+		var holder := Node3D.new()
+		built.rotation.y = PI      # CharacterBuilder fronts -Z; the lobby camera looks from +Z
+		holder.add_child(built)
+		node = holder
+	preview_character = node
+	lobby_ambience.show_hero(node)
 
 func _on_gender_selected(index: int) -> void:
 	SettingsStore.set_value("character", "gender", "female" if index == 1 else "male")

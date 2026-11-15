@@ -3,16 +3,16 @@
 | Phase | Name | DONE | PARTIAL | EMPTY | Total |
 |---|---|---|---|---|---|
 | 0 | Foundation (done) | 21 | 0 | 0 | 21 |
-| 1 | Playable offline vertical slice (placeholder art) | 38 | 0 | 0 | 38 |
+| 1 | Playable offline vertical slice (placeholder art) | 37 | 0 | 0 | 37 |
 | 2 | Survival depth and content | 17 | 0 | 0 | 17 |
 | 3 | World, exploration and vehicles | 5 | 0 | 0 | 5 |
 | 4 | Local Wi-Fi / hotspot multiplayer | 10 | 0 | 0 | 10 |
 | 5 | Online dedicated server | 8 | 0 | 0 | 8 |
 | 6 | Art, audio and polish | 22 | 1 | 0 | 23 |
-| 7 | ? | 18 | 2 | 0 | 20 |
+| 7 | ? | 17 | 2 | 0 | 19 |
 | 8 | ? | 4 | 0 | 0 | 4 |
-| 9 | ? | 8 | 0 | 0 | 8 |
-| all | | 151 | 3 | 0 | 154 |
+| 9 | ? | 13 | 0 | 0 | 13 |
+| all | | 154 | 3 | 0 | 157 |
 
 Weighted completion: 99.0%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 
