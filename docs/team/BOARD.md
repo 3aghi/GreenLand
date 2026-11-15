@@ -62,6 +62,7 @@
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
 
 ## Quill — کیفیت بصری runtime / انیمیشن / پرفورمنس
+- DONE (Quill, 2026-11-15) بازخورد مبارزهٔ موجودات: ضربه اکنون one-shot «hurt» موجود در AnimationDriver را اجرا می‌کند؛ مرگ به‌جای ناپدید شدن فوری، ژست «death» را ۰٫۷۵ ثانیه نمایش می‌دهد و سپس view را مخفی می‌کند. منطق HP/loot/alive همچنان authoritative و بدون تغییر است. فایل‌ها: `src/client/creature_view.gd`, `src/client/world_view.gd`, `tests/cases/test_creature_motion_animation.gd`. commitها: `253b77f`, `a445059`, `d0fa38a`.
 - DONE (Quill, 2026-11-15) کنترل لمسی هنگام باز بودن modal/chat ایمن شد: باز شدن پنل حرکت joystick را صفر و touch claim را آزاد می‌کند؛ دکمهٔ نگه‌داشته‌شده دیگر held action تکراری نمی‌فرستد (`src/client/player_controller.gd`, `src/ui/virtual_joystick.gd`, `src/ui/round_button.gd`; `tests/cases/test_mobile_controls.gd`; commits `6bf374b`, `5a61f3d`, `469e65b`, `b7d9fb9`).
 - DONE (Quill, 2026-11-15) انیمیشن CreatureView اکنون gait را از جابه‌جایی افقی واقعی می‌گیرد، با سرعت پایین `walk` و با سرعت بالا `run`/clip معادل را انتخاب می‌کند، هنگام توقف phase را جلو نمی‌برد و one-shot را قطع نمی‌کند (`src/client/creature_view.gd`, `tests/cases/test_creature_motion_animation.gd`; commits `35c0103`, `253e831`).
 - DONE (Quill, 2026-11-15) تست یکپارچه‌سازی برای تمام GLBهای نصب‌شده در `assets/models` اضافه شد: resolve شدن override، instantiate شدن صحنه، وجود MeshInstance3D و قرارداد `body/parts`؛ بدون دست‌کاری فایل‌های مالک Lyra. VERIFY در صف CI ثبت شده است (commit `3a0a015`).
@@ -111,3 +112,5 @@
 - 2026-11-14 Quill: camera boom now samples the terrain-height callable at bounded intervals (max 32) and retracts quickly / extends smoothly before intersecting a ridge. This is terrain-aware obstruction handling, not wall/ceiling collision; current streamed world has no physics collision shapes. Tests added for flat ground and ridge retraction; CI verification pending.
 
 - 2026-11-14 Quill: item preview mesh cache completed; run `43629060396` passed static checks, import and `477 passed / 0 failed`; Android debug APK export, verification and artifact upload succeeded. No local Godot or physical-device FPS measurement was performed.
+
+- VERIFY (Quill, 2026-11-15): `d0fa38a` — اجرای import و کل suite؛ تمرکز بر `test_creature_motion_animation.gd`: hurt one-shot، death pose تا ۰٫۷۵ ثانیه، مخفی‌شدن پس از پایان؛ یک render از ضربه/مرگ creature اگر امکان دارد. در این نشست Godot محلی در دسترس نیست.
