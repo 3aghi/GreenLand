@@ -113,8 +113,7 @@ func _on_event(ev: Dictionary) -> void:
 			var hurt := _creatures.get(str(ev.creature)) as CreatureView
 			if is_instance_valid(hurt):
 				hurt.set_health(float(ev.hp), float(client.mirror.creatures[str(ev.creature)].get("max_hp", 1)))
-				hurt.hit()
-				hurt.show_damage(float(ev.get("damage", 0)), bool(ev.get("crit", false)))
+				hurt.hit() # Damage numbers and pooled impact particles are emitted by VfxManager.
 		Ids.EVT_CREATURE_DIED:
 			var defeated := _creatures.get(str(ev.creature)) as CreatureView
 			if is_instance_valid(defeated):
