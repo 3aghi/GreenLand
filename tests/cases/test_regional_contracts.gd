@@ -119,6 +119,12 @@ func run(t: TestCtx) -> void:
 	t.check(rotated_ids != first_offer_ids, "regional offers rotate after four in-game hours")
 	player["pos"] = board_position
 	player["inv"]["coin"] = 100
+	sim.add_player("novice", "Novice")
+	var novice: Dictionary = sim.world.players["novice"]
+	novice["pos"] = board_position
+	novice["inv"]["coin"] = 100
+	var locked_travel := sim.submit("novice", {"type": Ids.CMD_MAP_TRAVEL, "map_id": 13})
+	t.check(not bool(locked_travel.get("ok", false)), "recommended level blocks premature access to the advanced land")
 	var travelled := sim.submit("contractor", {"type": Ids.CMD_MAP_TRAVEL, "map_id": 13})
 	t.check(bool(travelled.get("ok", false)), "player can travel to the new sunken-reach map")
 	t.eq(int(player.get("map_id", 0)), 13, "new map id is stored on the player")
