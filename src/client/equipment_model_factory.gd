@@ -300,7 +300,7 @@ static func _scale_pattern(root: Node3D, color: Color, slot: String) -> void:
 				_ell(root, Vector3(0.045, 0.035, 0.018), color, Vector3(side * (0.12 - float(row) * 0.018), 0.28 + float(row) * 0.075, -0.157), Vector3(0, 0, side * 0.25), 0.1, 0.0, "DragonScale")
 	elif slot == "head":
 		for side in [-1.0, 1.0]:
-			_cylinder(root, 0.0, 0.025, 0.12, color, Vector3(side * 0.12, 0.28, -0.02), Vector3(0, 0, side * -0.4), 7, 0.0, "ScaleHorn")
+			_cyl(root, 0.0, 0.025, 0.12, color, Vector3(side * 0.12, 0.28, -0.02), Vector3(0, 0, side * -0.4), 0.6, 0.0, "ScaleHorn")
 	elif slot == "shield":
 		for i in 5:
 			_ell(root, Vector3(0.045, 0.045, 0.012), color, Vector3((float(i) - 2.0) * 0.075, -0.23 + absf(float(i) - 2.0) * 0.045, -0.245), Vector3.ZERO, 0.0, 0.0, "ScalePlate")
@@ -311,7 +311,7 @@ static func _lightning_etch(root: Node3D, color: Color, slot: String, energy: fl
 			_box(root, Vector3(0.025, 0.16, 0.014), color, Vector3(side * 0.09, 0.42, -0.18), Vector3(0, 0, side * 0.28), 0.0, energy, "LightningEtch")
 			_box(root, Vector3(0.02, 0.12, 0.014), color.lightened(0.15), Vector3(side * 0.14, 0.35, -0.18), Vector3(0, 0, -side * 0.3), 0.0, energy, "LightningFork")
 	elif slot == "head":
-		_cylinder(root, 0.0, 0.025, 0.16, color, Vector3(0, 0.34, -0.04), Vector3(0, 0, PI), 6, energy, "StormCrest")
+		_cylinder(root, 0.0, 0.025, 0.16, color, Vector3(0, 0.34, -0.04), Vector3(0, 0, PI), 0.6, energy, "StormCrest")
 
 static func _wave_etch(root: Node3D, color: Color, slot: String, energy: float) -> void:
 	var z := -0.18 if slot in ["chest", "shield", "accessory"] else -0.12
@@ -324,17 +324,17 @@ static func _wave_etch(root: Node3D, color: Color, slot: String, energy: float) 
 static func _ice_crystals(root: Node3D, color: Color, slot: String, energy: float) -> void:
 	if slot in ["head", "chest", "shield"]:
 		for side in [-1.0, 1.0]:
-			_cylinder(root, 0.0, 0.028, 0.18, color, Vector3(side * 0.16, 0.48, -0.1), Vector3(0, 0, side * -0.35), 6, energy, "IceShard")
+			_cylinder(root, 0.0, 0.028, 0.18, color, Vector3(side * 0.16, 0.48, -0.1), Vector3(0, 0, side * -0.35), 0.6, energy, "IceShard")
 			_ell(root, Vector3(0.035, 0.035, 0.035), color.lightened(0.3), Vector3(side * 0.13, 0.4, -0.17), Vector3.ZERO, energy, "FrostSocket")
 
 static func _spike_row(root: Node3D, color: Color, slot: String) -> void:
 	if slot == "chest":
 		for side in [-1.0, 1.0]:
 			for i in 2:
-				_cylinder(root, 0.0, 0.035, 0.16, color, Vector3(side * (0.22 + float(i) * 0.04), 0.58, -0.02), Vector3(0, 0, side * -0.5), 7, 0.0, "TitanShoulderSpike")
+				_cylinder(root, 0.0, 0.035, 0.16, color, Vector3(side * (0.22 + float(i) * 0.04), 0.58, -0.02), Vector3(0, 0, side * -0.5), 0.6, 0.0, "TitanShoulderSpike")
 	elif slot == "shield":
 		for i in 3:
-			_cylinder(root, 0.0, 0.025, 0.12, color, Vector3((float(i) - 1.0) * 0.14, 0.15, -0.22), Vector3(0, 0, 0), 6, 0.0, "ShieldSpike")
+			_cylinder(root, 0.0, 0.025, 0.12, color, Vector3((float(i) - 1.0) * 0.14, 0.15, -0.22), Vector3(0, 0, 0), 0.6, 0.0, "ShieldSpike")
 
 static func _crown_jewels(root: Node3D, color: Color, slot: String) -> void:
 	if slot == "head":
