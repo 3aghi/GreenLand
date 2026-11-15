@@ -21,6 +21,9 @@ var _immediate: ImmediateMesh
 var _material: StandardMaterial3D
 var _action := ""
 var _swing_count := 0
+var _spark_pool: Array[Dictionary] = []
+var _spark_cursor := 0
+var _spark_events := 0
 
 func setup(p_actor: Node3D) -> void:
 	actor = p_actor
@@ -41,6 +44,7 @@ func setup(p_actor: Node3D) -> void:
 	_mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_mesh_instance.visible = false
 	add_child(_mesh_instance)
+	_build_spark_pool()
 
 func set_weapon(value: Node3D) -> void:
 	weapon = value
@@ -66,12 +70,96 @@ func start(action: String, style: String = "melee") -> void:
 		"bow": _color = Color("#9CE7FF")
 		"spear": _color = Color("#F5E2B0")
 		"dual": _color = Color("#FFB4D5")
+		"fire": _color = Color("#FF9A55")
+		"ice": _color = Color("#A8E9FF")
+		"poison": _color = Color("#9FE58A")
+		"lightning": _color = Color("#E5D9FF")
 		_: _color = Color("#D8F2FF")
 	if action == "cast": _color = Color("#B9A1FF")
 
 func stop() -> void:
 	active = false
 	_life = minf(_life, _duration * 0.58)
+
+func _build_spark_pool() -> void:
+	for i in 14:
+		var spark := MeshInstance3D.new()
+		spark.name = "WeaponImpactSpark_%02d" % i
+		var sphere := SphereMesh.new()
+		sphere.radius = 0.025
+		sphere.height = 0.05
+		sphere.radial_segments = 6
+		sphere.rings = 3
+		spark.mesh = sphere
+		spark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		spark.visible = false
+		add_child(spark)
+		_spark_pool.append({"node": spark, "velocity": Vector3.ZERO, "life": 0.0, "max_life": 0.28})
+
+func trigger_spark(world_position: Vector3, tint: Color = Color("#FFE09A"), strength: float = 1.0) -> void:
+	var local_position := to_local(world_position)
+	var count := 6 if quality == "low" else (9 if quality == "medium" else 14)
+	for i in count:
+		var index := (_spark_cursor + i) % _spark_pool.size()
+		var entry: Dictionary = _spark_pool[index]
+		var node := entry["node"] as MeshInstance3D
+		var angle := float(i) * TAU / float(count) + float(_spark_events % 7) * 0.31
+		var velocity := Vector3(cos(angle), absf(sin(angle)) * 0.8 + 0.15, sin(angle * 1.37)) * (1.2 * strength)
+		node.position = local_position
+		var material := StandardMaterial3D.new()
+		material.albedo_color = tint
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.emission_enabled = true
+		material.emission = tint
+		material.emission_energy_multiplier = 1.8
+		node.material_override = material
+		node.scale = Vector3.ONE * (0.75 + strength * 0.3)
+		node.visible = true
+		entry["velocity"] = velocity
+		entry["life"] = 0.28
+		entry["max_life"] = 0.28
+		_spark_pool[index] = entry
+	_spark_cursor = (_spark_cursor + count) % _spark_pool.size()
+	_spark_events += 1
+
+func trigger_impact(strength: float = 1.0) -> void:
+	var tint := _color
+	if _action == "cast": tint = Color("#B9A1FF")
+	trigger_spark(_weapon_tip_global(), tint, strength)
+
+func trigger_parry(world_position: Vector3, strength: float = 1.2) -> void:
+	trigger_spark(world_position, Color("#8FE8FF"), strength)
+
+func trigger_critical(world_position: Vector3, strength: float = 1.35) -> void:
+	trigger_spark(world_position, Color("#FFD36A"), strength)
+
+func trigger_elemental(world_position: Vector3, element: String, strength: float = 1.0) -> void:
+	var tint := Color("#FF9A55")
+	match element:
+		"ice": tint = Color("#A8E9FF")
+		"poison": tint = Color("#9FE58A")
+		"lightning": tint = Color("#E5D9FF")
+		"arcane": tint = Color("#B9A1FF")
+	trigger_spark(world_position, tint, strength)
+
+func _update_sparks(delta: float) -> void:
+	for i in _spark_pool.size():
+		var entry: Dictionary = _spark_pool[i]
+		var node := entry["node"] as MeshInstance3D
+		var life := float(entry["life"])
+		if life <= 0.0:
+			if node.visible: node.visible = false
+			continue
+		life = maxf(0.0, life - delta)
+		var velocity: Vector3 = entry["velocity"]
+		velocity.y -= delta * 3.4
+		node.position += velocity * delta
+		var ratio := life / float(entry["max_life"])
+		node.scale = Vector3.ONE * maxf(0.05, ratio)
+		node.visible = life > 0.0
+		entry["life"] = life
+		entry["velocity"] = velocity
+		_spark_pool[i] = entry
 
 func clear() -> void:
 	active = false
