@@ -181,6 +181,7 @@ func _weapon_tip_global() -> Vector3:
 	return global_position
 
 func _process(delta: float) -> void:
+	_update_sparks(delta)
 	if _life <= 0.0:
 		if _mesh_instance != null: _mesh_instance.visible = false
 		return
@@ -234,7 +235,10 @@ func _build_ribbon() -> void:
 	_mesh_instance.visible = _life > 0.0
 
 func diagnostics() -> Dictionary:
-	return {"active": active, "life": _life, "points": _history.size(), "action": _action, "quality": quality, "swings": _swing_count}
+	var active_sparks := 0
+	for entry in _spark_pool:
+		if float(entry["life"]) > 0.0: active_sparks += 1
+	return {"active": active, "life": _life, "points": _history.size(), "action": _action, "quality": quality, "swings": _swing_count, "active_sparks": active_sparks, "spark_events": _spark_events}
 
 func _exit_tree() -> void:
 	clear()
