@@ -311,7 +311,7 @@ static func _lightning_etch(root: Node3D, color: Color, slot: String, energy: fl
 			_box(root, Vector3(0.025, 0.16, 0.014), color, Vector3(side * 0.09, 0.42, -0.18), Vector3(0, 0, side * 0.28), 0.0, energy, "LightningEtch")
 			_box(root, Vector3(0.02, 0.12, 0.014), color.lightened(0.15), Vector3(side * 0.14, 0.35, -0.18), Vector3(0, 0, -side * 0.3), 0.0, energy, "LightningFork")
 	elif slot == "head":
-		_cylinder(root, 0.0, 0.025, 0.16, color, Vector3(0, 0.34, -0.04), Vector3(0, 0, PI), 0.6, energy, "StormCrest")
+		_cyl(root, 0.0, 0.025, 0.16, color, Vector3(0, 0.34, -0.04), Vector3(0, 0, PI), 0.6, energy, "StormCrest")
 
 static func _wave_etch(root: Node3D, color: Color, slot: String, energy: float) -> void:
 	var z := -0.18 if slot in ["chest", "shield", "accessory"] else -0.12
