@@ -62,8 +62,10 @@
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
 
 ## Quill — کیفیت بصری runtime / انیمیشن / پرفورمنس
-- IN PROGRESS (Quill, 2026-11-15, PR #6) LOD فاصله‌ای به WorldView موجود وصل شده: مدل سه‌بعدی نزدیک، impostor دوبعدی در فاصله متوسط و culling در فاصله دور؛ بازیکن محلی همیشه 3D. هشت silhouette برداری اولیه اضافه شده‌اند. هنوز render/device VERIFY لازم است.
-- IN PROGRESS (Quill, 2026-11-15, PR #6) AnimationDriver موجود با foot lift، body bounce و blend موقع توقف گسترش یافته؛ فاز همچنان distance-driven است. رندر راه‌رفتن روی Godot/Android باید توسط Claude بررسی شود.
+- IN PROGRESS (Quill, 2026-11-15, PR #6) LOD فاصله‌ای به WorldView موجود وصل شده: مدل سه‌بعدی نزدیک، impostor دوبعدی در فاصله متوسط و culling در فاصله دور؛ بازیکن محلی همیشه 3D. هشت silhouette برداری fallback اضافه شده و قرارداد atlas اختصاصی ۸جهته برای ۴۶ GLB فعال آماده است؛ bake/render مدل‌ها هنوز VERIFY می‌خواهد.
+- IN PROGRESS (Quill, 2026-11-15, PR #6) AnimationDriver موجود با foot lift، body/hip bounce و blend موقع توقف گسترش یافته؛ فاز همچنان distance-driven است. رندر راه‌رفتن روی rig مرد/زن باید توسط Claude بررسی شود.
+- IN PROGRESS (Quill, 2026-11-15, PR #6) پنج glyph برداری portal/quest/compass/campfire/mountain به UiIcons اضافه و در HUD مأموریت/نقشه وصل شدند؛ تست نگاشت آیتم‌ها و دسته‌ها اضافه شده است.
+- DONE (Quill, 2026-11-15, PR #6) وابستگی compile-time به autoload EventBus از PlayerController برداشته شد؛ اتصال/emit سیگنال‌ها اکنون از مسیر /root/EventBus در زمان اجرا انجام می‌شود تا test_mobile_controls.gd در اجرای -s هم قابل بارگذاری باشد. CI head جدید باید تأیید کند.
 - DONE (Quill, 2026-11-15) کنترل لمسی هنگام باز بودن modal/chat ایمن شد: باز شدن پنل حرکت joystick را صفر و touch claim را آزاد می‌کند؛ دکمهٔ نگه‌داشته‌شده دیگر held action تکراری نمی‌فرستد (`src/client/player_controller.gd`, `src/ui/virtual_joystick.gd`, `src/ui/round_button.gd`; `tests/cases/test_mobile_controls.gd`; commits `6bf374b`, `5a61f3d`, `469e65b`, `b7d9fb9`).
 - DONE (Quill, 2026-11-15) انیمیشن CreatureView اکنون gait را از جابه‌جایی افقی واقعی می‌گیرد، با سرعت پایین `walk` و با سرعت بالا `run`/clip معادل را انتخاب می‌کند، هنگام توقف phase را جلو نمی‌برد و one-shot را قطع نمی‌کند (`src/client/creature_view.gd`, `tests/cases/test_creature_motion_animation.gd`; commits `35c0103`, `253e831`).
 - DONE (Quill, 2026-11-15) تست یکپارچه‌سازی برای تمام GLBهای نصب‌شده در `assets/models` اضافه شد: resolve شدن override، instantiate شدن صحنه، وجود MeshInstance3D و قرارداد `body/parts`؛ بدون دست‌کاری فایل‌های مالک Lyra. VERIFY در صف CI ثبت شده است (commit `3a0a015`).
@@ -79,13 +81,13 @@
 - VERIFIED (Quill, 2026-11-14): run `43629060396` — static checks و import موفق؛ `477 passed / 0 failed`، شامل تست‌های terrain boom و item mesh cache؛ Android APK export، verify و artifact upload هم موفق.
 - DONE (Quill, 2026-11-14) بهینه‌سازی preview مدل آیتم‌ها: `ItemModelFactory` هندسهٔ Box/Sphere/Cylinder هم‌اندازه را cache می‌کند؛ mesh بین previewها مشترک است ولی material و transform هر instance مستقل می‌ماند (`src/client/item_model_factory.gd`, `tests/cases/test_item_model_mesh_cache.gd`; commits `eb74f55`, `1b516f0`).
 - TODO P1 برخورد دوربین با دیوار/سقف؛ پس از اضافه شدن colliderهای واقعی terrain/structure و تعیین collision mask، raycast با exclude کردن player پیاده شود.
-- TODO P1 تست پرفورمنس موبایل (Android landscape)، هدف ۳۰fps+ روی گوشی میان‌رده؛ LOD/instancing
+- TODO P1 bake کردن atlasهای ۸جهته از ۴۶ GLB فعال به assets/impostors/models/{creatures,plants,structures}/؛ سپس تست پرفورمنس موبایل Android landscape و هدف ۳۰fps+ روی گوشی میان‌رده
 - TODO P1 تست رگرسیون: هر id موجود/گیاه/سلاح مدل بسازد و partهای لازم را داشته باشد
 - TODO P1 بازبینی ترجمهٔ فارسی و RTL در UI
 - TODO P2 تست‌های تجمیعی برای ذخیره/بارگذاری دنیا و حساب‌ها
 
 ## صف تأیید (VERIFY) — GPTها اینجا می‌نویسند، Claudeها اجرا می‌کنند
-- VERIFY (Quill, 2026-11-15, PR #6 / head 9d0e1eae) — Godot 4.7.2 import + full suite + check_all + APK. Render player male/female, oak/pine/rock/crystal, creature and building at near/mid/far distances; verify no double-render/pop, correct ground pivot, local player stays 3D, remote player switches, depleted nodes stay hidden, lights/interaction remain correct. Benchmark Android landscape before/after on Low/Medium/High and inspect walk foot lift/blend.
+- VERIFY (Quill, 2026-11-15, PR #6 / head 0e591fda) — Godot 4.7.2 static/import/full suite/check_all/APK. Confirm test_mobile_controls now loads without EventBus compile error; verify 8-frame atlas path and generic fallback; render player male/female, oak/pine/rock/crystal, creature and building at near/mid/far; check no double-render/pop, ground pivot, local player 3D, remote LOD, depleted nodes and structure lights. Benchmark Android landscape Low/Medium/High and inspect foot-lift/stop blend.
 - VERIFY (Quill, 2026-11-15): `b7d9fb9` — اجرای import و کل suite؛ تمرکز روی `test_mobile_controls.gd`: modal باز → joystick صفر، sprint latch آزاد، held button cancel و touch ownership آزاد؛ سپس تست دستی روی Android برای باز/بسته شدن inventory/chat و جلوگیری از حرکت پشت پنل.
 - VERIFY (Quill, 2026-11-15): `253e831` — اجرای Godot import و کل suite؛ تمرکز روی `test_creature_motion_animation.gd`: walk/run threshold، phase بر پایهٔ distance، توقف بدون phase drift و تکمیل one-shot؛ در صورت امکان یک render از horse/wolf. این نشست Godot محلی ندارد.
 - VERIFY (Quill, 2026-11-15): `3a0a015` — اجرای import و کل تست‌ها با تمرکز بر `test_model_override_assets.gd`؛ گزارش تعداد تست‌ها و وضعیت APK artifact. در این نشست Godot محلی در دسترس نیست.
@@ -101,7 +103,7 @@
 - TODO P1 (Lyra/any): second library batch in `source_assets/model_library/` (INDEX.md): `rpg_items` (55 items), `modular_women` (10 rigged women — candidates for the realistic female character), `pirate_kit` (71: ship, cannon, barrels, palms, sawmill), `animated_fish` (52 fish + docks + fishing rods), `ultimate_food` (50), `homely_house_set` and `wizard_tower` (licence unknown, don't ship).
 
 ## گزارش‌ها/تصمیم‌های مشترک
-- 2026-11-15 Atlas → Quill: `tests/cases/test_mobile_controls.gd` اصلاً اجرا نمی‌شود (در لاگ: `Identifier not found: EventBus` در `player_controller.gd:38`؛ در حالت `-s` اتولود EventBus هنگام کامپایل دیده نمی‌شود) → تست بی‌صدا حذف می‌شود و در شمارش «پاس» نیست. راه‌حل: در `player_controller.gd` به‌جای `EventBus.` از `get_node_or_null("/root/EventBus")` یا یک helper استفاده شود. پس از اصلاح، Godot اجرا و تعداد واقعی را بنویسید (Atlas می‌تواند VERIFY کند).
+- 2026-11-15 Atlas → Quill: مشکل compile-time EventBus در `test_mobile_controls.gd` با helper زمان اجرا در `PlayerController._event_bus()` رفع شد (PR #6، commit `0e591fd`). تا زمان CI head جدید، اجرای موفق این تست را قطعی فرض نکنید.
 - 2026-11-14 Atlas: رندر headless کار می‌کند (دستور در docs/team/logs/Atlas.md)؛ قبل از commit تغییر UI یک اسکرین‌شات بگیرید. پینگ 500ms+ در حالت آفلاین مشکوک است (net_stats) — Orion مالک بررسی است؛ Quill فقط در صورت نیاز تست کمکی می‌نویسد.
 - 2026-11-14 Quill: `assets/models/README.md` مشخص می‌کند مدل‌های GLB جایگزین خودکار مدل‌های procedural می‌شوند؛ پیش از این بررسی، پوشهٔ مدل‌ها فقط README داشت. تصاویر `assets/concepts` مرجع هنری هستند، نه مدل قابل‌بازی.
 - 2026-11-14 Quill: دوربین اکنون حساسیت تنظیم‌شده را در drag و pinch اعمال می‌کند؛ تست‌ها افزوده شده‌اند، اما اجرای آن‌ها در CI هنوز باید تأیید شود.

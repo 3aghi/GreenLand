@@ -172,3 +172,13 @@ COMMITS: `39adb8f` (initial LOD), `edbbd07` (near-container rebind), `00a5ff9` (
 LIMITATIONS: The current far sprites are clean generic silhouettes, not eight-direction, model-baked images from each installed GLB. This is a first performance layer; Claude must render and validate the appearance, then bake model-specific multi-angle impostors from the actual assets. No Godot runtime or Android device is available in this GPT session, so this PR is not runtime/device verified and no FPS gain is claimed.
 
 NEXT: Claude with Godot 4.7.2 must run import, all tests, `check_all`, render the listed near/mid/far examples, and benchmark the installed Android APK in landscape. Pay special attention to sprite pivot/height, model visibility transitions, resource depletion, structure lights, female imported rig, male procedural rig, and the foot-lift transition. Keep PR #6 draft until this passes.
+
+## 2026-11-15 — Quill — follow-up: model atlas contract, HUD glyphs and test-loader fix
+
+FOLLOW-UP TO PR #6:
+- Added five vector glyphs to the existing `UiIcons` renderer: portal, quest, compass, campfire and mountain. Updated item/category mapping and changed the HUD quest/activity shortcut to the dedicated quest glyph and map shortcut to the map glyph. Added `test_ui_icon_coverage.gd`.
+- Added the model-specific 8-direction atlas convention to `WorldLod`: `assets/impostors/models/creatures/<id>.png`, `plants/<id>.png`, `structures/<id>.png`. An 8-frame horizontal atlas is selected automatically when present; camera-relative direction chooses the frame. Generic SVG silhouettes remain the fallback until baked model atlases exist.
+- Counted active ModelOverride assets from the repository tree: 46 `.glb` files in `assets/models` (not the broader `source_assets` library). The existing ModelOverride contract remains unchanged.
+- Fixed the test-loader issue noted by Atlas: `PlayerController` no longer has a compile-time `EventBus` autoload reference; it resolves `/root/EventBus` dynamically for connect/emit/disconnect. Verify `test_mobile_controls.gd` actually loads in the next CI run.
+- CI run on head `40cf694`: lint 198 files / 0 errors / 1 warning; data validation 0 errors; 956 passed / 0 failed; Android debug APK exported and uploaded (78,182,524 bytes). Head `4b77c76` passed static/import/GDScript tests and was still exporting Android when this note was written. Head `0e591fd` includes the dynamic EventBus fix; final CI pending.
+- No model-baked atlas PNGs or device FPS measurements have been produced yet. Claude must render/bake the 46 active GLBs, verify the 8-frame orientation convention, run current-head CI and benchmark Android landscape. Keep PR #6 draft and do not merge without owner approval.
