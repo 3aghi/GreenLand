@@ -38,4 +38,8 @@ func run(t: TestCtx) -> void:
 	t.eq(front_frame, 0, "baked frame zero faces the model front")
 	t.eq(rear_frame, 4, "opposite direction selects the rear frame")
 	t.eq(WorldLod.direction_frame(root, Vector3.ZERO, 8), 0, "zero camera offset safely keeps the front frame")
+	t.eq(WorldLod._specific_texture_path("creature", "grey_wolf"), "res://assets/impostors/models/creatures/grey_wolf.png", "creature atlases follow ModelOverride folder names")
+	t.eq(WorldLod._specific_texture_path("node", "oak_tree"), "res://assets/impostors/models/plants/oak_tree.png", "plant atlases follow ModelOverride folder names")
+	t.eq(WorldLod._specific_texture_path("structure", "beacon"), "res://assets/impostors/models/structures/beacon.png", "structure atlases follow ModelOverride folder names")
+	t.eq(WorldLod._specific_texture_path("player", "local"), "", "player silhouettes keep the generic fallback until a rigged atlas is baked")
 	root.free()

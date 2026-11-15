@@ -41,6 +41,9 @@ static func attach(root: Node3D, kind: String, type_id: String, height: float = 
 	var sprite := Sprite3D.new()
 	sprite.name = IMPOSTOR_NAME
 	sprite.texture = texture
+	var model_atlas_path := _specific_texture_path(kind, type_id)
+	if not model_atlas_path.is_empty() and ResourceLoader.exists(model_atlas_path):
+		sprite.hframes = 8
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sprite.pixel_size = maxf(height, 0.1) / maxf(float(texture.get_height()), 1.0)
 	sprite.position.y = maxf(height, 0.1) * 0.5
