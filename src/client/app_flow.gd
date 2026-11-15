@@ -480,6 +480,7 @@ func _clear_root() -> void:
 	menu_root = null
 	game_root = null
 	world_view = null
+	lan_code_ui = null
 
 func _exit_tree() -> void:
 	if EventBus.ui_panel_requested.is_connected(_on_panel_requested): EventBus.ui_panel_requested.disconnect(_on_panel_requested)
