@@ -149,11 +149,15 @@ func _draw_map() -> void:
 		for gy in range(start_y, end_y):
 			var wx := _player_pos.x + (float(gx) + 0.5) * 17.0 / zoom
 			var wz := _player_pos.z + (float(gy) + 0.5) * 17.0 / zoom
-			var sample := Vector2(wx, wz)
 			var color := MAP_BG
 			if not TerrainSampler.is_water(_world_seed, wx, wz):
-				var biome := str(TerrainSampler.biome_at(_world_seed, wx, wz)).to_lower()
-				color = BIOME_COLORS.get(biome, Color("#66865B"))
+				var map_def: Dictionary = Game.data.get_def("maps", str(_current_map_id))
+				var regional_biome := str(map_def.get("biome", ""))
+				if Game.data.has_def("biomes", regional_biome):
+					color = Color(str(Game.data.get_def("biomes", regional_biome).get("color", "#66865B")))
+				else:
+					var biome := str(TerrainSampler.biome_at(_world_seed, wx, wz)).to_lower()
+					color = BIOME_COLORS.get(biome, Color("#66865B"))
 			var r := Rect2(center + Vector2(gx, gy) * cell, Vector2(cell + 1, cell + 1))
 			if Rect2(Vector2.ZERO, map_area.size).intersects(r):
 				map_area.draw_rect(r, color)
