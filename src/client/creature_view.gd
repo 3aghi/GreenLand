@@ -30,14 +30,16 @@ func setup(id: String, type_id: String) -> void:
 	creature_type = type_id
 	avatar = PlaceholderFactory.make("creature", type_id)
 	add_child(avatar)
-	animation.bind(PlaceholderFactory.parts_of(avatar))
-	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "creature")
-	_secondary_has_prev = false
 	var def: Dictionary = {}
 	var game_data: Variant = _get_game_data()
 	if game_data != null:
 		def = game_data.get_def("creatures", type_id)
-	_motion_mode = "swim" if bool(def.get("underwater", false)) else ("glide" if bool(def.get("can_fly", false)) else "ground")
+	CreatureAccessoryFactory.apply(avatar, type_id, def)
+	animation.bind(PlaceholderFactory.parts_of(avatar))
+	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "creature")
+	_secondary_has_prev = false
+	var is_flyer := bool(def.get("can_fly", false)) or "hawk" in type_id or "owl" in type_id or "swan" in type_id or "drake" in type_id or "wyrm" in type_id
+	_motion_mode = "swim" if bool(def.get("underwater", false)) else ("glide" if is_flyer else "ground")
 	var profile := "quadruped"
 	if bool(def.get("underwater", false)): profile = "aquatic"
 	elif "hawk" in type_id or "bird" in type_id: profile = "avian"
