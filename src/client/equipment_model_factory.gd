@@ -41,6 +41,7 @@ static func build(item_id: String, definition: Dictionary, slot: String, side: S
 		"waist": _waist(root, item_id, palette)
 		"ring": _ring(root, item_id, palette)
 		"accessory": _accessory(root, item_id, palette)
+	_decorate(root, item_id, palette, resolved)
 	return root
 
 static func _palette(item_id: String, definition: Dictionary) -> Dictionary:
@@ -263,6 +264,84 @@ static func _accessory(root: Node3D, item_id: String, p: Dictionary) -> void:
 		_cyl(root, 0.06, 0.06, 0.025, p["trim"], Vector3(0, 0.27, -0.12), Vector3.ZERO, p["metal"], 0.0, "Brooch")
 		for side in [-1.0, 1.0]:
 			_box(root, Vector3(0.035, 0.16, 0.025), p["primary"], Vector3(side * 0.12, 0.18, 0.1), Vector3(0, 0, side * 0.4), p["metal"], 0.0, "AccessoryRibbon")
+
+## Shared tier motifs keep related armour sets visually coherent without duplicating full models.
+static func _decorate(root: Node3D, item_id: String, p: Dictionary, slot: String) -> void:
+	var id := item_id.to_lower()
+	var trim: Color = p["trim"]
+	var glow: Color = p["glow"]
+	var energy := 0.8 if p["emissive"] else 0.0
+	if "dragon" in id or "drake" in id or "wyrm" in id:
+		_scale_pattern(root, trim, slot)
+	if "storm" in id:
+		_lightning_etch(root, glow, slot, energy)
+	elif "tide" in id or "tidecaller" in id:
+		_wave_etch(root, glow, slot, energy)
+	elif "frost" in id or "glacial" in id:
+		_ice_crystals(root, glow, slot, energy)
+	elif "titan" in id or "legend" in id:
+		_spike_row(root, trim, slot)
+	if p["emissive"]:
+		_rune_mark(root, glow, slot, energy)
+	if "royal" in id or "crown" in id:
+		_crown_jewels(root, trim, slot)
+
+static func _rune_mark(root: Node3D, color: Color, slot: String, energy: float) -> void:
+	var z := -0.19 if slot in ["chest", "shield", "accessory"] else -0.17
+	var y := 0.42 if slot == "chest" else (0.18 if slot == "head" else 0.0)
+	for i in 3:
+		var width := 0.035 if i != 1 else 0.065
+		_box(root, Vector3(width, 0.018, 0.012), color, Vector3(0, y + (float(i) - 1.0) * 0.055, z), Vector3(0, 0, 0.28 if i % 2 == 0 else -0.28), 0.1, energy * 0.5, "RuneEtching")
+
+static func _scale_pattern(root: Node3D, color: Color, slot: String) -> void:
+	if slot == "chest":
+		for row in 3:
+			for side in [-1.0, 1.0]:
+				_ell(root, Vector3(0.045, 0.035, 0.018), color, Vector3(side * (0.12 - float(row) * 0.018), 0.28 + float(row) * 0.075, -0.157), Vector3(0, 0, side * 0.25), 0.1, 0.0, "DragonScale")
+	elif slot == "head":
+		for side in [-1.0, 1.0]:
+			_cylinder(root, 0.0, 0.025, 0.12, color, Vector3(side * 0.12, 0.28, -0.02), Vector3(0, 0, side * -0.4), 7, 0.0, "ScaleHorn")
+	elif slot == "shield":
+		for i in 5:
+			_ell(root, Vector3(0.045, 0.045, 0.012), color, Vector3((float(i) - 2.0) * 0.075, -0.23 + absf(float(i) - 2.0) * 0.045, -0.245), Vector3.ZERO, 0.0, 0.0, "ScalePlate")
+
+static func _lightning_etch(root: Node3D, color: Color, slot: String, energy: float) -> void:
+	if slot in ["chest", "shield"]:
+		for side in [-1.0, 1.0]:
+			_box(root, Vector3(0.025, 0.16, 0.014), color, Vector3(side * 0.09, 0.42, -0.18), Vector3(0, 0, side * 0.28), 0.0, energy, "LightningEtch")
+			_box(root, Vector3(0.02, 0.12, 0.014), color.lightened(0.15), Vector3(side * 0.14, 0.35, -0.18), Vector3(0, 0, -side * 0.3), 0.0, energy, "LightningFork")
+	elif slot == "head":
+		_cylinder(root, 0.0, 0.025, 0.16, color, Vector3(0, 0.34, -0.04), Vector3(0, 0, PI), 6, energy, "StormCrest")
+
+static func _wave_etch(root: Node3D, color: Color, slot: String, energy: float) -> void:
+	var z := -0.18 if slot in ["chest", "shield", "accessory"] else -0.12
+	var y := 0.36 if slot == "chest" else -0.2
+	for row in 2:
+		for i in 4:
+			var x := (float(i) - 1.5) * 0.075
+			_box(root, Vector3(0.035, 0.014, 0.012), color, Vector3(x, y + float(row) * 0.07 + sin(float(i) * 1.1) * 0.025, z), Vector3(0, 0, 0.2 if i % 2 == 0 else -0.2), 0.0, energy, "TideEtch")
+
+static func _ice_crystals(root: Node3D, color: Color, slot: String, energy: float) -> void:
+	if slot in ["head", "chest", "shield"]:
+		for side in [-1.0, 1.0]:
+			_cylinder(root, 0.0, 0.028, 0.18, color, Vector3(side * 0.16, 0.48, -0.1), Vector3(0, 0, side * -0.35), 6, energy, "IceShard")
+			_ell(root, Vector3(0.035, 0.035, 0.035), color.lightened(0.3), Vector3(side * 0.13, 0.4, -0.17), Vector3.ZERO, energy, "FrostSocket")
+
+static func _spike_row(root: Node3D, color: Color, slot: String) -> void:
+	if slot == "chest":
+		for side in [-1.0, 1.0]:
+			for i in 2:
+				_cylinder(root, 0.0, 0.035, 0.16, color, Vector3(side * (0.22 + float(i) * 0.04), 0.58, -0.02), Vector3(0, 0, side * -0.5), 7, 0.0, "TitanShoulderSpike")
+	elif slot == "shield":
+		for i in 3:
+			_cylinder(root, 0.0, 0.025, 0.12, color, Vector3((float(i) - 1.0) * 0.14, 0.15, -0.22), Vector3(0, 0, 0), 6, 0.0, "ShieldSpike")
+
+static func _crown_jewels(root: Node3D, color: Color, slot: String) -> void:
+	if slot == "head":
+		for side in [-1.0, 1.0]:
+			_ell(root, Vector3(0.025, 0.035, 0.025), color, Vector3(side * 0.14, 0.26, -0.14), Vector3.ZERO, 0.25, 0.0, "RoyalGem")
+	elif slot == "chest":
+		_ell(root, Vector3(0.035, 0.045, 0.02), color, Vector3(0, 0.62, -0.16), Vector3.ZERO, 0.2, 0.0, "RoyalEmblem")
 
 ## Cache stats for debug overlays and mobile allocation checks.
 static func cache_status() -> Dictionary:
