@@ -8,6 +8,7 @@ extends Node3D
 var client: GameClient
 var rain: CPUParticles3D
 var _weather := "clear"
+var _quality := "medium"
 
 func _ready() -> void:
 	rain = CPUParticles3D.new()
@@ -33,10 +34,16 @@ func _process(_delta: float) -> void:
 	var player: Dictionary = client.mirror.players.get(client.player_id, {})
 	if not player.is_empty(): global_position = player.get("pos", global_position)
 
+func set_quality(level: String) -> void:
+	_quality = GraphicsQuality.normalise(level)
+	set_weather(_weather)
+
 func set_weather(value: String) -> void:
 	_weather = value
+	var profile := GraphicsQuality.profile_for(_quality)
 	rain.emitting = value == "rain" or value == "storm"
-	rain.amount = 800 if value == "storm" else 500
+	var base_amount := int(profile["rain_amount"])
+	rain.amount = int(round(float(base_amount) * (1.6 if value == "storm" else 1.0)))
 	rain.speed_scale = 1.5 if value == "storm" else 1.0
 
 func _on_event(ev: Dictionary) -> void:
