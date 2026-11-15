@@ -183,6 +183,28 @@ static func required_player_actions() -> Array[String]:
 static func required_creature_actions() -> Array[String]:
 	return ["idle", "walk", "run", "attack", "hurt", "death", "swim", "glide", "tame", "mount"]
 
+static func estimate_memory_bytes(report: Dictionary) -> int:
+	var vertices := int(report.get("vertex_count", 0))
+	var materials := int(report.get("material_count", 0))
+	var bones := int(report.get("bone_count", 0))
+	return vertices * 32 + materials * 4096 + bones * 256
+
+static func risk_level(report: Dictionary, quality: String = "medium") -> String:
+	var budget := performance_budget(report, quality)
+	if not bool(report.get("valid", false)): return "invalid"
+	if not (report.get("warnings", []) as Array).is_empty(): return "review"
+	if not bool(budget["fits"]): return "high_cost"
+	return "normal"
+
+static func mobile_summary(report: Dictionary, quality: String = "medium") -> Dictionary:
+	return {
+		"risk": risk_level(report, quality),
+		"lod": recommended_lod(report),
+		"estimated_bytes": estimate_memory_bytes(report),
+		"budget": performance_budget(report, quality),
+		"advice": quality_recommendations(report, quality),
+	}
+
 static func audit_player(root: Node3D) -> Dictionary:
 	return audit(root, "player")
 
