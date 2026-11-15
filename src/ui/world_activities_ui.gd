@@ -14,6 +14,10 @@ var _fish_select: OptionButton
 var _aquarium_select: OptionButton
 var _tank_fish_select: OptionButton
 var _pet_ids: Array[String] = []
+var _contract_list: VBoxContainer
+var _contract_status: Label
+var _contract_offers: Array = []
+var _contract_active: Dictionary = {}
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -26,6 +30,12 @@ func _ready() -> void:
 	var title := Label.new(); title.text = Localization.tr_key("ui.activities"); title.add_theme_font_size_override("font_size", 24); title.size_flags_horizontal = Control.SIZE_EXPAND_FILL; header.add_child(title)
 	var close := Button.new(); close.text = "✕"; close.pressed.connect(queue_free); header.add_child(close)
 	_status = Label.new(); _status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _body.add_child(_status)
+	_add_section(Localization.tr_key("ui.regional_contracts"), Localization.tr_key("ui.regional_contracts_hint"))
+	var board_row := HBoxContainer.new(); _body.add_child(board_row)
+	var board_button := Button.new(); board_button.text = Localization.tr_key("ui.load_contract_board"); board_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL; board_button.pressed.connect(_load_contract_board); board_row.add_child(board_button)
+	_contract_status = Label.new(); _contract_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _body.add_child(_contract_status)
+	var contract_scroll := ScrollContainer.new(); contract_scroll.custom_minimum_size = Vector2(0, 150); contract_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _body.add_child(contract_scroll)
+	_contract_list = VBoxContainer.new(); _contract_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL; contract_scroll.add_child(_contract_list)
 	_add_section(Localization.tr_key("ui.treasure"), Localization.tr_key("ui.treasure_hint"))
 	_map_button = Button.new(); _map_button.text = Localization.tr_key("ui.decode_map"); _map_button.pressed.connect(_decode_treasure); _body.add_child(_map_button)
 	var dig := Button.new(); dig.text = Localization.tr_key("ui.dig_treasure"); dig.pressed.connect(_treasure); _body.add_child(dig)
