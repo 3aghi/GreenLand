@@ -7,6 +7,9 @@ func run(t: TestCtx) -> void:
 	var root: Dictionary = data.table("world_contracts")
 	var contracts: Dictionary = root.get("contracts", {})
 	t.check(contracts.size() >= 300, "regional catalogue contains broad map coverage")
+	t.check(data.has_def("biomes", "floating_isles"), "sky-isle ecology is registered")
+	t.check(data.has_def("biomes", "ember_depths"), "ember-depth ecology is registered")
+	t.check(data.has_def("biomes", "sunken_reach"), "sunken-reach ecology is registered")
 	for map_id in range(1, 14):
 		var count := 0
 		for contract_id in contracts:
@@ -16,6 +19,10 @@ func run(t: TestCtx) -> void:
 	var sim := Simulation.new(data)
 	sim.add_player("contractor", "Contractor")
 	var player: Dictionary = sim.world.players["contractor"]
+	var portal_count := 0
+	for structure_id in sim.world.structures:
+		if str(sim.world.structures[structure_id].get("building_id", "")) == "map_portal": portal_count += 1
+	t.eq(portal_count, 13, "all thirteen map portals are seeded")
 	var board_position := Vector3.ZERO
 	for sid in sim.world.structures:
 		var structure: Dictionary = sim.world.structures[sid]
@@ -97,6 +104,15 @@ func run(t: TestCtx) -> void:
 	t.check(int(player.get("xp", 0)) > xp_before, "claim grants its configured experience")
 	var history: Dictionary = player.get("gl_contract_history", {})
 	t.check(history.has(contract_id), "claim cycle is recorded to prevent duplicate rewards")
+	player["pos"] = board_position
+	player["inv"]["coin"] = 100
+	var travelled := sim.submit("contractor", {"type": Ids.CMD_MAP_TRAVEL, "map_id": 13})
+	t.check(bool(travelled.get("ok", false)), "player can travel to the new sunken-reach map")
+	t.eq(int(player.get("map_id", 0)), 13, "new map id is stored on the player")
+	var map_thirteen_nodes := 0
+	for node_id in sim.world.nodes:
+		if int(sim.world.nodes[node_id].get("map_id", 0)) == 13: map_thirteen_nodes += 1
+	t.check(map_thirteen_nodes > 0, "map thirteen generates its own regional resource nodes")
 	var snapshot := sim.snapshot()
 	var restored := WorldState.from_dict(snapshot)
 	t.check((restored.players["contractor"].get("gl_contract_history", {}) as Dictionary).has(contract_id), "contract claim history survives world save/load")
