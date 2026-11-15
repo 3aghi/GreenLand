@@ -15,6 +15,10 @@ func add_structure(structure_id: String, building_type: String, world_pos: Vecto
 	visual.position = world_pos
 	visual.rotation.y = yaw
 	add_child(visual)
+	var motion := WorldMotionDriver.new()
+	motion.name = "WorldMotionDriver"
+	visual.add_child(motion)
+	motion.setup(visual, building_type, "prop")
 	_visuals[structure_id] = visual
 	structures[structure_id] = {"type": building_type, "position": world_pos, "yaw": yaw, "growth": 0}
 	if building_type.to_lower().contains("campfire") or building_type.to_lower().contains("fire"):
@@ -55,6 +59,7 @@ func set_aquarium_fish(structure_id: String, fish_counts: Dictionary) -> void:
 			if index >= 6: break
 			var tint: Color = palette.get(str(fish_id), Color("#F2C15D"))
 			var fish := Node3D.new()
+			fish.name = "AquariumFish_%02d" % index
 			fish.position = Vector3(-0.43 + float(index % 3) * 0.42, 0.76 + float(index / 3) * 0.18, -0.12 + float(index % 2) * 0.22)
 			fish.rotation.y = PI if index % 2 == 1 else 0.0
 			var body_mesh := SphereMesh.new()
@@ -65,12 +70,20 @@ func set_aquarium_fish(structure_id: String, fish_counts: Dictionary) -> void:
 			var body_mat := StandardMaterial3D.new(); body_mat.albedo_color = tint; body_mat.roughness = 0.38
 			var body := MeshInstance3D.new(); body.mesh = body_mesh; body.scale = Vector3(1.45, 0.72, 0.7); body.material_override = body_mat; body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; fish.add_child(body)
 			var tail_mesh := SphereMesh.new(); tail_mesh.radius = 0.07; tail_mesh.height = 0.14; tail_mesh.radial_segments = 8; tail_mesh.rings = 4
-			var tail := MeshInstance3D.new(); tail.mesh = tail_mesh; tail.position = Vector3(0, 0, 0.16); tail.scale = Vector3(0.45, 1.2, 0.35); tail.material_override = body_mat; fish.add_child(tail)
+			var tail_pivot := Node3D.new()
+			tail_pivot.name = "FishFinTail"
+			tail_pivot.position = Vector3(0, 0, 0.1)
+			fish.add_child(tail_pivot)
+			var tail := MeshInstance3D.new(); tail.mesh = tail_mesh; tail.position = Vector3(0, 0, 0.06); tail.scale = Vector3(0.45, 1.2, 0.35); tail.material_override = body_mat; tail_pivot.add_child(tail)
 			var eye_mesh := SphereMesh.new(); eye_mesh.radius = 0.018; eye_mesh.height = 0.036; eye_mesh.radial_segments = 8; eye_mesh.rings = 4
 			var eye_mat := StandardMaterial3D.new(); eye_mat.albedo_color = Color("#17232B")
 			var eye := MeshInstance3D.new(); eye.mesh = eye_mesh; eye.position = Vector3(0.045, 0.025, -0.09); eye.material_override = eye_mat; fish.add_child(eye)
 			fish_root.add_child(fish)
 			index += 1
+	var school_motion := WorldMotionDriver.new()
+	school_motion.name = "AquariumMotionDriver"
+	fish_root.add_child(school_motion)
+	school_motion.setup(fish_root, "aquarium", "prop")
 
 func remove_structure(structure_id: String) -> void:
 	for collection in [_visuals, _lights]:
