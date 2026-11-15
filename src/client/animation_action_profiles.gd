@@ -4,13 +4,13 @@
 class_name AnimationActionProfiles
 extends RefCounted
 
-const DEFAULT_PHASES := {"start": 0.12, "action": 0.32, "impact": 0.58, "recover": 0.84, "finish": 1.0}
+const DEFAULT_PHASES := {"start": 0.12, "action": 0.32, "impact": 0.58, "finish": 0.84, "recover": 1.0}
 
 const ACTIONS := {
 	"attack": {"duration": 0.58, "style": "melee", "trail": true, "camera": "attack", "phases": DEFAULT_PHASES},
 	"chop": {"duration": 0.58, "style": "heavy", "trail": true, "camera": "attack", "phases": DEFAULT_PHASES},
 	"mine": {"duration": 0.62, "style": "heavy", "trail": true, "camera": "attack", "phases": DEFAULT_PHASES},
-	"cast": {"duration": 0.72, "style": "magic", "trail": true, "camera": "attack", "phases": {"start": 0.18, "action": 0.4, "impact": 0.72, "recover": 0.9, "finish": 1.0}},
+	"cast": {"duration": 0.72, "style": "magic", "trail": true, "camera": "attack", "phases": {"start": 0.18, "action": 0.4, "impact": 0.72, "finish": 0.9, "recover": 1.0}},
 	"throw": {"duration": 0.58, "style": "ranged", "trail": true, "camera": "attack", "phases": DEFAULT_PHASES},
 	"bow_draw": {"duration": 0.44, "style": "bow", "trail": false, "camera": "", "phases": DEFAULT_PHASES},
 	"jump": {"duration": 0.66, "style": "movement", "trail": false, "camera": "jump", "phases": {"start": 0.12, "action": 0.35, "impact": 0.78, "recover": 0.92, "finish": 1.0}},
@@ -80,8 +80,8 @@ static func phase_for(action: String, progress: float) -> String:
 	if p < float(phases.get("start", 0.12)): return "start"
 	if p < float(phases.get("action", 0.32)): return "action"
 	if p < float(phases.get("impact", 0.58)): return "impact"
-	if p < float(phases.get("recover", 0.84)): return "recover"
-	return "finish"
+	if p < float(phases.get("finish", 0.84)): return "finish"
+	return "recover"
 
 static func weapon_style(item_kind: String) -> String:
 	match item_kind.to_lower():
@@ -106,7 +106,7 @@ static func validate_profiles() -> Array[String]:
 		if float(profile.get("duration", 0.0)) <= 0.0: errors.append("%s: invalid duration" % key)
 		var phases: Dictionary = profile.get("phases", {})
 		var previous := 0.0
-		for phase in ["start", "action", "impact", "recover", "finish"]:
+		for phase in ["start", "action", "impact", "finish", "recover"]:
 			var value := float(phases.get(phase, -1.0))
 			if value < previous or value < 0.0 or value > 1.0:
 				errors.append("%s: invalid %s phase" % [key, phase])
