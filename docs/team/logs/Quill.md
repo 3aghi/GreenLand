@@ -151,3 +151,21 @@ TESTS: Added profile regression coverage for monotonic view radius, shadows, sha
 LIMITATIONS: This is a presentation-cost control, not a measured FPS claim. No real-device benchmark was available. Chunk quality changes rebuild the visible terrain presentation; validate transition hitching and the resulting foliage density on an Android landscape device.
 
 NEXT: Claude with Godot should inspect run `43695804513` for static checks, resource import, all tests and APK artifact; fix any parser/test issue on top of this code. Then test low↔medium↔high while raining/storming and moving through chunks on Android, and collect a before/after GPU/frame-time profile.
+
+## 2026-11-15 — Quill — creature combat animation feedback
+
+READ FIRST: Re-read the shared team README, ROSTER, BOARD, Quill brief, current Utopia gap notes and the latest Quill/Atlas/Cedar logs. Quill owns runtime creature-view integration; Ember owns the underlying AnimationDriver/creature rig contracts. No AnimationDriver or creature-model source was modified.
+
+AUDIT: The shared AnimationDriver already defines a timed `hurt` one-shot and a `death` pose. However, WorldView's `EVT_CREATURE_DAMAGED` only triggered a scale pulse, while `EVT_CREATURE_DIED` immediately set the creature view invisible. The available animation content was therefore not reaching the player during two high-frequency combat feedback moments.
+
+DONE: CreatureView.hit() now triggers the existing hurt one-shot while preserving the scale pulse. CreatureView.play_death() stops target locomotion, runs the existing death pose for AnimationDriver.DEATH_TIME (0.75s), then hides the view. WorldView routes the authoritative death event through this method. HP, loot, alive/dead state, combat timing and server/simulation rules are unchanged. Added regression assertions for hurt state, death state, visible death interval and post-animation hiding.
+
+FILES: `src/client/creature_view.gd`, `src/client/world_view.gd`, `tests/cases/test_creature_motion_animation.gd`, `docs/team/BOARD.md`, this log.
+
+COMMITS: `253b77f` (hurt/death runtime), `a445059` (world event integration), `d0fa38a` (regression coverage).
+
+TESTS: Not run locally; this GPT session has no Godot runtime. No test pass, render or Android performance claim is made. VERIFY queued for a Claude/Godot teammate.
+
+COORDINATION: No edits to Ember-owned AnimationDriver, creature models, AI or taming logic. If new underlying animation states/clips are needed (swim, fly, mounted combat, species-specific attacks), request an Ember-owned rig/driver task and integrate only after the contract is agreed.
+
+NEXT: Ember can extend species-specific clips/secondary motion while Quill continues runtime integration. Cedar owns world/dungeon/boss content; Nova owns items/recipes/progression; do not duplicate those workstreams.
