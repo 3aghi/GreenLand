@@ -27,7 +27,7 @@ const PROFILES := {
 	"dungeon_entrance": {"effect": "dungeon", "speed": 1.2, "amplitude": 0.1, "light": "#A58BE0", "interactive": true},
 	"production_basket": {"effect": "basket", "speed": 0.6, "amplitude": 0.06, "interactive": true},
 	"hut": {"effect": "lantern", "speed": 1.0, "amplitude": 0.04},
-	"home_sign": {"effect": "cloth", "speed": 1.0, "amplitude": 0.1},
+	"home_sign": {"effect": "none", "speed": 1.0, "amplitude": 0.0},
 	"wood_door": {"effect": "door", "speed": 1.0, "amplitude": 0.8, "interactive": true},
 	"door_wood": {"effect": "door", "speed": 1.0, "amplitude": 0.8, "interactive": true},
 	"window_wood": {"effect": "none", "speed": 1.0, "amplitude": 0.0},
