@@ -31,6 +31,7 @@ var tamed_label: Label3D
 var _target := Vector3.ZERO
 var _target_yaw := 0.0
 var _has_target := false
+var _death_remaining := 0.0
 
 func setup(id: String, type_id: String) -> void:
 	creature_id = id
@@ -57,6 +58,7 @@ func setup(id: String, type_id: String) -> void:
 	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "creature")
 	_secondary_has_prev = false
 	_secondary_velocity = Vector3.ZERO
+	_death_remaining = 0.0
 	_has_target = false
 	_target = position
 	_motion_profile = CreatureMotionProfiles.get_profile(type_id, def)
@@ -196,13 +198,32 @@ func show_damage(amount: float, crit: bool) -> void:
 	tw.tween_property(l, "modulate:a", 0.0, 0.8)
 	tw.chain().tween_callback(l.queue_free)
 
+## Plays the existing hurt one-shot without changing authoritative combat state.
+func play_hurt() -> void:
+	if _death_remaining > 0.0: return
+	animation.set_state("hurt", 1.0)
+
+## Plays the death pose before removing the defeated creature from the visible world.
+## Loot, health and alive/dead state remain authoritative in the simulation.
+func play_death() -> void:
+	_has_target = false
+	_death_remaining = AnimationDriver.DEATH_TIME
+	animation.set_state("death", 0.0)
+
 func hit() -> void:
+	play_hurt()
 	if avatar == null: return
 	var tween := create_tween()
 	avatar.scale = Vector3(1.15, 0.85, 1.15)
 	tween.tween_property(avatar, "scale", Vector3.ONE, 0.18)
 
 func _process(delta: float) -> void:
+	if _death_remaining > 0.0:
+		_death_remaining = maxf(0.0, _death_remaining - delta)
+		animation.update(delta)
+		if _death_remaining <= 0.0:
+			visible = false
+		return
 	var previous_position := position
 	if _has_target:
 		var direction := _target - position
