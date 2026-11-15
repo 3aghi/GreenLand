@@ -404,17 +404,24 @@ func _tick_contracts(sim: Simulation) -> void:
 			var definition: Dictionary = catalog.get(str(contract_id), {})
 			var objectives: Array = definition.get("objectives", [])
 			var progress: Array = state.get("progress", [])
-			var objectives_complete := true
+			var objectives_complete := not objectives.is_empty() and objectives.size() == progress.size()
 			for index in mini(objectives.size(), progress.size()):
 				var objective: Dictionary = objectives[index]
 				var objective_state: Dictionary = progress[index]
 				var value := _contract_progress(player, objective, int(objective_state.get("baseline", 0)))
 				var required := int(objective_state.get("required", objective.get("count", 1)))
-				if value != int(objective_state.get("progress", 0)):
-					objective_state["progress"] = mini(required, value)
+				var next_progress := mini(required, value)
+				if next_progress != int(objective_state.get("progress", 0)):
+					objective_state["progress"] = next_progress
 					progress[index] = objective_state
 					changed = true
-				if int(objective_state.get("progress", 0)) < required: complete = false
+				if next_progress < required:
+					objectives_complete = false
+			var at_site := _near_contract_site(sim, str(pid), state)
+			if bool(state.get("at_site", false)) != at_site:
+				state["at_site"] = at_site
+				changed = true
+			var complete := objectives_complete and at_site
 			if bool(state.get("complete", false)) != complete:
 				state["complete"] = complete
 				changed = true
