@@ -234,12 +234,17 @@ static func format_report(report: Dictionary) -> String:
 		int(report.get("skeleton_count", 0)), int(report.get("bone_count", 0)),
 		int(report.get("animation_player_count", 0)), (report.get("animation_clips", []) as Array).size()
 	])
-	lines.append("Parts found: " + ", ".join(report.get("parts_found", [])))
+	lines.append("Parts found: " + _join_strings(report.get("parts_found", [])))
 	if not (report.get("parts_missing", []) as Array).is_empty():
-		lines.append("Missing: " + ", ".join(report.get("parts_missing", [])))
+		lines.append("Missing: " + _join_strings(report.get("parts_missing", [])))
 	for warning in report.get("warnings", []): lines.append("WARNING: " + str(warning))
 	for recommendation in report.get("recommendations", []): lines.append("SUGGESTION: " + str(recommendation))
 	return "\n".join(lines)
+
+static func _join_strings(values: Array) -> String:
+	var parts := PackedStringArray()
+	for value in values: parts.append(str(value))
+	return ", ".join(parts)
 
 static func is_ready(report: Dictionary) -> bool:
 	return bool(report.get("valid", false)) and (report.get("warnings", []) as Array).is_empty()
