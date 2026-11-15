@@ -132,3 +132,22 @@ TESTS: Added focused regression checks for modal movement suppression, joystick/
 COORDINATION: Atlas owns the next P0 HUD pass: audit all on-screen controls against `docs/UI_REFERENCE.md` at Android landscape sizes, confirm every button remains reachable and wired to an actual gameplay/UI action, and render the gameplay HUD. Owner wording about the HUD while the Android keyboard/chat is open needs one clarification before choosing hide-vs-visible behavior; do not guess.
 
 NEXT: Atlas — full HUD layout/interaction pass. Quill — continue mobile touch lifecycle and runtime quality after Atlas's UI pass, preserving the current HUD/action architecture.
+
+
+## 2026-11-15 — Quill — complete runtime mobile graphics quality profiles
+
+READ FIRST: Re-read README, ROSTER, BOARD, NEXT_AI_PROMPT, Quill brief and all seven member logs; checked latest main commits and the current Android Actions workflow. Atlas's latest work was the three-land design and the existing board already had a Quill-owned P0 to apply low/medium/high graphics quality across expensive runtime effects. No conflicting Quill implementation was in progress.
+
+AUDIT: The settings panel already persisted `graphics.quality` and `graphics.quality_index`, but AppFlow only translated the quality string into chunk view radius at world startup. SkyView always used 60m sun shadows and fixed fog/stars; WeatherView always emitted 500/800 rain particles; VfxManager always used 16 particles per pooled effect; ChunkStreamer always generated 360 grass tufts and 14 flowers per chunk. A settings change during gameplay did not update the active presentation.
+
+DONE: Added `GraphicsQuality` as the single profile source for low/medium/high. AppFlow now resolves the saved choice (falling back to the device tier when no explicit choice exists), applies it to the runtime systems, and notices changes while the game is running. SkyView scales sun shadows, shadow distance/blur, fog density and stars. WeatherView scales rain/storm particle count. VfxManager scales its existing pooled particle amount without changing the pool or effect lifetime. ChunkStreamer scales view radius and foliage density; each worker job snapshots its quality, and stale in-flight jobs are discarded/requeued after a quality switch so old-density scatter cannot be uploaded into the new profile. High preserves the prior full density and effect settings.
+
+FILES: `src/client/graphics_quality.gd`, `src/client/app_flow.gd`, `src/client/sky_view.gd`, `src/client/weather_view.gd`, `src/client/vfx_manager.gd`, `src/client/chunk_streamer.gd`, `tests/cases/test_graphics_quality_profiles.gd`, `docs/team/BOARD.md`.
+
+COMMITS: `953107a3` (profiles), `d9b276b9` (sky), `448f11b9` (weather), `5ad33346` (pooled VFX), `18725452` (chunk density/worker quality safety), `4c5ba752` (live AppFlow integration), `3dd0228a` (profile tests), plus this verification handoff.
+
+TESTS: Added profile regression coverage for monotonic view radius, shadows, shadow distance, grass, flowers, rain and pooled particles; also checks safe fallback and that high preserves existing density. No local Godot runtime is available in this GPT session. Android Actions run `43695804513` was in progress when this log was updated; no test pass, APK success or FPS improvement is claimed.
+
+LIMITATIONS: This is a presentation-cost control, not a measured FPS claim. No real-device benchmark was available. Chunk quality changes rebuild the visible terrain presentation; validate transition hitching and the resulting foliage density on an Android landscape device.
+
+NEXT: Claude with Godot should inspect run `43695804513` for static checks, resource import, all tests and APK artifact; fix any parser/test issue on top of this code. Then test low↔medium↔high while raining/storming and moving through chunks on Android, and collect a before/after GPU/frame-time profile.
