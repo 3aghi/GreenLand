@@ -134,13 +134,19 @@ func set_action(action: String) -> void:
 		"defend": a = "block"
 		"celebrate": a = "cheer"
 		"wave_hello": a = "wave"
+		"celebrate": a = "cheer"
+		"applause": a = "clap"
+		"point_at": a = "point"
+		"digging": a = "dig"
+		"praying": a = "pray"
+		"laughing": a = "laugh"
 	animation.set_state(a, 1.0)
 
 ## Optional movement mode supplied by traversal/mount controllers; visuals never alter movement authority.
 func set_traversal_mode(mode: String, depth: float = 0.0) -> void:
 	animation.set_locomotion_mode(mode)
 	animation.set_swim_depth(depth)
-	if mode in ["swim", "glide", "climb", "ride", "sneak"]:
+	if mode in ["swim", "glide", "climb", "ride", "sneak", "crawl", "hover"]:
 		animation.set_state(mode, _move_speed)
 
 func set_aim_pose(yaw_radians: float, pitch_radians: float) -> void:
