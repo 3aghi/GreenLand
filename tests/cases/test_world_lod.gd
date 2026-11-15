@@ -4,6 +4,8 @@ extends RefCounted
 ## Distance LOD must switch the existing view between 3D and 2D without losing the near model.
 
 func run(t: TestCtx) -> void:
+	var baker_script := load("res://tools/bake_impostors.gd") as Script
+	t.check(baker_script != null, "model-derived impostor baker script parses")
 	var root := Node3D.new()
 	var near_mesh := MeshInstance3D.new()
 	root.add_child(near_mesh)
