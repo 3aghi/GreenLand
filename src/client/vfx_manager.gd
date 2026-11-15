@@ -28,6 +28,7 @@ var _ring_start_scale: Array = []
 var _next_ring := 0
 var _last_hp := -1.0
 var _quest_completed: Dictionary = {}
+var _active_effects: Dictionary = {}
 var _quality := "high"
 
 func _ready() -> void:
@@ -136,6 +137,16 @@ func _creature_position(creature_id: String) -> Vector3:
 	var creature: Dictionary = client.mirror.creatures.get(creature_id, {})
 	return creature.get("pos", global_position)
 
+func _update_status_effects(effects_value: Variant) -> void:
+	var effects: Dictionary = effects_value if effects_value is Dictionary else {}
+	for effect_id in effects:
+		if not _active_effects.has(str(effect_id)):
+			buff(_player_position(), str(effect_id).replace("_", " "))
+	for effect_id in _active_effects:
+		if not effects.has(effect_id):
+			floating_text(_player_position() + Vector3(0, 1.3, 0), "%s ENDED" % str(effect_id).to_upper(), Color("#C8D4E4"))
+	_active_effects = effects.duplicate(true)
+
 func _on_event(ev: Dictionary) -> void:
 	if client == null:
 		return
@@ -187,6 +198,27 @@ func _on_event(ev: Dictionary) -> void:
 				hurt(_player_position(), int(round(float(ev.get("damage", 0.0)))))
 		Ids.EVT_CREATURE_TAMED:
 			tame(_creature_position(str(ev.get("creature", ""))))
+		Ids.EVT_PET_LEVEL:
+			var pet_pos := _creature_position(str(ev.get("creature", "")))
+			level_up(pet_pos)
+			floating_text(pet_pos + Vector3(0, 2.8, 0), "PET LV. %d" % int(ev.get("level", 1)), Color("#FFB8DE"))
+		Ids.EVT_CRAFTED:
+			if _local_event(ev):
+				var outputs: Dictionary = ev.get("outputs", {})
+				var first_output := str(outputs.keys()[0]) if not outputs.is_empty() else "Crafted"
+				craft(_player_position(), first_output.replace("_", " ").capitalize())
+		Ids.EVT_ITEM_BROKEN:
+			if _local_event(ev):
+				floating_text(_player_position() + Vector3(0, 1.8, 0), "ITEM BROKEN", Color("#FF8C83"))
+				impact(_player_position() + Vector3.UP, true)
+		Ids.EVT_PLAYER_DIED:
+			if _local_event(ev):
+				death_burst(_player_position())
+		Ids.EVT_STATUS_EFFECT:
+			if _local_event(ev):
+				_update_status_effects(ev.get("effects", {}))
+		Ids.EVT_WEATHER:
+			weather_shift(_player_position(), str(ev.get("weather", "clear")))
 		Ids.EVT_MOUNTED:
 			if _local_event(ev):
 				mount(_player_position(), true)
@@ -263,6 +295,53 @@ func mount(pos: Vector3, mounted: bool) -> void:
 	var tint := Color("#E8C77B") if mounted else Color("#B9D5EA")
 	_burst(pos, tint, 0.45, 1.7, Vector3(0, 0.8, 0), 130.0, 12)
 	floating_text(pos + Vector3(0, 1.3, 0), "MOUNTED" if mounted else "DISMOUNTED", tint)
+
+func treasure(pos: Vector3) -> void:
+	_burst(pos + Vector3.UP * 0.35, Color("#FFD66F"), 1.0, 3.0, Vector3(0, 2.2, 0), 180.0, 26)
+	ring(pos, Color("#FFD66F"), 2.2, 0.85)
+	floating_text(pos + Vector3(0, 2.0, 0), "TREASURE!", Color("#FFE79A"))
+
+func fishing_catch(pos: Vector3, fish_name: String = "Fish") -> void:
+	splash(pos)
+	_burst(pos + Vector3.UP * 0.35, Color("#9DEBFF"), 0.75, 2.0, Vector3(0, 1.6, 0), 140.0, 16)
+	floating_text(pos + Vector3(0, 1.4, 0), fish_name.replace("_", " ").capitalize(), Color("#B8F0FF"))
+
+func weather_shift(pos: Vector3, weather: String) -> void:
+	var label := weather.replace("_", " ").to_upper()
+	var tint := Color("#9BCBFF")
+	match weather:
+		"rain": tint = Color("#8FC9F2")
+		"storm": tint = Color("#B6A4E8")
+		"fog": tint = Color("#C7D3D9")
+		"clear": tint = Color("#FFE5A1")
+	_burst(pos + Vector3.UP * 1.5, tint, 0.7, 1.5, Vector3(0, 0.8, 0), 180.0, 12)
+	floating_text(pos + Vector3(0, 2.5, 0), label, tint)
+
+func storm_flash(pos: Vector3) -> void:
+	_burst(pos + Vector3.UP * 3.0, Color("#E7EFFF"), 0.18, 6.0, Vector3(0, -2.0, 0), 25.0, 30)
+	ring(pos, Color("#AFCBFF"), 3.2, 0.35)
+
+func firework(pos: Vector3, tint: Color = Color("#FFD66F")) -> void:
+	_burst(pos, tint, 1.25, 5.2, Vector3(0, -1.2, 0), 180.0, 36)
+	floating_text(pos + Vector3(0, 1.6, 0), "✦", tint)
+
+func interact(pos: Vector3) -> void:
+	_burst(pos + Vector3.UP * 0.6, Color("#E6D5A8"), 0.32, 1.2, Vector3(0, 0.3, 0), 80.0, 8)
+
+func checkpoint(pos: Vector3) -> void:
+	_burst(pos, Color("#8DE7D0"), 1.0, 2.8, Vector3(0, 1.5, 0), 180.0, 20)
+	ring(pos, Color("#8DE7D0"), 2.5, 1.0)
+	floating_text(pos + Vector3(0, 1.8, 0), "CHECKPOINT", Color("#A6F7E2"))
+
+func shield(pos: Vector3, enabled: bool = true) -> void:
+	var tint := Color("#8CCBFF") if enabled else Color("#AAB5C0")
+	_burst(pos + Vector3.UP, tint, 0.65, 1.5, Vector3(0, 0.8, 0), 120.0, 16)
+	floating_text(pos + Vector3(0, 1.8, 0), "SHIELD ON" if enabled else "SHIELD OFF", tint)
+
+func celebration(pos: Vector3) -> void:
+	firework(pos + Vector3.UP * 1.5, Color("#FFD66F"))
+	firework(pos + Vector3(-0.8, 1.1, 0.3), Color("#91D9FF"))
+	firework(pos + Vector3(0.8, 1.1, -0.3), Color("#FFA9D0"))
 
 func hurt(pos: Vector3, damage: int = 0) -> void:
 	_burst(pos + Vector3.UP * 0.8, Color("#FF7777"), 0.35, 2.0, Vector3(0, -1.0, 0), 100.0, 12)
