@@ -204,11 +204,11 @@ func set_world_time(hour: float) -> void:
 func set_visual_quality(level: String) -> void:
 	if ambient != null: ambient.set_quality(level)
 	for visual in _players.values():
-		if is_instance_valid(visual): visual.set_visual_quality(level)
+		if is_instance_valid(visual) and visual.has_method("set_visual_quality"): visual.set_visual_quality(level)
 	for visual in _creatures.values():
-		if is_instance_valid(visual): visual.set_visual_quality(level)
+		if is_instance_valid(visual) and visual.has_method("set_visual_quality"): visual.set_visual_quality(level)
 	for visual in _structures.values():
-		if is_instance_valid(visual): visual.set_visual_quality(level)
+		if is_instance_valid(visual) and visual.has_method("set_visual_quality"): visual.set_visual_quality(level)
 
 func visual_diagnostics() -> Dictionary:
 	return {
