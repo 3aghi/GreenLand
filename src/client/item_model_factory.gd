@@ -103,6 +103,46 @@ static func make(item_id: String, definition: Dictionary) -> Node3D:
 	elif category == "currency":
 		_cylinder(root, 0.24, 0.07, Color("#E8BE55"), Vector3.ZERO, true)
 		_cylinder(root, 0.15, 0.075, Color("#F7D77D"), Vector3(0, 0.02, 0), true)
+	elif category == "consumable":
+		# Small potion/utility vial with a colored liquid core and a cork stopper.
+		_cylinder(root, 0.16, 0.34, Color("#A9D8E8", 0.82), Vector3(0, -0.02, 0))
+		_cylinder(root, 0.09, 0.12, base, Vector3(0, 0.19, 0))
+		_cylinder(root, 0.07, 0.08, Color("#8B5A35"), Vector3(0, 0.29, 0))
+		_sphere(root, 0.045, base.lightened(0.3), Vector3(0.08, 0.02, 0.12))
+	elif category == "feed":
+		# Tied feed pouch; one shared low-poly silhouette for all mount foods.
+		_box(root, Vector3(0.34, 0.38, 0.28), base, Vector3(0, -0.02, 0))
+		_box(root, Vector3(0.18, 0.08, 0.16), dark, Vector3(0, 0.21, 0))
+		_cylinder(root, 0.035, 0.16, Color("#D8C18B"), Vector3(0, 0.31, 0))
+	elif category == "ammo":
+		_cylinder(root, 0.045, 0.62, Color("#8B6846"), Vector3.ZERO)
+		_cylinder(root, 0.075, 0.16, base, Vector3(0, 0.27, 0), true)
+	elif category == "quest":
+		# Rolled treasure parchment with two wooden scroll ends.
+		_box(root, Vector3(0.34, 0.42, 0.055), Color("#E9D6A5"), Vector3.ZERO)
+		_cylinder(root, 0.045, 0.42, Color("#8A5A35"), Vector3(-0.2, 0, 0))
+		_cylinder(root, 0.045, 0.42, Color("#8A5A35"), Vector3(0.2, 0, 0))
+		_box(root, Vector3(0.16, 0.025, 0.02), Color("#B28A52"), Vector3(0, 0.08, -0.04))
+	elif category == "placeable":
+		if item_id == "bed" or item_id == "sleeping_bag":
+			_box(root, Vector3(0.72, 0.12, 0.42), Color("#8B6846"), Vector3(0, -0.12, 0))
+			_box(root, Vector3(0.66, 0.10, 0.38), Color("#D7C7A3"), Vector3(0, -0.01, 0))
+			_box(root, Vector3(0.2, 0.12, 0.32), base.lightened(0.12), Vector3(-0.2, 0.08, 0))
+		elif item_id == "wall_wood" or item_id == "door_wood" or item_id == "home_sign":
+			_box(root, Vector3(0.58, 0.66, 0.12), base, Vector3(0, 0.1, 0))
+			_box(root, Vector3(0.08, 0.82, 0.16), dark, Vector3(0, -0.42, 0))
+			if item_id == "door_wood":
+				_sphere(root, 0.035, Color("#E7C16B"), Vector3(0.2, 0.05, -0.08))
+		else:
+			_box(root, Vector3(0.72, 0.12, 0.72), base, Vector3.ZERO)
+			_box(root, Vector3(0.08, 0.28, 0.08), dark, Vector3(-0.28, -0.18, -0.28))
+			_box(root, Vector3(0.08, 0.28, 0.08), dark, Vector3(0.28, -0.18, 0.28))
+	elif category == "vehicle":
+		# Compact raft preview made from three parallel logs and two cross-beams.
+		for i in 3:
+			_box(root, Vector3(0.82, 0.10, 0.18), base, Vector3(0, 0, (float(i) - 1.0) * 0.2))
+		_box(root, Vector3(0.16, 0.12, 0.78), dark, Vector3(0, 0.07, 0))
+		_box(root, Vector3(0.08, 0.62, 0.08), Color("#8B6846"), Vector3(0, 0.34, 0))
 	else:
 		if item_id.contains("ore") or item_id.contains("crystal") or item_id.contains("gem") or item_id.contains("obsidian"):
 			_cylinder(root, 0.16, 0.48, base, Vector3.ZERO, true)
