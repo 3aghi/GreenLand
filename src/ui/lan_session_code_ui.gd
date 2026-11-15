@@ -1,0 +1,52 @@
+## Small in-world LAN join-code panel shown only to the map host.
+class_name LanSessionCodeUI
+extends PanelContainer
+
+var code_label: Label
+var _code := ""
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	z_index = 120
+	anchor_left = 0.5
+	anchor_right = 0.5
+	anchor_top = 0.0
+	anchor_bottom = 0.0
+	offset_left = -190.0
+	offset_right = 190.0
+	offset_top = 10.0
+	offset_bottom = 88.0
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.025, 0.08, 0.12, 0.9)
+	style.border_color = Color(0.25, 0.78, 0.72, 0.95)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(12)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 7
+	style.content_margin_bottom = 7
+	add_theme_stylebox_override("panel", style)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	add_child(row)
+	var title := Label.new()
+	title.text = "MAP CODE"
+	title.add_theme_color_override("font_color", Color("#9fffe2"))
+	row.add_child(title)
+	code_label = Label.new()
+	code_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	code_label.text = _code
+	row.add_child(code_label)
+	var copy := Button.new()
+	copy.text = "COPY"
+	copy.pressed.connect(_copy_code)
+	row.add_child(copy)
+
+func configure(code: String) -> void:
+	_code = code.strip_edges()
+	if code_label != null:
+		code_label.text = _code if not _code.is_empty() else "No Wi-Fi IP"
+
+func _copy_code() -> void:
+	if not _code.is_empty():
+		DisplayServer.clipboard_set(_code)
