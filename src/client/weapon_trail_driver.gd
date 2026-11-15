@@ -60,6 +60,9 @@ func set_quality(value: String) -> void:
 
 func start(action: String, style: String = "melee") -> void:
 	if quality == "low" and action not in ["attack", "chop", "mine"]: return
+	if active and _action == action:
+		_life = _duration
+		return
 	_action = action
 	_swing_count += 1
 	active = true
