@@ -1,3 +1,5 @@
+# STATUS: DONE
+# PHASE: 7
 ## Lightweight procedural 3D scenery for the pre-game character lobby.
 ## Built from primitive meshes so it has no external asset or import dependency.
 class_name LobbyAmbience

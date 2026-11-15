@@ -1,3 +1,5 @@
+# STATUS: DONE
+# PHASE: 7
 ## Small in-world LAN join-code panel shown only to the map host.
 class_name LanSessionCodeUI
 extends PanelContainer
@@ -58,3 +60,30 @@ func configure(code: String) -> void:
 func _copy_code() -> void:
 	if not _code.is_empty():
 		DisplayServer.clipboard_set(_code)
+
+static func format_join_code(address: String, port: int) -> String:
+	return "GL1|%s|%d" % [address.strip_edges(), clampi(port, 1024, 65535)]
+
+static func parse_join_code(raw_code: String) -> Dictionary:
+	var value := raw_code.strip_edges()
+	if value.is_empty():
+		return {"ok": false}
+	var address := ""
+	var port := 47778
+	if value.begins_with("GL1|"):
+		var code_parts := value.split("|", false)
+		if code_parts.size() != 3 or not code_parts[2].is_valid_int():
+			return {"ok": false}
+		address = code_parts[1].strip_edges()
+		port = int(code_parts[2])
+	elif value.count(":") == 1:
+		var address_parts := value.split(":", false)
+		if address_parts.size() != 2 or not address_parts[1].is_valid_int():
+			return {"ok": false}
+		address = address_parts[0].strip_edges()
+		port = int(address_parts[1])
+	else:
+		address = value
+	if not address.is_valid_ip_address() or port < 1024 or port > 65535:
+		return {"ok": false}
+	return {"ok": true, "ip": address, "port": port}

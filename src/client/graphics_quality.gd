@@ -1,3 +1,5 @@
+# STATUS: DONE
+# PHASE: 7
 ## Central mobile-friendly visual quality profiles.
 ## This only changes presentation cost; it never changes simulation or saved world state.
 class_name GraphicsQuality

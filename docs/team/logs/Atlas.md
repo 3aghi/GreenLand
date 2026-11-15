@@ -70,3 +70,7 @@ NEXT: menu music, music ducking under panels, chiptune SFX (Lyra/Quill).
 - تحقیق: فقط ساختار کلی تأیید شد (جزیرهٔ شناور، دریای خفته/زیرآب، باس هشت‌پا/اسکلت/اژدهای آتشfشان)؛ نام‌های Tarnus/Colona تأیید نشد.
 - `docs/NEW_LANDS_DESIGN.md` (Lumera آسمان، Tarnus زیرزمین آتشین، Colora زیر دریا) + تسک‌ها روی BOARD برای Cedar/Nova/Ember/Quill/Lyra.
 - موسیقی آرام‌تر طبق نظر مالک: TODO خودم (هنوز انجام نشده).
+
+## 2026-11-15 عصر — باگ‌گیری کار Quill
+- بازی روی main کامپایل نمی‌شد (app_flow/lobby_ui)؛ رفع، تست 932/0، رندر تمیز، ۲۲۸ خطای نام خالی رفع شد. جزئیات در BOARD (VERIFIED+FIXED).
+- باقی: test_mobile_controls (EventBus در -s) هنوز کامپایل نمی‌شود؛ پینگ ~۴۹۵ms آفلاین (Orion P0) هنوز.

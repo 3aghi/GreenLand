@@ -34,7 +34,7 @@ static func wrap(kind: String, id: String, procedural: Node3D) -> Node3D:
 		var pb := _aabb(procedural)
 		if pb.size.y > 0.01: target_h = pb.size.y
 	var root := Node3D.new()
-	root.name = procedural.name if procedural != null else id
+	root.name = procedural.name if (procedural != null and str(procedural.name) != "") else id
 	var body := Node3D.new(); body.name = "body"
 	root.add_child(body)
 	body.add_child(model)

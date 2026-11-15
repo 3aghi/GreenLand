@@ -197,7 +197,7 @@ func _show_lan_session_code() -> void:
 		var address := str(raw_ip)
 		if ":" in address or address.begins_with("127.") or address.begins_with("169.254."):
 			continue
-		if IP.is_valid_ip_address(address):
+		if address.is_valid_ip_address():
 			code = "GL1|%s|%d" % [address, int(SettingsStore.get_value("lan", "port", 47778))]
 			break
 	lan_code_ui.configure(code)
@@ -205,7 +205,7 @@ func _show_lan_session_code() -> void:
 func _selected_graphics_quality() -> String:
 	var fallback_index := clampi(PlatformUtils.performance_tier(), 0, 2)
 	var quality_index := clampi(int(SettingsStore.get_value("graphics", "quality_index", fallback_index)), 0, 2)
-	var fallback := ["low", "medium", "high"][quality_index]
+	var fallback: String = ["low", "medium", "high"][quality_index]
 	return GraphicsQuality.normalise(str(SettingsStore.get_value("graphics", "quality", fallback)))
 
 func _apply_graphics_quality(level: String) -> void:
