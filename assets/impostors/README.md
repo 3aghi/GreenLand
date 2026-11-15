@@ -1,0 +1,34 @@
+# Model-derived 2D impostor atlases
+
+Runtime integration is in `src/client/world_lod.gd`.
+
+## Bake the active GLB library
+
+Use a renderer with a real 3D viewport (not the dummy headless renderer):
+
+```bash
+xvfb-run -a godot --path . res://tools/bake_impostors.tscn
+```
+
+Add `-- --force` to regenerate existing atlases:
+
+```bash
+xvfb-run -a godot --path . res://tools/bake_impostors.tscn -- --force
+```
+
+The baker loads the existing `ModelOverride` models through `PlaceholderFactory` and writes eight horizontal views per model:
+
+- `assets/impostors/models/creatures/<id>.png`
+- `assets/impostors/models/plants/<id>.png`
+- `assets/impostors/models/structures/<id>.png`
+
+Each frame is 128×256; the atlas is 1024×256. Frame 0 faces the model front (-Z), and the remaining frames rotate around Y in the same order used by `WorldLod.direction_frame()`. Transparent background is retained. The sprite pivot stays at the ground because `WorldLod` positions the billboard at half its configured height.
+
+The baker skips existing PNGs unless `--force` is passed. Review the resulting atlas visually before committing; some source models may have unusual pivots, excessive bounds, transparent materials or missing textures. Do not commit broken/empty atlases. If a model needs a special camera scale or height, adjust its source fitting or add an explicit per-model profile rather than changing the runtime LOD thresholds.
+
+After baking:
+1. Run `godot --headless --editor --path . --import`.
+2. Run `python tools/check_all.py`.
+3. Run `godot --headless --path . -s res://tests/run_tests.gd`.
+4. Render the game using `tools/shot/shot.tscn` and inspect near/mid/far transitions.
+5. Benchmark Android landscape at Low/Medium/High; do not claim FPS improvement from the dummy renderer.
