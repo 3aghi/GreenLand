@@ -10,6 +10,7 @@ class MeshJob:
 	var mesh: ArrayMesh
 	var chunk: Vector2i
 	var scatter: Dictionary = {}   # grass / flower MultiMesh buffers, computed off the main thread
+	var quality_level := "medium"
 
 const MAX_PARALLEL_JOBS := 3
 const UPLOAD_BUDGET_USEC := 3000   # main-thread time we allow per frame for finished chunks (at least one is always taken)
@@ -17,17 +18,33 @@ const UPLOAD_BUDGET_USEC := 3000   # main-thread time we allow per frame for fin
 var world_seed := 0
 var target: Node3D
 var view_radius := 2
+var quality_level := "medium"
 var upload_budget := 3             # hard cap of chunks applied per frame
 var _active: Dictionary = {}
 var _pending: Array[Vector2i] = []
 var _jobs: Dictionary = {}
 var _last_center := Vector2i(999999, 999999)
 
-func configure(seed_value: int, follow_target: Node3D, radius: int = 2) -> void:
+func configure(seed_value: int, follow_target: Node3D, radius: int = 2, quality: String = "medium") -> void:
 	world_seed = seed_value
 	target = follow_target
+	quality_level = GraphicsQuality.normalise(quality)
 	view_radius = clampi(radius, 1, 6)
 	TerrainMeshBuilder.warm_up()   # create the shared material on the main thread before workers need it
+	_refresh_queue()
+
+## Rebuilds only presentation chunks when the selected visual profile changes.
+func set_quality(level: String) -> void:
+	var next_quality := GraphicsQuality.normalise(level)
+	if next_quality == quality_level:
+		return
+	quality_level = next_quality
+	view_radius = int(GraphicsQuality.profile_for(quality_level)["view_radius"])
+	for chunk in _active.keys():
+		var node := _active[chunk] as Node3D
+		if is_instance_valid(node):
+			node.queue_free()
+	_active.clear()
 	_refresh_queue()
 
 func _process(_delta: float) -> void:
@@ -57,13 +74,14 @@ func _start_jobs() -> void:
 		var chunk: Vector2i = _pending.pop_front()
 		var job := MeshJob.new()
 		job.chunk = chunk
+		job.quality_level = quality_level
 		var task := WorkerThreadPool.add_task(Callable(self, "_build_job").bind(job), false, "GreenLand terrain chunk")
 		_jobs[task] = job
 		running += 1
 
 func _build_job(job: MeshJob) -> void:
 	job.mesh = TerrainMeshBuilder.build_chunk(world_seed, job.chunk)
-	job.scatter = build_scatter(world_seed, job.chunk)
+	job.scatter = build_scatter(world_seed, job.chunk, job.quality_level)
 
 func _poll_jobs() -> void:
 	var uploaded := 0
@@ -75,13 +93,17 @@ func _poll_jobs() -> void:
 		WorkerThreadPool.wait_for_task_completion(int(task))
 		var job := _jobs[task] as MeshJob
 		_jobs.erase(task)
-		if job.mesh != null and _within_view(job.chunk):
+		if job.quality_level == quality_level and job.mesh != null and _within_view(job.chunk):
 			var instance := MeshInstance3D.new()
 			instance.name = "Chunk_%d_%d" % [job.chunk.x, job.chunk.y]
 			instance.mesh = job.mesh
 			add_child(instance)
 			_active[job.chunk] = instance
 			_apply_scatter(instance, job.scatter)
+		elif job.quality_level != quality_level and _within_view(job.chunk) and not _pending.has(job.chunk):
+			# A quality switch may happen while a worker is building. Discard its stale
+			# scatter buffer and enqueue the same chunk with the new profile.
+			_pending.append(job.chunk)
 		uploaded += 1
 
 func _unload_far(center: Vector2i) -> void:
@@ -161,7 +183,10 @@ static func _flower_blob_mesh() -> ArrayMesh:
 
 ## Pure and thread-safe: decides where grass tufts and flowers go for one chunk and returns ready-to-upload
 ## MultiMesh buffers (12 floats per instance, +4 colour floats for flowers). Deterministic per chunk and seed.
-static func build_scatter(p_world_seed: int, chunk: Vector2i) -> Dictionary:
+static func build_scatter(p_world_seed: int, chunk: Vector2i, quality: String = "high") -> Dictionary:
+	var profile := GraphicsQuality.profile_for(quality)
+	var grass_target := int(profile["grass_per_chunk"])
+	var flower_target := int(profile["flowers_per_chunk"])
 	var size := TerrainMeshBuilder.CHUNK_SIZE
 	var origin := Vector2(float(chunk.x) * size, float(chunk.y) * size)
 	var grass := PackedFloat32Array()
@@ -171,7 +196,7 @@ static func build_scatter(p_world_seed: int, chunk: Vector2i) -> Dictionary:
 	var palette := [Color("#FFD84A"), Color("#FF7BAC"), Color("#FFFFFF"), Color("#B58CFF")]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(Vector3i(chunk.x, chunk.y, p_world_seed))
-	for i in GRASS_PER_CHUNK + FLOWERS_PER_CHUNK:
+	for i in grass_target + flower_target:
 		var x := origin.x + rng.randf() * size
 		var z := origin.y + rng.randf() * size
 		var h := TerrainSampler.height_at(p_world_seed, x, z)
@@ -181,7 +206,7 @@ static func build_scatter(p_world_seed: int, chunk: Vector2i) -> Dictionary:
 		if TerrainSampler.slope_at(p_world_seed, x, z) > 0.55: continue
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.7, 1.3))
 		var pos := Vector3(x, h - 0.02, z)
-		if i < GRASS_PER_CHUNK:
+		if i < grass_target:
 			_push_transform(grass, basis, pos)
 			grass_count += 1
 		else:
