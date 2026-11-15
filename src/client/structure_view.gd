@@ -85,6 +85,12 @@ func set_aquarium_fish(structure_id: String, fish_counts: Dictionary) -> void:
 	fish_root.add_child(school_motion)
 	school_motion.setup(fish_root, "aquarium", "prop")
 
+func set_visual_quality(level: String) -> void:
+	var value := GraphicsQuality.normalise(level)
+	for visual in _visuals.values():
+		var driver := (visual as Node3D).get_node_or_null("WorldMotionDriver") as WorldMotionDriver
+		if driver != null: driver.set_quality(value)
+
 func remove_structure(structure_id: String) -> void:
 	for collection in [_visuals, _lights]:
 		var obj: Object = collection.get(structure_id)
