@@ -65,11 +65,13 @@ func _process(delta: float) -> void:
 		if jump_clock >= JUMP_TIME:
 			jump_clock = -1.0
 			local_view.set_action("land")
+			if camera_rig != null: camera_rig.trigger_feedback("land", 1.0)
 	var mount_speed := _mount_speed()
 	var mounted_now := mount_speed > 0.0
 	if mounted_now != _was_mounted:
 		local_view.set_traversal_mode("ride" if mounted_now else "ground")
 		local_view.set_action("mount" if mounted_now else "dismount")
+		if camera_rig != null: camera_rig.set_motion_mode("ride" if mounted_now else "ground")
 		_was_mounted = mounted_now
 	if _moving:
 		var basis := camera_rig.move_basis() if camera_rig != null else Basis.IDENTITY
@@ -120,6 +122,7 @@ func _on_hud_action(action_id: String) -> void:
 			if jump_clock < 0.0:
 				jump_clock = 0.0
 				if local_view != null: local_view.set_action("jump")
+				if camera_rig != null: camera_rig.trigger_feedback("jump", 0.8)
 		"sprint_toggle":
 			sprint_on = not sprint_on
 			EventBus.toast_requested.emit("ui.sprint_on" if sprint_on else "ui.sprint_off", [])
@@ -143,8 +146,10 @@ func _on_hud_action(action_id: String) -> void:
 						_: style = "melee"
 				local_view.set_combat_style(style)
 				local_view.set_action(anim)
+				if camera_rig != null: camera_rig.trigger_feedback("attack", 0.35)
 		"climb":
 			if local_view != null: local_view.set_traversal_mode("climb")
+			if camera_rig != null: camera_rig.set_motion_mode("climb")
 			if client != null:
 				client.send_command({"type": Ids.CMD_CLIMB})
 		"gather":
@@ -161,14 +166,21 @@ func _on_hud_action(action_id: String) -> void:
 			if local_view != null: local_view.set_action("cast")
 		"swim", "dive":
 			if local_view != null: local_view.set_traversal_mode("swim", 0.8 if action_id == "dive" else 0.2)
+			if camera_rig != null: camera_rig.set_motion_mode("swim")
 		"glide", "fly":
 			if local_view != null: local_view.set_traversal_mode("glide")
+			if camera_rig != null: camera_rig.set_motion_mode("glide")
 		"ground":
 			if local_view != null: local_view.set_traversal_mode("ground")
+			if camera_rig != null: camera_rig.set_motion_mode("ground")
 		"crawl", "hover":
 			if local_view != null: local_view.set_traversal_mode(action_id)
+			if camera_rig != null: camera_rig.set_motion_mode("glide" if action_id == "hover" else "ground")
 		"dodge", "roll", "block", "guard", "parry", "bow_draw", "eat", "drink", "fish", "cheer", "dance", "sit", "sleep", "craft", "pet", "salute", "throw", "interact", "push", "pull", "dig", "clap", "point", "laugh", "cry", "kneel", "pray", "carry":
 			if local_view != null: local_view.set_action(action_id)
+
+func _on_footstep(side: String, intensity: float) -> void:
+	if camera_rig != null: camera_rig.trigger_feedback("step", intensity, side)
 
 func _on_event(ev: Dictionary) -> void:
 	if str(ev.get("player", "")) != client.player_id: return
@@ -198,3 +210,4 @@ func _exit_tree() -> void:
 	if EventBus.hud_action.is_connected(_on_hud_action): EventBus.hud_action.disconnect(_on_hud_action)
 	if client != null and client.event_received.is_connected(_on_event): client.event_received.disconnect(_on_event)
 	if client != null and client.rejected.is_connected(_on_rejected): client.rejected.disconnect(_on_rejected)
+	if local_view != null and local_view.footstep.is_connected(_on_footstep): local_view.footstep.disconnect(_on_footstep)
