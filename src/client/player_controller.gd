@@ -157,7 +157,7 @@ func _on_hud_action(action_id: String) -> void:
 			if local_view != null: local_view.set_traversal_mode("glide")
 		"ground":
 			if local_view != null: local_view.set_traversal_mode("ground")
-		"dodge", "roll", "block", "guard", "parry", "bow_draw", "eat", "drink", "fish", "cheer", "dance", "sit", "sleep", "craft", "pet", "salute", "throw", "interact":
+		"dodge", "roll", "block", "guard", "parry", "bow_draw", "eat", "drink", "fish", "cheer", "dance", "sit", "sleep", "craft", "pet", "salute", "throw", "interact", "push", "pull", "dig", "clap", "point", "laugh", "cry", "kneel", "pray", "carry", "crawl", "hover":
 			if local_view != null: local_view.set_action(action_id)
 
 func _on_event(ev: Dictionary) -> void:
