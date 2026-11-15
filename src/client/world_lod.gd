@@ -66,7 +66,7 @@ static func add_near_child(root: Node3D, child: Node) -> void:
 	else:
 		root.add_child(child)
 
-static func update(root: Node3D, distance: float, quality: String, force_3d: bool = false) -> void:
+static func update(root: Node3D, distance: float, quality: String, force_3d: bool = false, camera_position: Vector3 = Vector3.ZERO) -> void:
 	if root == null or not root.has_meta("world_lod_near"):
 		return
 	var near_root := root.get_meta("world_lod_near") as Node3D
@@ -90,6 +90,8 @@ static func update(root: Node3D, distance: float, quality: String, force_3d: boo
 	var impostor_active := bool(root.get_meta("world_lod_impostor_active", true))
 	near_root.visible = root_active and not far_state and not culled
 	sprite.visible = root_active and far_state and not culled and impostor_active
+	if sprite.hframes > 1:
+		sprite.frame = direction_frame(root, camera_position, sprite.hframes)
 	root.set_meta("world_lod_far", far_state)
 
 static func set_impostor_active(root: Node3D, active: bool) -> void:
@@ -102,16 +104,51 @@ static func set_impostor_active(root: Node3D, active: bool) -> void:
 			sprite.visible = false
 
 static func _texture_for(kind: String, type_id: String) -> Texture2D:
+	var instance_key := kind + "|" + type_id
+	if _texture_cache.has(instance_key):
+		return _texture_cache[instance_key] as Texture2D
+	var specific_path := _specific_texture_path(kind, type_id)
+	if not specific_path.is_empty() and ResourceLoader.exists(specific_path):
+		var specific := load(specific_path) as Texture2D
+		if specific != null:
+			_texture_cache[instance_key] = specific
+			return specific
 	var key := _texture_key(kind, type_id)
 	if _texture_cache.has(key):
-		return _texture_cache[key] as Texture2D
+		var shared := _texture_cache[key] as Texture2D
+		_texture_cache[instance_key] = shared
+		return shared
 	var path := str(TEXTURES.get(key, TEXTURES["bush"]))
 	var texture := load(path) as Texture2D
 	if texture == null and key != "bush":
 		texture = load(TEXTURES["bush"]) as Texture2D
 	if texture != null:
 		_texture_cache[key] = texture
+		_texture_cache[instance_key] = texture
 	return texture
+
+## Optional baked atlas convention: 8 horizontal frames, frame 0 faces model front (-Z).
+## Add one PNG per imported model without changing the view or gameplay code.
+static func _specific_texture_path(kind: String, type_id: String) -> String:
+	var folder := ""
+	match kind:
+		"creature": folder = "creatures"
+		"node": folder = "plants"
+		"structure": folder = "structures"
+		_: return ""
+	return "res://assets/impostors/models/%s/%s.png" % [folder, type_id]
+
+## Returns the nearest 8-way baked view relative to the model's front (-Z).
+static func direction_frame(root: Node3D, camera_position: Vector3, frame_count: int) -> int:
+	if root == null or frame_count <= 1:
+		return 0
+	var to_camera := camera_position - root.global_position
+	to_camera.y = 0.0
+	if to_camera.length_squared() < 0.0001:
+		return 0
+	var world_angle := atan2(to_camera.x, to_camera.z)
+	var relative_angle := wrapf(world_angle - PI - root.global_rotation.y, -PI, PI)
+	return int(round(fposmod(relative_angle, TAU) / TAU * float(frame_count))) % frame_count
 
 static func _texture_key(kind: String, type_id: String) -> String:
 	var id := type_id.to_lower()

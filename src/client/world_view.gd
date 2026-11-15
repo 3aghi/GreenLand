@@ -51,7 +51,7 @@ func _update_lod_collection(collection: Dictionary, camera_position: Vector3, lo
 			continue
 		var force_3d := skip_local and str(key) == local_id
 		var distance := camera_position.distance_to(view.global_position)
-		WorldLod.update(view, distance, _graphics_quality, force_3d)
+		WorldLod.update(view, distance, _graphics_quality, force_3d, camera_position)
 
 func _ready() -> void:
 	_ensure_roots()
