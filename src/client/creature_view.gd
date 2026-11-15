@@ -13,6 +13,12 @@ var creature_id := ""
 var creature_type := ""
 var avatar: Node3D
 var animation := AnimationDriver.new()
+var secondary_motion := SecondaryMotionRig.new()
+var _motion_mode := "ground"
+var _secondary_prev_position := Vector3.ZERO
+var _secondary_velocity := Vector3.ZERO
+var _secondary_prev_yaw := 0.0
+var _secondary_has_prev := false
 var health_label: Label3D
 var tamed_label: Label3D
 var _target := Vector3.ZERO
@@ -25,10 +31,14 @@ func setup(id: String, type_id: String) -> void:
 	avatar = PlaceholderFactory.make("creature", type_id)
 	add_child(avatar)
 	animation.bind(PlaceholderFactory.parts_of(avatar))
+	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "creature")
+	_secondary_has_prev = false
 	var def: Dictionary = {}
 	var game_data: Variant = _get_game_data()
 	if game_data != null:
 		def = game_data.get_def("creatures", type_id)
+	_motion_mode = "swim" if bool(def.get("underwater", false)) else ("glide" if bool(def.get("can_fly", false)) else "ground")
+	animation.set_locomotion_mode(_motion_mode)
 	health_label = Label3D.new()
 	health_label.position = Vector3(0, float(def.get("size", 1.0)) + 0.5, 0)
 	health_label.font_size = 18
