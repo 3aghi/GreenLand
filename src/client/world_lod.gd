@@ -19,6 +19,7 @@ const TEXTURES := {
 }
 static var _texture_cache: Dictionary = {}
 static var _model_atlas_cache: Dictionary = {}
+static var _model_bounds_cache: Dictionary = {}
 
 static func attach(root: Node3D, kind: String, type_id: String, height: float = 2.0) -> Sprite3D:
 	if root == null:
@@ -46,7 +47,7 @@ static func attach(root: Node3D, kind: String, type_id: String, height: float = 
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	if is_model_atlas:
 		sprite.hframes = 8
-		var bounds := ModelOverride._aabb(root)
+		var bounds := _model_bounds_for(root, kind, type_id)
 		if bounds.size.length_squared() > 0.0001:
 			sprite.pixel_size = model_atlas_span(bounds) / maxf(float(texture.get_height()), 1.0)
 			sprite.position.y = bounds.position.y + bounds.size.y * 0.5
@@ -164,6 +165,16 @@ static func direction_frame(root: Node3D, camera_position: Vector3, frame_count:
 	var world_angle := atan2(to_camera.x, to_camera.z)
 	var relative_angle := wrapf(world_angle - PI - root.global_rotation.y, -PI, PI)
 	return int(round(fposmod(relative_angle, TAU) / TAU * float(frame_count))) % frame_count
+
+## Mesh bounds are identical for instances of the same imported model; cache once per model type.
+static func _model_bounds_for(root: Node3D, kind: String, type_id: String) -> AABB:
+	var key := kind + "|" + type_id
+	if _model_bounds_cache.has(key):
+		return _model_bounds_cache[key] as AABB
+	var bounds := ModelOverride._aabb(root)
+	if bounds.size.length_squared() > 0.0001:
+		_model_bounds_cache[key] = bounds
+	return bounds
 
 ## Must match the baker's orthographic camera span and 8-frame atlas aspect ratio.
 static func model_atlas_span(bounds: AABB, frame_size: Vector2i = Vector2i(192, 256)) -> float:
