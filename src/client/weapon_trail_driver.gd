@@ -22,6 +22,7 @@ var _material: StandardMaterial3D
 var _action := ""
 var _swing_count := 0
 var _spark_pool: Array[Dictionary] = []
+var _spark_materials: Dictionary = {}
 var _spark_cursor := 0
 var _spark_events := 0
 
@@ -96,6 +97,18 @@ func _build_spark_pool() -> void:
 		add_child(spark)
 		_spark_pool.append({"node": spark, "velocity": Vector3.ZERO, "life": 0.0, "max_life": 0.28})
 
+func _spark_material(tint: Color) -> StandardMaterial3D:
+	var key := tint.to_html()
+	if _spark_materials.has(key): return _spark_materials[key] as StandardMaterial3D
+	var material := StandardMaterial3D.new()
+	material.albedo_color = tint
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.emission_enabled = true
+	material.emission = tint
+	material.emission_energy_multiplier = 1.8
+	_spark_materials[key] = material
+	return material
+
 func trigger_spark(world_position: Vector3, tint: Color = Color("#FFE09A"), strength: float = 1.0) -> void:
 	var local_position := to_local(world_position)
 	var count := 6 if quality == "low" else (9 if quality == "medium" else 14)
@@ -106,13 +119,7 @@ func trigger_spark(world_position: Vector3, tint: Color = Color("#FFE09A"), stre
 		var angle := float(i) * TAU / float(count) + float(_spark_events % 7) * 0.31
 		var velocity := Vector3(cos(angle), absf(sin(angle)) * 0.8 + 0.15, sin(angle * 1.37)) * (1.2 * strength)
 		node.position = local_position
-		var material := StandardMaterial3D.new()
-		material.albedo_color = tint
-		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		material.emission_enabled = true
-		material.emission = tint
-		material.emission_energy_multiplier = 1.8
-		node.material_override = material
+		node.material_override = _spark_material(tint)
 		node.scale = Vector3.ONE * (0.75 + strength * 0.3)
 		node.visible = true
 		entry["velocity"] = velocity
@@ -167,6 +174,10 @@ func clear() -> void:
 	_history.clear()
 	if _immediate != null: _immediate.clear_surfaces()
 	if _mesh_instance != null: _mesh_instance.visible = false
+	for entry in _spark_pool:
+		var spark := entry["node"] as MeshInstance3D
+		spark.visible = false
+		entry["life"] = 0.0
 
 func _weapon_tip_global() -> Vector3:
 	if weapon != null and is_instance_valid(weapon):
