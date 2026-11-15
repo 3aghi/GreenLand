@@ -50,6 +50,22 @@ static func apply(avatar: Node3D, creature_id: String, definition: Dictionary) -
 	elif id.contains("wolf") or id.contains("lynx") or id.contains("bear"):
 		_mane(body, Color("#D5D7DA") if "frost" in id else Color("#5C4538"))
 		result["applied"].append("mane")
+	if id.contains("fox"):
+		_fox_tail(body)
+		result["applied"].append("fox_tail")
+	if id.contains("scorpion"):
+		_scorpion_tail(body)
+		result["applied"].append("scorpion_stinger")
+	if id.contains("slime"):
+		_slime_core(body)
+		result["applied"].append("slime_core")
+	if id.contains("imp"):
+		if head != null: _horn_pair(head, Color("#8E5C9E"), 0.22, 0.12)
+		_imp_winglets(body)
+		result["applied"].append("imp_horns_wings")
+	if id.contains("skeleton"):
+		_skeleton_ribs(body)
+		result["applied"].append("rib_armor")
 	elif id.contains("ray") or bool(definition.get("underwater", false)):
 		_aquatic_fins(body)
 		result["applied"].append("fins")
@@ -212,6 +228,50 @@ static func _collar(body: Node3D, color: Color) -> void:
 	ring.ring_segments = 16
 	_part(body, ring, color, Vector3(0, 0.16, -0.37), Vector3.ONE, Vector3(PI * 0.5, 0, 0), 0.0, 0.25, "CompanionCollar")
 	_ell(body, Vector3(0.045, 0.06, 0.035), Color("#E9CF79"), Vector3(0, 0.11, -0.58), Vector3.ZERO, 0.15, "CollarBell")
+
+static func _fox_tail(body: Node3D) -> void:
+	var plume := Node3D.new()
+	plume.name = "FoxTailPlume"
+	plume.position = Vector3(0, 0.06, 0.46)
+	body.add_child(plume)
+	for i in 5:
+		var side := (float(i) - 2.0) * 0.045
+		_ell(plume, Vector3(0.065, 0.08, 0.2), Color("#C77D43") if i % 2 == 0 else Color("#E8D7BD"), Vector3(side, 0.04, float(i) * 0.08), Vector3(0.28, 0, side * 2.0), 0.0, "FoxTailTuft")
+	_ell(plume, Vector3(0.07, 0.08, 0.12), Color("#F2E8D6"), Vector3(0, 0.04, 0.42), Vector3.ZERO, 0.0, "FoxTailTip")
+
+static func _scorpion_tail(body: Node3D) -> void:
+	var tail := Node3D.new()
+	tail.name = "ScorpionTailRig"
+	tail.position = Vector3(0, 0.2, 0.42)
+	body.add_child(tail)
+	for i in 5:
+		var t := float(i)
+		_ell(tail, Vector3(0.075 - t * 0.007, 0.07 - t * 0.004, 0.09), Color("#5E4C68").lerp(Color("#B88B5A"), t * 0.12), Vector3(0, t * 0.1, t * 0.1), Vector3(0.0, 0, 0.12))
+	_cone(tail, 0.2, 0.075, Color("#B78B58"), Vector3(0, 0.56, 0.54), Vector3(PI * 0.55, 0, 0), "ScorpionStinger")
+	_ell(tail, Vector3(0.055, 0.055, 0.055), Color("#E6B45F"), Vector3(0, 0.49, 0.5), Vector3.ZERO, 0.25, "StingerGlow")
+
+static func _slime_core(body: Node3D) -> void:
+	_ell(body, Vector3(0.16, 0.16, 0.12), Color("#B5F4D6"), Vector3(0, 0.08, -0.04), Vector3.ZERO, 1.1, "SlimeCore")
+	_ell(body, Vector3(0.07, 0.07, 0.05), Color("#F2FFD8"), Vector3(0, 0.1, -0.14), Vector3.ZERO, 1.6, "SlimeCoreHighlight")
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.18
+	ring.outer_radius = 0.2
+	ring.rings = 8
+	ring.ring_segments = 20
+	_part(body, ring, Color("#8EEBC8"), Vector3(0, -0.02, 0), Vector3.ONE, Vector3(PI * 0.5, 0, 0), 0.65, 0.0, "SlimeAura")
+
+static func _imp_winglets(body: Node3D) -> void:
+	for side in [-1.0, 1.0]:
+		_plate(body, Vector3(0.04, 0.24, 0.28), Color("#704C83"), Vector3(side * 0.3, 0.22, 0.12), Vector3(0, 0, side * 0.35), "ImpWing")
+		_ell(body, Vector3(0.035, 0.08, 0.035), Color("#B58AC6"), Vector3(side * 0.38, 0.28, 0.0), Vector3.ZERO, 0.0, "ImpWingJoint")
+
+static func _skeleton_ribs(body: Node3D) -> void:
+	for i in 4:
+		var y := 0.12 + float(i) * 0.11
+		for side in [-1.0, 1.0]:
+			_part(body, _cylinder_mesh(0.025, 0.025, 0.28), Color("#E3D9C6"), Vector3(side * 0.16, y, -0.02), Vector3.ONE, Vector3(0, 0, side * -0.2), 0.0, 0.0, "RibBone")
+		_ell(body, Vector3(0.035, 0.03, 0.03), Color("#F0E7D6"), Vector3(0, y, -0.04), Vector3.ZERO, 0.0, "Sternum")
+	_plate(body, Vector3(0.12, 0.055, 0.06), Color("#C8BDAA"), Vector3(0, 0.62, -0.04), Vector3.ZERO, "BoneCollar")
 
 static func cache_status() -> Dictionary:
 	return {"materials": _materials.size(), "meshes": _meshes.size()}
