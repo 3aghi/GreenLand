@@ -312,17 +312,25 @@ func trigger_interaction(action: String = "interact") -> void:
 		else: _interaction_nodes["door_open"] = not bool(_interaction_nodes.get("door_open", false))
 
 func _add_door() -> void:
-	var pivot := Node3D.new()
-	pivot.name = "Quill_DoorHinge"
-	pivot.position = Vector3(-0.42, 0.95, -0.12)
-	target.add_child(pivot)
-	_mesh(pivot, _box(Vector3(0.84, 1.82, 0.12)), Color("#8C603E"), Vector3(0.42, 0, 0))
-	_mesh(pivot, _box(Vector3(0.66, 0.035, 0.025)), Color("#C99A5C"), Vector3(0.42, 0.48, -0.075))
-	_mesh(pivot, _box(Vector3(0.66, 0.035, 0.025)), Color("#C99A5C"), Vector3(0.42, -0.48, -0.075))
-	_mesh(pivot, _sphere(0.045), Color("#E4C67D"), Vector3(0.72, -0.02, -0.1))
+	var pivot: Node3D = null
+	for candidate in target.find_children("*", "Node3D", true, false):
+		var node := candidate as Node3D
+		var key := node.name.to_lower()
+		if "door_panel" in key or "door_leaf" in key or key == "door":
+			pivot = node
+			break
+	if pivot == null:
+		pivot = Node3D.new()
+		pivot.name = "Quill_DoorHinge"
+		pivot.position = Vector3(-0.42, 0.95, -0.12)
+		target.add_child(pivot)
+		_mesh(pivot, _box(Vector3(0.84, 1.82, 0.12)), Color("#8C603E"), Vector3(0.42, 0, 0))
+		_mesh(pivot, _box(Vector3(0.66, 0.035, 0.025)), Color("#C99A5C"), Vector3(0.42, 0.48, -0.075))
+		_mesh(pivot, _box(Vector3(0.66, 0.035, 0.025)), Color("#C99A5C"), Vector3(0.42, -0.48, -0.075))
+		_mesh(pivot, _sphere(0.045), Color("#E4C67D"), Vector3(0.72, -0.02, -0.1))
+		_procedural.append(pivot)
 	_track_interaction("door", pivot)
 	_interaction_nodes["door_open"] = false
-	_procedural.append(pivot)
 
 func _add_well() -> void:
 	_mesh(target, _box(Vector3(0.92, 0.16, 0.92)), Color("#8C795F"), Vector3(0, 0.08, 0))
