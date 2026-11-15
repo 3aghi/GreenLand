@@ -166,7 +166,7 @@ REUSE-FIRST: Reiterated the team rule in BOARD: search and extend existing syste
 
 FILES: `src/client/vfx_manager.gd`, `src/client/item_model_factory.gd`, `docs/team/BOARD.md`, this log.
 
-CHANGE SIZE: 431 + 127 = 558 added source lines across the two runtime files (before documentation), meeting the requested ~500-line scope with reusable functionality rather than filler.
+CHANGE SIZE: GitHub compare reports 498 additions / 70 deletions in `vfx_manager.gd` and 157 additions / 15 deletions in `item_model_factory.gd`: 655 source-line additions, 85 deletions, net +570 across the two runtime files (documentation excluded). This exceeds the requested ~500 additions with reusable functionality rather than filler.
 
 TESTS/BUILD: Not run by design per owner instruction. No Godot parser/import, GDScript suite, render, Android APK or device performance claim is made. VERIFY checklist is in BOARD for the Claude/Godot teammate.
 
