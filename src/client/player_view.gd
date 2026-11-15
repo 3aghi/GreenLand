@@ -222,6 +222,16 @@ var _footstep_vfx: FootstepVFXDriver
 var _weapon_trail: WeaponTrailDriver
 
 ## Remember the equipped items (slot -> item id) and refresh the 3D item in the right hand.
+func visual_diagnostics() -> Dictionary:
+	var report := RigDiagnostics.audit_player(avatar)
+	report["animation_state"] = animation.state
+	report["animation_progress"] = animation.action_progress()
+	report["animation_tuning"] = animation.creature_tuning_snapshot()
+	report["equipment_visuals"] = _equipment_visuals.size()
+	report["weapon_trail"] = _weapon_trail.diagnostics() if _weapon_trail != null else {}
+	report["footsteps"] = _footstep_vfx.diagnostics() if _footstep_vfx != null else {}
+	return report
+
 func set_equipment(equip: Dictionary, data: GameData) -> void:
 	_equip = equip.duplicate(true)
 	_refresh_held(data)
