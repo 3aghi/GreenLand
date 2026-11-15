@@ -32,6 +32,7 @@ var world_map_panel: WorldMapUI
 var activities_panel: WorldActivitiesUI
 var chat_panel: ChatUI
 var lobby_panel: LobbyUI
+var lan_code_ui: LanSessionCodeUI
 var _continue_snapshot: Dictionary = {}
 var _applied_graphics_quality := ""
 
@@ -172,6 +173,8 @@ func _on_welcomed(pid: String, loading: LoadingUI) -> void:
 	controller.sprint_changed.connect(actions.action_buttons.set_sprint_active)
 	actions.refresh_player()
 	if status_label != null: status_label.queue_free()
+	if Game.mode == Game.Mode.LAN_HOST:
+		_show_lan_session_code()
 
 func _process(_delta: float) -> void:
 	UiKit.blocked = _has_modal()
@@ -182,6 +185,22 @@ func _process(_delta: float) -> void:
 	if build_ghost != null and is_instance_valid(build_ghost) and controller != null:
 		var forward := Basis(Vector3.UP, controller.facing_yaw) * Vector3(0.0, 0.0, -1.0)
 		build_ghost.update_preview(controller.predicted_position + forward * 4.0)
+
+func _show_lan_session_code() -> void:
+	if lan_code_ui != null and is_instance_valid(lan_code_ui):
+		lan_code_ui.queue_free()
+	lan_code_ui = LanSessionCodeUI.new()
+	lan_code_ui.name = "LanSessionCode"
+	add_child(lan_code_ui)
+	var code := ""
+	for raw_ip in IP.get_local_addresses():
+		var address := str(raw_ip)
+		if ":" in address or address.begins_with("127.") or address.begins_with("169.254."):
+			continue
+		if IP.is_valid_ip_address(address):
+			code = "GL1|%s|%d" % [address, int(SettingsStore.get_value("lan", "port", 47778))]
+			break
+	lan_code_ui.configure(code)
 
 func _selected_graphics_quality() -> String:
 	var fallback_index := clampi(PlatformUtils.performance_tier(), 0, 2)
