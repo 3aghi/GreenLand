@@ -149,6 +149,12 @@ func set_traversal_mode(mode: String, depth: float = 0.0) -> void:
 	if mode in ["swim", "glide", "climb", "ride", "sneak", "crawl", "hover"]:
 		animation.set_state(mode, _move_speed)
 
+func set_combat_style(style: String) -> void:
+	animation.set_combat_style(style)
+
+func set_gait_style(style: String, multiplier: float = 1.0) -> void:
+	animation.set_gait_style(style, multiplier)
+
 func set_aim_pose(yaw_radians: float, pitch_radians: float) -> void:
 	animation.set_aim(yaw_radians, pitch_radians)
 
