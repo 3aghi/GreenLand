@@ -25,6 +25,7 @@ var _last_sent_position := Vector3.ZERO
 var facing_yaw := 0.0
 var _send_timer := 0.0
 var _moving := false
+var _was_mounted := false
 
 func bind(p_client: GameClient, p_camera: CameraRig, p_joystick: TouchJoystick, p_view: PlayerView) -> void:
 	client = p_client
@@ -61,8 +62,15 @@ func _process(delta: float) -> void:
 	_moving = input_dir.length_squared() > 0.01
 	if jump_clock >= 0.0:
 		jump_clock += delta
-		if jump_clock >= JUMP_TIME: jump_clock = -1.0
+		if jump_clock >= JUMP_TIME:
+			jump_clock = -1.0
+			local_view.set_action("land")
 	var mount_speed := _mount_speed()
+	var mounted_now := mount_speed > 0.0
+	if mounted_now != _was_mounted:
+		local_view.set_traversal_mode("ride" if mounted_now else "ground")
+		local_view.set_action("mount" if mounted_now else "dismount")
+		_was_mounted = mounted_now
 	if _moving:
 		var basis := camera_rig.move_basis() if camera_rig != null else Basis.IDENTITY
 		var direction3 := basis * Vector3(input_dir.x, 0.0, input_dir.y)
@@ -109,7 +117,9 @@ func _mount_speed() -> float:
 func _on_hud_action(action_id: String) -> void:
 	match action_id:
 		"jump":
-			if jump_clock < 0.0: jump_clock = 0.0
+			if jump_clock < 0.0:
+				jump_clock = 0.0
+				local_view.set_action("jump")
 		"sprint_toggle":
 			sprint_on = not sprint_on
 			EventBus.toast_requested.emit("ui.sprint_on" if sprint_on else "ui.sprint_off", [])
@@ -126,6 +136,7 @@ func _on_hud_action(action_id: String) -> void:
 					elif kind == "pickaxe": anim = "mine"
 				local_view.set_action(anim)
 		"climb":
+			if local_view != null: local_view.set_traversal_mode("climb")
 			if client != null:
 				client.send_command({"type": Ids.CMD_CLIMB})
 		"gather":
@@ -140,6 +151,14 @@ func _on_hud_action(action_id: String) -> void:
 			if local_view != null: local_view.set_action("wave")
 		"cast":
 			if local_view != null: local_view.set_action("cast")
+		"swim", "dive":
+			if local_view != null: local_view.set_traversal_mode("swim", 0.8 if action_id == "dive" else 0.2)
+		"glide", "fly":
+			if local_view != null: local_view.set_traversal_mode("glide")
+		"ground":
+			if local_view != null: local_view.set_traversal_mode("ground")
+		"dodge", "roll", "block", "guard", "parry", "bow_draw", "eat", "drink", "fish", "cheer", "dance", "sit", "sleep", "craft", "pet", "salute", "throw", "interact":
+			if local_view != null: local_view.set_action(action_id)
 
 func _on_event(ev: Dictionary) -> void:
 	if str(ev.get("player", "")) != client.player_id: return
