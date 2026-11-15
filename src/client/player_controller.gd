@@ -129,11 +129,19 @@ func _on_hud_action(action_id: String) -> void:
 		"swing":
 			if local_view != null:
 				var anim := "attack"
-				# prefer tool-specific action animation when known
+				var style := "melee"
+				# Reuse the equipped item identity to select a matching attack pose.
 				if local_view.has_method("held_tool_kind"):
 					var kind := str(local_view.held_tool_kind())
-					if kind == "axe": anim = "chop"
-					elif kind == "pickaxe": anim = "mine"
+					match kind:
+						"axe": anim = "chop"; style = "heavy"
+						"pickaxe": anim = "mine"; style = "heavy"
+						"bow": style = "bow"
+						"spear": style = "spear"
+						"staff": style = "magic"
+						"dual": style = "dual"
+						_: style = "melee"
+				local_view.set_combat_style(style)
 				local_view.set_action(anim)
 		"climb":
 			if local_view != null: local_view.set_traversal_mode("climb")
