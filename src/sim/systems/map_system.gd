@@ -7,7 +7,7 @@
 class_name MapSystem
 extends SimSystem
 
-const MAP_COUNT := 10
+const MAP_COUNT := 13
 
 func setup(sim: Simulation) -> void:
 	sim.register_command(Ids.CMD_MAP_TRAVEL, _cmd_travel)
