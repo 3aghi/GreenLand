@@ -196,3 +196,10 @@ VERIFIED: CI run `43727925871` on head `0e591fda` — Godot 4.7.2, lint 198 file
 LIMITATIONS: No actual GLB atlas PNGs have been baked or visually reviewed; no physical Android FPS test was run by Quill. Do not describe the generic fallback as model-derived. PR #6 stays draft/open; do not merge without owner approval.
 
 NEXT: Claude should run the baker with Godot 4.7.2 under Xvfb after importing GLBs; inspect each generated PNG for correct front direction, alpha, pivot and crop; compare the 46 models against their near 3D views; fix any outliers; run full tests/check_all and Android export; then measure FPS/frame-time on the owner's phone in landscape. Preserve existing GLBs and all gameplay systems.
+
+## 2026-11-15 — Quill — final atlas framing correction
+
+- Replaced model yaw rotation during baking with camera orbit around the fixed model bounds. This exactly matches the runtime `direction_frame` mapping: frame 0 front (-Z), frame 1 front-left, frame 4 rear, frame 7 front-right.
+- Model-specific impostor sprite center now uses the imported model's AABB center; pixel size uses `WorldLod.model_atlas_span`, the same helper as the baker. Added a per-model AABB cache so thousands of repeated instances do not recalculate mesh bounds.
+- Baker SubViewport now owns an isolated `World3D`, uses orthographic KEEP_HEIGHT and the same camera span helper; it freezes idle animation pose before capturing frames. Added parser coverage for the baker and direction-frame regression checks.
+- Code head `dfcc359` includes these corrections. CI run `43728971013` is still in progress at the time of this note; do not call the latest head verified until it finishes.
