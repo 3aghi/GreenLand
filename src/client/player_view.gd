@@ -8,6 +8,7 @@ extends Node3D
 signal animation_phase(action: String, phase: String, progress: float)
 signal animation_finished(action: String)
 signal animation_state_changed(previous: String, current: String)
+signal footstep(side: String, intensity: float)
 
 const REMOTE_SMOOTH := 12.0
 var player_id := ""
@@ -41,10 +42,18 @@ func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id
 		avatar.queue_free()
 	avatar = PlaceholderFactory.make_player(p_id, gender, outfit_id)
 	add_child(avatar)
+	_footstep_vfx = FootstepVFXDriver.new()
+	_footstep_vfx.name = "FootstepVFX"
+	add_child(_footstep_vfx)
+	_weapon_trail = WeaponTrailDriver.new()
+	_weapon_trail.name = "WeaponTrail"
+	add_child(_weapon_trail)
+	_weapon_trail.setup(self)
 	animation.bind(PlaceholderFactory.parts_of(avatar))
 	if not animation.action_phase.is_connected(_on_animation_phase): animation.action_phase.connect(_on_animation_phase)
 	if not animation.action_finished.is_connected(_on_animation_finished): animation.action_finished.connect(_on_animation_finished)
 	if not animation.state_changed.is_connected(_on_animation_state_changed): animation.state_changed.connect(_on_animation_state_changed)
+	if not animation.footstep.is_connected(_on_footstep): animation.footstep.connect(_on_footstep)
 	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "player")
 	_secondary_has_prev = false
 	_create_name_tag()
@@ -109,9 +118,26 @@ func _update_locomotion(delta: float) -> void:
 
 func _on_animation_phase(action: String, phase: String, progress: float) -> void:
 	animation_phase.emit(action, phase, progress)
+	if action in ["attack", "chop", "mine", "cast", "throw"]:
+		if phase in ["action", "impact"]:
+			_weapon_trail.start(action, animation.combat_style())
+		elif phase in ["finish", "recover"]:
+			_weapon_trail.stop()
 
 func _on_animation_finished(action: String) -> void:
 	animation_finished.emit(action)
+	if _weapon_trail != null: _weapon_trail.stop()
+
+func _on_footstep(side: String, intensity: float) -> void:
+	footstep.emit(side, intensity)
+	if _footstep_vfx != null: _footstep_vfx.trigger_step(side, intensity)
+
+func set_surface_type(surface: String) -> void:
+	if _footstep_vfx != null: _footstep_vfx.set_surface_type(surface)
+
+func set_visual_quality(level: String) -> void:
+	if _footstep_vfx != null: _footstep_vfx.set_quality(level)
+	if _weapon_trail != null: _weapon_trail.set_quality(level)
 
 func _on_animation_state_changed(previous: String, current: String) -> void:
 	animation_state_changed.emit(previous, current)
@@ -186,6 +212,8 @@ var _held_item := ""
 var _held_node: Node3D = null
 var _held_timer := 0.0
 var _equipment_visuals: Array[Node3D] = []
+var _footstep_vfx: FootstepVFXDriver
+var _weapon_trail: WeaponTrailDriver
 
 ## Remember the equipped items (slot -> item id) and refresh the 3D item in the right hand.
 func set_equipment(equip: Dictionary, data: GameData) -> void:
@@ -212,6 +240,7 @@ func _refresh_held(data: GameData) -> void:
 	_held_item = item_id
 	if is_instance_valid(_held_node): _held_node.queue_free()
 	_held_node = null
+	if _weapon_trail != null: _weapon_trail.set_weapon(null)
 	var parts: Dictionary = PlaceholderFactory.parts_of(avatar)
 	var arm := parts.get("arm_r") as Node3D
 	if arm == null or item_id.is_empty() or data == null: return
@@ -222,6 +251,7 @@ func _refresh_held(data: GameData) -> void:
 	model.rotation = Vector3(-1.25, 0, 0)
 	arm.add_child(model)
 	_held_node = model
+	if _weapon_trail != null: _weapon_trail.set_weapon(_held_node)
 
 ## Rebuilds visual-only gear from the existing equipped item IDs and data definitions.
 ## Missing models/slots are skipped; the simulation equipment dictionary remains authoritative.
