@@ -129,20 +129,25 @@ func _collect_foliage() -> void:
 
 func _build_special_prop() -> void:
 	if target == null: return
-	if "windmill" in content_id or content_id == "mill":
+	if ("windmill" in content_id or content_id == "mill") and not _has_kind("rotor"):
 		_add_windmill_rotor()
-	elif "waterwheel" in content_id:
+	elif "waterwheel" in content_id and not _has_kind("wheel"):
 		_add_waterwheel()
-	elif "beacon" in content_id or "portal" in content_id:
+	elif ("beacon" in content_id or "portal" in content_id) and not _has_kind("glow"):
 		_add_beacon()
-	elif "campfire" in content_id or "hearth" in content_id or "firepit" in content_id:
+	elif ("campfire" in content_id or "hearth" in content_id or "firepit" in content_id) and not _has_kind("flame"):
 		_add_fire()
-	elif "banner" in content_id or "flag" in content_id:
+	elif ("banner" in content_id or "flag" in content_id) and not _has_kind("cloth"):
 		_add_banner()
-	elif "lantern" in content_id:
+	elif "lantern" in content_id and not _has_kind("glow"):
 		_add_lantern()
-	elif "fountain" in content_id:
+	elif "fountain" in content_id and not _has_kind("water"):
 		_add_fountain()
+
+func _has_kind(kind: String) -> bool:
+	for entry in _parts:
+		if str(entry.get("kind", "")) == kind: return true
+	return false
 
 func _material(color: Color, emission: float = 0.0, metallic: float = 0.0) -> StandardMaterial3D:
 	var key := "%s|%.2f|%.2f" % [color.to_html(), emission, metallic]
