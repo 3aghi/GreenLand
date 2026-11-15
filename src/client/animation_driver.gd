@@ -67,6 +67,11 @@ var _action_seed := 0.0
 var _creature_profile := "humanoid"
 var _gait_style := "auto"
 var _gait_multiplier := 1.0
+var _profile_stride_scale := 1.0
+var _profile_bounce := 1.0
+var _profile_head_bob := 1.0
+var _profile_tail_sway := 1.0
+var _profile_wing_rate := 1.0
 
 func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
@@ -144,6 +149,26 @@ func set_creature_profile(value: String) -> void:
 
 func creature_profile() -> String:
 	return _creature_profile
+
+## Apply validated species-specific animation tuning from CreatureMotionProfiles.
+func set_creature_tuning(profile: Dictionary) -> void:
+	_profile_stride_scale = clampf(float(profile.get("stride_scale", 1.0)), 0.5, 1.6)
+	_profile_bounce = clampf(float(profile.get("body_bob", 1.0)), 0.0, 2.0)
+	_profile_head_bob = clampf(float(profile.get("head_bob", 1.0)), 0.0, 2.0)
+	_profile_tail_sway = clampf(float(profile.get("tail_sway", 1.0)), 0.0, 2.0)
+	_profile_wing_rate = clampf(float(profile.get("wing_rate", 1.0)), 0.4, 2.5)
+	set_gait_style(str(profile.get("gait", "auto")), float(profile.get("gait_multiplier", 1.0)))
+
+func creature_tuning_snapshot() -> Dictionary:
+	return {
+		"archetype": _creature_profile,
+		"gait": _gait_style,
+		"stride_scale": _profile_stride_scale,
+		"body_bob": _profile_bounce,
+		"head_bob": _profile_head_bob,
+		"tail_sway": _profile_tail_sway,
+		"wing_rate": _profile_wing_rate,
+	}
 
 func set_combat_style(value: String) -> void:
 	_combat_style = value if value in ["melee", "heavy", "dual", "spear", "bow", "magic", "unarmed"] else "melee"
@@ -562,8 +587,8 @@ func _pose_glide() -> void:
 	_add("body", Vector3(0.2 + ripple, 0, 0))
 	_add("arm_l", Vector3(-0.28, 0, 1.1))
 	_add("arm_r", Vector3(-0.28, 0, -1.1))
-	_add("wing_l", Vector3(0.02, 0, 0.12 + ripple))
-	_add("wing_r", Vector3(0.02, 0, -0.12 - ripple))
+	_add("wing_l", Vector3(0.02, 0, 0.12 + ripple * _profile_wing_rate))
+	_add("wing_r", Vector3(0.02, 0, -0.12 - ripple * _profile_wing_rate))
 	_add("leg_l", Vector3(0.32, 0, 0.08))
 	_add("leg_r", Vector3(0.32, 0, -0.08))
 	_add("tail", Vector3(0.12, 0, 0))
@@ -720,14 +745,14 @@ func _pose_idle() -> void:
 
 func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 	if _travel_active:
-		var stride := stride_for_speed(_travel_speed)
+		var stride := stride_for_speed(_travel_speed) * _profile_stride_scale
 		_phase += TAU * _travel_dist / stride
 		amplitude = swing_for_stride(stride)
 	else:
 		_phase += dt * (base_freq + clampf(speed, 0.0, 12.0) * 0.45)
 	var s := sin(_phase)
 	var c := cos(_phase)
-	var bounce := absf(s) * amplitude * 0.10
+	var bounce := absf(s) * amplitude * 0.10 * _profile_bounce
 	var run_boost := 1.35 if amplitude > 0.85 else 1.0
 	# Biped alternation and quadruped diagonal/two-beat gallop share one distance-driven cycle.
 	if _creature_profile in ["quadruped", "dragon", "golem"]:
@@ -754,8 +779,8 @@ func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 	_add("arm_r", Vector3(s * amplitude * 0.85, 0, -0.08))
 	# torso lean + sway
 	_add("body", Vector3(0.06 + bounce + (0.12 if amplitude > 0.85 else 0.0), sin(_phase * 0.5) * 0.05, s * 0.06))
-	_add("head", Vector3(-bounce * 0.5, 0, -s * 0.04))
-	_add("tail", Vector3(0, s * 0.35, c * 0.1))
+	_add("head", Vector3(-bounce * 0.5 * _profile_head_bob, 0, -s * 0.04 * _profile_head_bob))
+	_add("tail", Vector3(0, s * 0.35 * _profile_tail_sway, c * 0.1 * _profile_tail_sway))
 	_add("cape", Vector3(-0.15 - amplitude * 0.1 - absf(s) * 0.08, 0, s * 0.04))
 	# Hair follows motion with lag-like sway (stronger when running)
 	_add("hair", Vector3(
@@ -775,11 +800,11 @@ func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 	))
 	# Creature-specific gait accents use the same distance-driven phase as the legs.
 	if _creature_profile in ["avian", "dragon"]:
-		var flap := sin(_phase * 1.65) * (0.22 if _creature_profile == "avian" else 0.34)
+		var flap := sin(_phase * 1.65 * _profile_wing_rate) * (0.22 if _creature_profile == "avian" else 0.34)
 		_add("wing_l", Vector3(flap, 0, 0.08 + flap * 0.4))
 		_add("wing_r", Vector3(flap, 0, -0.08 - flap * 0.4))
 	if _creature_profile == "aquatic":
-		_add("tail", Vector3(0, s * 0.48, c * 0.12))
+		_add("tail", Vector3(0, s * 0.48 * _profile_tail_sway, c * 0.12))
 		_add("fin_l", Vector3(0, 0, s * 0.18))
 		_add("fin_r", Vector3(0, 0, -s * 0.18))
 	if _creature_profile in ["quadruped", "dragon", "golem"]:
