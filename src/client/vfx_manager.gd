@@ -184,7 +184,7 @@ func _on_event(ev: Dictionary) -> void:
 				_last_hp = current_hp
 		Ids.EVT_PLAYER_HURT:
 			if _local_event(ev):
-				hurt(_player_position(), int(round(float(ev.get("damage", 0.0))))
+				hurt(_player_position(), int(round(float(ev.get("damage", 0.0)))))
 		Ids.EVT_CREATURE_TAMED:
 			tame(_creature_position(str(ev.get("creature", ""))))
 		Ids.EVT_MOUNTED:
@@ -275,7 +275,7 @@ func impact(pos: Vector3, critical: bool = false) -> void:
 
 func death_burst(pos: Vector3) -> void:
 	_burst(pos + Vector3.UP * 0.8, Color("#B8A1D9"), 0.65, 2.2, Vector3(0, 0.6, 0), 150.0, 22)
-	_ring(pos, Color("#B8A1D9"), 1.65, 0.7)
+	ring(pos, Color("#B8A1D9"), 1.65, 0.7)
 
 func ring(pos: Vector3, tint: Color = Color.WHITE, max_scale: float = 2.0, duration: float = RING_LIFETIME) -> void:
 	var index := _next_ring
