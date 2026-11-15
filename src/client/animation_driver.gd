@@ -50,6 +50,14 @@ func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
 	_rest.clear()
 	_rest_position.clear()
+	_from_pose.clear()
+	_last_pose.clear()
+	_from_position.clear()
+	_last_position.clear()
+	_blend = 1.0
+	_travel_active = false
+	_travel_dist = 0.0
+	_travel_speed = 0.0
 	for k in parts:
 		var n := parts[k] as Node3D
 		if n != null:
