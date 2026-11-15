@@ -28,6 +28,7 @@ func _setup_viewport() -> void:
 	_viewport.name = "ImpostorBakeViewport"
 	_viewport.size = FRAME_SIZE
 	_viewport.transparent_bg = true
+	_viewport.world_3d = World3D.new()
 	_viewport.own_world_3d = true
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(_viewport)
