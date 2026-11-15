@@ -4,7 +4,7 @@
 class_name AnimationActionProfiles
 extends RefCounted
 
-const DEFAULT_PHASES := {"start": 0.12, "action": 0.32, "impact": 0.58, "finish": 0.84, "recover": 1.0}
+const DEFAULT_PHASES := {"start": 0.18, "action": 0.34, "impact": 0.58, "finish": 0.82, "recover": 1.0}
 
 const ACTIONS := {
 	"attack": {"duration": 0.52, "style": "melee", "trail": true, "camera": "attack", "phases": DEFAULT_PHASES},
