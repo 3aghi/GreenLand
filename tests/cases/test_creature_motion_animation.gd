@@ -37,5 +37,20 @@ func run(t: TestCtx) -> void:
 	view._process(0.016)
 	t.check(view.animation._phase > phase_after_action, "run cycle resumes after the one-shot")
 
+
+	# Combat feedback uses the existing hurt/death clips instead of only a scale flash
+	# or instantly hiding a defeated creature.
+	var feedback := CreatureView.new()
+	feedback.animation = AnimationDriver.new()
+	feedback.play_hurt()
+	t.eq(feedback.animation.state, "hurt", "creature damage starts the hurt one-shot")
+	feedback.play_death()
+	t.eq(feedback.animation.state, "death", "creature defeat starts the death pose")
+	feedback._process(AnimationDriver.DEATH_TIME * 0.5)
+	t.check(feedback.visible, "death pose remains visible during its first half")
+	feedback._process(AnimationDriver.DEATH_TIME * 0.6)
+	t.check(not feedback.visible, "creature hides after the death pose finishes")
+	feedback.free()
+
 	view.free()
 	slow.free()
