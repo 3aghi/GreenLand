@@ -186,17 +186,30 @@ func _aquarium_collect(sim: Simulation, pid: String, cmd: Dictionary) -> Diction
 # Contracts are host-authoritative, stored in the player's world snapshot and
 # rotated on the existing accelerated world clock. No second quest manager.
 # ---------------------------------------------------------------------------
-const CONTRACT_CYCLE_TICKS := 4000 # four in-game hours at 20 ticks/second
-const CONTRACT_ACTIVE_LIMIT := 3
-const CONTRACT_OFFERS_PER_MAP := 4
+const CONTRACT_DEFAULT_GAME_HOURS := 4
+const CONTRACT_DEFAULT_ACTIVE_LIMIT := 3
+const CONTRACT_DEFAULT_OFFERS := 4
 const CONTRACT_BOARD_REACH := Rules.INTERACT_REACH + 4.0
 
 func _contract_catalog(sim: Simulation) -> Dictionary:
 	var root: Dictionary = sim.data.table("world_contracts")
 	return root.get("contracts", {}) as Dictionary
 
+func _contract_cycle_ticks(sim: Simulation) -> int:
+	var rotation: Dictionary = sim.data.table("world_contracts").get("rotation", {})
+	var game_hours := maxf(1.0, float(rotation.get("game_hours", CONTRACT_DEFAULT_GAME_HOURS)))
+	return maxi(1, roundi(game_hours * float(Simulation.TICK_RATE) * TimeSystem.DAY_LENGTH_SECONDS / 24.0))
+
+func _contract_active_limit(sim: Simulation) -> int:
+	var rotation: Dictionary = sim.data.table("world_contracts").get("rotation", {})
+	return maxi(1, int(rotation.get("active_limit", CONTRACT_DEFAULT_ACTIVE_LIMIT)))
+
+func _contract_offers_per_map(sim: Simulation) -> int:
+	var rotation: Dictionary = sim.data.table("world_contracts").get("rotation", {})
+	return maxi(1, int(rotation.get("offers_per_map", CONTRACT_DEFAULT_OFFERS)))
+
 func _contract_cycle(sim: Simulation) -> int:
-	return int(floor(float(sim.world.tick) / float(CONTRACT_CYCLE_TICKS)))
+	return int(floor(float(sim.world.tick) / float(_contract_cycle_ticks(sim))))
 
 func _near_contract_board(sim: Simulation, pid: String) -> bool:
 	var player: Dictionary = sim.world.players.get(pid, {})
@@ -226,7 +239,7 @@ func _contract_offer_ids(sim: Simulation, map_id: int) -> Array[String]:
 	if ids.is_empty(): return offers
 	var cycle := _contract_cycle(sim)
 	var start := posmod(map_id * 17 + cycle * 7, ids.size())
-	var count := mini(CONTRACT_OFFERS_PER_MAP, ids.size())
+	var count := mini(_contract_offers_per_map(sim), ids.size())
 	for offset in count:
 		offers.append(ids[(start + offset) % ids.size()])
 	return offers
@@ -259,7 +272,7 @@ func _contract_board(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictiona
 		"player": pid,
 		"map_id": map_id,
 		"cycle": cycle,
-		"refresh_ticks": (cycle + 1) * CONTRACT_CYCLE_TICKS - sim.world.tick,
+		"refresh_ticks": (cycle + 1) * _contract_cycle_ticks(sim) - sim.world.tick,
 		"active": active.duplicate(true),
 		"offers": payload,
 		"to": pid
@@ -328,7 +341,7 @@ func _contract_accept(sim: Simulation, pid: String, cmd: Dictionary) -> Dictiona
 	if not catalog.has(contract_id): return Simulation.fail("contract_missing")
 	var active: Dictionary = player.get("gl_contracts_active", {})
 	if active.has(contract_id): return Simulation.fail("contract_already_active")
-	if active.size() >= CONTRACT_ACTIVE_LIMIT: return Simulation.fail("contract_slots_full")
+	if active.size() >= _contract_active_limit(sim): return Simulation.fail("contract_slots_full")
 	var cycle := _contract_cycle(sim)
 	var history: Dictionary = player.get("gl_contract_history", {})
 	if history.has(contract_id) and (not bool(catalog[contract_id].get("repeatable", true)) or int(history.get(contract_id, -1)) == cycle):
