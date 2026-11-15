@@ -1735,5 +1735,6 @@
   "contract.site.m13_contract_25": "چشمه پنهان",
   "contract.site.m13_contract_26": "خور چوب‌های شناور",
   "ui.contract_board_near_portal": "کنار دروازهٔ همین نقشه بایست و دوباره تابلو را بخوان.",
-  "ui.contract_level_required": "نیازمند سطح %s"
+  "ui.contract_level_required": "نیازمند سطح %s",
+  "ui.abandon_contract": "رها کردن"
 }
