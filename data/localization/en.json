@@ -1381,5 +1381,19 @@
   "contract.m13_contract_25.name": "Colora Sunken Reach Contract 25",
   "contract.m13_contract_25.desc": "Travel through Colora Sunken Reach, complete Gather 11 shell and Gather 3 mossback_scale and Hunt 3 glacial_wyrm, and return to the regional board for your reward.",
   "contract.m13_contract_26.name": "Colora Sunken Reach Contract 26",
-  "contract.m13_contract_26.desc": "Travel through Colora Sunken Reach, complete Clear a ruin 1 objectives and Craft 1 aquarium_glass, and return to the regional board for your reward."
+  "contract.m13_contract_26.desc": "Travel through Colora Sunken Reach, complete Clear a ruin 1 objectives and Craft 1 aquarium_glass, and return to the regional board for your reward.",
+  "map.11": "Lumera Sky Isles",
+  "map.12": "Tarnus Ember Deep",
+  "map.13": "Colora Sunken Reach",
+  "biome.floating_isles": "Floating Isles",
+  "biome.ember_depths": "Ember Depths",
+  "biome.sunken_reach": "Sunken Reach",
+  "ui.regional_contracts": "Regional contracts",
+  "ui.regional_contracts_hint": "Take a short expedition from this land's portal board. New offers rotate every four in-game hours.",
+  "ui.load_contract_board": "Read regional board",
+  "ui.contract_active": "In progress",
+  "ui.contract_claimed": "Claimed this cycle",
+  "ui.accept_contract": "Accept",
+  "ui.claim_contract": "Claim reward",
+  "ui.contract_refresh_in": "Board refresh in about %s seconds"
 }
