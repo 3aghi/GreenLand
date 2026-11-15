@@ -85,6 +85,15 @@ func _ready() -> void:
 	ip_label.text = "Your IPs (tell joiners):\n" + _local_ips_text()
 	column.add_child(ip_label)
 
+	host_code_label = Label.new()
+	host_code_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	host_code_label.text = "Map code will appear after hosting starts."
+	column.add_child(host_code_label)
+	var copy_code := Button.new()
+	copy_code.text = "COPY MAP JOIN CODE"
+	copy_code.pressed.connect(_copy_host_code)
+	column.add_child(copy_code)
+
 	var host := Button.new()
 	host.text = "START HOST — open hotspot or stay on Wi-Fi"
 	host.custom_minimum_size = Vector2(0, 48)
@@ -216,17 +225,17 @@ static func parse_join_code(raw_code: String) -> Dictionary:
 	var address := ""
 	var port := 47778
 	if value.begins_with("GL1|"):
-		var parts := value.split("|", false)
-		if parts.size() != 3 or not parts[2].is_valid_int():
+		var code_parts := value.split("|", false)
+		if code_parts.size() != 3 or not code_parts[2].is_valid_int():
 			return {"ok": false}
-		address = parts[1].strip_edges()
-		port = int(parts[2])
+		address = code_parts[1].strip_edges()
+		port = int(code_parts[2])
 	elif value.count(":") == 1:
-		var parts := value.split(":", false)
-		if parts.size() != 2 or not parts[1].is_valid_int():
+		var address_parts := value.split(":", false)
+		if address_parts.size() != 2 or not address_parts[1].is_valid_int():
 			return {"ok": false}
-		address = parts[0].strip_edges()
-		port = int(parts[1])
+		address = address_parts[0].strip_edges()
+		port = int(address_parts[1])
 	else:
 		address = value
 	if not IP.is_valid_ip_address(address) or port < 1024 or port > 65535:
