@@ -69,13 +69,13 @@ func _build() -> void:
 	grid.columns = 3
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 6)
-	grid.add_theme_constant_override("v_separation", 6)
+	grid.add_theme_constant_override("v_separation", 4)
 	column.add_child(grid)
 	for entry in ACTIONS:
 		var action_id := str(entry[0])
 		var caption := str(entry[1])
 		var tile := ItemTile.make(UiIcons.action_icon(action_id), caption, Color("#D9E8EF"), UiKit.TEAL_RING)
-		tile.custom_minimum_size = Vector2(100, 60)
+		tile.custom_minimum_size = Vector2(100, 52)
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile.pressed.connect(_select.bind(action_id))
 		grid.add_child(tile)
