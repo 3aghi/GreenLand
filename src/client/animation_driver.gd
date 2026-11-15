@@ -822,6 +822,34 @@ func _pose_attack() -> void:
 	if t > 0.75:
 		recover = (t - 0.75) / 0.25
 	var swing := -0.4 * wind + 2.35 * strike * (1.0 - recover)
+	if _combat_style == "bow":
+		_pose_bow_draw()
+		return
+	if _combat_style == "magic":
+		_pose_cast()
+		return
+	if _combat_style == "spear":
+		_add("arm_r", Vector3(-1.05 * wind + 1.75 * strike, 0.12 * strike, -0.12))
+		_add("arm_l", Vector3(-0.82 * strike, 0, 0.16))
+		_add("body", Vector3(-0.12 * wind - 0.16 * strike, -0.32 * strike, -0.18 * strike))
+		_add("head", Vector3(0.12 * strike, 0, 0))
+		_add("leg_l", Vector3(0.2 * strike, 0, 0.08))
+		_add("leg_r", Vector3(-0.12 * strike, 0, -0.08))
+		return
+	if _combat_style == "dual":
+		_add("arm_r", Vector3(-swing, 0.12 * strike, -0.38 * strike))
+		_add("arm_l", Vector3(0.35 - swing * 0.72, -0.1 * strike, 0.42 * strike))
+		_add("body", Vector3(0.08 * wind - 0.22 * strike, -0.42 * strike, 0.16 * strike))
+		_add("head", Vector3(0.18 * strike, 0, 0))
+		return
+	if _combat_style == "unarmed":
+		_add("arm_r", Vector3(-swing * 0.82, 0.08 * strike, -0.18 * strike))
+		_add("arm_l", Vector3(-0.35 * strike, 0, 0.3 * strike))
+		_add("body", Vector3(-0.08 * strike, -0.28 * strike, 0.08 * strike))
+		_add("head", Vector3(0.12 * strike, 0, 0))
+		return
+	if _combat_style == "heavy":
+		swing *= 1.28
 	_add("arm_r", Vector3(-swing, 0.15 * strike, -0.35 * strike))
 	_add("arm_l", Vector3(-0.55 * strike, 0, 0.25 * strike))
 	_add("body", Vector3(0.08 * wind - 0.2 * strike, -0.45 * strike, 0.12 * strike))
