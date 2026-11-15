@@ -478,6 +478,7 @@ func _burst(pos: Vector3, tint: Color, life: float, velocity: float, gravity: Ve
 	var particle := _particles[_next_particle] as CPUParticles3D
 	_next_particle = (_next_particle + 1) % PARTICLE_POOL
 	particle.global_position = pos
+	particle.visible = true
 	particle.color = tint
 	particle.lifetime = maxf(0.1, life)
 	particle.amount = _scaled_amount(amount)
