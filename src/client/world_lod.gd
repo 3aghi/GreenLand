@@ -58,7 +58,9 @@ static func attach(root: Node3D, kind: String, type_id: String, height: float = 
 static func add_near_child(root: Node3D, child: Node) -> void:
 	if root == null or child == null:
 		return
-	var near_root := root.get_meta("world_lod_near", null) as Node3D
+	var near_root: Node3D = null
+	if root.has_meta("world_lod_near"):
+		near_root = root.get_meta("world_lod_near") as Node3D
 	if near_root != null and is_instance_valid(near_root):
 		near_root.add_child(child)
 	else:

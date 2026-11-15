@@ -90,6 +90,9 @@ func _test_foot_clearance(t: TestCtx) -> void:
 	var left_leg := parts.get("leg_l") as Node3D
 	var right_leg := parts.get("leg_r") as Node3D
 	var body := parts.get("body") as Node3D
+	var left_rest := left_leg.position
+	var right_rest := right_leg.position
+	var body_rest := body.position
 	driver.set_state("walk", 4.6)
 	driver.set_travel(0.04, 4.6)
 	driver.update(1.0 / 60.0)
@@ -102,8 +105,8 @@ func _test_foot_clearance(t: TestCtx) -> void:
 	t.check(lift_after_transition > lift_before_idle * 0.45, "foot clearance blends instead of snapping when stopping")
 	for i in 24:
 		driver.update(1.0 / 60.0)
-	t.check(absf(left_leg.position.y) < 0.0001 and absf(right_leg.position.y) < 0.0001, "idle blend restores both feet to their rig rest positions")
-	t.check(absf(body.position.y) < 0.0001, "idle blend restores torso height")
+	t.check(left_leg.position.distance_to(left_rest) < 0.0001 and right_leg.position.distance_to(right_rest) < 0.0001, "idle blend restores both feet to their rig rest positions")
+	t.check(body.position.distance_to(body_rest) < 0.0001, "idle blend restores torso height")
 	player.free()
 
 func _test_player_view(t: TestCtx) -> void:
