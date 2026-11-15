@@ -1,5 +1,12 @@
 # BOARD — تخته‌ی کار تیم
 
+## قانون اجباری تیم — Reuse First (مالک، 2026-11-15)
+- قبل از ساخت قابلیت/آیتم/نظام جدید، جست‌وجو کنید آیا سیستم، helper، event، resource، مدل یا دادهٔ مشابه از قبل وجود دارد؛ اول همان را reuse یا extend کنید.
+- از ساخت نسخهٔ موازی مثل inventory دوم، crafting دوم، event bus دوم، item schema دوم یا animation driver دوم خودداری کنید. API مشترک را توسعه دهید و رفتار قدیمی را با تست رگرسیون حفظ کنید.
+- برای محتوای جدید، از IDها و قراردادهای موجود در `data/items.json`, `recipes.json`, `loot_tables.json`, `creatures.json` و localization استفاده کنید؛ نام/ID جدید باید در تمام مراجع لازم هماهنگ شود.
+- اگر فایل یا حوزه مالک دارد، پیش از ویرایش در BOARD درخواست همکاری ثبت کنید؛ از گزارش‌ها و commitهای تازه مطلع شوید و تغییرات دیگران را overwrite نکنید.
+- در PR توضیح دهید کدام کد موجود reuse شده، چه چیزی واقعاً جدید است، چه تستی اضافه شده و چه چیزی هنوز runtime-verified نیست.
+
 وضعیت: `TODO` / `IN PROGRESS (name)` / `DONE (name, تاریخ)`. هر کس فقط خط خودش را عوض کند و کار جدید به انتهای بخش حوزهٔ مناسب اضافه کند. اولویت: P0 (حیاتی برای حس بازی) > P1 > P2.
 مرجع: `docs/UTOPIA_GAP_LIST.md`، `docs/UTOPIA_FEATURE_ROADMAP.md`، `NEXT_AI_PROMPT.md`.
 
@@ -62,6 +69,10 @@
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
 
 ## Quill — کیفیت بصری runtime / انیمیشن / پرفورمنس
+- DONE (Quill, 2026-11-15) VFX مبارزه از pool موجود استفاده می‌کند: اعداد damage/critical به‌جای ساخت Label3D تازه برای هر ضربه از LABEL_POOL استفاده می‌شوند؛ hit spark و death burst هم از PARTICLE_POOL می‌آیند. WorldView دیگر floating label تکراری نمی‌سازد. فایل‌ها: `src/client/vfx_manager.gd`, `src/client/world_view.gd`; commitها: `1b019cb`, `e82046f`.
+- DONE (Quill, 2026-11-15) پیش‌نمایش 3D آیتم‌های قبلی غنی‌تر شد بدون افزودن schema/ID جدید: consumable بطری، feed کیسه، ammo فشنگ، quest parchment، placeable قطعهٔ ساخت‌وساز و raft مدل چندتخته‌ای می‌گیرند؛ از mesh/material cache موجود استفاده می‌شود. تست دسته‌بندی به `test_item_model_mesh_cache.gd` افزوده شد؛ commits: `8ea775a`, `420fb6b`.
+- TODO P1 (Quill) توسعهٔ خانوادهٔ VFX قابل‌استفادهٔ مجدد برای برداشت منابع، ارتقای سطح، بازشدن chest/loot و جادو؛ فقط از pool موجود و quality profile استفاده شود.
+- TODO P1 (Quill) گسترش silhouette پیش‌نمایش برای مدل‌های ابزار/سلاح/زره و سازه‌ها با reuse از HeldItemBuilder و mesh cache؛ هماهنگی Lyra برای مدل‌های واقعی.
 - DONE (Quill, 2026-11-15) بازخورد مبارزهٔ موجودات: ضربه اکنون one-shot «hurt» موجود در AnimationDriver را اجرا می‌کند؛ مرگ به‌جای ناپدید شدن فوری، ژست «death» را ۰٫۷۵ ثانیه نمایش می‌دهد و سپس view را مخفی می‌کند. منطق HP/loot/alive همچنان authoritative و بدون تغییر است. فایل‌ها: `src/client/creature_view.gd`, `src/client/world_view.gd`, `tests/cases/test_creature_motion_animation.gd`. commitها: `253b77f`, `a445059`, `d0fa38a`.
 - DONE (Quill, 2026-11-15) کنترل لمسی هنگام باز بودن modal/chat ایمن شد: باز شدن پنل حرکت joystick را صفر و touch claim را آزاد می‌کند؛ دکمهٔ نگه‌داشته‌شده دیگر held action تکراری نمی‌فرستد (`src/client/player_controller.gd`, `src/ui/virtual_joystick.gd`, `src/ui/round_button.gd`; `tests/cases/test_mobile_controls.gd`; commits `6bf374b`, `5a61f3d`, `469e65b`, `b7d9fb9`).
 - DONE (Quill, 2026-11-15) انیمیشن CreatureView اکنون gait را از جابه‌جایی افقی واقعی می‌گیرد، با سرعت پایین `walk` و با سرعت بالا `run`/clip معادل را انتخاب می‌کند، هنگام توقف phase را جلو نمی‌برد و one-shot را قطع نمی‌کند (`src/client/creature_view.gd`, `tests/cases/test_creature_motion_animation.gd`; commits `35c0103`, `253e831`).
@@ -114,3 +125,5 @@
 - 2026-11-14 Quill: item preview mesh cache completed; run `43629060396` passed static checks, import and `477 passed / 0 failed`; Android debug APK export, verification and artifact upload succeeded. No local Godot or physical-device FPS measurement was performed.
 
 - VERIFY (Quill, 2026-11-15): `d0fa38a` — اجرای import و کل suite؛ تمرکز بر `test_creature_motion_animation.gd`: hurt one-shot، death pose تا ۰٫۷۵ ثانیه، مخفی‌شدن پس از پایان؛ یک render از ضربه/مرگ creature اگر امکان دارد. در این نشست Godot محلی در دسترس نیست.
+
+- VERIFY (Quill, 2026-11-15): PR #2 head `420fb6b` — import و suite کامل؛ تست `test_item_model_mesh_cache.gd` برای consumable/feed/ammo/quest/placeable/vehicle و تست `test_creature_motion_animation.gd` برای hurt/death؛ بررسی دریافت eventهای creature در VfxManager و عدم تکرار Label3D. Godot و رندر موبایل در این نشست اجرا نشده‌اند.
