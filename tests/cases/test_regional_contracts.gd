@@ -104,6 +104,18 @@ func run(t: TestCtx) -> void:
 	t.check(int(player.get("xp", 0)) > xp_before, "claim grants its configured experience")
 	var history: Dictionary = player.get("gl_contract_history", {})
 	t.check(history.has(contract_id), "claim cycle is recorded to prevent duplicate rewards")
+	var first_offer_ids: Array[String] = []
+	for listed_offer in board.get("offers", []): first_offer_ids.append(str(listed_offer.get("id", "")))
+	player["pos"] = board_position
+	sim.world.tick = 4000
+	var refreshed := sim.submit("contractor", {"type": "gl_contract_board"})
+	t.check(bool(refreshed.get("ok", false)), "regional board can be queried after a rotation")
+	var refreshed_events := sim.drain_events()
+	var rotated_ids: Array[String] = []
+	for event in refreshed_events:
+		if str(event.get("type", "")) == "gl_contract_board":
+			for listed_offer in event.get("offers", []): rotated_ids.append(str(listed_offer.get("id", "")))
+	t.check(rotated_ids != first_offer_ids, "regional offers rotate after four in-game hours")
 	player["pos"] = board_position
 	player["inv"]["coin"] = 100
 	var travelled := sim.submit("contractor", {"type": Ids.CMD_MAP_TRAVEL, "map_id": 13})
