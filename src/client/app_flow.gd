@@ -33,6 +33,7 @@ var activities_panel: WorldActivitiesUI
 var chat_panel: ChatUI
 var lobby_panel: LobbyUI
 var _continue_snapshot: Dictionary = {}
+var _applied_graphics_quality := ""
 
 func _ready() -> void:
 	PlatformUtils.apply_mobile_defaults()
@@ -113,9 +114,9 @@ func _setup_game_scene(world_seed: int) -> void:
 	vfx_manager.bind(Game.client)
 	streamer = ChunkStreamer.new()
 	game_root.add_child(streamer)
-	var quality := str(SettingsStore.get_value("graphics", "quality", "medium"))
-	var view_radius := 2 if quality == "low" else (4 if quality == "high" else 3)
-	streamer.configure(world_seed, camera_rig.camera, view_radius)
+	var quality := _selected_graphics_quality()
+	var profile := GraphicsQuality.profile_for(quality)
+	streamer.configure(world_seed, camera_rig.camera, int(profile["view_radius"]), quality)
 	weather_view = WeatherView.new()
 	game_root.add_child(weather_view)
 	weather_view.bind(Game.client)
@@ -146,6 +147,7 @@ func _setup_game_scene(world_seed: int) -> void:
 	add_child(chat_panel)
 	chat_panel.bind(Game.client)
 	chat_panel.hide()
+	_apply_graphics_quality(quality)
 
 func _on_lan_welcomed(pid: String, loading: LoadingUI) -> void:
 	_setup_game_scene(Game.client.mirror.world_seed)
@@ -173,9 +175,31 @@ func _on_welcomed(pid: String, loading: LoadingUI) -> void:
 
 func _process(_delta: float) -> void:
 	UiKit.blocked = _has_modal()
+	if game_root != null and is_instance_valid(game_root):
+		var quality := _selected_graphics_quality()
+		if quality != _applied_graphics_quality:
+			_apply_graphics_quality(quality)
 	if build_ghost != null and is_instance_valid(build_ghost) and controller != null:
 		var forward := Basis(Vector3.UP, controller.facing_yaw) * Vector3(0.0, 0.0, -1.0)
 		build_ghost.update_preview(controller.predicted_position + forward * 4.0)
+
+func _selected_graphics_quality() -> String:
+	var fallback_index := clampi(PlatformUtils.performance_tier(), 0, 2)
+	var quality_index := clampi(int(SettingsStore.get_value("graphics", "quality_index", fallback_index)), 0, 2)
+	var fallback := ["low", "medium", "high"][quality_index]
+	return GraphicsQuality.normalise(str(SettingsStore.get_value("graphics", "quality", fallback)))
+
+func _apply_graphics_quality(level: String) -> void:
+	var quality := GraphicsQuality.normalise(level)
+	if is_instance_valid(sky_view):
+		sky_view.set_quality(quality)
+	if is_instance_valid(weather_view):
+		weather_view.set_quality(quality)
+	if is_instance_valid(vfx_manager):
+		vfx_manager.set_quality(quality)
+	if is_instance_valid(streamer):
+		streamer.set_quality(quality)
+	_applied_graphics_quality = quality
 
 ## True while a full panel (inventory, market, pause, ...) is open, so the joystick and HUD buttons ignore touches.
 func _has_modal() -> bool:
