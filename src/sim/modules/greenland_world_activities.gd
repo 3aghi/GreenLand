@@ -249,6 +249,7 @@ func _contract_board(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictiona
 			"desc_key": str(definition.get("desc_key", "")),
 			"tier": int(definition.get("tier", 1)),
 			"objectives": definition.get("objectives", []).duplicate(true),
+			"site": definition.get("site", {}).duplicate(true),
 			"rewards": definition.get("rewards", {}).duplicate(true),
 			"active": active.has(contract_id),
 			"claimed_this_cycle": (player.get("gl_contract_history", {}) as Dictionary).has(contract_id) and (not bool(definition.get("repeatable", true)) or int(player.get("gl_contract_history", {}).get(contract_id, -1)) == cycle)
@@ -306,6 +307,15 @@ func _contract_is_complete(state: Dictionary) -> bool:
 			return false
 	return true
 
+func _near_contract_site(sim: Simulation, pid: String, state: Dictionary) -> bool:
+	var site: Dictionary = state.get("site", {})
+	if site.is_empty(): return false
+	var player: Dictionary = sim.world.players.get(pid, {})
+	if int(player.get("map_id", 1)) != int(state.get("map_id", player.get("map_id", 1))): return false
+	var pos: Vector3 = player.get("pos", Vector3.ZERO)
+	var target := Vector2(float(site.get("x", 0.0)), float(site.get("z", 0.0)))
+	return Vector2(pos.x, pos.z).distance_to(target) <= float(site.get("radius", 10.0))
+
 func _contract_accept(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if not _near_contract_board(sim, pid):
 		return Simulation.fail("contract_board_too_far")
@@ -332,6 +342,8 @@ func _contract_accept(sim: Simulation, pid: String, cmd: Dictionary) -> Dictiona
 		"accepted_tick": sim.world.tick,
 		"accepted_cycle": cycle,
 		"progress": _contract_snapshot(player, definition),
+		"site": definition.get("site", {}).duplicate(true),
+		"at_site": false,
 		"complete": false
 	}
 	active[contract_id] = state
@@ -340,13 +352,12 @@ func _contract_accept(sim: Simulation, pid: String, cmd: Dictionary) -> Dictiona
 	return Simulation.ok()
 
 func _contract_claim(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
-	if not _near_contract_board(sim, pid):
-		return Simulation.fail("contract_board_too_far")
 	var player: Dictionary = sim.world.players[pid]
 	var contract_id := str(cmd.get("contract_id", ""))
 	var active: Dictionary = player.get("gl_contracts_active", {})
 	if not active.has(contract_id): return Simulation.fail("contract_not_active")
 	var state: Dictionary = active[contract_id]
+	if not _near_contract_site(sim, pid, state): return Simulation.fail("contract_not_at_site")
 	if not bool(state.get("complete", false)): return Simulation.fail("contract_not_complete")
 	var definition: Dictionary = _contract_catalog(sim).get(contract_id, {})
 	if definition.is_empty(): return Simulation.fail("contract_missing")
@@ -393,7 +404,7 @@ func _tick_contracts(sim: Simulation) -> void:
 			var definition: Dictionary = catalog.get(str(contract_id), {})
 			var objectives: Array = definition.get("objectives", [])
 			var progress: Array = state.get("progress", [])
-			var complete := true
+			var objectives_complete := true
 			for index in mini(objectives.size(), progress.size()):
 				var objective: Dictionary = objectives[index]
 				var objective_state: Dictionary = progress[index]
