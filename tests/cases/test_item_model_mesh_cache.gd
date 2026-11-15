@@ -30,5 +30,23 @@ func run(t: TestCtx) -> void:
 		t.check(iron_part.mesh == copper_part.mesh, "different item previews share matching geometry")
 		t.check(iron_part.material_override != copper_part.material_override, "item preview colors remain instance-specific")
 
+	# Previously generic cube fallbacks now have silhouettes that communicate their item role.
+	var potion_preview := ItemModelFactory.make("health_potion", {"category": "consumable"})
+	var feed_preview := ItemModelFactory.make("glacial_wyrm_feed", {"category": "feed"})
+	var map_preview := ItemModelFactory.make("treasure_map", {"category": "quest"})
+	var raft_preview := ItemModelFactory.make("raft", {"category": "vehicle"})
+	var wall_preview := ItemModelFactory.make("wall_wood", {"category": "placeable"})
+	t.check(potion_preview.get_child_count() >= 4, "consumables use a bottle silhouette")
+	t.check(feed_preview.get_child_count() >= 3, "mount feed uses a tied pouch silhouette")
+	t.check(map_preview.get_child_count() >= 4, "quest maps use a parchment scroll silhouette")
+	t.check(raft_preview.get_child_count() >= 4, "vehicles use a multi-plank raft silhouette")
+	t.check(wall_preview.get_child_count() >= 2, "placeables use a build-piece silhouette")
+
+	potion_preview.free()
+	feed_preview.free()
+	map_preview.free()
+	raft_preview.free()
+	wall_preview.free()
+
 	iron_preview.free()
 	copper_preview.free()
