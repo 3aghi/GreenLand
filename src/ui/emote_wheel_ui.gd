@@ -10,6 +10,7 @@ const ACTIONS := [
 	["dodge", "Dodge"], ["block", "Guard"], ["parry", "Parry"],
 	["eat", "Eat"], ["drink", "Drink"], ["fish", "Fish"],
 	["craft", "Craft"], ["pet", "Pet"], ["interact", "Interact"],
+	["clap", "Clap"], ["laugh", "Laugh"], ["pray", "Pray"], ["kneel", "Kneel"],
 ]
 
 var _closed := false
@@ -41,8 +42,8 @@ func _build() -> void:
 	panel.anchor_bottom = 0.5
 	panel.offset_left = -174
 	panel.offset_right = 174
-	panel.offset_top = -218
-	panel.offset_bottom = 218
+	panel.offset_top = -276
+	panel.offset_bottom = 276
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.055, 0.075, 0.095, 0.98)
@@ -74,7 +75,7 @@ func _build() -> void:
 		var action_id := str(entry[0])
 		var caption := str(entry[1])
 		var tile := ItemTile.make(UiIcons.action_icon(action_id), caption, Color("#D9E8EF"), UiKit.TEAL_RING)
-		tile.custom_minimum_size = Vector2(100, 72)
+		tile.custom_minimum_size = Vector2(100, 60)
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile.pressed.connect(_select.bind(action_id))
 		grid.add_child(tile)
