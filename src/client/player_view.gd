@@ -5,6 +5,10 @@
 class_name PlayerView
 extends Node3D
 
+signal animation_phase(action: String, phase: String, progress: float)
+signal animation_finished(action: String)
+signal animation_state_changed(previous: String, current: String)
+
 const REMOTE_SMOOTH := 12.0
 var player_id := ""
 var display_name := ""
@@ -38,6 +42,9 @@ func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id
 	avatar = PlaceholderFactory.make_player(p_id, gender, outfit_id)
 	add_child(avatar)
 	animation.bind(PlaceholderFactory.parts_of(avatar))
+	if not animation.action_phase.is_connected(_on_animation_phase): animation.action_phase.connect(_on_animation_phase)
+	if not animation.action_finished.is_connected(_on_animation_finished): animation.action_finished.connect(_on_animation_finished)
+	if not animation.state_changed.is_connected(_on_animation_state_changed): animation.state_changed.connect(_on_animation_state_changed)
 	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "player")
 	_secondary_has_prev = false
 	_create_name_tag()
@@ -99,6 +106,18 @@ func _update_locomotion(delta: float) -> void:
 		animation.set_travel(dist, _move_speed)
 	elif animation._locomotion_mode == "ground":
 		animation.set_state("idle", 0.0)
+
+func _on_animation_phase(action: String, phase: String, progress: float) -> void:
+	animation_phase.emit(action, phase, progress)
+
+func _on_animation_finished(action: String) -> void:
+	animation_finished.emit(action)
+
+func _on_animation_state_changed(previous: String, current: String) -> void:
+	animation_state_changed.emit(previous, current)
+
+func current_animation_progress() -> float:
+	return animation.action_progress()
 
 func set_action(action: String) -> void:
 	# Preserve old action names while exposing the larger reusable pose library.
