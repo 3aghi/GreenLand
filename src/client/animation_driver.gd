@@ -29,6 +29,8 @@ const ONE_SHOT_TIME := {
 	"cheer": 1.15, "climb": 0.64, "land": 0.38, "dismount": 0.62,
 	"interact": 0.42, "craft": 1.05, "pet": 0.68, "salute": 0.86,
 	"stagger": 0.36, "throw": 0.58, "mount": 0.72, "sit": 0.48,
+	"push": 0.72, "pull": 0.72, "dig": 0.58, "clap": 0.9, "point": 0.68,
+	"laugh": 1.15, "cry": 1.1, "kneel": 0.72, "pray": 1.0, "carry": 0.62,
 }
 const DEATH_TIME := 0.75
 const BLEND_TIME := 0.14          # cross-fade between states, seconds
@@ -63,6 +65,8 @@ var _queued_state := ""
 var _queued_speed := 0.0
 var _action_seed := 0.0
 var _creature_profile := "humanoid"
+var _gait_style := "auto"
+var _gait_multiplier := 1.0
 
 func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
@@ -131,6 +135,10 @@ func set_secondary_strength(value: float) -> void:
 	_secondary_strength = clampf(value, 0.0, 2.0)
 
 ## Rig archetype selects secondary gait accents; it never changes creature stats or AI.
+func set_gait_style(value: String, multiplier: float = 1.0) -> void:
+	_gait_style = value if value in ["auto", "walk", "trot", "run", "sprint", "gallop"] else "auto"
+	_gait_multiplier = clampf(multiplier, 0.5, 1.8)
+
 func set_creature_profile(value: String) -> void:
 	_creature_profile = value if value in ["humanoid", "quadruped", "avian", "dragon", "aquatic", "biped", "slime", "golem"] else "humanoid"
 
@@ -180,9 +188,17 @@ func update(dt: float) -> void:
 	_reset_pose()
 	match state:
 		"walk":
-			_pose_locomotion(dt, 0.58, 7.2)
-		"run":
-			_pose_locomotion(dt, 1.05, 12.0)
+			_pose_locomotion(dt, 0.58, 7.2 * _gait_multiplier)
+		"trot":
+			_pose_locomotion(dt, 0.78, 9.2 * _gait_multiplier)
+		"run", "sprint":
+			_pose_locomotion(dt, 1.05, 12.0 * _gait_multiplier)
+		"gallop":
+			_pose_locomotion(dt, 1.22, 14.0 * _gait_multiplier)
+		"crawl":
+			_pose_crawl(dt)
+		"hover":
+			_pose_hover(dt)
 		"attack":
 			_pose_attack()
 		"gather":
@@ -226,6 +242,16 @@ func update(dt: float) -> void:
 		"throw": _pose_throw()
 		"mount": _pose_mount()
 		"dismount": _pose_dismount()
+		"push": _pose_push()
+		"pull": _pose_pull()
+		"dig": _pose_dig()
+		"clap": _pose_clap()
+		"point": _pose_point()
+		"laugh": _pose_laugh()
+		"cry": _pose_cry()
+		"kneel": _pose_kneel()
+		"pray": _pose_pray()
+		"carry": _pose_carry()
 		_:
 			_pose_idle()
 	_apply_aim()
