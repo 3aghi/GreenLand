@@ -50,6 +50,7 @@ func _setup_viewport() -> void:
 	_camera = Camera3D.new()
 	_camera.name = "BakeCamera"
 	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	_camera.keep_aspect = Camera3D.KEEP_HEIGHT
 	_camera.current = true
 	_camera.near = 0.05
 	_stage.add_child(_camera)
