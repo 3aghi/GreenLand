@@ -259,6 +259,117 @@ func update(dt: float) -> void:
 	_update_action_phase()
 	_travel_active = false
 
+func _pose_push() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["push"]), 0.0, 1.0)
+	var effort := sin(t * PI)
+	_add("body", Vector3(-0.42 * effort, 0, 0))
+	_add("arm_l", Vector3(-1.45 * effort, 0, 0.28 * effort))
+	_add("arm_r", Vector3(-1.45 * effort, 0, -0.28 * effort))
+	_add("head", Vector3(0.16 * effort, 0, 0))
+	_add("leg_l", Vector3(0.3 * effort, 0, 0.08))
+	_add("leg_r", Vector3(0.3 * effort, 0, -0.08))
+
+func _pose_pull() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["pull"]), 0.0, 1.0)
+	var effort := sin(t * PI)
+	_add("body", Vector3(0.35 * effort, 0, 0))
+	_add("arm_l", Vector3(-0.35 * effort, 0, 0.48 * effort))
+	_add("arm_r", Vector3(-0.35 * effort, 0, -0.48 * effort))
+	_add("head", Vector3(-0.12 * effort, 0, 0))
+	_add("hips", Vector3(-0.16 * effort, 0, 0))
+
+func _pose_dig() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["dig"]), 0.0, 1.0)
+	var lift := _phase(t, 0.0, 0.4)
+	var hit := sin(_phase(t, 0.4, 0.9) * PI)
+	_add("arm_r", Vector3(-1.1 * lift + 1.3 * hit, 0, -0.25))
+	_add("arm_l", Vector3(-0.8 * lift + 0.9 * hit, 0, 0.25))
+	_add("body", Vector3(0.3 * lift - 0.22 * hit, 0, 0))
+	_add("head", Vector3(0.22 * hit, 0, 0))
+
+func _pose_clap() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["clap"]), 0.0, 1.0)
+	var beat := absf(sin(t * TAU * 2.0))
+	_add("arm_l", Vector3(-1.05, 0, 0.52 - beat * 0.3))
+	_add("arm_r", Vector3(-1.05, 0, -0.52 + beat * 0.3))
+	_add("body", Vector3(-0.05 + beat * 0.04, 0, 0))
+	_add("head", Vector3(-0.08, 0, 0))
+
+func _pose_point() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["point"]), 0.0, 1.0)
+	var reach := sin(t * PI)
+	_add("arm_r", Vector3(-1.45 * reach, -0.15, -0.1))
+	_add("hand_r", Vector3(0, 0, -0.35 * reach))
+	_add("head", Vector3(0.0, -0.18 * reach, 0))
+	_add("body", Vector3(-0.08 * reach, 0, 0))
+
+func _pose_laugh() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["laugh"]), 0.0, 1.0)
+	var laugh := sin(t * TAU * 2.5) * (1.0 - t * 0.35)
+	_add("body", Vector3(-0.18 + laugh * 0.12, 0, 0))
+	_add("head", Vector3(-0.25 + laugh * 0.18, 0, 0))
+	_add("arm_l", Vector3(-0.3, 0, 0.5))
+	_add("arm_r", Vector3(-0.3, 0, -0.5))
+	_add("shoulder_l", Vector3(laugh * 0.08, 0, 0))
+	_add("shoulder_r", Vector3(-laugh * 0.08, 0, 0))
+
+func _pose_cry() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["cry"]), 0.0, 1.0)
+	var tremble := sin(_clock * 15.0) * 0.025
+	_add("body", Vector3(0.24, 0, tremble))
+	_add("head", Vector3(0.42 + tremble, 0, 0))
+	_add("arm_l", Vector3(-1.4, 0, 0.4))
+	_add("arm_r", Vector3(-1.4, 0, -0.4))
+	_add("jaw", Vector3(0.04 * sin(t * TAU), 0, 0))
+
+func _pose_kneel() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["kneel"]), 0.0, 1.0)
+	var lower := sin(t * PI)
+	_add("body", Vector3(0.12 * lower, 0, 0))
+	_add("hips", Vector3(0.3 * lower, 0, 0))
+	_add("leg_l", Vector3(1.15 * lower, 0, 0.1))
+	_add("leg_r", Vector3(1.15 * lower, 0, -0.1))
+	_add("head", Vector3(0.22 * lower, 0, 0))
+	_add("arm_l", Vector3(-0.2 * lower, 0, 0.2))
+	_add("arm_r", Vector3(-0.2 * lower, 0, -0.2))
+
+func _pose_pray() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["pray"]), 0.0, 1.0)
+	var hold := sin(t * PI)
+	_add("arm_l", Vector3(-1.65 * hold, 0, 0.12))
+	_add("arm_r", Vector3(-1.65 * hold, 0, -0.12))
+	_add("head", Vector3(0.28 * hold, 0, 0))
+	_add("body", Vector3(0.08 * hold, 0, 0))
+
+func _pose_carry() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["carry"]), 0.0, 1.0)
+	var lift := sin(t * PI)
+	_add("arm_l", Vector3(-0.95 * lift, 0, 0.45))
+	_add("arm_r", Vector3(-0.95 * lift, 0, -0.45))
+	_add("body", Vector3(-0.12 * lift, 0, 0))
+	_add("head", Vector3(-0.08 * lift, 0, 0))
+	_add("hips", Vector3(0.04 * lift, 0, 0))
+
+func _pose_crawl(dt: float) -> void:
+	_phase += dt * (5.0 + speed * 0.4)
+	var s := sin(_phase)
+	_add("body", Vector3(0.62, 0, 0))
+	_add("head", Vector3(-0.24, 0, 0))
+	_add("arm_l", Vector3(0.75 + s * 0.38, 0, 0.32))
+	_add("arm_r", Vector3(0.75 - s * 0.38, 0, -0.32))
+	_add("leg_l", Vector3(-s * 0.42, 0, 0))
+	_add("leg_r", Vector3(s * 0.42, 0, 0))
+
+func _pose_hover(_dt: float) -> void:
+	var bob := sin(_clock * 2.8) * 0.045
+	_add("body", Vector3(0.08 + bob, 0, 0))
+	_add("head", Vector3(-0.05, 0, 0))
+	_add("arm_l", Vector3(-0.2, 0, 0.72))
+	_add("arm_r", Vector3(-0.2, 0, -0.72))
+	_add("wing_l", Vector3(sin(_clock * 7.0) * 0.38, 0, 0.1))
+	_add("wing_r", Vector3(sin(_clock * 7.0) * 0.38, 0, -0.1))
+	_add("tail", Vector3(0, sin(_clock * 2.0) * 0.12, 0))
+
 ## Emit semantic action phases for optional audio, VFX and UI consumers.
 func _update_action_phase() -> void:
 	if not ONE_SHOT_TIME.has(state):
