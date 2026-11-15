@@ -23,7 +23,7 @@ func setup(id: String, type_id: String) -> void:
 	creature_id = id
 	creature_type = type_id
 	avatar = PlaceholderFactory.make("creature", type_id)
-	add_child(avatar)
+	WorldLod.add_near_child(self, avatar)
 	animation.bind(PlaceholderFactory.parts_of(avatar))
 	var def: Dictionary = {}
 	var game_data: Variant = _get_game_data()
@@ -33,14 +33,14 @@ func setup(id: String, type_id: String) -> void:
 	health_label.position = Vector3(0, float(def.get("size", 1.0)) + 0.5, 0)
 	health_label.font_size = 18
 	health_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	add_child(health_label)
+	WorldLod.add_near_child(self, health_label)
 	tamed_label = Label3D.new()
 	tamed_label.text = "♥"
 	tamed_label.position = Vector3(0, float(def.get("size", 1.0)) + 0.9, 0)
 	tamed_label.font_size = 22
 	tamed_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	tamed_label.visible = false
-	add_child(tamed_label)
+	WorldLod.add_near_child(self, tamed_label)
 	set_health(float(def.get("hp", 1)), float(def.get("hp", 1)))
 	WorldLod.attach(self, "creature", type_id, maxf(float(def.get("size", 1.0)) + 0.9, 1.8))
 

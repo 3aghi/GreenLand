@@ -15,7 +15,7 @@ func add_structure(structure_id: String, building_type: String, world_pos: Vecto
 	var visual := AssetCatalog.make_visual("structure", building_type)
 	visual.position = Vector3.ZERO
 	visual.rotation.y = yaw
-	add_child(visual)
+	WorldLod.add_near_child(self, visual)
 	_visuals[structure_id] = visual
 	structures[structure_id] = {"type": building_type, "position": world_pos, "yaw": yaw, "growth": 0}
 	if building_type.to_lower().contains("campfire") or building_type.to_lower().contains("fire"):
@@ -25,7 +25,7 @@ func add_structure(structure_id: String, building_type: String, world_pos: Vecto
 		light.light_color = Color(1.0, 0.48, 0.18)
 		light.light_energy = 1.25
 		light.omni_range = 8.0
-		add_child(light)
+		WorldLod.add_near_child(self, light)
 		_lights[structure_id] = light
 
 	if building_type == "beacon" or building_type == "hearth_cornerstone":
@@ -35,7 +35,7 @@ func add_structure(structure_id: String, building_type: String, world_pos: Vecto
 		glow.light_color = Color(0.5, 0.9, 1.0) if building_type == "beacon" else Color(1.0, 0.62, 0.25)
 		glow.light_energy = 1.4
 		glow.omni_range = 12.0
-		add_child(glow)
+		WorldLod.add_near_child(self, glow)
 		_lights[structure_id] = glow
 
 	WorldLod.attach(self, "structure", building_type, 4.2)
