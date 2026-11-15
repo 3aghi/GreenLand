@@ -119,6 +119,17 @@ func _on_animation_state_changed(previous: String, current: String) -> void:
 func current_animation_progress() -> float:
 	return animation.action_progress()
 
+func visual_diagnostics() -> Dictionary:
+	var report := RigDiagnostics.audit_creature(avatar)
+	report["creature_id"] = creature_id
+	report["motion_mode"] = _motion_mode
+	report["motion_profile"] = _motion_profile.duplicate(true)
+	report["animation_state"] = animation.state
+	report["animation_tuning"] = animation.creature_tuning_snapshot()
+	report["secondary_motion"] = secondary_motion.diagnostics()
+	report["footsteps"] = _footstep_vfx.diagnostics() if _footstep_vfx != null else {}
+	return report
+
 func set_motion_mode(mode: String) -> void:
 	_motion_mode = mode if mode in ["ground", "swim", "glide", "climb", "ride", "crawl", "hover"] else "ground"
 	animation.set_locomotion_mode(_motion_mode)
