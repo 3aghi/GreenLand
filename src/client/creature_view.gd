@@ -126,7 +126,7 @@ func visual_diagnostics() -> Dictionary:
 	report["motion_profile"] = _motion_profile.duplicate(true)
 	report["animation_state"] = animation.state
 	report["animation_tuning"] = animation.creature_tuning_snapshot()
-	report["secondary_motion"] = secondary_motion.diagnostics()
+	report["secondary_motion"] = secondary_motion.status()
 	report["footsteps"] = _footstep_vfx.diagnostics() if _footstep_vfx != null else {}
 	return report
 
