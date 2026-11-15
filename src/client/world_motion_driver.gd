@@ -41,8 +41,6 @@ func set_quality(value: String) -> void:
 	for i in _parts.size():
 		var entry := _parts[i]
 		var node := entry["node"] as Node3D
-		if is_instance_valid(node):
-			node.set_process(false)
 		_parts[i]["active"] = i < limit
 	_enabled = quality != "low" or mode != "foliage"
 
@@ -287,10 +285,13 @@ func _sphere(radius: float) -> SphereMesh:
 	mesh.rings = 6
 	return mesh
 
-func _prism(radius: float, height: float) -> PrismMesh:
-	var mesh := PrismMesh.new()
-	mesh.left_to_right = radius * 2.0
-	mesh.size = Vector3(radius * 2.0, height, radius * 2.0)
+func _prism(radius: float, height: float) -> CylinderMesh:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.0
+	mesh.bottom_radius = radius
+	mesh.height = height
+	mesh.radial_segments = 6
+	mesh.rings = 1
 	return mesh
 
 func _process(delta: float) -> void:
