@@ -729,11 +729,20 @@ func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 	var c := cos(_phase)
 	var bounce := absf(s) * amplitude * 0.10
 	var run_boost := 1.35 if amplitude > 0.85 else 1.0
-	# legs
-	_add("leg_l", Vector3(s * amplitude, 0, s * 0.05))
-	_add("leg_r", Vector3(-s * amplitude, 0, -s * 0.05))
-	_add("leg_br", Vector3(s * amplitude * 0.95, 0, 0))
-	_add("leg_bl", Vector3(-s * amplitude * 0.95, 0, 0))
+	# Biped alternation and quadruped diagonal/two-beat gallop share one distance-driven cycle.
+	if _creature_profile in ["quadruped", "dragon", "golem"]:
+		var gallop := _gait_style == "gallop" or (_gait_style == "auto" and amplitude > 0.85)
+		var front := s
+		var hind := sin(_phase - (0.82 if gallop else PI))
+		_add("leg_l", Vector3(front * amplitude, 0, front * 0.05))
+		_add("leg_r", Vector3(front * amplitude * 0.92, 0, -front * 0.05))
+		_add("leg_bl", Vector3(hind * amplitude * 0.95, 0, 0))
+		_add("leg_br", Vector3(hind * amplitude * 0.9, 0, 0))
+	else:
+		_add("leg_l", Vector3(s * amplitude, 0, s * 0.05))
+		_add("leg_r", Vector3(-s * amplitude, 0, -s * 0.05))
+		_add("leg_br", Vector3(s * amplitude * 0.95, 0, 0))
+		_add("leg_bl", Vector3(-s * amplitude * 0.95, 0, 0))
 	# arms counter-swing
 	_add("arm_l", Vector3(-s * amplitude * 0.85, 0, 0.08))
 	_add("arm_r", Vector3(s * amplitude * 0.85, 0, -0.08))
