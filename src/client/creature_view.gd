@@ -211,6 +211,7 @@ func play_death() -> void:
 	animation.set_state("death", 0.0)
 
 func hit() -> void:
+	if _death_remaining > 0.0: return
 	play_hurt()
 	if avatar == null: return
 	var tween := create_tween()
