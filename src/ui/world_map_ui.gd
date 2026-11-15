@@ -14,7 +14,7 @@ var client: GameClient
 var map_area: Control
 var legend_box: VBoxContainer
 var coord_label: Label
-var filters := {"resources": true, "plants": true, "ore": true, "landmarks": true}
+var filters := {"resources": true, "plants": true, "ore": true, "landmarks": true, "missions": true}
 var zoom := 1.0
 var pan := Vector2.ZERO
 var dragging := false
@@ -76,6 +76,7 @@ func _ready() -> void:
 	_add_filter(side_col, "plants", "گیاهان و غذا")
 	_add_filter(side_col, "ore", "سنگ معدن")
 	_add_filter(side_col, "landmarks", "مکان‌های مهم")
+	_add_filter(side_col, "missions", "مأموریت‌های فعال")
 	var hint := Label.new()
 	hint.text = "Drag: حرکت نقشه\nWheel: بزرگ‌نمایی\nنقطه آبی: شما"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -122,7 +123,7 @@ func _center_player() -> void:
 	_refresh_state()
 
 func _on_event(ev: Dictionary) -> void:
-	if str(ev.get("type", "")) in [Ids.EVT_DISCOVERED, Ids.EVT_NODE_DEPLETED, Ids.EVT_NODE_RESPAWNED, Ids.EVT_PLAYER_MOVED]:
+	if str(ev.get("type", "")) in [Ids.EVT_DISCOVERED, Ids.EVT_NODE_DEPLETED, Ids.EVT_NODE_RESPAWNED, Ids.EVT_PLAYER_MOVED, Ids.EVT_PLAYER_STATE, "gl_contract_accepted", "gl_contract_progress", "gl_contract_claimed", "gl_contract_abandoned"]:
 		_refresh_state()
 
 func _map_center() -> Vector2:
