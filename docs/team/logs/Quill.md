@@ -151,3 +151,24 @@ TESTS: Added profile regression coverage for monotonic view radius, shadows, sha
 LIMITATIONS: This is a presentation-cost control, not a measured FPS claim. No real-device benchmark was available. Chunk quality changes rebuild the visible terrain presentation; validate transition hitching and the resulting foliage density on an Android landscape device.
 
 NEXT: Claude with Godot should inspect run `43695804513` for static checks, resource import, all tests and APK artifact; fix any parser/test issue on top of this code. Then test low↔medium↔high while raining/storming and moving through chunks on Android, and collect a before/after GPU/frame-time profile.
+## 2026-11-15 — Quill — mobile distance impostor LOD + locomotion polish
+
+READ FIRST: Re-read current BOARD, team README, Quill/Cedar/Atlas logs, open PRs and latest main. Based on main `0f12553` (Godot 4.7.2); no edits to Cedar's Android workflow or Lyra-owned imported GLB files.
+
+AUDIT: The existing `WorldView` instantiated 3D views for players, creatures, resource nodes, structures and NPCs without a shared distance LOD adapter. Terrain chunks and foliage had quality-scaled density, but entity models had no far 2D representation. Existing `GraphicsQuality` was already the central profile source. `AnimationDriver` already advanced gait from measured travel, but the procedural walk only rotated limbs and lacked explicit foot clearance / body bounce.
+
+DONE (PR #6):
+- Added `WorldLod` as a presentation adapter and connected it to the existing `WorldView`, `PlayerView`, `CreatureView`, `ResourceNodeView`, `StructureView`, NPC path and `AppFlow` quality updates. No new simulation authority or duplicate world manager.
+- Near distance keeps original 3D children; medium distance uses cached `Sprite3D` billboards; outer distance hides both representations. Low/Medium/High profiles define separate near/far/cull thresholds with hysteresis. Local player is forced to remain 3D.
+- Added eight lightweight vector impostors: broadleaf tree, pine, rock, crystal, bush, humanoid, creature and building. Existing 3D assets remain intact and are re-used when close.
+- Rebased resource/structure view roots around their world position so distance checks are correct; kept light offsets local and routed dynamic labels/visuals into the near-only container.
+- Extended the existing `AnimationDriver` with distance-phased foot lift, small torso/hip bounce and position cross-fade on state changes. Existing rotation gait, action one-shots and public API remain.
+- Added `test_world_lod.gd` and extended `test_locomotion_distance_driven.gd` for 2D/3D switching, culling, resource depletion/respawn and foot clearance blending.
+
+FILES: `src/client/world_lod.gd`, `src/client/world_view.gd`, `src/client/app_flow.gd`, `src/client/player_view.gd`, `src/client/creature_view.gd`, `src/client/resource_node_view.gd`, `src/client/structure_view.gd`, `src/client/graphics_quality.gd`, `src/client/animation_driver.gd`, `assets/impostors/*.svg`, `tests/cases/test_world_lod.gd`, `tests/cases/test_locomotion_distance_driven.gd`.
+
+COMMITS: `39adb8f` (initial LOD), `edbbd07` (near-container rebind), `00a5ff9` (idempotent child routing), `98563d2` (gait foot lift), `d9dd66f` (blend foot offsets), `9d0e1ea` (transition regression).
+
+LIMITATIONS: The current far sprites are clean generic silhouettes, not eight-direction, model-baked images from each installed GLB. This is a first performance layer; Claude must render and validate the appearance, then bake model-specific multi-angle impostors from the actual assets. No Godot runtime or Android device is available in this GPT session, so this PR is not runtime/device verified and no FPS gain is claimed.
+
+NEXT: Claude with Godot 4.7.2 must run import, all tests, `check_all`, render the listed near/mid/far examples, and benchmark the installed Android APK in landscape. Pay special attention to sprite pivot/height, model visibility transitions, resource depletion, structure lights, female imported rig, male procedural rig, and the foot-lift transition. Keep PR #6 draft until this passes.
