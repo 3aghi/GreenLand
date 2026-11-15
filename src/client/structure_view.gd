@@ -85,6 +85,13 @@ func set_aquarium_fish(structure_id: String, fish_counts: Dictionary) -> void:
 	fish_root.add_child(school_motion)
 	school_motion.setup(fish_root, "aquarium", "prop")
 
+## Trigger the presentation animation for an already placed structure.
+func play_interaction(structure_id: String, action: String = "interact") -> void:
+	var visual := _visuals.get(structure_id) as Node3D
+	if not is_instance_valid(visual): return
+	var driver := visual.get_node_or_null("WorldMotionDriver") as WorldMotionDriver
+	if driver != null: driver.trigger_interaction(action)
+
 func set_visual_quality(level: String) -> void:
 	var value := GraphicsQuality.normalise(level)
 	for visual in _visuals.values():
