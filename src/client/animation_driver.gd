@@ -126,7 +126,7 @@ func set_aim(yaw_radians: float, pitch_radians: float) -> void:
 	_aim_pitch = clampf(pitch_radians, -PI * 0.42, PI * 0.42)
 
 func set_locomotion_mode(mode: String) -> void:
-	_locomotion_mode = mode if mode in ["ground", "swim", "glide", "climb", "ride", "sneak"] else "ground"
+	_locomotion_mode = mode if mode in ["ground", "swim", "glide", "climb", "ride", "sneak", "crawl", "hover"] else "ground"
 
 func set_swim_depth(value: float) -> void:
 	_swim_depth = clampf(value, 0.0, 1.0)
