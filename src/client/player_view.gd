@@ -40,6 +40,8 @@ func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id
 	display_name = p_name if not p_name.is_empty() else p_id
 	if avatar != null:
 		avatar.queue_free()
+	if _footstep_vfx != null: _footstep_vfx.queue_free()
+	if _weapon_trail != null: _weapon_trail.queue_free()
 	avatar = PlaceholderFactory.make_player(p_id, gender, outfit_id)
 	add_child(avatar)
 	_footstep_vfx = FootstepVFXDriver.new()
@@ -56,6 +58,10 @@ func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id
 	if not animation.footstep.is_connected(_on_footstep): animation.footstep.connect(_on_footstep)
 	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "player")
 	_secondary_has_prev = false
+	_secondary_velocity = Vector3.ZERO
+	_move_speed = 0.0
+	_locomoting = false
+	_has_prev = false
 	_create_name_tag()
 	_create_equipment_points()
 
@@ -160,7 +166,6 @@ func set_action(action: String) -> void:
 		"defend": a = "block"
 		"celebrate": a = "cheer"
 		"wave_hello": a = "wave"
-		"celebrate": a = "cheer"
 		"applause": a = "clap"
 		"point_at": a = "point"
 		"digging": a = "dig"
