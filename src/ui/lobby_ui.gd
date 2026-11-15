@@ -203,7 +203,7 @@ func _refresh_host_code() -> void:
 	if codes.is_empty():
 		host_code_label.text = "No Wi-Fi IPv4 address found. Enable Wi-Fi / hotspot and restart host."
 	else:
-		host_code_label.text = "MAP JOIN CODE (same Wi-Fi / hotspot only):\\n" + "\\n".join(codes)
+		host_code_label.text = "MAP JOIN CODE (same Wi-Fi / hotspot only):\n" + "\n".join(codes)
 
 func _local_ipv4_addresses() -> Array[String]:
 	var result: Array[String] = []
