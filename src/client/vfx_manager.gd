@@ -79,6 +79,19 @@ func _on_event(ev: Dictionary) -> void:
 			var d: Dictionary = client.mirror.nodes.get(str(ev["node"]), {})
 			if not d.is_empty():
 				dust((d["pos"] as Vector3) + Vector3(0, 0.5, 0))
+		Ids.EVT_CREATURE_DAMAGED:
+			var creature: Dictionary = client.mirror.creatures.get(str(ev.get("creature", "")), {})
+			if not creature.is_empty():
+				var pos: Vector3 = creature.get("pos", Vector3.ZERO)
+				var crit := bool(ev.get("crit", false))
+				var damage := int(round(float(ev.get("damage", 0.0))))
+				floating_text(pos + Vector3(0, 1.8, 0), (str(damage) + "!") if crit else str(damage), Color("#FFD45C") if crit else Color("#FFFFFF"))
+				_burst(pos + Vector3(0, 1.0, 0), Color("#FFE08A") if crit else Color("#D8E5F2"), 0.22, 2.8 if crit else 1.8, Vector3(0, -5.0, 0), 70.0)
+		Ids.EVT_CREATURE_DIED:
+			var defeated: Dictionary = client.mirror.creatures.get(str(ev.get("creature", "")), {})
+			if not defeated.is_empty():
+				var death_pos: Vector3 = defeated.get("pos", Vector3.ZERO)
+				_burst(death_pos + Vector3(0, 0.8, 0), Color("#B8A1D9"), 0.65, 2.2, Vector3(0, 0.6, 0), 150.0)
 
 func spark(pos: Vector3) -> void:
 	_burst(pos, Color("#FFD36B"), 0.35, 3.5, Vector3(0, -9.0, 0), 45.0)
