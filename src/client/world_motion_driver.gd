@@ -286,6 +286,158 @@ func _add_fountain() -> void:
 		_parts.append({"node": drop, "kind": "water", "position": drop.position, "rotation": drop.rotation, "scale": drop.scale, "phase": float(i) * 0.8, "speed": 1.8, "amplitude": 0.18, "active": true})
 		_procedural.append(drop)
 
+func _track_interaction(key: String, node: Node3D) -> void:
+	if node == null: return
+	_interaction_nodes[key] = {"node": node, "position": node.position, "rotation": node.rotation, "scale": node.scale, "visible": node.visible}
+
+func trigger_interaction(action: String = "interact") -> void:
+	_interaction_kind = action
+	_interaction_time = 0.0
+	if str(_profile.get("effect", "")) == "chest":
+		if action == "open": _interaction_nodes["chest_open"] = true
+		elif action == "close": _interaction_nodes["chest_open"] = false
+		else: _interaction_nodes["chest_open"] = not bool(_interaction_nodes.get("chest_open", false))
+
+func _add_well() -> void:
+	_mesh(target, _box(Vector3(0.92, 0.16, 0.92)), Color("#8C795F"), Vector3(0, 0.08, 0))
+	for side in [-1.0, 1.0]:
+		_mesh(target, _box(Vector3(0.1, 1.0, 0.1)), Color("#8A6847"), Vector3(side * 0.36, 0.58, -0.28))
+	var axle := Node3D.new()
+	axle.name = "Quill_WellPulley"
+	axle.position = Vector3(0, 1.05, -0.28)
+	target.add_child(axle)
+	_mesh(axle, _cylinder(0.1, 0.1, 0.68), Color("#6A4D35"), Vector3.ZERO, Vector3.ONE, Vector3(0, 0, PI * 0.5))
+	_mesh(axle, _cylinder(0.05, 0.05, 0.05), Color("#D3B26E"), Vector3(0.38, 0, 0), Vector3.ONE, Vector3(0, 0, PI * 0.5))
+	var bucket := _mesh(target, _cylinder(0.16, 0.2, 0.24), Color("#9B714B"), Vector3(0, 0.45, -0.28))
+	bucket.name = "Quill_WellBucket"
+	_parts.append({"node": axle, "kind": "pendulum", "position": axle.position, "rotation": axle.rotation, "scale": axle.scale, "phase": 0.0, "speed": 0.7, "amplitude": 0.12, "active": true})
+	_track_interaction("bucket", bucket)
+	_track_interaction("pulley", axle)
+	_procedural.append(axle)
+	_procedural.append(bucket)
+
+func _add_chest() -> void:
+	_mesh(target, _box(Vector3(0.9, 0.46, 0.62)), Color("#805638"), Vector3(0, 0.3, 0))
+	for side in [-1.0, 1.0]:
+		_mesh(target, _box(Vector3(0.08, 0.5, 0.68)), Color("#D1A45F"), Vector3(side * 0.34, 0.3, 0))
+	var lid := Node3D.new()
+	lid.name = "Quill_ChestLidPivot"
+	lid.position = Vector3(0, 0.52, 0.28)
+	target.add_child(lid)
+	_mesh(lid, _box(Vector3(0.92, 0.2, 0.66)), Color("#9B6A43"), Vector3(0, 0.04, -0.3))
+	_mesh(lid, _box(Vector3(0.16, 0.08, 0.05)), Color("#E2C078"), Vector3(0, -0.08, -0.62))
+	_track_interaction("lid", lid)
+	_interaction_nodes["chest_open"] = false
+	_procedural.append(lid)
+
+func _add_workbench() -> void:
+	_mesh(target, _box(Vector3(1.15, 0.14, 0.72)), Color("#9A714B"), Vector3(0, 0.86, 0))
+	for x in [-0.46, 0.46]:
+		for z in [-0.25, 0.25]:
+			_mesh(target, _box(Vector3(0.09, 0.82, 0.09)), Color("#6C4B33"), Vector3(x, 0.4, z))
+	var gear := Node3D.new()
+	gear.name = "Quill_WorkbenchGear"
+	gear.position = Vector3(0.32, 1.08, -0.24)
+	target.add_child(gear)
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.11
+	torus.outer_radius = 0.16
+	torus.rings = 8
+	torus.ring_segments = 12
+	_mesh(gear, torus, Color("#C69D5B"), Vector3.ZERO, Vector3.ONE, Vector3(PI * 0.5, 0, 0))
+	var hammer := Node3D.new()
+	hammer.name = "Quill_WorkbenchHammer"
+	hammer.position = Vector3(-0.24, 1.16, -0.22)
+	target.add_child(hammer)
+	_mesh(hammer, _box(Vector3(0.1, 0.28, 0.1)), Color("#805C3C"), Vector3(0, -0.1, 0))
+	_mesh(hammer, _box(Vector3(0.32, 0.12, 0.14)), Color("#AAB5C0"), Vector3(0, 0.08, 0), Vector3.ONE, Vector3.ZERO, 0.1)
+	_parts.append({"node": gear, "kind": "rotor", "position": gear.position, "rotation": gear.rotation, "scale": gear.scale, "phase": 0.2, "speed": 0.35, "amplitude": 1.0, "active": true})
+	_track_interaction("hammer", hammer)
+	_procedural.append(gear)
+	_procedural.append(hammer)
+
+func _add_forge() -> void:
+	_mesh(target, _box(Vector3(0.9, 0.32, 0.7)), Color("#626A73"), Vector3(0, 0.35, 0), Vector3.ONE, Vector3.ZERO, 0.0)
+	_mesh(target, _box(Vector3(0.52, 0.16, 0.42)), Color("#AAB4BE"), Vector3(0, 0.58, -0.02), Vector3.ONE, Vector3.ZERO, 0.0)
+	var hammer := Node3D.new()
+	hammer.name = "Quill_ForgeHammer"
+	hammer.position = Vector3(0.42, 0.98, 0.05)
+	target.add_child(hammer)
+	_mesh(hammer, _box(Vector3(0.09, 0.36, 0.09)), Color("#805638"), Vector3.ZERO)
+	_mesh(hammer, _box(Vector3(0.3, 0.13, 0.15)), Color("#AAB5C0"), Vector3(0, 0.18, 0), Vector3.ONE, Vector3.ZERO, 0.1)
+	var sparks := Node3D.new()
+	sparks.name = "Quill_ForgeSparks"
+	sparks.position = Vector3(0, 0.76, -0.25)
+	target.add_child(sparks)
+	for i in 7:
+		var spark := _mesh(sparks, _sphere(0.025), Color("#FFD36A"), Vector3((float(i) - 3.0) * 0.06, 0, 0), Vector3.ONE, Vector3.ZERO, 1.5)
+		spark.visible = false
+		_interaction_nodes["spark_%d" % i] = {"node": spark, "position": spark.position, "rotation": spark.rotation, "scale": spark.scale, "visible": false}
+	_track_interaction("hammer", hammer)
+	_procedural.append(hammer)
+	_procedural.append(sparks)
+
+func _add_alchemy() -> void:
+	_mesh(target, _cylinder(0.4, 0.48, 0.22), Color("#5A4A54"), Vector3(0, 0.46, 0))
+	_mesh(target, _cylinder(0.25, 0.31, 0.34), Color("#A4D8DB"), Vector3(0, 0.72, 0), Vector3.ONE, Vector3.ZERO, 0.35)
+	var orbit := Node3D.new()
+	orbit.name = "Quill_AlchemyOrbit"
+	orbit.position = Vector3(0, 1.05, 0)
+	target.add_child(orbit)
+	for i in 3:
+		var angle := float(i) * TAU / 3.0
+		var orb := _mesh(orbit, _sphere(0.08), [Color("#9EE8D5"), Color("#C4A4F5"), Color("#E9C77A")][i], Vector3(cos(angle) * 0.48, sin(angle) * 0.16, sin(angle) * 0.48), Vector3.ONE, Vector3.ZERO, 1.2)
+		orb.name = "AlchemyOrb_%d" % i
+	_parts.append({"node": orbit, "kind": "rotor", "position": orbit.position, "rotation": orbit.rotation, "scale": orbit.scale, "phase": 0.0, "speed": 0.22, "amplitude": 1.0, "active": true})
+	_procedural.append(orbit)
+
+func _add_altar() -> void:
+	var ring_pivot := Node3D.new()
+	ring_pivot.name = "Quill_AltarRing"
+	ring_pivot.position = Vector3(0, 0.18, 0)
+	target.add_child(ring_pivot)
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.72
+	ring.outer_radius = 0.8
+	ring.rings = 12
+	ring.ring_segments = 32
+	_mesh(ring_pivot, ring, Color("#B58BEF"), Vector3.ZERO, Vector3.ONE, Vector3.ZERO, 0.7)
+	for i in 4:
+		var a := float(i) * TAU / 4.0
+		var pos := Vector3(cos(a) * 0.65, 0.62, sin(a) * 0.65)
+		var rune := _mesh(target, _prism(0.12, 0.58), Color("#B58BEF"), pos, Vector3.ONE, Vector3.ZERO, 0.8)
+		rune.name = "Quill_AltarRune_%d" % i
+		_parts.append({"node": rune, "kind": "glow", "position": pos, "rotation": rune.rotation, "scale": rune.scale, "phase": float(i) * 0.8, "speed": 1.0, "amplitude": 0.12, "active": true})
+	_parts.append({"node": ring_pivot, "kind": "rotor", "position": ring_pivot.position, "rotation": ring_pivot.rotation, "scale": ring_pivot.scale, "phase": 0.0, "speed": 0.35, "amplitude": 1.0, "active": true})
+	_procedural.append(ring_pivot)
+
+func _add_dungeon() -> void:
+	_add_beacon()
+	for side in [-1.0, 1.0]:
+		var flame := _mesh(target, _prism(0.09, 0.42), Color("#A78BE0"), Vector3(side * 1.0, 0.58, 0.0), Vector3.ONE, Vector3.ZERO, 1.0)
+		flame.name = "Quill_DungeonFlame"
+		_parts.append({"node": flame, "kind": "flame", "position": flame.position, "rotation": flame.rotation, "scale": flame.scale, "phase": side * 0.8, "speed": 4.0, "amplitude": 0.12, "active": true})
+		_procedural.append(flame)
+
+func _add_dock() -> void:
+	var boat := Node3D.new()
+	boat.name = "Quill_DockBoat"
+	boat.position = Vector3(0.0, 0.3, 0.65)
+	target.add_child(boat)
+	_mesh(boat, _box(Vector3(0.88, 0.12, 0.42)), Color("#8A603C"), Vector3.ZERO)
+	_mesh(boat, _box(Vector3(0.12, 0.08, 0.55)), Color("#B98A56"), Vector3(0, 0.08, 0))
+	_parts.append({"node": boat, "kind": "water", "position": boat.position, "rotation": boat.rotation, "scale": boat.scale, "phase": 0.0, "speed": 0.8, "amplitude": 0.07, "active": true})
+	_procedural.append(boat)
+
+func _add_basket() -> void:
+	_mesh(target, _cylinder(0.34, 0.42, 0.32), Color("#A47A4D"), Vector3(0, 0.22, 0))
+	_mesh(target, _cylinder(0.38, 0.38, 0.05), Color("#D4B17A"), Vector3(0, 0.42, 0))
+	for i in 5:
+		var angle := float(i) * TAU / 5.0
+		var fruit := _mesh(target, _sphere(0.09), [Color("#D96D50"), Color("#D7A64E"), Color("#9FC66A")][i % 3], Vector3(cos(angle) * 0.2, 0.52, sin(angle) * 0.2))
+		fruit.name = "BasketFruit_%d" % i
+		_parts.append({"node": fruit, "kind": "glow", "position": fruit.position, "rotation": fruit.rotation, "scale": fruit.scale, "phase": float(i), "speed": 0.4, "amplitude": 0.025, "active": true})
+
 func _box(size: Vector3) -> BoxMesh:
 	var mesh := BoxMesh.new()
 	mesh.size = size
