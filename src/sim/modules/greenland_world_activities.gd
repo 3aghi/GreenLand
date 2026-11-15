@@ -251,7 +251,7 @@ func _contract_board(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictiona
 			"objectives": definition.get("objectives", []).duplicate(true),
 			"rewards": definition.get("rewards", {}).duplicate(true),
 			"active": active.has(contract_id),
-			"claimed_this_cycle": int(player.get("gl_contract_history", {}).get(contract_id, -1)) == cycle
+			"claimed_this_cycle": (player.get("gl_contract_history", {}) as Dictionary).has(contract_id) and (not bool(definition.get("repeatable", true)) or int(player.get("gl_contract_history", {}).get(contract_id, -1)) == cycle)
 		})
 	sim.emit_event({
 		"type": "gl_contract_board",
@@ -321,7 +321,7 @@ func _contract_accept(sim: Simulation, pid: String, cmd: Dictionary) -> Dictiona
 	if active.size() >= CONTRACT_ACTIVE_LIMIT: return Simulation.fail("contract_slots_full")
 	var cycle := _contract_cycle(sim)
 	var history: Dictionary = player.get("gl_contract_history", {})
-	if int(history.get(contract_id, -1)) == cycle:
+	if history.has(contract_id) and (not bool(catalog[contract_id].get("repeatable", true)) or int(history.get(contract_id, -1)) == cycle):
 		return Simulation.fail("contract_already_claimed")
 	var definition: Dictionary = catalog[contract_id]
 	if int(player.get("level", 1)) < int(definition.get("min_level", 1)):
@@ -362,7 +362,7 @@ func _contract_claim(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionar
 	player["xp"] = int(player.get("xp", 0)) + xp
 	SkillSystem.add_xp(player, "survival", xp)
 	var history: Dictionary = player.get("gl_contract_history", {})
-	history[contract_id] = _contract_cycle(sim)
+	history[contract_id] = _contract_cycle(sim) if bool(definition.get("repeatable", true)) else -1
 	player["gl_contract_history"] = history
 	active.erase(contract_id)
 	player["gl_contracts_active"] = active
