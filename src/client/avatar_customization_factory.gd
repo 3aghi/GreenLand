@@ -36,6 +36,20 @@ static func apply(avatar: Node3D, appearance: Dictionary) -> Dictionary:
 	if bool(appearance.get("earrings", false)):
 		_build_earrings(head, _read_color(appearance.get("metal_color", "#D9B86E"), Color("#D9B86E")))
 		report["applied"].append("earrings")
+	if bool(appearance.get("glasses", false)):
+		_build_glasses(head, _read_color(appearance.get("metal_color", "#454B54"), Color("#454B54")))
+		report["applied"].append("glasses")
+	if bool(appearance.get("eyepatch", false)):
+		_build_eyepatch(head, _read_color(appearance.get("eyepatch_color", "#332D38"), Color("#332D38")))
+		report["applied"].append("eyepatch")
+	var beard_style := str(appearance.get("beard_style", "none")).to_lower()
+	if beard_style != "none":
+		_build_beard(head, beard_style, _read_color(appearance.get("beard_color", hair_color), hair_color))
+		report["applied"].append("beard_" + beard_style)
+	var face_mark := str(appearance.get("face_mark", ""))
+	if not face_mark.is_empty():
+		_build_face_mark(head, face_mark)
+		report["applied"].append("face_mark_" + face_mark)
 	if bool(appearance.get("necklace", false)):
 		_build_necklace(body, _read_color(appearance.get("gem_color", "#8FE6DF"), Color("#8FE6DF")))
 		report["applied"].append("necklace")
@@ -178,6 +192,46 @@ static func _build_hair(anchor: Node3D, style: String, color: Color) -> void:
 				_ell(root, "SideLock_%s" % str(side), Vector3(0.06, 0.12, 0.06), dark, Vector3(side * 0.16, -0.06, 0.02))
 		_:
 			_ell(root, "HairBack", Vector3(0.16, 0.13, 0.1), dark, Vector3(0, -0.06, 0.12))
+
+static func _build_glasses(head: Node3D, color: Color) -> void:
+	for side in [-1.0, 1.0]:
+		_ell(head, "GlassesFrame_%s" % str(side), Vector3(0.085, 0.065, 0.018), color, Vector3(side * 0.095, 0.025, -0.17), Vector3.ZERO, 0.0)
+		_box(head, "GlassesTemple_%s" % str(side), Vector3(0.14, 0.018, 0.018), color, Vector3(side * 0.2, 0.025, -0.02), Vector3(0, 0, side * 0.08), 0.45)
+	_box(head, "GlassesBridge", Vector3(0.07, 0.018, 0.018), color, Vector3(0, 0.035, -0.18), Vector3.ZERO, 0.45)
+
+static func _build_eyepatch(head: Node3D, color: Color) -> void:
+	_ell(head, "Eyepatch", Vector3(0.075, 0.075, 0.025), color, Vector3(-0.095, 0.025, -0.18))
+	_box(head, "EyepatchStrap", Vector3(0.34, 0.025, 0.018), color.darkened(0.15), Vector3(0, 0.08, 0.015), Vector3(0, 0, 0.04))
+
+static func _build_beard(head: Node3D, style: String, color: Color) -> void:
+	match style:
+		"mustache":
+			for side in [-1.0, 1.0]:
+				_ell(head, "Mustache_%s" % str(side), Vector3(0.07, 0.035, 0.04), color, Vector3(side * 0.055, -0.085, -0.17), Vector3(0, 0, side * -0.12))
+		"goatee":
+			_ell(head, "Goatee", Vector3(0.055, 0.1, 0.055), color, Vector3(0, -0.18, -0.1))
+			_ell(head, "GoateeTip", Vector3(0.035, 0.055, 0.04), color.darkened(0.12), Vector3(0, -0.28, -0.08))
+		"full":
+			_ell(head, "FullBeard", Vector3(0.14, 0.14, 0.09), color, Vector3(0, -0.16, -0.04))
+			for side in [-1.0, 1.0]:
+				_ell(head, "BeardSide_%s" % str(side), Vector3(0.065, 0.11, 0.07), color.darkened(0.08), Vector3(side * 0.11, -0.1, -0.02))
+		_:
+			_ell(head, "ShortBeard", Vector3(0.12, 0.07, 0.06), color, Vector3(0, -0.14, -0.08))
+			for side in [-1.0, 1.0]:
+				_ell(head, "BeardStubble_%s" % str(side), Vector3(0.05, 0.045, 0.04), color.darkened(0.12), Vector3(side * 0.11, -0.09, -0.04))
+
+static func _build_face_mark(head: Node3D, mark: String) -> void:
+	var tint := Color("#9A4F49")
+	if mark == "freckles":
+		for i in 6:
+			var x := (float(i % 3) - 1.0) * 0.055
+			var y := -0.015 + float(i / 3) * 0.035
+			_ell(head, "Freckle_%d" % i, Vector3(0.012, 0.012, 0.008), Color("#A66D53"), Vector3(x, y, -0.184))
+	elif mark == "scar":
+		_box(head, "FaceScar", Vector3(0.018, 0.16, 0.012), tint, Vector3(0.1, 0.02, -0.184), Vector3(0, 0, -0.3))
+	elif mark == "warpaint":
+		_box(head, "WarpaintLeft", Vector3(0.025, 0.18, 0.012), Color("#A94D42"), Vector3(-0.13, 0.02, -0.184), Vector3(0, 0, 0.22))
+		_box(head, "WarpaintRight", Vector3(0.025, 0.18, 0.012), Color("#A94D42"), Vector3(0.13, 0.02, -0.184), Vector3(0, 0, -0.22))
 
 static func _build_ears(head: Node3D, style: String, color: Color) -> void:
 	var root := Node3D.new()
