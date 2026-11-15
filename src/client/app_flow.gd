@@ -362,7 +362,8 @@ func _open_pets() -> void:
 func _open_activities() -> void:
 	if Game.client == null: return
 	activities_panel = WorldActivitiesUI.new()
-	_present(activities_panel, Vector2(520, 640))
+	var viewport_size := get_viewport().get_visible_rect().size
+	_present(activities_panel, Vector2(minf(520.0, viewport_size.x * 0.92), minf(640.0, viewport_size.y * 0.92)))
 	activities_panel.bind(Game.client)
 
 func _open_skills() -> void:
