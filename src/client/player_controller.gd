@@ -29,6 +29,11 @@ var _moving := false
 var _was_mounted := false
 
 func bind(p_client: GameClient, p_camera: CameraRig, p_joystick: TouchJoystick, p_view: PlayerView) -> void:
+	if client != null:
+		if client.event_received.is_connected(_on_event): client.event_received.disconnect(_on_event)
+		if client.rejected.is_connected(_on_rejected): client.rejected.disconnect(_on_rejected)
+	if local_view != null and local_view.footstep.is_connected(_on_footstep):
+		local_view.footstep.disconnect(_on_footstep)
 	client = p_client
 	camera_rig = p_camera
 	joystick = p_joystick
