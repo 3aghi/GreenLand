@@ -16,7 +16,6 @@ var ip_input: LineEdit
 var hosts_list: VBoxContainer
 var status_label: Label
 var ip_label: Label
-var host_code_label: Label
 var join_code_input: LineEdit
 var continue_host_check: CheckBox
 
@@ -84,15 +83,6 @@ func _ready() -> void:
 	ip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ip_label.text = "Your IPs (tell joiners):\n" + _local_ips_text()
 	column.add_child(ip_label)
-
-	host_code_label = Label.new()
-	host_code_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	host_code_label.text = "Map code will appear after hosting starts."
-	column.add_child(host_code_label)
-	var copy_code := Button.new()
-	copy_code.text = "COPY MAP JOIN CODE"
-	copy_code.pressed.connect(_copy_host_code)
-	column.add_child(copy_code)
 
 	var host := Button.new()
 	host.text = "START HOST — open hotspot or stay on Wi-Fi"
@@ -167,7 +157,6 @@ func _host_game() -> void:
 	SettingsStore.set_value("lan", "port", int(port_input.value))
 	var load_save := continue_host_check.button_pressed and SaveSystem.has_slot("lan_world")
 	if Game.session_manager.start_lan_host_ex(player_name, int(port_input.value), server_name, load_save):
-		_refresh_host_code()
 		status_label.text = "Host running. Share the map code with phones on the same Wi-Fi / hotspot."
 		session_started.emit()
 	else:
@@ -181,39 +170,6 @@ func _join_by_code() -> void:
 	ip_input.text = str(parsed["ip"])
 	port_input.value = int(parsed["port"])
 	_join_manual()
-
-func _copy_host_code() -> void:
-	var code := _first_host_code()
-	if code.is_empty():
-		status_label.text = "Start hosting while connected to Wi-Fi / hotspot first."
-		return
-	DisplayServer.clipboard_set(code)
-	status_label.text = "Map code copied: " + code
-
-func _first_host_code() -> String:
-	var addresses := _local_ipv4_addresses()
-	if addresses.is_empty():
-		return ""
-	return format_join_code(addresses[0], int(port_input.value))
-
-func _refresh_host_code() -> void:
-	var codes: Array[String] = []
-	for address in _local_ipv4_addresses():
-		codes.append(format_join_code(address, int(port_input.value)))
-	if codes.is_empty():
-		host_code_label.text = "No Wi-Fi IPv4 address found. Enable Wi-Fi / hotspot and restart host."
-	else:
-		host_code_label.text = "MAP JOIN CODE (same Wi-Fi / hotspot only):\n" + "\n".join(codes)
-
-func _local_ipv4_addresses() -> Array[String]:
-	var result: Array[String] = []
-	for raw_ip in IP.get_local_addresses():
-		var address := str(raw_ip)
-		if ":" in address or address.begins_with("127.") or address.begins_with("169.254."):
-			continue
-		if IP.is_valid_ip_address(address) and not result.has(address):
-			result.append(address)
-	return result
 
 static func format_join_code(address: String, port: int) -> String:
 	return "GL1|%s|%d" % [address.strip_edges(), clampi(port, 1024, 65535)]
