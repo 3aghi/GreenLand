@@ -164,15 +164,34 @@ func _process(delta: float) -> void:
 	if not animation.is_busy():
 		if _has_target and travel > MIN_TRAVEL:
 			var locomotion := "run" if travel_speed >= RUN_SPEED else "walk"
+			if _motion_mode != "ground":
+				locomotion = "fly" if _motion_mode == "glide" else _motion_mode
 			animation.set_state(locomotion, travel_speed)
-		elif not _has_target and animation.state in ["walk", "run"]:
+		elif not _has_target and animation.state in ["walk", "run", "swim", "glide", "fly", "climb"]:
 			animation.set_state("idle", 0.0)
 
-	if animation.state in ["walk", "run"]:
+	if animation.state in ["walk", "run", "swim", "glide", "fly", "climb"]:
 		animation.set_travel(travel, travel_speed)
 	animation.update(delta)
 
-	# A one-shot may have ended inside update(); resume locomotion without cutting it short.
+	# Resume the appropriate locomotion after a one-shot completes.
 	if not animation.is_busy() and _has_target and animation.state == "idle":
 		var locomotion_after_action := "run" if travel_speed >= RUN_SPEED else "walk"
+		if _motion_mode != "ground":
+			locomotion_after_action = "fly" if _motion_mode == "glide" else _motion_mode
 		animation.set_state(locomotion_after_action, travel_speed)
+	if delta > 0.0:
+		var current_position := global_position
+		var velocity := Vector3.ZERO
+		var acceleration := Vector3.ZERO
+		var turn_rate := 0.0
+		if _secondary_has_prev:
+			velocity = (current_position - _secondary_prev_position) / delta
+			acceleration = (velocity - _secondary_velocity) / delta
+			turn_rate = angle_difference(_secondary_prev_yaw, rotation.y) / delta
+		secondary_motion.set_motion(velocity, acceleration.limit_length(30.0), turn_rate, velocity.y)
+		secondary_motion.update(delta)
+		_secondary_prev_position = current_position
+		_secondary_prev_yaw = rotation.y
+		_secondary_velocity = velocity
+		_secondary_has_prev = true
