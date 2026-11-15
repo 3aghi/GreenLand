@@ -62,6 +62,11 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color)
 		"bottle": _bottle(ci, c, r, col)
 		"grain": _grain(ci, c, r, col)
 		"dragon": _dragon(ci, c, r, col)
+		"portal": _portal(ci, c, r, col)
+		"quest": _quest(ci, c, r, col)
+		"compass": _compass(ci, c, r, col)
+		"campfire": _campfire(ci, c, r, col)
+		"mountain": _mountain(ci, c, r, col)
 		_: ci.draw_circle(c, r * 0.4, col)
 
 ## Picks the most specific glyph for an item (falls back to its category icon).
@@ -69,6 +74,11 @@ static func item_icon(item_id: String, category: String = "material") -> String:
 	var id := item_id.to_lower()
 	# Specific silhouettes keep inventory items distinguishable even while the 3D art is placeholder quality.
 	if id.contains("dragon") or id.contains("drake") or id.contains("wyrm"): return "dragon"
+	if id.contains("portal") or id.contains("teleport"): return "portal"
+	if id.contains("quest") or id.contains("contract"): return "quest"
+	if id.contains("campfire") or id.contains("bonfire"): return "campfire"
+	if id.contains("mountain") or id.contains("summit"): return "mountain"
+	if id.contains("compass"): return "compass"
 	if id.contains("fish") or id.contains("fin") or id.contains("seafood") or id.contains("koi") or id.contains("betta"): return "fish"
 	if id.contains("mushroom") or id.contains("fungus") or id.contains("truffle"): return "mushroom"
 	if id.contains("ore") or id.contains("ingot") or id.contains("coal") or id.contains("charcoal"): return "ore"
@@ -100,6 +110,10 @@ static func item_icon(item_id: String, category: String = "material") -> String:
 
 static func category_icon(category: String) -> String:
 	match category:
+		"quest", "contract": return "quest"
+		"navigation": return "compass"
+		"building", "structure": return "house"
+		"pet", "creature": return "paw"
 		"tool": return "pickaxe"
 		"weapon": return "sword"
 		"armor": return "armor"
@@ -418,3 +432,33 @@ static func _dragon(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
 	_poly(ci, [c + Vector2(-r * 0.78, r * 0.3), c + Vector2(-r * 0.4, -r * 0.42), c + Vector2(0, -r * 0.65), c + Vector2(r * 0.6, -r * 0.28), c + Vector2(r * 0.9, r * 0.18), c + Vector2(r * 0.35, r * 0.62), c + Vector2(-r * 0.25, r * 0.72)], col)
 	_poly(ci, [c + Vector2(-r * 0.3, -r * 0.32), c + Vector2(-r * 0.9, -r * 0.9), c + Vector2(-r * 0.55, -r * 0.1)], col.lightened(0.2))
 	ci.draw_circle(c + Vector2(r * 0.5, -r * 0.08), r * 0.07, Color(1.0, 0.8, 0.2))
+
+## Navigation, mission and world landmark glyphs; drawn with the same lightweight CanvasItem API.
+static func _portal(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_arc(c, r * 0.72, -PI * 0.5, PI * 1.5, 28, col, r * 0.18, true)
+	ci.draw_arc(c + Vector2(0, -r * 0.03), r * 0.43, PI * 0.5, PI * 2.5, 24, col.lightened(0.28), r * 0.11, true)
+	_line(ci, c + Vector2(-r * 0.2, r * 0.36), c + Vector2(r * 0.22, -r * 0.38), col.lightened(0.5), r * 0.12)
+	ci.draw_circle(c + Vector2(r * 0.82, -r * 0.65), r * 0.09, col.lightened(0.45))
+
+static func _quest(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_poly(ci, [c + Vector2(-r * 0.55, -r * 0.78), c + Vector2(r * 0.42, -r * 0.78), c + Vector2(r * 0.55, r * 0.62), c + Vector2(0, r * 0.9), c + Vector2(-r * 0.55, r * 0.62)], col)
+	for i in 2:
+		_line(ci, c + Vector2(-r * 0.3, -r * 0.28 + float(i) * r * 0.36), c + Vector2(r * 0.25, -r * 0.28 + float(i) * r * 0.36), col.darkened(0.35), r * 0.09)
+	ci.draw_circle(c + Vector2(r * 0.1, r * 0.48), r * 0.12, col.lightened(0.4))
+
+static func _compass(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_arc(c, r * 0.82, 0.0, TAU, 32, col, r * 0.11, true)
+	_poly(ci, [c + Vector2(0, -r * 0.68), c + Vector2(r * 0.22, r * 0.18), c, c + Vector2(-r * 0.22, r * 0.18)], col.lightened(0.28))
+	_poly(ci, [c + Vector2(0, r * 0.68), c + Vector2(-r * 0.18, -r * 0.12), c, c + Vector2(r * 0.18, -r * 0.12)], col.darkened(0.3))
+	ci.draw_circle(c, r * 0.1, Color(1, 1, 1, 0.9))
+
+static func _campfire(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_line(ci, c + Vector2(-r * 0.62, r * 0.68), c + Vector2(r * 0.58, r * 0.22), col.darkened(0.25), r * 0.16)
+	_line(ci, c + Vector2(-r * 0.58, r * 0.2), c + Vector2(r * 0.62, r * 0.68), col.darkened(0.25), r * 0.16)
+	_poly(ci, [c + Vector2(0, -r * 0.92), c + Vector2(r * 0.42, -r * 0.18), c + Vector2(r * 0.25, r * 0.48), c + Vector2(0, r * 0.68), c + Vector2(-r * 0.35, r * 0.35), c + Vector2(-r * 0.25, -r * 0.1)], col)
+	_poly(ci, [c + Vector2(0, -r * 0.34), c + Vector2(r * 0.16, r * 0.18), c, c + Vector2(-r * 0.13, r * 0.22)], col.lightened(0.45))
+
+static func _mountain(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_poly(ci, [c + Vector2(-r * 0.95, r * 0.68), c + Vector2(-r * 0.18, -r * 0.72), c + Vector2(r * 0.48, r * 0.68)], col.darkened(0.12))
+	_poly(ci, [c + Vector2(-r * 0.08, r * 0.68), c + Vector2(r * 0.48, -r * 0.92), c + Vector2(r * 0.98, r * 0.68)], col)
+	_poly(ci, [c + Vector2(r * 0.48, -r * 0.92), c + Vector2(r * 0.2, -r * 0.1), c + Vector2(r * 0.58, -r * 0.25)], Color(1, 1, 1, 0.85))
