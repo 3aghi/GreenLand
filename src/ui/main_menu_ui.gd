@@ -19,6 +19,7 @@ var outfit_select: OptionButton
 var preview_viewport: SubViewport
 var preview_character: Node3D
 var lobby_ambience: LobbyAmbience
+var lobby_backdrop: TextureRect
 const OUTFITS := ["starter", "royalty", "celestial_guard", "elite_ops", "cyber_chrome", "desert_explorer", "urban_tech", "nightlife", "wilderness_hunter", "sports_tech"]
 const OUTFIT_LABELS := ["Survivor", "Royalty", "Celestial Guard", "Elite Ops", "Cyber Chrome", "Desert Explorer", "Urban Tech", "Nightlife", "Wilderness Hunter", "Sports Tech"]
 
@@ -38,6 +39,16 @@ func _build_backdrop() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	move_child(bg, 0)
+	lobby_backdrop = TextureRect.new()
+	lobby_backdrop.name = "GreenLandLobbyBackdrop"
+	lobby_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lobby_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	lobby_backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	lobby_backdrop.texture = load("res://assets/lobby/green_land_lobby_backdrop.jpg")
+	lobby_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lobby_backdrop.modulate = Color(1.0, 1.0, 1.0, 0.92)
+	add_child(lobby_backdrop)
+	move_child(lobby_backdrop, 1)
 	var glow := ColorRect.new()
 	glow.anchor_left = 0.18
 	glow.anchor_right = 0.82
