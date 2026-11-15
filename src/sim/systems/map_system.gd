@@ -1,7 +1,7 @@
 # STATUS: DONE
 # PHASE: 8
 # DEPENDS: data/maps.json, beacon_system.gd, world_generator.gd
-# SPEC: Ten parallel maps (1–10). Resources are generated per map_id with different seeds.
+# SPEC: Thirteen parallel maps (1–13). Resources use each map's seed and optional regional biome profile.
 #   Players travel between maps only via portal (CMD_MAP_TRAVEL). Gathering/combat targets
 #   must share the player's map_id.
 class_name MapSystem
