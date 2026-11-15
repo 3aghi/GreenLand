@@ -62,6 +62,7 @@ var _last_phase_index := -1
 var _queued_state := ""
 var _queued_speed := 0.0
 var _action_seed := 0.0
+var _creature_profile := "humanoid"
 
 func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
@@ -128,6 +129,13 @@ func set_swim_depth(value: float) -> void:
 
 func set_secondary_strength(value: float) -> void:
 	_secondary_strength = clampf(value, 0.0, 2.0)
+
+## Rig archetype selects secondary gait accents; it never changes creature stats or AI.
+func set_creature_profile(value: String) -> void:
+	_creature_profile = value if value in ["humanoid", "quadruped", "avian", "dragon", "aquatic", "biped", "slime", "golem"] else "humanoid"
+
+func creature_profile() -> String:
+	return _creature_profile
 
 func set_combat_style(value: String) -> void:
 	_combat_style = value if value in ["melee", "heavy", "dual", "spear", "bow", "magic", "unarmed"] else "melee"
@@ -406,6 +414,11 @@ func _pose_swim(_dt: float) -> void:
 	_add("foot_l", Vector3(c * 0.35, 0, 0))
 	_add("foot_r", Vector3(-c * 0.35, 0, 0))
 	_add("tail", Vector3(0, s * 0.25, c * 0.08))
+	_add("tail_1", Vector3(0, s * 0.16, 0))
+	_add("tail_2", Vector3(0, -s * 0.18, 0))
+	_add("tail_tip", Vector3(0, s * 0.24, 0))
+	_add("fin_l", Vector3(0, 0, s * 0.32))
+	_add("fin_r", Vector3(0, 0, -s * 0.32))
 
 func _pose_glide() -> void:
 	var ripple := sin(_clock * 2.4) * 0.035
@@ -417,6 +430,8 @@ func _pose_glide() -> void:
 	_add("leg_l", Vector3(0.32, 0, 0.08))
 	_add("leg_r", Vector3(0.32, 0, -0.08))
 	_add("tail", Vector3(0.12, 0, 0))
+	_add("wing_l", Vector3(sin(_clock * 2.0) * 0.08, 0, 0.16))
+	_add("wing_r", Vector3(sin(_clock * 2.0) * 0.08, 0, -0.16))
 
 func _pose_ride() -> void:
 	var bounce := sin(_clock * 8.0) * 0.035
@@ -552,6 +567,19 @@ func _pose_idle() -> void:
 	# subtle idle secondary motion (female pivots; no-op if missing)
 	_add("chest", Vector3(breath * 1.2, 0, 0))
 	_add("hips", Vector3(0, sin(_clock * 1.1) * 0.02, 0))
+	_add("neck", Vector3(sin(_clock * 1.1) * 0.025, 0, 0))
+	_add("jaw", Vector3(sin(_clock * 1.6) * 0.012, 0, 0))
+	_add("ear_l", Vector3(0, 0, sin(_clock * 2.1) * 0.04))
+	_add("ear_r", Vector3(0, 0, -sin(_clock * 2.1 + 0.5) * 0.04))
+	_add("tail_1", Vector3(0, sin(_clock * 1.8) * 0.12, 0))
+	_add("tail_2", Vector3(0, sin(_clock * 2.2 + 0.4) * 0.16, 0))
+	_add("tail_tip", Vector3(0, sin(_clock * 2.8 + 0.8) * 0.2, 0))
+	_add("fin_l", Vector3(0, 0, sin(_clock * 2.0) * 0.05))
+	_add("fin_r", Vector3(0, 0, -sin(_clock * 2.0) * 0.05))
+	if _creature_profile in ["avian", "dragon"]:
+		var idle_flap := sin(_clock * 1.7) * 0.035
+		_add("wing_l", Vector3(0, 0, idle_flap))
+		_add("wing_r", Vector3(0, 0, -idle_flap))
 
 func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 	if _travel_active:
@@ -593,6 +621,18 @@ func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 		s * 0.14 * run_boost,
 		c * 0.05 * run_boost
 	))
+	# Creature-specific gait accents use the same distance-driven phase as the legs.
+	if _creature_profile in ["avian", "dragon"]:
+		var flap := sin(_phase * 1.65) * (0.22 if _creature_profile == "avian" else 0.34)
+		_add("wing_l", Vector3(flap, 0, 0.08 + flap * 0.4))
+		_add("wing_r", Vector3(flap, 0, -0.08 - flap * 0.4))
+	if _creature_profile == "aquatic":
+		_add("tail", Vector3(0, s * 0.48, c * 0.12))
+		_add("fin_l", Vector3(0, 0, s * 0.18))
+		_add("fin_r", Vector3(0, 0, -s * 0.18))
+	if _creature_profile in ["quadruped", "dragon", "golem"]:
+		_add("neck", Vector3(-s * 0.08, 0, 0))
+		_add("jaw", Vector3(absf(s) * 0.025, 0, 0))
 
 func _pose_attack() -> void:
 	# wind-up → strike → recover
@@ -611,6 +651,11 @@ func _pose_attack() -> void:
 	_add("head", Vector3(0.15 * wind + 0.25 * strike, 0, 0.08 * strike))
 	_add("leg_l", Vector3(0.15 * strike, 0, 0))
 	_add("leg_r", Vector3(-0.1 * strike, 0, 0))
+	_add("neck", Vector3(-0.24 * strike, 0, 0))
+	_add("jaw", Vector3(0.16 * strike, 0, 0))
+	_add("tail", Vector3(0, -0.38 * strike, 0.12 * strike))
+	_add("wing_l", Vector3(-0.28 * strike, 0, 0.5 * strike))
+	_add("wing_r", Vector3(-0.28 * strike, 0, -0.5 * strike))
 
 func _pose_gather() -> void:
 	var t := clampf(_state_time / float(ONE_SHOT_TIME["gather"]), 0.0, 1.0)
