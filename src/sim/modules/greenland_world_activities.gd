@@ -290,7 +290,11 @@ func _contract_metric(player: Dictionary, objective: Dictionary) -> int:
 		"kill": return int(player.get("kills", {}).get(key, 0))
 		"tame": return int(player.get("tamed", {}).get(key, 0))
 		"build": return int(player.get("built", {}).get(key, 0))
-		"map": return 1 if bool(player.get("visited_maps", {}).get(str(int(objective.get("map_id", 1))), false)) else 0
+		"map":
+			var map_key := str(int(objective.get("map_id", 1)))
+			var visits: Dictionary = player.get("map_visits", {})
+			if visits.has(map_key): return int(visits.get(map_key, 0))
+			return 1 if bool(player.get("visited_maps", {}).get(map_key, false)) else 0
 		"dungeon_clear":
 			var cleared: Dictionary = player.get("dungeons_cleared", {})
 			var total := 0
