@@ -171,6 +171,24 @@ func _draw_map() -> void:
 		var marker_color := Color("#75D69A") if group == "plants" else (Color("#D9A6FF") if group == "ore" else Color("#E9D8A6"))
 		map_area.draw_circle(point, 5.0 * zoom, marker_color)
 		map_area.draw_arc(point, 6.5 * zoom, 0, TAU, 16, Color("#18252B"), 1.5)
+	# Active regional contract sites are authoritative player state. The violet route
+	# marker points to the exact location where the player must finish the mission.
+	if bool(filters.get("missions", true)):
+		var player_data: Dictionary = client.mirror.players.get(client.player_id, {})
+		var active_contracts: Dictionary = player_data.get("gl_contracts_active", {})
+		for contract_id in active_contracts:
+			var contract: Dictionary = active_contracts[contract_id]
+			if int(contract.get("map_id", _current_map_id)) != _current_map_id: continue
+			var site: Dictionary = contract.get("site", {})
+			if site.is_empty(): continue
+			var site_pos := Vector3(float(site.get("x", 0.0)), 0.0, float(site.get("z", 0.0)))
+			var site_point := _world_to_map(site_pos)
+			if not Rect2(Vector2.ZERO, map_area.size).has_point(site_point): continue
+			map_area.draw_line(_map_center(), site_point, Color("#D6A5FF", 0.72), 2.0)
+			map_area.draw_circle(site_point, 8.0 * zoom, Color("#C58AFF"))
+			map_area.draw_arc(site_point, 12.0 * zoom, 0, TAU, 24, Color("#F2D9FF"), 2.0)
+			var site_name := Localization.tr_key(str(site.get("name_key", contract_id)))
+			map_area.draw_string(ThemeDB.fallback_font, site_point + Vector2(12, -10), site_name, HORIZONTAL_ALIGNMENT_LEFT, 190, 12, Color("#F4E7FF"))
 	# Player marker and facing direction.
 	var player_point := _map_center()
 	map_area.draw_circle(player_point, 8.0, Color("#55C8FF"))
