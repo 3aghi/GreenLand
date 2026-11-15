@@ -15,6 +15,7 @@ extends RefCounted
 signal state_changed(previous: String, current: String)
 signal action_phase(action: String, phase: String, progress: float)
 signal action_finished(action: String)
+signal footstep(side: String, intensity: float)
 
 const ONE_SHOT_TIME := {
 	"attack": 0.52,
@@ -61,6 +62,7 @@ var _locomotion_mode := "ground"
 var _combat_style := "melee"
 var _phase_name := ""
 var _last_phase_index := -1
+var _last_footstep_index := -1
 var _queued_state := ""
 var _queued_speed := 0.0
 var _action_seed := 0.0
@@ -149,6 +151,9 @@ func set_creature_profile(value: String) -> void:
 
 func creature_profile() -> String:
 	return _creature_profile
+
+func combat_style() -> String:
+	return _combat_style
 
 ## Apply validated species-specific animation tuning from CreatureMotionProfiles.
 func set_creature_tuning(profile: Dictionary) -> void:
@@ -752,6 +757,14 @@ func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 		_phase += dt * (base_freq + clampf(speed, 0.0, 12.0) * 0.45)
 	var s := sin(_phase)
 	var c := cos(_phase)
+	var step_index := int(floor(_phase / PI))
+	if step_index != _last_footstep_index:
+		if _last_footstep_index >= 0 and step_index > _last_footstep_index:
+			var count := mini(step_index - _last_footstep_index, 3)
+			for step in count:
+				var side := "left" if (step_index - count + step) % 2 == 0 else "right"
+				footstep.emit(side, clampf(amplitude, 0.25, 1.5))
+		_last_footstep_index = step_index
 	var bounce := absf(s) * amplitude * 0.10 * _profile_bounce
 	var run_boost := 1.35 if amplitude > 0.85 else 1.0
 	# Biped alternation and quadruped diagonal/two-beat gallop share one distance-driven cycle.
