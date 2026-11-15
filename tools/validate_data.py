@@ -13,7 +13,7 @@ DATA = ROOT / "data"
 # Keep in sync with GameData.TABLES in src/core/game_data.gd
 TABLES = ["items", "recipes", "resource_nodes", "creatures", "buildings",
           "biomes", "rarity", "skills", "loot_tables", "quests", "shops", "progression",
-          "crops", "abilities"]
+          "crops", "abilities", "maps", "world_contracts"]
 errors = []
 
 
@@ -141,6 +141,33 @@ def main():
     for seed_id, c in t["crops"].items():
         if seed_id not in items: err(f"crops.{seed_id}: seed is not an item")
         if c.get("crop") not in items: err(f"crops.{seed_id}: unknown crop item {c.get('crop')}")
+    for contract_id, contract in t["world_contracts"].get("contracts", {}).items():
+        if contract.get("map_id") not in t["maps"] and str(contract.get("map_id")) not in t["maps"]:
+            err(f"world_contracts.{contract_id}: unknown map_id {contract.get('map_id')}")
+        for objective in contract.get("objectives", []):
+            kind = objective.get("type")
+            ref = {"gather": ("item", items), "harvest": ("item", items),
+                   "craft": ("recipe", t["recipes"]), "kill": ("creature", t["creatures"]),
+                   "tame": ("creature", t["creatures"]), "build": ("building", t["buildings"])}.get(kind)
+            if kind in ("map", "dungeon_clear"):
+                if kind == "map" and str(objective.get("map_id")) not in t["maps"]:
+                    err(f"world_contracts.{contract_id}: unknown objective map {objective.get('map_id')}")
+            elif ref is None:
+                err(f"world_contracts.{contract_id}: unknown objective type {kind}")
+            elif objective.get(ref[0]) not in ref[1]:
+                err(f"world_contracts.{contract_id}: unknown {ref[0]} {objective.get(ref[0])}")
+        for iid in contract.get("rewards", {}).get("items", {}):
+            if iid not in items:
+                err(f"world_contracts.{contract_id}: unknown reward item {iid}")
+        for key_field in ("name_key", "desc_key"):
+            key = contract.get(key_field)
+            if not key:
+                err(f"world_contracts.{contract_id}: missing {key_field}")
+            else:
+                for lang in ("en", "fa"):
+                    if key not in loc[lang]:
+                        err(f"world_contracts.{contract_id}: localization key {key} missing in {lang}.json")
+
     for qid, q in t["quests"].items():
         for o in q.get("objectives", []):
             kind = o.get("type")
