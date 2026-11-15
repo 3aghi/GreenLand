@@ -188,8 +188,15 @@ func _on_event(ev: Dictionary) -> void:
 		predicted_position = prediction.reconcile(ev.get("pos", predicted_position), int(ev.ack_seq))
 		_last_sent_position = predicted_position
 		if local_view != null: local_view.global_position = predicted_position
+	elif str(ev.get("type", "")) == Ids.EVT_PLAYER_HURT:
+		if camera_rig != null:
+			var damage := float(ev.get("damage", 1.0))
+			camera_rig.trigger_feedback("hurt", clampf(damage / 18.0, 0.35, 1.4))
+	elif str(ev.get("type", "")) == Ids.EVT_PLAYER_DIED:
+		if camera_rig != null: camera_rig.trigger_feedback("impact", 1.0)
 	elif str(ev.get("type", "")) == Ids.EVT_PLAYER_TELEPORT:
 		prediction.reset()
+		if camera_rig != null: camera_rig.trigger_feedback("teleport", 1.0)
 		predicted_position = ev.get("pos", predicted_position)
 		_last_sent_position = predicted_position
 		facing_yaw = float(ev.get("yaw", facing_yaw))
