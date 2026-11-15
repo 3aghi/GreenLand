@@ -37,7 +37,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 31.3,
+        "z": 13.4,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_01"
+      }
     },
     "m1_contract_02": {
       "name_key": "contract.m1_contract_02.name",
@@ -70,7 +76,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -53.8,
+        "z": 18.9,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_02"
+      }
     },
     "m1_contract_03": {
       "name_key": "contract.m1_contract_03.name",
@@ -103,7 +115,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 37.8,
+        "z": -70.5,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_03"
+      }
     },
     "m1_contract_04": {
       "name_key": "contract.m1_contract_04.name",
@@ -136,7 +154,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 25.5,
+        "z": 99.8,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_04"
+      }
     },
     "m1_contract_05": {
       "name_key": "contract.m1_contract_05.name",
@@ -169,7 +193,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -105.4,
+        "z": -69,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_05"
+      }
     },
     "m1_contract_06": {
       "name_key": "contract.m1_contract_06.name",
@@ -202,7 +232,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 147,
+        "z": -24.1,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_06"
+      }
     },
     "m1_contract_07": {
       "name_key": "contract.m1_contract_07.name",
@@ -235,7 +271,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -106.4,
+        "z": 135.1,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_07"
+      }
     },
     "m1_contract_08": {
       "name_key": "contract.m1_contract_08.name",
@@ -268,7 +310,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -2.5,
+        "z": -33.9,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_08"
+      }
     },
     "m1_contract_09": {
       "name_key": "contract.m1_contract_09.name",
@@ -306,7 +354,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 41.5,
+        "z": 39,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_09"
+      }
     },
     "m1_contract_10": {
       "name_key": "contract.m1_contract_10.name",
@@ -339,7 +393,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -80,
+        "z": -1,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_10"
+      }
     },
     "m1_contract_11": {
       "name_key": "contract.m1_contract_11.name",
@@ -372,7 +432,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 76.8,
+        "z": -68.6,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_11"
+      }
     },
     "m1_contract_12": {
       "name_key": "contract.m1_contract_12.name",
@@ -405,7 +471,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -12.6,
+        "z": 125.4,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_12"
+      }
     },
     "m1_contract_13": {
       "name_key": "contract.m1_contract_13.name",
@@ -438,7 +510,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -89.1,
+        "z": -119.4,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_13"
+      }
     },
     "m1_contract_14": {
       "name_key": "contract.m1_contract_14.name",
@@ -470,7 +548,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 169,
+        "z": 32.1,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_14"
+      }
     },
     "m1_contract_15": {
       "name_key": "contract.m1_contract_15.name",
@@ -503,7 +587,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -28.9,
+        "z": 17.9,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_15"
+      }
     },
     "m1_contract_16": {
       "name_key": "contract.m1_contract_16.name",
@@ -536,7 +626,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 15.5,
+        "z": -54.9,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_16"
+      }
     },
     "m1_contract_17": {
       "name_key": "contract.m1_contract_17.name",
@@ -569,7 +665,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 36,
+        "z": 71.5,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_17"
+      }
     },
     "m1_contract_18": {
       "name_key": "contract.m1_contract_18.name",
@@ -602,7 +704,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -96.3,
+        "z": -36.6,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_18"
+      }
     },
     "m1_contract_19": {
       "name_key": "contract.m1_contract_19.name",
@@ -634,7 +742,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 117.1,
+        "z": -46.6,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_19"
+      }
     },
     "m1_contract_20": {
       "name_key": "contract.m1_contract_20.name",
@@ -667,7 +781,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -64.9,
+        "z": 134.1,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_20"
+      }
     },
     "m1_contract_21": {
       "name_key": "contract.m1_contract_21.name",
@@ -700,7 +820,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -49.4,
+        "z": -164.8,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_21"
+      }
     },
     "m1_contract_22": {
       "name_key": "contract.m1_contract_22.name",
@@ -738,7 +864,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 29.2,
+        "z": 17.4,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_22"
+      }
     },
     "m1_contract_23": {
       "name_key": "contract.m1_contract_23.name",
@@ -771,7 +903,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -55.8,
+        "z": 11.5,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_23"
+      }
     },
     "m1_contract_24": {
       "name_key": "contract.m1_contract_24.name",
@@ -804,7 +942,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 46.8,
+        "z": -64.9,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_24"
+      }
     },
     "m1_contract_25": {
       "name_key": "contract.m1_contract_25.name",
@@ -842,7 +986,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 11.9,
+        "z": 102.3,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_25"
+      }
     },
     "m1_contract_26": {
       "name_key": "contract.m1_contract_26.name",
@@ -874,7 +1024,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -95.3,
+        "z": -82.4,
+        "radius": 10,
+        "name_key": "contract.site.m1_contract_26"
+      }
     },
     "m2_contract_01": {
       "name_key": "contract.m2_contract_01.name",
@@ -907,7 +1063,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 23.5,
+        "z": 24.6,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_01"
+      }
     },
     "m2_contract_02": {
       "name_key": "contract.m2_contract_02.name",
@@ -940,7 +1102,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -56.9,
+        "z": -3.8,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_02"
+      }
     },
     "m2_contract_03": {
       "name_key": "contract.m2_contract_03.name",
@@ -973,7 +1141,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 62.5,
+        "z": -50,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_03"
+      }
     },
     "m2_contract_04": {
       "name_key": "contract.m2_contract_04.name",
@@ -1006,7 +1180,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -15.9,
+        "z": 101.8,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_04"
+      }
     },
     "m2_contract_05": {
       "name_key": "contract.m2_contract_05.name",
@@ -1039,7 +1219,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -69.8,
+        "z": -104.9,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_05"
+      }
     },
     "m2_contract_06": {
       "name_key": "contract.m2_contract_06.name",
@@ -1072,7 +1258,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 144.7,
+        "z": 35.7,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_06"
+      }
     },
     "m2_contract_07": {
       "name_key": "contract.m2_contract_07.name",
@@ -1105,7 +1297,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -151,
+        "z": 82.4,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_07"
+      }
     },
     "m2_contract_08": {
       "name_key": "contract.m2_contract_08.name",
@@ -1138,7 +1336,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 11,
+        "z": -32.2,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_08"
+      }
     },
     "m2_contract_09": {
       "name_key": "contract.m2_contract_09.name",
@@ -1176,7 +1380,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 22.8,
+        "z": 52.2,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_09"
+      }
     },
     "m2_contract_10": {
       "name_key": "contract.m2_contract_10.name",
@@ -1209,7 +1419,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -73.1,
+        "z": -32.4,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_10"
+      }
     },
     "m2_contract_11": {
       "name_key": "contract.m2_contract_11.name",
@@ -1242,7 +1458,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 97.6,
+        "z": -32.8,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_11"
+      }
     },
     "m2_contract_12": {
       "name_key": "contract.m2_contract_12.name",
@@ -1275,7 +1497,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -60.9,
+        "z": 110.3,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_12"
+      }
     },
     "m2_contract_13": {
       "name_key": "contract.m2_contract_13.name",
@@ -1308,7 +1536,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -35,
+        "z": -144.8,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_13"
+      }
     },
     "m2_contract_14": {
       "name_key": "contract.m2_contract_14.name",
@@ -1340,7 +1574,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 142.7,
+        "z": 96,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_14"
+      }
     },
     "m2_contract_15": {
       "name_key": "contract.m2_contract_15.name",
@@ -1373,7 +1613,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -33.6,
+        "z": 5.1,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_15"
+      }
     },
     "m2_contract_16": {
       "name_key": "contract.m2_contract_16.name",
@@ -1406,7 +1652,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 35.8,
+        "z": -44.3,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_16"
+      }
     },
     "m2_contract_17": {
       "name_key": "contract.m2_contract_17.name",
@@ -1439,7 +1691,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 5,
+        "z": 79.8,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_17"
+      }
     },
     "m2_contract_18": {
       "name_key": "contract.m2_contract_18.name",
@@ -1472,7 +1730,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -74.1,
+        "z": -71.5,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_18"
+      }
     },
     "m2_contract_19": {
       "name_key": "contract.m2_contract_19.name",
@@ -1504,7 +1768,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 126,
+        "z": 3.2,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_19"
+      }
     },
     "m2_contract_20": {
       "name_key": "contract.m2_contract_20.name",
@@ -1537,7 +1807,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -112.4,
+        "z": 97.8,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_20"
+      }
     },
     "m2_contract_21": {
       "name_key": "contract.m2_contract_21.name",
@@ -1570,7 +1846,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 19.4,
+        "z": -170.9,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_21"
+      }
     },
     "m2_contract_22": {
       "name_key": "contract.m2_contract_22.name",
@@ -1608,7 +1890,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 20,
+        "z": 27.5,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_22"
+      }
     },
     "m2_contract_23": {
       "name_key": "contract.m2_contract_23.name",
@@ -1641,7 +1929,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -55.9,
+        "z": -11.4,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_23"
+      }
     },
     "m2_contract_24": {
       "name_key": "contract.m2_contract_24.name",
@@ -1674,7 +1968,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 68.6,
+        "z": -41.2,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_24"
+      }
     },
     "m2_contract_25": {
       "name_key": "contract.m2_contract_25.name",
@@ -1712,7 +2012,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -29.3,
+        "z": 98.8,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_25"
+      }
     },
     "m2_contract_26": {
       "name_key": "contract.m2_contract_26.name",
@@ -1744,7 +2050,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -55.2,
+        "z": -113.3,
+        "radius": 10,
+        "name_key": "contract.site.m2_contract_26"
+      }
     },
     "m3_contract_01": {
       "name_key": "contract.m3_contract_01.name",
@@ -1777,7 +2089,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 11.9,
+        "z": 31.8,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_01"
+      }
     },
     "m3_contract_02": {
       "name_key": "contract.m3_contract_02.name",
@@ -1810,7 +2128,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -50.8,
+        "z": -25.9,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_02"
+      }
     },
     "m3_contract_03": {
       "name_key": "contract.m3_contract_03.name",
@@ -1843,7 +2167,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 77.1,
+        "z": -21.3,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_03"
+      }
     },
     "m3_contract_04": {
       "name_key": "contract.m3_contract_04.name",
@@ -1876,7 +2206,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -54.6,
+        "z": 87.3,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_04"
+      }
     },
     "m3_contract_05": {
       "name_key": "contract.m3_contract_05.name",
@@ -1909,7 +2245,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -22.9,
+        "z": -123.9,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_05"
+      }
     },
     "m3_contract_06": {
       "name_key": "contract.m3_contract_06.name",
@@ -1942,7 +2284,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 118.9,
+        "z": 89.8,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_06"
+      }
     },
     "m3_contract_07": {
       "name_key": "contract.m3_contract_07.name",
@@ -1975,7 +2323,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -171.2,
+        "z": 16.3,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_07"
+      }
     },
     "m3_contract_08": {
       "name_key": "contract.m3_contract_08.name",
@@ -2008,7 +2362,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 22.8,
+        "z": -25.2,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_08"
+      }
     },
     "m3_contract_09": {
       "name_key": "contract.m3_contract_09.name",
@@ -2046,7 +2406,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 0.4,
+        "z": 57,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_09"
+      }
     },
     "m3_contract_10": {
       "name_key": "contract.m3_contract_10.name",
@@ -2079,7 +2445,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -54.5,
+        "z": -58.6,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_10"
+      }
     },
     "m3_contract_11": {
       "name_key": "contract.m3_contract_11.name",
@@ -2112,7 +2484,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 102.7,
+        "z": 8.2,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_11"
+      }
     },
     "m3_contract_12": {
       "name_key": "contract.m3_contract_12.name",
@@ -2145,7 +2523,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -99.4,
+        "z": 77.4,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_12"
+      }
     },
     "m3_contract_13": {
       "name_key": "contract.m3_contract_13.name",
@@ -2178,7 +2562,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 24.8,
+        "z": -146.9,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_13"
+      }
     },
     "m3_contract_14": {
       "name_key": "contract.m3_contract_14.name",
@@ -2210,7 +2600,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 93.4,
+        "z": 144.4,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_14"
+      }
     },
     "m3_contract_15": {
       "name_key": "contract.m3_contract_15.name",
@@ -2243,7 +2639,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -32.9,
+        "z": -8.6,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_15"
+      }
     },
     "m3_contract_16": {
       "name_key": "contract.m3_contract_16.name",
@@ -2276,7 +2678,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 50.4,
+        "z": -26.7,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_16"
+      }
     },
     "m3_contract_17": {
       "name_key": "contract.m3_contract_17.name",
@@ -2309,7 +2717,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -26.9,
+        "z": 75.4,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_17"
+      }
     },
     "m3_contract_18": {
       "name_key": "contract.m3_contract_18.name",
@@ -2342,7 +2756,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -40,
+        "z": -94.9,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_18"
+      }
     },
     "m3_contract_19": {
       "name_key": "contract.m3_contract_19.name",
@@ -2374,7 +2794,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 114.5,
+        "z": 52.5,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_19"
+      }
     },
     "m3_contract_20": {
       "name_key": "contract.m3_contract_20.name",
@@ -2407,7 +2833,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -141.8,
+        "z": 45.7,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_20"
+      }
     },
     "m3_contract_21": {
       "name_key": "contract.m3_contract_21.name",
@@ -2440,7 +2872,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 85.1,
+        "z": -149.5,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_21"
+      }
     },
     "m3_contract_22": {
       "name_key": "contract.m3_contract_22.name",
@@ -2478,7 +2916,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 7.6,
+        "z": 33.1,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_22"
+      }
     },
     "m3_contract_23": {
       "name_key": "contract.m3_contract_23.name",
@@ -2511,7 +2955,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -46.9,
+        "z": -32.4,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_23"
+      }
     },
     "m3_contract_24": {
       "name_key": "contract.m3_contract_24.name",
@@ -2544,7 +2994,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 79.3,
+        "z": -10.9,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_24"
+      }
     },
     "m3_contract_25": {
       "name_key": "contract.m3_contract_25.name",
@@ -2582,7 +3038,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -65.8,
+        "z": 79.3,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_25"
+      }
     },
     "m3_contract_26": {
       "name_key": "contract.m3_contract_26.name",
@@ -2614,7 +3076,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -6.2,
+        "z": -125.8,
+        "radius": 10,
+        "name_key": "contract.site.m3_contract_26"
+      }
     },
     "m4_contract_01": {
       "name_key": "contract.m4_contract_01.name",
@@ -2647,7 +3115,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -1.6,
+        "z": 34,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_01"
+      }
     },
     "m4_contract_02": {
       "name_key": "contract.m4_contract_02.name",
@@ -2680,7 +3154,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -36.5,
+        "z": -43.8,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_02"
+      }
     },
     "m4_contract_03": {
       "name_key": "contract.m4_contract_03.name",
@@ -2713,7 +3193,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 79.3,
+        "z": 10.7,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_03"
+      }
     },
     "m4_contract_04": {
       "name_key": "contract.m4_contract_04.name",
@@ -2746,7 +3232,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -84.6,
+        "z": 58.8,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_04"
+      }
     },
     "m4_contract_05": {
       "name_key": "contract.m4_contract_05.name",
@@ -2779,7 +3271,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 27.7,
+        "z": -122.9,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_05"
+      }
     },
     "m4_contract_06": {
       "name_key": "contract.m4_contract_06.name",
@@ -2812,7 +3310,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 74,
+        "z": 129.3,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_06"
+      }
     },
     "m4_contract_07": {
       "name_key": "contract.m4_contract_07.name",
@@ -2845,7 +3349,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -163.8,
+        "z": -52.4,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_07"
+      }
     },
     "m4_contract_08": {
       "name_key": "contract.m4_contract_08.name",
@@ -2878,7 +3388,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 30.9,
+        "z": -14.2,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_08"
+      }
     },
     "m4_contract_09": {
       "name_key": "contract.m4_contract_09.name",
@@ -2916,7 +3432,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -22,
+        "z": 52.6,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_09"
+      }
     },
     "m4_contract_10": {
       "name_key": "contract.m4_contract_10.name",
@@ -2949,7 +3471,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -27,
+        "z": -75.3,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_10"
+      }
     },
     "m4_contract_11": {
       "name_key": "contract.m4_contract_11.name",
@@ -2982,7 +3510,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 91.2,
+        "z": 48,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_11"
+      }
     },
     "m4_contract_12": {
       "name_key": "contract.m4_contract_12.name",
@@ -3015,7 +3549,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -121.9,
+        "z": 32.1,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_12"
+      }
     },
     "m4_contract_13": {
       "name_key": "contract.m4_contract_13.name",
@@ -3048,7 +3588,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 80.6,
+        "z": -125.3,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_13"
+      }
     },
     "m4_contract_14": {
       "name_key": "contract.m4_contract_14.name",
@@ -3080,7 +3626,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 29.1,
+        "z": 169.5,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_14"
+      }
     },
     "m4_contract_15": {
       "name_key": "contract.m4_contract_15.name",
@@ -3113,7 +3665,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -26.9,
+        "z": -20.8,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_15"
+      }
     },
     "m4_contract_16": {
       "name_key": "contract.m4_contract_16.name",
@@ -3146,7 +3704,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 56.8,
+        "z": -4.7,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_16"
+      }
     },
     "m4_contract_17": {
       "name_key": "contract.m4_contract_17.name",
@@ -3179,7 +3743,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -54.3,
+        "z": 58.7,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_17"
+      }
     },
     "m4_contract_18": {
       "name_key": "contract.m4_contract_18.name",
@@ -3212,7 +3782,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 0.5,
+        "z": -103,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_18"
+      }
     },
     "m4_contract_19": {
       "name_key": "contract.m4_contract_19.name",
@@ -3244,7 +3820,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 84.6,
+        "z": 93.4,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_19"
+      }
     },
     "m4_contract_20": {
       "name_key": "contract.m4_contract_20.name",
@@ -3277,7 +3859,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -148.4,
+        "z": -13.8,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_20"
+      }
     },
     "m4_contract_21": {
       "name_key": "contract.m4_contract_21.name",
@@ -3310,7 +3898,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 137,
+        "z": -103.9,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_21"
+      }
     },
     "m4_contract_22": {
       "name_key": "contract.m4_contract_22.name",
@@ -3348,7 +3942,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -6.1,
+        "z": 33.4,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_22"
+      }
     },
     "m4_contract_23": {
       "name_key": "contract.m4_contract_23.name",
@@ -3381,7 +3981,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -30.3,
+        "z": -48.3,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_23"
+      }
     },
     "m4_contract_24": {
       "name_key": "contract.m4_contract_24.name",
@@ -3414,7 +4020,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 77.1,
+        "z": 21.2,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_24"
+      }
     },
     "m4_contract_25": {
       "name_key": "contract.m4_contract_25.name",
@@ -3452,7 +4064,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -91.6,
+        "z": 47,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_25"
+      }
     },
     "m4_contract_26": {
       "name_key": "contract.m4_contract_26.name",
@@ -3484,7 +4102,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 43.8,
+        "z": -118.1,
+        "radius": 10,
+        "name_key": "contract.site.m4_contract_26"
+      }
     },
     "m5_contract_01": {
       "name_key": "contract.m5_contract_01.name",
@@ -3517,7 +4141,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -14.8,
+        "z": 30.6,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_01"
+      }
     },
     "m5_contract_02": {
       "name_key": "contract.m5_contract_02.name",
@@ -3550,7 +4180,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -16.3,
+        "z": -54.6,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_02"
+      }
     },
     "m5_contract_03": {
       "name_key": "contract.m5_contract_03.name",
@@ -3583,7 +4219,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 68.7,
+        "z": 41,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_03"
+      }
     },
     "m5_contract_04": {
       "name_key": "contract.m5_contract_04.name",
@@ -3616,7 +4258,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -100.9,
+        "z": 20.8,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_04"
+      }
     },
     "m5_contract_05": {
       "name_key": "contract.m5_contract_05.name",
@@ -3649,7 +4297,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 73.8,
+        "z": -102.1,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_05"
+      }
     },
     "m5_contract_06": {
       "name_key": "contract.m5_contract_06.name",
@@ -3682,7 +4336,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 17.2,
+        "z": 148,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_06"
+      }
     },
     "m5_contract_07": {
       "name_key": "contract.m5_contract_07.name",
@@ -3715,7 +4375,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -130,
+        "z": -112.6,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_07"
+      }
     },
     "m5_contract_08": {
       "name_key": "contract.m5_contract_08.name",
@@ -3748,7 +4414,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 34,
+        "z": -0.9,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_08"
+      }
     },
     "m5_contract_09": {
       "name_key": "contract.m5_contract_09.name",
@@ -3786,7 +4458,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -40.9,
+        "z": 39.7,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_09"
+      }
     },
     "m5_contract_10": {
       "name_key": "contract.m5_contract_10.name",
@@ -3819,7 +4497,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 4.8,
+        "z": -79.9,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_10"
+      }
     },
     "m5_contract_11": {
       "name_key": "contract.m5_contract_11.name",
@@ -3852,7 +4536,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 64.9,
+        "z": 80,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_11"
+      }
     },
     "m5_contract_12": {
       "name_key": "contract.m5_contract_12.name",
@@ -3885,7 +4575,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -124.6,
+        "z": -18.5,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_12"
+      }
     },
     "m5_contract_13": {
       "name_key": "contract.m5_contract_13.name",
@@ -3918,7 +4614,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 123.4,
+        "z": -83.5,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_13"
+      }
     },
     "m5_contract_14": {
       "name_key": "contract.m5_contract_14.name",
@@ -3950,7 +4652,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -40,
+        "z": 167.3,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_14"
+      }
     },
     "m5_contract_15": {
       "name_key": "contract.m5_contract_15.name",
@@ -3983,7 +4691,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -16.5,
+        "z": -29.7,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_15"
+      }
     },
     "m5_contract_16": {
       "name_key": "contract.m5_contract_16.name",
@@ -4016,7 +4730,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 54.1,
+        "z": 18,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_16"
+      }
     },
     "m5_contract_17": {
       "name_key": "contract.m5_contract_17.name",
@@ -4049,7 +4769,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -73.1,
+        "z": 32.6,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_17"
+      }
     },
     "m5_contract_18": {
       "name_key": "contract.m5_contract_18.name",
@@ -4082,7 +4808,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 41,
+        "z": -94.5,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_18"
+      }
     },
     "m5_contract_19": {
       "name_key": "contract.m5_contract_19.name",
@@ -4114,7 +4846,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 41.1,
+        "z": 119.1,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_19"
+      }
     },
     "m5_contract_20": {
       "name_key": "contract.m5_contract_20.name",
@@ -4147,7 +4885,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -131,
+        "z": -71.1,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_20"
+      }
     },
     "m5_contract_21": {
       "name_key": "contract.m5_contract_21.name",
@@ -4180,7 +4924,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 166.9,
+        "z": -41.6,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_21"
+      }
     },
     "m5_contract_22": {
       "name_key": "contract.m5_contract_22.name",
@@ -4218,7 +4968,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -18.8,
+        "z": 28.4,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_22"
+      }
     },
     "m5_contract_23": {
       "name_key": "contract.m5_contract_23.name",
@@ -4251,7 +5007,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -8.9,
+        "z": -56.3,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_23"
+      }
     },
     "m5_contract_24": {
       "name_key": "contract.m5_contract_24.name",
@@ -4284,7 +5046,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 62.6,
+        "z": 49.8,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_24"
+      }
     },
     "m5_contract_25": {
       "name_key": "contract.m5_contract_25.name",
@@ -4322,7 +5090,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -102.8,
+        "z": 7.2,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_25"
+      }
     },
     "m5_contract_26": {
       "name_key": "contract.m5_contract_26.name",
@@ -4354,7 +5128,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 86.8,
+        "z": -91.4,
+        "radius": 10,
+        "name_key": "contract.site.m5_contract_26"
+      }
     },
     "m6_contract_01": {
       "name_key": "contract.m6_contract_01.name",
@@ -4387,7 +5167,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -25.7,
+        "z": 22.3,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_01"
+      }
     },
     "m6_contract_02": {
       "name_key": "contract.m6_contract_02.name",
@@ -4420,7 +5206,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 6.5,
+        "z": -56.6,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_02"
+      }
     },
     "m6_contract_03": {
       "name_key": "contract.m6_contract_03.name",
@@ -4453,7 +5245,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 47,
+        "z": 64.7,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_03"
+      }
     },
     "m6_contract_04": {
       "name_key": "contract.m6_contract_04.name",
@@ -4486,7 +5284,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -100.9,
+        "z": -20.6,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_04"
+      }
     },
     "m6_contract_05": {
       "name_key": "contract.m6_contract_05.name",
@@ -4519,7 +5323,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 108.1,
+        "z": -64.8,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_05"
+      }
     },
     "m6_contract_06": {
       "name_key": "contract.m6_contract_06.name",
@@ -4552,7 +5362,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -42.5,
+        "z": 142.8,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_06"
+      }
     },
     "m6_contract_07": {
       "name_key": "contract.m6_contract_07.name",
@@ -4585,7 +5401,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -75.2,
+        "z": -154.7,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_07"
+      }
     },
     "m6_contract_08": {
       "name_key": "contract.m6_contract_08.name",
@@ -4618,7 +5440,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 31.6,
+        "z": 12.5,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_08"
+      }
     },
     "m6_contract_09": {
       "name_key": "contract.m6_contract_09.name",
@@ -4656,7 +5484,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -53.2,
+        "z": 20.4,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_09"
+      }
     },
     "m6_contract_10": {
       "name_key": "contract.m6_contract_10.name",
@@ -4689,7 +5523,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 35.8,
+        "z": -71.5,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_10"
+      }
     },
     "m6_contract_11": {
       "name_key": "contract.m6_contract_11.name",
@@ -4722,7 +5562,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 28.2,
+        "z": 99.1,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_11"
+      }
     },
     "m6_contract_12": {
       "name_key": "contract.m6_contract_12.name",
@@ -4755,7 +5601,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -107.3,
+        "z": -66,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_12"
+      }
     },
     "m6_contract_13": {
       "name_key": "contract.m6_contract_13.name",
@@ -4788,7 +5640,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 146.3,
+        "z": -28.2,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_13"
+      }
     },
     "m6_contract_14": {
       "name_key": "contract.m6_contract_14.name",
@@ -4820,7 +5678,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -102.6,
+        "z": 138.1,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_14"
+      }
     },
     "m6_contract_15": {
       "name_key": "contract.m6_contract_15.name",
@@ -4853,7 +5717,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -3.5,
+        "z": -33.8,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_15"
+      }
     },
     "m6_contract_16": {
       "name_key": "contract.m6_contract_16.name",
@@ -4886,7 +5756,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 42.6,
+        "z": 37.9,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_16"
+      }
     },
     "m6_contract_17": {
       "name_key": "contract.m6_contract_17.name",
@@ -4919,7 +5795,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -80,
+        "z": 1.2,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_17"
+      }
     },
     "m6_contract_18": {
       "name_key": "contract.m6_contract_18.name",
@@ -4952,7 +5834,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 74.9,
+        "z": -70.7,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_18"
+      }
     },
     "m6_contract_19": {
       "name_key": "contract.m6_contract_19.name",
@@ -4984,7 +5872,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -9.1,
+        "z": 125.7,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_19"
+      }
     },
     "m6_contract_20": {
       "name_key": "contract.m6_contract_20.name",
@@ -5017,7 +5911,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -92.4,
+        "z": -116.9,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_20"
+      }
     },
     "m6_contract_21": {
       "name_key": "contract.m6_contract_21.name",
@@ -5050,7 +5950,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 169.8,
+        "z": 27.4,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_21"
+      }
     },
     "m6_contract_22": {
       "name_key": "contract.m6_contract_22.name",
@@ -5088,7 +5994,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -28.4,
+        "z": 18.7,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_22"
+      }
     },
     "m6_contract_23": {
       "name_key": "contract.m6_contract_23.name",
@@ -5121,7 +6033,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 14,
+        "z": -55.3,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_23"
+      }
     },
     "m6_contract_24": {
       "name_key": "contract.m6_contract_24.name",
@@ -5154,7 +6072,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 38,
+        "z": 70.4,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_24"
+      }
     },
     "m6_contract_25": {
       "name_key": "contract.m6_contract_25.name",
@@ -5192,7 +6116,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -97.3,
+        "z": -33.9,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_25"
+      }
     },
     "m6_contract_26": {
       "name_key": "contract.m6_contract_26.name",
@@ -5224,7 +6154,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 115.7,
+        "z": -49.8,
+        "radius": 10,
+        "name_key": "contract.site.m6_contract_26"
+      }
     },
     "m7_contract_01": {
       "name_key": "contract.m7_contract_01.name",
@@ -5257,7 +6193,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -32.4,
+        "z": 10.4,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_01"
+      }
     },
     "m7_contract_02": {
       "name_key": "contract.m7_contract_02.name",
@@ -5290,7 +6232,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 28.2,
+        "z": -49.5,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_02"
+      }
     },
     "m7_contract_03": {
       "name_key": "contract.m7_contract_03.name",
@@ -5323,7 +6271,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 17.7,
+        "z": 78,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_03"
+      }
     },
     "m7_contract_04": {
       "name_key": "contract.m7_contract_04.name",
@@ -5356,7 +6310,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -84.7,
+        "z": -58.7,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_04"
+      }
     },
     "m7_contract_05": {
       "name_key": "contract.m7_contract_05.name",
@@ -5389,7 +6349,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 124.8,
+        "z": -17.1,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_05"
+      }
     },
     "m7_contract_06": {
       "name_key": "contract.m7_contract_06.name",
@@ -5422,7 +6388,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -95.2,
+        "z": 114.6,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_06"
+      }
     },
     "m7_contract_07": {
       "name_key": "contract.m7_contract_07.name",
@@ -5455,7 +6427,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -8.3,
+        "z": -171.8,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_07"
+      }
     },
     "m7_contract_08": {
       "name_key": "contract.m7_contract_08.name",
@@ -5488,7 +6466,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 24.2,
+        "z": 23.9,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_08"
+      }
     },
     "m7_contract_09": {
       "name_key": "contract.m7_contract_09.name",
@@ -5526,7 +6510,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -57,
+        "z": -2.2,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_09"
+      }
     },
     "m7_contract_10": {
       "name_key": "contract.m7_contract_10.name",
@@ -5559,7 +6549,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 61.1,
+        "z": -51.7,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_10"
+      }
     },
     "m7_contract_11": {
       "name_key": "contract.m7_contract_11.name",
@@ -5592,7 +6588,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -13,
+        "z": 102.2,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_11"
+      }
     },
     "m7_contract_12": {
       "name_key": "contract.m7_contract_12.name",
@@ -5625,7 +6627,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -72.7,
+        "z": -102.9,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_12"
+      }
     },
     "m7_contract_13": {
       "name_key": "contract.m7_contract_13.name",
@@ -5658,7 +6666,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 145.6,
+        "z": 31.7,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_13"
+      }
     },
     "m7_contract_14": {
       "name_key": "contract.m7_contract_14.name",
@@ -5690,7 +6704,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -148.6,
+        "z": 86.6,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_14"
+      }
     },
     "m7_contract_15": {
       "name_key": "contract.m7_contract_15.name",
@@ -5723,7 +6743,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 10.1,
+        "z": -32.5,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_15"
+      }
     },
     "m7_contract_16": {
       "name_key": "contract.m7_contract_16.name",
@@ -5756,7 +6782,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 24.3,
+        "z": 51.6,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_16"
+      }
     },
     "m7_contract_17": {
       "name_key": "contract.m7_contract_17.name",
@@ -5789,7 +6821,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -74,
+        "z": -30.4,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_17"
+      }
     },
     "m7_contract_18": {
       "name_key": "contract.m7_contract_18.name",
@@ -5822,7 +6860,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 96.7,
+        "z": -35.6,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_18"
+      }
     },
     "m7_contract_19": {
       "name_key": "contract.m7_contract_19.name",
@@ -5854,7 +6898,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -57.8,
+        "z": 111.9,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_19"
+      }
     },
     "m7_contract_20": {
       "name_key": "contract.m7_contract_20.name",
@@ -5887,7 +6937,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -39,
+        "z": -143.8,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_20"
+      }
     },
     "m7_contract_21": {
       "name_key": "contract.m7_contract_21.name",
@@ -5920,7 +6976,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 145.3,
+        "z": 92,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_21"
+      }
     },
     "m7_contract_22": {
       "name_key": "contract.m7_contract_22.name",
@@ -5958,7 +7020,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -33.5,
+        "z": 6,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_22"
+      }
     },
     "m7_contract_23": {
       "name_key": "contract.m7_contract_23.name",
@@ -5991,7 +7059,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 34.6,
+        "z": -45.3,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_23"
+      }
     },
     "m7_contract_24": {
       "name_key": "contract.m7_contract_24.name",
@@ -6024,7 +7098,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 7.2,
+        "z": 79.7,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_24"
+      }
     },
     "m7_contract_25": {
       "name_key": "contract.m7_contract_25.name",
@@ -6062,7 +7142,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -76.1,
+        "z": -69.4,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_25"
+      }
     },
     "m7_contract_26": {
       "name_key": "contract.m7_contract_26.name",
@@ -6094,7 +7180,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 126,
+        "z": -0.3,
+        "radius": 10,
+        "name_key": "contract.site.m7_contract_26"
+      }
     },
     "m8_contract_01": {
       "name_key": "contract.m8_contract_01.name",
@@ -6127,7 +7219,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -33.9,
+        "z": -3.2,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_01"
+      }
     },
     "m8_contract_02": {
       "name_key": "contract.m8_contract_02.name",
@@ -6160,7 +7258,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 45.4,
+        "z": -34.4,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_02"
+      }
     },
     "m8_contract_03": {
       "name_key": "contract.m8_contract_03.name",
@@ -6193,7 +7297,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -14.4,
+        "z": 78.7,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_03"
+      }
     },
     "m8_contract_04": {
       "name_key": "contract.m8_contract_04.name",
@@ -6226,7 +7336,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -54.8,
+        "z": -87.2,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_04"
+      }
     },
     "m8_contract_05": {
       "name_key": "contract.m8_contract_05.name",
@@ -6259,7 +7375,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 121.5,
+        "z": 33.4,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_05"
+      }
     },
     "m8_contract_06": {
       "name_key": "contract.m8_contract_06.name",
@@ -6292,7 +7414,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -132.6,
+        "z": 67.9,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_06"
+      }
     },
     "m8_contract_07": {
       "name_key": "contract.m8_contract_07.name",
@@ -6325,7 +7453,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 60,
+        "z": -161.2,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_07"
+      }
     },
     "m8_contract_08": {
       "name_key": "contract.m8_contract_08.name",
@@ -6358,7 +7492,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 12.8,
+        "z": 31.5,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_08"
+      }
     },
     "m8_contract_09": {
       "name_key": "contract.m8_contract_09.name",
@@ -6396,7 +7536,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -51.5,
+        "z": -24.5,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_09"
+      }
     },
     "m8_contract_10": {
       "name_key": "contract.m8_contract_10.name",
@@ -6429,7 +7575,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 76.5,
+        "z": -23.5,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_10"
+      }
     },
     "m8_contract_11": {
       "name_key": "contract.m8_contract_11.name",
@@ -6462,7 +7614,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -52.2,
+        "z": 88.8,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_11"
+      }
     },
     "m8_contract_12": {
       "name_key": "contract.m8_contract_12.name",
@@ -6495,7 +7653,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -26.3,
+        "z": -123.2,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_12"
+      }
     },
     "m8_contract_13": {
       "name_key": "contract.m8_contract_13.name",
@@ -6528,7 +7692,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 121.4,
+        "z": 86.4,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_13"
+      }
     },
     "m8_contract_14": {
       "name_key": "contract.m8_contract_14.name",
@@ -6560,7 +7730,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -170.7,
+        "z": 21.1,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_14"
+      }
     },
     "m8_contract_15": {
       "name_key": "contract.m8_contract_15.name",
@@ -6593,7 +7769,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 22.1,
+        "z": -25.9,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_15"
+      }
     },
     "m8_contract_16": {
       "name_key": "contract.m8_contract_16.name",
@@ -6626,7 +7808,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 2,
+        "z": 57,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_16"
+      }
     },
     "m8_contract_17": {
       "name_key": "contract.m8_contract_17.name",
@@ -6659,7 +7847,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -56.1,
+        "z": -57,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_17"
+      }
     },
     "m8_contract_18": {
       "name_key": "contract.m8_contract_18.name",
@@ -6692,7 +7886,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 102.9,
+        "z": 5.4,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_18"
+      }
     },
     "m8_contract_19": {
       "name_key": "contract.m8_contract_19.name",
@@ -6724,7 +7924,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -97.2,
+        "z": 80.2,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_19"
+      }
     },
     "m8_contract_20": {
       "name_key": "contract.m8_contract_20.name",
@@ -6757,7 +7963,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 20.7,
+        "z": -147.6,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_20"
+      }
     },
     "m8_contract_21": {
       "name_key": "contract.m8_contract_21.name",
@@ -6790,7 +8002,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 97.4,
+        "z": 141.7,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_21"
+      }
     },
     "m8_contract_22": {
       "name_key": "contract.m8_contract_22.name",
@@ -6828,7 +8046,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -33.1,
+        "z": -7.7,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_22"
+      }
     },
     "m8_contract_23": {
       "name_key": "contract.m8_contract_23.name",
@@ -6861,7 +8085,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 49.6,
+        "z": -28.1,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_23"
+      }
     },
     "m8_contract_24": {
       "name_key": "contract.m8_contract_24.name",
@@ -6894,7 +8124,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -24.7,
+        "z": 76.1,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_24"
+      }
     },
     "m8_contract_25": {
       "name_key": "contract.m8_contract_25.name",
@@ -6932,7 +8168,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -42.7,
+        "z": -93.7,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_25"
+      }
     },
     "m8_contract_26": {
       "name_key": "contract.m8_contract_26.name",
@@ -6964,7 +8206,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 116,
+        "z": 49.3,
+        "radius": 10,
+        "name_key": "contract.site.m8_contract_26"
+      }
     },
     "m9_contract_01": {
       "name_key": "contract.m9_contract_01.name",
@@ -6997,7 +8245,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -29.9,
+        "z": -16.2,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_01"
+      }
     },
     "m9_contract_02": {
       "name_key": "contract.m9_contract_02.name",
@@ -7030,7 +8284,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 55.3,
+        "z": -13.8,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_02"
+      }
     },
     "m9_contract_03": {
       "name_key": "contract.m9_contract_03.name",
@@ -7063,7 +8323,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -44.2,
+        "z": 66.7,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_03"
+      }
     },
     "m9_contract_04": {
       "name_key": "contract.m9_contract_04.name",
@@ -7096,7 +8362,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -16,
+        "z": -101.7,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_04"
+      }
     },
     "m9_contract_05": {
       "name_key": "contract.m9_contract_05.name",
@@ -7129,7 +8401,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 98.5,
+        "z": 78.5,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_05"
+      }
     },
     "m9_contract_06": {
       "name_key": "contract.m9_contract_06.name",
@@ -7162,7 +8440,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -148.6,
+        "z": 10.2,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_06"
+      }
     },
     "m9_contract_07": {
       "name_key": "contract.m9_contract_07.name",
@@ -7195,7 +8479,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 118.6,
+        "z": -124.6,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_07"
+      }
     },
     "m9_contract_08": {
       "name_key": "contract.m9_contract_08.name",
@@ -7228,7 +8518,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -0.6,
+        "z": 34,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_08"
+      }
     },
     "m9_contract_09": {
       "name_key": "contract.m9_contract_09.name",
@@ -7266,7 +8562,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -37.7,
+        "z": -42.7,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_09"
+      }
     },
     "m9_contract_10": {
       "name_key": "contract.m9_contract_10.name",
@@ -7299,7 +8601,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 79.5,
+        "z": 8.5,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_10"
+      }
     },
     "m9_contract_11": {
       "name_key": "contract.m9_contract_11.name",
@@ -7332,7 +8640,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -82.9,
+        "z": 61.1,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_11"
+      }
     },
     "m9_contract_12": {
       "name_key": "contract.m9_contract_12.name",
@@ -7365,7 +8679,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 24.3,
+        "z": -123.6,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_12"
+      }
     },
     "m9_contract_13": {
       "name_key": "contract.m9_contract_13.name",
@@ -7398,7 +8718,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 77.6,
+        "z": 127.2,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_13"
+      }
     },
     "m9_contract_14": {
       "name_key": "contract.m9_contract_14.name",
@@ -7430,7 +8756,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -165.2,
+        "z": -47.8,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_14"
+      }
     },
     "m9_contract_15": {
       "name_key": "contract.m9_contract_15.name",
@@ -7463,7 +8795,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 30.5,
+        "z": -15.1,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_15"
+      }
     },
     "m9_contract_16": {
       "name_key": "contract.m9_contract_16.name",
@@ -7496,7 +8834,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -20.6,
+        "z": 53.2,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_16"
+      }
     },
     "m9_contract_17": {
       "name_key": "contract.m9_contract_17.name",
@@ -7529,7 +8873,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -29.1,
+        "z": -74.5,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_17"
+      }
     },
     "m9_contract_18": {
       "name_key": "contract.m9_contract_18.name",
@@ -7562,7 +8912,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 92.5,
+        "z": 45.4,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_18"
+      }
     },
     "m9_contract_19": {
       "name_key": "contract.m9_contract_19.name",
@@ -7594,7 +8950,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -120.9,
+        "z": 35.5,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_19"
+      }
     },
     "m9_contract_20": {
       "name_key": "contract.m9_contract_20.name",
@@ -7627,7 +8989,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 77.1,
+        "z": -127.5,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_20"
+      }
     },
     "m9_contract_21": {
       "name_key": "contract.m9_contract_21.name",
@@ -7660,7 +9028,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 33.8,
+        "z": 168.6,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_21"
+      }
     },
     "m9_contract_22": {
       "name_key": "contract.m9_contract_22.name",
@@ -7698,7 +9072,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -27.4,
+        "z": -20.1,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_22"
+      }
     },
     "m9_contract_23": {
       "name_key": "contract.m9_contract_23.name",
@@ -7731,7 +9111,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 56.7,
+        "z": -6.3,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_23"
+      }
     },
     "m9_contract_24": {
       "name_key": "contract.m9_contract_24.name",
@@ -7764,7 +9150,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -52.7,
+        "z": 60.2,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_24"
+      }
     },
     "m9_contract_25": {
       "name_key": "contract.m9_contract_25.name",
@@ -7802,7 +9194,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -2.3,
+        "z": -103,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_25"
+      }
     },
     "m9_contract_26": {
       "name_key": "contract.m9_contract_26.name",
@@ -7834,7 +9232,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 87.2,
+        "z": 90.9,
+        "radius": 10,
+        "name_key": "contract.site.m9_contract_26"
+      }
     },
     "m10_contract_01": {
       "name_key": "contract.m10_contract_01.name",
@@ -7867,7 +9271,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -21.1,
+        "z": -26.7,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_01"
+      }
     },
     "m10_contract_02": {
       "name_key": "contract.m10_contract_02.name",
@@ -7900,7 +9310,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 56.3,
+        "z": 9.1,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_02"
+      }
     },
     "m10_contract_03": {
       "name_key": "contract.m10_contract_03.name",
@@ -7933,7 +9349,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -66.9,
+        "z": 43.9,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_03"
+      }
     },
     "m10_contract_04": {
       "name_key": "contract.m10_contract_04.name",
@@ -7966,7 +9388,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 25.3,
+        "z": -99.8,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_04"
+      }
     },
     "m10_contract_05": {
       "name_key": "contract.m10_contract_05.name",
@@ -7999,7 +9427,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 59.7,
+        "z": 111,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_05"
+      }
     },
     "m10_contract_06": {
       "name_key": "contract.m10_contract_06.name",
@@ -8032,7 +9466,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -140.7,
+        "z": -49.1,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_06"
+      }
     },
     "m10_contract_07": {
       "name_key": "contract.m10_contract_07.name",
@@ -8065,7 +9505,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 158,
+        "z": -67.9,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_07"
+      }
     },
     "m10_contract_08": {
       "name_key": "contract.m10_contract_08.name",
@@ -8098,7 +9544,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -14,
+        "z": 31,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_08"
+      }
     },
     "m10_contract_09": {
       "name_key": "contract.m10_contract_09.name",
@@ -8136,7 +9588,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -17.8,
+        "z": -54.1,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_09"
+      }
     },
     "m10_contract_10": {
       "name_key": "contract.m10_contract_10.name",
@@ -8169,7 +9627,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 69.8,
+        "z": 39.1,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_10"
+      }
     },
     "m10_contract_11": {
       "name_key": "contract.m10_contract_11.name",
@@ -8202,7 +9666,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -100.3,
+        "z": 23.6,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_11"
+      }
     },
     "m10_contract_12": {
       "name_key": "contract.m10_contract_12.name",
@@ -8235,7 +9705,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 71,
+        "z": -104.1,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_12"
+      }
     },
     "m10_contract_13": {
       "name_key": "contract.m10_contract_13.name",
@@ -8268,7 +9744,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 21.3,
+        "z": 147.5,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_13"
+      }
     },
     "m10_contract_14": {
       "name_key": "contract.m10_contract_14.name",
@@ -8300,7 +9782,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -133.1,
+        "z": -108.9,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_14"
+      }
     },
     "m10_contract_15": {
       "name_key": "contract.m10_contract_15.name",
@@ -8333,7 +9821,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 33.9,
+        "z": -1.9,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_15"
+      }
     },
     "m10_contract_16": {
       "name_key": "contract.m10_contract_16.name",
@@ -8366,7 +9860,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -39.8,
+        "z": 40.8,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_16"
+      }
     },
     "m10_contract_17": {
       "name_key": "contract.m10_contract_17.name",
@@ -8399,7 +9899,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 2.5,
+        "z": -80,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_17"
+      }
     },
     "m10_contract_18": {
       "name_key": "contract.m10_contract_18.name",
@@ -8432,7 +9938,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 67.1,
+        "z": 78.1,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_18"
+      }
     },
     "m10_contract_19": {
       "name_key": "contract.m10_contract_19.name",
@@ -8464,7 +9976,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -125.1,
+        "z": -15,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_19"
+      }
     },
     "m10_contract_20": {
       "name_key": "contract.m10_contract_20.name",
@@ -8497,7 +10015,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 121.1,
+        "z": -86.9,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_20"
+      }
     },
     "m10_contract_21": {
       "name_key": "contract.m10_contract_21.name",
@@ -8530,7 +10054,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -35.3,
+        "z": 168.3,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_21"
+      }
     },
     "m10_contract_22": {
       "name_key": "contract.m10_contract_22.name",
@@ -8568,7 +10098,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -17.3,
+        "z": -29.2,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_22"
+      }
     },
     "m10_contract_23": {
       "name_key": "contract.m10_contract_23.name",
@@ -8601,7 +10137,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 54.6,
+        "z": 16.5,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_23"
+      }
     },
     "m10_contract_24": {
       "name_key": "contract.m10_contract_24.name",
@@ -8634,7 +10176,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -72.1,
+        "z": 34.6,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_24"
+      }
     },
     "m10_contract_25": {
       "name_key": "contract.m10_contract_25.name",
@@ -8672,7 +10220,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 38.4,
+        "z": -95.6,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_25"
+      }
     },
     "m10_contract_26": {
       "name_key": "contract.m10_contract_26.name",
@@ -8704,7 +10258,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 44.4,
+        "z": 117.9,
+        "radius": 10,
+        "name_key": "contract.site.m10_contract_26"
+      }
     },
     "m11_contract_01": {
       "name_key": "contract.m11_contract_01.name",
@@ -8737,7 +10297,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -8.9,
+        "z": -32.8,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_01"
+      }
     },
     "m11_contract_02": {
       "name_key": "contract.m11_contract_02.name",
@@ -8770,7 +10336,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 48.1,
+        "z": 30.5,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_02"
+      }
     },
     "m11_contract_03": {
       "name_key": "contract.m11_contract_03.name",
@@ -8803,7 +10375,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -78.8,
+        "z": 14.1,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_03"
+      }
     },
     "m11_contract_04": {
       "name_key": "contract.m11_contract_04.name",
@@ -8836,7 +10414,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 62.5,
+        "z": -81.8,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_04"
+      }
     },
     "m11_contract_05": {
       "name_key": "contract.m11_contract_05.name",
@@ -8869,7 +10453,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 11.2,
+        "z": 125.5,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_05"
+      }
     },
     "m11_contract_06": {
       "name_key": "contract.m11_contract_06.name",
@@ -8902,7 +10492,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -110,
+        "z": -100.5,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_06"
+      }
     },
     "m11_contract_07": {
       "name_key": "contract.m11_contract_07.name",
@@ -8935,7 +10531,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 172,
+        "z": -0.3,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_07"
+      }
     },
     "m11_contract_08": {
       "name_key": "contract.m11_contract_08.name",
@@ -8968,7 +10570,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -25,
+        "z": 23,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_08"
+      }
     },
     "m11_contract_09": {
       "name_key": "contract.m11_contract_09.name",
@@ -9006,7 +10614,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 4.9,
+        "z": -56.8,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_09"
+      }
     },
     "m11_contract_10": {
       "name_key": "contract.m11_contract_10.name",
@@ -9039,7 +10653,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 48.8,
+        "z": 63.4,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_10"
+      }
     },
     "m11_contract_11": {
       "name_key": "contract.m11_contract_11.name",
@@ -9072,7 +10692,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -101.5,
+        "z": -17.8,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_11"
+      }
     },
     "m11_contract_12": {
       "name_key": "contract.m11_contract_12.name",
@@ -9105,7 +10731,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 106.2,
+        "z": -67.8,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_12"
+      }
     },
     "m11_contract_13": {
       "name_key": "contract.m11_contract_13.name",
@@ -9138,7 +10770,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -38.4,
+        "z": 144,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_13"
+      }
     },
     "m11_contract_14": {
       "name_key": "contract.m11_contract_14.name",
@@ -9170,7 +10808,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -79.5,
+        "z": -152.5,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_14"
+      }
     },
     "m11_contract_15": {
       "name_key": "contract.m11_contract_15.name",
@@ -9203,7 +10847,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 32,
+        "z": 11.6,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_15"
+      }
     },
     "m11_contract_16": {
       "name_key": "contract.m11_contract_16.name",
@@ -9236,7 +10886,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -52.7,
+        "z": 21.8,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_16"
+      }
     },
     "m11_contract_17": {
       "name_key": "contract.m11_contract_17.name",
@@ -9269,7 +10925,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 33.8,
+        "z": -72.5,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_17"
+      }
     },
     "m11_contract_18": {
       "name_key": "contract.m11_contract_18.name",
@@ -9302,7 +10964,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 31,
+        "z": 98.2,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_18"
+      }
     },
     "m11_contract_19": {
       "name_key": "contract.m11_contract_19.name",
@@ -9334,7 +11002,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -109.1,
+        "z": -63,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_19"
+      }
     },
     "m11_contract_20": {
       "name_key": "contract.m11_contract_20.name",
@@ -9367,7 +11041,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 145.5,
+        "z": -32.2,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_20"
+      }
     },
     "m11_contract_21": {
       "name_key": "contract.m11_contract_21.name",
@@ -9400,7 +11080,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -98.7,
+        "z": 140.9,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_21"
+      }
     },
     "m11_contract_22": {
       "name_key": "contract.m11_contract_22.name",
@@ -9438,7 +11124,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -4.4,
+        "z": -33.7,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_22"
+      }
     },
     "m11_contract_23": {
       "name_key": "contract.m11_contract_23.name",
@@ -9471,7 +11163,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 43.6,
+        "z": 36.7,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_23"
+      }
     },
     "m11_contract_24": {
       "name_key": "contract.m11_contract_24.name",
@@ -9504,7 +11202,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -79.9,
+        "z": 3.4,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_24"
+      }
     },
     "m11_contract_25": {
       "name_key": "contract.m11_contract_25.name",
@@ -9542,7 +11246,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 72.9,
+        "z": -72.8,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_25"
+      }
     },
     "m11_contract_26": {
       "name_key": "contract.m11_contract_26.name",
@@ -9574,7 +11284,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -5.6,
+        "z": 125.9,
+        "radius": 10,
+        "name_key": "contract.site.m11_contract_26"
+      }
     },
     "m12_contract_01": {
       "name_key": "contract.m12_contract_01.name",
@@ -9607,7 +11323,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 4.8,
+        "z": -33.7,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_01"
+      }
     },
     "m12_contract_02": {
       "name_key": "contract.m12_contract_02.name",
@@ -9640,7 +11362,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 32.2,
+        "z": 47,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_02"
+      }
     },
     "m12_contract_03": {
       "name_key": "contract.m12_contract_03.name",
@@ -9673,7 +11401,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -77.9,
+        "z": -18.1,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_03"
+      }
     },
     "m12_contract_04": {
       "name_key": "contract.m12_contract_04.name",
@@ -9706,7 +11440,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 89.7,
+        "z": -50.6,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_04"
+      }
     },
     "m12_contract_05": {
       "name_key": "contract.m12_contract_05.name",
@@ -9739,7 +11479,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -39.1,
+        "z": 119.8,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_05"
+      }
     },
     "m12_contract_06": {
       "name_key": "contract.m12_contract_06.name",
@@ -9772,7 +11518,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -61.6,
+        "z": -135.7,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_06"
+      }
     },
     "m12_contract_07": {
       "name_key": "contract.m12_contract_07.name",
@@ -9805,7 +11557,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 158.2,
+        "z": 67.4,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_07"
+      }
     },
     "m12_contract_08": {
       "name_key": "contract.m12_contract_08.name",
@@ -9838,7 +11596,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -32.1,
+        "z": 11.3,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_08"
+      }
     },
     "m12_contract_09": {
       "name_key": "contract.m12_contract_09.name",
@@ -9876,7 +11640,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 26.8,
+        "z": -50.3,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_09"
+      }
     },
     "m12_contract_10": {
       "name_key": "contract.m12_contract_10.name",
@@ -9909,7 +11679,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 19.9,
+        "z": 77.5,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_10"
+      }
     },
     "m12_contract_11": {
       "name_key": "contract.m12_contract_11.name",
@@ -9942,7 +11718,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -86.3,
+        "z": -56.3,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_11"
+      }
     },
     "m12_contract_12": {
       "name_key": "contract.m12_contract_12.name",
@@ -9975,7 +11757,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 124.3,
+        "z": -20.5,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_12"
+      }
     },
     "m12_contract_13": {
       "name_key": "contract.m12_contract_13.name",
@@ -10008,7 +11796,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -92,
+        "z": 117.2,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_13"
+      }
     },
     "m12_contract_14": {
       "name_key": "contract.m12_contract_14.name",
@@ -10040,7 +11834,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -13.1,
+        "z": -171.5,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_14"
+      }
     },
     "m12_contract_15": {
       "name_key": "contract.m12_contract_15.name",
@@ -10073,7 +11873,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 24.8,
+        "z": 23.2,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_15"
+      }
     },
     "m12_contract_16": {
       "name_key": "contract.m12_contract_16.name",
@@ -10106,7 +11912,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -57,
+        "z": -0.6,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_16"
+      }
     },
     "m12_contract_17": {
       "name_key": "contract.m12_contract_17.name",
@@ -10139,7 +11951,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 59.6,
+        "z": -53.4,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_17"
+      }
     },
     "m12_contract_18": {
       "name_key": "contract.m12_contract_18.name",
@@ -10172,7 +11990,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -10.2,
+        "z": 102.5,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_18"
+      }
     },
     "m12_contract_19": {
       "name_key": "contract.m12_contract_19.name",
@@ -10204,7 +12028,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -75.5,
+        "z": -100.8,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_19"
+      }
     },
     "m12_contract_20": {
       "name_key": "contract.m12_contract_20.name",
@@ -10237,7 +12067,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 146.4,
+        "z": 27.6,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_20"
+      }
     },
     "m12_contract_21": {
       "name_key": "contract.m12_contract_21.name",
@@ -10270,7 +12106,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -146.1,
+        "z": 90.7,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_21"
+      }
     },
     "m12_contract_22": {
       "name_key": "contract.m12_contract_22.name",
@@ -10308,7 +12150,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 9.2,
+        "z": -32.7,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_22"
+      }
     },
     "m12_contract_23": {
       "name_key": "contract.m12_contract_23.name",
@@ -10341,7 +12189,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 25.7,
+        "z": 50.9,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_23"
+      }
     },
     "m12_contract_24": {
       "name_key": "contract.m12_contract_24.name",
@@ -10374,7 +12228,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -74.8,
+        "z": -28.3,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_24"
+      }
     },
     "m12_contract_25": {
       "name_key": "contract.m12_contract_25.name",
@@ -10412,7 +12272,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 95.6,
+        "z": -38.2,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_25"
+      }
     },
     "m12_contract_26": {
       "name_key": "contract.m12_contract_26.name",
@@ -10444,7 +12310,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -54.7,
+        "z": 113.5,
+        "radius": 10,
+        "name_key": "contract.site.m12_contract_26"
+      }
     },
     "m13_contract_01": {
       "name_key": "contract.m13_contract_01.name",
@@ -10477,7 +12349,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 17.6,
+        "z": -29.1,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_01"
+      }
     },
     "m13_contract_02": {
       "name_key": "contract.m13_contract_02.name",
@@ -10510,7 +12388,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 11.2,
+        "z": 55.9,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_02"
+      }
     },
     "m13_contract_03": {
       "name_key": "contract.m13_contract_03.name",
@@ -10543,7 +12427,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -64.5,
+        "z": -47.3,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_03"
+      }
     },
     "m13_contract_04": {
       "name_key": "contract.m13_contract_04.name",
@@ -10576,7 +12466,13 @@
         "kill",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 102.4,
+        "z": -11.2,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_04"
+      }
     },
     "m13_contract_05": {
       "name_key": "contract.m13_contract_05.name",
@@ -10609,7 +12505,13 @@
         "harvest",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -83.1,
+        "z": 94.7,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_05"
+      }
     },
     "m13_contract_06": {
       "name_key": "contract.m13_contract_06.name",
@@ -10642,7 +12544,13 @@
         "tame",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -3.3,
+        "z": -149,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_06"
+      }
     },
     "m13_contract_07": {
       "name_key": "contract.m13_contract_07.name",
@@ -10675,7 +12583,13 @@
         "gather",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 118.9,
+        "z": 124.3,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_07"
+      }
     },
     "m13_contract_08": {
       "name_key": "contract.m13_contract_08.name",
@@ -10708,7 +12622,13 @@
         "craft",
         "tier_1"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -33.9,
+        "z": -2.2,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_08"
+      }
     },
     "m13_contract_09": {
       "name_key": "contract.m13_contract_09.name",
@@ -10746,7 +12666,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 44.5,
+        "z": -35.7,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_09"
+      }
     },
     "m13_contract_10": {
       "name_key": "contract.m13_contract_10.name",
@@ -10779,7 +12705,13 @@
         "kill",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -12.2,
+        "z": 79.1,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_10"
+      }
     },
     "m13_contract_11": {
       "name_key": "contract.m13_contract_11.name",
@@ -10812,7 +12744,13 @@
         "harvest",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -57.2,
+        "z": -85.7,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_11"
+      }
     },
     "m13_contract_12": {
       "name_key": "contract.m13_contract_12.name",
@@ -10845,7 +12783,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 122.4,
+        "z": 30,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_12"
+      }
     },
     "m13_contract_13": {
       "name_key": "contract.m13_contract_13.name",
@@ -10878,7 +12822,13 @@
         "map",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -130.7,
+        "z": 71.6,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_13"
+      }
     },
     "m13_contract_14": {
       "name_key": "contract.m13_contract_14.name",
@@ -10910,7 +12860,13 @@
         "dungeon_clear",
         "tier_2"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": 55.4,
+        "z": -162.8,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_14"
+      }
     },
     "m13_contract_15": {
       "name_key": "contract.m13_contract_15.name",
@@ -10943,7 +12899,13 @@
         "gather",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 13.7,
+        "z": 31.1,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_15"
+      }
     },
     "m13_contract_16": {
       "name_key": "contract.m13_contract_16.name",
@@ -10976,7 +12938,13 @@
         "build",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -52.1,
+        "z": -23,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_16"
+      }
     },
     "m13_contract_17": {
       "name_key": "contract.m13_contract_17.name",
@@ -11009,7 +12977,13 @@
         "craft",
         "tier_2"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 75.8,
+        "z": -25.6,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_17"
+      }
     },
     "m13_contract_18": {
       "name_key": "contract.m13_contract_18.name",
@@ -11042,7 +13016,13 @@
         "kill",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -49.7,
+        "z": 90.2,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_18"
+      }
     },
     "m13_contract_19": {
       "name_key": "contract.m13_contract_19.name",
@@ -11074,7 +13054,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -29.8,
+        "z": -122.4,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_19"
+      }
     },
     "m13_contract_20": {
       "name_key": "contract.m13_contract_20.name",
@@ -11107,7 +13093,13 @@
         "tame",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 123.8,
+        "z": 83,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_20"
+      }
     },
     "m13_contract_21": {
       "name_key": "contract.m13_contract_21.name",
@@ -11140,7 +13132,13 @@
         "harvest",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -170,
+        "z": 25.9,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_21"
+      }
     },
     "m13_contract_22": {
       "name_key": "contract.m13_contract_22.name",
@@ -11178,7 +13176,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 21.3,
+        "z": -26.5,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_22"
+      }
     },
     "m13_contract_23": {
       "name_key": "contract.m13_contract_23.name",
@@ -11211,7 +13215,13 @@
         "craft",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 3.6,
+        "z": 56.9,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_23"
+      }
     },
     "m13_contract_24": {
       "name_key": "contract.m13_contract_24.name",
@@ -11244,7 +13254,13 @@
         "map",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": -57.7,
+        "z": -55.4,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_24"
+      }
     },
     "m13_contract_25": {
       "name_key": "contract.m13_contract_25.name",
@@ -11282,7 +13298,13 @@
         "gather",
         "tier_3"
       ],
-      "repeatable": true
+      "repeatable": true,
+      "site": {
+        "x": 103,
+        "z": 2.5,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_25"
+      }
     },
     "m13_contract_26": {
       "name_key": "contract.m13_contract_26.name",
@@ -11314,7 +13336,13 @@
         "dungeon_clear",
         "tier_3"
       ],
-      "repeatable": false
+      "repeatable": false,
+      "site": {
+        "x": -94.9,
+        "z": 82.9,
+        "radius": 10,
+        "name_key": "contract.site.m13_contract_26"
+      }
     }
   }
 }
