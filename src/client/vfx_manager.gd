@@ -166,10 +166,18 @@ func _on_event(ev: Dictionary) -> void:
 				floating_text(creature_pos + Vector3(0, 1.8, 0), str(damage) + ("!" if critical else ""), Color("#FFD45C") if critical else Color("#FFFFFF"))
 			impact(creature_pos + Vector3(0, 1.0, 0), critical)
 		Ids.EVT_CREATURE_DIED:
-			death_burst(_creature_position(str(ev.get("creature", ""))))
+			var fallen_pos := _creature_position(str(ev.get("creature", "")))
+			death_burst(fallen_pos)
+			if str(ev.get("killer", "")) == client.player_id:
+				var drops: Dictionary = ev.get("drops", {})
+				for item_id in drops:
+					loot(fallen_pos, int(drops[item_id]), str(item_id).replace("_", " ").capitalize())
 		Ids.EVT_LEVEL_UP:
 			if _local_event(ev):
 				level_up(_player_position())
+		Ids.EVT_XP:
+			if _local_event(ev):
+				floating_text(_player_position() + Vector3(0, 1.1, 0), "LEVEL %d" % int(ev.get("level", 1)), Color("#B7E6FF"))
 		Ids.EVT_DISCOVERED:
 			if _local_event(ev):
 				discovery(_player_position(), str(ev.get("discovery", "New discovery")))
@@ -202,6 +210,15 @@ func _on_event(ev: Dictionary) -> void:
 			var pet_pos := _creature_position(str(ev.get("creature", "")))
 			level_up(pet_pos)
 			floating_text(pet_pos + Vector3(0, 2.8, 0), "PET LV. %d" % int(ev.get("level", 1)), Color("#FFB8DE"))
+		Ids.EVT_INVENTORY:
+			if _local_event(ev):
+				var gained: Dictionary = ev.get("gained", {})
+				for item_id in gained:
+					var item_name := str(item_id)
+					if "fish" in item_name or "koi" in item_name or "glassfin" in item_name or "betta" in item_name:
+						fishing_catch(_player_position(), item_name)
+					else:
+						loot(_player_position(), int(gained[item_id]), item_name.replace("_", " ").capitalize())
 		Ids.EVT_CRAFTED:
 			if _local_event(ev):
 				var outputs: Dictionary = ev.get("outputs", {})
@@ -342,6 +359,51 @@ func celebration(pos: Vector3) -> void:
 	firework(pos + Vector3.UP * 1.5, Color("#FFD66F"))
 	firework(pos + Vector3(-0.8, 1.1, 0.3), Color("#91D9FF"))
 	firework(pos + Vector3(0.8, 1.1, -0.3), Color("#FFA9D0"))
+
+func resource_respawn(pos: Vector3) -> void:
+	_burst(pos, Color("#9FE08D"), 0.9, 1.8, Vector3(0, 1.3, 0), 160.0, 18)
+	ring(pos, Color("#A8E89B"), 1.45, 0.55)
+
+func plant_growth(pos: Vector3) -> void:
+	_burst(pos, Color("#B6E887"), 0.85, 1.5, Vector3(0, 1.6, 0), 90.0, 12)
+	floating_text(pos + Vector3(0, 0.9, 0), "GROWTH", Color("#C9F5A6"))
+
+func fishing_bite(pos: Vector3) -> void:
+	_burst(pos, Color("#A3E8FF"), 0.3, 1.1, Vector3(0, 0.6, 0), 50.0, 8)
+	floating_text(pos + Vector3(0, 0.8, 0), "BITE!", Color("#B8F0FF"))
+
+func rare_drop(pos: Vector3, item_name: String) -> void:
+	_burst(pos + Vector3.UP * 0.4, Color("#C79BFF"), 1.0, 3.8, Vector3(0, 2.0, 0), 180.0, 30)
+	ring(pos, Color("#C79BFF"), 2.6, 1.0)
+	floating_text(pos + Vector3(0, 2.1, 0), "RARE: " + item_name, Color("#DCC4FF"))
+
+func boss_intro(pos: Vector3, boss_name: String) -> void:
+	_burst(pos + Vector3.UP, Color("#FF8A72"), 1.1, 3.4, Vector3(0, 1.0, 0), 180.0, 30)
+	ring(pos, Color("#FF8A72"), 3.4, 1.1)
+	floating_text(pos + Vector3(0, 2.8, 0), boss_name.to_upper(), Color("#FFB1A0"))
+
+func boss_defeated(pos: Vector3) -> void:
+	celebration(pos)
+	ring(pos, Color("#FFD77C"), 3.8, 1.2)
+	floating_text(pos + Vector3(0, 3.0, 0), "BOSS DEFEATED", Color("#FFE8A6"))
+
+func pet_happy(pos: Vector3) -> void:
+	_burst(pos + Vector3.UP * 0.7, Color("#FFB5D8"), 0.8, 1.7, Vector3(0, 1.4, 0), 150.0, 14)
+	floating_text(pos + Vector3(0, 1.8, 0), "♥", Color("#FFB5D8"))
+
+func dungeon_enter(pos: Vector3) -> void:
+	_burst(pos, Color("#A78BE0"), 0.95, 3.2, Vector3(0, 0.8, 0), 180.0, 24)
+	ring(pos, Color("#A78BE0"), 2.8, 0.95)
+	floating_text(pos + Vector3(0, 2.0, 0), "DUNGEON", Color("#C9B6F3"))
+
+func dungeon_exit(pos: Vector3) -> void:
+	_burst(pos, Color("#8ADFC5"), 0.75, 2.4, Vector3(0, 1.4, 0), 180.0, 18)
+	ring(pos, Color("#8ADFC5"), 2.0, 0.75)
+	floating_text(pos + Vector3(0, 1.8, 0), "SAFE ZONE", Color("#B1F3DE"))
+
+func nightfall(pos: Vector3) -> void:
+	_burst(pos + Vector3.UP * 2.0, Color("#9BA9E8"), 1.2, 1.1, Vector3(0, 0.15, 0), 180.0, 12)
+	floating_text(pos + Vector3(0, 2.5, 0), "NIGHTFALL", Color("#C0C8FF"))
 
 func hurt(pos: Vector3, damage: int = 0) -> void:
 	_burst(pos + Vector3.UP * 0.8, Color("#FF7777"), 0.35, 2.0, Vector3(0, -1.0, 0), 100.0, 12)
