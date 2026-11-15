@@ -122,6 +122,13 @@ func run(t: TestCtx) -> void:
 	var travelled := sim.submit("contractor", {"type": Ids.CMD_MAP_TRAVEL, "map_id": 13})
 	t.check(bool(travelled.get("ok", false)), "player can travel to the new sunken-reach map")
 	t.eq(int(player.get("map_id", 0)), 13, "new map id is stored on the player")
+	var first_map_visit := int(player.get("map_visits", {}).get("13", 0))
+	t.check(first_map_visit >= 1, "map travel records a repeatable visit counter")
+	var return_to_first := sim.submit("contractor", {"type": Ids.CMD_MAP_TRAVEL, "map_id": 1})
+	t.check(bool(return_to_first.get("ok", false)), "player can return through the portal")
+	var revisit_thirteen := sim.submit("contractor", {"type": Ids.CMD_MAP_TRAVEL, "map_id": 13})
+	t.check(bool(revisit_thirteen.get("ok", false)), "player can revisit a regional map")
+	t.check(int(player.get("map_visits", {}).get("13", 0)) > first_map_visit, "repeat visits increment instead of remaining a one-time boolean")
 	var map_thirteen_nodes := 0
 	for node_id in sim.world.nodes:
 		if int(sim.world.nodes[node_id].get("map_id", 0)) == 13: map_thirteen_nodes += 1
