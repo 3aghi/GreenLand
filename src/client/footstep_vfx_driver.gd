@@ -4,7 +4,7 @@
 class_name FootstepVFXDriver
 extends Node3D
 
-const SURFACES := ["grass", "sand", "snow", "water", "stone", "wood"]
+const SURFACES := ["grass", "sand", "snow", "water", "stone", "wood", "mud", "metal", "leaves"]
 const COLORS := {
 	"grass": Color("#B7D98A"),
 	"sand": Color("#D9BD8C"),
@@ -12,6 +12,9 @@ const COLORS := {
 	"water": Color("#8BE5F7"),
 	"stone": Color("#D4D9DF"),
 	"wood": Color("#C79A67"),
+	"mud": Color("#9A7559"),
+	"metal": Color("#D5DDE5"),
+	"leaves": Color("#B3CE78"),
 }
 
 var surface_type := "grass"
@@ -48,10 +51,10 @@ func _build_emitters() -> void:
 		_emitters[surface] = emitter
 
 func _particle_mesh(surface: String) -> Mesh:
-	if surface == "wood":
+	if surface in ["wood", "metal", "leaves"]:
 		var box := BoxMesh.new()
-		box.size = Vector3(0.08, 0.05, 0.04)
-		box.material = _particle_material(COLORS[surface], 0.1)
+		box.size = Vector3(0.08, 0.05, 0.04) if surface != "leaves" else Vector3(0.11, 0.025, 0.06)
+		box.material = _particle_material(COLORS[surface], 0.1 if surface == "metal" else 0.0)
 		return box
 	var sphere := SphereMesh.new()
 	sphere.radius = 0.07 if surface == "water" else 0.055
@@ -74,6 +77,9 @@ func _particle_material(color: Color, glow: float) -> StandardMaterial3D:
 
 func set_surface_type(value: String) -> void:
 	var normalized := value.to_lower()
+	if normalized == "shallow_water" or normalized == "river": normalized = "water"
+	if normalized == "dirt" or normalized == "earth": normalized = "mud"
+	if normalized == "metal_floor": normalized = "metal"
 	surface_type = normalized if normalized in SURFACES else "grass"
 
 func set_quality(value: String) -> void:
@@ -108,6 +114,19 @@ func trigger_step(side: String = "left", intensity: float = 1.0) -> void:
 	elif surface_type == "snow":
 		emitter.spread = 68.0
 		emitter.gravity = Vector3(0, -1.2, 0)
+	elif surface_type == "mud":
+		emitter.spread = 58.0
+		emitter.gravity = Vector3(0, -4.0, 0)
+		emitter.initial_velocity_min = 0.3 * strength
+		emitter.initial_velocity_max = 0.9 * strength
+	elif surface_type == "metal":
+		emitter.spread = 26.0
+		emitter.gravity = Vector3(0, -4.5, 0)
+		emitter.initial_velocity_min = 0.9 * strength
+		emitter.initial_velocity_max = 2.2 * strength
+	elif surface_type == "leaves":
+		emitter.spread = 72.0
+		emitter.gravity = Vector3(0, -1.5, 0)
 	elif surface_type == "stone":
 		emitter.spread = 32.0
 		emitter.gravity = Vector3(0, -5.0, 0)
