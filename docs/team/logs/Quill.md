@@ -151,3 +151,34 @@ TESTS: Added profile regression coverage for monotonic view radius, shadows, sha
 LIMITATIONS: This is a presentation-cost control, not a measured FPS claim. No real-device benchmark was available. Chunk quality changes rebuild the visible terrain presentation; validate transition hitching and the resulting foliage density on an Android landscape device.
 
 NEXT: Claude with Godot should inspect run `43695804513` for static checks, resource import, all tests and APK artifact; fix any parser/test issue on top of this code. Then test low↔medium↔high while raining/storming and moving through chunks on Android, and collect a before/after GPU/frame-time profile.
+
+## 2026-11-15 — Quill — 13-map regional contract and mission-site expansion
+
+OWNER REQUEST: Add a large, useful expansion using existing systems, not parallel replacements: broaden the world, add recurring jobs at map locations, provide more gameplay variety, and deliver a substantial batch before the next Claude pass.
+
+READ FIRST: Re-read current `docs/team/BOARD.md`, all available team logs, current `main` tree, `docs/NEW_LANDS_DESIGN.md`, `docs/UTOPIA_GAP_LIST.md`, open PRs #1–#4, existing `MapSystem`, `WorldGenerator`, `SpawnSystem`, `FishingSystem`, `GreenlandWorldActivities`, `WorldActivitiesUI`, `WorldMapUI`, and `GameData`. Created branch `quill/living-world-contracts-expansion` from current `main`; did not merge or overwrite any open PR.
+
+DONE — MAPS AND ECOLOGY:
+- Expanded `data/maps.json` and existing `MapSystem` from 10 to 13 map IDs: 11 Lumera Sky Isles, 12 Tarnus Ember Deep, 13 Colora Sunken Reach.
+- Added three ecology profiles to `data/biomes.json`: floating isles, ember depths and sunken reach. `WorldGenerator` now uses the map's declared regional biome for resource-node generation; `SpawnSystem` uses it for creature weights; `FishingSystem` uses the map biome and adds sunken-reach catches.
+- Kept existing map travel, portals, world generation, spawn and fishing pipelines; no parallel map manager or fish system was created.
+
+DONE — 338 REGIONAL CONTRACTS:
+- Added `data/world_contracts.json` with 338 authored data definitions (26 per map), varied combinations of gather/harvest/craft/hunt/tame/build/explore/dungeon objectives, tiered XP/item/coin rewards, repeatability rules and level gates.
+- Added a unique named landmark and map coordinate to every contract, plus English/Persian title, description and landmark localization (1,014 contract/site strings per language).
+- Extended the existing `GreenlandWorldActivities` module, not a new quest manager: four offers per map every four in-game hours, up to three active contracts, progress baselines, persisted player state, anti-duplicate claim history, one-time dungeon contracts and authoritative reward claims.
+- Acceptance is at a map portal. The active mission's violet marker and route line are drawn on the existing world map. Objective progress alone is insufficient: the player must reach the exact site on the same map before the contract becomes claimable.
+- Added the contract board and progress/claim controls to the existing Activities panel, with responsive scrolling, level gating and Persian/English localization.
+
+DONE — QUALITY / DATA SAFETY:
+- Registered `world_contracts` in `GameData.TABLES`; updated `tools/validate_data.py` and `data/README.md` to validate objective references, map IDs, reward items, level requirements, landmark coordinates/radius and localization.
+- Added `tests/cases/test_regional_contracts.gd` for 13 portals, 26 contracts per map, accept/progress/site arrival/claim, rotation, map 13 travel/resource generation and save snapshot persistence.
+- Filtered the existing world map's resource markers to the player's current map so the 13 maps do not display each other's nodes.
+
+FILES: `data/world_contracts.json`, `data/maps.json`, `data/biomes.json`, `data/localization/{en,fa}.json`, `src/sim/modules/greenland_world_activities.gd`, `src/sim/systems/map_system.gd`, `src/sim/world_generator.gd`, `src/sim/systems/spawn_system.gd`, `src/sim/systems/fishing_system.gd`, `src/core/game_data.gd`, `src/ui/world_activities_ui.gd`, `src/ui/world_map_ui.gd`, `src/client/app_flow.gd`, `tests/cases/test_regional_contracts.gd`, `tools/validate_data.py`, `data/README.md`, `docs/team/BOARD.md`.
+
+IMPORTANT LIMITATION: The three new map IDs have distinct resource/creature ecology and fishing data, but this pass does NOT yet provide three distinct 3D terrain meshes. The current `TerrainSampler`/chunk terrain shape is still shared. The underwater map does not yet have a complete oxygen/swimming/diving loop, and the sky map does not yet have floating-island geometry/fall recovery. These are explicitly left for the next Cedar/Ember/Quill vertical slice; do not describe them as finished.
+
+TEST STATUS: No Godot 4.3 runtime was available in this session. No import, data validator execution, GDScript suite, render, Android build or device test is claimed. VERIFY is recorded in `docs/team/BOARD.md`; Claude should run `python tools/validate_data.py`, Godot import, full suite, `check_all`, then render the Activities panel and world map in Android landscape and play one complete contract from portal to landmark.
+
+NEXT: Reconcile any test/import findings from Claude before merging. Then make the three lands genuinely distinct in `TerrainSampler` + `TerrainMeshBuilder`/ChunkStreamer, implement underwater oxygen/swimming and sky-island fall/respawn, and connect their real-world traversal to the new contract sites.
