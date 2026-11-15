@@ -118,7 +118,7 @@ func _begin_blend() -> void:
 	_blend = 0.0
 
 func is_busy() -> bool:
-	return state in ONE_SHOT_TIME and _state_time < float(ONE_SHOT_TIME[state])
+	return state in ONE_SHOT_TIME and _state_time < AnimationActionProfiles.duration(state, float(ONE_SHOT_TIME[state]))
 
 ## Queue a one-shot after the current action without interrupting its strike/recovery.
 func queue_state(next_state: String, next_speed: float = 1.0) -> void:
@@ -180,7 +180,7 @@ func set_combat_style(value: String) -> void:
 
 func action_progress() -> float:
 	if not ONE_SHOT_TIME.has(state): return 0.0
-	return clampf(_state_time / float(ONE_SHOT_TIME[state]), 0.0, 1.0)
+	return clampf(_state_time / AnimationActionProfiles.duration(state, float(ONE_SHOT_TIME[state])), 0.0, 1.0)
 
 func current_phase() -> String:
 	return _phase_name
@@ -199,7 +199,7 @@ func reset_pose() -> void:
 func update(dt: float) -> void:
 	_clock += dt
 	_state_time += dt
-	if state in ONE_SHOT_TIME and _state_time >= float(ONE_SHOT_TIME[state]):
+	if state in ONE_SHOT_TIME and _state_time >= AnimationActionProfiles.duration(state, float(ONE_SHOT_TIME[state])):
 		var finished := state
 		var previous := state
 		state = "idle"
