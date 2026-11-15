@@ -22,6 +22,12 @@ func add_node(node_id: String, node_type: String, world_pos: Vector3, yaw: float
 	_nodes[node_id] = {"type": node_type, "position": world_pos, "yaw": yaw, "active": true}
 	_visuals[node_id] = visual
 
+func set_visual_quality(level: String) -> void:
+	var value := GraphicsQuality.normalise(level)
+	for visual in _visuals.values():
+		var driver := (visual as Node3D).get_node_or_null("FoliageMotionDriver") as WorldMotionDriver
+		if driver != null: driver.set_quality(value)
+
 func remove_node(node_id: String) -> void:
 	if _visuals.has(node_id):
 		var old := _visuals[node_id] as Node3D
