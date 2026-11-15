@@ -83,6 +83,8 @@ func run(t: TestCtx) -> void:
 				for n in range(amount):
 					cleared["test_dungeon_%d" % n] = true
 				player["dungeons_cleared"] = cleared
+	var site: Dictionary = definition.get("site", {})
+	player["pos"] = Vector3(float(site.get("x", 0.0)), 0.0, float(site.get("z", 0.0)))
 	for step in 4:
 		sim.advance(0.25)
 	active = player.get("gl_contracts_active", {})
