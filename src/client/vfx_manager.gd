@@ -114,6 +114,45 @@ func set_quality(level: String) -> void:
 	for particle in _particles:
 		(particle as CPUParticles3D).amount = maxi(2, amount)
 
+## Clear temporary presentation when the gameplay world is being replaced.
+## Pools remain allocated and ready for the next map; no per-effect nodes are created.
+func clear_transient_effects() -> void:
+	for label in _labels:
+		(label as Label3D).visible = false
+	for ring_visual in _rings:
+		(ring_visual as MeshInstance3D).visible = false
+	for particle in _particles:
+		var pooled := particle as CPUParticles3D
+		pooled.emitting = false
+		pooled.visible = false
+	_quest_completed.clear()
+	_active_effects.clear()
+
+## Lightweight diagnostics for a future debug overlay or automated smoke report.
+func pool_status() -> Dictionary:
+	var active_labels := 0
+	var active_rings := 0
+	var active_particles := 0
+	for label in _labels:
+		if (label as Label3D).visible: active_labels += 1
+	for ring_visual in _rings:
+		if (ring_visual as MeshInstance3D).visible: active_rings += 1
+	for particle in _particles:
+		if (particle as CPUParticles3D).emitting: active_particles += 1
+	return {
+		"labels_active": active_labels,
+		"labels_capacity": LABEL_POOL,
+		"rings_active": active_rings,
+		"rings_capacity": RING_POOL,
+		"particles_active": active_particles,
+		"particles_capacity": PARTICLE_POOL,
+		"quality": _quality,
+	}
+
+func _exit_tree() -> void:
+	if client != null and client.event_received.is_connected(_on_event):
+		client.event_received.disconnect(_on_event)
+
 func _local_event(ev: Dictionary) -> bool:
 	if not ev.has("player"):
 		return true
