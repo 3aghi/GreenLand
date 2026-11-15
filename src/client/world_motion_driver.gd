@@ -18,18 +18,24 @@ var _lights: Array[Dictionary] = []
 var _procedural: Array[Node3D] = []
 var _base_materials: Dictionary = {}
 var _enabled := true
+var _profile: Dictionary = {}
+var _interaction_time := -1.0
+var _interaction_kind := ""
+var _interaction_nodes: Dictionary = {}
 
 func setup(p_target: Node3D, p_content_id: String, p_mode: String = "prop", p_quality: String = "medium") -> void:
 	target = p_target
 	content_id = p_content_id.to_lower()
 	mode = p_mode
 	quality = p_quality
+	_profile = StructureMotionProfiles.get_profile(content_id) if mode == "prop" else {}
 	_parts.clear()
 	_lights.clear()
 	_procedural.clear()
 	if target == null: return
 	_collect_named_parts()
 	if mode == "prop":
+		if str(_profile.get("effect", "")) == "foliage": _collect_foliage()
 		_build_special_prop()
 	elif mode == "foliage":
 		_collect_foliage()
@@ -129,20 +135,31 @@ func _collect_foliage() -> void:
 
 func _build_special_prop() -> void:
 	if target == null: return
-	if ("windmill" in content_id or content_id == "mill") and not _has_kind("rotor"):
-		_add_windmill_rotor()
-	elif "waterwheel" in content_id and not _has_kind("wheel"):
-		_add_waterwheel()
-	elif ("beacon" in content_id or "portal" in content_id) and not _has_kind("glow"):
-		_add_beacon()
-	elif ("campfire" in content_id or "hearth" in content_id or "firepit" in content_id) and not _has_kind("flame"):
-		_add_fire()
-	elif ("banner" in content_id or "flag" in content_id) and not _has_kind("cloth"):
-		_add_banner()
-	elif "lantern" in content_id and not _has_kind("glow"):
-		_add_lantern()
-	elif "fountain" in content_id and not _has_kind("water"):
-		_add_fountain()
+	var effect := str(_profile.get("effect", "none"))
+	match effect:
+		"windmill":
+			if not _has_kind("rotor"): _add_windmill_rotor()
+		"waterwheel":
+			if not _has_kind("wheel"): _add_waterwheel()
+		"beacon", "portal":
+			if not _has_kind("glow"): _add_beacon()
+		"fire", "furnace":
+			if not _has_kind("flame"): _add_fire()
+		"banner":
+			if not _has_kind("cloth"): _add_banner()
+		"lantern":
+			if not _has_kind("glow"): _add_lantern()
+		"fountain":
+			if not _has_kind("water"): _add_fountain()
+		"well": _add_well()
+		"chest": _add_chest()
+		"workbench": _add_workbench()
+		"forge": _add_forge()
+		"alchemy": _add_alchemy()
+		"altar": _add_altar()
+		"dungeon": _add_dungeon()
+		"dock": _add_dock()
+		"basket": _add_basket()
 
 func _has_kind(kind: String) -> bool:
 	for entry in _parts:
