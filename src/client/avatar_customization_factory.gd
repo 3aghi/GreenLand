@@ -23,6 +23,7 @@ static func apply(avatar: Node3D, appearance: Dictionary) -> Dictionary:
 	_clear_custom(body)
 	var hair_anchor := parts.get("hair") as Node3D
 	if hair_anchor == null: hair_anchor = head
+	_clear_custom(hair_anchor)
 	var hair_style := str(appearance.get("hair_style", "none")).to_lower()
 	var hair_color := _read_color(appearance.get("hair_color", "#49352D"), Color("#49352D"))
 	if hair_style != "none":
@@ -216,7 +217,6 @@ static func _build_cape(body: Node3D, color: Color) -> void:
 	root.name = "CustomAppearanceCape"
 	root.position = Vector3(0, 0.58, 0.14)
 	body.add_child(root)
-	var material := _mat(color, 0.0, 0.92)
 	for side in [-1.0, 1.0]:
 		_box(root, "CapePanel_%s" % str(side), Vector3(0.19, 0.68, 0.035), color, Vector3(side * 0.1, -0.34, 0.0), Vector3(0, 0, side * 0.06))
 		_box(root, "CapeTrim_%s" % str(side), Vector3(0.025, 0.68, 0.045), color.lightened(0.22), Vector3(side * 0.19, -0.34, -0.01))
