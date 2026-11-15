@@ -5,6 +5,10 @@
 class_name CreatureView
 extends Node3D
 
+signal animation_phase(action: String, phase: String, progress: float)
+signal animation_finished(action: String)
+signal animation_state_changed(previous: String, current: String)
+
 const SMOOTH := 10.0
 const ARRIVAL_DISTANCE := 0.06
 const RUN_SPEED := 5.6
@@ -36,6 +40,9 @@ func setup(id: String, type_id: String) -> void:
 		def = game_data.get_def("creatures", type_id)
 	CreatureAccessoryFactory.apply(avatar, type_id, def)
 	animation.bind(PlaceholderFactory.parts_of(avatar))
+	if not animation.action_phase.is_connected(_on_animation_phase): animation.action_phase.connect(_on_animation_phase)
+	if not animation.action_finished.is_connected(_on_animation_finished): animation.action_finished.connect(_on_animation_finished)
+	if not animation.state_changed.is_connected(_on_animation_state_changed): animation.state_changed.connect(_on_animation_state_changed)
 	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "creature")
 	_secondary_has_prev = false
 	var is_flyer := bool(def.get("can_fly", false)) or "hawk" in type_id or "owl" in type_id or "swan" in type_id or "drake" in type_id or "wyrm" in type_id
@@ -88,6 +95,18 @@ func set_target(pos: Vector3) -> void:
 		animation.set_state("idle", 0.0)
 
 ## Explicit visual traversal override for special creature states (swim, glide, climb, ride).
+func _on_animation_phase(action: String, phase: String, progress: float) -> void:
+	animation_phase.emit(action, phase, progress)
+
+func _on_animation_finished(action: String) -> void:
+	animation_finished.emit(action)
+
+func _on_animation_state_changed(previous: String, current: String) -> void:
+	animation_state_changed.emit(previous, current)
+
+func current_animation_progress() -> float:
+	return animation.action_progress()
+
 func set_motion_mode(mode: String) -> void:
 	_motion_mode = mode if mode in ["ground", "swim", "glide", "climb", "ride"] else "ground"
 	animation.set_locomotion_mode(_motion_mode)
