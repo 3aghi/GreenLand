@@ -105,7 +105,10 @@ func _draw() -> void:
 	sb.set_border_width_all(4 if selected else 2)
 	sb.set_corner_radius_all(14)
 	draw_style_box(sb, r)
-	var a := 0.4 if dimmed else 1.0
+	var a := 0.4 if dimmed or locked else 1.0
+	if _hovered:
+		var hover_glow := 0.08 + absf(sin(_pulse_clock * 4.0)) * 0.08
+		draw_rect(Rect2(Vector2(5, 5), size - Vector2(10, 10)), Color(tint.r, tint.g, tint.b, hover_glow), true)
 	var icon_centre := Vector2(size.x * 0.5, size.y * 0.40)
 	var half := minf(size.x, size.y) * 0.24
 	if not glyph.is_empty():
@@ -116,6 +119,20 @@ func _draw() -> void:
 	if not caption.is_empty():
 		var font := ThemeDB.fallback_font
 		draw_string(font, Vector2(4, size.y - 9), caption, HORIZONTAL_ALIGNMENT_CENTER, size.x - 8, 12, Color(1, 1, 1, a))
+	if durability >= 0.0:
+		var bar := Rect2(8, size.y - 5, size.x - 16, 3)
+		draw_rect(bar, Color(0.05, 0.06, 0.08, 0.9), true)
+		var durability_color := Color("#77D88A") if durability > 0.55 else (Color("#E9C46A") if durability > 0.25 else Color("#E77A70"))
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * durability, bar.size.y)), durability_color, true)
+	if cooldown > 0.0:
+		var progress := clampf(cooldown / cooldown_max, 0.0, 1.0)
+		draw_arc(icon_centre, half * 1.22, -PI * 0.5, -PI * 0.5 + TAU * progress, 32, Color(0.06, 0.08, 0.1, 0.85), maxf(2.0, half * 0.13), true)
+	if equipped:
+		draw_circle(Vector2(size.x - 13, 14), 8, Color("#F4D36D"))
+		UiIcons.draw(self, "star", Vector2(size.x - 13, 14), 5, Color("#473716"))
+	if locked:
+		draw_rect(Rect2(Vector2(3, 3), size - Vector2(6, 6)), Color(0.02, 0.03, 0.05, 0.48), true)
+		UiIcons.draw(self, "lock", icon_centre, half * 0.75, Color("#D8E0E8"))
 	if not badge.is_empty():
 		var bf := ThemeDB.fallback_font
 		var w := maxf(22.0, 9.0 * badge.length() + 8.0)
