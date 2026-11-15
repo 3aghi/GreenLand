@@ -1,0 +1,285 @@
+{
+ "_comment": "Flora catalogue. tier: decor = map design only; gather = collectable by players; rare = dragon-class collectables. plant_node = resource node id (data/resource_nodes.json) whose model it replaces in assets/models/plants/. Credits: assets/CREDITS.md (CC-BY-4.0, authors must stay credited).",
+ "plants": [
+  {
+   "id": "ember_bloom",
+   "tier": "rare",
+   "name": "Ember Dragon Bloom",
+   "fa": "گل آتشین اژدها",
+   "height": 1.0,
+   "model": "res://assets/models/flora/ember_bloom.glb",
+   "plant_node": "dragon_grass_patch",
+   "note": "Glowing dragon-fire flower with drifting spores; animated. Rarest gatherable."
+  },
+  {
+   "id": "frost_bloom",
+   "tier": "rare",
+   "name": "Frost Dragon Bloom",
+   "fa": "گل یخی اژدها",
+   "height": 1.2,
+   "model": "res://assets/models/flora/frost_bloom.glb",
+   "plant_node": "frost_lotus_patch",
+   "note": "Ice-blue bloom growing from a stone; frost-dragon territory."
+  },
+  {
+   "id": "moon_lotus",
+   "tier": "rare",
+   "name": "Moon Lotus",
+   "fa": "نیلوفر ماه",
+   "height": 0.7,
+   "model": "res://assets/models/flora/moon_lotus.glb",
+   "plant_node": "moonbloom_plant",
+   "note": "Magenta lotus on lily pads; pairs with water and night."
+  },
+  {
+   "id": "rose",
+   "tier": "gather",
+   "name": "Rose",
+   "fa": "گل سرخ",
+   "height": 0.55,
+   "model": "res://assets/models/flora/rose.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "daisy",
+   "tier": "gather",
+   "name": "Daisy",
+   "fa": "بابونه",
+   "height": 0.45,
+   "model": "res://assets/models/flora/daisy.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "buttercup",
+   "tier": "gather",
+   "name": "Buttercup",
+   "fa": "آلاله زرد",
+   "height": 0.42,
+   "model": "res://assets/models/flora/buttercup.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "amber_sunflower",
+   "tier": "gather",
+   "name": "Amber Sunpetal",
+   "fa": "گل خورشیدی کهربایی",
+   "height": 0.85,
+   "model": "res://assets/models/flora/amber_sunflower.glb",
+   "plant_node": "sunpetal_patch",
+   "note": ""
+  },
+  {
+   "id": "lupine",
+   "tier": "gather",
+   "name": "Violet Lupine",
+   "fa": "لوپین ارغوانی",
+   "height": 0.9,
+   "model": "res://assets/models/flora/lupine.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "amethyst_bud",
+   "tier": "gather",
+   "name": "Amethyst Bud",
+   "fa": "غنچهٔ آمتیست",
+   "height": 0.6,
+   "model": "res://assets/models/flora/amethyst_bud.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "pink_mushrooms",
+   "tier": "gather",
+   "name": "Glimmer Mushrooms",
+   "fa": "قارچ‌های درخشان",
+   "height": 0.8,
+   "model": "res://assets/models/flora/pink_mushrooms.glb",
+   "plant_node": "glimmer_mushroom_patch",
+   "note": ""
+  },
+  {
+   "id": "brown_mushrooms",
+   "tier": "gather",
+   "name": "Forest Mushrooms",
+   "fa": "قارچ جنگلی",
+   "height": 0.55,
+   "model": "res://assets/models/flora/brown_mushrooms.glb",
+   "plant_node": "mushroom_patch",
+   "note": ""
+  },
+  {
+   "id": "spotted_mushroom",
+   "tier": "gather",
+   "name": "Spotted Cap",
+   "fa": "قارچ خال‌دار",
+   "height": 0.45,
+   "model": "res://assets/models/flora/spotted_mushroom.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "teal_succulent",
+   "tier": "gather",
+   "name": "Teal Succulent",
+   "fa": "ساکولنت فیروزه‌ای",
+   "height": 0.5,
+   "model": "res://assets/models/flora/teal_succulent.glb",
+   "plant_node": "moss_patch",
+   "note": ""
+  },
+  {
+   "id": "red_lily",
+   "tier": "gather",
+   "name": "Crimson Lily",
+   "fa": "سوسن سرخ",
+   "height": 0.45,
+   "model": "res://assets/models/flora/red_lily.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "blue_lily",
+   "tier": "gather",
+   "name": "Azure Lily",
+   "fa": "سوسن آبی",
+   "height": 0.42,
+   "model": "res://assets/models/flora/blue_lily.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "ivy",
+   "tier": "decor",
+   "name": "Ivy",
+   "fa": "پیچک",
+   "height": 0.6,
+   "model": "res://assets/models/flora/ivy.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "broad_leaf",
+   "tier": "decor",
+   "name": "Broad Leaf",
+   "fa": "برگ پهن",
+   "height": 0.5,
+   "model": "res://assets/models/flora/broad_leaf.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "sprout",
+   "tier": "decor",
+   "name": "Sprout",
+   "fa": "جوانه",
+   "height": 0.5,
+   "model": "res://assets/models/flora/sprout.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "fern",
+   "tier": "decor",
+   "name": "Fern",
+   "fa": "سرخس",
+   "height": 0.45,
+   "model": "res://assets/models/flora/fern.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "bed_leaf",
+   "tier": "decor",
+   "name": "Leaf Rosette",
+   "fa": "گل‌برگ",
+   "height": 0.3,
+   "model": "res://assets/models/flora/bed_leaf.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "tiny_flowers",
+   "tier": "decor",
+   "name": "Wildflower Patch",
+   "fa": "لکهٔ گل وحشی",
+   "height": 0.14,
+   "model": "res://assets/models/flora/tiny_flowers.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "grass_tufts",
+   "tier": "decor",
+   "name": "Grass Tufts",
+   "fa": "توده علف",
+   "height": 0.22,
+   "model": "res://assets/models/flora/grass_tufts.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "glow_mushrooms",
+   "tier": "decor",
+   "name": "Amber Mushrooms",
+   "fa": "قارچ‌های کهربایی",
+   "height": 0.35,
+   "model": "res://assets/models/flora/glow_mushrooms.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "magenta_grass",
+   "tier": "decor",
+   "name": "Magenta Grass",
+   "fa": "علف سرخابی",
+   "height": 0.6,
+   "model": "res://assets/models/flora/magenta_grass.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "rock_tall",
+   "tier": "decor",
+   "name": "Mossy Standing Rock",
+   "fa": "سنگ ایستادهٔ خزه‌دار",
+   "height": 1.3,
+   "model": "res://assets/models/flora/rock_tall.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "rock_round",
+   "tier": "decor",
+   "name": "Mossy Boulder",
+   "fa": "تخته‌سنگ خزه‌دار",
+   "height": 0.6,
+   "model": "res://assets/models/flora/rock_round.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "teal_pine",
+   "tier": "decor",
+   "name": "Teal Pine",
+   "fa": "کاج فیروزه‌ای",
+   "height": 3.4,
+   "model": "res://assets/models/flora/teal_pine.glb",
+   "plant_node": "",
+   "note": ""
+  },
+  {
+   "id": "teal_tree",
+   "tier": "decor",
+   "name": "Dream Tree",
+   "fa": "درخت رؤیا",
+   "height": 3.0,
+   "model": "res://assets/models/flora/teal_tree.glb",
+   "plant_node": "",
+   "note": ""
+  }
+ ]
+}

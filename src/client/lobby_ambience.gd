@@ -1,6 +1,6 @@
 # STATUS: DONE
 # PHASE: 9
-# DEPENDS: ui/lobby_heroes.gd, assets/models/lobby/*.glb
+# DEPENDS: ui/lobby_heroes.gd, client/flora_kit.gd, assets/models/lobby/*.glb
 # SPEC: Living 3D stage for the lobby, rendered in a transparent SubViewport over the 2D artwork: a glowing rune
 #   platform for the hero, pulsing crystals, a fox and a deer idling next to it, flowers, drifting fireflies and petals,
 #   sun shafts, and far floating islands carrying a castle, a cottage, a tree and a sky-ship. Owns its camera, lights
@@ -203,47 +203,74 @@ func _build_stage() -> void:
 func _build_flowers() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 90210
-	var colors := [Color("#b48cf0"), Color("#ff8fc2"), Color("#fff4d6"), Color("#ffd36a"), Color("#8fd3ff")]
-	var count := 18 if quality == "low" else 34
-	var heads := MultiMesh.new()
-	heads.transform_format = MultiMesh.TRANSFORM_3D
-	heads.use_colors = true
-	var sphere := SphereMesh.new()
-	sphere.radius = 0.07
-	sphere.height = 0.12
-	sphere.radial_segments = 8
-	sphere.rings = 4
-	heads.mesh = sphere
-	heads.instance_count = count
-	var stems := MultiMesh.new()
-	stems.transform_format = MultiMesh.TRANSFORM_3D
-	var stem_mesh := CylinderMesh.new()
-	stem_mesh.top_radius = 0.008
-	stem_mesh.bottom_radius = 0.012
-	stem_mesh.height = 1.0
-	stem_mesh.radial_segments = 4
-	stems.mesh = stem_mesh
-	stems.instance_count = count
-	for i in count:
-		var ang := rng.randf() * TAU
-		var rad := rng.randf_range(1.6, 2.25)
-		var h := rng.randf_range(0.16, 0.4)
-		var pos := Vector3(sin(ang) * rad, -0.2, cos(ang) * rad)
-		heads.set_instance_transform(i, Transform3D(Basis(), pos + Vector3(0, h, 0)))
-		heads.set_instance_color(i, colors[rng.randi() % colors.size()])
-		stems.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(1, h, 1)), pos + Vector3(0, h * 0.5, 0)))
-	var head_node := MultiMeshInstance3D.new()
-	head_node.multimesh = heads
-	var head_mat := _mat(Color.WHITE, 0.6)
-	head_mat.vertex_color_use_as_albedo = true
-	head_node.material_override = head_mat
-	head_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(head_node)
-	var stem_node := MultiMeshInstance3D.new()
-	stem_node.multimesh = stems
-	stem_node.material_override = _mat(Color("#3f8c3a"), 0.9)
-	stem_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(stem_node)
+	# the three dragon-class rare plants are the showpieces next to the hero
+	var showcase := [
+		["frost_bloom", Vector3(-2.1, -0.22, 0.55), 1.05, 20.0],
+		["ember_bloom", Vector3(2.05, -0.22, 0.75), 0.85, -30.0],
+	]
+	for s_ in showcase:
+		var rare := FloraKit.build(str(s_[0]), float(s_[2]))
+		if rare != null:
+			rare.position = s_[1]
+			rare.rotation_degrees.y = float(s_[3])
+			add_child(rare)
+	_build_lotus_pond()
+	# ring of collectable flowers and mushrooms, with decor ground cover between them
+	var flowers := ["red_lily", "blue_lily", "rose", "daisy", "buttercup", "lupine", "amber_sunflower", "amethyst_bud"]
+	var shrooms := ["pink_mushrooms", "spotted_mushroom", "brown_mushrooms", "glow_mushrooms"]
+	var cover := ["tiny_flowers", "grass_tufts", "fern", "bed_leaf"]
+	var flower_count := 8 if quality == "low" else (13 if quality == "medium" else 20)
+	for i in flower_count:
+		var ang := _side_angle(rng, i, flower_count)
+		var rad := rng.randf_range(1.75, 2.25)
+		var pick: String = flowers[rng.randi() % flowers.size()] if i % 4 != 3 else shrooms[rng.randi() % shrooms.size()]
+		var node := FloraKit.build(pick, rng.randf_range(0.8, 1.15) * float(FloraKit.entry(pick).get("height", 0.5)))
+		if node == null:
+			continue
+		node.position = Vector3(sin(ang) * rad, -0.2, cos(ang) * rad)
+		node.rotation_degrees.y = rng.randf() * 360.0
+		add_child(node)
+	var cover_count := 6 if quality == "low" else 12
+	for i in cover_count:
+		var ang := _side_angle(rng, i, cover_count)
+		var pick: String = cover[i % cover.size()]
+		var node := FloraKit.build(pick, 0.0)
+		if node == null:
+			continue
+		var rad := rng.randf_range(1.6, 2.2)
+		node.position = Vector3(sin(ang) * rad, -0.2, cos(ang) * rad)
+		node.rotation_degrees.y = rng.randf() * 360.0
+		node.scale = Vector3.ONE * rng.randf_range(0.9, 1.4)
+		add_child(node)
+
+## Spreads plants around the platform but keeps the front arc (towards the camera) free so the hero's feet stay visible.
+func _side_angle(rng: RandomNumberGenerator, i: int, count: int) -> float:
+	for _try in 12:
+		var ang := TAU * (float(i) + rng.randf() * 0.7) / float(count)
+		if cos(ang) < 0.5:     # cos(ang) > 0.5 is the +z front sector
+			return ang
+		i += 1
+	return PI
+
+func _build_lotus_pond() -> void:
+	var pond := MeshInstance3D.new()
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.5
+	disc.bottom_radius = 0.5
+	disc.height = 0.02
+	disc.radial_segments = 28
+	pond.mesh = disc
+	var water := _mat(Color(0.2, 0.55, 0.85, 0.85), 0.15, 0.1)
+	water.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pond.material_override = water
+	pond.position = Vector3(-1.45, -0.19, 1.55)
+	pond.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(pond)
+	var lotus := FloraKit.build("moon_lotus", 0.5)
+	if lotus != null:
+		lotus.position = Vector3(-1.45, -0.18, 1.55)
+		lotus.rotation_degrees.y = 35.0
+		add_child(lotus)
 
 func _place_model(file: String, height: float, pos: Vector3, yaw_deg: float) -> Node3D:
 	var node := LobbyHeroes.build_model(MODEL_DIR + file, height)

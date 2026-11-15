@@ -6,6 +6,17 @@
 - `models/creatures|plants|structures/*.glb` (42 files) and the library in `source_assets/model_library/` — low-poly packs supplied by the project owner: "Ultimate Monsters Bundle", "Cube World Kit", "Ultimate Fantasy RTS" (names and rig naming match Quaternius packs, https://quaternius.com, normally CC0 1.0) and "100 Avatars R1" (author NOT identified; library only, not used in the game). The zip files contained no licence file, so the licence is **unverified**; the owner should confirm it before release. Details and per-file mapping: `docs/THIRD_PARTY.md`.
 - Second batch (2026-11-15): "Animated Animal Pack", "Animated Fish Bundle", "Ultimate Food Pack", "Ultimate RPG Items Bundle", "Ultimate Modular Women Pack", "Pirate Kit" (Quaternius-style packs, https://quaternius.com, normally CC0; licence unverified), "Homely House Set" (author unknown) and "Wizard Tower" by Nick Slough — all supplied by the owner; only the animal pack and one food model are used in the game, the rest are library-only in `source_assets/model_library/`. Homely House Set and Wizard Tower must not ship until their licence is confirmed. See `docs/THIRD_PARTY.md`.
 
+## Flora (assets/models/flora, assets/models/plants — CC BY 4.0, credit REQUIRED)
+Supplied by the project owner (downloaded from Sketchfab). Licence: Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/). Commercial use allowed, authors must stay credited. Models were split into single plants, scaled and textures downsized to 512 px (modified).
+- "DREAMWEAVER FLOWER" by Uncanny Bingchilling (https://sketchfab.com/RokoSama) — https://sketchfab.com/3d-models/dreamweaver-flower-190b31602a134a399e2f1d0496611a50 → `ember_bloom`
+- "Stylized Flower" by Sanket Pushkar (https://sketchfab.com/SANKETPUSHKAR) — https://sketchfab.com/3d-models/stylized-flower-bbad403a2b964e02b4239fdd6f24dbfe → `frost_bloom`
+- "Hand Painted Lotus Plant" by Sarath K (https://sketchfab.com/sarath.irn.kat005) — https://sketchfab.com/3d-models/hand-painted-lotus-plant-aeceb2d45fb84a69a394363d437c20d7 → `moon_lotus`
+- "Stylized Plant Pack" by Marbles studio (https://sketchfab.com/marblesstudio) — https://sketchfab.com/3d-models/stylized-plant-pack-d866603021fa4939b8e7bc28f22bb47c → `rose`, `daisy`, `buttercup`, `ivy`, `broad_leaf`, `sprout`
+- "Nature Asset Pack (Handpainted)" by Norah van Nimwegen (https://sketchfab.com/NorahvanNimwegen) — https://sketchfab.com/3d-models/nature-asset-pack-handpainted-606f490244854c4b83655a6dedf51a35 → mushrooms, succulent, sunflower, lupine, amethyst bud, rocks, teal trees
+- "Low Poly Flower Bed" by rosiejarvis (https://sketchfab.com/rosiejarvis) — https://sketchfab.com/3d-models/low-poly-flower-bed-d400a85b208d40caa572cd5329ab8fbb → lilies, ferns, grass, wildflowers
+- "[FREE] Forest Bits" by SimplePolygon (https://sketchfab.com/SimplePolygon) — https://sketchfab.com/3d-models/free-forest-bits-566d8b50066941108d1a428286429044 → library only (`source_assets/model_library/flora_cc_by/`)
+- "Fantasy Collection" by Valsev (https://sketchfab.com/Valsev) — https://sketchfab.com/3d-models/fantasy-collection-26744b68d0884a25863dcd1c8047a354 → `magenta_grass`; other pieces library only (very high poly)
+
 ## Music (assets/audio/music)
 All 11 tracks are original compositions by Atlas (Claude) for this project, synthesized by `tools/music` (no samples,
 no third-party material). Style inspired by 16-bit console FM/PSG sound; no melodies copied from any game.

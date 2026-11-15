@@ -649,3 +649,7 @@ Ideas: `rpg_items` (weapons/armor/potions for item previews), `modular_women` (f
 | file | KB | triangles | animated | clips (short) |
 |---|---|---|---|---|
 | wizard_tower | 2848 | 24744 | no |  |
+
+## flora_cc_by (CC BY 4.0 — credit required, see assets/CREDITS.md)
+
+Whole packs as downloaded: `stylized_plant_pack`, `nature_asset_pack_handpainted`, `low_poly_flower_bed`, `free_forest_bits`, `dreamweaver_flower`, `stylized_flower`, `hand_painted_lotus_plant`, `fantasy_collection/` (gltf, 211k triangles — use single pieces only). Ready single plants are already split in `assets/models/flora/` (list: `data/flora.json`). To add another piece: add a line to `SPECS` in `tools/flora/export_flora.gd` and run `godot --headless --path . -s res://tools/flora/export_flora.gd`; to see what is in a pack use `tools/shot/model_shot.tscn`.

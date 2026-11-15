@@ -175,8 +175,13 @@ static func _flower_blob_mesh() -> ArrayMesh:
 	mat.vertex_color_use_as_albedo = true
 	mat.roughness = 0.8
 	sphere.material = mat
+	var arrays := sphere.get_mesh_arrays()
+	var lifted := PackedVector3Array()
+	for v in (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array):
+		lifted.append(v + Vector3(0, 0.28, 0))   # blobs float above the ground like the old flowers
+	arrays[Mesh.ARRAY_VERTEX] = lifted
 	var arr := ArrayMesh.new()
-	arr.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, sphere.get_mesh_arrays())
+	arr.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	arr.surface_set_material(0, mat)
 	_flower_mesh = arr
 	return arr
@@ -191,6 +196,7 @@ static func build_scatter(p_world_seed: int, chunk: Vector2i, quality: String = 
 	var origin := Vector2(float(chunk.x) * size, float(chunk.y) * size)
 	var grass := PackedFloat32Array()
 	var flowers := PackedFloat32Array()
+	var variants := PackedInt32Array()
 	var grass_count := 0
 	var flower_count := 0
 	var palette := [Color("#FFD84A"), Color("#FF7BAC"), Color("#FFFFFF"), Color("#B58CFF")]
@@ -210,12 +216,13 @@ static func build_scatter(p_world_seed: int, chunk: Vector2i, quality: String = 
 			_push_transform(grass, basis, pos)
 			grass_count += 1
 		else:
-			pos.y += 0.28
+			var variant := rng.randi() % palette.size()
 			_push_transform(flowers, basis, pos)
-			var col: Color = palette[rng.randi() % palette.size()]
+			var col: Color = palette[variant]
 			flowers.append_array(PackedFloat32Array([col.r, col.g, col.b, col.a]))
+			variants.append(variant)
 			flower_count += 1
-	return {"grass": grass, "grass_count": grass_count, "flowers": flowers, "flower_count": flower_count}
+	return {"grass": grass, "grass_count": grass_count, "flowers": flowers, "flower_count": flower_count, "flower_variants": variants}
 
 ## MultiMesh buffer layout for TRANSFORM_3D: three rows of (basis row xyz, origin component).
 static func _push_transform(buffer: PackedFloat32Array, b: Basis, o: Vector3) -> void:
@@ -239,12 +246,41 @@ func _apply_scatter(chunk_node: Node3D, data: Dictionary) -> void:
 		chunk_node.add_child(inst)
 	var flower_count := int(data.get("flower_count", 0))
 	if flower_count > 0:
+		_apply_flowers(chunk_node, data, flower_count)
+
+# colour palette index -> real 3D flower (CC-BY flora library, light meshes only: 450-730 triangles each)
+const FLOWER_MODELS: Array[String] = ["red_lily", "blue_lily", "amethyst_bud"]
+const FLOWER_HEIGHT := 0.32
+
+func _apply_flowers(chunk_node: Node3D, data: Dictionary, flower_count: int) -> void:
+	var buffer: PackedFloat32Array = data["flowers"]
+	var variants: PackedInt32Array = data.get("flower_variants", PackedInt32Array())
+	for v in FLOWER_MODELS.size():
+		var mesh := FloraKit.merged_mesh(FLOWER_MODELS[v], FLOWER_HEIGHT)
+		var picked := PackedFloat32Array()
+		var n := 0
+		for i in flower_count:
+			if mesh != null and (variants.size() <= i or variants[i] % FLOWER_MODELS.size() != v):
+				continue
+			if mesh == null and v > 0:
+				continue
+			var base := i * 16
+			if mesh != null:
+				picked.append_array(buffer.slice(base, base + 12))   # transform only, textures carry the colour
+			else:
+				picked.append_array(buffer.slice(base, base + 16))   # fallback blobs keep their colour floats
+			n += 1
+		if n == 0:
+			continue
 		var fm := MultiMesh.new()
 		fm.transform_format = MultiMesh.TRANSFORM_3D
-		fm.use_colors = true
-		fm.mesh = _flower_blob_mesh()
-		fm.instance_count = flower_count
-		fm.buffer = data["flowers"]
+		if mesh != null:
+			fm.mesh = mesh
+		else:
+			fm.use_colors = true
+			fm.mesh = _flower_blob_mesh()
+		fm.instance_count = n
+		fm.buffer = picked
 		var finst := MultiMeshInstance3D.new()
 		finst.multimesh = fm
 		finst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

@@ -74,3 +74,8 @@ Allowed licenses: CC0, MIT, Apache-2.0, BSD, CC-BY (with credit). Not allowed wi
 | `assets/models/plants/carrot_patch.glb` | ultimate_food / carrot |
 
 Notes: the packs face +Z, the game expects -Z, so every creature has a `<id>.rot` sidecar with `180`. This is **unverified in a render**. Horse ids, wolf ids share one source model each. Style is mixed (blocky Cube World animals vs smoother Monsters); a Lyra decision for consistency.
+
+## Flora library (CC BY 4.0, 2026-11-15, Atlas)
+Eight owner-supplied Sketchfab models (authors and links: `assets/CREDITS.md`), kept whole in `source_assets/model_library/flora_cc_by/` and split with `tools/flora/export_flora.gd` into `assets/models/flora/*.glb` (catalogue: `data/flora.json`, loader: `src/client/flora_kit.gd`).
+Resource-node overrides in `assets/models/plants/`: `dragon_grass_patch` = ember_bloom, `frost_lotus_patch` = frost_bloom, `moonbloom_plant` = moon_lotus, `sunpetal_patch` = amber_sunflower, `mushroom_patch` = brown_mushrooms, `glimmer_mushroom_patch` = pink_mushrooms, `moss_patch` = teal_succulent.
+Obligation: keep the credit lines in `assets/CREDITS.md` if the game is ever shared. Not used in game yet: `free_forest_bits` (library only), fantasy collection mushrooms/fairy flower (too many triangles).

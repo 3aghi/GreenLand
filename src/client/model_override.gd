@@ -58,6 +58,9 @@ static func wrap(kind: String, id: String, procedural: Node3D) -> Node3D:
 			var a := ap.get_animation(clip)
 			if a != null and ("idle" in clip.to_lower() or "walk" in clip.to_lower() or "run" in clip.to_lower() or "gallop" in clip.to_lower()):
 				a.loop_mode = Animation.LOOP_LINEAR
+	if ap != null and kind == "node":
+		var idle := pick_clip(ap, "idle")   # resource plants have no animation driver: animated ones (ember bloom) idle on their own
+		if idle != "": ap.play(idle)
 	if procedural != null: procedural.free()
 	return root
 
