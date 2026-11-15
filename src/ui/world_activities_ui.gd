@@ -25,7 +25,8 @@ func _ready() -> void:
 	outer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	outer.offset_left = 18; outer.offset_top = 18; outer.offset_right = -18; outer.offset_bottom = -18
 	add_child(outer)
-	_body = VBoxContainer.new(); _body.add_theme_constant_override("separation", 10); outer.add_child(_body)
+	var scroll := ScrollContainer.new(); scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL; scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL; outer.add_child(scroll)
+	_body = VBoxContainer.new(); _body.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _body.add_theme_constant_override("separation", 10); scroll.add_child(_body)
 	var header := HBoxContainer.new(); _body.add_child(header)
 	var title := Label.new(); title.text = Localization.tr_key("ui.activities"); title.add_theme_font_size_override("font_size", 24); title.size_flags_horizontal = Control.SIZE_EXPAND_FILL; header.add_child(title)
 	var close := Button.new(); close.text = "✕"; close.pressed.connect(queue_free); header.add_child(close)
