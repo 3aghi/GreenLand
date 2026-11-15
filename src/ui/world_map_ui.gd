@@ -22,6 +22,7 @@ var drag_start := Vector2.ZERO
 var pan_start := Vector2.ZERO
 var _player_pos := Vector3.ZERO
 var _world_seed := 1
+var _current_map_id := 1
 
 const MAP_BG := Color("#173D48")
 const BIOME_COLORS := {
@@ -114,6 +115,7 @@ func _refresh_state() -> void:
 	_world_seed = client.mirror.world_seed
 	var p: Dictionary = client.mirror.players.get(client.player_id, {})
 	_player_pos = p.get("pos", Vector3.ZERO)
+	_current_map_id = int(p.get("map_id", 1))
 	if coord_label != null:
 		coord_label.text = "X %.0f   Z %.0f" % [_player_pos.x, _player_pos.z]
 	if map_area != null: map_area.queue_redraw()
@@ -158,6 +160,7 @@ func _draw_map() -> void:
 	# Natural resource nodes from the authoritative world snapshot.
 	for nid in client.mirror.nodes:
 		var node: Dictionary = client.mirror.nodes[nid]
+		if int(node.get("map_id", 1)) != _current_map_id: continue
 		if not bool(node.get("alive", true)): continue
 		var kind := str(node.get("type", ""))
 		var group := "plants" if ("patch" in kind or "bush" in kind or "plant" in kind or "tree" in kind) else ("ore" if ("vein" in kind or "boulder" in kind or "crystal" in kind) else "resources")
