@@ -128,6 +128,7 @@ func _on_animation_phase(action: String, phase: String, progress: float) -> void
 	if AnimationActionProfiles.trail_enabled(action):
 		if phase in ["action", "impact"]:
 			_weapon_trail.start(action, animation.combat_style())
+			if phase == "impact": _weapon_trail.trigger_impact(0.9)
 		elif phase in ["finish", "recover"]:
 			_weapon_trail.stop()
 
