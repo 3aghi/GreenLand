@@ -15,6 +15,10 @@ func add_node(node_id: String, node_type: String, world_pos: Vector3, yaw: float
 	visual.position = world_pos
 	visual.rotation.y = yaw
 	add_child(visual)
+	var motion := WorldMotionDriver.new()
+	motion.name = "FoliageMotionDriver"
+	visual.add_child(motion)
+	motion.setup(visual, node_type, "foliage")
 	_nodes[node_id] = {"type": node_type, "position": world_pos, "yaw": yaw, "active": true}
 	_visuals[node_id] = visual
 
