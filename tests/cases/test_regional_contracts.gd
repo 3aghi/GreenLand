@@ -23,6 +23,7 @@ func run(t: TestCtx) -> void:
 	for structure_id in sim.world.structures:
 		if str(sim.world.structures[structure_id].get("building_id", "")) == "map_portal": portal_count += 1
 	t.eq(portal_count, 13, "all thirteen map portals are seeded")
+	player["level"] = 20
 	var board_position := Vector3.ZERO
 	for sid in sim.world.structures:
 		var structure: Dictionary = sim.world.structures[sid]
