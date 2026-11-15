@@ -18,6 +18,13 @@ var fill := Color(0.08, 0.1, 0.14, 0.92)
 var selected := false
 var dimmed := false
 var glyph := ""   # optional text glyph used instead of a vector icon
+var equipped := false
+var locked := false
+var cooldown := 0.0
+var cooldown_max := 1.0
+var durability := -1.0
+var _hovered := false
+var _pulse_clock := 0.0
 
 static func make(p_kind: String, p_name: String, p_tint: Color = Color(0.9, 0.9, 0.9), p_border: Color = Color(0.6, 0.6, 0.7), p_badge: String = "") -> ItemTile:
 	var t := ItemTile.new()
@@ -44,6 +51,43 @@ func _init() -> void:
 	custom_minimum_size = Vector2(92, 98)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mouse_entered.connect(_on_mouse_entered)
+	mouse_exited.connect(_on_mouse_exited)
+
+func set_equipped(value: bool) -> void:
+	equipped = value
+	queue_redraw()
+
+func set_locked(value: bool) -> void:
+	locked = value
+	queue_redraw()
+
+## Remaining cooldown in seconds. A radial sweep is drawn over the icon while active.
+func set_cooldown(remaining: float, total: float = 1.0) -> void:
+	cooldown_max = maxf(total, 0.01)
+	cooldown = clampf(remaining, 0.0, cooldown_max)
+	queue_redraw()
+
+## Normalised durability (0..1); negative hides the durability strip.
+func set_durability(value: float) -> void:
+	durability = clampf(value, -1.0, 1.0)
+	queue_redraw()
+
+func _on_mouse_entered() -> void:
+	_hovered = true
+	queue_redraw()
+
+func _on_mouse_exited() -> void:
+	_hovered = false
+	queue_redraw()
+
+func _process(delta: float) -> void:
+	if cooldown > 0.0:
+		cooldown = maxf(0.0, cooldown - delta)
+		queue_redraw()
+	if _hovered:
+		_pulse_clock += delta
+		queue_redraw()
 
 func _gui_input(event: InputEvent) -> void:
 	var tap := false
