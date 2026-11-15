@@ -75,6 +75,8 @@ def main():
     # recipes and loot_tables have no player-visible name of their own
     NAMELESS = {"recipes", "loot_tables", "progression", "crops"}
     for table, entries in t.items():
+        if table == "world_contracts":
+            continue  # this table is a versioned catalogue envelope; validated below
         for eid, e in entries.items():
             if not isinstance(e, dict):
                 err(f"{table}.{eid}: entry must be an object")
