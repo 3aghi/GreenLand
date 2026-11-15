@@ -137,8 +137,7 @@ func update(delta: float) -> void:
 	for entry in _bones:
 		var node := entry["node"] as Node3D
 		if not is_instance_valid(node): continue
-		# Remove last frame's additive offset before AnimationDriver's current pose is sampled.
-		node.rotation -= entry["applied"] as Vector3
+		# AnimationDriver resets to the authored rest pose each frame, so this offset is added once.
 		var response: Vector3 = entry["response"]
 		var target := -_acceleration.x * response.x - _acceleration.z * response.z
 		target += -_turn_rate * response.y
