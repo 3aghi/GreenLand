@@ -21,7 +21,10 @@ func _cmd_cast(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
 	var forward := Basis(Vector3.UP, float(player.get("yaw", 0.0))) * Vector3(0, 0, -1)
 	var probe := pos + forward * 2.0
 	if not TerrainSampler.is_water(sim.world.world_seed, probe.x, probe.z): return Simulation.fail("need_water")
-	player["fishing"] = {"cast_tick": sim.world.tick, "biome": TerrainSampler.biome_at(sim.world.world_seed, probe.x, probe.z)}
+	var map_id := int(player.get("map_id", 1))
+	var map_biome := str(sim.data.get_def("maps", str(map_id)).get("biome", ""))
+	var biome := map_biome if sim.data.has_def("biomes", map_biome) else TerrainSampler.biome_at(sim.world.world_seed, probe.x, probe.z)
+	player["fishing"] = {"cast_tick": sim.world.tick, "biome": biome, "map_id": map_id}
 	return Simulation.ok()
 
 func _cmd_reel(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
@@ -41,7 +44,8 @@ func _cmd_reel(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
 		fish_id = ["glassfin", "moon_koi", "coral_betta"][sim.rng.randi_range(0, 2)]
 	else:
 		if biome == "shore": fish_id = "shore_fish"
-		if biome == "coral_reef" and sim.rng.randf() < 0.18: fish_id = "thunderfin"
+		if biome in ["coral_reef", "sunken_reach"] and sim.rng.randf() < 0.26: fish_id = "thunderfin"
+		if biome == "sunken_reach" and fish_id == "reef_fish": fish_id = "deep_fish"
 		if TimeSystem.is_night(sim.world.hour): fish_id = "deep_fish"
 		# Rare volcanic-water catch used in the Ember Drake's prepared feed.
 		if biome == "ember_isle" and sim.rng.randf() < 0.22:
