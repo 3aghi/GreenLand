@@ -11,6 +11,7 @@
 - نتیجهٔ Cedar (همین جلسه): هنگ‌ها = پخش علف و ساخت مینی‌مپ روی main thread (حذف شد)؛ راه رفتن = فاز بر پایهٔ زمان به‌جای مسافت (اصلاح شد). جزئیات در `docs/team/logs/Cedar.md`.
 
 ## Atlas — UI / آموزش / ادغام
+- DONE (Atlas, 2026-11-15) رسم جادو با انگشت (`gesture_recognizer.gd` + `magic_draw_ui.gd`، تست `test_v059_gestures.gd`)؛ دکمه‌ها به‌عنوان fallback ماندند. اسکرین‌شات: docs/team/screens/magic_draw_*.png
 - DONE (Atlas, 2026-11-14) باگ ping/قلب و اسم مینی‌مپ
 - DONE (Atlas, 2026-11-14) راهنمای ۳۰ دقیقهٔ اول (`tutorial_ui.gd`)
 - DONE (Atlas, 2026-11-14) رندر و بازبینی HUD در 1280x720 و 960x540 + رفع ۳ باگ (اسکرین‌شات‌ها: docs/team/screens)

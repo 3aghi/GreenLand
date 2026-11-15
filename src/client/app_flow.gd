@@ -294,7 +294,7 @@ func _open_settings() -> void:
 func _open_magic_draw() -> void:
 	if Game.client == null: return
 	var panel := MagicDrawUI.new()
-	_present(panel, Vector2(380, 420))
+	_present(panel, Vector2(440, 500))
 	panel.bind(Game.client)
 
 func _open_map_travel() -> void:

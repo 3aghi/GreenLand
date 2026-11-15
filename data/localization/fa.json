@@ -698,5 +698,12 @@
   "tutorial.hint.farmer": "یک زمین کشت بساز و بذر بکار.",
   "tutorial.hint.first_harvest": "صبر کن گندم رشد کند و بعد برداشتش کن.",
   "tutorial.hint.tame_first": "حیوان را با چماق بیهوش کن و با غذا اهلی‌اش کن.",
-  "tutorial.hint.night_survivor": "شب نزدیک آتش بمان و ۳ هیولای شب را شکست بده."
+  "tutorial.hint.night_survivor": "شب نزدیک آتش بمان و ۳ هیولای شب را شکست بده.",
+  "magic.title": "جادوی نقاشی",
+  "magic.hint": "با انگشتت یک شکل بکش",
+  "magic.fail": "شکل شناخته نشد؛ دوباره بکش",
+  "magic.lightning": "رعد",
+  "magic.circle": "شفا",
+  "magic.triangle": "دیوار",
+  "magic.v": "پرواز"
 }

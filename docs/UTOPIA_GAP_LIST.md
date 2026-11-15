@@ -11,11 +11,12 @@
 - Clothing warmth (fur coat)
 - Treasure map dig
 - World boss altars + boss creatures
-- Soft tutorial tips
+- Soft tutorial tips + first-30-minutes guide banner
+- Finger-drawn magic canvas (zigzag/circle/triangle/V recognised, tilt tolerant) — `gesture_recognizer.gd`, `magic_draw_ui.gd`
+- Original Mega-Drive style soundtrack: 10 area themes + flight theme (`tools/music`, `music_director.gd`)
 - 10 maps, portals, safe zones, Wi-Fi lobby, sleeping bag, etc.
 
 ## Still thinner than Utopia (future polish)
-- Gesture finger-drawing canvas (currently button shapes)
 - Superior farm / water pump tribe bonuses
 - Full boat physics / sail
 - Boss loot tables depth

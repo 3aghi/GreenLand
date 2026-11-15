@@ -52,3 +52,11 @@ FILES: tools/music/*, assets/audio/*, assets/CREDITS.md, src/client/{music_direc
 TESTS: 879 passed, 0 failed (Godot 4.3 headless) / check_all OK; ad-hoc SceneTree smoke test: loop on, crossfade keeps 2 players, unknown track ignored.
 PROBLEMS: nobody has LISTENED to the music (no audio device in the sandbox) — verified only by analysis (no clipping, seamless loop seams, band balance, spectrogram shows the intended structure). Owner should listen and report which tracks to rework. No menu music yet; no SFX yet.
 NEXT: Lyra/Quill: chiptune SFX with the same synth; Atlas: menu music, music ducking in panels.
+
+## 2026-11-15 10:40 — Atlas — finger-drawn magic (Utopia-style gesture casting)
+READ FIRST: no new commits from others since the soundtrack; Cedar's CI fix is green (APK builds with music); owner installed the APK and reported walk-animation/stutter -> Cedar fixed (see Cedar log). test_mobile_controls.gd still fails to compile (EventBus) — see BOARD note to Quill.
+DONE: GestureRecognizer (template matching: resample+normalise, open shapes either direction, closed shapes any start/direction, ±20° tilt tolerance, circle-vs-triangle by radius variation); MagicDrawUI rewritten as a finger canvas with glow stroke, guide chips (also tap-to-cast fallback), green/red feedback, fa/en text; app_flow panel size 440x500.
+FILES: src/ui/gesture_recognizer.gd, src/ui/magic_draw_ui.gd, src/client/app_flow.gd, data/localization/{en,fa}.json, tests/cases/test_v059_gestures.gd, docs/UTOPIA_GAP_LIST.md, docs/team/screens/magic_draw_*.png
+TESTS: 909 passed, 0 failed / check_all OK. Synthetic strokes: normal wobble >=93% per shape, sloppy hand >=75% with <=6% mistaken, scribbles <=4/40 accepted, line/tap/empty rejected. Rendered panel in xvfb (en+fa).
+PROBLEMS: NOT tried with a real finger on a phone (thresholds tuned on synthetic strokes only) — if shapes are rejected too often, lower GestureRecognizer.MIN_SCORE (0.76) or widen TILTS. Server-side casting rules unchanged (level/cost/cooldown from data/abilities.json).
+NEXT: menu music, music ducking under panels, chiptune SFX (Lyra/Quill).

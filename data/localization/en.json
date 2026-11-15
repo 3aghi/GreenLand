@@ -698,5 +698,12 @@
   "tutorial.hint.farmer": "Build a crop field and plant seeds.",
   "tutorial.hint.first_harvest": "Wait for the wheat to grow, then harvest it.",
   "tutorial.hint.tame_first": "Stun an animal with your club, then feed it to tame it.",
-  "tutorial.hint.night_survivor": "Stay near a fire at night and defeat 3 night monsters."
+  "tutorial.hint.night_survivor": "Stay near a fire at night and defeat 3 night monsters.",
+  "magic.title": "Draw Magic",
+  "magic.hint": "Draw a shape with your finger",
+  "magic.fail": "Not recognized — try again",
+  "magic.lightning": "Lightning",
+  "magic.circle": "Heal",
+  "magic.triangle": "Wall",
+  "magic.v": "Fly"
 }
