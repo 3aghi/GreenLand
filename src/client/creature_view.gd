@@ -35,6 +35,10 @@ var _has_target := false
 func setup(id: String, type_id: String) -> void:
 	creature_id = id
 	creature_type = type_id
+	if avatar != null: avatar.queue_free()
+	if _footstep_vfx != null: _footstep_vfx.queue_free()
+	if health_label != null: health_label.queue_free()
+	if tamed_label != null: tamed_label.queue_free()
 	avatar = PlaceholderFactory.make("creature", type_id)
 	add_child(avatar)
 	_footstep_vfx = FootstepVFXDriver.new()
@@ -52,6 +56,9 @@ func setup(id: String, type_id: String) -> void:
 	if not animation.footstep.is_connected(_on_footstep): animation.footstep.connect(_on_footstep)
 	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "creature")
 	_secondary_has_prev = false
+	_secondary_velocity = Vector3.ZERO
+	_has_target = false
+	_target = position
 	_motion_profile = CreatureMotionProfiles.get_profile(type_id, def)
 	_motion_mode = str(_motion_profile.get("travel_mode", "ground"))
 	animation.set_creature_profile(str(_motion_profile.get("archetype", "quadruped")))
