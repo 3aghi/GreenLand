@@ -19,6 +19,7 @@ var avatar: Node3D
 var animation := AnimationDriver.new()
 var secondary_motion := SecondaryMotionRig.new()
 var _motion_mode := "ground"
+var _motion_profile: Dictionary = {}
 var _secondary_prev_position := Vector3.ZERO
 var _secondary_velocity := Vector3.ZERO
 var _secondary_prev_yaw := 0.0
@@ -45,17 +46,12 @@ func setup(id: String, type_id: String) -> void:
 	if not animation.state_changed.is_connected(_on_animation_state_changed): animation.state_changed.connect(_on_animation_state_changed)
 	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "creature")
 	_secondary_has_prev = false
-	var is_flyer := bool(def.get("can_fly", false)) or "hawk" in type_id or "owl" in type_id or "swan" in type_id or "drake" in type_id or "wyrm" in type_id
-	_motion_mode = "swim" if bool(def.get("underwater", false)) else ("glide" if is_flyer else "ground")
-	var profile := "quadruped"
-	if bool(def.get("underwater", false)): profile = "aquatic"
-	elif "hawk" in type_id or "bird" in type_id: profile = "avian"
-	elif "drake" in type_id or "wyrm" in type_id or "dragon" in type_id: profile = "dragon"
-	elif "golem" in type_id: profile = "golem"
-	elif "skeleton" in type_id or "imp" in type_id: profile = "biped"
-	elif "slime" in type_id: profile = "slime"
-	animation.set_creature_profile(profile)
+	_motion_profile = CreatureMotionProfiles.get_profile(type_id, def)
+	_motion_mode = str(_motion_profile.get("travel_mode", "ground"))
+	animation.set_creature_profile(str(_motion_profile.get("archetype", "quadruped")))
+	animation.set_creature_tuning(_motion_profile)
 	animation.set_locomotion_mode(_motion_mode)
+	secondary_motion.set_strength(float(_motion_profile.get("secondary_strength", 1.0)))
 	health_label = Label3D.new()
 	health_label.position = Vector3(0, float(def.get("size", 1.0)) + 0.5, 0)
 	health_label.font_size = 18
