@@ -169,6 +169,24 @@ def main():
                 for lang in ("en", "fa"):
                     if key not in loc[lang]:
                         err(f"world_contracts.{contract_id}: localization key {key} missing in {lang}.json")
+        if int(contract.get("min_level", 1)) < 1:
+            err(f"world_contracts.{contract_id}: min_level must be at least 1")
+        site = contract.get("site", {})
+        if not isinstance(site, dict) or not isinstance(site.get("x"), (int, float)) or not isinstance(site.get("z"), (int, float)):
+            err(f"world_contracts.{contract_id}: site must have numeric x and z")
+        else:
+            if float(site.get("radius", 0)) <= 0:
+                err(f"world_contracts.{contract_id}: site radius must be positive")
+            site_key = site.get("name_key")
+            if not site_key:
+                err(f"world_contracts.{contract_id}: site is missing name_key")
+            else:
+                for lang in ("en", "fa"):
+                    if site_key not in loc[lang]:
+                        err(f"world_contracts.{contract_id}: site localization key {site_key} missing in {lang}.json")
+        for objective in contract.get("objectives", []):
+            if int(objective.get("count", 1)) < 1:
+                err(f"world_contracts.{contract_id}: objective count must be positive")
 
     for qid, q in t["quests"].items():
         for o in q.get("objectives", []):
