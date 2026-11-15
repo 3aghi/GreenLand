@@ -125,7 +125,7 @@ func _update_locomotion(delta: float) -> void:
 
 func _on_animation_phase(action: String, phase: String, progress: float) -> void:
 	animation_phase.emit(action, phase, progress)
-	if action in ["attack", "chop", "mine", "cast", "throw"]:
+	if AnimationActionProfiles.trail_enabled(action):
 		if phase in ["action", "impact"]:
 			_weapon_trail.start(action, animation.combat_style())
 		elif phase in ["finish", "recover"]:
@@ -154,7 +154,7 @@ func current_animation_progress() -> float:
 
 func set_action(action: String) -> void:
 	# Preserve old action names while exposing the larger reusable pose library.
-	var a := action.to_lower()
+	var a := AnimationActionProfiles.resolve(action)
 	match a:
 		"swing", "strike", "melee": a = "attack"
 		"consume", "consume_food": a = "eat"
