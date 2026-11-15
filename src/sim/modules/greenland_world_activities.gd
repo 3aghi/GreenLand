@@ -348,6 +348,7 @@ func _contract_accept(sim: Simulation, pid: String, cmd: Dictionary) -> Dictiona
 	}
 	active[contract_id] = state
 	player["gl_contracts_active"] = active
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"gl_contracts_active": active.duplicate(true)}, "to": pid})
 	sim.emit_event({"type": "gl_contract_accepted", "player": pid, "contract_id": contract_id, "state": state.duplicate(true), "to": pid})
 	return Simulation.ok()
 
@@ -378,6 +379,7 @@ func _contract_claim(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionar
 	active.erase(contract_id)
 	player["gl_contracts_active"] = active
 	if not gained.is_empty(): _emit_inv(sim, pid, player, gained)
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"gl_contracts_active": active.duplicate(true), "gl_contract_history": history.duplicate(true)}, "to": pid})
 	sim.emit_event({"type": "gl_contract_claimed", "player": pid, "contract_id": contract_id, "rewards": rewards.duplicate(true), "to": pid})
 	return Simulation.ok()
 
@@ -388,6 +390,7 @@ func _contract_abandon(sim: Simulation, pid: String, cmd: Dictionary) -> Diction
 	if not active.has(contract_id): return Simulation.fail("contract_not_active")
 	active.erase(contract_id)
 	player["gl_contracts_active"] = active
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"gl_contracts_active": active.duplicate(true)}, "to": pid})
 	sim.emit_event({"type": "gl_contract_abandoned", "player": pid, "contract_id": contract_id, "to": pid})
 	return Simulation.ok()
 
@@ -429,4 +432,5 @@ func _tick_contracts(sim: Simulation) -> void:
 			active[contract_id] = state
 		if changed:
 			player["gl_contracts_active"] = active
+			sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": str(pid), "fields": {"gl_contracts_active": active.duplicate(true)}, "to": str(pid)})
 			sim.emit_event({"type": "gl_contract_progress", "player": str(pid), "active": active.duplicate(true), "to": str(pid)})
