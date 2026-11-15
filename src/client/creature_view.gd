@@ -8,6 +8,7 @@ extends Node3D
 signal animation_phase(action: String, phase: String, progress: float)
 signal animation_finished(action: String)
 signal animation_state_changed(previous: String, current: String)
+signal footstep(side: String, intensity: float)
 
 const SMOOTH := 10.0
 const ARRIVAL_DISTANCE := 0.06
@@ -24,6 +25,7 @@ var _secondary_prev_position := Vector3.ZERO
 var _secondary_velocity := Vector3.ZERO
 var _secondary_prev_yaw := 0.0
 var _secondary_has_prev := false
+var _footstep_vfx: FootstepVFXDriver
 var health_label: Label3D
 var tamed_label: Label3D
 var _target := Vector3.ZERO
@@ -35,6 +37,9 @@ func setup(id: String, type_id: String) -> void:
 	creature_type = type_id
 	avatar = PlaceholderFactory.make("creature", type_id)
 	add_child(avatar)
+	_footstep_vfx = FootstepVFXDriver.new()
+	_footstep_vfx.name = "CreatureFootstepVFX"
+	add_child(_footstep_vfx)
 	var def: Dictionary = {}
 	var game_data: Variant = _get_game_data()
 	if game_data != null:
@@ -44,6 +49,7 @@ func setup(id: String, type_id: String) -> void:
 	if not animation.action_phase.is_connected(_on_animation_phase): animation.action_phase.connect(_on_animation_phase)
 	if not animation.action_finished.is_connected(_on_animation_finished): animation.action_finished.connect(_on_animation_finished)
 	if not animation.state_changed.is_connected(_on_animation_state_changed): animation.state_changed.connect(_on_animation_state_changed)
+	if not animation.footstep.is_connected(_on_footstep): animation.footstep.connect(_on_footstep)
 	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "creature")
 	_secondary_has_prev = false
 	_motion_profile = CreatureMotionProfiles.get_profile(type_id, def)
@@ -91,6 +97,16 @@ func set_target(pos: Vector3) -> void:
 		animation.set_state("idle", 0.0)
 
 ## Explicit visual traversal override for special creature states (swim, glide, climb, ride).
+func _on_footstep(side: String, intensity: float) -> void:
+	footstep.emit(side, intensity)
+	if _footstep_vfx != null: _footstep_vfx.trigger_step(side, intensity)
+
+func set_surface_type(surface: String) -> void:
+	if _footstep_vfx != null: _footstep_vfx.set_surface_type(surface)
+
+func set_visual_quality(level: String) -> void:
+	if _footstep_vfx != null: _footstep_vfx.set_quality(level)
+
 func _on_animation_phase(action: String, phase: String, progress: float) -> void:
 	animation_phase.emit(action, phase, progress)
 
