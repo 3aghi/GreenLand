@@ -61,6 +61,12 @@ func bind(p_client: GameClient) -> void:
 	client = p_client
 	client.event_received.connect(_on_event)
 
+## Reduces pooled particle work on lower-end devices without changing effect timing or gameplay.
+func set_quality(level: String) -> void:
+	var amount := int(GraphicsQuality.profile_for(level)["vfx_particle_amount"])
+	for particle in _particles:
+		(particle as CPUParticles3D).amount = amount
+
 func _on_event(ev: Dictionary) -> void:
 	if client == null:
 		return
