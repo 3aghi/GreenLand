@@ -43,7 +43,7 @@ func setup(p_target: Node3D, p_content_id: String, p_mode: String = "prop", p_qu
 
 func set_quality(value: String) -> void:
 	quality = value if value in ["low", "medium", "high"] else "medium"
-	var limit := 12 if quality == "low" else (48 if quality == "medium" else MAX_ANIMATED_PARTS)
+	var limit := StructureMotionProfiles.quality_budget(content_id, quality) if mode == "prop" else (12 if quality == "low" else (24 if quality == "medium" else MAX_FOLIAGE_PARTS))
 	for i in _parts.size():
 		var entry := _parts[i]
 		var node := entry["node"] as Node3D
@@ -70,8 +70,8 @@ func _collect_named_parts() -> void:
 			"rotation": node.rotation,
 			"scale": node.scale,
 			"phase": float(hash(node.get_path()) % 1000) * 0.00628,
-			"speed": _speed_for(kind),
-			"amplitude": _amplitude_for(kind),
+			"speed": float(_profile.get("speed", _speed_for(kind))),
+			"amplitude": float(_profile.get("amplitude", _amplitude_for(kind))),
 			"active": true,
 		})
 		if node is OmniLight3D or node is SpotLight3D:
@@ -505,6 +505,65 @@ func _process(delta: float) -> void:
 		if not is_instance_valid(light): continue
 		var phase := _clock * 7.0 + float(entry["phase"])
 		light.light_energy = float(entry["energy"]) * (0.88 + absf(sin(phase)) * 0.22)
+	_animate_interaction(delta)
+
+func _animate_interaction(delta: float) -> void:
+	if _interaction_time < 0.0: return
+	_interaction_time += delta
+	var duration := 0.72
+	var progress := clampf(_interaction_time / duration, 0.0, 1.0)
+	var effect := str(_profile.get("effect", ""))
+	if effect == "chest":
+		var lid_info: Dictionary = _interaction_nodes.get("lid", {})
+		var lid := lid_info.get("node") as Node3D
+		if is_instance_valid(lid):
+			var open := bool(_interaction_nodes.get("chest_open", false))
+			var amount := smoothstep(0.0, 0.38, progress) * (1.0 if open else 1.0 - progress)
+			lid.rotation = lid_info["rotation"] + Vector3(-1.15 * amount, 0, 0)
+	elif effect in ["workbench", "forge"]:
+		var hammer_info: Dictionary = _interaction_nodes.get("hammer", {})
+		var hammer := hammer_info.get("node") as Node3D
+		if is_instance_valid(hammer):
+			hammer.rotation = hammer_info["rotation"] + Vector3(0, 0, sin(progress * PI) * 1.65)
+		for key in _interaction_nodes:
+			if not str(key).begins_with("spark_"): continue
+			var spark_info: Dictionary = _interaction_nodes[key]
+			var spark := spark_info.get("node") as Node3D
+			if is_instance_valid(spark):
+				var active := progress > 0.32 and progress < 0.68
+				spark.visible = active
+				spark.position = spark_info["position"] + Vector3(0, (progress - 0.32) * 0.6, 0)
+	elif effect == "well":
+		var bucket_info: Dictionary = _interaction_nodes.get("bucket", {})
+		var bucket := bucket_info.get("node") as Node3D
+		if is_instance_valid(bucket):
+			bucket.position = bucket_info["position"] + Vector3(0, sin(progress * PI) * 0.28, 0)
+	elif effect in ["portal", "beacon", "altar", "alchemy"]:
+		for entry in _parts:
+			if str(entry.get("kind", "")) != "glow": continue
+			var node := entry["node"] as Node3D
+			if is_instance_valid(node):
+				var pulse := 1.0 + sin(progress * PI) * 0.24
+				node.scale = (entry["scale"] as Vector3) * pulse
+	elif effect == "foliage" or _interaction_kind in ["hit", "deplete", "respawn"]:
+		for entry in _parts:
+			if str(entry.get("kind", "")) != "foliage": continue
+			var node := entry["node"] as Node3D
+			if is_instance_valid(node):
+				var rest: Vector3 = entry["rotation"]
+				var shake := sin(progress * PI * 5.0) * (1.0 - progress) * 0.3
+				node.rotation = rest + Vector3(shake, 0, -shake * 0.7)
+	if progress >= 1.0:
+		for key in _interaction_nodes:
+			var info: Variant = _interaction_nodes[key]
+			if info is Dictionary and info.has("node"):
+				var node := info["node"] as Node3D
+				if is_instance_valid(node) and str(key).begins_with("spark_"):
+					node.visible = false
+		_interaction_time = -1.0
+
+func interaction_status() -> Dictionary:
+	return {"active": _interaction_time >= 0.0, "action": _interaction_kind, "time": _interaction_time, "effect": str(_profile.get("effect", ""))}
 
 func motion_status() -> Dictionary:
 	var active := 0
