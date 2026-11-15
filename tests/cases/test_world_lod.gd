@@ -1,3 +1,5 @@
+# STATUS: DONE
+# PHASE: 7
 extends RefCounted
 ## Distance LOD must switch the existing view between 3D and 2D without losing the near model.
 
@@ -7,9 +9,16 @@ func run(t: TestCtx) -> void:
 	root.add_child(near_mesh)
 	var sprite := WorldLod.attach(root, "node", "oak_tree", 4.0)
 	t.check(sprite != null, "world LOD creates a distant sprite")
+	if sprite == null:
+		root.free()
+		return
 	t.check(sprite.texture != null, "world LOD resolves its original silhouette texture")
 	var near_root := root.get_node_or_null("Near3D") as Node3D
-	t.check(near_root != null and near_root.get_child_count() == 1, "existing 3D child is preserved under the near container")
+	t.check(near_root != null, "existing 3D container is preserved")
+	if near_root == null:
+		root.free()
+		return
+	t.check(near_root.get_child_count() == 1, "existing 3D child is preserved under the near container")
 	WorldLod.update(root, 80.0, "medium")
 	t.check(not near_root.visible and sprite.visible, "medium distance switches to the 2D impostor")
 	WorldLod.update(root, 20.0, "medium")

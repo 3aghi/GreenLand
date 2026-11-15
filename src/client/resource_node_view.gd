@@ -15,7 +15,7 @@ func add_node(node_id: String, node_type: String, world_pos: Vector3, yaw: float
 	var visual := AssetCatalog.make_visual("node", node_type)
 	visual.position = Vector3.ZERO
 	visual.rotation.y = yaw
-	add_child(visual)
+	WorldLod.add_near_child(self, visual)
 	_nodes[node_id] = {"type": node_type, "position": world_pos, "yaw": yaw, "active": true}
 	_visuals[node_id] = visual
 	var height := 4.8 if ("tree" in node_type or "pine" in node_type) else 1.8
