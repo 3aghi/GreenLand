@@ -73,6 +73,10 @@ func _cmd_travel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var visited: Dictionary = player.get("visited_maps", {})
 	visited[str(dest)] = true
 	player["visited_maps"] = visited
+	var visits: Dictionary = player.get("map_visits", {})
+	var previous_visits := int(visits.get(str(dest), 1 if visited.has(str(dest)) and not visits.has(str(dest)) else 0))
+	visits[str(dest)] = previous_visits + 1
+	player["map_visits"] = visits
 	# Land near that map's portal on the hub ring
 	var ang := float(dest) / float(MAP_COUNT) * TAU
 	var x := cos(ang) * 22.0 + 2.0
@@ -82,7 +86,7 @@ func _cmd_travel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	sim.world.flags["gen_map_id"] = dest
 	WorldGenerator.ensure_around(sim, player["pos"], 2)
 	sim.world.flags["gen_map_id"] = dest
-	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"map_id": dest}, "to": pid})
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"map_id": dest, "visited_maps": visited.duplicate(true), "map_visits": visits.duplicate(true)}, "to": pid})
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
 	if cost > 0:
 		sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
