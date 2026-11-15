@@ -300,7 +300,7 @@ func trigger_interaction(action: String = "interact") -> void:
 		var door := door_info.get("node") as Node3D
 		if is_instance_valid(door):
 			var open := bool(_interaction_nodes.get("door_open", false))
-			var amount := smoothstep(0.0, 0.35, progress) * (1.0 if open else 1.0 - progress)
+			var amount := smoothstep(0.0, 0.35, progress) if open else 1.0 - smoothstep(0.0, 0.35, progress)
 			door.rotation = door_info["rotation"] + Vector3(0, -1.18 * amount, 0)
 	elif effect == "chest":
 		if action == "open": _interaction_nodes["chest_open"] = true
@@ -558,7 +558,7 @@ func _animate_interaction(delta: float) -> void:
 		var lid := lid_info.get("node") as Node3D
 		if is_instance_valid(lid):
 			var open := bool(_interaction_nodes.get("chest_open", false))
-			var amount := smoothstep(0.0, 0.38, progress) * (1.0 if open else 1.0 - progress)
+			var amount := smoothstep(0.0, 0.38, progress) if open else 1.0 - smoothstep(0.0, 0.38, progress)
 			lid.rotation = lid_info["rotation"] + Vector3(-1.15 * amount, 0, 0)
 	elif effect in ["workbench", "forge"]:
 		var hammer_info: Dictionary = _interaction_nodes.get("hammer", {})
