@@ -1,0 +1,52 @@
+## Central mobile-friendly visual quality profiles.
+## This only changes presentation cost; it never changes simulation or saved world state.
+class_name GraphicsQuality
+extends RefCounted
+
+const LEVELS := ["low", "medium", "high"]
+
+static func normalise(level: String) -> String:
+	var value := level.strip_edges().to_lower()
+	return value if LEVELS.has(value) else "medium"
+
+static func profile_for(level: String) -> Dictionary:
+	match normalise(level):
+		"low":
+			return {
+				"view_radius": 2,
+				"sun_shadows": false,
+				"shadow_distance": 24.0,
+				"shadow_blur": 0.0,
+				"fog_density": 0.004,
+				"stars": false,
+				"rain_amount": 160,
+				"vfx_particle_amount": 6,
+				"grass_per_chunk": 120,
+				"flowers_per_chunk": 4,
+			}
+		"high":
+			return {
+				"view_radius": 4,
+				"sun_shadows": true,
+				"shadow_distance": 60.0,
+				"shadow_blur": 1.5,
+				"fog_density": 0.006,
+				"stars": true,
+				"rain_amount": 500,
+				"vfx_particle_amount": 16,
+				"grass_per_chunk": 360,
+				"flowers_per_chunk": 14,
+			}
+		_:
+			return {
+				"view_radius": 3,
+				"sun_shadows": true,
+				"shadow_distance": 42.0,
+				"shadow_blur": 1.0,
+				"fog_density": 0.005,
+				"stars": true,
+				"rain_amount": 320,
+				"vfx_particle_amount": 10,
+				"grass_per_chunk": 240,
+				"flowers_per_chunk": 8,
+			}
