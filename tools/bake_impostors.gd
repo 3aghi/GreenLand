@@ -108,7 +108,7 @@ func _bake_all() -> void:
 			var center := bounds.position + bounds.size * 0.5
 			# Shared with runtime WorldLod so one pixel scale matches the 3D bounds at every angle.
 			_camera.size = maxf(WorldLod.model_atlas_span(bounds, FRAME_SIZE), 0.8)
-			var distance := maxf(span * 3.0, 3.0)
+			var distance := maxf(_camera.size * 3.0, 3.0)
 			_camera.position = center + Vector3(0, 0, -distance)
 			_camera.far = distance * 4.0
 			_camera.look_at(center, Vector3.UP)
