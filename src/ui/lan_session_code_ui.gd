@@ -15,7 +15,7 @@ func _ready() -> void:
 	offset_left = -190.0
 	offset_right = 190.0
 	offset_top = 10.0
-	offset_bottom = 88.0
+	offset_bottom = 104.0
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.025, 0.08, 0.12, 0.9)
 	style.border_color = Color(0.25, 0.78, 0.72, 0.95)
@@ -26,9 +26,12 @@ func _ready() -> void:
 	style.content_margin_top = 7
 	style.content_margin_bottom = 7
 	add_theme_stylebox_override("panel", style)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 2)
+	add_child(column)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	add_child(row)
+	column.add_child(row)
 	var title := Label.new()
 	title.text = "MAP CODE"
 	title.add_theme_color_override("font_color", Color("#9fffe2"))
@@ -41,6 +44,11 @@ func _ready() -> void:
 	copy.text = "COPY"
 	copy.pressed.connect(_copy_code)
 	row.add_child(copy)
+	var hint := Label.new()
+	hint.text = "Friends must join the same Wi-Fi / hotspot"
+	hint.add_theme_font_size_override("font_size", 11)
+	hint.add_theme_color_override("font_color", Color("#b9d8d5"))
+	column.add_child(hint)
 
 func configure(code: String) -> void:
 	_code = code.strip_edges()
