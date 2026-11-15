@@ -108,7 +108,7 @@ func current_animation_progress() -> float:
 	return animation.action_progress()
 
 func set_motion_mode(mode: String) -> void:
-	_motion_mode = mode if mode in ["ground", "swim", "glide", "climb", "ride"] else "ground"
+	_motion_mode = mode if mode in ["ground", "swim", "glide", "climb", "ride", "crawl", "hover"] else "ground"
 	animation.set_locomotion_mode(_motion_mode)
 
 func set_action(action: String) -> void:
