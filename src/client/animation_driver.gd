@@ -42,6 +42,8 @@ var _travel_speed := 0.0
 # Cross-fade: pose of the previous frame, blended into the new state's pose for BLEND_TIME.
 var _from_pose: Dictionary = {}
 var _last_pose: Dictionary = {}
+var _from_position: Dictionary = {}
+var _last_position: Dictionary = {}
 var _blend := 1.0
 
 func bind(p_parts: Dictionary) -> void:
@@ -81,6 +83,7 @@ static func swing_for_stride(stride: float) -> float:
 
 func _begin_blend() -> void:
 	_from_pose = _last_pose.duplicate()
+	_from_position = _last_position.duplicate()
 	_blend = 0.0
 
 func is_busy() -> bool:
@@ -131,9 +134,13 @@ func _apply_blend(dt: float) -> void:
 			var n := parts[k] as Node3D
 			if n == null or not _from_pose.has(k): continue
 			n.rotation = (_from_pose[k] as Vector3).lerp(n.rotation, w)
+			if _from_position.has(k):
+				n.position = (_from_position[k] as Vector3).lerp(n.position, w)
 	for k in _rest:
 		var n2 := parts[k] as Node3D
-		if n2 != null: _last_pose[k] = n2.rotation
+		if n2 != null:
+			_last_pose[k] = n2.rotation
+			_last_position[k] = n2.position
 
 func _reset_pose() -> void:
 	for k in _rest:
