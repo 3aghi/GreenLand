@@ -124,6 +124,65 @@ static func _is_secondary_name(value: String) -> bool:
 		if token in value: return true
 	return false
 
+## Estimate whether the current avatar fits a target mobile graphics tier.
+static func performance_budget(report: Dictionary, quality: String = "medium") -> Dictionary:
+	var tier := quality if quality in ["low", "medium", "high"] else "medium"
+	var budgets := {
+		"low": {"meshes": 24, "triangles": 12000, "materials": 12, "bones": 48},
+		"medium": {"meshes": 48, "triangles": 30000, "materials": 24, "bones": 80},
+		"high": {"meshes": 80, "triangles": 65000, "materials": 40, "bones": 128},
+	}
+	var budget: Dictionary = budgets[tier]
+	var over: Array[String] = []
+	if int(report.get("mesh_count", 0)) > int(budget["meshes"]): over.append("mesh_count")
+	if int(report.get("triangle_estimate", 0)) > int(budget["triangles"]): over.append("triangle_estimate")
+	if int(report.get("material_count", 0)) > int(budget["materials"]): over.append("material_count")
+	if int(report.get("bone_count", 0)) > int(budget["bones"]): over.append("bone_count")
+	return {"tier": tier, "budget": budget, "over_budget": over, "fits": over.is_empty()}
+
+## Check imported animation coverage without requiring every model to contain every clip.
+static func animation_coverage(report: Dictionary, required: Array[String]) -> Dictionary:
+	var clips: Array = report.get("animation_clips", [])
+	var found: Array[String] = []
+	var missing: Array[String] = []
+	for action in required:
+		var resolved := AnimationActionProfiles.resolve(action)
+		var matched := false
+		for clip in clips:
+			var key := str(clip).to_lower()
+			if key == resolved or key.ends_with("/" + resolved) or key.contains(resolved):
+				matched = true
+				break
+		if matched: found.append(action)
+		else: missing.append(action)
+	return {"found": found, "missing": missing, "coverage": float(found.size()) / float(maxi(1, required.size()))}
+
+static func recommended_lod(report: Dictionary) -> String:
+	var triangles := int(report.get("triangle_estimate", 0))
+	var meshes := int(report.get("mesh_count", 0))
+	if triangles > 60000 or meshes > 90: return "LOD2"
+	if triangles > 30000 or meshes > 55: return "LOD1"
+	return "LOD0"
+
+static func quality_recommendations(report: Dictionary, quality: String) -> Array[String]:
+	var result: Array[String] = []
+	var budget := performance_budget(report, quality)
+	for field in budget["over_budget"]:
+		match field:
+			"mesh_count": result.append("Combine static meshes or instance repeated accessories")
+			"triangle_estimate": result.append("Create a lower polygon LOD for mobile")
+			"material_count": result.append("Reuse shared materials and atlas small details")
+			"bone_count": result.append("Reduce secondary bones or use procedural spring motion")
+	if int(report.get("secondary_candidates", 0)) > 24:
+		result.append("Limit secondary motion to the most visible hair, cape, tail and wing nodes")
+	return result
+
+static func required_player_actions() -> Array[String]:
+	return ["idle", "walk", "run", "jump", "land", "attack", "block", "dodge", "roll", "swim", "glide", "climb", "mount", "dismount", "wave", "dance"]
+
+static func required_creature_actions() -> Array[String]:
+	return ["idle", "walk", "run", "attack", "hurt", "death", "swim", "glide", "tame", "mount"]
+
 static func audit_player(root: Node3D) -> Dictionary:
 	return audit(root, "player")
 
