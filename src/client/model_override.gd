@@ -62,8 +62,44 @@ static func wrap(kind: String, id: String, procedural: Node3D) -> Node3D:
 	return root
 
 ## Clip name aliases per driver state: asset packs name their clips differently (Gallop, Punch, HitReact...).
-const STATE_ALIASES := {"attack": ["attack", "punch", "bite", "headbutt"], "run": ["run", "gallop", "walk"],
-	"hurt": ["hurt", "hitreact", "hitrecieve"], "death": ["death"]}
+const STATE_ALIASES := {
+	"attack": ["attack", "punch", "bite", "headbutt", "slash", "claw"],
+	"run": ["run", "gallop", "sprint", "walk"],
+	"hurt": ["hurt", "hitreact", "hitrecieve", "stagger"],
+	"death": ["death", "die", "fall"],
+	"jump": ["jump", "leap"],
+	"dodge": ["dodge", "evade", "roll"],
+	"roll": ["roll", "dodge"],
+	"block": ["block", "guard", "defend"],
+	"guard": ["guard", "block", "idle"],
+	"parry": ["parry", "counter"],
+	"bow_draw": ["bow_draw", "draw", "aim", "shoot"],
+	"aim": ["aim", "bow_draw", "draw"],
+	"eat": ["eat", "eating", "consume"],
+	"drink": ["drink", "drinking", "potion"],
+	"fish": ["fish", "fishing", "cast"],
+	"cheer": ["cheer", "victory", "celebrate"],
+	"dance": ["dance", "emote"],
+	"sit": ["sit", "sitting"],
+	"sit_idle": ["sit", "sitting"],
+	"sleep": ["sleep", "sleeping", "rest"],
+	"sleep_idle": ["sleep", "sleeping", "rest"],
+	"climb": ["climb", "climbing"],
+	"swim": ["swim", "swimming", "paddle"],
+	"glide": ["glide", "fly", "flying", "soar"],
+	"fly": ["fly", "flying", "glide", "soar"],
+	"ride": ["ride", "mounted", "riding"],
+	"mounted": ["mounted", "ride", "riding"],
+	"land": ["land", "landing"],
+	"interact": ["interact", "gather", "use"],
+	"craft": ["craft", "work", "hammer"],
+	"pet": ["pet", "feed", "tame"],
+	"salute": ["salute", "wave"],
+	"stagger": ["stagger", "hurt", "hitreact"],
+	"throw": ["throw", "cast"],
+	"mount": ["mount", "ride"],
+	"dismount": ["dismount", "jump_off"],
+}
 
 ## Pure lookup (no playback): the clip for a driver state, "" if none. Exact clip names win over partial matches, so
 ## "idle" picks `Idle` and not `Idle_HitReact_Left`.
