@@ -160,6 +160,7 @@ func _build_special_prop() -> void:
 		"dungeon": _add_dungeon()
 		"dock": _add_dock()
 		"basket": _add_basket()
+		"door": _add_door()
 
 func _has_kind(kind: String) -> bool:
 	for entry in _parts:
@@ -293,10 +294,35 @@ func _track_interaction(key: String, node: Node3D) -> void:
 func trigger_interaction(action: String = "interact") -> void:
 	_interaction_kind = action
 	_interaction_time = 0.0
-	if str(_profile.get("effect", "")) == "chest":
+	var effect := str(_profile.get("effect", ""))
+	if effect == "door":
+		var door_info: Dictionary = _interaction_nodes.get("door", {})
+		var door := door_info.get("node") as Node3D
+		if is_instance_valid(door):
+			var open := bool(_interaction_nodes.get("door_open", false))
+			var amount := smoothstep(0.0, 0.35, progress) * (1.0 if open else 1.0 - progress)
+			door.rotation = door_info["rotation"] + Vector3(0, -1.18 * amount, 0)
+	elif effect == "chest":
 		if action == "open": _interaction_nodes["chest_open"] = true
 		elif action == "close": _interaction_nodes["chest_open"] = false
 		else: _interaction_nodes["chest_open"] = not bool(_interaction_nodes.get("chest_open", false))
+	elif effect == "door":
+		if action == "open": _interaction_nodes["door_open"] = true
+		elif action == "close": _interaction_nodes["door_open"] = false
+		else: _interaction_nodes["door_open"] = not bool(_interaction_nodes.get("door_open", false))
+
+func _add_door() -> void:
+	var pivot := Node3D.new()
+	pivot.name = "Quill_DoorHinge"
+	pivot.position = Vector3(-0.42, 0.95, -0.12)
+	target.add_child(pivot)
+	_mesh(pivot, _box(Vector3(0.84, 1.82, 0.12)), Color("#8C603E"), Vector3(0.42, 0, 0))
+	_mesh(pivot, _box(Vector3(0.66, 0.035, 0.025)), Color("#C99A5C"), Vector3(0.42, 0.48, -0.075))
+	_mesh(pivot, _box(Vector3(0.66, 0.035, 0.025)), Color("#C99A5C"), Vector3(0.42, -0.48, -0.075))
+	_mesh(pivot, _sphere(0.045), Color("#E4C67D"), Vector3(0.72, -0.02, -0.1))
+	_track_interaction("door", pivot)
+	_interaction_nodes["door_open"] = false
+	_procedural.append(pivot)
 
 func _add_well() -> void:
 	_mesh(target, _box(Vector3(0.92, 0.16, 0.92)), Color("#8C795F"), Vector3(0, 0.08, 0))
