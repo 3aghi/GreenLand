@@ -18,6 +18,7 @@ var gender_select: OptionButton
 var outfit_select: OptionButton
 var preview_viewport: SubViewport
 var preview_character: Node3D
+var lobby_ambience: LobbyAmbience
 const OUTFITS := ["starter", "royalty", "celestial_guard", "elite_ops", "cyber_chrome", "desert_explorer", "urban_tech", "nightlife", "wilderness_hunter", "sports_tech"]
 const OUTFIT_LABELS := ["Survivor", "Royalty", "Celestial Guard", "Elite Ops", "Cyber Chrome", "Desert Explorer", "Urban Tech", "Nightlife", "Wilderness Hunter", "Sports Tech"]
 
@@ -74,6 +75,9 @@ func _build_character_preview() -> void:
 	preview_viewport.transparent_bg = true
 	preview_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	container.add_child(preview_viewport)
+	lobby_ambience = LobbyAmbience.new()
+	lobby_ambience.name = "LobbyAmbience"
+	preview_viewport.add_child(lobby_ambience)
 	var world := World3D.new()
 	preview_viewport.world_3d = world
 	var environment := Environment.new()
