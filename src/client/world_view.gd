@@ -122,7 +122,9 @@ func _on_event(ev: Dictionary) -> void:
 				hurt.show_damage(float(ev.get("damage", 0)), bool(ev.get("crit", false)))
 		Ids.EVT_CREATURE_DIED:
 			var defeated := _creatures.get(str(ev.creature)) as CreatureView
-			if is_instance_valid(defeated): defeated.visible = false
+			if is_instance_valid(defeated):
+				if defeated.has_method("play_death"): defeated.play_death()
+				else: defeated.visible = false
 		Ids.EVT_CREATURE_STATE:
 			var state_view := _creatures.get(str(ev.creature)) as CreatureView
 			if is_instance_valid(state_view): state_view.set_tame_state(bool(ev.stunned), float(ev.tame_progress))
