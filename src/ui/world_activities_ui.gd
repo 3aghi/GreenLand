@@ -126,11 +126,17 @@ func _render_contract_board() -> void:
 		var action := Button.new()
 		action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var contract_id := str(offer.get("id", ""))
+		var player_data: Dictionary = client.mirror.players.get(client.player_id, {})
+		var required_level := int(offer.get("min_level", 1))
+		var player_level := int(player_data.get("level", 1))
 		if bool(offer.get("active", false)):
 			action.text = Localization.tr_key("ui.contract_active")
 			action.disabled = true
 		elif bool(offer.get("claimed_this_cycle", false)):
 			action.text = Localization.tr_key("ui.contract_claimed")
+			action.disabled = true
+		elif player_level < required_level:
+			action.text = Localization.tr_key("ui.contract_level_required", [str(required_level)])
 			action.disabled = true
 		else:
 			action.text = Localization.tr_key("ui.accept_contract")
