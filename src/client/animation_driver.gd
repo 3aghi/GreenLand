@@ -406,11 +406,7 @@ func _update_action_phase() -> void:
 		_phase_name = ""
 		return
 	var p := action_progress()
-	var phase := "start"
-	if p >= 0.82: phase = "recover"
-	elif p >= 0.58: phase = "finish"
-	elif p >= 0.34: phase = "impact"
-	elif p >= 0.18: phase = "action"
+	var phase := AnimationActionProfiles.phase_for(state, p)
 	var phase_index := ["start", "action", "impact", "finish", "recover"].find(phase)
 	if phase_index != _last_phase_index:
 		_last_phase_index = phase_index
