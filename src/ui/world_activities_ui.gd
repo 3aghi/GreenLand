@@ -101,6 +101,73 @@ func _refresh() -> void:
 	var marker: Vector3 = p.get("treasure_marker", Vector3.ZERO)
 	var marker_text := Localization.tr_key("ui.no_treasure_marker") if marker == Vector3.ZERO else "X %.0f · Z %.0f" % [marker.x, marker.z]
 	_status.text = "%s: %d | %s: %d | %s: %d | %s" % [Localization.tr_key("item.weathered_map"), int(inv.get("weathered_map", 0)), Localization.tr_key("ui.ornamental_fish"), int(inv.get("glassfin", 0)) + int(inv.get("moon_koi", 0)) + int(inv.get("coral_betta", 0)), Localization.tr_key("ui.companions"), _pet_ids.size(), marker_text]
+	_contract_active = p.get("gl_contracts_active", {})
+	_render_contract_board()
+
+func _load_contract_board() -> void:
+	_contract_status.text = Localization.tr_key("ui.contract_board_near_portal")
+	_send({"type": "gl_contract_board"})
+
+func _render_contract_board() -> void:
+	if _contract_list == null: return
+	for child in _contract_list.get_children(): child.queue_free()
+	for offer in _contract_offers:
+		var row := VBoxContainer.new()
+		_contract_list.add_child(row)
+		var name := Localization.tr_key(str(offer.get("name_key", "")))
+		var desc := Localization.tr_key(str(offer.get("desc_key", "")))
+		var site: Dictionary = offer.get("site", {})
+		var site_name := Localization.tr_key(str(site.get("name_key", "")))
+		var site_text := "%s (X %.0f, Z %.0f)" % [site_name, float(site.get("x", 0.0)), float(site.get("z", 0.0))]
+		var label := Label.new()
+		label.text = "%s  ·  %s  ·  %s" % [name, desc, site_text]
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.add_child(label)
+		var action := Button.new()
+		action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var contract_id := str(offer.get("id", ""))
+		if bool(offer.get("active", false)):
+			action.text = Localization.tr_key("ui.contract_active")
+			action.disabled = true
+		elif bool(offer.get("claimed_this_cycle", false)):
+			action.text = Localization.tr_key("ui.contract_claimed")
+			action.disabled = true
+		else:
+			action.text = Localization.tr_key("ui.accept_contract")
+			action.pressed.connect(_accept_contract.bind(contract_id))
+		row.add_child(action)
+	for contract_id in _contract_active:
+		var state: Dictionary = _contract_active[contract_id]
+		var progress: Array = state.get("progress", [])
+		var done := 0
+		var total := 0
+		for objective in progress:
+			done += mini(int(objective.get("progress", 0)), int(objective.get("required", 1)))
+			total += int(objective.get("required", 1))
+		var site: Dictionary = state.get("site", {})
+		var site_name := Localization.tr_key(str(site.get("name_key", "")))
+		var row := HBoxContainer.new()
+		_contract_list.add_child(row)
+		var label := Label.new()
+		label.text = "%s  %d/%d  ·  %s (X %.0f, Z %.0f)" % [Localization.tr_key(_contract_name_key(str(contract_id))), done, total, site_name, float(site.get("x", 0.0)), float(site.get("z", 0.0))]
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.add_child(label)
+		var claim := Button.new()
+		claim.text = Localization.tr_key("ui.claim_contract")
+		claim.disabled = not bool(state.get("complete", false))
+		claim.pressed.connect(_claim_contract.bind(str(contract_id)))
+		row.add_child(claim)
+
+func _contract_name_key(contract_id: String) -> String:
+	var catalog: Dictionary = Game.data.table("world_contracts").get("contracts", {})
+	return str(catalog.get(contract_id, {}).get("name_key", contract_id))
+
+func _accept_contract(contract_id: String) -> void:
+	_send({"type": "gl_contract_accept", "contract_id": contract_id})
+
+func _claim_contract(contract_id: String) -> void:
+	_send({"type": "gl_contract_claim", "contract_id": contract_id})
 
 func _decode_treasure() -> void:
 	_send({"type": "gl_treasure_decode"})
@@ -126,8 +193,25 @@ func _collect_fish() -> void:
 func _send(cmd: Dictionary) -> void:
 	if client != null and client.connected: client.send_command(cmd)
 func _on_event(ev: Dictionary) -> void:
-	if str(ev.get("player", "")) != client.player_id: return
-	if str(ev.get("type", "")).begins_with("gl_") or str(ev.get("type", "")) in [Ids.EVT_INVENTORY, Ids.EVT_PLAYER_STATE, Ids.EVT_STRUCTURE_UPDATED]:
+	if client == null or str(ev.get("player", "")) != client.player_id: return
+	var event_type := str(ev.get("type", ""))
+	if event_type == "gl_contract_board":
+		_contract_offers = ev.get("offers", [])
+		_contract_active = ev.get("active", {})
+		_contract_status.text = Localization.tr_key("ui.contract_refresh_in", [str(int(ev.get("refresh_ticks", 0)) / 20)])
+		_render_contract_board()
+	elif event_type == "gl_contract_claimed":
+		_contract_active.erase(str(ev.get("contract_id", "")))
+		_render_contract_board()
+	elif event_type in ["gl_contract_accepted", "gl_contract_progress", "gl_contract_abandoned"]:
+		if ev.has("active"):
+			_contract_active = ev.get("active", {})
+		elif event_type == "gl_contract_accepted":
+			_contract_active[str(ev.get("contract_id", ""))] = ev.get("state", {})
+		elif event_type == "gl_contract_abandoned":
+			_contract_active.erase(str(ev.get("contract_id", "")))
+		_render_contract_board()
+	elif event_type.begins_with("gl_") or event_type in [Ids.EVT_INVENTORY, Ids.EVT_PLAYER_STATE, Ids.EVT_STRUCTURE_UPDATED]:
 		_refresh()
 func _exit_tree() -> void:
 	if client != null and client.event_received.is_connected(_on_event): client.event_received.disconnect(_on_event)
