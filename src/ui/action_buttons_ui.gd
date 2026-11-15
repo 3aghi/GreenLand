@@ -18,6 +18,7 @@ var jump_button: RoundButton
 var sprint_button: RoundButton
 var mount_button: RoundButton
 var camera_button: RoundButton
+var emote_button: RoundButton
 var skill_a: RoundButton
 var skill_b: RoundButton
 var _target: Dictionary = {}
@@ -76,6 +77,10 @@ func _build() -> void:
 	camera_button.fill = Color(0.30, 0.30, 0.34, 0.50)
 	camera_button.ring = Color(0.85, 0.85, 0.9, 0.6)
 	camera_button.pressed.connect(func(): EventBus.hud_action.emit("camera_cycle"))
+	emote_button = _make("balloon", 26.0, Vector2(-338.0, -300.0), false)
+	emote_button.fill = Color(0.30, 0.30, 0.34, 0.55)
+	emote_button.ring = Color(0.85, 0.85, 0.9, 0.7)
+	emote_button.pressed.connect(_on_emotes)
 	skill_a = _make("sword", 30.0, Vector2(-258.0, -128.0))
 	skill_a.pressed.connect(_on_skill.bind(0))
 	skill_b = _make("wing", 30.0, Vector2(-206.0, -216.0))
@@ -85,6 +90,10 @@ func _build() -> void:
 	skills_button.ring = Color(0.85, 0.85, 0.9, 0.7)
 	skills_button.pressed.connect(func(): EventBus.ui_panel_requested.emit("skills"))
 	_refresh_skill_icons()
+
+func _on_emotes() -> void:
+	if UiKit.blocked: return
+	EmoteWheelUI.open(self)
 
 func _refresh_skill_icons() -> void:
 	if Game.data == null: return
