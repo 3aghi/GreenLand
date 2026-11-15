@@ -30,6 +30,7 @@ var state: String = "idle"
 var speed: float = 0.0
 
 var _rest: Dictionary = {}
+var _rest_position: Dictionary = {}
 var _phase: float = 0.0
 var _clock: float = 0.0
 var _state_time: float = 0.0
@@ -46,10 +47,12 @@ var _blend := 1.0
 func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
 	_rest.clear()
+	_rest_position.clear()
 	for k in parts:
 		var n := parts[k] as Node3D
 		if n != null:
 			_rest[k] = n.rotation
+			_rest_position[k] = n.position
 
 func set_state(p_state: String, p_speed: float) -> void:
 	speed = p_speed
@@ -137,6 +140,14 @@ func _reset_pose() -> void:
 		var n := parts[k] as Node3D
 		if n != null:
 			n.rotation = _rest[k]
+			n.position = _rest_position.get(k, n.position)
+
+func _add_position(part: String, offset: Vector3) -> void:
+	var n := parts.get(part) as Node3D
+	if n == null:
+		return
+	var rest: Vector3 = _rest_position.get(part, n.position)
+	n.position = rest + offset
 
 func _add(part: String, euler: Vector3) -> void:
 	var n := parts.get(part) as Node3D
@@ -169,9 +180,16 @@ func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 	var c := cos(_phase)
 	var bounce := absf(s) * amplitude * 0.10
 	var run_boost := 1.35 if amplitude > 0.85 else 1.0
-	# legs
+	# Alternating foot clearance is driven by the same distance phase as the leg swing.
+	# The opposite foot stays lower during stance, reducing the "ice skating" look.
+	var lift_l := pow(maxf(0.0, c), 1.5) * minf(0.18, amplitude * 0.16)
+	var lift_r := pow(maxf(0.0, -c), 1.5) * minf(0.18, amplitude * 0.16)
 	_add("leg_l", Vector3(s * amplitude, 0, s * 0.05))
 	_add("leg_r", Vector3(-s * amplitude, 0, -s * 0.05))
+	_add_position("leg_l", Vector3(0, lift_l, 0))
+	_add_position("leg_r", Vector3(0, lift_r, 0))
+	_add_position("body", Vector3(0, bounce * 0.42, 0))
+	_add_position("hips", Vector3(0, -bounce * 0.16, 0))
 	_add("leg_br", Vector3(s * amplitude * 0.95, 0, 0))
 	_add("leg_bl", Vector3(-s * amplitude * 0.95, 0, 0))
 	# arms counter-swing
