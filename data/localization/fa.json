@@ -1381,5 +1381,19 @@
   "contract.m13_contract_25.name": "مأموریت ژرفای غرق‌شدهٔ کولورا 25",
   "contract.m13_contract_25.desc": "در ژرفای غرق‌شدهٔ کولورا سفر کن، جمع‌آوری 11 shell و جمع‌آوری 3 mossback_scale و شکار 3 glacial_wyrm را انجام بده و برای دریافت پاداش به تابلوی منطقه برگرد.",
   "contract.m13_contract_26.name": "مأموریت ژرفای غرق‌شدهٔ کولورا 26",
-  "contract.m13_contract_26.desc": "در ژرفای غرق‌شدهٔ کولورا سفر کن، پاک‌سازی ویرانه 1 هدف و ساخت 1 aquarium_glass را انجام بده و برای دریافت پاداش به تابلوی منطقه برگرد."
+  "contract.m13_contract_26.desc": "در ژرفای غرق‌شدهٔ کولورا سفر کن، پاک‌سازی ویرانه 1 هدف و ساخت 1 aquarium_glass را انجام بده و برای دریافت پاداش به تابلوی منطقه برگرد.",
+  "map.11": "جزایر آسمانی لومرا",
+  "map.12": "ژرفای اخگری تارْنوس",
+  "map.13": "ژرفای غرق‌شدهٔ کولورا",
+  "biome.floating_isles": "جزایر شناور",
+  "biome.ember_depths": "ژرفای اخگر",
+  "biome.sunken_reach": "ژرفای غرق‌شده",
+  "ui.regional_contracts": "مأموریت‌های منطقه‌ای",
+  "ui.regional_contracts_hint": "از تابلوی کنار دروازه یک مأموریت کوتاه بگیر. پیشنهادها هر چهار ساعتِ داخل بازی تغییر می‌کنند.",
+  "ui.load_contract_board": "نمایش تابلوی مأموریت",
+  "ui.contract_active": "در حال انجام",
+  "ui.contract_claimed": "این چرخه دریافت شده",
+  "ui.accept_contract": "قبول مأموریت",
+  "ui.claim_contract": "دریافت پاداش",
+  "ui.contract_refresh_in": "تعویض تابلو حدود %s ثانیه دیگر"
 }
