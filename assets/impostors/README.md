@@ -23,7 +23,7 @@ The baker loads the existing `ModelOverride` models through `PlaceholderFactory`
 - `assets/impostors/models/plants/<id>.png`
 - `assets/impostors/models/structures/<id>.png`
 
-Each frame is 192×256; the atlas is 1536×256. The baker crops transparent margins and fits the model without changing its aspect ratio. Frame 0 faces the model front (-Z), and the remaining frames rotate around Y in the same order used by `WorldLod.direction_frame()`. Transparent background is retained. The sprite pivot stays at the ground because `WorldLod` positions the billboard at half its configured height.
+Each frame is 192×256; the atlas is 1536×256. The baker uses the same orthographic span calculation as WorldLod and does not resize frames independently, so the model keeps a consistent size while the camera direction changes. Frame 0 faces the model front (-Z), and the remaining frames rotate around Y in the same order used by `WorldLod.direction_frame()`. Transparent background is retained. The sprite pivot stays at the ground because `WorldLod` positions the billboard at half its configured height.
 
 The baker skips existing PNGs unless `--force` is passed. Review the resulting atlas visually before committing; some source models may have unusual pivots, excessive bounds, transparent materials or missing textures. Do not commit broken/empty atlases. If a model needs a special camera scale or height, adjust its source fitting or add an explicit per-model profile rather than changing the runtime LOD thresholds.
 

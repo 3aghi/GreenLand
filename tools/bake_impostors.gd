@@ -106,9 +106,8 @@ func _bake_all() -> void:
 				failed += 1
 				continue
 			var center := bounds.position + bounds.size * 0.5
-			# The viewport is 1:2 portrait, so horizontal bounds need twice the vertical camera span.
-			var span := maxf(bounds.size.y, maxf(bounds.size.x, bounds.size.z) * 2.15)
-			_camera.size = maxf(span * 1.12, 0.8)
+			# Shared with runtime WorldLod so one pixel scale matches the 3D bounds at every angle.
+			_camera.size = maxf(WorldLod.model_atlas_span(bounds, FRAME_SIZE), 0.8)
 			var distance := maxf(span * 3.0, 3.0)
 			_camera.position = center + Vector3(0, 0, -distance)
 			_camera.far = distance * 4.0
@@ -129,12 +128,8 @@ func _bake_all() -> void:
 					model_failed = true
 					break
 				frame_image.convert(Image.FORMAT_RGBA8)
-				var fitted_frame := _fit_frame(frame_image)
-				if fitted_frame.is_empty():
-					push_error("IMPOSTOR_BAKE could not fit model pixels: %s frame %d" % [source_path, frame_index])
-					model_failed = true
-					break
-				atlas.blit_rect(fitted_frame, Rect2i(Vector2i.ZERO, FRAME_SIZE), Vector2i(frame_index * FRAME_SIZE.x, 0))
+				# Do not crop/scale frames independently: fixed camera framing prevents size flicker.
+				atlas.blit_rect(frame_image, Rect2i(Vector2i.ZERO, FRAME_SIZE), Vector2i(frame_index * FRAME_SIZE.x, 0))
 			if not model_failed:
 				var make_dir_error := DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output_dir))
 				if make_dir_error != OK and make_dir_error != ERR_ALREADY_EXISTS:
@@ -156,18 +151,3 @@ func _bake_all() -> void:
 	print("IMPOSTOR_BAKE summary baked=%d skipped=%d failed=%d" % [baked, skipped, failed])
 	get_tree().quit(1 if failed > 0 else 0)
 
-func _fit_frame(source: Image) -> Image:
-	var used := source.get_used_rect()
-	if used.size.x <= 0 or used.size.y <= 0:
-		return Image.new()
-	var cropped := source.get_region(used)
-	var fit_scale := minf((float(FRAME_SIZE.x) * 0.88) / float(cropped.get_width()), (float(FRAME_SIZE.y) * 0.88) / float(cropped.get_height()))
-	var target_size := Vector2i(
-		maxi(1, roundi(float(cropped.get_width()) * fit_scale)),
-		maxi(1, roundi(float(cropped.get_height()) * fit_scale))
-	)
-	cropped.resize(target_size.x, target_size.y, Image.INTERPOLATE_LANCZOS)
-	var fitted := Image.create(FRAME_SIZE.x, FRAME_SIZE.y, false, Image.FORMAT_RGBA8)
-	var destination := Vector2i((FRAME_SIZE.x - target_size.x) / 2, FRAME_SIZE.y - target_size.y)
-	fitted.blit_rect(cropped, Rect2i(Vector2i.ZERO, target_size), destination)
-	return fitted

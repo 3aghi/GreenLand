@@ -42,4 +42,6 @@ func run(t: TestCtx) -> void:
 	t.eq(WorldLod._specific_texture_path("node", "oak_tree"), "res://assets/impostors/models/plants/oak_tree.png", "plant atlases follow ModelOverride folder names")
 	t.eq(WorldLod._specific_texture_path("structure", "beacon"), "res://assets/impostors/models/structures/beacon.png", "structure atlases follow ModelOverride folder names")
 	t.eq(WorldLod._specific_texture_path("player", "local"), "", "player silhouettes keep the generic fallback until a rigged atlas is baked")
+	var atlas_bounds := AABB(Vector3.ZERO, Vector3(1.0, 2.0, 0.5))
+	t.check(is_equal_approx(WorldLod.model_atlas_span(atlas_bounds), 2.24), "runtime and baker share a stable orthographic atlas span")
 	root.free()

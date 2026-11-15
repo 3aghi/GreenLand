@@ -18,6 +18,7 @@ const TEXTURES := {
 	"building": "res://assets/impostors/building.svg",
 }
 static var _texture_cache: Dictionary = {}
+static var _model_atlas_cache: Dictionary = {}
 
 static func attach(root: Node3D, kind: String, type_id: String, height: float = 2.0) -> Sprite3D:
 	if root == null:
@@ -41,12 +42,20 @@ static func attach(root: Node3D, kind: String, type_id: String, height: float = 
 	var sprite := Sprite3D.new()
 	sprite.name = IMPOSTOR_NAME
 	sprite.texture = texture
-	var model_atlas_path := _specific_texture_path(kind, type_id)
-	if not model_atlas_path.is_empty() and ResourceLoader.exists(model_atlas_path):
-		sprite.hframes = 8
+	var is_model_atlas := bool(_model_atlas_cache.get(kind + "|" + type_id, false))
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-	sprite.pixel_size = maxf(height, 0.1) / maxf(float(texture.get_height()), 1.0)
-	sprite.position.y = maxf(height, 0.1) * 0.5
+	if is_model_atlas:
+		sprite.hframes = 8
+		var bounds := ModelOverride._aabb(root)
+		if bounds.size.length_squared() > 0.0001:
+			sprite.pixel_size = model_atlas_span(bounds) / maxf(float(texture.get_height()), 1.0)
+			sprite.position.y = bounds.position.y + bounds.size.y * 0.5
+		else:
+			sprite.pixel_size = maxf(height, 0.1) / maxf(float(texture.get_height()), 1.0)
+			sprite.position.y = maxf(height, 0.1) * 0.5
+	else:
+		sprite.pixel_size = maxf(height, 0.1) / maxf(float(texture.get_height()), 1.0)
+		sprite.position.y = maxf(height, 0.1) * 0.5
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	sprite.shaded = false
 	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -115,11 +124,13 @@ static func _texture_for(kind: String, type_id: String) -> Texture2D:
 		var specific := load(specific_path) as Texture2D
 		if specific != null:
 			_texture_cache[instance_key] = specific
+			_model_atlas_cache[instance_key] = true
 			return specific
 	var key := _texture_key(kind, type_id)
 	if _texture_cache.has(key):
 		var shared := _texture_cache[key] as Texture2D
 		_texture_cache[instance_key] = shared
+		_model_atlas_cache[instance_key] = false
 		return shared
 	var path := str(TEXTURES.get(key, TEXTURES["bush"]))
 	var texture := load(path) as Texture2D
@@ -128,6 +139,7 @@ static func _texture_for(kind: String, type_id: String) -> Texture2D:
 	if texture != null:
 		_texture_cache[key] = texture
 		_texture_cache[instance_key] = texture
+		_model_atlas_cache[instance_key] = false
 	return texture
 
 ## Optional baked atlas convention: 8 horizontal frames, frame 0 faces model front (-Z).
@@ -152,6 +164,12 @@ static func direction_frame(root: Node3D, camera_position: Vector3, frame_count:
 	var world_angle := atan2(to_camera.x, to_camera.z)
 	var relative_angle := wrapf(world_angle - PI - root.global_rotation.y, -PI, PI)
 	return int(round(fposmod(relative_angle, TAU) / TAU * float(frame_count))) % frame_count
+
+## Must match the baker's orthographic camera span and 8-frame atlas aspect ratio.
+static func model_atlas_span(bounds: AABB, frame_size: Vector2i = Vector2i(192, 256)) -> float:
+	var aspect := float(frame_size.x) / maxf(float(frame_size.y), 1.0)
+	var horizontal_span := maxf(bounds.size.x, bounds.size.z) / maxf(aspect, 0.001)
+	return maxf(bounds.size.y, horizontal_span) * 1.12
 
 static func _texture_key(kind: String, type_id: String) -> String:
 	var id := type_id.to_lower()
