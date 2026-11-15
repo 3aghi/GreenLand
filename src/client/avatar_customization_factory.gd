@@ -190,6 +190,26 @@ static func _build_hair(anchor: Node3D, style: String, color: Color) -> void:
 		"short":
 			for side in [-1.0, 1.0]:
 				_ell(root, "SideLock_%s" % str(side), Vector3(0.06, 0.12, 0.06), dark, Vector3(side * 0.16, -0.06, 0.02))
+		"twin_tails":
+			for side in [-1.0, 1.0]:
+				var tail := Node3D.new()
+				tail.name = "HairTwinTail_%s" % str(side)
+				tail.position = Vector3(side * 0.16, -0.02, 0.12)
+				root.add_child(tail)
+				for i in 4:
+					_ell(tail, "TwinTail_%d" % i, Vector3(0.045, 0.1, 0.05), color if i % 2 == 0 else highlight, Vector3(0, -0.12 - float(i) * 0.11, float(i) * 0.025), Vector3(0.1, 0, side * 0.12))
+		"topknot":
+			_ell(root, "TopknotBase", Vector3(0.09, 0.09, 0.09), dark, Vector3(0, 0.18, 0.08))
+			_ell(root, "TopknotWrap", Vector3(0.07, 0.06, 0.07), highlight, Vector3(0, 0.24, 0.08))
+			_ell(root, "TopknotTail", Vector3(0.045, 0.14, 0.045), color, Vector3(0, 0.1, 0.18), Vector3(0.25, 0, 0))
+		"curly":
+			for i in 11:
+				var angle := float(i) * TAU / 11.0
+				var pos := Vector3(cos(angle) * 0.15, 0.06 + sin(angle * 2.0) * 0.025, sin(angle) * 0.12)
+				_ell(root, "Curl_%02d" % i, Vector3(0.065, 0.065, 0.065), color if i % 2 == 0 else highlight, pos)
+		"side_swept":
+			for i in 5:
+				_ell(root, "SideSweep_%d" % i, Vector3(0.07, 0.045, 0.1), color if i % 2 == 0 else highlight, Vector3(0.1 - float(i) * 0.035, 0.11 - float(i) * 0.035, -0.1), Vector3(0, 0, -0.2 - float(i) * 0.04))
 		_:
 			_ell(root, "HairBack", Vector3(0.16, 0.13, 0.1), dark, Vector3(0, -0.06, 0.12))
 
