@@ -181,7 +181,7 @@ static func _model_bounds_for(root: Node3D, kind: String, type_id: String) -> AA
 static func model_atlas_span(bounds: AABB, frame_size: Vector2i = Vector2i(192, 256)) -> float:
 	var aspect := float(frame_size.x) / maxf(float(frame_size.y), 1.0)
 	var horizontal_span := maxf(bounds.size.x, bounds.size.z) / maxf(aspect, 0.001)
-	return maxf(bounds.size.y, horizontal_span) * 1.12
+	return maxf(maxf(bounds.size.y, horizontal_span) * 1.12, 0.8)
 
 static func _texture_key(kind: String, type_id: String) -> String:
 	var id := type_id.to_lower()
