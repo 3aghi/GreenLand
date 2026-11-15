@@ -230,11 +230,19 @@ func _on_event(ev: Dictionary) -> void:
 	if event_type == Ids.EVT_WEATHER:
 		set_weather(str(ev.get("weather", "clear")))
 	elif event_type == Ids.EVT_PLAYER_TELEPORT and str(ev.get("player", "")) == (client.player_id if client != null else ""):
-		trigger_birds_flush(ev.get("pos", _target_position), 0.7)
+		trigger_birds_flush(_as_vector3(ev.get("pos", _target_position), _target_position), 0.7)
 	elif event_type == Ids.EVT_NODE_DAMAGED:
 		var node_data: Dictionary = client.mirror.nodes.get(str(ev.get("node", "")), {}) if client != null else {}
 		if str(node_data.get("type", "")).contains("tree"):
-			trigger_birds_flush(node_data.get("pos", _target_position), 1.0)
+			trigger_birds_flush(_as_vector3(node_data.get("pos", node_data.get("position", _target_position)), _target_position), 1.0)
+
+func _as_vector3(value: Variant, fallback: Vector3) -> Vector3:
+	if value is Vector3: return value
+	if value is Dictionary:
+		return Vector3(float(value.get("x", fallback.x)), float(value.get("y", fallback.y)), float(value.get("z", fallback.z)))
+	if value is Array and value.size() >= 3:
+		return Vector3(float(value[0]), float(value[1]), float(value[2]))
+	return fallback
 
 func diagnostics() -> Dictionary:
 	return {"biome": biome, "weather": weather, "quality": quality, "time": time_of_day, "active": _active_particles, "flocks": _flock_events, "enabled_kinds": _enabled_kinds.duplicate()}
