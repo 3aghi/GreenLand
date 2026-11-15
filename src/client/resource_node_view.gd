@@ -41,12 +41,16 @@ func hit(node_id: String) -> void:
 	_hit_timers[node_id] = 0.22
 	var visual := _visuals[node_id] as Node3D
 	visual.scale = Vector3(1.12, 0.88, 1.12)
+	var motion := visual.get_node_or_null("FoliageMotionDriver") as WorldMotionDriver
+	if motion != null: motion.trigger_interaction("hit")
 
 func deplete(node_id: String) -> void:
 	if not _nodes.has(node_id): return
 	(_nodes[node_id] as Dictionary)["active"] = false
 	var visual := _visuals.get(node_id) as Node3D
 	if is_instance_valid(visual):
+		var motion := visual.get_node_or_null("FoliageMotionDriver") as WorldMotionDriver
+		if motion != null: motion.trigger_interaction("deplete")
 		var tween := create_tween()
 		tween.tween_property(visual, "scale", Vector3(0.05, 0.05, 0.05), 0.2)
 		tween.parallel().tween_property(visual, "position:y", visual.position.y - 0.35, 0.2)
@@ -56,6 +60,8 @@ func respawn(node_id: String) -> void:
 	(_nodes[node_id] as Dictionary)["active"] = true
 	var visual := _visuals.get(node_id) as Node3D
 	if is_instance_valid(visual):
+		var motion := visual.get_node_or_null("FoliageMotionDriver") as WorldMotionDriver
+		if motion != null: motion.trigger_interaction("respawn")
 		visual.scale = Vector3.ZERO
 		var tween := create_tween()
 		tween.tween_property(visual, "scale", Vector3.ONE, 0.28).set_trans(Tween.TRANS_BACK)
