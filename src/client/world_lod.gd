@@ -50,7 +50,7 @@ static func attach(root: Node3D, kind: String, type_id: String, height: float = 
 		var bounds := _model_bounds_for(root, kind, type_id)
 		if bounds.size.length_squared() > 0.0001:
 			sprite.pixel_size = model_atlas_span(bounds) / maxf(float(texture.get_height()), 1.0)
-			sprite.position.y = bounds.position.y + bounds.size.y * 0.5
+			sprite.position = bounds.position + bounds.size * 0.5
 		else:
 			sprite.pixel_size = maxf(height, 0.1) / maxf(float(texture.get_height()), 1.0)
 			sprite.position.y = maxf(height, 0.1) * 0.5

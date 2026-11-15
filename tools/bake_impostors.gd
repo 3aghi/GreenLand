@@ -109,17 +109,17 @@ func _bake_all() -> void:
 			# Shared with runtime WorldLod so one pixel scale matches the 3D bounds at every angle.
 			_camera.size = WorldLod.model_atlas_span(bounds, FRAME_SIZE)
 			var distance := maxf(_camera.size * 3.0, 3.0)
-			_camera.position = center + Vector3(0, 0, -distance)
 			_camera.far = distance * 4.0
-			_camera.look_at(center, Vector3.UP)
 			_light.position = center + Vector3(4.0, 7.0, -5.0)
 			_light.look_at(center, Vector3.UP)
 
 			var atlas := Image.create(FRAME_SIZE.x * FRAME_COUNT, FRAME_SIZE.y, false, Image.FORMAT_RGBA8)
 			var model_failed := false
 			for frame_index in range(FRAME_COUNT):
-				# Frame 0 is the model front (-Z); increasing frames follow WorldLod.direction_frame().
-				model.rotation.y = -float(frame_index) * TAU / float(FRAME_COUNT)
+				# Orbit the camera around the fixed model; frame 0 is front (-Z).
+				var orbit_angle := float(frame_index) * TAU / float(FRAME_COUNT)
+				_camera.position = center + Vector3(0, 0, -distance).rotated(Vector3.UP, orbit_angle)
+				_camera.look_at(center, Vector3.UP)
 				await get_tree().process_frame
 				await RenderingServer.frame_post_draw
 				var frame_image := _viewport.get_texture().get_image()
