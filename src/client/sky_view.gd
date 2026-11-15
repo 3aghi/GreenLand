@@ -35,6 +35,7 @@ var _star_mat: StandardMaterial3D = null
 var _moon: MeshInstance3D = null
 var _hour: float = 8.0
 var _have_hour: bool = false
+var _quality_stars_enabled := true
 
 func _ready() -> void:
 	_build()
@@ -43,6 +44,16 @@ func _ready() -> void:
 func bind(p_client: GameClient, p_follow: Node3D = null) -> void:
 	client = p_client
 	follow_node = p_follow
+
+## Applies presentation-only settings; lighting time-of-day remains unchanged.
+func set_quality(level: String) -> void:
+	var profile := GraphicsQuality.profile_for(level)
+	sun.shadow_enabled = bool(profile["sun_shadows"])
+	sun.directional_shadow_max_distance = float(profile["shadow_distance"])
+	sun.shadow_blur = float(profile["shadow_blur"])
+	env.fog_density = float(profile["fog_density"])
+	_quality_stars_enabled = bool(profile["stars"])
+	_stars.visible = _quality_stars_enabled and float(compute(_hour)["night"]) > 0.02
 
 func _build() -> void:
 	sun = DirectionalLight3D.new()
@@ -145,7 +156,7 @@ func _apply(v: Dictionary) -> void:
 	env.fog_light_color = v["fog"] as Color
 	var night := float(v["night"])
 	_star_mat.albedo_color = Color(1, 1, 1, night)
-	_stars.visible = night > 0.02
+	_stars.visible = _quality_stars_enabled and night > 0.02
 	_last_moon_dir = -(v["sun_pos"] as Vector3)
 	_moon.visible = _last_moon_dir.y > -0.05 and night > 0.02
 
