@@ -343,18 +343,24 @@ func _add_well() -> void:
 	_procedural.append(bucket)
 
 func _add_chest() -> void:
-	_mesh(target, _box(Vector3(0.9, 0.46, 0.62)), Color("#805638"), Vector3(0, 0.3, 0))
-	for side in [-1.0, 1.0]:
-		_mesh(target, _box(Vector3(0.08, 0.5, 0.68)), Color("#D1A45F"), Vector3(side * 0.34, 0.3, 0))
-	var lid := Node3D.new()
-	lid.name = "Quill_ChestLidPivot"
-	lid.position = Vector3(0, 0.52, 0.28)
-	target.add_child(lid)
-	_mesh(lid, _box(Vector3(0.92, 0.2, 0.66)), Color("#9B6A43"), Vector3(0, 0.04, -0.3))
-	_mesh(lid, _box(Vector3(0.16, 0.08, 0.05)), Color("#E2C078"), Vector3(0, -0.08, -0.62))
+	# Prefer the supplied GLB's own lid; create only a lid pivot fallback when no named lid exists.
+	var lid: Node3D = null
+	for candidate in target.find_children("*", "Node3D", true, false):
+		var node := candidate as Node3D
+		var key := node.name.to_lower()
+		if "lid" in key or "chest_top" in key or "cover" in key:
+			lid = node
+			break
+	if lid == null:
+		lid = Node3D.new()
+		lid.name = "Quill_ChestLidPivot"
+		lid.position = Vector3(0, 0.52, 0.28)
+		target.add_child(lid)
+		_mesh(lid, _box(Vector3(0.92, 0.2, 0.66)), Color("#9B6A43"), Vector3(0, 0.04, -0.3))
+		_mesh(lid, _box(Vector3(0.16, 0.08, 0.05)), Color("#E2C078"), Vector3(0, -0.08, -0.62))
+		_procedural.append(lid)
 	_track_interaction("lid", lid)
 	_interaction_nodes["chest_open"] = false
-	_procedural.append(lid)
 
 func _add_workbench() -> void:
 	_mesh(target, _box(Vector3(1.15, 0.14, 0.72)), Color("#9A714B"), Vector3(0, 0.86, 0))
