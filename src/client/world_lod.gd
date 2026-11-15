@@ -170,7 +170,8 @@ static func direction_frame(root: Node3D, camera_position: Vector3, frame_count:
 static func _model_bounds_for(root: Node3D, kind: String, type_id: String) -> AABB:
 	var key := kind + "|" + type_id
 	if _model_bounds_cache.has(key):
-		return _model_bounds_cache[key] as AABB
+		var cached_bounds: AABB = _model_bounds_cache[key]
+		return cached_bounds
 	var bounds := ModelOverride._aabb(root)
 	if bounds.size.length_squared() > 0.0001:
 		_model_bounds_cache[key] = bounds
