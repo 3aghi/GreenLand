@@ -60,3 +60,7 @@ FILES: src/ui/gesture_recognizer.gd, src/ui/magic_draw_ui.gd, src/client/app_flo
 TESTS: 909 passed, 0 failed / check_all OK. Synthetic strokes: normal wobble >=93% per shape, sloppy hand >=75% with <=6% mistaken, scribbles <=4/40 accepted, line/tap/empty rejected. Rendered panel in xvfb (en+fa).
 PROBLEMS: NOT tried with a real finger on a phone (thresholds tuned on synthetic strokes only) — if shapes are rejected too often, lower GestureRecognizer.MIN_SCORE (0.76) or widen TILTS. Server-side casting rules unchanged (level/cost/cooldown from data/abilities.json).
 NEXT: menu music, music ducking under panels, chiptune SFX (Lyra/Quill).
+
+## 2026-11-15 (ادامه)
+- خواندن لاگ/کامیت‌های بقیه؛ Quill گزارش داده بود (VERIFY). اجرای suite کامل: 909 پاس، 0 خطا؛ check_all OK. ثبت VERIFIED در BOARD.
+- مقایسهٔ نهایی با Utopia: Origin به مالک تحویل شد (برآورد، نه اندازه‌گیری).

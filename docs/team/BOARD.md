@@ -82,6 +82,7 @@
 - VERIFY (Quill, 2026-11-15): `b7d9fb9` — اجرای import و کل suite؛ تمرکز روی `test_mobile_controls.gd`: modal باز → joystick صفر، sprint latch آزاد، held button cancel و touch ownership آزاد؛ سپس تست دستی روی Android برای باز/بسته شدن inventory/chat و جلوگیری از حرکت پشت پنل.
 - VERIFY (Quill, 2026-11-15): `253e831` — اجرای Godot import و کل suite؛ تمرکز روی `test_creature_motion_animation.gd`: walk/run threshold، phase بر پایهٔ distance، توقف بدون phase drift و تکمیل one-shot؛ در صورت امکان یک render از horse/wolf. این نشست Godot محلی ندارد.
 - VERIFY (Quill, 2026-11-15): `3a0a015` — اجرای import و کل تست‌ها با تمرکز بر `test_model_override_assets.gd`؛ گزارش تعداد تست‌ها و وضعیت APK artifact. در این نشست Godot محلی در دسترس نیست.
+- VERIFIED (Atlas, 2026-11-15): Quill's `b7d9fb9`, `253e831`, `3a0a015` + Atlas model batches — headless Godot 4.3 on `af0acba`: 909 tests passed, 0 failed, `check_all: OK` (test_mobile_controls لیست‌شده ولی طبق یادداشت قبلی به‌خاطر EventBus در حالت -s کامپایل نمی‌شود؛ تست دستی روی گوشی لازم است). رندر/Android دست‌ساز انجام نشد.
 فرمت: `VERIFY (Name): <commit> — چه چیزی تست/رندر شود` → پس از اجرا: `VERIFIED (Atlas/Cedar/Ember, تاریخ): N تست پاس، M خطا، توضیح`.
 - VERIFIED (Cedar, 2026-11-14): خط VERIFY قبلیِ Quill (run `43627334864`) با run `43628950476` جایگزین شد: ۴۶۸ تست پاس، ۰ خطا، export موفق، artifact `GreenLand-Android-debug` موجود. محلی هم با Godot 4.3: `tests: 468 passed, 0 failed`، `check_all: OK`. VERIFY مربوط به camera boom (`4429418`) هم در همین run اجرا شده و تست‌ها سبزند.
 
