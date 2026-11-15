@@ -12,6 +12,7 @@ var client: GameClient
 var camera_rig: CameraRig
 var joystick: TouchJoystick
 var local_view: PlayerView
+var _event_bus: Node
 const WALK_SPEED := 4.6
 const SPRINT_SPEED := 6.7          # must stay below Rules.MAX_MOVE_SPEED (server speed limit)
 const JUMP_TIME := 0.75
@@ -32,12 +33,15 @@ func bind(p_client: GameClient, p_camera: CameraRig, p_joystick: TouchJoystick, 
 	camera_rig = p_camera
 	joystick = p_joystick
 	local_view = p_view
+	_event_bus = get_node_or_null("/root/EventBus")
 	if local_view != null:
 		predicted_position = local_view.global_position
 		_last_sent_position = predicted_position
 		facing_yaw = local_view.rotation.y
-	if not EventBus.hud_action.is_connected(_on_hud_action):
-		EventBus.hud_action.connect(_on_hud_action)
+	if _event_bus != null and _event_bus.has_signal("hud_action"):
+		var hud_callback := Callable(self, "_on_hud_action")
+		if not _event_bus.is_connected("hud_action", hud_callback):
+			_event_bus.connect("hud_action", hud_callback)
 	if client != null and not client.event_received.is_connected(_on_event):
 		client.event_received.connect(_on_event)
 	if client != null and not client.rejected.is_connected(_on_rejected):
@@ -125,7 +129,8 @@ func _on_hud_action(action_id: String) -> void:
 				if camera_rig != null: camera_rig.trigger_feedback("jump", 0.8)
 		"sprint_toggle":
 			sprint_on = not sprint_on
-			EventBus.toast_requested.emit("ui.sprint_on" if sprint_on else "ui.sprint_off", [])
+			if _event_bus != null and _event_bus.has_signal("toast_requested"):
+				_event_bus.emit_signal("toast_requested", "ui.sprint_on" if sprint_on else "ui.sprint_off", [])
 			sprint_changed.emit(sprint_on)
 		"camera_cycle":
 			if camera_rig != null: camera_rig.cycle_distance()
@@ -215,7 +220,10 @@ func _on_rejected(seq: int, _error: String) -> void:
 	if local_view != null: local_view.global_position = predicted_position
 
 func _exit_tree() -> void:
-	if EventBus.hud_action.is_connected(_on_hud_action): EventBus.hud_action.disconnect(_on_hud_action)
+	if _event_bus != null and _event_bus.has_signal("hud_action"):
+		var hud_callback := Callable(self, "_on_hud_action")
+		if _event_bus.is_connected("hud_action", hud_callback):
+			_event_bus.disconnect("hud_action", hud_callback)
 	if client != null and client.event_received.is_connected(_on_event): client.event_received.disconnect(_on_event)
 	if client != null and client.rejected.is_connected(_on_rejected): client.rejected.disconnect(_on_rejected)
 	if local_view != null and local_view.footstep.is_connected(_on_footstep): local_view.footstep.disconnect(_on_footstep)
