@@ -92,9 +92,12 @@ func _update_locomotion(delta: float) -> void:
 	elif _move_speed > MOVE_START_SPEED:
 		_locomoting = true
 	if _locomoting:
-		animation.set_state("run" if _move_speed > RUN_SPEED else "walk", _move_speed)
+		var locomotion_state := "run" if _move_speed > RUN_SPEED else "walk"
+		if animation._locomotion_mode != "ground":
+			locomotion_state = "fly" if animation._locomotion_mode == "glide" else animation._locomotion_mode
+		animation.set_state(locomotion_state, _move_speed)
 		animation.set_travel(dist, _move_speed)
-	else:
+	elif animation._locomotion_mode == "ground":
 		animation.set_state("idle", 0.0)
 
 func set_action(action: String) -> void:
