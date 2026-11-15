@@ -1733,5 +1733,6 @@
   "contract.site.m13_contract_23": "فرودگاه خاموش",
   "contract.site.m13_contract_24": "نشان باستانی",
   "contract.site.m13_contract_25": "چشمه پنهان",
-  "contract.site.m13_contract_26": "خور چوب‌های شناور"
+  "contract.site.m13_contract_26": "خور چوب‌های شناور",
+  "ui.contract_board_near_portal": "کنار دروازهٔ همین نقشه بایست و دوباره تابلو را بخوان."
 }
