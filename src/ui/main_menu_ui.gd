@@ -75,11 +75,11 @@ func _build_character_preview() -> void:
 	preview_viewport.transparent_bg = true
 	preview_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	container.add_child(preview_viewport)
+	var world := World3D.new()
+	preview_viewport.world_3d = world
 	lobby_ambience = LobbyAmbience.new()
 	lobby_ambience.name = "LobbyAmbience"
 	preview_viewport.add_child(lobby_ambience)
-	var world := World3D.new()
-	preview_viewport.world_3d = world
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
