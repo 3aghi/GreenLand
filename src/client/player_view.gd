@@ -12,6 +12,11 @@ var avatar: Node3D
 var name_tag: Label3D
 var equipment_points: Dictionary = {}
 var animation := AnimationDriver.new()
+var secondary_motion := SecondaryMotionRig.new()
+var _secondary_prev_position := Vector3.ZERO
+var _secondary_velocity := Vector3.ZERO
+var _secondary_prev_yaw := 0.0
+var _secondary_has_prev := false
 var _target_position := Vector3.ZERO
 var _target_yaw := 0.0
 var _has_target := false
@@ -33,6 +38,8 @@ func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id
 	avatar = PlaceholderFactory.make_player(p_id, gender, outfit_id)
 	add_child(avatar)
 	animation.bind(PlaceholderFactory.parts_of(avatar))
+	secondary_motion.bind(avatar, PlaceholderFactory.parts_of(avatar), "player")
+	_secondary_has_prev = false
 	_create_name_tag()
 	_create_equipment_points()
 
@@ -91,11 +98,34 @@ func _update_locomotion(delta: float) -> void:
 		animation.set_state("idle", 0.0)
 
 func set_action(action: String) -> void:
-	# Map generic actions to richer one-shots when possible
-	var a := action
-	if a == "swing":
-		a = "attack"
+	# Preserve old action names while exposing the larger reusable pose library.
+	var a := action.to_lower()
+	match a:
+		"swing", "strike", "melee": a = "attack"
+		"consume", "consume_food": a = "eat"
+		"use_potion": a = "drink"
+		"fishing", "cast_line": a = "fish"
+		"harvest": a = "gather"
+		"chopping": a = "chop"
+		"mining": a = "mine"
+		"roll_dodge": a = "roll"
+		"defend": a = "block"
+		"celebrate": a = "cheer"
+		"wave_hello": a = "wave"
 	animation.set_state(a, 1.0)
+
+## Optional movement mode supplied by traversal/mount controllers; visuals never alter movement authority.
+func set_traversal_mode(mode: String, depth: float = 0.0) -> void:
+	animation.set_locomotion_mode(mode)
+	animation.set_swim_depth(depth)
+	if mode in ["swim", "glide", "climb", "ride", "sneak"]:
+		animation.set_state(mode, _move_speed)
+
+func set_aim_pose(yaw_radians: float, pitch_radians: float) -> void:
+	animation.set_aim(yaw_radians, pitch_radians)
+
+func set_secondary_motion_enabled(enabled: bool) -> void:
+	secondary_motion.set_enabled(enabled)
 
 ## Used by the controller to pick chop/mine vs generic attack.
 func held_tool_kind() -> String:
@@ -171,6 +201,21 @@ func _process(delta: float) -> void:
 		rotation.y = lerp_angle(rotation.y, _target_yaw, weight)
 	_update_locomotion(delta)
 	animation.update(delta)
+	if delta > 0.0:
+		var current_position := global_position
+		var velocity := Vector3.ZERO
+		var acceleration := Vector3.ZERO
+		var turn_rate := 0.0
+		if _secondary_has_prev:
+			velocity = (current_position - _secondary_prev_position) / delta
+			acceleration = (velocity - _secondary_velocity) / delta
+			turn_rate = angle_difference(_secondary_prev_yaw, rotation.y) / delta
+		secondary_motion.set_motion(velocity, acceleration.limit_length(30.0), turn_rate, velocity.y)
+		secondary_motion.update(delta)
+		_secondary_prev_position = current_position
+		_secondary_prev_yaw = rotation.y
+		_secondary_velocity = velocity
+		_secondary_has_prev = true
 
 func _create_name_tag() -> void:
 	name_tag = Label3D.new()
