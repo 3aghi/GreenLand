@@ -62,6 +62,10 @@
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
 
 ## Quill — کیفیت بصری runtime / انیمیشن / پرفورمنس
+- DONE (Quill, 2026-11-15) مأموریت‌های منطقه‌ای یکپارچه در همان `GreenlandWorldActivities`: 338 قرارداد داده‌محور (26 برای هر نقشه)، 4 پیشنهاد در هر چرخهٔ 4 ساعتِ داخل بازی، حداکثر 3 مأموریت فعال، baseline برای جلوگیری از شمردن پیشرفت قدیمی، پاداش XP/آیتم، محدودیت سطح و جلوگیری از دریافت تکراری؛ وضعیت در snapshot بازیکن ذخیره می‌شود.
+- DONE (Quill, 2026-11-15) برای هر قرارداد مختصات و نام مکان اختصاصی ثبت شد؛ بعد از قبول کنار پورتال، نشان بنفش و خط راهنما روی WorldMapUI ظاهر می‌شود. تکمیل و دریافت پاداش فقط در همان نقطه و همان نقشه مجاز است. رابط فارسی/انگلیسی در پنل Activities اضافه شد.
+- DONE (Quill, 2026-11-15) نقشه‌ها 11–13 به MapSystem اضافه شدند: Lumera Sky Isles، Tarnus Ember Deep، Colora Sunken Reach؛ سه پروفایل بایوم/اکولوژی جدا برای منابع و موجودات، و انتخاب بایوم منطقه‌ای برای تولید منابع، spawn و ماهی‌گیری اضافه شد. این تغییر هنوز **به معنی تکمیل هندسهٔ سه‌بعدی اختصاصی/پرواز جزایر/اکسیژن و شنای زیرآب نیست**؛ TerrainSampler/terrain mesh فعلی باید در مرحلهٔ بعد برای شکل واقعی این سه سرزمین توسعه یابد.
+- DONE (Quill, 2026-11-15) تست رگرسیون `tests/cases/test_regional_contracts.gd`: پوشش 13 پورتال، 26 قرارداد برای هر نقشه، قبول/پیشرفت/رسیدن به محل/claim، چرخش چرخه و ماندگاری history در snapshot؛ اجرا نشده و در صف VERIFY است.
 - DONE (Quill, 2026-11-15) کنترل لمسی هنگام باز بودن modal/chat ایمن شد: باز شدن پنل حرکت joystick را صفر و touch claim را آزاد می‌کند؛ دکمهٔ نگه‌داشته‌شده دیگر held action تکراری نمی‌فرستد (`src/client/player_controller.gd`, `src/ui/virtual_joystick.gd`, `src/ui/round_button.gd`; `tests/cases/test_mobile_controls.gd`; commits `6bf374b`, `5a61f3d`, `469e65b`, `b7d9fb9`).
 - DONE (Quill, 2026-11-15) انیمیشن CreatureView اکنون gait را از جابه‌جایی افقی واقعی می‌گیرد، با سرعت پایین `walk` و با سرعت بالا `run`/clip معادل را انتخاب می‌کند، هنگام توقف phase را جلو نمی‌برد و one-shot را قطع نمی‌کند (`src/client/creature_view.gd`, `tests/cases/test_creature_motion_animation.gd`; commits `35c0103`, `253e831`).
 - DONE (Quill, 2026-11-15) تست یکپارچه‌سازی برای تمام GLBهای نصب‌شده در `assets/models` اضافه شد: resolve شدن override، instantiate شدن صحنه، وجود MeshInstance3D و قرارداد `body/parts`؛ بدون دست‌کاری فایل‌های مالک Lyra. VERIFY در صف CI ثبت شده است (commit `3a0a015`).
@@ -83,6 +87,7 @@
 - TODO P2 تست‌های تجمیعی برای ذخیره/بارگذاری دنیا و حساب‌ها
 
 ## صف تأیید (VERIFY) — GPTها اینجا می‌نویسند، Claudeها اجرا می‌کنند
+- VERIFY (Quill, 2026-11-15): branch `quill/living-world-contracts-expansion` — اجرای `python tools/validate_data.py`، Godot 4.3 import، کل `tests/run_tests.gd` و `check_all`. تمرکز: `test_regional_contracts.gd`، load شدن `world_contracts`، board events، PlayerState sync، 4-hour rotation، 13 portal/resource map ids و claim فقط در مختصات site. Render پنل Activities و world map در Android landscape؛ یک contract را از پورتال تا site واقعی انجام بده. Terrain mesh سه نقشهٔ 11–13 هنوز عمداً در scope بعدی است.
 - VERIFY (Quill, 2026-11-15): `b7d9fb9` — اجرای import و کل suite؛ تمرکز روی `test_mobile_controls.gd`: modal باز → joystick صفر، sprint latch آزاد، held button cancel و touch ownership آزاد؛ سپس تست دستی روی Android برای باز/بسته شدن inventory/chat و جلوگیری از حرکت پشت پنل.
 - VERIFY (Quill, 2026-11-15): `253e831` — اجرای Godot import و کل suite؛ تمرکز روی `test_creature_motion_animation.gd`: walk/run threshold، phase بر پایهٔ distance، توقف بدون phase drift و تکمیل one-shot؛ در صورت امکان یک render از horse/wolf. این نشست Godot محلی ندارد.
 - VERIFY (Quill, 2026-11-15): `3a0a015` — اجرای import و کل تست‌ها با تمرکز بر `test_model_override_assets.gd`؛ گزارش تعداد تست‌ها و وضعیت APK artifact. در این نشست Godot محلی در دسترس نیست.
