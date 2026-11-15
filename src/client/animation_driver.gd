@@ -12,6 +12,10 @@
 class_name AnimationDriver
 extends RefCounted
 
+signal state_changed(previous: String, current: String)
+signal action_phase(action: String, phase: String, progress: float)
+signal action_finished(action: String)
+
 const ONE_SHOT_TIME := {
 	"attack": 0.52,
 	"gather": 0.42,
@@ -20,6 +24,11 @@ const ONE_SHOT_TIME := {
 	"hurt": 0.32,
 	"wave": 1.25,
 	"cast": 0.70,
+	"jump": 0.66, "dodge": 0.42, "roll": 0.72, "parry": 0.48,
+	"bow_draw": 0.56, "eat": 0.92, "drink": 0.82, "fish": 0.78,
+	"cheer": 1.15, "climb": 0.64, "land": 0.38, "dismount": 0.62,
+	"interact": 0.42, "craft": 1.05, "pet": 0.68, "salute": 0.86,
+	"stagger": 0.36, "throw": 0.58, "mount": 0.72, "sit": 0.48,
 }
 const DEATH_TIME := 0.75
 const BLEND_TIME := 0.14          # cross-fade between states, seconds
@@ -42,6 +51,17 @@ var _travel_speed := 0.0
 var _from_pose: Dictionary = {}
 var _last_pose: Dictionary = {}
 var _blend := 1.0
+var _aim_yaw := 0.0
+var _aim_pitch := 0.0
+var _swim_depth := 0.0
+var _secondary_strength := 1.0
+var _locomotion_mode := "ground"
+var _combat_style := "melee"
+var _phase_name := ""
+var _last_phase_index := -1
+var _queued_state := ""
+var _queued_speed := 0.0
+var _action_seed := 0.0
 
 func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
@@ -58,8 +78,13 @@ func set_state(p_state: String, p_speed: float) -> void:
 	if is_busy() and p_state in ["idle", "walk", "run"]:
 		return
 	_begin_blend()
+	var previous := state
 	state = p_state
 	_state_time = 0.0
+	_last_phase_index = -1
+	_phase_name = ""
+	_action_seed = _clock + float(p_state.hash() % 97) * 0.013
+	state_changed.emit(previous, state)
 
 ## Report real horizontal travel for the coming update() (metres moved this frame, and speed in m/s).
 ## Call every frame while moving; the report is consumed by the next update().
@@ -83,12 +108,64 @@ func _begin_blend() -> void:
 func is_busy() -> bool:
 	return state in ONE_SHOT_TIME and _state_time < float(ONE_SHOT_TIME[state])
 
+## Queue a one-shot after the current action without interrupting its strike/recovery.
+func queue_state(next_state: String, next_speed: float = 1.0) -> void:
+	if next_state.is_empty() or next_state == state:
+		return
+	_queued_state = next_state
+	_queued_speed = next_speed
+
+## Cosmetic aim pose; does not change combat hit direction or authority.
+func set_aim(yaw_radians: float, pitch_radians: float) -> void:
+	_aim_yaw = clampf(yaw_radians, -PI * 0.48, PI * 0.48)
+	_aim_pitch = clampf(pitch_radians, -PI * 0.42, PI * 0.42)
+
+func set_locomotion_mode(mode: String) -> void:
+	_locomotion_mode = mode if mode in ["ground", "swim", "glide", "climb", "ride", "sneak"] else "ground"
+
+func set_swim_depth(value: float) -> void:
+	_swim_depth = clampf(value, 0.0, 1.0)
+
+func set_secondary_strength(value: float) -> void:
+	_secondary_strength = clampf(value, 0.0, 2.0)
+
+func set_combat_style(value: String) -> void:
+	_combat_style = value if value in ["melee", "heavy", "dual", "spear", "bow", "magic", "unarmed"] else "melee"
+
+func action_progress() -> float:
+	if not ONE_SHOT_TIME.has(state): return 0.0
+	return clampf(_state_time / float(ONE_SHOT_TIME[state]), 0.0, 1.0)
+
+func current_phase() -> String:
+	return _phase_name
+
+func reset_pose() -> void:
+	_queued_state = ""
+	_travel_active = false
+	_state_time = 0.0
+	_phase = 0.0
+	_begin_blend()
+	state = "idle"
+	_phase_name = ""
+	_last_phase_index = -1
+	_reset_pose()
+
 func update(dt: float) -> void:
 	_clock += dt
 	_state_time += dt
 	if state in ONE_SHOT_TIME and _state_time >= float(ONE_SHOT_TIME[state]):
+		var finished := state
+		var previous := state
 		state = "idle"
 		_state_time = 0.0
+		_phase_name = "complete"
+		action_finished.emit(finished)
+		state_changed.emit(previous, state)
+		if not _queued_state.is_empty():
+			var queued := _queued_state
+			var queued_speed := _queued_speed
+			_queued_state = ""
+			set_state(queued, queued_speed)
 	var root_part := parts.get("root") as Node3D
 	if root_part != null and root_part.has_meta("anim_player"):
 		ModelOverride.play_for_state(root_part, state)   # imported model with its own clips
@@ -114,10 +191,328 @@ func update(dt: float) -> void:
 			_pose_wave()
 		"death":
 			_pose_death()
+		"jump": _pose_jump()
+		"dodge": _pose_dodge()
+		"roll": _pose_roll()
+		"block", "guard": _pose_guard()
+		"parry": _pose_parry()
+		"bow_draw", "aim": _pose_bow_draw()
+		"eat": _pose_eat()
+		"drink": _pose_drink()
+		"fish": _pose_fish()
+		"sit", "sit_idle": _pose_sit()
+		"sleep", "sleep_idle": _pose_sleep()
+		"cheer": _pose_cheer()
+		"dance", "dance_idle": _pose_dance()
+		"climb": _pose_climb()
+		"swim": _pose_swim(dt)
+		"glide", "fly": _pose_glide()
+		"ride", "mounted": _pose_ride()
+		"land": _pose_land()
+		"interact": _pose_interact()
+		"craft": _pose_craft()
+		"pet": _pose_pet()
+		"salute": _pose_salute()
+		"sneak": _pose_sneak(dt)
+		"stagger": _pose_stagger()
+		"throw": _pose_throw()
+		"mount": _pose_mount()
+		"dismount": _pose_dismount()
 		_:
 			_pose_idle()
+	_apply_aim()
 	_apply_blend(dt)
+	_update_action_phase()
 	_travel_active = false
+
+## Emit semantic action phases for optional audio, VFX and UI consumers.
+func _update_action_phase() -> void:
+	if not ONE_SHOT_TIME.has(state):
+		_phase_name = ""
+		return
+	var p := action_progress()
+	var phase := "start"
+	if p >= 0.82: phase = "recover"
+	elif p >= 0.58: phase = "finish"
+	elif p >= 0.34: phase = "impact"
+	elif p >= 0.18: phase = "action"
+	var phase_index := ["start", "action", "impact", "finish", "recover"].find(phase)
+	if phase_index != _last_phase_index:
+		_last_phase_index = phase_index
+		_phase_name = phase
+		action_phase.emit(state, phase, p)
+
+func _apply_aim() -> void:
+	if absf(_aim_yaw) < 0.001 and absf(_aim_pitch) < 0.001: return
+	_add("head", Vector3(_aim_pitch * 0.75, _aim_yaw * 0.75, 0))
+	_add("neck", Vector3(_aim_pitch * 0.35, _aim_yaw * 0.25, 0))
+	_add("body", Vector3(_aim_pitch * 0.18, _aim_yaw * 0.2, 0))
+	_add("arm_r", Vector3(-_aim_pitch * 0.28, _aim_yaw * 0.35, 0))
+	_add("arm_l", Vector3(-_aim_pitch * 0.18, _aim_yaw * 0.18, 0))
+
+func _phase(t: float, a: float, b: float) -> float:
+	return smoothstep(a, b, clampf(t, a, b))
+
+func _pose_jump() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["jump"]), 0.0, 1.0)
+	var launch := _phase(t, 0.0, 0.28)
+	var apex := 1.0 - absf(t - 0.48) / 0.48
+	var land := _phase(t, 0.62, 1.0)
+	_add("body", Vector3(-0.24 * launch + 0.18 * land, 0, 0))
+	_add("arm_l", Vector3(-1.15 * launch + 0.28 * land, 0, 0.35))
+	_add("arm_r", Vector3(-1.15 * launch + 0.28 * land, 0, -0.35))
+	_add("leg_l", Vector3(0.85 * launch - 0.35 * land + 0.12 * apex, 0, 0))
+	_add("leg_r", Vector3(0.65 * launch - 0.35 * land - 0.12 * apex, 0, 0))
+	_add("head", Vector3(-0.12 * launch + 0.18 * land, 0, 0))
+
+func _pose_dodge() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["dodge"]), 0.0, 1.0)
+	var tuck := sin(t * PI)
+	_add("root", Vector3(0, 0, 0.22 * sin(t * TAU)))
+	_add("body", Vector3(0.38 * tuck, 0, 0.42 * sin(t * PI)))
+	_add("head", Vector3(-0.22 * tuck, 0, 0))
+	_add("arm_l", Vector3(-0.45 * tuck, 0, 0.75 * tuck))
+	_add("arm_r", Vector3(-0.45 * tuck, 0, -0.75 * tuck))
+	_add("leg_l", Vector3(0.72 * tuck, 0, 0.22 * tuck))
+	_add("leg_r", Vector3(0.52 * tuck, 0, -0.22 * tuck))
+
+func _pose_roll() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["roll"]), 0.0, 1.0)
+	var turn := sin(t * PI)
+	_add("root", Vector3(0, 0, TAU * t))
+	_add("body", Vector3(0.72 * turn, 0, 0))
+	_add("head", Vector3(-0.4 * turn, 0, 0))
+	_add("arm_l", Vector3(-0.7 * turn, 0, 0.55 * turn))
+	_add("arm_r", Vector3(-0.7 * turn, 0, -0.55 * turn))
+	_add("leg_l", Vector3(0.9 * turn, 0, 0.25))
+	_add("leg_r", Vector3(0.9 * turn, 0, -0.25))
+
+func _pose_guard() -> void:
+	var pulse := sin(_clock * 2.4) * 0.035
+	_add("body", Vector3(0.12 + pulse, 0, 0))
+	_add("arm_l", Vector3(-0.82, 0, 0.58))
+	_add("arm_r", Vector3(-0.92, 0, -0.5))
+	_add("head", Vector3(-0.12, 0, 0))
+	_add("leg_l", Vector3(0.08, 0, 0.08))
+	_add("leg_r", Vector3(-0.08, 0, -0.08))
+	_add("shoulder_l", Vector3(-0.18, 0, 0.1))
+	_add("shoulder_r", Vector3(-0.18, 0, -0.1))
+
+func _pose_parry() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["parry"]), 0.0, 1.0)
+	var snap := sin(t * PI)
+	_add("arm_l", Vector3(-1.15 * snap, 0.35 * snap, 0.75 * snap))
+	_add("arm_r", Vector3(-0.65 * snap, -0.25 * snap, -0.45 * snap))
+	_add("body", Vector3(-0.18 * snap, -0.28 * snap, 0.08 * snap))
+	_add("head", Vector3(0.12 * snap, 0, 0))
+	_add("leg_l", Vector3(0.2 * snap, 0, 0))
+	_add("leg_r", Vector3(-0.18 * snap, 0, 0))
+
+func _pose_bow_draw() -> void:
+	var draw := 0.65 + sin(_clock * 1.2) * 0.025
+	_add("arm_l", Vector3(-0.22, 0.0, 0.92))
+	_add("arm_r", Vector3(-1.15 * draw, -0.15, -0.82))
+	_add("body", Vector3(0.04, -0.2, 0.0))
+	_add("head", Vector3(-0.06, -0.12, 0.0))
+	_add("hips", Vector3(0, -0.08, 0))
+
+func _pose_eat() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["eat"]), 0.0, 1.0)
+	var lift := sin(clampf(t / 0.62, 0.0, 1.0) * PI * 0.5)
+	var chew := sin(_clock * 16.0) * 0.045 * _phase(t, 0.38, 0.82)
+	_add("arm_r", Vector3(-1.15 * lift, 0, -0.18 * lift))
+	_add("head", Vector3(0.28 * lift + chew, 0, 0))
+	_add("jaw", Vector3(chew * 2.0, 0, 0))
+	_add("body", Vector3(-0.08 * lift, 0, 0))
+
+func _pose_drink() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["drink"]), 0.0, 1.0)
+	var lift := _phase(t, 0.08, 0.42) * (1.0 - _phase(t, 0.78, 1.0))
+	_add("arm_r", Vector3(-1.45 * lift, 0.08, -0.2 * lift))
+	_add("head", Vector3(-0.32 * lift, 0, 0))
+	_add("body", Vector3(-0.06 * lift, 0, 0))
+	_add("jaw", Vector3(sin(_clock * 5.0) * 0.02 * lift, 0, 0))
+
+func _pose_fish() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["fish"]), 0.0, 1.0)
+	var cast := sin(t * PI)
+	_add("arm_r", Vector3(-0.8 * cast, 0.15 * cast, -0.65 * cast))
+	_add("arm_l", Vector3(-0.35 * cast, 0, 0.3 * cast))
+	_add("body", Vector3(0.08 * cast, 0, -0.12 * cast))
+	_add("head", Vector3(0.12 * cast, 0, 0))
+
+func _pose_sit() -> void:
+	var pulse := sin(_clock * 1.8) * 0.018
+	_add("body", Vector3(-0.28 + pulse, 0, 0))
+	_add("hips", Vector3(0.18, 0, 0))
+	_add("leg_l", Vector3(1.05, 0, 0.08))
+	_add("leg_r", Vector3(1.05, 0, -0.08))
+	_add("arm_l", Vector3(-0.18, 0, 0.22))
+	_add("arm_r", Vector3(-0.18, 0, -0.22))
+	_add("head", Vector3(-0.02 + pulse, 0, 0))
+
+func _pose_sleep() -> void:
+	var breath := sin(_clock * 1.25) * 0.035
+	_add("root", Vector3(-PI * 0.5, 0, 0))
+	_add("body", Vector3(breath, 0, 0))
+	_add("head", Vector3(0.08 + breath * 0.4, 0, 0.08))
+	_add("arm_l", Vector3(0.25, 0, 0.38))
+	_add("arm_r", Vector3(0.25, 0, -0.38))
+	_add("leg_l", Vector3(0.12, 0, 0.1))
+	_add("leg_r", Vector3(0.12, 0, -0.1))
+
+func _pose_cheer() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["cheer"]), 0.0, 1.0)
+	var lift := sin(t * PI)
+	var bounce := absf(sin(t * TAU * 1.5))
+	_add("arm_l", Vector3(-2.25 * lift, 0, 0.55 * lift))
+	_add("arm_r", Vector3(-2.25 * lift, 0, -0.55 * lift))
+	_add("body", Vector3(-0.12 * lift - 0.08 * bounce, 0, 0))
+	_add("head", Vector3(-0.18 * lift, 0, 0))
+	_add("leg_l", Vector3(-0.18 * bounce, 0, 0.08))
+	_add("leg_r", Vector3(0.18 * bounce, 0, -0.08))
+
+func _pose_dance() -> void:
+	var beat := sin(_clock * 7.2)
+	var sway := sin(_clock * 3.6)
+	_add("body", Vector3(0.04 + absf(beat) * 0.07, sway * 0.18, beat * 0.12))
+	_add("head", Vector3(-0.04 + sin(_clock * 5.4) * 0.08, -sway * 0.12, 0))
+	_add("arm_l", Vector3(-0.85 + beat * 0.5, 0, 0.55 + sway * 0.35))
+	_add("arm_r", Vector3(-0.85 - beat * 0.5, 0, -0.55 - sway * 0.35))
+	_add("leg_l", Vector3(beat * 0.32, 0, sway * 0.15))
+	_add("leg_r", Vector3(-beat * 0.32, 0, -sway * 0.15))
+	_add("hips", Vector3(0, sway * 0.16, beat * 0.08))
+
+func _pose_climb() -> void:
+	var s := sin(_clock * 5.4)
+	var c := cos(_clock * 5.4)
+	_add("arm_l", Vector3(-1.2 - s * 0.45, 0, 0.22))
+	_add("arm_r", Vector3(-1.2 + s * 0.45, 0, -0.22))
+	_add("leg_l", Vector3(s * 0.55, 0, 0))
+	_add("leg_r", Vector3(-s * 0.55, 0, 0))
+	_add("body", Vector3(0.18 + absf(c) * 0.05, 0, 0))
+	_add("head", Vector3(-0.1, 0, 0))
+
+func _pose_swim(_dt: float) -> void:
+	var s := sin(_clock * 4.2)
+	var c := cos(_clock * 4.2)
+	var depth := 0.65 + _swim_depth * 0.35
+	_add("body", Vector3(0.95 * depth, 0, s * 0.05))
+	_add("head", Vector3(-0.55 * depth, 0, -s * 0.04))
+	_add("arm_l", Vector3(-0.95 + s * 0.72, 0, 0.55))
+	_add("arm_r", Vector3(-0.95 - s * 0.72, 0, -0.55))
+	_add("leg_l", Vector3(s * 0.48, 0, 0.12))
+	_add("leg_r", Vector3(-s * 0.48, 0, -0.12))
+	_add("foot_l", Vector3(c * 0.35, 0, 0))
+	_add("foot_r", Vector3(-c * 0.35, 0, 0))
+	_add("tail", Vector3(0, s * 0.25, c * 0.08))
+
+func _pose_glide() -> void:
+	var ripple := sin(_clock * 2.4) * 0.035
+	_add("body", Vector3(0.2 + ripple, 0, 0))
+	_add("arm_l", Vector3(-0.28, 0, 1.1))
+	_add("arm_r", Vector3(-0.28, 0, -1.1))
+	_add("wing_l", Vector3(0.02, 0, 0.12 + ripple))
+	_add("wing_r", Vector3(0.02, 0, -0.12 - ripple))
+	_add("leg_l", Vector3(0.32, 0, 0.08))
+	_add("leg_r", Vector3(0.32, 0, -0.08))
+	_add("tail", Vector3(0.12, 0, 0))
+
+func _pose_ride() -> void:
+	var bounce := sin(_clock * 8.0) * 0.035
+	_add("body", Vector3(-0.18 + bounce, 0, 0))
+	_add("hips", Vector3(0.2, 0, 0))
+	_add("leg_l", Vector3(0.9, 0, 0.12))
+	_add("leg_r", Vector3(0.9, 0, -0.12))
+	_add("arm_l", Vector3(-0.5, 0, 0.2))
+	_add("arm_r", Vector3(-0.5, 0, -0.2))
+	_add("head", Vector3(-0.05 + bounce, 0, 0))
+
+func _pose_land() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["land"]), 0.0, 1.0)
+	var impact := sin(t * PI)
+	_add("body", Vector3(0.45 * impact, 0, 0))
+	_add("head", Vector3(-0.2 * impact, 0, 0))
+	_add("arm_l", Vector3(-0.55 * impact, 0, 0.4 * impact))
+	_add("arm_r", Vector3(-0.55 * impact, 0, -0.4 * impact))
+	_add("leg_l", Vector3(0.55 * impact, 0, 0.12))
+	_add("leg_r", Vector3(0.55 * impact, 0, -0.12))
+
+func _pose_interact() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["interact"]), 0.0, 1.0)
+	var reach := sin(t * PI)
+	_add("arm_r", Vector3(-0.75 * reach, 0, -0.25 * reach))
+	_add("body", Vector3(-0.12 * reach, 0, 0))
+	_add("head", Vector3(0.18 * reach, 0, 0))
+
+func _pose_craft() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["craft"]), 0.0, 1.0)
+	var work := sin(_clock * 12.0) * _phase(t, 0.1, 0.9)
+	_add("arm_l", Vector3(-0.82 + work * 0.15, 0, 0.45))
+	_add("arm_r", Vector3(-0.9 - work * 0.15, 0, -0.45))
+	_add("body", Vector3(0.12, 0, 0))
+	_add("head", Vector3(0.25, 0, 0))
+
+func _pose_pet() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["pet"]), 0.0, 1.0)
+	var reach := sin(t * PI)
+	_add("arm_r", Vector3(-1.35 * reach, 0, -0.35 * reach))
+	_add("body", Vector3(-0.25 * reach, 0, 0.04 * reach))
+	_add("head", Vector3(0.22 * reach, 0, 0.08 * reach))
+
+func _pose_salute() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["salute"]), 0.0, 1.0)
+	var up := _phase(t, 0.0, 0.24) * (1.0 - _phase(t, 0.78, 1.0))
+	_add("arm_r", Vector3(-2.1 * up, 0, -0.7 * up))
+	_add("head", Vector3(0.08 * up, 0, 0.06 * up))
+	_add("body", Vector3(0, 0, -0.04 * up))
+
+func _pose_sneak(dt: float) -> void:
+	_phase += dt * (3.6 + speed * 0.2)
+	var s := sin(_phase)
+	_add("body", Vector3(0.32, 0, 0))
+	_add("head", Vector3(-0.18, 0, 0))
+	_add("leg_l", Vector3(s * 0.34, 0, 0))
+	_add("leg_r", Vector3(-s * 0.34, 0, 0))
+	_add("arm_l", Vector3(0.45 - s * 0.18, 0, 0.32))
+	_add("arm_r", Vector3(0.45 + s * 0.18, 0, -0.32))
+
+func _pose_stagger() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["stagger"]), 0.0, 1.0)
+	var sway := sin(t * PI * 2.0) * (1.0 - t)
+	_add("body", Vector3(0.18, 0, sway * 0.5))
+	_add("head", Vector3(-0.22, 0, -sway * 0.7))
+	_add("arm_l", Vector3(0.25, 0, 0.65))
+	_add("arm_r", Vector3(0.25, 0, -0.65))
+	_add("leg_l", Vector3(-0.18, 0, 0))
+	_add("leg_r", Vector3(0.18, 0, 0))
+
+func _pose_throw() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["throw"]), 0.0, 1.0)
+	var wind := _phase(t, 0.0, 0.35)
+	var release := sin(_phase(t, 0.35, 0.8) * PI)
+	_add("arm_r", Vector3(-1.3 * wind + 1.8 * release, 0.2 * release, -0.6 * wind))
+	_add("arm_l", Vector3(-0.3 * release, 0, 0.2 * release))
+	_add("body", Vector3(-0.12 * wind + 0.18 * release, -0.3 * release, 0))
+	_add("head", Vector3(0.12 * release, 0, 0))
+
+func _pose_mount() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["mount"]), 0.0, 1.0)
+	var lift := sin(t * PI)
+	_add("body", Vector3(-0.35 * lift, 0, 0.18 * lift))
+	_add("arm_l", Vector3(-0.8 * lift, 0, 0.45 * lift))
+	_add("arm_r", Vector3(-0.8 * lift, 0, -0.45 * lift))
+	_add("leg_l", Vector3(0.8 * lift, 0, 0.1))
+	_add("leg_r", Vector3(0.8 * lift, 0, -0.1))
+
+func _pose_dismount() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["dismount"]), 0.0, 1.0)
+	var drop := sin(t * PI)
+	_add("body", Vector3(0.32 * drop, 0, 0.12 * drop))
+	_add("arm_l", Vector3(-0.6 * drop, 0, 0.35 * drop))
+	_add("arm_r", Vector3(-0.6 * drop, 0, -0.35 * drop))
+	_add("leg_l", Vector3(0.55 * drop, 0, 0))
+	_add("leg_r", Vector3(0.35 * drop, 0, 0))
 
 ## Cross-fade from the previous pose and remember this frame's pose for the next transition.
 func _apply_blend(dt: float) -> void:
