@@ -95,7 +95,11 @@ func _test_foot_clearance(t: TestCtx) -> void:
 	driver.update(1.0 / 60.0)
 	t.check(left_leg.position.y > 0.0 or right_leg.position.y > 0.0, "walk cycle lifts the swinging foot")
 	t.check(body.position.y > 0.0, "walk cycle adds a small body bounce")
+	var lift_before_idle := maxf(left_leg.position.y, right_leg.position.y)
 	driver.set_state("idle", 0.0)
+	driver.update(1.0 / 60.0)
+	var lift_after_transition := maxf(left_leg.position.y, right_leg.position.y)
+	t.check(lift_after_transition > lift_before_idle * 0.45, "foot clearance blends instead of snapping when stopping")
 	for i in 24:
 		driver.update(1.0 / 60.0)
 	t.check(absf(left_leg.position.y) < 0.0001 and absf(right_leg.position.y) < 0.0001, "idle blend restores both feet to their rig rest positions")
