@@ -26,6 +26,8 @@ var wind_strength := 0.2
 var _clock := 0.0
 var _target_position := Vector3.ZERO
 var _pools: Dictionary = {}
+var _ambient_meshes: Dictionary = {}
+var _ambient_materials: Dictionary = {}
 var _enabled_kinds: Array[String] = []
 var _flock_events := 0
 var _active_particles := 0
@@ -66,29 +68,35 @@ func _build_pools() -> void:
 		_pools[kind] = pool
 
 func _mesh_for(kind: String) -> Mesh:
+	if _ambient_meshes.has(kind): return _ambient_meshes[kind] as Mesh
+	var mesh: Mesh
 	if kind == "bird":
-		var mesh := BoxMesh.new()
-		mesh.size = Vector3(0.14, 0.055, 0.24)
-		return mesh
-	if kind == "butterfly":
-		var mesh := PlaneMesh.new()
-		mesh.size = Vector2(0.16, 0.11)
-		return mesh
-	if kind == "pollen":
-		var mesh := SphereMesh.new()
-		mesh.radius = 0.018
-		mesh.height = 0.036
-		mesh.radial_segments = 5
-		mesh.rings = 3
-		return mesh
-	var sphere := SphereMesh.new()
-	sphere.radius = 0.035 if kind == "firefly" else 0.022
-	sphere.height = sphere.radius * 2.0
-	sphere.radial_segments = 6
-	sphere.rings = 3
-	return sphere
+		var box := BoxMesh.new()
+		box.size = Vector3(0.14, 0.055, 0.24)
+		mesh = box
+	elif kind == "butterfly":
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(0.16, 0.11)
+		mesh = plane
+	elif kind == "pollen":
+		var pollen := SphereMesh.new()
+		pollen.radius = 0.018
+		pollen.height = 0.036
+		pollen.radial_segments = 5
+		pollen.rings = 3
+		mesh = pollen
+	else:
+		var sphere := SphereMesh.new()
+		sphere.radius = 0.035 if kind == "firefly" else 0.022
+		sphere.height = sphere.radius * 2.0
+		sphere.radial_segments = 6
+		sphere.rings = 3
+		mesh = sphere
+	_ambient_meshes[kind] = mesh
+	return mesh
 
 func _material_for(kind: String) -> StandardMaterial3D:
+	if _ambient_materials.has(kind): return _ambient_materials[kind] as StandardMaterial3D
 	var material := StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	match kind:
@@ -103,9 +111,11 @@ func _material_for(kind: String) -> StandardMaterial3D:
 			material.albedo_color = Color("#D6E2E9")
 		"pollen":
 			material.albedo_color = Color("#E8D58C", 0.7)
+			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		_:
 			material.albedo_color = Color("#C6B18C", 0.55)
 			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_ambient_materials[kind] = material
 	return material
 
 func set_biome(value: String) -> void:
