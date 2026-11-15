@@ -42,6 +42,7 @@ func setup(id: String, type_id: String) -> void:
 	tamed_label.visible = false
 	add_child(tamed_label)
 	set_health(float(def.get("hp", 1)), float(def.get("hp", 1)))
+	WorldLod.attach(self, "creature", type_id, maxf(float(def.get("size", 1.0)) + 0.9, 1.8))
 
 func _get_game_data() -> Variant:
 	# Resolve the autoload through the SceneTree instead of a compile-time
@@ -84,7 +85,7 @@ func set_tame_state(stunned: bool, progress: float) -> void:
 		_tame_label.font_size = 64
 		_tame_label.outline_size = 12
 		_tame_label.position = Vector3(0, 2.4, 0)
-		add_child(_tame_label)
+		WorldLod.add_near_child(self, _tame_label)
 	var hearts := int(round(progress * 5.0))
 	var bar := ""
 	for i in 5: bar += "#" if i < hearts else "-"
@@ -106,7 +107,7 @@ func show_damage(amount: float, crit: bool) -> void:
 	l.outline_size = 14
 	l.modulate = Color(1.0, 0.82, 0.2) if crit else Color(1, 1, 1)
 	l.position = Vector3(randf_range(-0.3, 0.3), 1.8, 0.0)
-	add_child(l)
+	WorldLod.add_near_child(self, l)
 	var tw := create_tween()
 	tw.set_parallel(true)
 	tw.tween_property(l, "position:y", l.position.y + 1.1, 0.8)

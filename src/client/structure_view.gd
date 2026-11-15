@@ -11,8 +11,9 @@ var _lights: Dictionary = {}
 
 func add_structure(structure_id: String, building_type: String, world_pos: Vector3, yaw: float = 0.0) -> void:
 	remove_structure(structure_id)
+	position = world_pos
 	var visual := AssetCatalog.make_visual("structure", building_type)
-	visual.position = world_pos
+	visual.position = Vector3.ZERO
 	visual.rotation.y = yaw
 	add_child(visual)
 	_visuals[structure_id] = visual
@@ -20,7 +21,7 @@ func add_structure(structure_id: String, building_type: String, world_pos: Vecto
 	if building_type.to_lower().contains("campfire") or building_type.to_lower().contains("fire"):
 		var light := OmniLight3D.new()
 		light.name = "CampfireGlow"
-		light.position = world_pos + Vector3(0, 1.1, 0)
+		light.position = Vector3(0, 1.1, 0)
 		light.light_color = Color(1.0, 0.48, 0.18)
 		light.light_energy = 1.25
 		light.omni_range = 8.0
@@ -30,13 +31,14 @@ func add_structure(structure_id: String, building_type: String, world_pos: Vecto
 	if building_type == "beacon" or building_type == "hearth_cornerstone":
 		var glow := OmniLight3D.new()
 		glow.name = "BeaconGlow"
-		glow.position = world_pos + Vector3(0, 4.6 if building_type == "beacon" else 1.9, 0)
+		glow.position = Vector3(0, 4.6 if building_type == "beacon" else 1.9, 0)
 		glow.light_color = Color(0.5, 0.9, 1.0) if building_type == "beacon" else Color(1.0, 0.62, 0.25)
 		glow.light_energy = 1.4
 		glow.omni_range = 12.0
 		add_child(glow)
 		_lights[structure_id] = glow
 
+	WorldLod.attach(self, "structure", building_type, 4.2)
 
 func set_aquarium_fish(structure_id: String, fish_counts: Dictionary) -> void:
 	var visual := _visuals.get(structure_id) as Node3D

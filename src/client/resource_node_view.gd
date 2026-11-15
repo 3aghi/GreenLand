@@ -11,12 +11,15 @@ var _hit_timers: Dictionary = {}
 
 func add_node(node_id: String, node_type: String, world_pos: Vector3, yaw: float = 0.0) -> void:
 	remove_node(node_id)
+	position = world_pos
 	var visual := AssetCatalog.make_visual("node", node_type)
-	visual.position = world_pos
+	visual.position = Vector3.ZERO
 	visual.rotation.y = yaw
 	add_child(visual)
 	_nodes[node_id] = {"type": node_type, "position": world_pos, "yaw": yaw, "active": true}
 	_visuals[node_id] = visual
+	var height := 4.8 if ("tree" in node_type or "pine" in node_type) else 1.8
+	WorldLod.attach(self, "node", node_type, height)
 
 func remove_node(node_id: String) -> void:
 	if _visuals.has(node_id):
@@ -35,6 +38,7 @@ func hit(node_id: String) -> void:
 func deplete(node_id: String) -> void:
 	if not _nodes.has(node_id): return
 	(_nodes[node_id] as Dictionary)["active"] = false
+	WorldLod.set_impostor_active(self, false)
 	var visual := _visuals.get(node_id) as Node3D
 	if is_instance_valid(visual):
 		var tween := create_tween()
@@ -44,6 +48,7 @@ func deplete(node_id: String) -> void:
 func respawn(node_id: String) -> void:
 	if not _nodes.has(node_id): return
 	(_nodes[node_id] as Dictionary)["active"] = true
+	WorldLod.set_impostor_active(self, true)
 	var visual := _visuals.get(node_id) as Node3D
 	if is_instance_valid(visual):
 		visual.scale = Vector3.ZERO

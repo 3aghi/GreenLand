@@ -35,6 +35,7 @@ func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id
 	animation.bind(PlaceholderFactory.parts_of(avatar))
 	_create_name_tag()
 	_create_equipment_points()
+	WorldLod.attach(self, "player", p_id, 2.2)
 
 func set_display_name(value: String) -> void:
 	display_name = value

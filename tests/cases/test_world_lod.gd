@@ -1,0 +1,27 @@
+extends RefCounted
+## Distance LOD must switch the existing view between 3D and 2D without losing the near model.
+
+func run(t: TestCtx) -> void:
+	var root := Node3D.new()
+	var near_mesh := MeshInstance3D.new()
+	root.add_child(near_mesh)
+	var sprite := WorldLod.attach(root, "node", "oak_tree", 4.0)
+	t.check(sprite != null, "world LOD creates a distant sprite")
+	t.check(sprite.texture != null, "world LOD resolves its original silhouette texture")
+	var near_root := root.get_node_or_null("Near3D") as Node3D
+	t.check(near_root != null and near_root.get_child_count() == 1, "existing 3D child is preserved under the near container")
+	WorldLod.update(root, 80.0, "medium")
+	t.check(not near_root.visible and sprite.visible, "medium distance switches to the 2D impostor")
+	WorldLod.update(root, 20.0, "medium")
+	t.check(near_root.visible and not sprite.visible, "approaching restores the original 3D model")
+	WorldLod.update(root, 150.0, "medium")
+	t.check(not near_root.visible and not sprite.visible, "outer distance culls both representations")
+	WorldLod.update(root, 90.0, "medium")
+	t.check(not near_root.visible and sprite.visible, "returning inside cull radius restores impostor state")
+	WorldLod.set_impostor_active(root, false)
+	WorldLod.update(root, 90.0, "medium")
+	t.check(not sprite.visible, "depleted resource can suppress only its distant impostor")
+	WorldLod.set_impostor_active(root, true)
+	WorldLod.update(root, 90.0, "medium")
+	t.check(sprite.visible, "respawn restores the distant impostor")
+	root.free()

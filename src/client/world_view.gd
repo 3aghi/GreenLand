@@ -17,6 +17,41 @@ var _nodes: Dictionary = {}
 var _creatures: Dictionary = {}
 var _structures: Dictionary = {}
 var _npcs: Dictionary = {}
+const LOD_UPDATE_INTERVAL := 0.2
+var _lod_elapsed := 0.0
+var _graphics_quality := "medium"
+
+func set_graphics_quality(level: String) -> void:
+	_graphics_quality = GraphicsQuality.normalise(level)
+	_update_distance_lod()
+
+func _process(delta: float) -> void:
+	_lod_elapsed += delta
+	if _lod_elapsed < LOD_UPDATE_INTERVAL:
+		return
+	_lod_elapsed = 0.0
+	_update_distance_lod()
+
+func _update_distance_lod() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var camera_position := camera.global_position
+	var local_id := client.player_id if client != null else ""
+	_update_lod_collection(_players, camera_position, local_id, true)
+	_update_lod_collection(_nodes, camera_position, local_id)
+	_update_lod_collection(_creatures, camera_position, local_id)
+	_update_lod_collection(_structures, camera_position, local_id)
+	_update_lod_collection(_npcs, camera_position, local_id)
+
+func _update_lod_collection(collection: Dictionary, camera_position: Vector3, local_id: String, skip_local: bool = false) -> void:
+	for key in collection.keys():
+		var view := collection.get(key) as Node3D
+		if not is_instance_valid(view):
+			continue
+		var force_3d := skip_local and str(key) == local_id
+		var distance := camera_position.distance_to(view.global_position)
+		WorldLod.update(view, distance, _graphics_quality, force_3d)
 
 func _ready() -> void:
 	_ensure_roots()
@@ -136,6 +171,7 @@ func _add_player(pid: String, data: Dictionary) -> void:
 	_players[pid] = view
 	view.set_equipment(data.get("equip", {}), Game.data)
 	view.set_name_style(bool(data.get("in_safe_zone", false)), bool(data.get("pvp", false)))
+	WorldLod.attach(view, "player", pid, 2.2)
 
 func _local_map_id() -> int:
 	if client == null: return 1
@@ -168,6 +204,7 @@ func _add_creature(cid: String, data: Dictionary) -> void:
 	view.position = data.get("pos", Vector3.ZERO)
 	view.visible = bool(data.get("alive", true)) and (data.get("expedition", {}) as Dictionary).is_empty()
 	_creatures[cid] = view
+	WorldLod.attach(view, "creature", str(data.get("type", "")), 2.2)
 
 func _add_structure(sid: String, data: Dictionary) -> void:
 	if not _visible_on_map(data): return
@@ -195,15 +232,19 @@ func get_player_view(pid: String) -> PlayerView:
 
 func _add_npc(npc_id: String, data: Dictionary) -> void:
 	if _npcs.has(npc_id): return
+	var root := Node3D.new()
+	root.name = "NPC_" + npc_id
+	root.position = data.get("pos", Vector3.ZERO)
 	var visual := AssetCatalog.make_visual("creature", "harbor_trader")
-	visual.position = data.get("pos", Vector3.ZERO)
+	root.add_child(visual)
 	var tag := Label3D.new()
 	tag.text = Localization.tr_key("npc.harbor_trader")
 	tag.position = Vector3(0, 2.0, 0)
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	visual.add_child(tag)
-	npcs_root.add_child(visual)
-	_npcs[npc_id] = visual
+	root.add_child(tag)
+	npcs_root.add_child(root)
+	WorldLod.attach(root, "npc", "harbor_trader", 2.2)
+	_npcs[npc_id] = root
 
 var _last_target_action := ""
 
