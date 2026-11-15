@@ -119,7 +119,7 @@ func _on_hud_action(action_id: String) -> void:
 		"jump":
 			if jump_clock < 0.0:
 				jump_clock = 0.0
-				local_view.set_action("jump")
+				if local_view != null: local_view.set_action("jump")
 		"sprint_toggle":
 			sprint_on = not sprint_on
 			EventBus.toast_requested.emit("ui.sprint_on" if sprint_on else "ui.sprint_off", [])
