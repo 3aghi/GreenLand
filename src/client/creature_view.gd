@@ -77,6 +77,20 @@ func set_target(pos: Vector3) -> void:
 	elif not animation.is_busy():
 		animation.set_state("idle", 0.0)
 
+## Explicit visual traversal override for special creature states (swim, glide, climb, ride).
+func set_motion_mode(mode: String) -> void:
+	_motion_mode = mode if mode in ["ground", "swim", "glide", "climb", "ride"] else "ground"
+	animation.set_locomotion_mode(_motion_mode)
+
+func set_action(action: String) -> void:
+	var value := action.to_lower()
+	if value == "bite" or value == "headbutt": value = "attack"
+	if value == "fly": value = "glide"
+	animation.set_state(value, 1.0)
+
+func set_secondary_motion_enabled(enabled: bool) -> void:
+	secondary_motion.set_enabled(enabled)
+
 func set_health(current: float, maximum: float) -> void:
 	if health_label == null: return
 	health_label.text = "%d / %d" % [int(current), int(maximum)]
