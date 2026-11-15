@@ -92,6 +92,17 @@ func play_interaction(structure_id: String, action: String = "interact") -> void
 	var driver := visual.get_node_or_null("WorldMotionDriver") as WorldMotionDriver
 	if driver != null: driver.trigger_interaction(action)
 
+func visual_diagnostics() -> Dictionary:
+	var report := {"structures": _visuals.size(), "animated": 0, "motion_profiles": []}
+	for structure_id in _visuals:
+		var visual := _visuals[structure_id] as Node3D
+		if not is_instance_valid(visual): continue
+		var driver := visual.get_node_or_null("WorldMotionDriver") as WorldMotionDriver
+		if driver != null:
+			report["animated"] += 1
+			report["motion_profiles"].append(driver.motion_status())
+	return report
+
 func set_visual_quality(level: String) -> void:
 	var value := GraphicsQuality.normalise(level)
 	for visual in _visuals.values():
