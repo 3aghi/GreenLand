@@ -172,6 +172,12 @@ func held_tool_kind() -> String:
 		return "bow"
 	if id.ends_with("sword") or "sword" in id:
 		return "sword"
+	if "spear" in id or "lance" in id:
+		return "spear"
+	if "staff" in id or "wand" in id or "orb" in id:
+		return "staff"
+	if "dagger" in id or "dual" in id:
+		return "dual"
 	return ""
 
 var _equip: Dictionary = {}
