@@ -136,6 +136,7 @@ func _on_hud_action(action_id: String) -> void:
 				# Reuse the equipped item identity to select a matching attack pose.
 				if local_view.has_method("held_tool_kind"):
 					var kind := str(local_view.held_tool_kind())
+					style = AnimationActionProfiles.weapon_style(kind)
 					match kind:
 						"axe": anim = "chop"; style = "heavy"
 						"pickaxe": anim = "mine"; style = "heavy"
