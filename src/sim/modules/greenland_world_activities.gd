@@ -261,6 +261,7 @@ func _contract_board(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictiona
 			"name_key": str(definition.get("name_key", "")),
 			"desc_key": str(definition.get("desc_key", "")),
 			"tier": int(definition.get("tier", 1)),
+			"min_level": int(definition.get("min_level", 1)),
 			"objectives": definition.get("objectives", []).duplicate(true),
 			"site": definition.get("site", {}).duplicate(true),
 			"rewards": definition.get("rewards", {}).duplicate(true),
