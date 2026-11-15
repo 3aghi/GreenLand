@@ -1734,5 +1734,6 @@
   "contract.site.m13_contract_24": "Ancient Marker",
   "contract.site.m13_contract_25": "Hidden Spring",
   "contract.site.m13_contract_26": "Driftwood Cove",
-  "ui.contract_board_near_portal": "Stand beside this map's portal, then read the board."
+  "ui.contract_board_near_portal": "Stand beside this map's portal, then read the board.",
+  "ui.contract_level_required": "Requires level %s"
 }
