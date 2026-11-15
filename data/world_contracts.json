@@ -117,8 +117,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 37.8,
-        "z": -70.5,
+        "x": 33.4,
+        "z": -41.5,
         "radius": 10,
         "name_key": "contract.site.m1_contract_03"
       }
@@ -434,8 +434,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 76.8,
-        "z": -68.6,
+        "x": 80.2,
+        "z": -67.1,
         "radius": 10,
         "name_key": "contract.site.m1_contract_11"
       }
@@ -628,8 +628,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 15.5,
-        "z": -54.9,
+        "x": 12.2,
+        "z": -50.9,
         "radius": 10,
         "name_key": "contract.site.m1_contract_16"
       }
@@ -944,8 +944,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 46.8,
-        "z": -64.9,
+        "x": 54.1,
+        "z": -43.3,
         "radius": 10,
         "name_key": "contract.site.m1_contract_24"
       }
@@ -1143,8 +1143,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 62.5,
-        "z": -50,
+        "x": 63.8,
+        "z": -48,
         "radius": 10,
         "name_key": "contract.site.m2_contract_03"
       }
@@ -1654,8 +1654,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 35.8,
-        "z": -44.3,
+        "x": 35.5,
+        "z": -41.2,
         "radius": 10,
         "name_key": "contract.site.m2_contract_16"
       }
@@ -3273,8 +3273,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 27.7,
-        "z": -122.9,
+        "x": 26.4,
+        "z": -126.9,
         "radius": 10,
         "name_key": "contract.site.m4_contract_05"
       }
@@ -3784,8 +3784,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 0.5,
-        "z": -103,
+        "x": 0,
+        "z": -103.2,
         "radius": 10,
         "name_key": "contract.site.m4_contract_18"
       }
@@ -3900,8 +3900,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 137,
-        "z": -103.9,
+        "x": 138.8,
+        "z": -97.2,
         "radius": 10,
         "name_key": "contract.site.m4_contract_21"
       }
@@ -4104,8 +4104,8 @@
       ],
       "repeatable": false,
       "site": {
-        "x": 43.8,
-        "z": -118.1,
+        "x": 45,
+        "z": -128.7,
         "radius": 10,
         "name_key": "contract.site.m4_contract_26"
       }
@@ -4299,8 +4299,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 73.8,
-        "z": -102.1,
+        "x": 79.3,
+        "z": -104.9,
         "radius": 10,
         "name_key": "contract.site.m5_contract_05"
       }
@@ -4499,8 +4499,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 4.8,
-        "z": -79.9,
+        "x": -3.5,
+        "z": -78.7,
         "radius": 10,
         "name_key": "contract.site.m5_contract_10"
       }
@@ -4810,8 +4810,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 41,
-        "z": -94.5,
+        "x": 44.6,
+        "z": -128.8,
         "radius": 10,
         "name_key": "contract.site.m5_contract_18"
       }
@@ -5208,8 +5208,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 6.5,
-        "z": -56.6,
+        "x": 6.4,
+        "z": -56.5,
         "radius": 10,
         "name_key": "contract.site.m6_contract_02"
       }
@@ -5525,8 +5525,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 35.8,
-        "z": -71.5,
+        "x": 26.9,
+        "z": -43,
         "radius": 10,
         "name_key": "contract.site.m6_contract_10"
       }
@@ -5836,8 +5836,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 74.9,
-        "z": -70.7,
+        "x": 80.7,
+        "z": -68.3,
         "radius": 10,
         "name_key": "contract.site.m6_contract_18"
       }
@@ -6035,8 +6035,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 14,
-        "z": -55.3,
+        "x": 11,
+        "z": -51.9,
         "radius": 10,
         "name_key": "contract.site.m6_contract_23"
       }
@@ -6234,8 +6234,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 28.2,
-        "z": -49.5,
+        "x": 26.1,
+        "z": -43.2,
         "radius": 10,
         "name_key": "contract.site.m7_contract_02"
       }
@@ -6551,8 +6551,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 61.1,
-        "z": -51.7,
+        "x": 63.6,
+        "z": -47.8,
         "radius": 10,
         "name_key": "contract.site.m7_contract_10"
       }
@@ -7061,8 +7061,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 34.6,
-        "z": -45.3,
+        "x": 34.1,
+        "z": -41.4,
         "radius": 10,
         "name_key": "contract.site.m7_contract_23"
       }
@@ -8481,8 +8481,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 118.6,
-        "z": -124.6,
+        "x": 99.3,
+        "z": -115.4,
         "radius": 10,
         "name_key": "contract.site.m9_contract_07"
       }
@@ -8681,8 +8681,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 24.3,
-        "z": -123.6,
+        "x": 23.4,
+        "z": -125.8,
         "radius": 10,
         "name_key": "contract.site.m9_contract_12"
       }
@@ -9390,8 +9390,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 25.3,
-        "z": -99.8,
+        "x": 9,
+        "z": -116.2,
         "radius": 10,
         "name_key": "contract.site.m10_contract_04"
       }
@@ -9707,8 +9707,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 71,
-        "z": -104.1,
+        "x": 77.5,
+        "z": -108.1,
         "radius": 10,
         "name_key": "contract.site.m10_contract_12"
       }
@@ -9901,8 +9901,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 2.5,
-        "z": -80,
+        "x": -3.6,
+        "z": -79.2,
         "radius": 10,
         "name_key": "contract.site.m10_contract_17"
       }
@@ -10222,8 +10222,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 38.4,
-        "z": -95.6,
+        "x": 33.4,
+        "z": -128.5,
         "radius": 10,
         "name_key": "contract.site.m10_contract_25"
       }
@@ -10416,8 +10416,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 62.5,
-        "z": -81.8,
+        "x": 83.6,
+        "z": -78.8,
         "radius": 10,
         "name_key": "contract.site.m11_contract_04"
       }
@@ -10927,8 +10927,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 33.8,
-        "z": -72.5,
+        "x": 20.4,
+        "z": -45.6,
         "radius": 10,
         "name_key": "contract.site.m11_contract_17"
       }
@@ -11248,8 +11248,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 72.9,
-        "z": -72.8,
+        "x": 81.3,
+        "z": -69.7,
         "radius": 10,
         "name_key": "contract.site.m11_contract_25"
       }
@@ -11642,8 +11642,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 26.8,
-        "z": -50.3,
+        "x": 24.4,
+        "z": -43.9,
         "radius": 10,
         "name_key": "contract.site.m12_contract_09"
       }
@@ -11953,8 +11953,8 @@
       ],
       "repeatable": true,
       "site": {
-        "x": 59.6,
-        "z": -53.4,
+        "x": 63.2,
+        "z": -47.6,
         "radius": 10,
         "name_key": "contract.site.m12_contract_17"
       }
