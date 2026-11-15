@@ -23,6 +23,7 @@ var _action := ""
 var _swing_count := 0
 var _spark_pool: Array[Dictionary] = []
 var _spark_materials: Dictionary = {}
+var _spark_mesh: SphereMesh
 var _spark_cursor := 0
 var _spark_events := 0
 
@@ -86,15 +87,15 @@ func stop() -> void:
 	_life = minf(_life, _duration * 0.58)
 
 func _build_spark_pool() -> void:
+	_spark_mesh = SphereMesh.new()
+	_spark_mesh.radius = 0.025
+	_spark_mesh.height = 0.05
+	_spark_mesh.radial_segments = 6
+	_spark_mesh.rings = 3
 	for i in 14:
 		var spark := MeshInstance3D.new()
 		spark.name = "WeaponImpactSpark_%02d" % i
-		var sphere := SphereMesh.new()
-		sphere.radius = 0.025
-		sphere.height = 0.05
-		sphere.radial_segments = 6
-		sphere.rings = 3
-		spark.mesh = sphere
+		spark.mesh = _spark_mesh
 		spark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		spark.visible = false
 		add_child(spark)
