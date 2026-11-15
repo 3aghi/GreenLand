@@ -148,11 +148,13 @@ var _held_slot := "weapon"
 var _held_item := ""
 var _held_node: Node3D = null
 var _held_timer := 0.0
+var _equipment_visuals: Array[Node3D] = []
 
 ## Remember the equipped items (slot -> item id) and refresh the 3D item in the right hand.
 func set_equipment(equip: Dictionary, data: GameData) -> void:
-	_equip = equip.duplicate()
+	_equip = equip.duplicate(true)
 	_refresh_held(data)
+	_refresh_equipment(data)
 
 ## Switch which equipped item is shown in hand: "weapon" or "tool". Reverts to the weapon after 4 s.
 func show_held(slot: String, data: GameData) -> void:
@@ -183,6 +185,49 @@ func _refresh_held(data: GameData) -> void:
 	model.rotation = Vector3(-1.25, 0, 0)
 	arm.add_child(model)
 	_held_node = model
+
+## Rebuilds visual-only gear from the existing equipped item IDs and data definitions.
+## Missing models/slots are skipped; the simulation equipment dictionary remains authoritative.
+func _refresh_equipment(data: GameData) -> void:
+	for visual in _equipment_visuals:
+		if is_instance_valid(visual): visual.queue_free()
+	_equipment_visuals.clear()
+	if data == null or avatar == null: return
+	var parts := PlaceholderFactory.parts_of(avatar)
+	for equip_key in _equip:
+		var item_value: Variant = _equip[equip_key]
+		var item_id := str(item_value.get("item_id", item_value.get("id", ""))) if item_value is Dictionary else str(item_value)
+		if item_id.is_empty() or item_id in ["", "none", "null"]: continue
+		if str(equip_key) in ["weapon", "tool"]: continue
+		var definition := data.get_def("items", item_id)
+		if definition.is_empty(): continue
+		var slot := EquipmentModelFactory.slot_for(item_id, definition, str(equip_key))
+		if not EquipmentModelFactory.supports_slot(slot): continue
+		if slot in ["gloves", "hands"]:
+			for side in ["l", "r"]:
+				var arm := parts.get("arm_" + side) as Node3D
+				if arm == null: continue
+				var hand_model := EquipmentModelFactory.build(item_id, definition, slot, side)
+				if hand_model != null:
+					arm.add_child(hand_model)
+					_equipment_visuals.append(hand_model)
+			continue
+		var target: Node3D = null
+		match slot:
+			"head": target = parts.get("head") as Node3D
+			"chest", "back", "neck", "waist", "accessory": target = parts.get("body") as Node3D
+			"legs", "feet": target = parts.get("root") as Node3D
+			"shield", "offhand": target = parts.get("arm_l") as Node3D
+			"ring": target = parts.get("arm_r") as Node3D
+		if target == null: continue
+		var model := EquipmentModelFactory.build(item_id, definition, slot)
+		if model == null: continue
+		target.add_child(model)
+		_equipment_visuals.append(model)
+
+## External callers may refresh the appearance after an outfit or gear change.
+func refresh_equipment_visuals(data: GameData) -> void:
+	_refresh_equipment(data)
 
 func attach_equipment(slot: String, visual: Node3D) -> void:
 	if not equipment_points.has(slot) or visual == null:
