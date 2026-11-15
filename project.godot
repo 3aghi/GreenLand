@@ -1,5 +1,5 @@
 ; Engine configuration file.
-; Edit with care. Target engine: Godot 4.3 – 4.7 (tested on 4.7) (GDScript).
+; Edit with care. Target engine: Godot 4.7.2 (project upgraded; tests pass on 4.3 and 4.7.2) (GDScript).
 
 config_version=5
 

@@ -2,7 +2,7 @@
 
 ## Local debug export
 
-1. Install Godot 4.3–4.7 (or the matching 4.x patch used by the project) with Android export templates.
+1. Install Godot 4.7.2 (or the matching 4.x patch used by the project) with Android export templates.
 2. Install Android SDK command-line tools and configure the SDK/JDK paths in Godot Editor → Editor Settings → Export → Android.
 3. Open this project, let the editor import resources, then run `scenes/main.tscn`.
 4. Run the automated script with `godot --headless --path . -s res://tests/run_tests.gd`.
@@ -12,7 +12,7 @@ The preset targets arm64-v8a and requests Internet/network-state access for LAN/
 
 ## Dedicated server
 
-Run the separate headless scene with Godot 4.3–4.7:
+Run the separate headless scene with Godot 4.7.2:
 
 `godot --headless --path . res://scenes/server.tscn -- --server --port 7777 --world world1`
 
