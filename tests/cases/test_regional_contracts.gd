@@ -1,0 +1,100 @@
+extends RefCounted
+## Rotating regional contracts use the existing world-activities module and player snapshot.
+
+func run(t: TestCtx) -> void:
+	var data := GameData.new()
+	t.check(data.load_all(), "all game tables including world contracts load")
+	var root: Dictionary = data.table("world_contracts")
+	var contracts: Dictionary = root.get("contracts", {})
+	t.check(contracts.size() >= 300, "regional catalogue contains broad map coverage")
+	for map_id in range(1, 14):
+		var count := 0
+		for contract_id in contracts:
+			if int(contracts[contract_id].get("map_id", 0)) == map_id:
+				count += 1
+		t.check(count >= 20, "map %d has at least twenty contracts" % map_id)
+	var sim := Simulation.new(data)
+	sim.add_player("contractor", "Contractor")
+	var player: Dictionary = sim.world.players["contractor"]
+	var board_position := Vector3.ZERO
+	for sid in sim.world.structures:
+		var structure: Dictionary = sim.world.structures[sid]
+		if str(structure.get("building_id", "")) == "map_portal":
+			board_position = structure.get("pos", Vector3.ZERO)
+			break
+	player["pos"] = board_position
+	var board_result := sim.submit("contractor", {"type": "gl_contract_board"})
+	t.check(bool(board_result.get("ok", false)), "regional board is readable beside a map portal")
+	var board_events := sim.drain_events()
+	var board: Dictionary = {}
+	for event in board_events:
+		if str(event.get("type", "")) == "gl_contract_board":
+			board = event
+	t.check(board.has("offers"), "board event contains current offers")
+	t.eq((board.get("offers", []) as Array).size(), 4, "board exposes four rotating offers")
+	if (board.get("offers", []) as Array).is_empty():
+		return
+	var offer: Dictionary = board["offers"][0]
+	var contract_id := str(offer.get("id", ""))
+	var definition: Dictionary = contracts.get(contract_id, {})
+	var accepted := sim.submit("contractor", {"type": "gl_contract_accept", "contract_id": contract_id})
+	t.check(bool(accepted.get("ok", false)), "offered regional contract can be accepted")
+	t.check((player.get("gl_contracts_active", {}) as Dictionary).has(contract_id), "accepted contract is saved on the player")
+	var active: Dictionary = player["gl_contracts_active"]
+	var state: Dictionary = active[contract_id]
+	var progress: Array = state.get("progress", [])
+	var objectives: Array = definition.get("objectives", [])
+	for index in mini(progress.size(), objectives.size()):
+		var objective: Dictionary = objectives[index]
+		var objective_state: Dictionary = progress[index]
+		var amount := int(objective_state.get("baseline", 0)) + int(objective_state.get("required", 1))
+		var kind := str(objective.get("type", ""))
+		match kind:
+			"gather":
+				var gathered: Dictionary = player.get("gathered", {})
+				gathered[str(objective.get("item", ""))] = amount
+				player["gathered"] = gathered
+			"harvest":
+				var harvested: Dictionary = player.get("harvested", {})
+				harvested[str(objective.get("item", ""))] = amount
+				player["harvested"] = harvested
+			"craft":
+				var crafted: Dictionary = player.get("crafted", {})
+				crafted[str(objective.get("recipe", ""))] = amount
+				player["crafted"] = crafted
+			"kill":
+				var kills: Dictionary = player.get("kills", {})
+				kills[str(objective.get("creature", ""))] = amount
+				player["kills"] = kills
+			"tame":
+				var tamed: Dictionary = player.get("tamed", {})
+				tamed[str(objective.get("creature", ""))] = amount
+				player["tamed"] = tamed
+			"build":
+				var built: Dictionary = player.get("built", {})
+				built[str(objective.get("building", ""))] = amount
+				player["built"] = built
+			"map":
+				var visited: Dictionary = player.get("visited_maps", {})
+				visited[str(int(objective.get("map_id", 1)))] = true
+				player["visited_maps"] = visited
+			"dungeon_clear":
+				var cleared: Dictionary = player.get("dungeons_cleared", {})
+				for n in range(amount):
+					cleared["test_dungeon_%d" % n] = true
+				player["dungeons_cleared"] = cleared
+	for step in 4:
+		sim.advance(0.25)
+	active = player.get("gl_contracts_active", {})
+	state = active.get(contract_id, {})
+	t.check(bool(state.get("complete", false)), "contract progress updates from authoritative player counters")
+	var xp_before := int(player.get("xp", 0))
+	var claimed := sim.submit("contractor", {"type": "gl_contract_claim", "contract_id": contract_id})
+	t.check(bool(claimed.get("ok", false)), "completed contract can be claimed at its board")
+	t.check(not (player.get("gl_contracts_active", {}) as Dictionary).has(contract_id), "claimed contract leaves active slots")
+	t.check(int(player.get("xp", 0)) > xp_before, "claim grants its configured experience")
+	var history: Dictionary = player.get("gl_contract_history", {})
+	t.check(history.has(contract_id), "claim cycle is recorded to prevent duplicate rewards")
+	var snapshot := sim.snapshot()
+	var restored := WorldState.from_dict(snapshot)
+	t.check((restored.players["contractor"].get("gl_contract_history", {}) as Dictionary).has(contract_id), "contract claim history survives world save/load")
