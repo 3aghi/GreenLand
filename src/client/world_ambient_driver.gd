@@ -110,7 +110,9 @@ func _material_for(kind: String) -> StandardMaterial3D:
 
 func set_biome(value: String) -> void:
 	biome = value.to_lower()
-	_enabled_kinds = BIOME_PROFILES.get(biome, BIOME_PROFILES["fantasy"]).duplicate()
+	_enabled_kinds.clear()
+	for kind in BIOME_PROFILES.get(biome, BIOME_PROFILES["fantasy"]):
+		_enabled_kinds.append(str(kind))
 	_refresh_visibility()
 
 func set_weather(value: String) -> void:
@@ -134,17 +136,20 @@ func set_quality(value: String) -> void:
 	quality = value if value in ["low", "medium", "high"] else "medium"
 	_refresh_visibility()
 
-func _refresh_visibility() -> void:
+func _kind_enabled(kind: String, index: int) -> bool:
 	var night := time_of_day < 6.0 or time_of_day >= 19.0
 	var limit := 4 if quality == "low" else (10 if quality == "medium" else 20)
+	var enabled := kind in _enabled_kinds and index < limit
+	if kind == "firefly": enabled = enabled and night and weather not in ["storm", "blizzard"]
+	if kind == "bird": enabled = enabled and not night and weather not in ["storm", "blizzard"]
+	return enabled
+
+func _refresh_visibility() -> void:
 	for kind in _pools:
-		var enabled := kind in _enabled_kinds
-		if kind == "firefly": enabled = enabled and night and weather not in ["storm", "blizzard"]
-		if kind == "bird": enabled = enabled and not night and weather not in ["storm", "blizzard"]
 		var pool: Array = _pools[kind]
 		for i in pool.size():
 			var node := pool[i]["node"] as MeshInstance3D
-			node.visible = enabled and i < limit
+			node.visible = _kind_enabled(str(kind), i)
 
 func trigger_birds_flush(world_position: Vector3, strength: float = 1.0) -> void:
 	if not _pools.has("bird"): return
@@ -199,7 +204,7 @@ func _process(delta: float) -> void:
 				entry["life"] = life
 				entry["velocity"] = velocity
 				if life <= 0.0:
-					node.visible = false
+					node.visible = _kind_enabled(str(kind), i)
 					pool[i] = entry
 					continue
 			else:
