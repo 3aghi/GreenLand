@@ -93,6 +93,15 @@ static func weapon_style(item_kind: String) -> String:
 		"sword": return "melee"
 		_: return "melee"
 
+static func is_emote(action: String) -> bool:
+	return style_for(action) == "emote"
+
+static func is_combat(action: String) -> bool:
+	return style_for(action) in ["melee", "heavy", "magic", "bow", "spear", "dual", "defense"]
+
+static func label_for(action: String) -> String:
+	return resolve(action).replace("_", " ").capitalize()
+
 static func action_ids() -> Array[String]:
 	var result: Array[String] = []
 	for key in ACTIONS: result.append(str(key))
