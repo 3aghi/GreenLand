@@ -154,7 +154,7 @@ NEXT: Claude with Godot should inspect run `43695804513` for static checks, reso
 
 ## 2026-11-15 — Quill — 5K+ Animation, 3D and icon expansion
 
-BRANCH: `quill/animation-icons-gameplay-expansion` (branched from current main after checking team board and open PRs).
+BRANCH: `quill/animation-icons-gameplay-expansion` — [PR #4](https://github.com/3aghi/GreenLand/pull/4) (branched from current main after checking team board and open PRs).
 
 SCOPE: Owner requested at least 5,000 useful additional lines focused on 3D animation, icons, reuse of existing systems and overall gameplay presentation. GitHub compare reports **5,098 additions / 51 deletions across 27 files** (source + UI). This is a code contribution only; no tests, imports, render or APK were run in this GPT session.
 
