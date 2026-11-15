@@ -92,6 +92,28 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color)
 		"portal": _portal(ci, c, r, col)
 		"skull": _skull(ci, c, r, col)
 		"shield_round": _shield_round(ci, c, r, col)
+		"bed": _bed(ci, c, r, col)
+		"door": _door(ci, c, r, col)
+		"tree": _tree(ci, c, r, col)
+		"cooking_pot": _cooking_pot(ci, c, r, col)
+		"basket": _basket(ci, c, r, col)
+		"market": _market(ci, c, r, col)
+		"guild": _guild(ci, c, r, col)
+		"paw": _paw(ci, c, r, col)
+		"sun": _sun(ci, c, r, col)
+		"moon": _moon(ci, c, r, col)
+		"rain": _rain(ci, c, r, col)
+		"wind": _wind(ci, c, r, col)
+		"book": _book(ci, c, r, col)
+		"bag": _bag(ci, c, r, col)
+		"anchor": _anchor(ci, c, r, col)
+		"magic": _magic(ci, c, r, col)
+		"heart_pulse": _heart_pulse(ci, c, r, col)
+		"shovel": _shovel(ci, c, r, col)
+		"sickle": _sickle(ci, c, r, col)
+		"spear": _spear(ci, c, r, col)
+		"bell": _bell(ci, c, r, col)
+		"ring": _ring_icon(ci, c, r, col)
 		_: ci.draw_circle(c, r * 0.4, col)
 
 ## Picks the most specific glyph for an item (falls back to its category icon).
@@ -122,6 +144,23 @@ static func item_icon(item_id: String, category: String = "material") -> String:
 	if id.contains("anvil") or id.contains("forge"): return "anvil"
 	if id.contains("gear") or id.contains("mechanism"): return "gear"
 	if id.contains("portal") or id.contains("beacon"): return "portal"
+	if id.contains("bed") or id.contains("sleeping_bag"): return "bed"
+	if id.contains("door") or id.contains("wall") or id.contains("roof") or id.contains("stairs"): return "door"
+	if id.contains("tree") or id.contains("sapling") or id.contains("seed") or id.contains("wood"): return "tree"
+	if id.contains("pot") or id.contains("stew") or id.contains("soup"): return "cooking_pot"
+	if id.contains("basket") or id.contains("harvest"): return "basket"
+	if id.contains("market") or id.contains("trade"): return "market"
+	if id.contains("guild") or id.contains("union"): return "guild"
+	if id.contains("pet") or id.contains("paw"): return "paw"
+	if id.contains("book") or id.contains("recipe"): return "book"
+	if id.contains("bag") or id.contains("pouch") or id.contains("satchel"): return "bag"
+	if id.contains("anchor") or id.contains("dock"): return "anchor"
+	if id.contains("magic") or id.contains("rune") or id.contains("spell"): return "magic"
+	if id.contains("shovel"): return "shovel"
+	if id.contains("sickle"): return "sickle"
+	if id.contains("spear"): return "spear"
+	if id.contains("bell"): return "bell"
+	if id.contains("ring"): return "ring"
 	if id.contains("quest") or id.contains("mission"): return "quest"
 	if id.contains("skull") or id.contains("bone") or id.contains("fang"): return "skull"
 	if id.contains("fish") or id.contains("fin") or id.contains("seafood") or id.contains("koi") or id.contains("betta"): return "fish"
@@ -381,6 +420,144 @@ static func _shield_round(ci: CanvasItem, c: Vector2, r: float, col: Color) -> v
 	ci.draw_circle(c,r*0.76,col)
 	_poly(ci,[c+Vector2(0,-0.58*r),c+Vector2(0.48*r,-0.28*r),c+Vector2(0.4*r,0.28*r),c+Vector2(0,0.68*r),c+Vector2(-0.4*r,0.28*r),c+Vector2(-0.48*r,-0.28*r)],col.lightened(0.1))
 	_line(ci,c+Vector2(0,-0.38*r),c+Vector2(0,0.42*r),col.darkened(0.25),r*0.08)
+# --- world, survival and social glyphs ---------------------------------------
+static func _bed(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_rect(Rect2(c+Vector2(-0.72*r,-0.12*r),Vector2(1.44*r,0.58*r)),col,true)
+	ci.draw_rect(Rect2(c+Vector2(-0.62*r,-0.38*r),Vector2(0.46*r,0.32*r)),col.lightened(0.3),true)
+	_line(ci,c+Vector2(-0.78*r,0.48*r),c+Vector2(0.78*r,0.48*r),col,r*0.12)
+	_line(ci,c+Vector2(-0.72*r,0.46*r),c+Vector2(-0.72*r,0.82*r),col,r*0.1)
+	_line(ci,c+Vector2(0.72*r,0.46*r),c+Vector2(0.72*r,0.82*r),col,r*0.1)
+
+static func _door(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_rect(Rect2(c+Vector2(-0.52*r,-0.85*r),Vector2(1.04*r,1.7*r)),col,false,r*0.12)
+	_line(ci,c+Vector2(-0.38*r,-0.72*r),c+Vector2(0.38*r,-0.72*r),col.lightened(0.2),r*0.08)
+	ci.draw_circle(c+Vector2(0.32*r,0.08*r),r*0.07,col.lightened(0.3))
+	_line(ci,c+Vector2(-0.68*r,0.85*r),c+Vector2(0.68*r,0.85*r),col,r*0.1)
+
+static func _tree(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_line(ci,c+Vector2(0,0.82*r),c+Vector2(0,-0.18*r),col.darkened(0.25),r*0.2)
+	_poly(ci,[c+Vector2(0,-0.95*r),c+Vector2(-0.68*r,-0.1*r),c+Vector2(-0.28*r,-0.12*r),c+Vector2(-0.78*r,0.38*r),c+Vector2(0.78*r,0.38*r),c+Vector2(0.28*r,-0.12*r),c+Vector2(0.68*r,-0.1*r)],col)
+	ci.draw_circle(c+Vector2(-0.22*r,-0.08*r),r*0.08,col.lightened(0.25))
+	ci.draw_circle(c+Vector2(0.24*r,0.12*r),r*0.07,col.lightened(0.25))
+
+static func _cooking_pot(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_rect(Rect2(c+Vector2(-0.52*r,-0.28*r),Vector2(1.04*r,0.82*r)),col,true)
+	_line(ci,c+Vector2(-0.68*r,-0.3*r),c+Vector2(0.68*r,-0.3*r),col,r*0.12)
+	_line(ci,c+Vector2(-0.4*r,-0.55*r),c+Vector2(0.4*r,-0.55*r),col,r*0.1)
+	_line(ci,c+Vector2(-0.28*r,0.58*r),c+Vector2(0.28*r,0.58*r),col.darkened(0.3),r*0.12)
+	for x in [-0.25,0.0,0.25]:
+		_line(ci,c+Vector2(x*r,-0.68*r),c+Vector2((x+0.1)*r,-0.86*r),col.lightened(0.25),r*0.07)
+
+static func _basket(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_arc(c+Vector2(0,-0.12*r),r*0.45,PI,TAU,20,col,r*0.1,true)
+	_poly(ci,[c+Vector2(-0.68*r,-0.12*r),c+Vector2(0.68*r,-0.12*r),c+Vector2(0.48*r,0.68*r),c+Vector2(-0.48*r,0.68*r)],col)
+	for i in 4:
+		var x := (-0.42+float(i)*0.28)*r
+		_line(ci,c+Vector2(x,-0.02*r),c+Vector2(x*0.82,0.58*r),col.lightened(0.22),r*0.06)
+
+static func _market(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_line(ci,c+Vector2(-0.7*r,-0.35*r),c+Vector2(0.7*r,-0.35*r),col,r*0.12)
+	_poly(ci,[c+Vector2(-0.8*r,-0.35*r),c+Vector2(-0.62*r,-0.72*r),c+Vector2(0.62*r,-0.72*r),c+Vector2(0.8*r,-0.35*r)],col)
+	ci.draw_rect(Rect2(c+Vector2(-0.62*r,-0.32*r),Vector2(1.24*r,0.98*r)),col,false,r*0.1)
+	_line(ci,c+Vector2(-0.38*r,-0.28*r),c+Vector2(-0.38*r,0.62*r),col,r*0.07)
+	_line(ci,c+Vector2(0.38*r,-0.28*r),c+Vector2(0.38*r,0.62*r),col,r*0.07)
+
+static func _guild(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_line(ci,c+Vector2(0,-0.88*r),c+Vector2(0,0.82*r),col,r*0.1)
+	_poly(ci,[c+Vector2(0,-0.78*r),c+Vector2(0.72*r,-0.58*r),c+Vector2(0.58*r,0.05*r),c+Vector2(0,-0.12*r)],col)
+	ci.draw_circle(c+Vector2(-0.35*r,0.05*r),r*0.18,col.lightened(0.25))
+	ci.draw_circle(c+Vector2(0.35*r,0.05*r),r*0.18,col.lightened(0.25))
+	_line(ci,c+Vector2(-0.62*r,0.68*r),c+Vector2(0.62*r,0.68*r),col,r*0.1)
+
+static func _paw(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_circle(c+Vector2(0,0.28*r),r*0.36,col)
+	for pos in [Vector2(-0.48,-0.24),Vector2(-0.17,-0.58),Vector2(0.2,-0.58),Vector2(0.5,-0.22)]:
+		ci.draw_circle(c+pos*r,r*0.18,col)
+
+static func _sun(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_circle(c,r*0.36,col)
+	for i in 8:
+		var a := float(i)*TAU/8.0
+		var p := Vector2(cos(a),sin(a))
+		_line(ci,c+p*r*0.55,c+p*r*0.88,col,r*0.1)
+
+static func _moon(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_circle(c,r*0.72,col)
+	ci.draw_circle(c+Vector2(0.34*r,-0.22*r),r*0.62,Color(0,0,0,0))
+	ci.draw_circle(c+Vector2(0.36*r,-0.22*r),r*0.6,Color(0.06,0.08,0.12,1.0))
+
+static func _rain(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_arc(c+Vector2(-0.1*r,-0.12*r),r*0.38,PI,TAU,20,col,r*0.11,true)
+	_line(ci,c+Vector2(-0.52*r,0.02*r),c+Vector2(0.55*r,0.02*r),col,r*0.12)
+	for x in [-0.4,0.0,0.4]:
+		_line(ci,c+Vector2(x*r,0.25*r),c+Vector2((x-0.12)*r,0.62*r),col.lightened(0.15),r*0.1)
+
+static func _wind(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	for row in 3:
+		var y := (-0.5+float(row)*0.5)*r
+		_line(ci,c+Vector2(-0.82*r,y),c+Vector2(0.35*r,y),col,r*0.1)
+		ci.draw_arc(c+Vector2(0.35*r,y-0.18*r),r*0.18,-PI*0.5,PI*0.5,14,col,r*0.1,true)
+
+static func _book(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_poly(ci,[c+Vector2(-0.78*r,-0.62*r),c+Vector2(-0.12*r,-0.5*r),c+Vector2(0,-0.38*r),c+Vector2(0.12*r,-0.5*r),c+Vector2(0.78*r,-0.62*r),c+Vector2(0.78*r,0.62*r),c+Vector2(0.12*r,0.5*r),c+Vector2(0,0.62*r),c+Vector2(-0.12*r,0.5*r),c+Vector2(-0.78*r,0.62*r)],col)
+	_line(ci,c,c+Vector2(0,0.58*r),col.darkened(0.3),r*0.08)
+	_line(ci,c+Vector2(-0.58*r,-0.28*r),c+Vector2(-0.15*r,-0.2*r),col.lightened(0.25),r*0.06)
+	_line(ci,c+Vector2(0.15*r,-0.2*r),c+Vector2(0.58*r,-0.28*r),col.lightened(0.25),r*0.06)
+
+static func _bag(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_poly(ci,[c+Vector2(-0.42*r,-0.62*r),c+Vector2(0.42*r,-0.62*r),c+Vector2(0.62*r,-0.28*r),c+Vector2(0.48*r,0.72*r),c+Vector2(-0.48*r,0.72*r),c+Vector2(-0.62*r,-0.28*r)],col)
+	_line(ci,c+Vector2(-0.42*r,-0.42*r),c+Vector2(0.42*r,-0.42*r),col.lightened(0.25),r*0.12)
+	ci.draw_circle(c+Vector2(0,0.08*r),r*0.11,col.darkened(0.25))
+
+static func _anchor(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_arc(c+Vector2(0,-0.55*r),r*0.2,0,TAU,20,col,r*0.1,true)
+	_line(ci,c+Vector2(0,-0.35*r),c+Vector2(0,0.62*r),col,r*0.12)
+	_line(ci,c+Vector2(-0.62*r,0.12*r),c+Vector2(0.62*r,0.12*r),col,r*0.12)
+	_line(ci,c+Vector2(-0.62*r,0.12*r),c+Vector2(-0.82*r,-0.12*r),col,r*0.12)
+	_line(ci,c+Vector2(0.62*r,0.12*r),c+Vector2(0.82*r,-0.12*r),col,r*0.12)
+	_line(ci,c+Vector2(-0.72*r,0.12*r),c+Vector2(-0.48*r,0.5*r),col,r*0.12)
+	_line(ci,c+Vector2(0.72*r,0.12*r),c+Vector2(0.48*r,0.5*r),col,r*0.12)
+
+static func _magic(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_line(ci,c+Vector2(-0.58*r,0.68*r),c+Vector2(0.48*r,-0.55*r),col,r*0.13)
+	ci.draw_circle(c+Vector2(0.5*r,-0.62*r),r*0.12,col.lightened(0.3))
+	for p in [Vector2(-0.58,-0.55),Vector2(0.68,0.18),Vector2(-0.12,-0.05)]:
+		var pos := c+p*r
+		_line(ci,pos+Vector2(-0.12*r,0),pos+Vector2(0.12*r,0),col,r*0.08)
+		_line(ci,pos+Vector2(0,-0.12*r),pos+Vector2(0,0.12*r),col,r*0.08)
+
+static func _heart_pulse(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_heart(ci,c,r*0.75,col)
+	_line(ci,c+Vector2(-0.7*r,0.18*r),c+Vector2(-0.3*r,0.18*r),Color.WHITE,r*0.07)
+	_line(ci,c+Vector2(-0.3*r,0.18*r),c+Vector2(-0.1*r,-0.08*r),Color.WHITE,r*0.07)
+	_line(ci,c+Vector2(-0.1*r,-0.08*r),c+Vector2(0.1*r,0.42*r),Color.WHITE,r*0.07)
+	_line(ci,c+Vector2(0.1*r,0.42*r),c+Vector2(0.32*r,0.18*r),Color.WHITE,r*0.07)
+	_line(ci,c+Vector2(0.32*r,0.18*r),c+Vector2(0.7*r,0.18*r),Color.WHITE,r*0.07)
+
+static func _shovel(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_line(ci,c+Vector2(-0.3*r,-0.78*r),c+Vector2(0.25*r,0.32*r),col,r*0.12)
+	_poly(ci,[c+Vector2(0.02*r,0.2*r),c+Vector2(0.58*r,0.38*r),c+Vector2(0.45*r,0.86*r),c+Vector2(-0.05*r,0.62*r)],col)
+	_line(ci,c+Vector2(-0.48*r,-0.82*r),c+Vector2(-0.1*r,-0.92*r),col,r*0.12)
+
+static func _sickle(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_line(ci,c+Vector2(-0.48*r,0.68*r),c+Vector2(0.18*r,-0.2*r),col.darkened(0.2),r*0.13)
+	ci.draw_arc(c+Vector2(0.05*r,-0.08*r),r*0.72,-PI*0.85,PI*0.35,28,col,r*0.12,true)
+
+static func _spear(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_line(ci,c+Vector2(0.58*r,0.8*r),c+Vector2(-0.22*r,-0.45*r),col.darkened(0.2),r*0.1)
+	_poly(ci,[c+Vector2(-0.22*r,-0.45*r),c+Vector2(-0.48*r,-0.92*r),c+Vector2(0.12*r,-0.58*r)],col)
+	_line(ci,c+Vector2(-0.1*r,-0.28*r),c+Vector2(0.08*r,-0.12*r),col.lightened(0.3),r*0.06)
+
+static func _bell(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_arc(c+Vector2(0,-0.08*r),r*0.52,PI,TAU,24,col,r*0.12,true)
+	_poly(ci,[c+Vector2(-0.52*r,-0.05*r),c+Vector2(0.52*r,-0.05*r),c+Vector2(0.68*r,0.5*r),c+Vector2(-0.68*r,0.5*r)],col)
+	ci.draw_circle(c+Vector2(0,0.65*r),r*0.1,col.lightened(0.25))
+
+static func _ring_icon(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_arc(c+Vector2(0,0.18*r),r*0.52,0,TAU,28,col,r*0.16,true)
+	_poly(ci,[c+Vector2(-0.18*r,-0.38*r),c+Vector2(0,-0.78*r),c+Vector2(0.18*r,-0.38*r),c+Vector2(0,-0.18*r)],col.lightened(0.3))
+	ci.draw_circle(c+Vector2(0,-0.4*r),r*0.12,col.lightened(0.45))
+
 # --- helpers -----------------------------------------------------------------
 
 static func _poly(ci: CanvasItem, pts: Array, col: Color) -> void:
