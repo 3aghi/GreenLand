@@ -44,6 +44,7 @@ func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id
 	if _weapon_trail != null: _weapon_trail.queue_free()
 	avatar = PlaceholderFactory.make_player(p_id, gender, outfit_id)
 	add_child(avatar)
+	AvatarCustomizationFactory.apply(avatar, appearance)
 	_footstep_vfx = FootstepVFXDriver.new()
 	_footstep_vfx.name = "FootstepVFX"
 	add_child(_footstep_vfx)
