@@ -26,6 +26,11 @@ var facing_yaw := 0.0
 var _send_timer := 0.0
 var _moving := false
 
+func _event_bus() -> Node:
+	# Resolve the autoload at runtime so headless script tests can compile this controller
+	# without depending on the editor's autoload class registry.
+	return get_node_or_null("/root/EventBus")
+
 func bind(p_client: GameClient, p_camera: CameraRig, p_joystick: TouchJoystick, p_view: PlayerView) -> void:
 	client = p_client
 	camera_rig = p_camera
@@ -35,8 +40,9 @@ func bind(p_client: GameClient, p_camera: CameraRig, p_joystick: TouchJoystick, 
 		predicted_position = local_view.global_position
 		_last_sent_position = predicted_position
 		facing_yaw = local_view.rotation.y
-	if not EventBus.hud_action.is_connected(_on_hud_action):
-		EventBus.hud_action.connect(_on_hud_action)
+	var bus := _event_bus()
+	if bus != null and not bus.is_connected("hud_action", Callable(self, "_on_hud_action")):
+		bus.connect("hud_action", Callable(self, "_on_hud_action"))
 	if client != null and not client.event_received.is_connected(_on_event):
 		client.event_received.connect(_on_event)
 	if client != null and not client.rejected.is_connected(_on_rejected):
@@ -112,7 +118,9 @@ func _on_hud_action(action_id: String) -> void:
 			if jump_clock < 0.0: jump_clock = 0.0
 		"sprint_toggle":
 			sprint_on = not sprint_on
-			EventBus.toast_requested.emit("ui.sprint_on" if sprint_on else "ui.sprint_off", [])
+			var bus := _event_bus()
+			if bus != null:
+				bus.emit_signal("toast_requested", "ui.sprint_on" if sprint_on else "ui.sprint_off", [])
 			sprint_changed.emit(sprint_on)
 		"camera_cycle":
 			if camera_rig != null: camera_rig.cycle_distance()
@@ -166,6 +174,8 @@ func _on_rejected(seq: int, _error: String) -> void:
 	if local_view != null: local_view.global_position = predicted_position
 
 func _exit_tree() -> void:
-	if EventBus.hud_action.is_connected(_on_hud_action): EventBus.hud_action.disconnect(_on_hud_action)
+	var bus := _event_bus()
+	if bus != null and bus.is_connected("hud_action", Callable(self, "_on_hud_action")):
+		bus.disconnect("hud_action", Callable(self, "_on_hud_action"))
 	if client != null and client.event_received.is_connected(_on_event): client.event_received.disconnect(_on_event)
 	if client != null and client.rejected.is_connected(_on_rejected): client.rejected.disconnect(_on_rejected)
