@@ -38,6 +38,14 @@ func setup(id: String, type_id: String) -> void:
 	if game_data != null:
 		def = game_data.get_def("creatures", type_id)
 	_motion_mode = "swim" if bool(def.get("underwater", false)) else ("glide" if bool(def.get("can_fly", false)) else "ground")
+	var profile := "quadruped"
+	if bool(def.get("underwater", false)): profile = "aquatic"
+	elif "hawk" in type_id or "bird" in type_id: profile = "avian"
+	elif "drake" in type_id or "wyrm" in type_id or "dragon" in type_id: profile = "dragon"
+	elif "golem" in type_id: profile = "golem"
+	elif "skeleton" in type_id or "imp" in type_id: profile = "biped"
+	elif "slime" in type_id: profile = "slime"
+	animation.set_creature_profile(profile)
 	animation.set_locomotion_mode(_motion_mode)
 	health_label = Label3D.new()
 	health_label.position = Vector3(0, float(def.get("size", 1.0)) + 0.5, 0)
