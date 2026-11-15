@@ -12,6 +12,7 @@ var nodes_root: Node3D
 var creatures_root: Node3D
 var structures_root: Node3D
 var npcs_root: Node3D
+var ambient: WorldAmbientDriver
 var _players: Dictionary = {}
 var _nodes: Dictionary = {}
 var _creatures: Dictionary = {}
@@ -20,6 +21,9 @@ var _npcs: Dictionary = {}
 
 func _ready() -> void:
 	_ensure_roots()
+	ambient = WorldAmbientDriver.new()
+	ambient.name = "WorldAmbientDriver"
+	add_child(ambient)
 	EventBus.target_changed.connect(_on_target_for_held)
 	EventBus.hud_action.connect(_on_hud_action_for_held)
 
@@ -35,6 +39,7 @@ func bind(p_client: GameClient) -> void:
 	if client != null and client.event_received.is_connected(_on_event):
 		client.event_received.disconnect(_on_event)
 	client = p_client
+	if ambient != null: ambient.bind(client)
 	if client == null:
 		_clear_views()
 		return
@@ -189,6 +194,31 @@ func _remove_view(collection: Dictionary, key: String) -> void:
 func _clear_views() -> void:
 	for collection in [_players, _nodes, _creatures, _structures, _npcs]:
 		for key in collection.keys(): _remove_view(collection, str(key))
+
+func set_world_biome(value: String) -> void:
+	if ambient != null: ambient.set_biome(value)
+
+func set_world_time(hour: float) -> void:
+	if ambient != null: ambient.set_time_of_day(hour)
+
+func set_visual_quality(level: String) -> void:
+	if ambient != null: ambient.set_quality(level)
+	for visual in _players.values():
+		if is_instance_valid(visual): visual.set_visual_quality(level)
+	for visual in _creatures.values():
+		if is_instance_valid(visual): visual.set_visual_quality(level)
+	for visual in _structures.values():
+		if is_instance_valid(visual): visual.set_visual_quality(level)
+
+func visual_diagnostics() -> Dictionary:
+	return {
+		"players": _players.size(),
+		"resource_nodes": _nodes.size(),
+		"creatures": _creatures.size(),
+		"structures": _structures.size(),
+		"npcs": _npcs.size(),
+		"ambient": ambient.diagnostics() if ambient != null else {},
+	}
 
 func get_player_view(pid: String) -> PlayerView:
 	return _players.get(pid) as PlayerView
