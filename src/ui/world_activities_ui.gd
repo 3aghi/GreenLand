@@ -164,6 +164,10 @@ func _render_contract_board() -> void:
 		claim.disabled = not bool(state.get("complete", false))
 		claim.pressed.connect(_claim_contract.bind(str(contract_id)))
 		row.add_child(claim)
+		var abandon := Button.new()
+		abandon.text = Localization.tr_key("ui.abandon_contract")
+		abandon.pressed.connect(_abandon_contract.bind(str(contract_id)))
+		row.add_child(abandon)
 
 func _contract_name_key(contract_id: String) -> String:
 	var catalog: Dictionary = Game.data.table("world_contracts").get("contracts", {})
@@ -174,6 +178,9 @@ func _accept_contract(contract_id: String) -> void:
 
 func _claim_contract(contract_id: String) -> void:
 	_send({"type": "gl_contract_claim", "contract_id": contract_id})
+
+func _abandon_contract(contract_id: String) -> void:
+	_send({"type": "gl_contract_abandon", "contract_id": contract_id})
 
 func _decode_treasure() -> void:
 	_send({"type": "gl_treasure_decode"})
@@ -207,7 +214,11 @@ func _on_event(ev: Dictionary) -> void:
 		_contract_status.text = Localization.tr_key("ui.contract_refresh_in", [str(int(ev.get("refresh_ticks", 0)) / 20)])
 		_render_contract_board()
 	elif event_type == "gl_contract_claimed":
-		_contract_active.erase(str(ev.get("contract_id", "")))
+		var claimed_id := str(ev.get("contract_id", ""))
+		_contract_active.erase(claimed_id)
+		for index in _contract_offers.size():
+			if str(_contract_offers[index].get("id", "")) == claimed_id:
+				_contract_offers[index]["claimed_this_cycle"] = true
 		_render_contract_board()
 	elif event_type in ["gl_contract_accepted", "gl_contract_progress", "gl_contract_abandoned"]:
 		if ev.has("active"):
