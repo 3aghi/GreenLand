@@ -82,9 +82,7 @@ static func make(item_id: String, definition: Dictionary) -> Node3D:
 			root.add_child(held)
 			return root
 	if category == "food":
-		_sphere(root, 0.28, base, Vector3.ZERO)
-		_cylinder(root, 0.045, 0.16, Color("#6C8B43"), Vector3(0, 0.29, 0))
-		_sphere(root, 0.07, dark, Vector3(0.2, -0.12, 0.08))
+		_build_food(root, item_id, base, dark)
 	elif category == "seed":
 		_sphere(root, 0.13, base, Vector3.ZERO)
 		_sphere(root, 0.09, dark, Vector3(0.12, 0.02, 0.04))
@@ -118,6 +116,37 @@ static func make(item_id: String, definition: Dictionary) -> Node3D:
 	else:
 		_build_material(root, item_id, base, dark)
 	return root
+
+## Distinct silhouettes for the current food catalogue: fish, cooked meals, fruit and drinks.
+static func _build_food(root: Node3D, item_id: String, base: Color, dark: Color) -> void:
+	if item_id.contains("fish") or item_id in ["thunderfin", "glassfin", "moon_koi", "coral_betta"]:
+		_sphere(root, 0.22, base, Vector3.ZERO)
+		_sphere(root, 0.12, base.lightened(0.12), Vector3(0.13, 0.02, 0))
+		_box(root, Vector3(0.2, 0.2, 0.045), dark, Vector3(-0.25, 0, 0))
+		_sphere(root, 0.025, Color("#17212A"), Vector3(0.16, 0.07, -0.1))
+	elif item_id.contains("soup") or item_id.contains("stew"):
+		_cylinder(root, 0.27, 0.2, Color("#9A6542"), Vector3(0, -0.08, 0))
+		_cylinder(root, 0.24, 0.1, base, Vector3(0, 0.04, 0))
+		for i in 3:
+			_sphere(root, 0.055, base.lightened(0.25), Vector3(-0.12 + float(i) * 0.12, 0.11, 0.04))
+	elif item_id.contains("bread") or item_id.contains("bun") or item_id.contains("toast") or item_id.contains("pie"):
+		_box(root, Vector3(0.48, 0.28, 0.34), Color("#C99350"), Vector3.ZERO)
+		_box(root, Vector3(0.38, 0.055, 0.25), Color("#F0D28D"), Vector3(0, 0.16, 0))
+		for i in 3:
+			_box(root, Vector3(0.025, 0.018, 0.18), Color("#A96F3D"), Vector3(-0.12 + float(i) * 0.12, 0.19, 0))
+	elif item_id.contains("meat") or item_id.contains("roast") or item_id.contains("skewer"):
+		_cylinder(root, 0.1, 0.42, Color("#8B6846"), Vector3(-0.18, 0, 0))
+		_sphere(root, 0.2, Color("#B96A4D"), Vector3(0.08, 0.04, 0))
+		_sphere(root, 0.12, Color("#D58B64"), Vector3(0.18, 0.1, 0.02))
+	elif item_id.contains("milk") or item_id.contains("water"):
+		_cylinder(root, 0.16, 0.42, Color("#D9EFF2"), Vector3(0, -0.02, 0))
+		_cylinder(root, 0.09, 0.1, Color("#A8D0D8"), Vector3(0, 0.23, 0))
+	else:
+		_sphere(root, 0.25, base, Vector3.ZERO)
+		_sphere(root, 0.07, dark, Vector3(0.16, -0.1, 0.1))
+		if item_id.contains("apple") or item_id.contains("berry"):
+			_cylinder(root, 0.035, 0.16, Color("#6C8B43"), Vector3(0, 0.25, 0))
+			_box(root, Vector3(0.14, 0.035, 0.07), Color("#6E9C54"), Vector3(0.08, 0.22, 0))
 
 ## A small set of shared, low-poly silhouettes keeps dozens of existing IDs readable.
 ## Every helper uses the same cached primitive mesh/material path as the original factory.
