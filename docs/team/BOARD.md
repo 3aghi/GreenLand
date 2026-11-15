@@ -11,6 +11,10 @@
 - نتیجهٔ Cedar (همین جلسه): هنگ‌ها = پخش علف و ساخت مینی‌مپ روی main thread (حذف شد)؛ راه رفتن = فاز بر پایهٔ زمان به‌جای مسافت (اصلاح شد). جزئیات در `docs/team/logs/Cedar.md`.
 
 ## Atlas — UI / آموزش / ادغام
+- TODO P0 (درخواست مالک، 2026-11-15) سه سرزمین جدید؛ طراحی کامل در `docs/NEW_LANDS_DESIGN.md` — جزء ۱ (دادهٔ maps 11–13 + loot + ترجمه) و جزء ۲ (جزایر شناور + سقوط/respawn) و جزء ۳ (گدازه/سوختن/ضد‌آتش/باس Tarnus) = Cedar، با کمک Nova برای منبع/دستور ساخت
+- TODO P0 (از Atlas) زیرآب: نوار اکسیژن، شنای سه‌بعدی، مه عمق = Ember + Quill؛ مدل‌های glow-stone/coral/jellyfish/kraken/lava از بسته‌های CC0 = Lyra
+- NOTE (Atlas): زیپ‌های مالک: `UTOPIA-original` = مدل پلاستیک‌های میکروسکوپی (بی‌ربط)، `Utopia-Origin`/`utopia-origin` = جدول‌های طرفداری (دستور غذا، دیگ، ماهی‌گیری، سنگ معدن) بدون مجوز؛ فقط به‌عنوان مرجع ساختار برای Nova (نردبان ابزار/سنگ معدن، دسته‌بندی دیگ)، نام‌ها/اعداد کپی نشوند.
+- TODO P1 (Atlas) موسیقی آرام‌تر: ضرب کمتر/تمپوی پایین‌تر برای نقشه‌های آرام، و ترس/تعلیق برای جاهای مرموز (جزئیات در `docs/NEW_LANDS_DESIGN.md`)
 - DONE (Atlas, 2026-11-15) رسم جادو با انگشت (`gesture_recognizer.gd` + `magic_draw_ui.gd`، تست `test_v059_gestures.gd`)؛ دکمه‌ها به‌عنوان fallback ماندند. اسکرین‌شات: docs/team/screens/magic_draw_*.png
 - DONE (Atlas, 2026-11-14) باگ ping/قلب و اسم مینی‌مپ
 - DONE (Atlas, 2026-11-14) راهنمای ۳۰ دقیقهٔ اول (`tutorial_ui.gd`)
