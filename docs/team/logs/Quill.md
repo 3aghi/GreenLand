@@ -151,3 +151,64 @@ TESTS: Added profile regression coverage for monotonic view radius, shadows, sha
 LIMITATIONS: This is a presentation-cost control, not a measured FPS claim. No real-device benchmark was available. Chunk quality changes rebuild the visible terrain presentation; validate transition hitching and the resulting foliage density on an Android landscape device.
 
 NEXT: Claude with Godot should inspect run `43695804513` for static checks, resource import, all tests and APK artifact; fix any parser/test issue on top of this code. Then test low↔medium↔high while raining/storming and moving through chunks on Android, and collect a before/after GPU/frame-time profile.
+
+## 2026-11-15 — Quill — 5K+ Animation, 3D and icon expansion
+
+BRANCH: `quill/animation-icons-gameplay-expansion` (branched from current main after checking team board and open PRs).
+
+SCOPE: Owner requested at least 5,000 useful additional lines focused on 3D animation, icons, reuse of existing systems and overall gameplay presentation. GitHub compare reports **5,098 additions / 51 deletions across 27 files** (source + UI). This is a code contribution only; no tests, imports, render or APK were run in this GPT session.
+
+### Animation and character presentation
+- Added `AnimationActionProfiles`: shared action timing, phase boundaries, aliases, weapon style, trail/camera metadata, action labels/groups and profile validation. Existing procedural timing values were retained so the new library does not silently alter action durations.
+- `AnimationDriver`: locomotion now emits left/right footstep events from travelled animation phase; profile-based action completion/phase logic; shared weapon-style metadata.
+- Added `FootstepVFXDriver`: pooled surface particles for grass, sand, snow, water, stone, wood, mud, metal and leaves; landing/sprint hooks; Low/Medium/High pool budgets.
+- Added `WeaponTrailDriver`: ImmediateMesh ribbon trails, pooled impact sparks, parry/critical/elemental burst APIs, cached spark mesh/materials and diagnostics. PlayerView starts trails from existing animation phases and emits sparks at impact.
+- `CameraRig`: spring-damped step/jump/landing/attack/hurt/teleport feedback; movement modes ground/swim/ride/glide/climb. PlayerController relays footsteps and traversal/combat events.
+- PlayerView and CreatureView now use surface footstep VFX; PlayerView optionally accepts a cosmetic appearance dictionary. Rebuild cleanup prevents duplicate labels, equipment sockets and pooled drivers.
+- Added `AvatarCustomizationFactory`: optional hair styles (short/long/ponytail/braid/bun/mohawk/twin tails/topknot/curly/side-swept), elf/bunny/cat ears, earrings, glasses, eyepatch, beard variants, freckles/scar/warpaint, necklace, cape, shoulder armor, backpack and belt pouch. Empty appearance data leaves existing avatars unchanged.
+- `CreatureAccessoryFactory`: additional fox tail, scorpion stinger, slime core/aura, imp horns/wings and skeleton rib armor; existing accessory builders and caches reused.
+- `EquipmentModelFactory`: tier motifs for dragon scales, storm etchings, tide waves, frost crystals, titan spikes and royal jewels, using the existing cached primitive helpers.
+- `CreatureView`: hurt/death poses now play before the defeated creature is hidden; rebuild clears old labels and particle drivers.
+
+### World and environment
+- `WorldMotionDriver` / `StructureMotionProfiles`: interactive door hinge and chest lid open/close animation; prefer named GLB lid/door nodes and create fallback geometry only when required.
+- `WeatherView`: visible rain mesh plus snow, fog, wind-driven leaves, fireflies and timed storm lightning; exposes weather status and wind control.
+- Added `WorldAmbientDriver`: pooled fireflies, butterflies, birds, pollen and dust; biome/time/weather/quality profiles; tree-hit and teleport bird flush; shared mesh/material resources.
+- Integrated ambient driver, biome/time/quality APIs and visual diagnostics into `WorldView`.
+- Added `RigDiagnostics`: read-only mesh/surface/triangle/material/skeleton/animation/secondary-motion audit, animation coverage, mobile budgets, LOD suggestions, memory estimate and risk summary.
+- `StructureView` exposes animated structure diagnostics.
+
+### UI and icons
+- Expanded semantic action/building icon mapping and added chest/home/dungeon/furnace/workbench/windmill aliases.
+- Emote wheel includes clap/laugh/pray/kneel and is resized for the expanded grid.
+- Existing ItemTile/action UI icon drawing is reused; no external icon pack or unlicensed art is introduced.
+
+### Compatibility and fixes
+- Removed PlayerController's compile-time `EventBus.*` references; it now resolves `/root/EventBus` dynamically and safely connects/disconnects signals, addressing the headless compile issue recorded in BOARD.
+- PlayerController disconnects old client/view signals before rebinding.
+- CreatureView/PlayerView rebuilds clean up old runtime presentation nodes.
+- Door/chest close transitions now animate from open to closed rather than snapping shut first.
+- Ambient wildlife uses shared mesh/material caches to avoid per-instance resource duplication.
+
+### Reuse
+- Reused existing `AnimationDriver`, `SecondaryMotionRig`, `CreatureMotionProfiles`, `GraphicsQuality`, `VfxManager` contracts, `StructureView`, `WorldMotionDriver`, `PlaceholderFactory`, `EquipmentModelFactory`, `CreatureAccessoryFactory`, `UiIcons`, `EmoteWheelUI` and existing event IDs.
+- No new simulation authority, inventory economy, combat damage, loot tables or network protocol was introduced.
+
+### Coordination sweep
+- Open PR #1: lobby backdrop image.
+- Open PR #2: creature combat feedback and gap audit; overlaps `creature_view.gd` and `world_view.gd`. This branch includes the matching hurt/death pose additions and ambient world layer. Reconcile the duplicate damage-label path after PR #2's VfxManager handler is merged.
+- Open PR #3: pooled VFX and item preview silhouettes; this branch intentionally does not edit `vfx_manager.gd` or `item_model_factory.gd`, preserving PR #3's ownership.
+- No other open PR file overlap was found in this sweep.
+
+### Verification handoff
+Claude/Godot should run:
+1. Godot 4.3 import, full suite and `check_all`.
+2. Validate `AnimationActionProfiles.validate_profiles()` and player/creature rig diagnostics.
+3. Render player attack/chop/cast, mount/dismount, footsteps on all surfaces, horse/wolf/slime/imp/skeleton.
+4. Render door/chest open-close, weather snow/fog/storm/wind/fireflies, ambient birds/butterflies.
+5. Inspect optional appearance layers and armor motifs; ensure empty appearance dictionary is unchanged.
+6. Verify Low/Medium/High CPU and memory behavior; no per-event resource growth.
+7. Test emote wheel and icons in Android landscape.
+8. Reconcile PR #2 and PR #3 changes before merge.
+
+STATUS: GitHub branch content saved; no claim of runtime verification or APK readiness.
