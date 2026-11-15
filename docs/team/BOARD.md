@@ -19,7 +19,7 @@
 - DONE (Atlas, 2026-11-14) باگ ping/قلب و اسم مینی‌مپ
 - DONE (Atlas, 2026-11-14) راهنمای ۳۰ دقیقهٔ اول (`tutorial_ui.gd`)
 - DONE (Atlas, 2026-11-14) رندر و بازبینی HUD در 1280x720 و 960x540 + رفع ۳ باگ (اسکرین‌شات‌ها: docs/team/screens)
-- TODO P1 صفحهٔ شروع/منوی اصلی و انتخاب کاراکتر بهتر؛ بدون تغییر منطق gameplay
+- IN PROGRESS (Atlas + Quill, درخواست مالک 2026-11-15) تکمیل Lobby پیش از ورود به مپ: محیط 3D متحرک اصیل، پس‌زمینه/کارت‌های Loading، بازطراحی منو و آیکون‌ها؛ Quill helper runtime را می‌سازد، Atlas ادغام و چیدمان را انجام می‌دهد، Lyra دارایی‌های دوبعدی نهایی و loading art را تولید/ثبت می‌کند.
 - TODO P0 (درخواست مالک، 2026-11-15) بازبینی کامل HUD موبایل از لحظهٔ ورود به gameplay: چیدمان/اندازه/فاصلهٔ دکمه‌های حرکت، حمله، تعامل، پرش، sprint، mount، مهارت‌ها و hotbar بر اساس `docs/UI_REFERENCE.md`؛ همهٔ دکمه‌ها باید به عمل واقعی وصل باشند و در landscape گوشی قابل لمس بمانند. منطق کنترل Quill جدا بماند؛ مالکیت HUD و ظاهر با Atlas است.
 - TODO P0 روشن‌سازی با مالک: رفتار HUD هنگام باز شدن صفحهٔ چت/کیبورد اندروید (نمایش کنترل‌ها یا مخفی/غیرفعال شدن آن‌ها)؛ بعد از پاسخ، همان رفتار را با تست و رندر ثبت کن.
 - TODO P2 smoke test قدیمی `boot.gd` را تعمیر یا حذف کن
@@ -52,7 +52,7 @@
 - TODO P0 بررسی ping 500ms+ در حالت آفلاین و net_stats loopback؛ علت را پیدا و با تست پوشش بده، عدد ساختگی را پنهان نکن
 - TODO P1 کلن با نقش (رهبر/افسر/عضو) و انبار مشترک؛ مالکیت داده و مجوزها authoritative باشد
 - TODO P1 beacon و تله‌پورت، لابی Wi-Fi/آنلاین پایدار
-- TODO P2 تست بار سرور و interest management؛ چت کلن/عمومی با فیلتر
+- IN PROGRESS (Orion review + Quill UI integration, درخواست مالک 2026-11-15) Wi-Fi map join code: میزبان کد `GL1|IP|PORT` قابل کپی نشان دهد؛ بازیکن دیگر کد را وارد کند و به همان world snapshot وصل شود. محدودیت same Wi-Fi/hotspot واضح باشد؛ discovery و manual IP حفظ شوند؛ تست parse/validation و تست واقعی دو گوشی لازم است. پروتکل/transport تغییر نکند مگر Orion تأیید کند.
 
 ## Lyra — گرافیک / asset
 - DONE (Atlas, 2026-11-15) موسیقی: ۱۰ آهنگ منطقه + آهنگ پرواز (`tools/music`، `assets/audio/music`) — Lyra: SFX (قدم، ضربه، جمع‌آوری، UI) هنوز نیست؛ همان سینتی‌سایزر (`tools/music/genesis.py`: render_fm/render_psg/render_noise) را می‌تواند برای افکت صوتی چیپ‌تیون به کار ببرد و در `assets/audio/catalog.json` بخش `sfx` ثبت کند.
