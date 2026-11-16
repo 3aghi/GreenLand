@@ -105,6 +105,53 @@ static func coast_distance_at(world_seed: int, x: float, z: float) -> float:
 	if i < 0: return -1.0
 	return _coast_radius(world_seed, i, x, z) - Vector2(x, z).distance_to(_isl_c[i])
 
+## Nearest point of dry land (height >= min_h) around (x, z), searched on expanding rings; Vector2.INF if none within max_r.
+static func nearest_land(world_seed: int, x: float, z: float, max_r: float = 2000.0, min_h: float = 1.0) -> Vector2:
+	if height_at(world_seed, x, z) >= min_h: return Vector2(x, z)
+	var r := 10.0
+	while r <= max_r:
+		var n := maxi(8, int(TAU * r / 12.0))
+		for k in n:
+			var a := TAU * float(k) / float(n)
+			var px := x + cos(a) * r
+			var pz := z + sin(a) * r
+			if height_at(world_seed, px, pz) >= min_h: return Vector2(px, pz)
+		r += 12.0
+	return Vector2.INF
+
+## Coast of island `i` seen from outside along direction `dir` (towards the island centre): returns
+## {land: Vector2 (dry ground, h > 0.6), sea: Vector2 (open water ~30 m off the beach)}; empty if not found.
+static func coast_along(world_seed: int, i: int, dir: Vector2) -> Dictionary:
+	if not _ready_flag: warm_up()
+	if i < 0 or i >= _isl_ids.size(): return {}
+	var d := dir.normalized()
+	var start := _isl_c[i] + d * (_isl_r[i] * (1.0 + COAST_WOBBLE) + 40.0)
+	var t := 0.0
+	var max_t := _isl_r[i] * (1.0 + COAST_WOBBLE) * 2.0
+	while t < max_t:
+		var p := start - d * t
+		if height_at(world_seed, p.x, p.y) > 0.6:
+			var sea := p
+			var guard := 0
+			while not is_water(world_seed, sea.x, sea.y) and guard < 80:
+				sea += d * 6.0
+				guard += 1
+			return {"land": p - (-d) * 0.0, "sea": sea + d * 24.0}
+		t += 8.0
+	return {}
+
+static func island_center(i: int) -> Vector2:
+	if not _ready_flag: warm_up()
+	return _isl_c[i] if i >= 0 and i < _isl_c.size() else Vector2.INF
+
+static func island_count() -> int:
+	if not _ready_flag: warm_up()
+	return _isl_ids.size()
+
+static func island_id(i: int) -> String:
+	if not _ready_flag: warm_up()
+	return str(_isl_ids[i]) if i >= 0 and i < _isl_ids.size() else ""
+
 static func region_at(world_seed: int, x: float, z: float) -> String:
 	var i := island_index_at(world_seed, x, z)
 	if i < 0: return ""

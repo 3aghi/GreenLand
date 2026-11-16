@@ -855,6 +855,17 @@ static func _make_structure(id: String) -> Node3D:
 			n.add_child(_box(Vector3(3.2, 0.5, 0.6), stone, Vector3(0, 3.1, 0)))
 			n.add_child(_box(Vector3(2.0, 2.8, 0.3), Color("#3a2a55"), Vector3(0, 1.4, 0)))
 			n.add_child(_box(Vector3(0.4, 0.4, 0.34), Color("#d8b24a"), Vector3(0, 1.4, 0)))
+		"boat_hull":
+			n.add_child(_box(Vector3(1.6, 0.35, 3.4), wood, Vector3(0, 0.05, 0)))
+			n.add_child(_box(Vector3(1.9, 0.12, 3.0), dark_wood, Vector3(0, 0.3, 0)))
+			n.add_child(_box(Vector3(0.12, 1.8, 0.12), dark_wood, Vector3(0, 1.0, -0.6)))
+			n.add_child(_box(Vector3(1.1, 1.3, 0.04), Color("#E8E2CF"), Vector3(0, 1.2, -0.45)))
+		"boat_dock":
+			for k in 6:
+				n.add_child(_box(Vector3(1.6, 0.14, 0.5), wood, Vector3(0, 0.45, float(k) * 0.55 - 1.4)))
+			for px in [-0.8, 0.8]:
+				for pz in [-1.4, 0.0, 1.4]:
+					n.add_child(_box(Vector3(0.16, 1.0, 0.16), dark_wood, Vector3(px, 0.2, pz)))
 		"dungeon_exit":
 			n.add_child(_box(Vector3(2.0, 0.2, 2.0), stone, Vector3(0, 0.1, 0)))
 			n.add_child(_cyl(0.0, 0.7, 2.2, Color("#7fd6ff"), Vector3(0, 1.3, 0), 8, true))

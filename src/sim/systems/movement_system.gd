@@ -42,7 +42,17 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 				var ground_y := TerrainSampler.height_at(sim.world.world_seed, target_pos.x, target_pos.z)
 				var desired_y := float(cmd.get("fly_y", ground_y + 4.0))
 				target_pos.y = clampf(desired_y, ground_y + 0.5, ground_y + 12.0)
-	if not flying:
+	var sailing := SeaTravelSystem.is_sailing(p)
+	if sailing:
+		move_speed = Rules.BOAT_SPEED
+		if TerrainSampler.is_water(sim.world.world_seed, target_pos.x, target_pos.z):
+			target_pos.y = Rules.BOAT_WATER_Y
+		else:
+			# Sailing into the shore: step out of the boat onto dry land.
+			p["vehicle"] = ""
+			target_pos.y = TerrainSampler.height_at(sim.world.world_seed, target_pos.x, target_pos.z)
+			sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": ""}, "to": pid})
+	elif not flying:
 		if TerrainSampler.is_water(sim.world.world_seed, target_pos.x, target_pos.z):
 			sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": p["pos"], "yaw": p["yaw"], "to": pid})
 			return Simulation.fail("water")

@@ -67,9 +67,9 @@ func _process(delta: float) -> void:
 		var basis := camera_rig.move_basis() if camera_rig != null else Basis.IDENTITY
 		var direction3 := basis * Vector3(input_dir.x, 0.0, input_dir.y)
 		var direction := Vector3(direction3.x, 0.0, direction3.z).normalized()
-		var top_speed := mount_speed if mount_speed > 0.0 else (SPRINT_SPEED if (sprint_on or (joystick != null and joystick.sprint_latched)) else WALK_SPEED)
+		var top_speed := Rules.BOAT_SPEED * 0.97 if _is_sailing() else mount_speed if mount_speed > 0.0 else (SPRINT_SPEED if (sprint_on or (joystick != null and joystick.sprint_latched)) else WALK_SPEED)
 		if client.mirror.players.get(client.player_id, {}).get("effects", {}).has("swift"): top_speed *= Rules.SWIFT_MULT
-		top_speed *= Encumbrance.speed_mult(Game.data, client.mirror.players.get(client.player_id, {}))
+		if not _is_sailing(): top_speed *= Encumbrance.speed_mult(Game.data, client.mirror.players.get(client.player_id, {}))
 		speed = top_speed * clampf(input_dir.length(), 0.45, 1.0)
 		_step(direction * speed * delta)
 		facing_yaw = atan2(-direction.x, -direction.z)
@@ -77,6 +77,7 @@ func _process(delta: float) -> void:
 	var jump_offset := 0.0
 	if jump_clock >= 0.0: jump_offset = sin(PI * jump_clock / JUMP_TIME) * JUMP_HEIGHT
 	local_view.global_position = predicted_position + Vector3(0.0, jump_offset, 0.0)
+	_update_boat_hull()
 	local_view.rotation.y = facing_yaw
 	if camera_rig != null: camera_rig.follow(predicted_position, facing_yaw, _moving)
 	_send_timer += delta
@@ -88,8 +89,29 @@ func _process(delta: float) -> void:
 		_last_sent_position = predicted_position
 
 ## Moves the predicted position, refusing to enter water (the server would reject it) but sliding along the shore.
+func _is_sailing() -> bool:
+	return str(client.mirror.players.get(client.player_id, {}).get("vehicle", "")) == "boat"
+
+var _boat_hull: Node3D = null
+
+## A simple hull under the avatar while sailing (placeholder until Lyra supplies a boat model).
+func _update_boat_hull() -> void:
+	var sailing := _is_sailing()
+	if sailing and (_boat_hull == null or not is_instance_valid(_boat_hull)):
+		_boat_hull = PlaceholderFactory.make("structure", "boat_hull")
+		local_view.add_child(_boat_hull)
+	if _boat_hull != null and is_instance_valid(_boat_hull): _boat_hull.visible = sailing
+
 func _step(move: Vector3) -> void:
 	var world_seed := client.mirror.world_seed
+	if _is_sailing():
+		# Boats ride the water surface; steering into the shore steps out (the server confirms).
+		var nxt := predicted_position + move
+		if TerrainSampler.is_water(world_seed, nxt.x, nxt.z):
+			predicted_position = Vector3(nxt.x, Rules.BOAT_WATER_Y, nxt.z)
+		else:
+			predicted_position = Vector3(nxt.x, TerrainSampler.height_at(world_seed, nxt.x, nxt.z), nxt.z)
+		return
 	var candidates := [move, Vector3(move.x, 0.0, 0.0), Vector3(0.0, 0.0, move.z)]
 	for c in candidates:
 		var next: Vector3 = predicted_position + (c as Vector3)

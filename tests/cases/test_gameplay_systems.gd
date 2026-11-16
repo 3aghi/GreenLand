@@ -46,7 +46,7 @@ func run(t: TestCtx) -> void:
 	var beacon_count := 0
 	var beacon_id := ""
 	for sid in sim.world.structures:
-		if str(sim.world.structures[sid].get("building_id", "")) == "beacon":
+		if str(sim.world.structures[sid].get("building_id", "")) == "beacon" and str(sim.world.structures[sid].get("landmark", "")) == "":
 			beacon_count += 1
 			beacon_id = str(sid)
 	t.eq(beacon_count, 8, "eight world beacons are seeded")
@@ -55,7 +55,7 @@ func run(t: TestCtx) -> void:
 	t.check((p.get("beacons", []) as Array).has(beacon_id), "walking near a beacon discovers it")
 	var other_id := ""
 	for sid in sim.world.structures:
-		if str(sim.world.structures[sid].get("building_id", "")) == "beacon" and str(sid) != beacon_id: other_id = str(sid)
+		if str(sim.world.structures[sid].get("building_id", "")) == "beacon" and str(sim.world.structures[sid].get("landmark", "")) == "" and str(sid) != beacon_id: other_id = str(sid)
 	var no_know := sim.submit("a", {"type": Ids.CMD_BEACON_TRAVEL, "structure_id": other_id})
 	t.eq(str(no_know.get("error", "")), "beacon_unknown", "undiscovered beacon cannot be used")
 	p["beacons"].append(other_id)

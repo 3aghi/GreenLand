@@ -117,7 +117,7 @@ func _cmd_travel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var dest: Vector3 = sim.world.structures[dest_id].get("pos", Vector3.ZERO)
 	var dist := Vector2(pos.x - dest.x, pos.z - dest.z).length()
 	if dist < 3.0: return Simulation.fail("already_here")
-	var cost := int(cfg.get("base_cost", 2)) + int(dist / 50.0) * int(cfg.get("cost_per_50m", 1))
+	var cost := int(cfg.get("base_cost", 2)) + mini(int(dist / 50.0) * int(cfg.get("cost_per_50m", 1)), int(cfg.get("max_distance_cost", 60)))
 	if not near_any:
 		cost += int(cfg.get("remote_surcharge", 5))
 	if not InventoryOps.remove(player["inv"], "coin", cost): return Simulation.fail("missing_coins")

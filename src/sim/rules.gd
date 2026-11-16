@@ -13,6 +13,8 @@ const INTERACT_REACH := 3.5
 const STATION_REACH := 5.0
 const BUILD_REACH := 12.0
 const MAX_MOVE_SPEED := 7.0
+const BOAT_SPEED := 8.5           # sailing boat top speed (m/s); only valid while player.vehicle == "boat"
+const BOAT_WATER_Y := 0.05
 const SWIFT_MULT := 1.25          # status effect "swift": speed multiplier (server + client)
 const STRENGTH_MULT := 1.25       # status effect "strength": damage multiplier
 const REGEN_PER_S_EFFECT := 2.0   # status effect "regen": extra hp per second
