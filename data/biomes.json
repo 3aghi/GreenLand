@@ -138,13 +138,11 @@
       "gold_vein": 0.3,
       "crystal_node": 0.2,
       "copper_vein": 0.4,
-      "dragon_grass_patch": 0.22,
       "hawk_nest": 0.12
     },
     "creatures": {
       "tusk_boar": 1,
       "rock_golem": 1,
-      "ember_drake": 0.18,
       "cinder_hawk": 0.28,
       "chicken": 2.0,
       "sheep": 1.5,
@@ -184,7 +182,6 @@
     "temperature": -8,
     "color": "#A8D8E8",
     "nodes": {
-      "frost_lotus_patch": 0.65,
       "glimmer_mushroom_patch": 0.12,
       "boulder": 0.5,
       "iron_vein": 0.2,
@@ -194,7 +191,6 @@
       "frost_lynx": 1.1,
       "brown_bear": 0.25,
       "shadow_wolf": 0.45,
-      "glacial_wyrm": 0.08,
       "chicken": 2.0,
       "sheep": 1.5,
       "cow": 1.0,

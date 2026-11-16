@@ -22,6 +22,21 @@ func tick(sim: Simulation, _dt: float) -> void:
 		var def := sim.data.get_def("creatures", str(creature.get("type", "")))
 		var owner := str(creature.get("owner", ""))
 		var target_id := owner if bool(creature.get("tamed", false)) else _nearest_player(sim, creature)
+		# Habitat creatures are leashed: with no target, or when dragged past the leash, they walk back home.
+		if creature.has("home") and not bool(creature.get("tamed", false)):
+			var home: Vector3 = creature["home"]
+			var here: Vector3 = creature.get("pos", Vector3.ZERO)
+			var away := Vector2(here.x - home.x, here.z - home.z).length()
+			var leash := float(creature.get("leash", 0.0))
+			if leash > 0.0 and away > leash * 0.5 and (target_id.is_empty() or away > leash):
+				var back := Vector2(home.x - here.x, home.z - here.z).normalized()
+				var back_step := minf(away, float(def.get("speed", 2.0)) * THINK_TICKS * Simulation.TICK_DT)
+				var bx := here.x + back.x * back_step
+				var bz := here.z + back.y * back_step
+				if not TerrainSampler.is_water(sim.world.world_seed, bx, bz):
+					creature["pos"] = Vector3(bx, TerrainSampler.height_at(sim.world.world_seed, bx, bz), bz)
+					sim.emit_event({"type": Ids.EVT_CREATURE_MOVED, "creature": str(cid), "pos": creature["pos"]})
+				continue
 		if target_id.is_empty(): continue
 		if not sim.world.players.has(target_id): continue
 		var player: Dictionary = sim.world.players[target_id]

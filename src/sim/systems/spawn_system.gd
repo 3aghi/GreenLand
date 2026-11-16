@@ -52,5 +52,6 @@ func _choose(sim: Simulation, weights: Dictionary) -> String:
 func _alive_count(sim: Simulation) -> int:
 	var count := 0
 	for creature_id in sim.world.creatures:
-		if bool(sim.world.creatures[creature_id].get("alive", true)): count += 1
+		var c: Dictionary = sim.world.creatures[creature_id]
+		if bool(c.get("alive", true)) and not c.has("habitat"): count += 1   # authored habitat creatures do not use the ambient cap
 	return count
