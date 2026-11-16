@@ -39,3 +39,7 @@ A valid Java SDK path is required in Editor Settings.
 - قبل از export یک مرحلهٔ بررسی بگذارید: `grep -H java_sdk_path "$HOME"/.config/godot/editor_settings*.tres`.
 - اگر باز «valid Java SDK path» داد: `HOME` در کانتینر را چاپ کنید (`echo $HOME`؛ keystore در `/github/home/.android` است، پس HOME احتمالاً `/github/home` است نه `/root`) و فایل‌ها را همان‌جا بنویسید.
 بعد از push: `gh run list --repo 3aghi/GreenLand --limit 3` و `gh run view <id> --log-failed`؛ تا وقتی artifact `GreenLand-Android-debug` ساخته نشده کار تمام نیست. نتیجهٔ واقعی را در `docs/team/logs/Cedar.md` و خط VERIFY بالای BOARD بنویسید.
+
+
+## P0 OWNER OVERRIDE — CANONICAL WORLD / GEOGRAPHY / ECOLOGY (2026-11-16)
+Read docs/team/OWNER_ONE_WORLD_COMPLETE_GAME.md §§1.2–1.4. Your top priority is ONE canonical topology with three very large primary islands, each with multiple geographies/biomes, plus several smaller purposeful islands. The owner's 8–9 hour on-foot land-crossing is a measurable design target: publish actual walk speed, traversable route length, calculated time, streaming/RAM and Android performance evidence; do not create empty terrain. Ten realm choices must share identical topology/region/landmark coordinates. Build authored habitat, spawn zones, resource sites and landmarks: dragon nest/arena and patrol radius; Dragon-Grass-like feed plant patches nearby but safely separated; prey/feed ingredients, guards, ore, dungeon and rewards in a deliberate ecology chain. Add region danger/level tiers and deterministic world validation. No ten independent map layouts.
