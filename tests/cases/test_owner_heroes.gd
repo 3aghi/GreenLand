@@ -9,6 +9,13 @@ func run(t) -> void:
 	t.check(OwnerHeroes.ids().size() == 4, "four owner heroes registered")
 	t.check(OwnerHeroes.default_id("male") == "boy2" and OwnerHeroes.default_id("female") == "girl2", "defaults: Boy2 male, Girl2 female")
 	t.check(OwnerHeroes.id_from_outfit("hero_golden_girl") == "golden_girl" and OwnerHeroes.id_from_outfit("starter") == "", "outfit id parsing")
+	var boy_profile := OwnerHeroes.gait_profile("boy2")
+	var girl_profile := OwnerHeroes.gait_profile("girl2")
+	var gold_profile := OwnerHeroes.gait_profile("golden_girl")
+	var bride_profile := OwnerHeroes.gait_profile("white_bride")
+	t.check(float(boy_profile["walk_stride_scale"]) > float(girl_profile["walk_stride_scale"]), "Boy2 has a longer, firmer walking stride")
+	t.check(float(boy_profile["pelvis_yaw_scale"]) < float(girl_profile["pelvis_yaw_scale"]), "Boy2 keeps the torso steadier than the female gait")
+	t.check(float(gold_profile["skirt_sway"]) < float(girl_profile["skirt_sway"]) and float(bride_profile["skirt_sway"]) < float(girl_profile["skirt_sway"]), "long-dress heroes use restrained independent skirt motion")
 	var dec := CharacterLook.decode(CharacterLook.encode(OwnerHeroes.outfit_for("white_bride"), {"hair_style": 1}))
 	t.check(str(dec["outfit"]) == "hero_white_bride", "hero outfit survives the network string")
 	for id in OwnerHeroes.ids():
@@ -29,6 +36,7 @@ func run(t) -> void:
 		t.check(tris > 20000 and tris < 60000, "%s: mobile-friendly triangle count (%d)" % [id, tris])
 		var parts := c.get_meta("parts") as Dictionary
 		t.check(float(parts["_thigh_len"]) > 0.3 and float(parts["_shin_len"]) > 0.3, "%s: leg lengths read from the skeleton" % id)
+		t.check(parts.get("_gait_profile", {}) is Dictionary and not (parts.get("_gait_profile", {}) as Dictionary).is_empty(), "%s: character-specific gait profile is bound" % id)
 		# animation smoke test
 		var drv := AnimationDriver.new()
 		drv.bind(parts)
