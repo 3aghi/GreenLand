@@ -1,0 +1,255 @@
+# Realm-scoped persistence and account-global character profiles for offline-first play.
+# Realm snapshots are independent; portable character progress is stored once per account.
+# Every write uses a journal-friendly atomic replacement (temp + backup + rollback).
+class_name RealmPersistence
+extends RefCounted
+
+const ROOT := "user://realms/"
+const FORMAT := 1
+const PORTABLE_FIELDS := [
+	"id", "name", "gender", "outfit", "inv", "equip", "hotbar",
+	"level", "xp", "skills", "quests", "quest_flags", "pets",
+	"pet_collection", "mounts", "abilities", "runes", "spellbook"
+]
+
+static func save_realm(realm_id: String, snapshot: Dictionary) -> bool:
+	if not _valid_id(realm_id) or snapshot.is_empty():
+		return false
+	var payload := {"format": FORMAT, "realm_id": realm_id, "snapshot": snapshot.duplicate(true)}
+	return _write_atomic(_realm_path(realm_id), payload)
+
+static func load_realm(realm_id: String) -> Dictionary:
+	if not _valid_id(realm_id):
+		return {}
+	var payload := _read_container(_realm_path(realm_id))
+	if int(payload.get("format", 0)) > FORMAT or str(payload.get("realm_id", realm_id)) != realm_id:
+		return {}
+	var snapshot = payload.get("snapshot", {})
+	return snapshot.duplicate(true) if typeof(snapshot) == TYPE_DICTIONARY else {}
+
+static func save_account_profile(account_id: String, profile: Dictionary) -> bool:
+	if not _valid_id(account_id):
+		return false
+	var current := load_account_profile(account_id)
+	var merged := current.duplicate(true)
+	merged.merge(profile.duplicate(true), true)
+	merged["account_id"] = account_id
+	merged["profile_version"] = maxi(1, int(merged.get("profile_version", 1)))
+	return _write_atomic(_profile_path(account_id), {"format": FORMAT, "profile": merged})
+
+static func load_account_profile(account_id: String) -> Dictionary:
+	if not _valid_id(account_id):
+		return {}
+	var payload := _read_container(_profile_path(account_id))
+	if int(payload.get("format", 0)) > FORMAT:
+		return {}
+	var profile = payload.get("profile", {})
+	return profile.duplicate(true) if typeof(profile) == TYPE_DICTIONARY else {}
+
+# A home claim is account-global, not tied to a particular realm save.
+# Repeating the same claim is idempotent; claiming a second home is rejected.
+static func claim_home(account_id: String, realm_id: String, home_id: String) -> Dictionary:
+	if not _valid_id(account_id) or not _valid_id(realm_id) or not _valid_id(home_id):
+		return {"ok": false, "error": "invalid_identity"}
+	var profile := load_account_profile(account_id)
+	var existing := str(profile.get("home_id", ""))
+	if not existing.is_empty():
+		if existing == home_id and str(profile.get("home_realm_id", "")) == realm_id:
+			return {"ok": true, "duplicate": true, "home_id": home_id}
+		return {"ok": false, "error": "account_already_owns_home"}
+	profile["home_id"] = home_id
+	profile["home_realm_id"] = realm_id
+	profile["home_claimed_at"] = int(Time.get_unix_time_from_system())
+	if not save_account_profile(account_id, profile):
+		return {"ok": false, "error": "profile_write_failed"}
+	return {"ok": true, "duplicate": false, "home_id": home_id}
+
+# Persist portable character fields in the account profile without copying realm state.
+static func sync_portable_character(account_id: String, player: Dictionary, realm_id: String) -> bool:
+	if not _valid_id(account_id) or not _valid_id(realm_id) or player.is_empty():
+		return false
+	var portable: Dictionary = {}
+	for field in PORTABLE_FIELDS:
+		if player.has(field):
+			portable[field] = player[field].duplicate(true) if typeof(player[field]) in [TYPE_ARRAY, TYPE_DICTIONARY] else player[field]
+	portable["current_realm_id"] = realm_id
+	return save_account_profile(account_id, {"character": portable, "last_realm_id": realm_id})
+
+# Durable outbox for later server sync. Operation IDs are idempotency keys.
+static func enqueue_sync(account_id: String, operation_id: String, realm_id: String, kind: String, payload: Dictionary) -> Dictionary:
+	if not _valid_id(account_id) or not _valid_id(operation_id) or not _valid_id(realm_id) or kind.strip_edges().is_empty():
+		return {"ok": false, "error": "invalid_operation"}
+	var path := _outbox_path(account_id)
+	var entries := _read_array(path)
+	for entry in entries:
+		if str(entry.get("operation_id", "")) != operation_id:
+			continue
+		if str(entry.get("kind", "")) == kind and str(entry.get("realm_id", "")) == realm_id and entry.get("payload", {}) == payload:
+			return {"ok": true, "duplicate": true}
+		return {"ok": false, "error": "operation_id_conflict"}
+	entries.append({
+		"operation_id": operation_id,
+		"realm_id": realm_id,
+		"kind": kind,
+		"payload": payload.duplicate(true),
+		"created_at": int(Time.get_unix_time_from_system()),
+		"attempts": 0,
+		"status": "pending"
+	})
+	if not _write_atomic(path, {"format": FORMAT, "entries": entries}):
+		return {"ok": false, "error": "outbox_write_failed"}
+	return {"ok": true, "duplicate": false}
+
+static func pending_sync(account_id: String) -> Array:
+	if not _valid_id(account_id):
+		return []
+	var out: Array = []
+	for entry in _read_array(_outbox_path(account_id)):
+		if str(entry.get("status", "pending")) == "pending":
+			out.append(entry.duplicate(true))
+	return out
+
+# Transactional offline character transfer. The journal contains the intended after-images.
+# Startup recovery replays those after-images, so a crash cannot permanently duplicate or lose
+# the character between the source and destination realm files.
+static func transfer_character(source_realm: String, destination_realm: String, player_id: String, operation_id: String) -> Dictionary:
+	if not _valid_id(source_realm) or not _valid_id(destination_realm) or not _valid_id(player_id) or not _valid_id(operation_id):
+		return {"ok": false, "error": "invalid_identity"}
+	if source_realm == destination_realm:
+		return {"ok": false, "error": "already_in_realm"}
+	var journal_path := _transaction_path(operation_id)
+	if FileAccess.file_exists(journal_path):
+		var existing := _read_container(journal_path)
+		if str(existing.get("status", "")) == "committed":
+			return {"ok": true, "duplicate": true}
+		if not _apply_transfer_after_images(existing):
+			return {"ok": false, "error": "recovery_required"}
+		existing["status"] = "committed"
+		_write_atomic(journal_path, existing)
+		return {"ok": true, "duplicate": true}
+	var source := load_realm(source_realm)
+	var destination := load_realm(destination_realm)
+	if source.is_empty() or destination.is_empty():
+		return {"ok": false, "error": "realm_not_found"}
+	var source_players: Dictionary = source.get("players", {})
+	var destination_players: Dictionary = destination.get("players", {})
+	if not source_players.has(player_id):
+		return {"ok": false, "error": "character_not_in_source"}
+	if destination_players.has(player_id):
+		return {"ok": false, "error": "character_already_in_destination"}
+	var character: Dictionary = source_players[player_id].duplicate(true)
+	var source_after := source.duplicate(true)
+	var destination_after := destination.duplicate(true)
+	source_after["players"].erase(player_id)
+	destination_after["players"][player_id] = character
+	destination_after["players"][player_id]["current_realm_id"] = destination_realm
+	var journal := {
+		"format": FORMAT, "operation_id": operation_id, "kind": "character_transfer",
+		"status": "prepared", "source_realm": source_realm, "destination_realm": destination_realm,
+		"player_id": player_id, "source_after": source_after, "destination_after": destination_after
+	}
+	if not _write_atomic(journal_path, journal):
+		return {"ok": false, "error": "journal_write_failed"}
+	if not _apply_transfer_after_images(journal):
+		return {"ok": false, "error": "recovery_required"}
+	journal["status"] = "committed"
+	if not _write_atomic(journal_path, journal):
+		return {"ok": false, "error": "commit_marker_write_failed"}
+	return {"ok": true, "duplicate": false}
+
+static func recover_pending_transactions() -> int:
+	var dir := DirAccess.open(ROOT + "transactions/")
+	if dir == null:
+		return 0
+	var recovered := 0
+	for filename in dir.get_files():
+		if not filename.ends_with(".txn"):
+			continue
+		var journal := _read_container(ROOT + "transactions/" + filename)
+		if str(journal.get("kind", "")) != "character_transfer" or str(journal.get("status", "")) == "committed":
+			continue
+		if _apply_transfer_after_images(journal):
+			journal["status"] = "committed"
+			if _write_atomic(ROOT + "transactions/" + filename, journal):
+				recovered += 1
+	return recovered
+
+static func _apply_transfer_after_images(journal: Dictionary) -> bool:
+	var source_realm := str(journal.get("source_realm", ""))
+	var destination_realm := str(journal.get("destination_realm", ""))
+	var source_after = journal.get("source_after", {})
+	var destination_after = journal.get("destination_after", {})
+	if not _valid_id(source_realm) or not _valid_id(destination_realm):
+		return false
+	if typeof(source_after) != TYPE_DICTIONARY or typeof(destination_after) != TYPE_DICTIONARY:
+		return false
+	# Destination first, source second. A prepared journal is replayed before any realm is opened.
+	if not save_realm(destination_realm, destination_after):
+		return false
+	if not save_realm(source_realm, source_after):
+		return false
+	return true
+
+static func _read_array(path: String) -> Array:
+	var payload := _read_container(path)
+	var entries = payload.get("entries", [])
+	return entries.duplicate(true) if typeof(entries) == TYPE_ARRAY else []
+
+static func _read_container(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {}
+	var parsed = str_to_var(file.get_as_text())
+	file.close()
+	return parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+
+static func _write_atomic(path: String, payload: Dictionary) -> bool:
+	var absolute := ProjectSettings.globalize_path(path)
+	var parent := absolute.get_base_dir()
+	if DirAccess.make_dir_recursive_absolute(parent) != OK:
+		return false
+	var temp := absolute + ".tmp"
+	var backup := absolute + ".bak"
+	var file := FileAccess.open(temp, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_string(var_to_str(payload))
+	file.flush()
+	file.close()
+	if FileAccess.file_exists(backup):
+		DirAccess.remove_absolute(backup)
+	var had_old := FileAccess.file_exists(absolute)
+	if had_old and DirAccess.rename_absolute(absolute, backup) != OK:
+		DirAccess.remove_absolute(temp)
+		return false
+	if DirAccess.rename_absolute(temp, absolute) != OK:
+		if had_old and FileAccess.file_exists(backup):
+			DirAccess.rename_absolute(backup, absolute)
+		DirAccess.remove_absolute(temp)
+		return false
+	if FileAccess.file_exists(backup):
+		DirAccess.remove_absolute(backup)
+	return true
+
+static func _valid_id(value: String) -> bool:
+	if value.is_empty() or value.length() > 64:
+		return false
+	for i in value.length():
+		var c := value.unicode_at(i)
+		if not ((c >= 48 and c <= 57) or (c >= 65 and c <= 90) or (c >= 97 and c <= 122) or c == 45 or c == 95):
+			return false
+	return true
+
+static func _realm_path(realm_id: String) -> String:
+	return ROOT + "worlds/" + realm_id + "/world.gls"
+
+static func _profile_path(account_id: String) -> String:
+	return ROOT + "accounts/" + account_id + "/profile.gls"
+
+static func _outbox_path(account_id: String) -> String:
+	return ROOT + "accounts/" + account_id + "/outbox.gls"
+
+static func _transaction_path(operation_id: String) -> String:
+	return ROOT + "transactions/" + operation_id + ".txn"
