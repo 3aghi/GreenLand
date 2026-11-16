@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+# PHASE: 9
 extends RefCounted
 ## The owner's four characters: registry, defaults, GLB skeleton contract, outfit string round-trip, and an animation
 ## smoke test (walk / run / attack / death) that must keep every skinned bone finite.
