@@ -5,7 +5,8 @@
 #   limbs and skirts, face with eyes/brows/mouth, hair styles, ear shapes (human / elf / bunny), 10 outfits
 #   built from data/outfits.json recipes (crown, cape, armour plates, glow lines, quiver, ghillie, ...).
 #   Returns the same rig contract as PlaceholderFactory.make_player: origin at the feet, front = -Z,
-#   node meta "parts" = {root, body, head, arm_l, arm_r, leg_l, leg_r, hair, cape, tail} for AnimationDriver.
+#   node meta "parts" = {root, body, head, arm_l, arm_r, leg_l, leg_r, hair, cape, tail} for AnimationDriver, plus the
+#   joint pivots fore_l/r (elbows), shin_l/r (knees) and, on the procedural rig, foot_l/r (ankles).
 # API:
 #   static func build(gender: String, outfit_id: String, look: Dictionary = {}) -> Node3D
 #   static func outfit_ids() -> Array ; static func outfit_def(outfit_id, gender) -> Dictionary ; static func look_options() -> Dictionary
@@ -16,6 +17,8 @@ class_name CharacterBuilder
 extends RefCounted
 
 const DATA_PATH := "res://data/outfits.json"
+const KNEE_Y := -0.44               # knee height below the hip pivot (procedural rig)
+const ANKLE_Y := -0.86              # ankle height below the hip pivot
 static var _data: Dictionary = {}
 static var _mats: Dictionary = {}
 static var _unit_sphere: SphereMesh = null
@@ -294,6 +297,15 @@ static func _build_imported_female() -> Node3D:
 		proxies[part] = _node(rig, part + "_pivot", Vector3.ZERO)
 	(proxies["arm_l"] as Node3D).position = Vector3(-0.19, 1.40, 0)   # shoulder pivots: held items attach here
 	(proxies["arm_r"] as Node3D).position = Vector3(0.19, 1.40, 0)
+	# Elbow / knee proxies hang off the arm / leg proxies at the skeleton's own joint offsets. AnimationDriver bends them
+	# and RigSync copies the result onto the fore_* / shin_* bones (the hand proxy also carries held items).
+	for side in ["l", "r"]:
+		var sx := -1.0 if side == "l" else 1.0
+		var arm_p := proxies["arm_" + side] as Node3D
+		proxies["fore_" + side] = _node(arm_p, "fore_" + side + "_pivot", Vector3(sx * 0.08, -0.32, 0))
+		var leg_p := proxies["leg_" + side] as Node3D
+		leg_p.position = Vector3(sx * 0.09, 0.9, 0)
+		proxies["shin_" + side] = _node(leg_p, "shin_" + side + "_pivot", Vector3(0, -0.43, 0))
 	var sync := RigSync.new()
 	sync.name = "RigSync"
 	root.add_child(sync)
@@ -487,25 +499,35 @@ static func build(gender: String, outfit_id: String, look: Dictionary = {}) -> N
 	var leg_mat: Material = skin
 	if legs_style in ["long", "coat_tails"]: leg_mat = suit
 	var leg_nodes: Dictionary = {}
+	var shin_nodes: Dictionary = {}
+	var foot_nodes: Dictionary = {}
 	for side in [-1, 1]:
 		var leg := _node(rig, "leg_l" if side < 0 else "leg_r", Vector3(float(side) * hip_x, hip_h - 0.02, 0))
 		var lr := 0.104 if female else 0.112
-		_lathe(leg, [[-0.86, 0.034, 0.034, 0.0], [-0.76, 0.040, 0.042, 0.0], [-0.68, lr * 0.52, lr * 0.56, 0.004], [-0.60, lr * 0.66, lr * 0.72, 0.012], [-0.52, lr * 0.60, lr * 0.62, 0.006], [-0.44, lr * 0.52, lr * 0.54, 0.0], [-0.36, lr * 0.62, lr * 0.62, 0.0], [-0.22, lr * 0.84, lr * 0.84, 0.0], [-0.08, lr * 0.98, lr * 0.96, 0.0], [0.02, lr * 1.0, lr * 0.98, 0.0]], leg_mat, Vector3.ZERO, 18)
+		# Real knee and ankle joints: the leg is a thigh (this node) + a shin pivot at the knee + a foot pivot at the
+		# ankle, so AnimationDriver can bend the knee and roll the foot like a person (parts shin_*, foot_*).
+		var shin := _node(leg, "shin", Vector3(0, KNEE_Y, 0))
+		var foot := _node(shin, "foot", Vector3(0, ANKLE_Y - KNEE_Y, 0))
+		_lathe(leg, [[-0.44, lr * 0.52, lr * 0.54, 0.0], [-0.36, lr * 0.62, lr * 0.62, 0.0], [-0.22, lr * 0.84, lr * 0.84, 0.0], [-0.08, lr * 0.98, lr * 0.96, 0.0], [0.02, lr * 1.0, lr * 0.98, 0.0]], leg_mat, Vector3.ZERO, 18)
+		_lathe(shin, [[-0.42, 0.034, 0.034, 0.0], [-0.32, 0.040, 0.042, 0.0], [-0.24, lr * 0.52, lr * 0.56, 0.004], [-0.16, lr * 0.66, lr * 0.72, 0.012], [-0.08, lr * 0.60, lr * 0.62, 0.006], [0.0, lr * 0.52, lr * 0.54, 0.0]], leg_mat, Vector3.ZERO, 18)
+		_ell(shin, Vector3(lr * 0.62, 0.07, lr * 0.6), leg_mat, Vector3.ZERO)   # knee cap hides the joint seam while bent
 		if legs_style == "shorts":
 			_lathe(leg, [[-0.26, lr * 0.84, lr * 0.84, 0.0], [-0.12, lr * 0.93, lr * 0.93, 0.0], [0.03, lr * 1.08, lr * 1.07, 0.0]], suit, Vector3.ZERO, 16)
 		# foot / boot
 		var barefoot := false
 		var boot_mat: Material = skin if barefoot else boots
 		if not barefoot:
-			_lathe(leg, [[-0.88, 0.05, 0.05, 0.0], [-0.76, 0.058, 0.06, 0.0], [-0.66, lr * 0.66, lr * 0.74, 0.008], [-0.58, lr * 0.72, lr * 0.78, 0.012]], boots, Vector3.ZERO, 14)
+			_lathe(shin, [[-0.44, 0.05, 0.05, 0.0], [-0.32, 0.058, 0.06, 0.0], [-0.22, lr * 0.66, lr * 0.74, 0.008], [-0.14, lr * 0.72, lr * 0.78, 0.012]], boots, Vector3.ZERO, 14)
 		# Distinct knee, calf and ankle transitions make the legs read as limbs, not tapered posts.
-		_ell(leg, Vector3(0.05, 0.04, 0.115), boot_mat, Vector3(0, -0.865, -0.045))
+		_ell(foot, Vector3(0.05, 0.04, 0.115), boot_mat, Vector3(0, -0.005, -0.045))
 		if barefoot:
-			_ell(leg, Vector3(0.052, 0.012, 0.12), _mat(boot_col, "leather"), Vector3(0, -0.9, -0.045))
+			_ell(foot, Vector3(0.052, 0.012, 0.12), _mat(boot_col, "leather"), Vector3(0, -0.04, -0.045))
 		if parts_list.has("knee_pads"):
-			_ell(leg, Vector3(0.062, 0.05, 0.045), _mat(trim_col, "metal"), Vector3(0, -0.46, -0.04))
+			_ell(shin, Vector3(0.062, 0.05, 0.045), _mat(trim_col, "metal"), Vector3(0, -0.02, -0.04))
 		_ell(leg, Vector3(lr * 1.02, 0.1, lr * 1.0), pelvis_mat if legs_style == "shorts" else leg_mat, Vector3(0, -0.01, 0))
 		leg_nodes[side] = leg
+		shin_nodes[side] = shin
+		foot_nodes[side] = foot
 	var leg_l: Node3D = leg_nodes[-1]
 	var leg_r: Node3D = leg_nodes[1]
 
@@ -644,6 +666,12 @@ static func build(gender: String, outfit_id: String, look: Dictionary = {}) -> N
 	rig.add_child(_blob_shadow(0.5 if female else 0.55))
 
 	var parts := {"root": rig, "body": body, "head": head, "arm_l": arm_l, "arm_r": arm_r, "leg_l": leg_l, "leg_r": leg_r}
+	parts["fore_l"] = fore_nodes[-1]      # elbows
+	parts["fore_r"] = fore_nodes[1]
+	parts["shin_l"] = shin_nodes[-1]      # knees
+	parts["shin_r"] = shin_nodes[1]
+	parts["foot_l"] = foot_nodes[-1]      # ankles
+	parts["foot_r"] = foot_nodes[1]
 	if hair_parts.has("hair"): parts["hair"] = hair_parts["hair"]
 	if cape_node != null: parts["cape"] = cape_node
 	if chest_node != null: parts["chest"] = chest_node

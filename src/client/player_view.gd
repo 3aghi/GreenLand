@@ -141,12 +141,14 @@ func _refresh_held(data: GameData) -> void:
 	if is_instance_valid(_held_node): _held_node.queue_free()
 	_held_node = null
 	var parts: Dictionary = PlaceholderFactory.parts_of(avatar)
-	var arm := parts.get("arm_r") as Node3D
+	# The item rides on the forearm (elbow) pivot when the rig has one, so it follows the bending arm; otherwise on the arm.
+	var hand := parts.get("fore_r") as Node3D
+	var arm := hand if hand != null else parts.get("arm_r") as Node3D
 	if arm == null or item_id.is_empty() or data == null: return
 	var model := HeldItemBuilder.build(item_id, data.get_def("items", item_id))
 	if model == null: return
-	# Hand sits at the bottom of the arm pivot; tilt so the blade points forward-up.
-	model.position = Vector3(0, -0.62, -0.02)
+	# Hand sits at the bottom of the forearm (or arm) pivot; tilt so the blade points forward-up.
+	model.position = Vector3(0, -0.32 if hand != null else -0.62, -0.02)
 	model.rotation = Vector3(-1.25, 0, 0)
 	arm.add_child(model)
 	_held_node = model

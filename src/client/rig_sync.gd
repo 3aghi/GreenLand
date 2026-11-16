@@ -33,7 +33,15 @@ func _process(_dt: float) -> void:
 	for side in ["l", "r"]:
 		var arm := _rot("arm_" + side)
 		_pose("arm_" + side, arm)
-		_pose("fore_" + side, Vector3(0.22 + maxf(0.0, arm.x) * 0.7 + absf(arm.z) * 0.2, 0, 0))
+		# Elbow: use the driver's own fore_* pivot when the rig has one, else derive a bend from the arm swing.
+		if proxies.has("fore_" + side):
+			_pose("fore_" + side, _rot("fore_" + side))
+		else:
+			_pose("fore_" + side, Vector3(0.22 + maxf(0.0, arm.x) * 0.7 + absf(arm.z) * 0.2, 0, 0))
 		var leg := _rot("leg_" + side) * 0.7   # skirted model: damp the leg swing
 		_pose("leg_" + side, leg)
-		_pose("shin_" + side, Vector3(-maxf(0.0, -leg.x) * 1.25 - maxf(0.0, leg.x) * 0.15, 0, 0))
+		# Knee: use the driver's own shin_* pivot (real gait knee flexion) when present, else derive it from the swing.
+		if proxies.has("shin_" + side):
+			_pose("shin_" + side, _rot("shin_" + side))
+		else:
+			_pose("shin_" + side, Vector3(-maxf(0.0, -leg.x) * 1.25 - maxf(0.0, leg.x) * 0.15, 0, 0))
