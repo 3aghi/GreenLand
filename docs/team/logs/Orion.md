@@ -7,3 +7,7 @@ FILES: src/net/realm_persistence.gd, src/core/game.gd, tests/cases/test_realm_pe
 TESTS: Added coverage for snapshot round-trip, portable player progression, global one-home rule, outbox idempotency, cross-realm character transfer, transfer retry and path traversal rejection. NOT RUN in this GPT session; Godot runtime unavailable. Claude/CI verification remains required.
 LIMITATIONS: This is the offline persistence/transaction foundation. It does not yet replace the legacy map selector, move full home aggregates with a relocation stone, or provide online server authority. Those integrations require coordinated changes with Cedar/Atlas and a backend.
 NEXT: Cedar + Atlas: integrate realm selection into the existing flow and retire ten different map seeds. Orion: extend the journal transaction to full home aggregate relocation and future authoritative sync acknowledgements.
+
+
+## Owner clarification 2026-11-16 — map-driven parallel worlds
+Read and added `docs/architecture/MAP_PARALLEL_WORLDS_AND_MARKERS.md`. Corrected the earlier lobby-picker interpretation: parallel-world list is opened from a button inside WorldMapUI, with combined bag/home/respawn icons. Audited current source gaps: MapSystem still generates ten seeds/maps; WorldMapUI lacks these markers/button; SurvivalSystem drops no bag; BuildingSystem supports one respawn_id and no 24h expiry. Utopia references confirm sleeping bags/bed map/respawn and 24h wilderness timer; exact home decay policy stays configurable and requires further verification. No runtime tests executed.
