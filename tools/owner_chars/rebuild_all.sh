@@ -7,7 +7,7 @@ BLENDER_BIN="${BLENDER:-blender}"
 TRIS="${OWNER_HERO_TRIS:-100000}"
 TMP="${TMPDIR:-/tmp}/greenland_owner_heroes"
 OUT="$ROOT/assets/characters/owner"
-GENERATED="$ROOT/tools/owner_chars/generated"
+GENERATED="$OUT/source_import"
 
 mkdir -p "$TMP/bin" "$TMP/textures" "$TMP/bake" "$OUT" /tmp/gl_in "$GENERATED"
 trap 'rm -rf "$GENERATED"' EXIT
@@ -36,7 +36,7 @@ for name in Boy2 Girl2 GoldenDressGirl WhiteWeddingDressGirl; do
 
     echo "== $name: export all converted FBX mesh surfaces with Godot =="
     "$GODOT_BIN" --headless --path "$ROOT" -s res://tools/owner_chars/export_mesh.gd -- \
-        "res://tools/owner_chars/generated/$name.glb" "$bin"
+        "res://assets/characters/owner/source_import/$name.glb" "$bin"
 
     echo "== $name: simplify to $TRIS triangles and prepare aligned bake meshes =="
     python3 "$ROOT/tools/owner_chars/build_character.py" "$name" "$bin" "$OUT" "$tex" \
