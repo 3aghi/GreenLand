@@ -214,6 +214,14 @@ static func relocate_home(account_id: String, source_realm: String, destination_
 	# Prepare complete after-images before writing anything.
 	var source_after := source.duplicate(true)
 	var destination_after := destination.duplicate(true)
+	if not source_after.has("homes"):
+		source_after["homes"] = {}
+	if not destination_after.has("homes"):
+		destination_after["homes"] = {}
+	if not source_after.has("structures"):
+		source_after["structures"] = {}
+	if not destination_after.has("structures"):
+		destination_after["structures"] = {}
 	source_after["homes"].erase(home_id)
 	destination_after["homes"][home_id] = aggregate
 	for structure_id in structure_ids:
