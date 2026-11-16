@@ -151,3 +151,17 @@ TESTS: Added profile regression coverage for monotonic view radius, shadows, sha
 LIMITATIONS: This is a presentation-cost control, not a measured FPS claim. No real-device benchmark was available. Chunk quality changes rebuild the visible terrain presentation; validate transition hitching and the resulting foliage density on an Android landscape device.
 
 NEXT: Claude with Godot should inspect run `43695804513` for static checks, resource import, all tests and APK artifact; fix any parser/test issue on top of this code. Then test low↔medium↔high while raining/storming and moving through chunks on Android, and collect a before/after GPU/frame-time profile.
+
+## 2026-11-16 — Quill — import full Kenney CC0 3D model library
+
+READ FIRST: Re-read the team README, ROSTER, BOARD, NEXT_AI_PROMPT, Quill brief and all seven member logs from the current main snapshot. Coordinated this library-only asset staging in the Quill BOARD section; Lyra retains ownership of choosing and integrating runtime models.
+
+DONE: Added the full pinned Kenney GLB library under `source_assets/model_library/kenney_cc0/`: **1,883 self-contained GLB models across 19 packs**, 67,513,420 model bytes (64.39 MiB). Packs include Nature, Cube Pets, Mini Characters, Graveyard, Castle, Pirate, Food, Furniture, Space, City, vehicles and more. Included the upstream CC0 1.0 license, cleaned pack catalog, README and per-model SHA-256 manifest. Source conversion pinned to `Hidencod/tge-assets@3ddcc695adbba9fb918cf31b7c139b3f95b76910`; original creator is Kenney.
+
+FILES: `source_assets/model_library/kenney_cc0/**`, `source_assets/model_library/INDEX.md`, `assets/CREDITS.md`, `docs/THIRD_PARTY.md`, `tools/assets/import_kenney_library.py`, `.github/workflows/import-kenney-cc0.yml`, `docs/team/BOARD.md`.
+
+CI: GitHub Actions run `43872056350` completed successfully. It validated the upstream CC0 licence, exact 1,883-file/catalog match, copied all models, and pushed the library. The importer now writes portable per-model source URLs and valid JSON manifest; post-run check parsed all 1,883 manifest entries and confirmed the recorded total byte count. `source_assets/.gdignore` is present, so Godot does not import this source library.
+
+LIMITATIONS: This is a source library only; none of the 1,883 models is wired into gameplay or placed in Lyra-owned `assets/models/`. No Godot runtime/model-render tests were run in this GPT session. Before use, Lyra should inspect style, scale, forward direction, animation, triangles and mobile material cost, then integrate selected models and add game-id mappings. No APK or device verification is claimed.
+
+NEXT: Lyra selects a small consistent set of creatures, plants and structures from the library for runtime adoption; each selected model must pass Godot import and rendered orientation/scale review.
