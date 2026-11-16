@@ -20,6 +20,8 @@ Allowed licenses: CC0, MIT, Apache-2.0, BSD, CC-BY (with credit). Not allowed wi
 | Pirate Kit | 3D models | https://quaternius.com (as supplied) | believed CC0, **unverified** | `source_assets/model_library/pirate_kit/` (library only) | none | Atlas, 2026-11-15 |
 | Homely House Set | 3D models | author not identified (as supplied) | **unknown — do NOT ship until confirmed** | `source_assets/model_library/homely_house_set/` (library only) | none | Atlas, 2026-11-15 |
 | Wizard Tower | 3D model | by "Nick Slough" (Sketchfab-style file name; as supplied) | **unknown (Sketchfab models are often CC-BY / NC) — do NOT ship until confirmed** | `source_assets/model_library/wizard_tower/wizard_tower.glb` (library only) | none | Atlas, 2026-11-15 |
+| Owner characters (Boy2, Girl2, GoldenDressGirl, WhiteWeddingDressGirl) | 3D models (static FBX, 0.97 M tris each, textures not included) | supplied by owner (file paths show author "Syerulizzat 3D"; original pack names AnimeGirlV1_4kPBR / GoldenDressGirl_Free / WhiteWeddingDressGirl) | **unknown — owner approved use in GreenLand; confirm before any public release** | `source_assets/model_library/owner_characters/` (originals), optimised rigged versions in `assets/characters/owner/` | decimated + auto-rigged (tools/owner_chars) | Atlas, 2026-11-16 |
+| Cooking Assets (130 GLB) | 3D models | supplied by owner as zip (Sketchfab-style names) | **unknown — owner supplied** | `source_assets/model_library/cooking_assets/` (library only) | renamed to snake_case | Atlas, 2026-11-16 |
 
 ## Installed in the game (game id → pack / source file)
 
@@ -72,8 +74,6 @@ Allowed licenses: CC0, MIT, Apache-2.0, BSD, CC-BY (with credit). Not allowed wi
 | `assets/models/creatures/bull.glb` | animated_animals / bull |
 | `assets/models/creatures/sky_stag.glb` | animated_animals / stag |
 | `assets/models/plants/carrot_patch.glb` | ultimate_food / carrot |
-| Owner characters (Boy2, Girl2, GoldenDressGirl, WhiteWeddingDressGirl) | 3D models (static FBX, 0.97 M tris each, textures not included) | supplied by owner (file paths show author "Syerulizzat 3D"; original pack names AnimeGirlV1_4kPBR / GoldenDressGirl_Free / WhiteWeddingDressGirl) | **unknown — owner approved use in GreenLand; confirm before any public release** | `source_assets/model_library/owner_characters/` (originals), optimised rigged versions in `assets/characters/owner/` | decimated + auto-rigged (tools/owner_chars) | Atlas, 2026-11-16 |
-| Cooking Assets (130 GLB) | 3D models | supplied by owner as zip (Sketchfab-style names) | **unknown — owner supplied** | `source_assets/model_library/cooking_assets/` (library only) | renamed to snake_case | Atlas, 2026-11-16 |
 
 Notes: the packs face +Z, the game expects -Z, so every creature has a `<id>.rot` sidecar with `180`. This is **unverified in a render**. Horse ids, wolf ids share one source model each. Style is mixed (blocky Cube World animals vs smoother Monsters); a Lyra decision for consistency.
 
