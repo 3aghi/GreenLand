@@ -87,3 +87,11 @@ NEXT: menu music, music ducking under panels, chiptune SFX (Lyra/Quill).
 - Added `PetEvolutionSystem`, `data/pet_evolution.json` (wolf/cow chains, 5 stages), `pet_evolve` command, Evolve button, 6 new creatures + models, test `test_v062_pet_evolution.gd` (1303 tests pass), `docs/PET_EVOLUTION.md`.
 - Next (Atlas): placeholder-visual audit with the model library; calm/scary music.
 - Same day: every tameable pet now evolves (generic fallback) into a humanoid maiden; 14 structure + 8 plant drop-in models from the library; 1586 tests green.
+
+## 2026-11-16 — Atlas — owner heroes (Boy2, Girl2, GoldenDressGirl, WhiteWeddingDressGirl) + humanoid IK gait
+READ FIRST: BOARD, README, all logs. This touches animation_driver (Ember's area) additively: humanoid parts (shin/fore/foot) switch on the IK gait; procedural rigs without shin_* keep the old poses.
+DONE: 4 FBX characters decimated to ~36K tris, auto-rigged (23 bones incl. skirt_*/hair), A-pose baked, provisional vertex-colour palettes (original `.fbm` textures were never supplied) -> assets/characters/owner/*.glb; OwnerHeroes registry/loader (outfit `hero_<id>`, defaults Boy2 male / Girl2 female); lobby carousel entries; RigSync secondary bones (skirt/hair/foot/hand); distance-driven IK foot-planted gait + test.
+FILES: src/client/{owner_heroes,rig_sync,animation_driver,character_builder,character_look,app_flow}.gd, src/ui/{lobby_heroes,main_menu_ui}.gd, tools/owner_chars/*, tests/cases/{test_gait_ik,test_owner_heroes}.gd
+TESTS: 1715 passed / check_all OK (test_mobile_controls compile error is pre-existing, EventBus).
+LIMITS: no real textures yet (vertex colours); skirt motion is simple; per-hero tailored attack/idle animations still to do.
+NEXT: bake albedo+normal map from the hi-res mesh; per-hero idle/emote animations; sleeve/skirt physics.
