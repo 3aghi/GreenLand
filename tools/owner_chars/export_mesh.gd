@@ -6,7 +6,7 @@ extends SceneTree
 ## f32[3*n] normals, f32[2*n] UVs, i32[index_count].
 ## Usage: godot --headless --path <project> -s export_mesh.gd -- res://converted/Hero.glb /tmp/Hero.bin
 
-func _init() -> void:
+func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() < 2:
 		push_error("usage: -- <res://file.fbx> <out.bin>")
