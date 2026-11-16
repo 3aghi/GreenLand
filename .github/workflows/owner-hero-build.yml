@@ -80,7 +80,7 @@ jobs:
           done
           if ! git diff --cached --quiet; then
             git commit -m "assets(characters): rebuild four owner heroes at 100K with baked maps"
-            git push origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           else
             echo "No generated asset changes."
           fi
