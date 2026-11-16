@@ -4,7 +4,7 @@ extends SceneTree
 ## Export every triangle surface from an imported FBX scene into one aligned binary mesh.
 ## Layout (little endian): u32 vertex_count, u32 index_count, f32[3*n] positions,
 ## f32[3*n] normals, f32[2*n] UVs, i32[index_count].
-## Usage: godot --headless --path <project> -s export_mesh.gd -- res://models/Hero.fbx /tmp/Hero.bin
+## Usage: godot --headless --path <project> -s export_mesh.gd -- res://converted/Hero.glb /tmp/Hero.bin
 
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
