@@ -7,22 +7,36 @@ BLENDER_BIN="${BLENDER:-blender}"
 TRIS="${OWNER_HERO_TRIS:-100000}"
 TMP="${TMPDIR:-/tmp}/greenland_owner_heroes"
 OUT="$ROOT/assets/characters/owner"
+GENERATED="$ROOT/tools/owner_chars/generated"
 
-mkdir -p "$TMP/bin" "$TMP/textures" "$TMP/bake" "$OUT" /tmp/gl_in
-"$GODOT_BIN" --headless --editor --path "$ROOT" --import
+mkdir -p "$TMP/bin" "$TMP/textures" "$TMP/bake" "$OUT" /tmp/gl_in "$GENERATED"
+trap 'rm -rf "$GENERATED"' EXIT
 
+# Godot's optional FBX2glTF loader is not guaranteed on developer machines/CI.
+# Blender imports the FBX, writes a temporary geometry-only GLB, and the existing
+# export_mesh.gd then performs the canonical Godot mesh-array extraction.
 for name in Boy2 Girl2 GoldenDressGirl WhiteWeddingDressGirl; do
     fbx="$ROOT/source_assets/model_library/owner_characters/$name.fbx"
     tex="$TMP/textures/$name"
+    mkdir -p "$tex"
+    test -s "$fbx"
+    echo "== $name: import original FBX with Blender and extract embedded images =="
+    "$BLENDER_BIN" -b --python "$ROOT/tools/owner_chars/convert_fbx_to_glb.py" -- \
+        "$fbx" "$GENERATED/$name.glb"
+    python3 "$ROOT/tools/owner_chars/fbx_textures.py" "$fbx" "$tex"
+done
+
+"$GODOT_BIN" --headless --editor --path "$ROOT" --import
+
+for name in Boy2 Girl2 GoldenDressGirl WhiteWeddingDressGirl; do
+    tex="$TMP/textures/$name"
     bake="$TMP/bake/$name"
     bin="$TMP/bin/$name.bin"
-    mkdir -p "$tex" "$bake"
-    test -s "$fbx"
+    mkdir -p "$bake"
 
-    echo "== $name: extract FBX mesh and any embedded images =="
+    echo "== $name: export all converted FBX mesh surfaces with Godot =="
     "$GODOT_BIN" --headless --path "$ROOT" -s res://tools/owner_chars/export_mesh.gd -- \
-        "res://source_assets/model_library/owner_characters/$name.fbx" "$bin"
-    python3 "$ROOT/tools/owner_chars/fbx_textures.py" "$fbx" "$tex"
+        "res://tools/owner_chars/generated/$name.glb" "$bin"
 
     echo "== $name: simplify to $TRIS triangles and prepare aligned bake meshes =="
     python3 "$ROOT/tools/owner_chars/build_character.py" "$name" "$bin" "$OUT" "$tex" \
