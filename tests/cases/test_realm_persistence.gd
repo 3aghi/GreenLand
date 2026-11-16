@@ -41,5 +41,42 @@ func run(t: TestCtx) -> void:
 	t.check(bool(retried.get("ok", false)) and bool(retried.get("duplicate", false)), "transfer retry does not duplicate the character")
 	t.eq(RealmPersistence.load_realm(realm_b)["players"].size(), 1, "destination has exactly one character record")
 
+	# Full home aggregate relocation keeps nested storage/production data and consumes the stone once.
+	var home_source := RealmPersistence.load_realm(realm_b)
+	home_source["homes"] = {"home_1": {"home_id": "home_1", "owner_account_id": account, "structure_ids": ["house_1"], "storage": {"wood": 90}, "production": {"crop": "sunpetal", "progress": 0.75}, "permissions": {"friend": "visitor"}}}
+	home_source["structures"] = {"house_1": {"id": "house_1", "owner": account, "home_id": "home_1", "building_id": "house"}}
+	var home_destination := RealmPersistence.load_realm(realm_a)
+	home_destination["homes"] = {}
+	home_destination["structures"] = {}
+	t.check(RealmPersistence.save_realm(realm_b, home_source), "source home aggregate is stored")
+	t.check(RealmPersistence.save_realm(realm_a, home_destination), "destination home realm is stored")
+	var portable_player := {"id": account, "inv": {"home_relocation_stone": 1, "wood": 7}, "level": 12}
+	t.check(RealmPersistence.sync_portable_character(account, portable_player, realm_b), "portable profile with relocation stone is saved")
+	var relocated := RealmPersistence.relocate_home(account, realm_b, realm_a, "home_1", "home_relocation_stone", "home_move_" + suffix)
+	t.check(bool(relocated.get("ok", false)), "complete home aggregate relocates")
+	var moved_home_world := RealmPersistence.load_realm(realm_a)
+	var old_home_world := RealmPersistence.load_realm(realm_b)
+	t.check(moved_home_world["homes"].has("home_1") and not old_home_world["homes"].has("home_1"), "home identity moves to destination only")
+	t.eq(int(moved_home_world["homes"]["home_1"]["storage"]["wood"]), 90, "home storage contents move intact")
+	t.eq(float(moved_home_world["homes"]["home_1"]["production"]["progress"]), 0.75, "home production state moves intact")
+	t.eq(str(moved_home_world["homes"]["home_1"]["permissions"]["friend"]), "visitor", "home permissions move intact")
+	t.check(moved_home_world["structures"].has("house_1") and not old_home_world["structures"].has("house_1"), "all linked structures move with the home")
+	var profile_after_move := RealmPersistence.load_account_profile(account)
+	t.eq(str(profile_after_move.get("home_realm_id", "")), realm_a, "global home location updates")
+	t.eq(int(profile_after_move["character"]["inv"].get("home_relocation_stone", 0)), 0, "relocation stone is consumed after commit")
+	var retry_move := RealmPersistence.relocate_home(account, realm_b, realm_a, "home_1", "home_relocation_stone", "home_move_" + suffix)
+	t.check(bool(retry_move.get("ok", false)) and bool(retry_move.get("duplicate", false)), "home relocation retry is idempotent")
+	t.eq(int(RealmPersistence.load_account_profile(account)["character"]["inv"].get("wood", 0)), 7, "unrelated inventory is preserved")
+
+	# Missing relocation stone fails before the transaction and does not move the home.
+	var fail_account := "test_fail_account_" + suffix
+	RealmPersistence.save_account_profile(fail_account, {"home_id": "home_fail", "home_realm_id": realm_b, "character": {"inv": {"wood": 4}}})
+	var fail_world := RealmPersistence.load_realm(realm_b)
+	fail_world["homes"]["home_fail"] = {"home_id": "home_fail", "owner_account_id": fail_account, "structure_ids": [], "storage": {"stone": 2}}
+	RealmPersistence.save_realm(realm_b, fail_world)
+	var failed_move := RealmPersistence.relocate_home(fail_account, realm_b, realm_a, "home_fail", "home_relocation_stone", "home_fail_" + suffix)
+	t.eq(str(failed_move.get("error", "")), "missing_relocation_stone", "missing stone blocks relocation")
+	t.check(RealmPersistence.load_realm(realm_b)["homes"].has("home_fail"), "failed relocation leaves source home intact")
+
 	# The API rejects path traversal rather than allowing a caller-controlled file path.
 	t.check(not RealmPersistence.save_realm("../outside", source), "realm IDs cannot escape the save directory")
