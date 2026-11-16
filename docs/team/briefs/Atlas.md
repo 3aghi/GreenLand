@@ -20,3 +20,8 @@ pull آخرین main → README → ROSTER → BOARD → لاگ هر ۷ نفر �
 
 ## P0 OWNER OVERRIDE — ONE WORLD / COMPLETE GAME (2026-11-16)
 Read docs/team/OWNER_ONE_WORLD_COMPLETE_GAME.md §§1.2–1.4 before editing. Your UX/integration responsibility now explicitly includes: a lobby realm selector (ten configurable equivalent shards of the same geography), distinct from the in-world world map; one map screen showing three huge primary islands plus several smaller islands; coherent lobby → realm → same canonical world flow; onboarding that explains regions, levels, portals, resource/tool requirements and rune discovery. Do not present ten unrelated maps. Coordinate with Cedar on stable world/region/landmark IDs and with Orion on realm identity. Final APK must be a connected offline-first game, not a launcher/demo.
+
+## P0 OWNER OVERRIDE — REALM TRAVEL UI (2026-11-16)
+- Distinguish lobby realm selection from in-world realm travel. Players must be able to switch among the ten parallel realms as the same character, return, and see their home realm/location.
+- Show whether the account already owns a home and in which realm. Do not offer a second home claim; explain that a Home Relocation Stone is required to move it.
+- Coordinate transfer UX, loading, failure/rollback feedback and destination selection with Orion. Contract: `docs/architecture/REALM_TRAVEL_AND_HOME_OWNERSHIP.md`.
