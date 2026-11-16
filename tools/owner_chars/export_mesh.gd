@@ -6,11 +6,18 @@ extends SceneTree
 ## f32[3*n] normals, f32[2*n] UVs, i32[index_count].
 ## Usage: godot --headless --path <project> -s export_mesh.gd -- res://converted/Hero.glb /tmp/Hero.bin
 
-func _init() -> void:
-	call_deferred("_run")
 
-func _run() -> void:
-	await process_frame
+## Compose local transforms without requiring SceneTree membership.
+static func _transform_to_ancestor(node: Node3D, ancestor: Node) -> Transform3D:
+	var result := Transform3D.IDENTITY
+	var current: Node = node
+	while current != null and current != ancestor:
+		if current is Node3D:
+			result = (current as Node3D).transform * result
+		current = current.get_parent()
+	return result
+
+func _init() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() < 2:
 		push_error("usage: -- <res://file.fbx> <out.bin>")
@@ -22,16 +29,13 @@ func _run() -> void:
 		quit(1)
 		return
 	var model := scene.instantiate()
-	root.add_child(model)
-	if model is Node3D:
-		(model as Node3D).force_update_transform()
 	var meshes: Array[Node] = []
 	if model is MeshInstance3D:
 		meshes.append(model)
 	meshes.append_array(model.find_children("*", "MeshInstance3D", true, false))
 	if meshes.is_empty():
 		push_error("no mesh in " + args[0])
-		model.queue_free()
+		model.free()
 		quit(1)
 		return
 
@@ -40,11 +44,13 @@ func _run() -> void:
 	var uvs := PackedVector2Array()
 	var indices := PackedInt32Array()
 	var surface_count := 0
+	var model_root_transform := (model as Node3D).transform if model is Node3D else Transform3D.IDENTITY
 	for node in meshes:
 		var mi := node as MeshInstance3D
 		if mi.mesh == null:
 			continue
-		var xf := mi.global_transform
+		var mesh_to_model := _transform_to_ancestor(mi, model)
+		var xf := model_root_transform * mesh_to_model
 		var normal_xf := xf.basis.inverse().transposed()
 		for surface in mi.mesh.get_surface_count():
 			if mi.mesh.surface_get_primitive_type(surface) != Mesh.PRIMITIVE_TRIANGLES:
@@ -103,5 +109,5 @@ func _run() -> void:
 	f.close()
 	print("exported ", args[1], " vertices=", vertices.size(), " triangles=", indices.size() / 3,
 		" surfaces=", surface_count, " mesh_nodes=", meshes.size())
-	model.queue_free()
+	model.free()
 	quit(0)
