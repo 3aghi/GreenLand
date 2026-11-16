@@ -1,0 +1,5566 @@
+{
+  "source_repository": "https://github.com/trebeljahr/quaternius-showcase",
+  "source_commit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+  "license": "CC0-1.0",
+  "total_models": 1075,
+  "total_bytes": 58567380,
+  "packs": [
+    {
+      "id": "crops_pack",
+      "directory": "crops_pack",
+      "name": "Ultimate Crops Pack",
+      "category": "farming / harvest stages",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/ultimatecrops.html",
+      "models": 102,
+      "bytes": 3799516
+    },
+    {
+      "id": "dinosaurs_pack",
+      "directory": "dinosaurs_pack",
+      "name": "Animated Dinosaur Pack",
+      "category": "creatures / dinosaurs",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/animateddinosaurs.html",
+      "models": 6,
+      "bytes": 2026908
+    },
+    {
+      "id": "easy_enemies_pack",
+      "directory": "easy_enemies_pack",
+      "name": "Easy Enemy Pack",
+      "category": "creatures / enemies",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/easyenemy.html",
+      "models": 6,
+      "bytes": 2471592
+    },
+    {
+      "id": "house_interior_pack",
+      "directory": "house_interior_pack",
+      "name": "Ultimate House Interior Pack",
+      "category": "interiors / furniture",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/ultimatehomeinterior.html",
+      "models": 123,
+      "bytes": 2309420
+    },
+    {
+      "id": "medieval_village_pack",
+      "directory": "medieval_village_pack",
+      "name": "Medieval Village Pack",
+      "category": "buildings / village",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/medievalvillage.html",
+      "models": 44,
+      "bytes": 5666940
+    },
+    {
+      "id": "medieval_weapons_pack",
+      "directory": "medieval_weapons_pack",
+      "name": "Modular Weapons Pack",
+      "category": "weapons / equipment",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/medievalweapons.html",
+      "models": 24,
+      "bytes": 1431292
+    },
+    {
+      "id": "modular_dungeon_pack_1",
+      "directory": "modular_dungeon_1",
+      "name": "Modular Dungeons Pack",
+      "category": "dungeon / modular pieces",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/modulardungeon.html",
+      "models": 48,
+      "bytes": 3959548
+    },
+    {
+      "id": "modular_dungeon_pack_2",
+      "directory": "modular_dungeon_pack",
+      "name": "Modular Dungeon Pack",
+      "category": "dungeon / modular pieces",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/medievaldungeon.html",
+      "models": 41,
+      "bytes": 879188
+    },
+    {
+      "id": "nature_pack",
+      "directory": "nature_pack",
+      "name": "Ultimate Nature Pack",
+      "category": "nature / foliage / rocks",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/ultimatenature.html",
+      "models": 150,
+      "bytes": 10424696
+    },
+    {
+      "id": "rpg_items_pack",
+      "directory": "rpg_items_pack",
+      "name": "Ultimate RPG Pack",
+      "category": "RPG / equipment / items",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/ultimaterpg.html",
+      "models": 106,
+      "bytes": 4142088
+    },
+    {
+      "id": "ships_pack",
+      "directory": "ships_pack",
+      "name": "Ships Pack",
+      "category": "transport / ships",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/ships.html",
+      "models": 6,
+      "bytes": 478556
+    },
+    {
+      "id": "street_pack",
+      "directory": "street_pack",
+      "name": "Modular Streets Pack",
+      "category": "roads / street modules",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/modularstreets.html",
+      "models": 25,
+      "bytes": 1561884
+    },
+    {
+      "id": "survival_pack",
+      "directory": "survival_pack",
+      "name": "Survival Pack",
+      "category": "survival / tools / camp props",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/survival.html",
+      "models": 53,
+      "bytes": 1782704
+    },
+    {
+      "id": "single_knight_pack",
+      "directory": "single_knight_pack",
+      "name": "Animated Knight Pack",
+      "category": "character / knight",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/knightcharacter.html",
+      "models": 9,
+      "bytes": 720680
+    },
+    {
+      "id": "cyberpunk_pack",
+      "directory": "cyberpunk_pack",
+      "name": "Cyberpunk Game Kit",
+      "category": "sci-fi / cyberpunk",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/cyberpunkgamekit.html",
+      "models": 71,
+      "bytes": 6575856
+    },
+    {
+      "id": "modular_sci_fi_pack",
+      "directory": "modular_sci_fi",
+      "name": "Ultimate Modular Sci-Fi Pack",
+      "category": "sci-fi / modular environment",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/ultimatemodularscifi.html",
+      "models": 91,
+      "bytes": 3468272
+    },
+    {
+      "id": "modular_sci_fi_guns_pack",
+      "directory": "modular_sci_fi_guns_pack",
+      "name": "Sci-Fi Modular Gun Pack",
+      "category": "sci-fi / weapons",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/scifimodularguns.html",
+      "models": 78,
+      "bytes": 3333168
+    },
+    {
+      "id": "ultimate_space_pack",
+      "directory": "ultimate_space_pack",
+      "name": "Ultimate Space Kit",
+      "category": "space / props / enemies",
+      "license": "CC0-1.0",
+      "source_url": "https://quaternius.com/packs/ultimatespacekit.html",
+      "models": 92,
+      "bytes": 3535072
+    }
+  ],
+  "files": [
+    {
+      "path": "crops_pack/Apple_1.glb",
+      "bytes": 6112,
+      "sha256": "9d83bea4621f31e166b59e3130c52aa0f145f43cb286a851f6531c6f34aed0de"
+    },
+    {
+      "path": "crops_pack/Apple_2.glb",
+      "bytes": 20620,
+      "sha256": "a3c06366c8064bd27c8917ea8da837aea8e9bac0d71046fa56928b0bb03a7106"
+    },
+    {
+      "path": "crops_pack/Apple_3.glb",
+      "bytes": 34200,
+      "sha256": "28c4954537ca379e9cd8bbaf4443e86251a471462a8db65dc9b83b3d28d0d19d"
+    },
+    {
+      "path": "crops_pack/Apple_4.glb",
+      "bytes": 121820,
+      "sha256": "31cb5f5422b3ba2d55f0d584e85b25afbded96b6daa8057445b7082ecb3771d4"
+    },
+    {
+      "path": "crops_pack/Apple_Crop.glb",
+      "bytes": 35760,
+      "sha256": "5efdd027eb14bff60486cb9c8784df70f4e488947d874d5bdf68197b13946f28"
+    },
+    {
+      "path": "crops_pack/Apple_Harvested.glb",
+      "bytes": 73212,
+      "sha256": "f84a8fbc27572b971508272f826adc2981d049494b855438eaaffb338210025b"
+    },
+    {
+      "path": "crops_pack/Bamboo_1.glb",
+      "bytes": 7308,
+      "sha256": "9c8147a1ba22bcf61d1224f1a63b777c2d788b5409a4ca94cded1a0fb7d41e56"
+    },
+    {
+      "path": "crops_pack/Bamboo_2.glb",
+      "bytes": 19092,
+      "sha256": "faa76f4f82a749cab3db10428348af9b255d367081058fcf1a962030fc43cafb"
+    },
+    {
+      "path": "crops_pack/Bamboo_3.glb",
+      "bytes": 29696,
+      "sha256": "0b814e47fd2c464eb4ade88984b5cba1ae43f109ec60da4053787d12d008e176"
+    },
+    {
+      "path": "crops_pack/Bamboo_4.glb",
+      "bytes": 38012,
+      "sha256": "df8ffddd7f2314b1b3b1ae90ea6a293f7438a77e299636f12729169222d0a014"
+    },
+    {
+      "path": "crops_pack/Bamboo_Crop.glb",
+      "bytes": 8436,
+      "sha256": "a736ce78eff909b6657a4fadc6b9624a61a60d6064fb11e13ee27550c9e41503"
+    },
+    {
+      "path": "crops_pack/Beet_1.glb",
+      "bytes": 9640,
+      "sha256": "051b3ddea62c39f3185e9f476269e9aceb4c763b1d1ba8b434db58cb0e0b360e"
+    },
+    {
+      "path": "crops_pack/Beet_2.glb",
+      "bytes": 14828,
+      "sha256": "e232544719941dae2ce4e51623708ffa234f95b48200cf31d2e16a09e4306a2f"
+    },
+    {
+      "path": "crops_pack/Beet_3.glb",
+      "bytes": 20788,
+      "sha256": "f2d77559467e7e4a175cf46770a25f7a4af69d37c073e6cee1d536cdb440beff"
+    },
+    {
+      "path": "crops_pack/Beet_4.glb",
+      "bytes": 29624,
+      "sha256": "b03aaac0f6bb89bfe6b60858edcb7fd9342fbd5cafe56473ae4813f7c5712af5"
+    },
+    {
+      "path": "crops_pack/Beet_Crop.glb",
+      "bytes": 10536,
+      "sha256": "46bff59c50155735bdadc8f2a110fdae645955b243dd54ce754a08c7abc20bf1"
+    },
+    {
+      "path": "crops_pack/BushBerries_1.glb",
+      "bytes": 7636,
+      "sha256": "b8115caa1d2be753f78ac8391fd7aca34d1e978939da4e65c880000f3cb37daf"
+    },
+    {
+      "path": "crops_pack/BushBerries_2.glb",
+      "bytes": 9220,
+      "sha256": "51ac58aa26e12bc93ed5270d3622727f5c62e6871725e94e2daa62e8e92444ff"
+    },
+    {
+      "path": "crops_pack/BushBerries_3.glb",
+      "bytes": 10488,
+      "sha256": "9dfd6d202ee0188e27c6054c0b393e9a20a90f9699a7808c32ba8160fa9e987e"
+    },
+    {
+      "path": "crops_pack/BushBerries_4.glb",
+      "bytes": 50900,
+      "sha256": "86debcd77065932e07c772a0385d6ca53ffbaef5c386d51c6dd27f83df3cefb8"
+    },
+    {
+      "path": "crops_pack/BushBerries_Crop.glb",
+      "bytes": 4304,
+      "sha256": "fa064cdb1f6961110f700b16a9d895bbfe2ec23c0e5b7ec32bf12fc8d54c7d74"
+    },
+    {
+      "path": "crops_pack/BushBerries_Harvested.glb",
+      "bytes": 21356,
+      "sha256": "fd952d470b0f306ded0fbe6dd6f6ef81696b07273059027fb5b06bee1b77d834"
+    },
+    {
+      "path": "crops_pack/Cactus_1.glb",
+      "bytes": 7748,
+      "sha256": "eedc94580921db1488fb0bb46440fb4baf496f38aa54a33c0e3d86f0f8c34994"
+    },
+    {
+      "path": "crops_pack/Cactus_2.glb",
+      "bytes": 16356,
+      "sha256": "db40e4fccaebc0d4fa7242e12a4d9b102c1b247361a060cf7f6e2c84cabb7c2f"
+    },
+    {
+      "path": "crops_pack/Cactus_3.glb",
+      "bytes": 23100,
+      "sha256": "d5bc0c35689b828de7e83074f48580a9790ce7ff42fb015af1c9ee0033693b0f"
+    },
+    {
+      "path": "crops_pack/Cactus_4.glb",
+      "bytes": 114920,
+      "sha256": "c1c8e45f6696a25192bb8c75143c3fcc0babc6691b1b0146081b55653f1b0330"
+    },
+    {
+      "path": "crops_pack/Cactus_Crop.glb",
+      "bytes": 15908,
+      "sha256": "152335475e11295fe7821f944b116ca1924a744734a554a1e23afe568575d8b6"
+    },
+    {
+      "path": "crops_pack/Cactus_Harvested.glb",
+      "bytes": 85472,
+      "sha256": "10d1fe5e8a66fc36e73401077ed5719031ca7293553098751c66a9f22f415a17"
+    },
+    {
+      "path": "crops_pack/Carrot_1.glb",
+      "bytes": 6540,
+      "sha256": "6967e32243e5dc820c17ac64bcdd2e880724f7daf7582bd22afe3e016fe045ae"
+    },
+    {
+      "path": "crops_pack/Carrot_2.glb",
+      "bytes": 17620,
+      "sha256": "bfea2e1cda00fdfc42c6a333acb020f722346ca181688ee387861e9d0c59965d"
+    },
+    {
+      "path": "crops_pack/Carrot_3.glb",
+      "bytes": 25548,
+      "sha256": "644f17780a1946dfe9c38d53cbe544cdf3629fbd2e96160d3b002a33d39aa129"
+    },
+    {
+      "path": "crops_pack/Carrot_4.glb",
+      "bytes": 32472,
+      "sha256": "3e49a8dd8f4476bf2b5aaf98a903e1775b91cbae3b2c6a84420420531eee2e32"
+    },
+    {
+      "path": "crops_pack/Carrot_Crop.glb",
+      "bytes": 14180,
+      "sha256": "d286008abd5fbb9758ae78eabc7985b2653426d4d67d18f337082130dbe1e3f9"
+    },
+    {
+      "path": "crops_pack/Coconut_Half.glb",
+      "bytes": 11892,
+      "sha256": "43ebe135636d6929ea0968c08a4195dacbb1f2e58f8dc17487bfae48f5bad193"
+    },
+    {
+      "path": "crops_pack/Corn_1.glb",
+      "bytes": 6536,
+      "sha256": "eb5291ac269ced3247831133b3a74d7e15e6e376fde84889d3743eeb5b19f45f"
+    },
+    {
+      "path": "crops_pack/Corn_2.glb",
+      "bytes": 9392,
+      "sha256": "a261771c472623612ea4c6681e940cdc123e26906a3c675ae1a9cc12618b4d6c"
+    },
+    {
+      "path": "crops_pack/Corn_3.glb",
+      "bytes": 20772,
+      "sha256": "15a775b204acc4176472c0ecf17a75a7a534ec8281c3797a361b4a53e9d7cf51"
+    },
+    {
+      "path": "crops_pack/Corn_4.glb",
+      "bytes": 57916,
+      "sha256": "6145ae91839127d4c4158b775bbd50a9e1d1d1f6ee366a336b1f34c4217f544b"
+    },
+    {
+      "path": "crops_pack/Corn_Crop.glb",
+      "bytes": 7448,
+      "sha256": "77263a924c0a725990c87547755ad68390ecf58f6846aac18bf9f847298be767"
+    },
+    {
+      "path": "crops_pack/Corn_Harvested.glb",
+      "bytes": 37684,
+      "sha256": "d33d8d8941f63d2bc47d4e509f08d2c14de1b9280d419a787cb0063c3fc0f269"
+    },
+    {
+      "path": "crops_pack/Flower_1.glb",
+      "bytes": 6116,
+      "sha256": "0992f90e34f84428928cf59991982dc5f3130d7612a9b8bc1c7797fc46a716f9"
+    },
+    {
+      "path": "crops_pack/Flower_2.glb",
+      "bytes": 3964,
+      "sha256": "1106ce39a484972438a1d2c7c03220174a3b1d5e0f8398ccbb2d140075e5ed35"
+    },
+    {
+      "path": "crops_pack/Flower_3.glb",
+      "bytes": 10216,
+      "sha256": "cc2d564a3e62098e5aba517b691648f08c3a73884e941085214959324ed81010"
+    },
+    {
+      "path": "crops_pack/Flower_4.glb",
+      "bytes": 12844,
+      "sha256": "f12b0abb8a59ae97c8208e1ff0908a32ea009a71ddc13244246c9900d4ed8a49"
+    },
+    {
+      "path": "crops_pack/Flowers_Crop.glb",
+      "bytes": 10256,
+      "sha256": "757b5f285b064b09f2eb6695ac238fb653f2124fb06d4e253cf3530f2bd540c7"
+    },
+    {
+      "path": "crops_pack/Flowers_Harvested.glb",
+      "bytes": 4620,
+      "sha256": "74867bb0810288558de8b8db8955ebf9b0d9609d1ece5cad359f770e2ce74f43"
+    },
+    {
+      "path": "crops_pack/Grass_1.glb",
+      "bytes": 5344,
+      "sha256": "99b9bffacf46b6c7ea8af417b935c8d8b20e38a2e146ea6f5edb6e61792e462d"
+    },
+    {
+      "path": "crops_pack/Grass_2.glb",
+      "bytes": 5344,
+      "sha256": "a9988361183bddedf4040314ebbe2294a8e3061427eff7ec67cff342013d7ee0"
+    },
+    {
+      "path": "crops_pack/Grass_3.glb",
+      "bytes": 8080,
+      "sha256": "610e18fd80981f1ce3349a912fdbb27cd9e1a539a9b31d926de61289c1c91313"
+    },
+    {
+      "path": "crops_pack/Grass_4.glb",
+      "bytes": 12644,
+      "sha256": "f151f9cb69544f2dbc18e578b1fdfb11073d813a229332d025cfe628d2ec23f4"
+    },
+    {
+      "path": "crops_pack/Lettuce_1.glb",
+      "bytes": 6548,
+      "sha256": "4824db356663f415cf1c09067ca56985fe049338d966825a055968722302c07f"
+    },
+    {
+      "path": "crops_pack/Lettuce_2.glb",
+      "bytes": 23496,
+      "sha256": "62ab2e3ba5acdc130a3db76dfd459dabec52e5200af036430b57aac5a524bf85"
+    },
+    {
+      "path": "crops_pack/Lettuce_3.glb",
+      "bytes": 36676,
+      "sha256": "a9ab0ab3f7fb8c70d1f746cf3bfcd357509195c51d2a41abc45feb6407a4916a"
+    },
+    {
+      "path": "crops_pack/Lettuce_4.glb",
+      "bytes": 80716,
+      "sha256": "e1b4d9f5be1d94b82b10ea21f7438d069d9f2a789fc83ab96d4c65ebb4821ea1"
+    },
+    {
+      "path": "crops_pack/Lettuce_Crop.glb",
+      "bytes": 25904,
+      "sha256": "1bee4a17ab145a0c2a50e8a9617829c0f576e9f3d6f8ceffb0c012c3e0e3ac91"
+    },
+    {
+      "path": "crops_pack/Lettuce_Harvested.glb",
+      "bytes": 74684,
+      "sha256": "65043001438585f844b3bd0af2694a3244763f4da5c9ebf8479070cd20c4be6a"
+    },
+    {
+      "path": "crops_pack/Mushroom_1.glb",
+      "bytes": 11388,
+      "sha256": "75ee228486d241038c52f5b7762713867c57432579ae4d0291ab9f410a22d740"
+    },
+    {
+      "path": "crops_pack/Mushroom_2.glb",
+      "bytes": 37104,
+      "sha256": "9769fe084cc66b02dabecfb5c6e9dba694e536ac0cd0d87fb1fa63aa854f7145"
+    },
+    {
+      "path": "crops_pack/Mushroom_3.glb",
+      "bytes": 55104,
+      "sha256": "e533c294eff2ccd7f109f7ad1ac7eb963c50eade0b0e9de0c5632b0be7ed1978"
+    },
+    {
+      "path": "crops_pack/Mushroom_4.glb",
+      "bytes": 102404,
+      "sha256": "389cac81ad9a72c359dd02a4846ac5e90fcf38258f88cc6c9716fd90bff37523"
+    },
+    {
+      "path": "crops_pack/Mushroom_Crop.glb",
+      "bytes": 76320,
+      "sha256": "f5b96caf32b0df6695f592886f3d2bf0bf5d72c308b451c98cff9afabfdb12ea"
+    },
+    {
+      "path": "crops_pack/Mushroom_Harvested.glb",
+      "bytes": 29844,
+      "sha256": "d805853219fc8658918767a9f0a91f1cd52a7a3de67d3641f2867c67b9415ba8"
+    },
+    {
+      "path": "crops_pack/Orange_1.glb",
+      "bytes": 6116,
+      "sha256": "83b1d8fa3bd76350a8725437a0cd21524b7a9d1a34f7e028e49d7aa0a11d8c06"
+    },
+    {
+      "path": "crops_pack/Orange_2.glb",
+      "bytes": 20620,
+      "sha256": "d4ed30f7e7ad3ca146038d40e64eed6b7456d409014583fbdd443f43de97bc89"
+    },
+    {
+      "path": "crops_pack/Orange_3.glb",
+      "bytes": 26564,
+      "sha256": "431de62e98e184fc531bd39aa294ba370d7246a3667b573f57a4205d6e2700ec"
+    },
+    {
+      "path": "crops_pack/Orange_4.glb",
+      "bytes": 95868,
+      "sha256": "77e3ef6872fc6edc4511779c663454e340a0b28c604fe4eb37e256dd5fdfe445"
+    },
+    {
+      "path": "crops_pack/Orange_Crop.glb",
+      "bytes": 16452,
+      "sha256": "5b428b0acd3e763bafd1102df45b6ddeac7d546a555cfc2477957c74e84c23ba"
+    },
+    {
+      "path": "crops_pack/Orange_Harvested.glb",
+      "bytes": 55172,
+      "sha256": "242d7d49227dc898b618c26a89b704ce35223fbf5ed353ae798a8f88c0a7c8cf"
+    },
+    {
+      "path": "crops_pack/PalmTree_1.glb",
+      "bytes": 11400,
+      "sha256": "197f64f825e411b4c682d5de7874dfea0eee28553dcca0f93c89b6a47b02ba30"
+    },
+    {
+      "path": "crops_pack/PalmTree_2.glb",
+      "bytes": 46184,
+      "sha256": "05e7cdfc8673269ea06b7a187a1805a4bd7cb1be90a2a42aea18ebb18cfc4f92"
+    },
+    {
+      "path": "crops_pack/PalmTree_3.glb",
+      "bytes": 70552,
+      "sha256": "e0e183d22884330c471001b511bf604f5224ca21278fa9e64e425f63133c495e"
+    },
+    {
+      "path": "crops_pack/PalmTree_4.glb",
+      "bytes": 127480,
+      "sha256": "39384a72d3e6ae1e0639f0ea47592259f466524b643c39b04c894e1f462df2ee"
+    },
+    {
+      "path": "crops_pack/PalmTree_Crop.glb",
+      "bytes": 8052,
+      "sha256": "c6a64237659142eaf9753674ac9abe74fc49abbc8e1122c41c180ecd68192b81"
+    },
+    {
+      "path": "crops_pack/PalmTree_Harvested.glb",
+      "bytes": 100856,
+      "sha256": "a0f9d1f41d707c102b5f7790f4732fbc375a1a43afc8bebd1c645f12e4596441"
+    },
+    {
+      "path": "crops_pack/Pumpkin_1.glb",
+      "bytes": 9964,
+      "sha256": "a2b5ff29fc1b7c87300c45ce2808d29d16a6e58a3f28c81b2674064dad1e0893"
+    },
+    {
+      "path": "crops_pack/Pumpkin_2.glb",
+      "bytes": 49440,
+      "sha256": "5369c13f2a61664faf53879a74dee3ce8343f5fc1b100d3420d7130b5cd2dfad"
+    },
+    {
+      "path": "crops_pack/Pumpkin_3.glb",
+      "bytes": 97360,
+      "sha256": "d2d249d68a8111134ecdc023076f35b8d7d64796eae35f864d9678d4010ed838"
+    },
+    {
+      "path": "crops_pack/Pumpkin_4.glb",
+      "bytes": 159908,
+      "sha256": "f15570e3f262e913290df06719bd666173653df1204f4c3a2c897043dd4ceb88"
+    },
+    {
+      "path": "crops_pack/Pumpkin_Crop.glb",
+      "bytes": 23848,
+      "sha256": "b502bfea1f91c7f658bed55eb38668563acce6dd2adcc08adf7efa2e2e27eb5f"
+    },
+    {
+      "path": "crops_pack/Pumpkin_Harvested.glb",
+      "bytes": 139940,
+      "sha256": "90ab7676673b0bcb08e8f3850eb84dc8b3091fbb8000b79193278a5ba6598571"
+    },
+    {
+      "path": "crops_pack/Rice_1.glb",
+      "bytes": 6540,
+      "sha256": "7ddaf86f9ea54917158f98b154036a9de703ac2e626cdc2a4d49194bd8637278"
+    },
+    {
+      "path": "crops_pack/Rice_2.glb",
+      "bytes": 17856,
+      "sha256": "60cdbf76473fc341066ce9658f513e9e7f270f86d1a6ebc93b6510b07d89af1c"
+    },
+    {
+      "path": "crops_pack/Rice_3.glb",
+      "bytes": 36232,
+      "sha256": "deec002689a1034e761990d0f33ad99d8185df68d8db30df5e8814d09beda504"
+    },
+    {
+      "path": "crops_pack/Rice_4.glb",
+      "bytes": 109288,
+      "sha256": "823815ca69840e4c38cfa462643996233f66da6a1e65ad844c2c6e2a8b195752"
+    },
+    {
+      "path": "crops_pack/Rice_Crop.glb",
+      "bytes": 21972,
+      "sha256": "c82feb2a11bd096da449d699b5e9ad8a7658b8d8d1dc045c3060fe8e1ab042e7"
+    },
+    {
+      "path": "crops_pack/Tomato_1.glb",
+      "bytes": 4936,
+      "sha256": "966e4504dc0d02be12143322a7bf1d6fd7609f1578e213a7ec990b7044371aec"
+    },
+    {
+      "path": "crops_pack/Tomato_2.glb",
+      "bytes": 16780,
+      "sha256": "39a42267f00450802337f1a1d03160d308d75708db8f30871eb9b516ced94763"
+    },
+    {
+      "path": "crops_pack/Tomato_3.glb",
+      "bytes": 69392,
+      "sha256": "4da5fe7277c04553e51ace3016b14a95dd5042a8280bc8d4825d610c1b2194c0"
+    },
+    {
+      "path": "crops_pack/Tomato_4.glb",
+      "bytes": 92252,
+      "sha256": "be8746b966e96110333c4674a661b0c18d82c4c5b1c387f8bccfbb2e971de3f4"
+    },
+    {
+      "path": "crops_pack/Tomato_Crop.glb",
+      "bytes": 27144,
+      "sha256": "c459dae7e15726214dad2ebd51a13f4c151f5e8babf36e75220dfef6fb247899"
+    },
+    {
+      "path": "crops_pack/Tomato_Harvested.glb",
+      "bytes": 78744,
+      "sha256": "de5bfbc456700498924b6b158596a743ef444da3742d6a5d93918e9a59c5a509"
+    },
+    {
+      "path": "crops_pack/Watermelon_1.glb",
+      "bytes": 9972,
+      "sha256": "688717bd784eefca7b16a2b0c2c9f791a2a3cff23d1d2757a252186b065497fd"
+    },
+    {
+      "path": "crops_pack/Watermelon_2.glb",
+      "bytes": 49448,
+      "sha256": "76caee8e06e6a43b6c098a420c1ca49af0a60c59b414191e792fb9b90f8f36ca"
+    },
+    {
+      "path": "crops_pack/Watermelon_3.glb",
+      "bytes": 97368,
+      "sha256": "9c84f82cc3d55ee15b0006df46155be5f5149feca25a475827f00275ad6c4cc6"
+    },
+    {
+      "path": "crops_pack/Watermelon_4.glb",
+      "bytes": 144696,
+      "sha256": "90cd29442a49433a5f006cadc8f641d50ea984053780fa4eee23ba71079b3d8d"
+    },
+    {
+      "path": "crops_pack/Watermelon_Crop.glb",
+      "bytes": 15112,
+      "sha256": "666c5565f2b1f5a617d4263217174543fd86015f2cbebb8bfe12002f224e9ea6"
+    },
+    {
+      "path": "crops_pack/Watermelon_Harvested.glb",
+      "bytes": 131300,
+      "sha256": "02cc138dff6939725802395bafa72b758b717abef1a65f40bb8f06b0795eb10a"
+    },
+    {
+      "path": "crops_pack/Wheat_1.glb",
+      "bytes": 3896,
+      "sha256": "5ad83a976c46d9dae887474343b0a7f39e215182ac25bd1f379e162278d92362"
+    },
+    {
+      "path": "crops_pack/Wheat_2.glb",
+      "bytes": 8240,
+      "sha256": "5b2d3680d174365ab5132cc830bcdc292e6368da216679363120f43b5b1bd843"
+    },
+    {
+      "path": "crops_pack/Wheat_3.glb",
+      "bytes": 15248,
+      "sha256": "6fd21846b092032f70f53e54b1695c7375debec032aa414bafa0445b179900d2"
+    },
+    {
+      "path": "crops_pack/Wheat_4.glb",
+      "bytes": 7284,
+      "sha256": "55c0b2cd14337034b8607a22783bcb1d13bc07f54519b0509ce50e483134728d"
+    },
+    {
+      "path": "crops_pack/Wheat_Crop.glb",
+      "bytes": 35332,
+      "sha256": "eff562ce20d97a44d9fb6ad0d5ba86fdeda0feda4e8464feea9ad8abe7dbfa0d"
+    },
+    {
+      "path": "dinosaurs_pack/Apatosaurus.glb",
+      "bytes": 380776,
+      "sha256": "b0fc50a2d7c973c2a14b7889156ff8e63b02e5c352af3728981d77c29c6f7b31"
+    },
+    {
+      "path": "dinosaurs_pack/Parasaurolophus.glb",
+      "bytes": 291016,
+      "sha256": "163d80abed38e380f7e799d0d040c77fdd86abad7da50cd8292f3f8a98ffbbd7"
+    },
+    {
+      "path": "dinosaurs_pack/Stegosaurus.glb",
+      "bytes": 423036,
+      "sha256": "a3dff577342e98f847d1ec4985f28d594c47d2e7d9b05cab78ae8aecf2272f35"
+    },
+    {
+      "path": "dinosaurs_pack/Trex.glb",
+      "bytes": 336568,
+      "sha256": "e1c9862deef89f096c7d85dacf62aa9ce48089e5867d2bf632ed1e1733013349"
+    },
+    {
+      "path": "dinosaurs_pack/Triceratops.glb",
+      "bytes": 309684,
+      "sha256": "79ade346de5e778a58ce8c253c7e6dbd505499176a616583d1a29fa4624f498c"
+    },
+    {
+      "path": "dinosaurs_pack/Velociraptor.glb",
+      "bytes": 285828,
+      "sha256": "1d9ecad0a65c0c858a216ff25f224d02b18ce86fa0ed4df8f9ecece43f3a745c"
+    },
+    {
+      "path": "easy_enemies_pack/Frog.glb",
+      "bytes": 587360,
+      "sha256": "92dc96c90e7228676f8c43dc7711ba5ed5505029ebb2f6d4ad198d9e35bdbfe0"
+    },
+    {
+      "path": "easy_enemies_pack/Rat.glb",
+      "bytes": 550764,
+      "sha256": "68f67077981102e957059fd00aaf3799e6867c269de900bd52c9f12cec1d5f56"
+    },
+    {
+      "path": "easy_enemies_pack/Snake.glb",
+      "bytes": 216696,
+      "sha256": "70b4af1088dec939e167b07c0a5e69992a4851beac8bd24a9da1189b65ae101c"
+    },
+    {
+      "path": "easy_enemies_pack/Snake_angry.glb",
+      "bytes": 226508,
+      "sha256": "41aab79b037ac1e3ee7935e73b264c3961c08cd74225ef1a60e2f1ac907e79e5"
+    },
+    {
+      "path": "easy_enemies_pack/Spider.glb",
+      "bytes": 449008,
+      "sha256": "d759e35f6cf5adc7eb7e3f70135cd2a808787fc36337a523015592ba840ccd6d"
+    },
+    {
+      "path": "easy_enemies_pack/Wasp.glb",
+      "bytes": 441256,
+      "sha256": "050fe9f39c61f62c00691303fa44f85cbd6548d385f27d95011fa9936d2b48a3"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_Bathtub.glb",
+      "bytes": 10900,
+      "sha256": "13e504cacacbd003bc71615fa07212fcf87dfdf7ef8ff1be7ea7be0a1a810945"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_Mirror1.glb",
+      "bytes": 6264,
+      "sha256": "71f54f4cd1a8a9ff04ea7e08510b7b27195ab798c8c03db9280c1872d9c8010b"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_Mirror2.glb",
+      "bytes": 5880,
+      "sha256": "9a6245b787ad649a74342d748f7cad2f6fff67c71435baa47997e5223fc2c8a2"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_Shower1.glb",
+      "bytes": 39044,
+      "sha256": "76bf952e584d28a6ef3df1e72d22c6106926e8718d2d76cdfc68a7a1de2805f7"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_Sink.glb",
+      "bytes": 12708,
+      "sha256": "e7ab87e3f6941b8893fc70b88a3ae5e778b47fc8e7851738ca789de074471323"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_Toilet.glb",
+      "bytes": 14344,
+      "sha256": "c81348cadc00f84f8cd5df3db31e872280a6b969feb993f45b385ff491ead29b"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_Toilet2.glb",
+      "bytes": 12020,
+      "sha256": "8c854b35771221a51eff7c087f8a44a3b0917acadef37fb57506466317f1faac"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_ToiletPaper.glb",
+      "bytes": 13428,
+      "sha256": "4e49e6b8e749142928123df1ac5b6069403fe3eed712137f76604f81c771a74f"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_ToiletPaperPile.glb",
+      "bytes": 14292,
+      "sha256": "8a64d6cf69335c78b4419013638ff44fa033b4005cfd6249867a4f02ca0e82f5"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_Towel.glb",
+      "bytes": 11568,
+      "sha256": "05feb7f40b486b88ddcc9d4702da5184e493fd7b3dd4dcb453695642eac739b5"
+    },
+    {
+      "path": "house_interior_pack/Bathroom_WashingMachine.glb",
+      "bytes": 16584,
+      "sha256": "2fe7f503be82369606da54e2428c57244c8690f3d03592403ad7a60d4610d13a"
+    },
+    {
+      "path": "house_interior_pack/Bed_Bunk.glb",
+      "bytes": 31692,
+      "sha256": "0e56d90f5816b86bca986a72bc7e4f433fc4258a467377fd598a2782be5e317a"
+    },
+    {
+      "path": "house_interior_pack/Bed_King.glb",
+      "bytes": 25676,
+      "sha256": "5ccbdf0b5aedd744bc28d2cce025052e029533bae4f486c7cc049cc308c81990"
+    },
+    {
+      "path": "house_interior_pack/Bed_Single.glb",
+      "bytes": 23080,
+      "sha256": "7ffe6eaa695b1f3517c734eda4dc1bdb53dc38ab27a97be508ac8ee8b06e3952"
+    },
+    {
+      "path": "house_interior_pack/Bookshelf.glb",
+      "bytes": 8172,
+      "sha256": "028317c5173f7e02106fa1c194fe78c3a054a2d9a9ec7a5ad3abb4e7bc8eeb9d"
+    },
+    {
+      "path": "house_interior_pack/Carpet_1.glb",
+      "bytes": 6020,
+      "sha256": "cda873c6fd6769727687002e8f04c449d3002671a4d4587fd3f842e3f47b4ae6"
+    },
+    {
+      "path": "house_interior_pack/Carpet_2.glb",
+      "bytes": 5724,
+      "sha256": "3b50df04dc4bff71c5874489905cae392bec30da034d89ea31c02f72a09ad90e"
+    },
+    {
+      "path": "house_interior_pack/Carpet_Round.glb",
+      "bytes": 6628,
+      "sha256": "a2c224b045952506b60e17a62411028ed6140a57bc3416a48a339f8924b71af8"
+    },
+    {
+      "path": "house_interior_pack/Chair_1.glb",
+      "bytes": 13360,
+      "sha256": "bdc6aeeb64524bbdccba2f079e6485e2a372aed1c428d976d5da67aadcf18b7a"
+    },
+    {
+      "path": "house_interior_pack/Chair_2.glb",
+      "bytes": 18076,
+      "sha256": "375d1668e4e470df8a82170b38b19abe65e7dd7e4c498ebe680ec6e58fcfcfa9"
+    },
+    {
+      "path": "house_interior_pack/Chair_3.glb",
+      "bytes": 22084,
+      "sha256": "c1a38c1e021a71caa824adf3420de21aef5d7d3baf8dfb15c72db36016a42f1f"
+    },
+    {
+      "path": "house_interior_pack/Chair_4.glb",
+      "bytes": 13644,
+      "sha256": "b14507763e3782b5311efd02c60881f4960d042f1f4aa860c0a4dc7d3cec5e2a"
+    },
+    {
+      "path": "house_interior_pack/Column_Round1.glb",
+      "bytes": 10748,
+      "sha256": "d321b2fd28e16570cd5cd40a91452ef7ecce3109a0694f0865373208d6b8b856"
+    },
+    {
+      "path": "house_interior_pack/Column_Round2.glb",
+      "bytes": 15584,
+      "sha256": "b4b1dde2c752f83a80717eadc63df39c9a4f9cd557cf95768579e56a8180ed0b"
+    },
+    {
+      "path": "house_interior_pack/Column_Round3.glb",
+      "bytes": 15600,
+      "sha256": "4009c9afcfd3967a1605e9fcfbb161f1c3a7223f86e338c976008da1d533cf94"
+    },
+    {
+      "path": "house_interior_pack/Column_SquareBig.glb",
+      "bytes": 9684,
+      "sha256": "b6e72f4fb66dbb0fc306800af15613c492d784ab30a249be3f43b5e8d895533a"
+    },
+    {
+      "path": "house_interior_pack/Column_SquareSmall.glb",
+      "bytes": 8532,
+      "sha256": "efac1494e8ac92968dd3649ad7ef32c7d89a983b48ebe5bc92fcc8685244cc7f"
+    },
+    {
+      "path": "house_interior_pack/Couch_L.glb",
+      "bytes": 30700,
+      "sha256": "f3b338973f1710c9d7458c8a0dd4fe53eb2ba3adffed417cb2ca8bc9a4d9deeb"
+    },
+    {
+      "path": "house_interior_pack/Couch_Large1.glb",
+      "bytes": 30800,
+      "sha256": "c75418e4e222e1dfe7cddb42e98f44017cfc051071a81a4072fa153b8fbe7e76"
+    },
+    {
+      "path": "house_interior_pack/Couch_Large2.glb",
+      "bytes": 37028,
+      "sha256": "eec7995ebcd1cd0ec00c6410a00fb584ff785e5d9eb86a0935828f997e9e3834"
+    },
+    {
+      "path": "house_interior_pack/Couch_Large3.glb",
+      "bytes": 35560,
+      "sha256": "76cbf70dd78966e783dcbe0378fb47bece456bc7475da8a3beedd00d753546f8"
+    },
+    {
+      "path": "house_interior_pack/Couch_Medium1.glb",
+      "bytes": 22940,
+      "sha256": "7003e8c52669c171090231f8589aa23090d53eb9a4bb8d4b3adecef93561c30d"
+    },
+    {
+      "path": "house_interior_pack/Couch_Medium2.glb",
+      "bytes": 24232,
+      "sha256": "174d1c1d2df65c0f9b94b3d10bccfef56d6128308a833a9516ee055751a4fcc2"
+    },
+    {
+      "path": "house_interior_pack/Couch_Small1.glb",
+      "bytes": 19048,
+      "sha256": "93fab23f296820a653b5d091b3f9716bf1f3d01cbcdaf01b6d66396842f97401"
+    },
+    {
+      "path": "house_interior_pack/Couch_Small2.glb",
+      "bytes": 14940,
+      "sha256": "5a95ca0fcadb053ead60e1667f98e3b505957da57ee4af57a235598cc8b5bb9e"
+    },
+    {
+      "path": "house_interior_pack/Curtains_Double.glb",
+      "bytes": 13312,
+      "sha256": "3e1c17ee803414382470f1316825005ba4808f5c665602f8223880b1578f76b9"
+    },
+    {
+      "path": "house_interior_pack/Curtains_Single.glb",
+      "bytes": 9952,
+      "sha256": "439b9fad948daa88876411ea3fc3f869cbcf32615e3b93b746838ac67952ca7f"
+    },
+    {
+      "path": "house_interior_pack/Door_1.glb",
+      "bytes": 24320,
+      "sha256": "1d5f1c2f478609a41cba26d6bb3a3e39aac61332e00c058a0f8aa1aed41fa03d"
+    },
+    {
+      "path": "house_interior_pack/Door_2.glb",
+      "bytes": 23552,
+      "sha256": "d6945087a578ec1026e017f9f411deba8a3ce8da2fd242bb717c6eaa3f1d5fb7"
+    },
+    {
+      "path": "house_interior_pack/Door_3.glb",
+      "bytes": 30724,
+      "sha256": "0e532991ba3ef03a00cf4719e3c621325b9506d5e01416480235e0a63b386ee9"
+    },
+    {
+      "path": "house_interior_pack/Door_4.glb",
+      "bytes": 42852,
+      "sha256": "40857bb97ff7125a81cee9b29f5ed133d89215aa3b270178ef1c5d7742b2d0ec"
+    },
+    {
+      "path": "house_interior_pack/Door_5.glb",
+      "bytes": 61568,
+      "sha256": "f35dbb855a735a3c2c9deca61b08d744c12888a60bff028c4c13ae1775987ffd"
+    },
+    {
+      "path": "house_interior_pack/Door_6.glb",
+      "bytes": 41636,
+      "sha256": "54195594727ea56d6ada61a1f5aa3a491dee3bd6042bb9308a1047c508d63327"
+    },
+    {
+      "path": "house_interior_pack/Door_7.glb",
+      "bytes": 11228,
+      "sha256": "9a79b63bbce7f627f68026c21ceae12903a433ff3d4f7b03b5ce9666da3055ca"
+    },
+    {
+      "path": "house_interior_pack/Door_8.glb",
+      "bytes": 67044,
+      "sha256": "c17b831a5be1757259526c64087f049feb0735cb4372745be6852719620d260d"
+    },
+    {
+      "path": "house_interior_pack/Door_9.glb",
+      "bytes": 43820,
+      "sha256": "f51306acfe816e615cb732a0c27dc5b283876a96d0219d8f66233e26eb803eb5"
+    },
+    {
+      "path": "house_interior_pack/Door_Double.glb",
+      "bytes": 63624,
+      "sha256": "400a2e1fae60e13fc10ec378b5ff2db061756db32639fc14535fcdc5d6107e0e"
+    },
+    {
+      "path": "house_interior_pack/Drawer_1.glb",
+      "bytes": 14944,
+      "sha256": "908c4725488ff8191be605be7e3f927c257ec1f6830ab1c0edcd3ea885cc3bbe"
+    },
+    {
+      "path": "house_interior_pack/Drawer_2.glb",
+      "bytes": 15996,
+      "sha256": "97add5f1302003d2c9466a263a46c32a84cb93ee94fa52c085dfb9f148812171"
+    },
+    {
+      "path": "house_interior_pack/Drawer_3.glb",
+      "bytes": 33912,
+      "sha256": "4760ba6d1157072a3cd691c194f113dfa2e7a9bc6fd1c8532578722ff8bb8cef"
+    },
+    {
+      "path": "house_interior_pack/Drawer_4.glb",
+      "bytes": 17896,
+      "sha256": "d86826b2ee49da7e00c0ce26b1f45ee80dd01e0d13270a377fea349d6444f02e"
+    },
+    {
+      "path": "house_interior_pack/Drawer_5.glb",
+      "bytes": 20612,
+      "sha256": "553db69cd63a8a8d0aa46146cf99c1e01a3563fe8fa28d794d6206ee373490a5"
+    },
+    {
+      "path": "house_interior_pack/Fireplace.glb",
+      "bytes": 17728,
+      "sha256": "b9c8d82cf1a64ca15cc5a28bb64e7a4b379fc89a02de523f3b45674183176477"
+    },
+    {
+      "path": "house_interior_pack/Fork.glb",
+      "bytes": 8244,
+      "sha256": "be0d98f8d2703cf6eb440e77159ebd7364b53df8962b5d5499b6d289dbc236a2"
+    },
+    {
+      "path": "house_interior_pack/Houseplant_1.glb",
+      "bytes": 10696,
+      "sha256": "a2688ac584953f812d2de9b17cd39ac50010df6b9620a1aa4159ec393102b4e3"
+    },
+    {
+      "path": "house_interior_pack/Houseplant_2.glb",
+      "bytes": 17960,
+      "sha256": "f45d6fe813f0273ce0d080d87b5bf203ce9ff8079caeba8a1860fd7233746883"
+    },
+    {
+      "path": "house_interior_pack/Houseplant_3.glb",
+      "bytes": 23044,
+      "sha256": "6dd60b388f4b47d5e9e051e05d108aca1f13282653f67be131f04b94294bd522"
+    },
+    {
+      "path": "house_interior_pack/Houseplant_4.glb",
+      "bytes": 14412,
+      "sha256": "2fae615bc57539dddc8494e482b3e13f9efe30392ff099a52b241e580e133006"
+    },
+    {
+      "path": "house_interior_pack/Houseplant_5.glb",
+      "bytes": 20796,
+      "sha256": "261de33bd6d629c8c389f45283c0f43dbed0e2ad821cb5d2e06ac33e719d09e2"
+    },
+    {
+      "path": "house_interior_pack/Houseplant_6.glb",
+      "bytes": 25884,
+      "sha256": "3faa72fb4943446101f2ee7ef5c46fb9c0023570291fa4b6403f2d5647c750f0"
+    },
+    {
+      "path": "house_interior_pack/Houseplant_7.glb",
+      "bytes": 16636,
+      "sha256": "0de1daa8be12b908fb8d1bf6bd9261e2a50061783e2ebe204bfb434768ca7c53"
+    },
+    {
+      "path": "house_interior_pack/Houseplant_8.glb",
+      "bytes": 19568,
+      "sha256": "8219ef9d686fddbc8f46d7c8c3863a69ea12f10e34549571f8993fa7439d89a9"
+    },
+    {
+      "path": "house_interior_pack/Kitchen_1Drawers.glb",
+      "bytes": 7688,
+      "sha256": "d43c0358bc6adfc97f3561e295b1bc96ad52750751e3b448265eb0141f4d83cd"
+    },
+    {
+      "path": "house_interior_pack/Kitchen_2Drawers.glb",
+      "bytes": 10564,
+      "sha256": "4c45df1890ff02e0584b50613c1bf71946fb6d47ae444018a0de1026a0c21c75"
+    },
+    {
+      "path": "house_interior_pack/Kitchen_3Drawers.glb",
+      "bytes": 13248,
+      "sha256": "e400e4ae61ffb7b4174703d75f877b3838ea8d49f1c3760826dd10d74485929f"
+    },
+    {
+      "path": "house_interior_pack/Kitchen_Cabinet1.glb",
+      "bytes": 6148,
+      "sha256": "2853039001b665130f0ef6354152ecbf171d8500f352cb1c26f9b1640be10c0d"
+    },
+    {
+      "path": "house_interior_pack/Kitchen_Cabinet2.glb",
+      "bytes": 6152,
+      "sha256": "944bcbacec30714703d52c207ab429c264026bb79086dd48c0fbeee397d77f8a"
+    },
+    {
+      "path": "house_interior_pack/Kitchen_CabinetSmall.glb",
+      "bytes": 6084,
+      "sha256": "64968a93f19bae04cdd727b721b662db4ab3563ae9674afda67854230768e16f"
+    },
+    {
+      "path": "house_interior_pack/Kitchen_Fridge.glb",
+      "bytes": 17360,
+      "sha256": "65437d539065381839fdfdff5ea10b7133d28e762e38ff1b6d7e3723f798e408"
+    },
+    {
+      "path": "house_interior_pack/Kitchen_Oven.glb",
+      "bytes": 29968,
+      "sha256": "9a3796f645db6ed6ec77b0fa645eda47f835aba0396779b5ac74b87318e33b15"
+    },
+    {
+      "path": "house_interior_pack/Kitchen_Oven_Large.glb",
+      "bytes": 22896,
+      "sha256": "be6d232fd72e4b4177b86717a8fd638c627a122ab0aa1e5dade1132443c60b06"
+    },
+    {
+      "path": "house_interior_pack/Kitchen_Sink.glb",
+      "bytes": 27220,
+      "sha256": "7111ce2dba2eb97d1fdd1c815b970d427b259bd41c73072bb9a2a73707adf8d3"
+    },
+    {
+      "path": "house_interior_pack/Knife.glb",
+      "bytes": 5004,
+      "sha256": "b812a86064f3639959f04b82de5ff2fea279b520ddeaaa43daa0ed8565358389"
+    },
+    {
+      "path": "house_interior_pack/Light_Ceiling1.glb",
+      "bytes": 10312,
+      "sha256": "6beb5d0886af85f41bb375176879b97f4b1032e2049fe3cabec319b105c0fb38"
+    },
+    {
+      "path": "house_interior_pack/Light_Ceiling2.glb",
+      "bytes": 8840,
+      "sha256": "5a429947d77ab820605844864c4e4c3177407caacb373bc47359cafd45812dd4"
+    },
+    {
+      "path": "house_interior_pack/Light_Ceiling3.glb",
+      "bytes": 26564,
+      "sha256": "ce9fc4ddf70f740dc9a3e3d2cbd55bb6b70ecd32a4670f5a07790f5b3a24ec90"
+    },
+    {
+      "path": "house_interior_pack/Light_Ceiling4.glb",
+      "bytes": 26540,
+      "sha256": "64c9a0071766981db2603260bc316e841355db076d81e60c6e83fe11ef181aff"
+    },
+    {
+      "path": "house_interior_pack/Light_Ceiling5.glb",
+      "bytes": 5584,
+      "sha256": "628f6fdc280dd8533b460eee5368332cb59676039a778841f341f542e698a32d"
+    },
+    {
+      "path": "house_interior_pack/Light_Ceiling6.glb",
+      "bytes": 6280,
+      "sha256": "eae040cfdb1de584621793e574134c765f1ce2e62d1fd21f633cd750d4844b53"
+    },
+    {
+      "path": "house_interior_pack/Light_CeilingSingle.glb",
+      "bytes": 10360,
+      "sha256": "4e307b591d68d8aff049f07b59e5aa75b81e8da211fd48b752bf847918eded1b"
+    },
+    {
+      "path": "house_interior_pack/Light_Chandelier.glb",
+      "bytes": 25380,
+      "sha256": "8f76ec6a9326448611c6924a19ff6258f059d5e1c35a7c1c78e0c7473ce4a62c"
+    },
+    {
+      "path": "house_interior_pack/Light_Cube.glb",
+      "bytes": 23532,
+      "sha256": "8d17888c03db16fd8ebf05b298a0643ff20c04c9b047fc67ea7a064c1a5cebb8"
+    },
+    {
+      "path": "house_interior_pack/Light_Cube2.glb",
+      "bytes": 24384,
+      "sha256": "37098898f3f646b653e9a9c46fba4792f7fd64efa761572a8a57a0b72f8fd010"
+    },
+    {
+      "path": "house_interior_pack/Light_Desk.glb",
+      "bytes": 12832,
+      "sha256": "5ea86e46a2fc36f86500fa6a97dc529dc3464189dc34e586375bae3ee5f68075"
+    },
+    {
+      "path": "house_interior_pack/Light_Floor1.glb",
+      "bytes": 10112,
+      "sha256": "72d57153e3f1f57e9d920cba1b83fbcd3882cc81769d5ccac64010c04a95b5e8"
+    },
+    {
+      "path": "house_interior_pack/Light_Floor2.glb",
+      "bytes": 10136,
+      "sha256": "f08dad2fe7711ebb650c4a2427980b25be5abb2652f9f12903988311762651a8"
+    },
+    {
+      "path": "house_interior_pack/Light_Floor3.glb",
+      "bytes": 9964,
+      "sha256": "56ce5ee3b36bc6d3715d65a6a1149682dcf8a891be31f6a4e5646aedd0497154"
+    },
+    {
+      "path": "house_interior_pack/Light_Floor4.glb",
+      "bytes": 10152,
+      "sha256": "53f6037d1fa45ab2c45bec09e88fffbc1915eb0dd984aae5f7b6a5ce679b58a9"
+    },
+    {
+      "path": "house_interior_pack/Light_Icosahedron.glb",
+      "bytes": 61884,
+      "sha256": "96b06ab78f633a448d594f1deb2f74983fedc4afc7df7f20cfc1dd2f256f991e"
+    },
+    {
+      "path": "house_interior_pack/Light_Icosahedron2.glb",
+      "bytes": 173876,
+      "sha256": "c16eeed130a562aac40eb37206af127eadf82f8268c64aad5fa55b386eb94dbb"
+    },
+    {
+      "path": "house_interior_pack/Light_Small.glb",
+      "bytes": 5584,
+      "sha256": "2076b6204dd2560f822250aee92ec4b2116b42093b32587935263e831aecac83"
+    },
+    {
+      "path": "house_interior_pack/Light_Stand1.glb",
+      "bytes": 10920,
+      "sha256": "95ee87d1ff55e6ca9fa8366bd665851e35bd8f41808a605d39d4041a2fcb0d86"
+    },
+    {
+      "path": "house_interior_pack/Light_Stand2.glb",
+      "bytes": 10136,
+      "sha256": "649b94062a788804e3a0d7a0cabc98c428c15a8af995c735b8761406cdcf02bd"
+    },
+    {
+      "path": "house_interior_pack/NightStand_1.glb",
+      "bytes": 10500,
+      "sha256": "945661828c376437a646876b3670907fcff5fed78ce4c6db57ddeb3eb2dcf34c"
+    },
+    {
+      "path": "house_interior_pack/NightStand_2.glb",
+      "bytes": 11148,
+      "sha256": "1c08a98905ea18850fc91932fae9976a556aa30a564f7c45845c2f4f1bc5289a"
+    },
+    {
+      "path": "house_interior_pack/NightStand_3.glb",
+      "bytes": 14364,
+      "sha256": "36d5adca9f50c10672094044cbe336addadd5a66c63e27be326a6f21edd9816b"
+    },
+    {
+      "path": "house_interior_pack/Plate_1.glb",
+      "bytes": 4664,
+      "sha256": "8341f993c729d08e7c20091352921a60bf46d63278bd8e68778a87520c6b4bb7"
+    },
+    {
+      "path": "house_interior_pack/Plate_2.glb",
+      "bytes": 6376,
+      "sha256": "108dd8e850de936f3540d360cf4d3a5ba225a9311ad504a3877719413512ae1f"
+    },
+    {
+      "path": "house_interior_pack/Plate_3.glb",
+      "bytes": 5624,
+      "sha256": "27b8377cd790a3ebaa9aaf138f764c5e6c8c3add94effbc3cc5bbde48b4f4993"
+    },
+    {
+      "path": "house_interior_pack/Shelf_1.glb",
+      "bytes": 6872,
+      "sha256": "ec122d7410c56167a3cc0404ae18f77c178e8d5dadadc2a2bba818753eee692f"
+    },
+    {
+      "path": "house_interior_pack/Shelf_2.glb",
+      "bytes": 8152,
+      "sha256": "6fed20eee420fa002ed8fa141af812e69b78aa7e9e41ababb9f2bec56c831d4b"
+    },
+    {
+      "path": "house_interior_pack/Shelf_Large.glb",
+      "bytes": 13436,
+      "sha256": "9bf0585a55c907a2449d0d068abb801ee250ae625618f2b0da563432c2ad5145"
+    },
+    {
+      "path": "house_interior_pack/Shelf_Small1.glb",
+      "bytes": 8828,
+      "sha256": "d4b22996ad1cbccaa811489c41c51f89670091ec8c01795e5a67364c1434facc"
+    },
+    {
+      "path": "house_interior_pack/Shelf_Small2.glb",
+      "bytes": 6668,
+      "sha256": "785e674399bf18dd39567004660496e6e617a0a6053e57031a98eef2281f3d46"
+    },
+    {
+      "path": "house_interior_pack/Shelf_Small3.glb",
+      "bytes": 4292,
+      "sha256": "270aadb9f017f0fbb4d67040d6eb67860d43e9e01d568ae02401b64784e382ff"
+    },
+    {
+      "path": "house_interior_pack/Spoon.glb",
+      "bytes": 5100,
+      "sha256": "e1a4646e13b290c24576de0a47b88dda42dc4685a72f26066013166aaeb7ac69"
+    },
+    {
+      "path": "house_interior_pack/Stool.glb",
+      "bytes": 18068,
+      "sha256": "f17ca68ee52a5c5f8dcb2b919ac580483ecbb53da26c2d1dcde4f97c7c409c6d"
+    },
+    {
+      "path": "house_interior_pack/Table_RoundLarge.glb",
+      "bytes": 23024,
+      "sha256": "863966591cae25d9b7afacd3b60ba999c0c097c2cdffddfa50d1bb176be50eed"
+    },
+    {
+      "path": "house_interior_pack/Table_RoundSmall.glb",
+      "bytes": 18704,
+      "sha256": "74de03a377f41939609a71c186db36742776ea99558d25f579fcc6cfe5bfc629"
+    },
+    {
+      "path": "house_interior_pack/Table_RoundSmall2.glb",
+      "bytes": 25236,
+      "sha256": "7f57ea17c9f54f761535d2e66bcd925de93546a42942b4bbf030aab93b0b4406"
+    },
+    {
+      "path": "house_interior_pack/Trashcan_Cylindric.glb",
+      "bytes": 12636,
+      "sha256": "ba4f22531cd53226f4143927fc328870ad12305359dc24208ef40b531c4bce4d"
+    },
+    {
+      "path": "house_interior_pack/Trashcan_Green.glb",
+      "bytes": 24452,
+      "sha256": "13ab0e6971b8880edc24e79884265133990f1476124d7ca71ca88a0e1ec62bca"
+    },
+    {
+      "path": "house_interior_pack/Trashcan_Large.glb",
+      "bytes": 21140,
+      "sha256": "52b06f86c16aefca7b67a28eae68c2cedce259d0f701099362ece74512ed397e"
+    },
+    {
+      "path": "house_interior_pack/Trashcan_Small1.glb",
+      "bytes": 11796,
+      "sha256": "6ca0c87eb00f4be690a235287f8469efa1f33200eb882efd3b2202545ccb9af4"
+    },
+    {
+      "path": "house_interior_pack/Trashcan_Small2.glb",
+      "bytes": 13856,
+      "sha256": "896cf0bf0a42d3a18bfc382c65c0178bb74c2086ad5555b47c3e205353ccdae4"
+    },
+    {
+      "path": "house_interior_pack/Window_Large1.glb",
+      "bytes": 13892,
+      "sha256": "17f4993acf15352634744720192ff4ef0b480b59dda69d6fd02f449e0a1c24c4"
+    },
+    {
+      "path": "house_interior_pack/Window_Large2.glb",
+      "bytes": 20180,
+      "sha256": "796f902305e94865c0b6f12b7a42274f9be9dae8a5ae64e7d3b3316ab02e101c"
+    },
+    {
+      "path": "house_interior_pack/Window_Round1.glb",
+      "bytes": 6532,
+      "sha256": "19a79b0b88ea19bb954a0cad766da38719612224f64dd34f100deb9469ac6990"
+    },
+    {
+      "path": "house_interior_pack/Window_Round2.glb",
+      "bytes": 7184,
+      "sha256": "767f4a021580b261bd0fdacadad8ea0aa3799bd51967d4fefee16d2219e1d4f8"
+    },
+    {
+      "path": "house_interior_pack/Window_Round3.glb",
+      "bytes": 8528,
+      "sha256": "b008e62a747b3c2e9f0879b88943cbbcda5ccbeb72474a192e2cc81bbf526206"
+    },
+    {
+      "path": "house_interior_pack/Window_Small1.glb",
+      "bytes": 7812,
+      "sha256": "9a931d57de58c9b8f77e6f146b9398cbf1bd227d0ea33572211dc68338fe0678"
+    },
+    {
+      "path": "house_interior_pack/Window_Small2.glb",
+      "bytes": 8992,
+      "sha256": "08a621c03caf8a1dec0b384b1779a9b651fa22a723d9e3eac0d7368318209cbb"
+    },
+    {
+      "path": "house_interior_pack/Window_Small3.glb",
+      "bytes": 7116,
+      "sha256": "95bf066fb425c61979a925d63caa7b957911e6ef6f3658326cf0f4eaf16e5b99"
+    },
+    {
+      "path": "medieval_village_pack/Bag.glb",
+      "bytes": 8164,
+      "sha256": "4f00b8e510b1f2f811b7f9fdbaef4a4acdb282c4cdf3363f8cc91462210aa959"
+    },
+    {
+      "path": "medieval_village_pack/Bag_Open.glb",
+      "bytes": 11068,
+      "sha256": "a8bd10aeb91889f0333a3998b0d4c89ff23cee013941c8972d0be7c922ad8163"
+    },
+    {
+      "path": "medieval_village_pack/Bags.glb",
+      "bytes": 21124,
+      "sha256": "ad5ebf8f6c7082662cbefd93e960dc33a9a70239d36b23d0ec0c7fdcc8588c95"
+    },
+    {
+      "path": "medieval_village_pack/Barrel.glb",
+      "bytes": 52384,
+      "sha256": "acf56e7eb64e37ea4ab2a6b072dbbcfd315ba45a511bee141e5541421e2f2238"
+    },
+    {
+      "path": "medieval_village_pack/Bell.glb",
+      "bytes": 20164,
+      "sha256": "017f9ac626bc5a33a051caf5f4ccba841b6ca35c40a6143e71640c011603a18e"
+    },
+    {
+      "path": "medieval_village_pack/Bell_Tower.glb",
+      "bytes": 728440,
+      "sha256": "44a78a23ea0a70d3fdcc216fe6d95189214fe7077a106c7571daa324c2cbf6b0"
+    },
+    {
+      "path": "medieval_village_pack/Bench_1.glb",
+      "bytes": 21952,
+      "sha256": "9e923fef29388cca35f8eb473e95bc5ef32fea733682e9e54b6b944e3c055204"
+    },
+    {
+      "path": "medieval_village_pack/Bench_2.glb",
+      "bytes": 16452,
+      "sha256": "7d454debdc6c20ea3a6a8d1961aa9a9db07072899f8f81680c9a7df344de761d"
+    },
+    {
+      "path": "medieval_village_pack/Blacksmith.glb",
+      "bytes": 670832,
+      "sha256": "264fc6abe5be8c091a1c6f293dce9e8ae79b96b50ccec45f0a7fb12201db1d7c"
+    },
+    {
+      "path": "medieval_village_pack/Bonfire.glb",
+      "bytes": 30592,
+      "sha256": "b574b0e83c6b49bd54330ab5cd648a6cc826d90c886ce4b6a791b6af3c2e951b"
+    },
+    {
+      "path": "medieval_village_pack/Bonfire_Lit.glb",
+      "bytes": 50168,
+      "sha256": "a60ceefb5f7784094174856a0a1deb355f140d3255c60cae5d7ad08200c34949"
+    },
+    {
+      "path": "medieval_village_pack/Cart.glb",
+      "bytes": 108660,
+      "sha256": "c98eee1d2a91a1a894bbbe5b54f0b262bfcfc268d4eab17fbbde5b0a40885f53"
+    },
+    {
+      "path": "medieval_village_pack/Cauldron.glb",
+      "bytes": 46712,
+      "sha256": "3166371d72e4a35ca8dcb004f7eb858bf31f855657e75c1fcf425628fc65caf2"
+    },
+    {
+      "path": "medieval_village_pack/Crate.glb",
+      "bytes": 35776,
+      "sha256": "57031e1b6102dd9bec3e27e966655588d18c3fdede34232a6b6497ce57030a85"
+    },
+    {
+      "path": "medieval_village_pack/Door_Round.glb",
+      "bytes": 56644,
+      "sha256": "2925e195a0e53919921e73138dc75f7c96504a9ef400aee7ef1f568342529126"
+    },
+    {
+      "path": "medieval_village_pack/Door_Straight.glb",
+      "bytes": 57184,
+      "sha256": "1ef757d76fb7bee81368c7100d4e42a8cffd499a47875101f8e7e50b0ac0f81f"
+    },
+    {
+      "path": "medieval_village_pack/Fence.glb",
+      "bytes": 12348,
+      "sha256": "39f1306790e50996916e77797c6a444df98bb5a6215f5af201819ed37eac835c"
+    },
+    {
+      "path": "medieval_village_pack/Gazebo.glb",
+      "bytes": 51956,
+      "sha256": "2b60d9b6c9483ccb2d8db0f608aff1e4782ad2a37995c11e1ba59a7e316493c0"
+    },
+    {
+      "path": "medieval_village_pack/Hay.glb",
+      "bytes": 27464,
+      "sha256": "a7b39cae2cbd0839647c23c597a4ff64cb3a1086529e78c0169614f4a42655ed"
+    },
+    {
+      "path": "medieval_village_pack/House_1.glb",
+      "bytes": 410268,
+      "sha256": "74d4c91022414875ec61ab80835705a9c0e9415aa0dd413fc8e83cbfd861a5c9"
+    },
+    {
+      "path": "medieval_village_pack/House_2.glb",
+      "bytes": 509876,
+      "sha256": "39b9d7d4c85e170f64d066a3f762ab88689a614c270e95c52927908fb52fa36a"
+    },
+    {
+      "path": "medieval_village_pack/House_3.glb",
+      "bytes": 258580,
+      "sha256": "cfa287a38da4c661457c2bb16cb2af3d65158361d7d9490f7c743eaf86e24d58"
+    },
+    {
+      "path": "medieval_village_pack/House_4.glb",
+      "bytes": 205028,
+      "sha256": "e3f48621763c1314e1f4f2a98ed6c61b76dfa436cdde263d1014a0404c1ba935"
+    },
+    {
+      "path": "medieval_village_pack/Inn.glb",
+      "bytes": 468600,
+      "sha256": "106ac5aef624710d5a8e14ce076d73b4fd85312688cc80cebb6bd45cf61daefe"
+    },
+    {
+      "path": "medieval_village_pack/MarketStand_1.glb",
+      "bytes": 84992,
+      "sha256": "19b9b99c84d41c0b1124fe286ac3b99668d2f2d489d44affa559188881448d75"
+    },
+    {
+      "path": "medieval_village_pack/MarketStand_2.glb",
+      "bytes": 63640,
+      "sha256": "8f3aadd10a1392e5dcc9890d8c331b53cadbb9afc0ebab935256b2905a3e0487"
+    },
+    {
+      "path": "medieval_village_pack/Mill.glb",
+      "bytes": 575508,
+      "sha256": "bf61fae3dc7c54422bb49424d602dc31cb2121d86d556d5d3e00f175baa707c1"
+    },
+    {
+      "path": "medieval_village_pack/Package_1.glb",
+      "bytes": 14340,
+      "sha256": "34549d72472bd030208375d0ae5af06505cfeaedfb8864b4000bd8eb727ca6a2"
+    },
+    {
+      "path": "medieval_village_pack/Package_2.glb",
+      "bytes": 15952,
+      "sha256": "b8de8103d8ca412129f4e55ca6942b7496dcfe271f832c600b4a3f62ceade3bc"
+    },
+    {
+      "path": "medieval_village_pack/Path_Square.glb",
+      "bytes": 19928,
+      "sha256": "360616638698f22b8da884de4e33f8a616b53feddcbf5455e2561393d7b049c8"
+    },
+    {
+      "path": "medieval_village_pack/Path_Straight.glb",
+      "bytes": 38356,
+      "sha256": "3145e764b5ae523268a83ef5fd50b3e0ba04aa43ebad52fc04f194da63693751"
+    },
+    {
+      "path": "medieval_village_pack/Rock_1.glb",
+      "bytes": 3200,
+      "sha256": "c7454cfb6d3024b199d0a4e17ca526d93233a0a2a3ae5c895153c222f228e96d"
+    },
+    {
+      "path": "medieval_village_pack/Rock_2.glb",
+      "bytes": 4720,
+      "sha256": "b158a6a0181b147bd3d9bf5299c3c7af83bad332086a32d31130f5104c044f1d"
+    },
+    {
+      "path": "medieval_village_pack/Rock_3.glb",
+      "bytes": 5940,
+      "sha256": "f2085fb5edfe6ec33b7fe9dd8969fdc016900c18649b94c9ba703d8413cdcd97"
+    },
+    {
+      "path": "medieval_village_pack/Sawmill.glb",
+      "bytes": 309568,
+      "sha256": "45b86787f29746003eb6b3eb889555b5d4cd99983f77011cb7d0d461cd6e547e"
+    },
+    {
+      "path": "medieval_village_pack/Sawmill_saw.glb",
+      "bytes": 21900,
+      "sha256": "d4b2770719d54964497fedcb7de1a2ae806339debe5c8e12036a762ce2be16ea"
+    },
+    {
+      "path": "medieval_village_pack/Smoke.glb",
+      "bytes": 23708,
+      "sha256": "4be58335f28ed76d6a6f16caae0570b230d2b33f6e2b8518a0afa8d330a56da0"
+    },
+    {
+      "path": "medieval_village_pack/Stable.glb",
+      "bytes": 444596,
+      "sha256": "c5ed9626d931c52b5a2b48d805bccd4232239da5ba677ca169730c036eb5b8c8"
+    },
+    {
+      "path": "medieval_village_pack/Stairs.glb",
+      "bytes": 13712,
+      "sha256": "52cc07bc15e0d2f7144975be636785a3116af914488e6605a13f06206feeeea5"
+    },
+    {
+      "path": "medieval_village_pack/Well.glb",
+      "bytes": 110340,
+      "sha256": "8e5158984421cfd8ec5040a318a2627911a6dcd7e4b43172bdd7d36f367ad3db"
+    },
+    {
+      "path": "medieval_village_pack/Window_1.glb",
+      "bytes": 7280,
+      "sha256": "8fd7ca40808e5daf4fb940af328837d9588f60151b49ee0a40c2e268f028d38f"
+    },
+    {
+      "path": "medieval_village_pack/Window_2.glb",
+      "bytes": 9248,
+      "sha256": "e487854eb7d239491cddcc1cc7cb11731b987a3b44043994eaf0c2dffb789973"
+    },
+    {
+      "path": "medieval_village_pack/Window_3.glb",
+      "bytes": 9248,
+      "sha256": "8acc9f914616cf43409235f54748fbdd9025a83f4b4a58a93b4eae5a73ba42d8"
+    },
+    {
+      "path": "medieval_village_pack/Window_4.glb",
+      "bytes": 10328,
+      "sha256": "b83156313fe5968bfead3929e14ccac14780d9746e3e8bd6ecc0a4948584d518"
+    },
+    {
+      "path": "medieval_weapons_pack/Arrow.glb",
+      "bytes": 16828,
+      "sha256": "f9a2bef6b536abd78a3fac5cc768fbded5e6c431811f774e35e262be7018e7db"
+    },
+    {
+      "path": "medieval_weapons_pack/Axe.glb",
+      "bytes": 63764,
+      "sha256": "6bf561bb3d4c1d1cfbc32d925f2afb47fa06b1ddabe180426d4cc4d3cfd12ee1"
+    },
+    {
+      "path": "medieval_weapons_pack/Axe_Double.glb",
+      "bytes": 101596,
+      "sha256": "932421cd009c116bd97c9b97f6fde87631a879975f8370d43b25054d4e771458"
+    },
+    {
+      "path": "medieval_weapons_pack/Axe_Small.glb",
+      "bytes": 54740,
+      "sha256": "62a45672638b821ffc1a9398a4954be3c1a84c891efc35fbf4d166c7fd175f81"
+    },
+    {
+      "path": "medieval_weapons_pack/Bow_Evil.glb",
+      "bytes": 44556,
+      "sha256": "7406211a4acbf2663816f63fac396bee1c51457fc1829ba0c3631eca43008127"
+    },
+    {
+      "path": "medieval_weapons_pack/Bow_Golden.glb",
+      "bytes": 45448,
+      "sha256": "e20a1ffe6ee31e69c50cebe87f9bf9b4c5e84a9e28f24505075a1a38267b06a3"
+    },
+    {
+      "path": "medieval_weapons_pack/Bow_Wooden.glb",
+      "bytes": 42668,
+      "sha256": "70b781f976324b3f698cca5c6406e67c90ab44a9d1dfa80929f0dd3b56f2e26b"
+    },
+    {
+      "path": "medieval_weapons_pack/Bow_Wooden2.glb",
+      "bytes": 39308,
+      "sha256": "1d20495bc81ac76cac03e7da08695fab81b374c17370da4ec8e51bbe3668ee5d"
+    },
+    {
+      "path": "medieval_weapons_pack/Claymore.glb",
+      "bytes": 54980,
+      "sha256": "a3ea019a6ac39dfdffd90f115e480122deffea802a120a5a842c165085f5be89"
+    },
+    {
+      "path": "medieval_weapons_pack/Dagger.glb",
+      "bytes": 43740,
+      "sha256": "7b9a26d5c5b1f267669c476cbd801af5ff10cede7610cbee28994efe3d254266"
+    },
+    {
+      "path": "medieval_weapons_pack/Dagger_2.glb",
+      "bytes": 40368,
+      "sha256": "d3f6af0b5b7192cbaf785cabce58df68d85166470ce9616f87f166980f064068"
+    },
+    {
+      "path": "medieval_weapons_pack/Hammer_Double.glb",
+      "bytes": 105748,
+      "sha256": "5ebe511952f2f7806cce9f2e586742c6744b140f008b37c57bf1b723c04809cc"
+    },
+    {
+      "path": "medieval_weapons_pack/Hammer_Small.glb",
+      "bytes": 82540,
+      "sha256": "aa313ac5b683dee8f75fbfd4f391ad44b762ce1c8598808cae9b22f601340d3c"
+    },
+    {
+      "path": "medieval_weapons_pack/Scythe.glb",
+      "bytes": 75252,
+      "sha256": "e3c710901b23224e5dd7b6555e40d2c3e6f044f1c67e5cd0afe66549408a198b"
+    },
+    {
+      "path": "medieval_weapons_pack/Shield_Celtic_Golden.glb",
+      "bytes": 47584,
+      "sha256": "189ae922fd481230b35042676a6b4a081fc078fc2ddebcf0b0094374b87af236"
+    },
+    {
+      "path": "medieval_weapons_pack/Shield_Heater.glb",
+      "bytes": 97820,
+      "sha256": "457649d10c3e29555814ee796a6aa90f2a8f5bab33240ffd23f327de32c6ebe3"
+    },
+    {
+      "path": "medieval_weapons_pack/Shield_Heater_2.glb",
+      "bytes": 63424,
+      "sha256": "0421c6a6bcca2cdd5a18f72f6436e5679a423744979c6019b60bb3139347180f"
+    },
+    {
+      "path": "medieval_weapons_pack/Shield_Round.glb",
+      "bytes": 60448,
+      "sha256": "562d6101149ff5fe33cbb46e3ea2dd91542421da89ab9a41e9ab9a0dde5fc3ca"
+    },
+    {
+      "path": "medieval_weapons_pack/Shield_Round_2.glb",
+      "bytes": 69492,
+      "sha256": "d84f41cd0eb8dd77089b82fdf5a9ee3b6ced7d0e8e0ee05711113d2ccd640c39"
+    },
+    {
+      "path": "medieval_weapons_pack/Spear.glb",
+      "bytes": 69892,
+      "sha256": "782d0df743960a7e5151e646be151272a30d3ed3698af4b7d1b713c41cc445f0"
+    },
+    {
+      "path": "medieval_weapons_pack/Sword.glb",
+      "bytes": 48384,
+      "sha256": "c70d6eb917b8a740727e238e28b8c7d1a87dd1ee47d77faf6e5b78227039f28c"
+    },
+    {
+      "path": "medieval_weapons_pack/Sword_2.glb",
+      "bytes": 54156,
+      "sha256": "eb3e9037c0579e2f05662442da58b8998541f6b07c460182930fe3dab8dbbccd"
+    },
+    {
+      "path": "medieval_weapons_pack/Sword_Big.glb",
+      "bytes": 50336,
+      "sha256": "2cc50215b851e80821559e76ba7b1d459dfa3fe59a4c9f3bedb61b330f14c222"
+    },
+    {
+      "path": "medieval_weapons_pack/Sword_Golden.glb",
+      "bytes": 58220,
+      "sha256": "5d49392aa725967e36accaddac4740183a092570efc6977db280b884cd607269"
+    },
+    {
+      "path": "modular_dungeon_1/Arch.glb",
+      "bytes": 240092,
+      "sha256": "857ee40c846fb94b3f8daf7c53d205c8c70d3308beb8f74dc917927bc890492a"
+    },
+    {
+      "path": "modular_dungeon_1/Arch_Door.glb",
+      "bytes": 65812,
+      "sha256": "78525c991bfeeb3297cc11260de92e323f130c6cd6eedbd58d7b913a649809cc"
+    },
+    {
+      "path": "modular_dungeon_1/Arch_Door_bottompivot.glb",
+      "bytes": 65996,
+      "sha256": "a5fd5c90a77eae1385e679540582e239c90eed2c9504654eff2f8f193a148352"
+    },
+    {
+      "path": "modular_dungeon_1/Arch_bars.glb",
+      "bytes": 64004,
+      "sha256": "6230c8e4be8d6b8f84ed1b8339a3e86e32541077e22113dd3cf773d40119235c"
+    },
+    {
+      "path": "modular_dungeon_1/Bag_Coins.glb",
+      "bytes": 54304,
+      "sha256": "824489179cdcc3c5bd3f6cafc90b85204376450a8df1dc5cd110223dda149d1a"
+    },
+    {
+      "path": "modular_dungeon_1/Bag_Standing.glb",
+      "bytes": 27380,
+      "sha256": "5b0177b4b8b5de18d4d454b726f9bbbb8c01ec4e4931b8a712862d3ae6208c25"
+    },
+    {
+      "path": "modular_dungeon_1/Banner.glb",
+      "bytes": 34888,
+      "sha256": "7e29fd7a4142ad3f174e7fd3ef91f7903ae6434e36e8a6d8865ddb9eb212f570"
+    },
+    {
+      "path": "modular_dungeon_1/Banner_wall.glb",
+      "bytes": 26720,
+      "sha256": "4f9f8af26f4b46f18bd9f6a03de4978d70788f161e0d4a3c26286985f3c78c62"
+    },
+    {
+      "path": "modular_dungeon_1/Barrel.glb",
+      "bytes": 75512,
+      "sha256": "bc2fe12bd6f04492ea22d89394324c18e32c77afe85194d1319c16585777963a"
+    },
+    {
+      "path": "modular_dungeon_1/Barrel2.glb",
+      "bytes": 60444,
+      "sha256": "4d7425f619546718f12b4d7ac590d34cff846f75cc3f36e3be1c45354401ac7e"
+    },
+    {
+      "path": "modular_dungeon_1/Brick.glb",
+      "bytes": 8868,
+      "sha256": "74bd5ea205efa7878eede8f4a3a2ce6c224a7dbacfd72927c2ac8a593746eede"
+    },
+    {
+      "path": "modular_dungeon_1/Bucket.glb",
+      "bytes": 23036,
+      "sha256": "bdf24cde2e74d8995a2dd4e2f70f6f759e644f1ed5f151e2e9fa2f65fb1fcf0d"
+    },
+    {
+      "path": "modular_dungeon_1/Chair.glb",
+      "bytes": 69244,
+      "sha256": "52019d4113d1382277e86b053cb0010b6d8c88fdbf54efa671dc0db2566de394"
+    },
+    {
+      "path": "modular_dungeon_1/Chest.glb",
+      "bytes": 95736,
+      "sha256": "07193221a749d5dcf2b0a3d82d4ee9831da2e2c4ca71b395050a88bb2babe75b"
+    },
+    {
+      "path": "modular_dungeon_1/Chest_Gold.glb",
+      "bytes": 1167664,
+      "sha256": "05d070621f02839c04a2c07caa43eccd84aee2a01deb04102649d2cd641bbc9e"
+    },
+    {
+      "path": "modular_dungeon_1/Cobweb.glb",
+      "bytes": 61468,
+      "sha256": "01ad3a4d7da42ea769cee7ba6a83b82a5a4459e64de346e33d3d614a77b279a0"
+    },
+    {
+      "path": "modular_dungeon_1/Cobweb2.glb",
+      "bytes": 48544,
+      "sha256": "7fb03bac919bff20a78b6647afb428c9ffac2afcfe990bc4948f317f49551a5a"
+    },
+    {
+      "path": "modular_dungeon_1/Coin_Pile.glb",
+      "bytes": 168888,
+      "sha256": "30b933c5fcd1fc7e6d0146efe41115ee18f9091ed81d6fa9a1594589dba3e671"
+    },
+    {
+      "path": "modular_dungeon_1/Column.glb",
+      "bytes": 24732,
+      "sha256": "c5c0692f7622f152efa2d565ddb8a85d7002e0ee7948c1fca5410a287f0e4fe0"
+    },
+    {
+      "path": "modular_dungeon_1/Column2.glb",
+      "bytes": 30328,
+      "sha256": "801df4da3026c50ae757195f49244d7b1c68b4860d3b816f5b5ae2a54b5bcc69"
+    },
+    {
+      "path": "modular_dungeon_1/Crate.glb",
+      "bytes": 131500,
+      "sha256": "782913d4b9e5aebd896e5281254fffa9f80422f7780dbef7bd683a98d3b32d98"
+    },
+    {
+      "path": "modular_dungeon_1/Decorative_Wall.glb",
+      "bytes": 58408,
+      "sha256": "1906750fc9c64cb0d63ca8067a820a34fa80682fdefc41989651cbb0d2a86788"
+    },
+    {
+      "path": "modular_dungeon_1/Fence_90_Modular.glb",
+      "bytes": 8624,
+      "sha256": "01b06310bc5b0e0e07498599644712378b6454d2e4a9d028fd76b43db4ed0a77"
+    },
+    {
+      "path": "modular_dungeon_1/Fence_End_Modular.glb",
+      "bytes": 8084,
+      "sha256": "672fa2727fde2d9a8189eb13fc36a7220094ebe7bb02b8d18e09ee757b185da8"
+    },
+    {
+      "path": "modular_dungeon_1/Fence_Straight_Modular.glb",
+      "bytes": 8204,
+      "sha256": "4873ffc0a3ad10af17c32c3705539e03a525fcd63641bb276279c71649babd27"
+    },
+    {
+      "path": "modular_dungeon_1/Floor_BricksSeparate.glb",
+      "bytes": 14084,
+      "sha256": "a29419b7c9d314ce61c2b5302d285a738bf96156b449f2168236d0be9895eb35"
+    },
+    {
+      "path": "modular_dungeon_1/Floor_BricksSeparate2.glb",
+      "bytes": 27100,
+      "sha256": "09685a8413580e508ed6180f56dce722520e3fb520ec7cc16dc0e945c70e73de"
+    },
+    {
+      "path": "modular_dungeon_1/Floor_Modular.glb",
+      "bytes": 63540,
+      "sha256": "e1010fc4b9c7d9c1c1997f2f1c2e0d77d4b82b8a2dd03c3bb345ef62d168497a"
+    },
+    {
+      "path": "modular_dungeon_1/Pedestal.glb",
+      "bytes": 97728,
+      "sha256": "0c799362ddaf885a7e4d412d83cfb2efdc3f214e3b6c76bd8385606d4585b889"
+    },
+    {
+      "path": "modular_dungeon_1/Pedestal2.glb",
+      "bytes": 58380,
+      "sha256": "502b3644c09ecd77568aec90889bb7e801843e17d1fb45afe9de2a4abac4567b"
+    },
+    {
+      "path": "modular_dungeon_1/Skull.glb",
+      "bytes": 76860,
+      "sha256": "16ce719ed8770c9cf0a9d0680be5e727d398358f519c6d6792349b0c82f5aeb7"
+    },
+    {
+      "path": "modular_dungeon_1/Spikes.glb",
+      "bytes": 32368,
+      "sha256": "894634be7286076daffcd2a06cb0aa4bdda0fa2e3359487faac5a336f5e3cc5d"
+    },
+    {
+      "path": "modular_dungeon_1/Stairs_Modular.glb",
+      "bytes": 76712,
+      "sha256": "7e860ae6cfac43e4199af265bcb995fb6f71d15242a37330c709d4e16cdc8bd2"
+    },
+    {
+      "path": "modular_dungeon_1/Stairs_SideCover.glb",
+      "bytes": 48636,
+      "sha256": "44effbb347ea0c648784720746c4c96912b87da1c5d7371deb6d18c5a11cf598"
+    },
+    {
+      "path": "modular_dungeon_1/Stairs_SideCoverWall.glb",
+      "bytes": 67700,
+      "sha256": "f07fbff320ddb91b4b1278a365f350e8c4219b7b208ec1c2a93fd0555fc1089a"
+    },
+    {
+      "path": "modular_dungeon_1/Statue_Horse.glb",
+      "bytes": 119712,
+      "sha256": "e9d22843b9bef1a6a943b8d59bcee99e5a3702904150fba4a4e4ba1af53448c2"
+    },
+    {
+      "path": "modular_dungeon_1/Sword_WallMount.glb",
+      "bytes": 136004,
+      "sha256": "33131da8defd67bcb46fb7860df67c0f77fdbae99a0ff0165877ae59da70116a"
+    },
+    {
+      "path": "modular_dungeon_1/Table_Big.glb",
+      "bytes": 52208,
+      "sha256": "8e1d0c7493a6adb72a623d04afaa5e47f36349ca15eb20c4b4671dce29e26f1f"
+    },
+    {
+      "path": "modular_dungeon_1/Table_Small.glb",
+      "bytes": 46168,
+      "sha256": "fd3c98a8293913697b3942d74897263d27352bd1ec4513aa3489f6e1470e59f9"
+    },
+    {
+      "path": "modular_dungeon_1/Torch.glb",
+      "bytes": 23492,
+      "sha256": "f6a8c78b5a79175df86e25fc9ba3b470101dc78529c05fe64d977c90b65610af"
+    },
+    {
+      "path": "modular_dungeon_1/Trap_empty.glb",
+      "bytes": 78004,
+      "sha256": "fafc63233ccc9d17534a90c8aba2f36c0e3ac7333739633430f43c92322ae96d"
+    },
+    {
+      "path": "modular_dungeon_1/Trap_spikes.glb",
+      "bytes": 107136,
+      "sha256": "0b82f730c6764438e2dc3a4967ed47ffef357d987346fe5c10222ffb3cbb7677"
+    },
+    {
+      "path": "modular_dungeon_1/Trapdoor.glb",
+      "bytes": 32360,
+      "sha256": "805a866ee5fd1969b329dc44c6d31498672657f6bad93efe1a4264169b870a3d"
+    },
+    {
+      "path": "modular_dungeon_1/Trapdoor_open.glb",
+      "bytes": 34832,
+      "sha256": "4ccde8fe800cf87823cec740b6cf853dc5549cb62853b1e7523a65db2cc595fc"
+    },
+    {
+      "path": "modular_dungeon_1/Vase.glb",
+      "bytes": 13392,
+      "sha256": "519b8c263bffd00877737b3bb897fcb35c4bc4bab9711c454da6bfb449463dbc"
+    },
+    {
+      "path": "modular_dungeon_1/WallCover_Modular.glb",
+      "bytes": 16308,
+      "sha256": "26e8a94b13c6b08c8dfb909561fb091d397e1fe0b949e22c63ae0ee87bf8d103"
+    },
+    {
+      "path": "modular_dungeon_1/Wall_Modular.glb",
+      "bytes": 91404,
+      "sha256": "052a5ff5a468c946dcfe170d907a0c4554a96c7f253c89ff54e72fdf048d22c6"
+    },
+    {
+      "path": "modular_dungeon_1/Woodfire.glb",
+      "bytes": 16940,
+      "sha256": "986bc996eaab2de88a2f32d72ee36c43ca111a3762cce21b51ebfac416ab18fc"
+    },
+    {
+      "path": "modular_dungeon_pack/Barrel.glb",
+      "bytes": 27480,
+      "sha256": "33533ea59f230f1d10feeb60ad8bc735dc9dd44d73bbe595cbffe7e5a408274f"
+    },
+    {
+      "path": "modular_dungeon_pack/Bars.glb",
+      "bytes": 20888,
+      "sha256": "a88902d54995b47f1cf57d01cb378dd711768f0c3dc6b7a5838c5cea42d52e61"
+    },
+    {
+      "path": "modular_dungeon_pack/Bones.glb",
+      "bytes": 43868,
+      "sha256": "27d666637e1e73d0be53c1a1d13df4d4cc52a1ed86b07a2b010561999e7f069f"
+    },
+    {
+      "path": "modular_dungeon_pack/Bones2.glb",
+      "bytes": 32420,
+      "sha256": "96ab2631c691bdd740ba1ccd795eee877916f0109d4b8298931068071b421d8b"
+    },
+    {
+      "path": "modular_dungeon_pack/Book2.glb",
+      "bytes": 43780,
+      "sha256": "bf87dcc6ac6443f0206b9639b25bb9250103c70a1408a703a77e45d5ba6dab93"
+    },
+    {
+      "path": "modular_dungeon_pack/Book3.glb",
+      "bytes": 50432,
+      "sha256": "8e15b9d009684c0c669fbd11fa16e3c787ec532c142a46eb699e9c30ef7b993b"
+    },
+    {
+      "path": "modular_dungeon_pack/Book_Open.glb",
+      "bytes": 37320,
+      "sha256": "d0ad61bdf0b71b5ae0f1e34b6048d4624ab5b3f8756ad526f39bc03321957432"
+    },
+    {
+      "path": "modular_dungeon_pack/Candelabrum.glb",
+      "bytes": 37940,
+      "sha256": "93c5bcf8ebb3dac303ed0becba8880ae4c95279a0c93f0b1697e98910dc91fa2"
+    },
+    {
+      "path": "modular_dungeon_pack/Candelabrum_tall.glb",
+      "bytes": 57008,
+      "sha256": "ffaf7b133eff7f246bedab5dadecf7e6d3d3a05a01c34f07ef8c76625eb4332d"
+    },
+    {
+      "path": "modular_dungeon_pack/Candle.glb",
+      "bytes": 18376,
+      "sha256": "8c453a1969c4ddb67339a6f7a127c26ffc8360074f28de25e6d32d99f79569db"
+    },
+    {
+      "path": "modular_dungeon_pack/Carpet.glb",
+      "bytes": 10796,
+      "sha256": "ceba5dcbbbfe5d9555df390d49f17a90f6c82391c9a5cc2a1ad39d1bf0b91cd8"
+    },
+    {
+      "path": "modular_dungeon_pack/Chest.glb",
+      "bytes": 23436,
+      "sha256": "03003be754d2af8d89812aa63abf45888bb88964fdd6058427cafdd744e5bbd1"
+    },
+    {
+      "path": "modular_dungeon_pack/Chest_gold.glb",
+      "bytes": 29924,
+      "sha256": "f857d0391c663a15cd4995ab75f198854e5a3801a5cd650e62a41f9ac1b7af63"
+    },
+    {
+      "path": "modular_dungeon_pack/Column.glb",
+      "bytes": 18272,
+      "sha256": "a3689469cbf5d2f6382e61e1fe389ab90d28965913d94938a83bdce2e746a108"
+    },
+    {
+      "path": "modular_dungeon_pack/Column_Broken.glb",
+      "bytes": 9064,
+      "sha256": "52452260770aee865e0aee7a4fbbfad7c19ce0fd62d949e8c8bb2fd76e0af119"
+    },
+    {
+      "path": "modular_dungeon_pack/Column_Broken2.glb",
+      "bytes": 10364,
+      "sha256": "ad6fcc404aae5d73150491734f81458c61bbfab7f66f595b4dba20547ae0a5ad"
+    },
+    {
+      "path": "modular_dungeon_pack/Entrance.glb",
+      "bytes": 7320,
+      "sha256": "0b30d2006292ce70c671953cb87f8b95c76daf931ecf6521f2293563b7fe3ca0"
+    },
+    {
+      "path": "modular_dungeon_pack/Entrance2.glb",
+      "bytes": 24520,
+      "sha256": "dca0cce65d93a4a8faffb707ee1dc340998ab7e30cf444fbb9a242c3ff7580c9"
+    },
+    {
+      "path": "modular_dungeon_pack/ModularColumn_bottom.glb",
+      "bytes": 7612,
+      "sha256": "d00b1a4dd28aec70af888d54938ffec81d90f734fe333b2c46f2aaae132fcf9c"
+    },
+    {
+      "path": "modular_dungeon_pack/ModularColumn_middle.glb",
+      "bytes": 8472,
+      "sha256": "2f8205cedc21cffeccde33740c1efae8f732d34219a8f9b3314e1f76754cc1ec"
+    },
+    {
+      "path": "modular_dungeon_pack/ModularColumn_top.glb",
+      "bytes": 7604,
+      "sha256": "b3ad850caa9664440e02ae2ec2b943e0234ac268a866a8d2d941a50c0bc94df9"
+    },
+    {
+      "path": "modular_dungeon_pack/ModularFloor.glb",
+      "bytes": 17604,
+      "sha256": "f2391a5102751191d2eaad6d72dd8d7cc97614f38e4b229864796f3707505130"
+    },
+    {
+      "path": "modular_dungeon_pack/ModularStoneWall.glb",
+      "bytes": 27456,
+      "sha256": "f70180b66247aafcf5b0aafc9c1b94ca6613e817960b31016b07312fcb3a9211"
+    },
+    {
+      "path": "modular_dungeon_pack/ModularStoneWall_EntranceTop.glb",
+      "bytes": 17356,
+      "sha256": "2b08dc9970542980ae344a24d3180ed588e4e46de9449faedad8d93ed3edf557"
+    },
+    {
+      "path": "modular_dungeon_pack/ModularStoneWall_top.glb",
+      "bytes": 32416,
+      "sha256": "a68321d4c3bc1f525620167e85ad7654b4526950f32b86974a7cfb8a0f27a1c7"
+    },
+    {
+      "path": "modular_dungeon_pack/Potion.glb",
+      "bytes": 26560,
+      "sha256": "472ab5eca5adf273a627fbcb0ff07322f35601a9cf452a1804ddb14c3b6be553"
+    },
+    {
+      "path": "modular_dungeon_pack/Potion2.glb",
+      "bytes": 19736,
+      "sha256": "673aa1e92d8bb0f40942d861c97627ff02c525304ab88352638be25f8652d148"
+    },
+    {
+      "path": "modular_dungeon_pack/Potion3.glb",
+      "bytes": 28156,
+      "sha256": "e708d695e8b140e161c9384ed58462cf32d7af33d38e8294eda020026b53c341"
+    },
+    {
+      "path": "modular_dungeon_pack/Potion4.glb",
+      "bytes": 15156,
+      "sha256": "c804587fb0543465c08cb5bd6f5104d1ab9c21ea4ca44567fe9a9ba42f67628b"
+    },
+    {
+      "path": "modular_dungeon_pack/Potion5.glb",
+      "bytes": 12412,
+      "sha256": "165905ca6bdad8815c3c1292bfa2b5c9d4e91aa8ee2afcb001747a69bf2d94b9"
+    },
+    {
+      "path": "modular_dungeon_pack/Potion6.glb",
+      "bytes": 18412,
+      "sha256": "e012b31a5638cca49a16a8c0183f863905ab87a32490f588cd74c81659606575"
+    },
+    {
+      "path": "modular_dungeon_pack/Rock1.glb",
+      "bytes": 3548,
+      "sha256": "f875626fe3b348a1056d78b3db817ec95b4b9d7f844a128ed0861ddd8df83ab5"
+    },
+    {
+      "path": "modular_dungeon_pack/Rock2.glb",
+      "bytes": 3244,
+      "sha256": "0e292b0d67e99bc0ed1f107ae27dee8c1d49e302a136b4b7f481f7429a5299c1"
+    },
+    {
+      "path": "modular_dungeon_pack/Rock3.glb",
+      "bytes": 3676,
+      "sha256": "5387a3f30a72eb90732aba88541bd719a57232fd52ae1a5a5f86d535d9a62eb5"
+    },
+    {
+      "path": "modular_dungeon_pack/Rock4.glb",
+      "bytes": 3244,
+      "sha256": "19f9c5c9aa48cb740b6f3eeae1aa623b470f600de0a201a0a78239fd3a036520"
+    },
+    {
+      "path": "modular_dungeon_pack/Rock5.glb",
+      "bytes": 2304,
+      "sha256": "1ae0378d7f228a0323354ee67a8b16c45056ea2de1e4cbb25e26bc68c4386d77"
+    },
+    {
+      "path": "modular_dungeon_pack/Stairs.glb",
+      "bytes": 8744,
+      "sha256": "4a4d0cb66693577f5ac5226316eea0c416a48ec37b16bfa3bd915871aab0a430"
+    },
+    {
+      "path": "modular_dungeon_pack/Torch.glb",
+      "bytes": 32952,
+      "sha256": "af9c7da16fd38f5744f90018507f94cf3007720fb648c63507be45d7c22a4acc"
+    },
+    {
+      "path": "modular_dungeon_pack/Torch_wall.glb",
+      "bytes": 34988,
+      "sha256": "c671eafa474eae038965d3917de7eb6bad5950e807406ddcde364774a20e7b71"
+    },
+    {
+      "path": "modular_dungeon_pack/WallRocks.glb",
+      "bytes": 25896,
+      "sha256": "c85a641cdb959976c26b52b9a02bdb7b7fea68e914e350c453c379bc306f755b"
+    },
+    {
+      "path": "modular_dungeon_pack/Window.glb",
+      "bytes": 18432,
+      "sha256": "2bac0ba9284a09168bf2c47d4d5c5ad09122503ac40a4fd1e723c230fbe4062d"
+    },
+    {
+      "path": "nature_pack/BirchTree_1.glb",
+      "bytes": 98204,
+      "sha256": "d96160192eca609b88890040e9e98e0d196a06e30189747f391ed639fff641c8"
+    },
+    {
+      "path": "nature_pack/BirchTree_2.glb",
+      "bytes": 90348,
+      "sha256": "165aac1b43f009cd7b8145242c86f5b189917281324d272eafde312cd09d16c8"
+    },
+    {
+      "path": "nature_pack/BirchTree_3.glb",
+      "bytes": 99468,
+      "sha256": "68aea43e5ceaa6c611ca6f263df895858a028dfcb1c0980221cbae5b6462cdb4"
+    },
+    {
+      "path": "nature_pack/BirchTree_4.glb",
+      "bytes": 131892,
+      "sha256": "c8a821325e2819710b4cad047b3c4cc6570c77221c888ff9aa51393eead981cd"
+    },
+    {
+      "path": "nature_pack/BirchTree_5.glb",
+      "bytes": 100164,
+      "sha256": "cbe2f6982a66dcb85c011bd26714a472026b5b8a9fc55c6eaeb7aeb0dd383bce"
+    },
+    {
+      "path": "nature_pack/BirchTree_Autumn_1.glb",
+      "bytes": 98220,
+      "sha256": "0431034d69c8d4a90e98ec95303fe7bcdf5396b5ca1f42d233052ad0131250bd"
+    },
+    {
+      "path": "nature_pack/BirchTree_Autumn_2.glb",
+      "bytes": 90348,
+      "sha256": "6bcccbe18ffa79bab9b7c2db667550d8e27c94d5efe714ef871d56ae99e9b165"
+    },
+    {
+      "path": "nature_pack/BirchTree_Autumn_3.glb",
+      "bytes": 99484,
+      "sha256": "d798ba7e87357376b66c0481a81d49529f6e1a889f235ac70bf52ddee7b6b1d0"
+    },
+    {
+      "path": "nature_pack/BirchTree_Autumn_4.glb",
+      "bytes": 131908,
+      "sha256": "9a3dc5e6521c0620e11e1f6ad523750267ef9eade4a572ce5d608f64eb90226d"
+    },
+    {
+      "path": "nature_pack/BirchTree_Autumn_5.glb",
+      "bytes": 100176,
+      "sha256": "f2dda81a25d2e741b2cf91c661878a9131bac6cc873cfa333af8ab9f3c10d150"
+    },
+    {
+      "path": "nature_pack/BirchTree_Dead_1.glb",
+      "bytes": 47996,
+      "sha256": "d293f2faf965de314f27f71aa883eabeb863c371d049384367030db3249d2705"
+    },
+    {
+      "path": "nature_pack/BirchTree_Dead_2.glb",
+      "bytes": 74420,
+      "sha256": "2ba2fd4c29f8ecade3e3fc061bfa62d308a5282b1a6d0d8d0e7b3d4196422e89"
+    },
+    {
+      "path": "nature_pack/BirchTree_Dead_3.glb",
+      "bytes": 76644,
+      "sha256": "c7579e51c2ae8f225195a2ab096b0fe1a4ccd4fd0d41e096ef0bba6d8b2dc1d0"
+    },
+    {
+      "path": "nature_pack/BirchTree_Dead_4.glb",
+      "bytes": 88328,
+      "sha256": "f3e685bed806396dee10c01ad98e4ec289b357d73c600c61baf960232fbe5809"
+    },
+    {
+      "path": "nature_pack/BirchTree_Dead_5.glb",
+      "bytes": 70428,
+      "sha256": "6d04fa4aa7957eb177e718586612d1dad4ab0e67cde86d0f82df43a17d4a7e67"
+    },
+    {
+      "path": "nature_pack/BirchTree_Dead_Snow_1.glb",
+      "bytes": 52060,
+      "sha256": "918a071e969b15eae9dccc9f429618ad40c7d4fe021f6078f20e06a8a089bf71"
+    },
+    {
+      "path": "nature_pack/BirchTree_Dead_Snow_2.glb",
+      "bytes": 82064,
+      "sha256": "c24ccaa7f579720768caac68f03cdbfc20b2c7608bcb5a4ddd801206f08e7a07"
+    },
+    {
+      "path": "nature_pack/BirchTree_Dead_Snow_3.glb",
+      "bytes": 81800,
+      "sha256": "da8955e53546beeaf0633f39b0870df8f0e507eb7569f81a10a5e1c42677455b"
+    },
+    {
+      "path": "nature_pack/BirchTree_Dead_Snow_4.glb",
+      "bytes": 97372,
+      "sha256": "908f417618c934756047cced2b7f176cf64b9c6c61c15c63c1425c692d02f045"
+    },
+    {
+      "path": "nature_pack/BirchTree_Dead_Snow_5.glb",
+      "bytes": 73912,
+      "sha256": "683dd91325b5c8eedc5ecd872d13e3916eb732e26e14505e810ecb3884d6052d"
+    },
+    {
+      "path": "nature_pack/BirchTree_Snow_1.glb",
+      "bytes": 104660,
+      "sha256": "170507809ffbe93d0a0f3b9f8189edb76486efbd41c045ffa9db7ba53d8bf2ad"
+    },
+    {
+      "path": "nature_pack/BirchTree_Snow_2.glb",
+      "bytes": 93760,
+      "sha256": "226c0f20981debcb31053d487f41fe18c7d10cf0bd60db59ec8fa60d6a7f8abc"
+    },
+    {
+      "path": "nature_pack/BirchTree_Snow_3.glb",
+      "bytes": 104192,
+      "sha256": "6ba40fcc8bbdc96695b0478156ecc76234770e0556cd0dc85f2efcea11b90e4a"
+    },
+    {
+      "path": "nature_pack/BirchTree_Snow_4.glb",
+      "bytes": 140508,
+      "sha256": "ee61e9eba4b459334563ad8accce40d716d9af242882119a70811e7c667aa311"
+    },
+    {
+      "path": "nature_pack/BirchTree_Snow_5.glb",
+      "bytes": 105104,
+      "sha256": "47e8529b6a2f431be63d7633abee13274df341e5920bbdebd9c7cba9afb67d3d"
+    },
+    {
+      "path": "nature_pack/BushBerries_1.glb",
+      "bytes": 50896,
+      "sha256": "bb61908a02052bc344c075a148c7cec89fa906ef3d446abf92c2cad0de73b906"
+    },
+    {
+      "path": "nature_pack/BushBerries_2.glb",
+      "bytes": 45716,
+      "sha256": "2c283119655dd9a573e879bda54ee28b8b38b470015516774e2fd9206768cbf5"
+    },
+    {
+      "path": "nature_pack/Bush_1.glb",
+      "bytes": 21348,
+      "sha256": "a10307dcb7030d364093fae966f01a3776e3482bf7bb0ab0231b16a3e1b65e27"
+    },
+    {
+      "path": "nature_pack/Bush_2.glb",
+      "bytes": 16100,
+      "sha256": "3b0464190c396d9591700f796a038935f2769d606c4d74ace1aae638164069e9"
+    },
+    {
+      "path": "nature_pack/Bush_Snow_1.glb",
+      "bytes": 27584,
+      "sha256": "cfe45c0f2ab7df9d1b0c9114bc7e83b7dba64b9877db886bbfef8b2f44cdee84"
+    },
+    {
+      "path": "nature_pack/Bush_Snow_2.glb",
+      "bytes": 21036,
+      "sha256": "9c55ccbc56c5afb181b866749f232f730c316703c3ec7b5ede3c1845298dbbbb"
+    },
+    {
+      "path": "nature_pack/CactusFlower_1.glb",
+      "bytes": 115764,
+      "sha256": "36aeeae0d5266dcdc6a2bb1593ac04ebf092c02cb41c52ad331953644cfcc144"
+    },
+    {
+      "path": "nature_pack/CactusFlowers_2.glb",
+      "bytes": 84268,
+      "sha256": "bf5b95267a59857228d453511f5739e3d08e0ce6a47e85a1b0d2899c4bd7b99a"
+    },
+    {
+      "path": "nature_pack/CactusFlowers_3.glb",
+      "bytes": 67844,
+      "sha256": "6ae78393832838eab73cfdd2400c02636300fbc9493ac66b6a11d6adcd42aa54"
+    },
+    {
+      "path": "nature_pack/CactusFlowers_4.glb",
+      "bytes": 90892,
+      "sha256": "26aa3e94eca193171536ed76dfdd9847771067919eeaa1b920578a71b2822beb"
+    },
+    {
+      "path": "nature_pack/CactusFlowers_5.glb",
+      "bytes": 45960,
+      "sha256": "97469b29e54c4115332358e5e9733e3bbfe8dd55270f25354b9d197b89fff57e"
+    },
+    {
+      "path": "nature_pack/Cactus_1.glb",
+      "bytes": 30312,
+      "sha256": "3fcfa0c7e578c707e3c9d19cc2205541c4ed2fc249e2152902bdd8228871bda4"
+    },
+    {
+      "path": "nature_pack/Cactus_2.glb",
+      "bytes": 40580,
+      "sha256": "4abf90cdb64d446b3fd763a5aa11a501c6aaf93be41b8fc314401b82a88b3025"
+    },
+    {
+      "path": "nature_pack/Cactus_3.glb",
+      "bytes": 24160,
+      "sha256": "a4e4a3be9eb522874ce888c87216f48988da7c3cb8febcfef49c82b2adab351f"
+    },
+    {
+      "path": "nature_pack/Cactus_4.glb",
+      "bytes": 63908,
+      "sha256": "b6d201ddb582d5e14f94f03e39907ba9b6c4aa9c713f7e86aa04e85c984f4069"
+    },
+    {
+      "path": "nature_pack/Cactus_5.glb",
+      "bytes": 31940,
+      "sha256": "d8022664117e934cf5aea237f1fb03c2764da9e18e0d66ed01d9ef5a16866420"
+    },
+    {
+      "path": "nature_pack/CommonTree_1.glb",
+      "bytes": 158708,
+      "sha256": "61c05d351070fb5fb9f7c1b46b53f59cfd9625ddd16ba8de1ef3855f35557f72"
+    },
+    {
+      "path": "nature_pack/CommonTree_2.glb",
+      "bytes": 162108,
+      "sha256": "8c40e7f17e87568dab4dcee469c4c6579868bf1ed73b7e88ca9bc5c2312bbe1c"
+    },
+    {
+      "path": "nature_pack/CommonTree_3.glb",
+      "bytes": 89340,
+      "sha256": "01ce29544f56c7f1d0828fe8268b45ff3d75a4612b067ac3707c9bfb11a02f7f"
+    },
+    {
+      "path": "nature_pack/CommonTree_4.glb",
+      "bytes": 76780,
+      "sha256": "054cc2c5c4bf4071df577646ce32aadc05e04ae4cd87e43484586d2377f5f6bf"
+    },
+    {
+      "path": "nature_pack/CommonTree_5.glb",
+      "bytes": 101896,
+      "sha256": "e3b151c793549f505b9bb76e62f8020af9eb3b59087f3e8f815ff821da0d41e2"
+    },
+    {
+      "path": "nature_pack/CommonTree_Autumn_1.glb",
+      "bytes": 158724,
+      "sha256": "76b74a8b69713b15d8a52a7d6c3d654136958782349d97ce19e63f1028ff66a9"
+    },
+    {
+      "path": "nature_pack/CommonTree_Autumn_2.glb",
+      "bytes": 163172,
+      "sha256": "dcec1dcaa91c1b43a82dfc082c9b64b1e533bfb484b2de151d9817b3a1e07f03"
+    },
+    {
+      "path": "nature_pack/CommonTree_Autumn_3.glb",
+      "bytes": 89356,
+      "sha256": "cf7d96c4b04055094bee36c613486f40f32ace8cf59665da66f2bd4be5adee4c"
+    },
+    {
+      "path": "nature_pack/CommonTree_Autumn_4.glb",
+      "bytes": 76796,
+      "sha256": "2d2c6a2f373344df21450001d52de4f775a5a642214fa45a1c0ce274033dc7f6"
+    },
+    {
+      "path": "nature_pack/CommonTree_Autumn_5.glb",
+      "bytes": 101912,
+      "sha256": "1ca6ca91c00aebefe25f34e8d6e6e7bc0116d7e0afc948de302d6af5f8af8e0e"
+    },
+    {
+      "path": "nature_pack/CommonTree_Dead_1.glb",
+      "bytes": 129160,
+      "sha256": "7bc79946fb61e3e036a29833c7cef7d78df5c1eb4f96afc3c303fe22a0cec5a0"
+    },
+    {
+      "path": "nature_pack/CommonTree_Dead_2.glb",
+      "bytes": 129160,
+      "sha256": "1b721442f80c9ef111409b6c4d91752d476e0135045c9da612b5b24c8af35159"
+    },
+    {
+      "path": "nature_pack/CommonTree_Dead_3.glb",
+      "bytes": 52696,
+      "sha256": "db7e6b61f0aaae3e10e95186a48d0637d3b61f91580ca0a1a7cbee8b57724c50"
+    },
+    {
+      "path": "nature_pack/CommonTree_Dead_4.glb",
+      "bytes": 56148,
+      "sha256": "634d48bda2cda612067cd6aa0fca1b0bb3c63d5d8aa651bfd0c53c59eb091770"
+    },
+    {
+      "path": "nature_pack/CommonTree_Dead_5.glb",
+      "bytes": 78616,
+      "sha256": "b1c0cb6f3d11bf112d0736c7f74cc139b66ce28418743263327c420be17a3e82"
+    },
+    {
+      "path": "nature_pack/CommonTree_Dead_Snow_1.glb",
+      "bytes": 144692,
+      "sha256": "2cfe4368e1619d2d622cd51f6709ae28518c0c6fee0d54cf1eaf35aabbdf46b9"
+    },
+    {
+      "path": "nature_pack/CommonTree_Dead_Snow_2.glb",
+      "bytes": 144232,
+      "sha256": "386e05da4ef435a1e61cb4d55c5373534a2f124794e9e7d797a05d800538cffc"
+    },
+    {
+      "path": "nature_pack/CommonTree_Dead_Snow_3.glb",
+      "bytes": 57204,
+      "sha256": "13baf121a4cda599e8651fc00cc25ee7268a03c7c5a0df1bcb42c51591cf0ecc"
+    },
+    {
+      "path": "nature_pack/CommonTree_Dead_Snow_4.glb",
+      "bytes": 62384,
+      "sha256": "6b119d8ada1726452d82632ebc8d0bd13496055bac3d859f3ce438093c1d0245"
+    },
+    {
+      "path": "nature_pack/CommonTree_Dead_Snow_5.glb",
+      "bytes": 86588,
+      "sha256": "ee0cf1d3a9767b15d18b1956b4d9e1c1fc06c255ce6866c5c423c7429d1bd927"
+    },
+    {
+      "path": "nature_pack/CommonTree_Snow_1.glb",
+      "bytes": 164120,
+      "sha256": "8aeac2c3098fb1f04ab7e48f46c66022bae00c726bc517f00e670d5464e9079e"
+    },
+    {
+      "path": "nature_pack/CommonTree_Snow_2.glb",
+      "bytes": 168504,
+      "sha256": "a797e80c70a63671121befbe81d26a15cfdaf30863959c4389f081aa56519c11"
+    },
+    {
+      "path": "nature_pack/CommonTree_Snow_3.glb",
+      "bytes": 95340,
+      "sha256": "3cad2b752abb8f48855a4aa865f4c810ebb9935702899011963c8c15695250df"
+    },
+    {
+      "path": "nature_pack/CommonTree_Snow_4.glb",
+      "bytes": 80792,
+      "sha256": "242e4a2c03c98c30649ba613939e947ac5bb462c894a79785f0111833a7b38cf"
+    },
+    {
+      "path": "nature_pack/CommonTree_Snow_5.glb",
+      "bytes": 107264,
+      "sha256": "d993df1041c31be1b04b82a8679138a9a1d8f149759d6afc32f651fa5ae79fdd"
+    },
+    {
+      "path": "nature_pack/Corn_1.glb",
+      "bytes": 33172,
+      "sha256": "6ad3aa2c537cabd2e075af87c8fab6c05ee9c815cdefbf4ac0d1408efa664973"
+    },
+    {
+      "path": "nature_pack/Corn_2.glb",
+      "bytes": 43288,
+      "sha256": "fb3731a9814a2bdaeef2b15642119f03bcacbc48d96b5e05df5904aeebee7395"
+    },
+    {
+      "path": "nature_pack/Flowers.glb",
+      "bytes": 26560,
+      "sha256": "908fe034ca440664a3c7af11b96d7638e453b05b62544160deceb055f397b996"
+    },
+    {
+      "path": "nature_pack/Grass.glb",
+      "bytes": 12632,
+      "sha256": "7312e2c5592476f14bbd29282f2b13d9893a63d052f0fd2b245bfc1fa66a5937"
+    },
+    {
+      "path": "nature_pack/Grass_2.glb",
+      "bytes": 12636,
+      "sha256": "60ad0fb8985b675431de6f35d703a36982f122d21161bab04205c8c068836bca"
+    },
+    {
+      "path": "nature_pack/Grass_Short.glb",
+      "bytes": 12656,
+      "sha256": "3668892fd6efc340914f1c01bed6520b7182149ae07157766eb59396dfcfd705"
+    },
+    {
+      "path": "nature_pack/Lilypad.glb",
+      "bytes": 23784,
+      "sha256": "6982fa8504bb22b62cfafe8e03d749ffb79b5e905620844665cc37946c1bd62e"
+    },
+    {
+      "path": "nature_pack/PalmTree_1.glb",
+      "bytes": 100824,
+      "sha256": "d92c3e7dc2bf448227664d0f0fe72a470b6fe04aa42f4817f6df37c77d31a93c"
+    },
+    {
+      "path": "nature_pack/PalmTree_2.glb",
+      "bytes": 71184,
+      "sha256": "d7c62c72501213f12f2d46a76c274f2eca743262ac2ab0da331fb7b6f4f0217a"
+    },
+    {
+      "path": "nature_pack/PalmTree_3.glb",
+      "bytes": 88128,
+      "sha256": "a32a48b0f84efcb7451b34f3d445bc9f552dc1d9c962e12dc3ef3d1997afdd14"
+    },
+    {
+      "path": "nature_pack/PalmTree_4.glb",
+      "bytes": 63764,
+      "sha256": "a48ca97393eedc63a2ed31a568ac7589ab42e7cc02569e0af504b2f6e0f1fb40"
+    },
+    {
+      "path": "nature_pack/PineTree_1.glb",
+      "bytes": 106060,
+      "sha256": "82c2e4f9737c7b97358974b684b64b791efd4f342653c37aeee725158b7aad44"
+    },
+    {
+      "path": "nature_pack/PineTree_2.glb",
+      "bytes": 93688,
+      "sha256": "de378bdc2d1faf7e6b76f96ec4566231e39049753aa680397649900c74d0b0bb"
+    },
+    {
+      "path": "nature_pack/PineTree_3.glb",
+      "bytes": 131548,
+      "sha256": "996806cadf03c7ae8ea08602e140e00c5588a46d25ae2e082c8ccf67768a07cf"
+    },
+    {
+      "path": "nature_pack/PineTree_4.glb",
+      "bytes": 94396,
+      "sha256": "77155cfd490340577bd15b0b7798567f922259138a9b5fed33527dd78133cedb"
+    },
+    {
+      "path": "nature_pack/PineTree_5.glb",
+      "bytes": 87452,
+      "sha256": "092a22e85b4983ea62406f2032cc3a86ac93d8c2b792e24636157c38befb43cf"
+    },
+    {
+      "path": "nature_pack/PineTree_Autumn_1.glb",
+      "bytes": 107128,
+      "sha256": "2e7fac868c2810b5f289be1aee991497d9322aa581b49925661743014350a88e"
+    },
+    {
+      "path": "nature_pack/PineTree_Autumn_2.glb",
+      "bytes": 94756,
+      "sha256": "64f0a9ec1db48e8693948b974355d2141cff32b27644539a2d345a3a630f0056"
+    },
+    {
+      "path": "nature_pack/PineTree_Autumn_3.glb",
+      "bytes": 132620,
+      "sha256": "23b7e26049f752d381e3447fde9f13e6088264e86ffe97b99ce3daa2eaa44a49"
+    },
+    {
+      "path": "nature_pack/PineTree_Autumn_4.glb",
+      "bytes": 95460,
+      "sha256": "bcd677aa36c5745b2b2afbda32b6ecd657eed379e3dd4300a12b1c62a4a52deb"
+    },
+    {
+      "path": "nature_pack/PineTree_Autumn_5.glb",
+      "bytes": 88524,
+      "sha256": "40b6cdc9423e030c6a6df8a43c1e15bed406702bcd481912a896422b1def3af5"
+    },
+    {
+      "path": "nature_pack/PineTree_Snow_1.glb",
+      "bytes": 107116,
+      "sha256": "0fbce88793740566afce10e9333863689ebaec50c8f604bdd6b9fa5ec019bcc9"
+    },
+    {
+      "path": "nature_pack/PineTree_Snow_2.glb",
+      "bytes": 94744,
+      "sha256": "5f98709cb73fe33db2c96425e8fd58a709d1a6224ca7bb78944985f3057cea96"
+    },
+    {
+      "path": "nature_pack/PineTree_Snow_3.glb",
+      "bytes": 132604,
+      "sha256": "575b3d2cee0ef8c04eccad761e0a9f1ae7aa9a36d9a4faee19484036f3a8c3ab"
+    },
+    {
+      "path": "nature_pack/PineTree_Snow_4.glb",
+      "bytes": 95448,
+      "sha256": "939ff2702371903966bcaa8936df3bb87cc69c77af0d05b3d1fe95846934d92f"
+    },
+    {
+      "path": "nature_pack/PineTree_Snow_5.glb",
+      "bytes": 88504,
+      "sha256": "0e65eaec53ecca3d2dc4258f0cc9c801f799e7c778ebeab11881597a7c285212"
+    },
+    {
+      "path": "nature_pack/Plant_1.glb",
+      "bytes": 18416,
+      "sha256": "388328b6215de26e9f0b1fa3642e443ce9c53a2de544b790ea6cebc4506eb976"
+    },
+    {
+      "path": "nature_pack/Plant_2.glb",
+      "bytes": 16040,
+      "sha256": "6e4a0a55b49bc21822238f357792bb1f4fb321feca0cc77d823cc45b915d008d"
+    },
+    {
+      "path": "nature_pack/Plant_3.glb",
+      "bytes": 34872,
+      "sha256": "17f5812b5037c4e9e63e4ca056532f54a431b296d80021540fb350dacb3637a3"
+    },
+    {
+      "path": "nature_pack/Plant_4.glb",
+      "bytes": 29152,
+      "sha256": "a214152fd9b3401420952f691a95d454ee0335ca43fbd583063a3f210fd0cce9"
+    },
+    {
+      "path": "nature_pack/Plant_5.glb",
+      "bytes": 36992,
+      "sha256": "fa427cd423c64199a1cc7277f83313a55eb731e30da2edc8ac278631e54cf7a3"
+    },
+    {
+      "path": "nature_pack/Rock_1.glb",
+      "bytes": 5516,
+      "sha256": "8ad6399cfa9ec7c1d73779fe16b11821cf574f47baeec11f7d7e33bc72e40e97"
+    },
+    {
+      "path": "nature_pack/Rock_2.glb",
+      "bytes": 6100,
+      "sha256": "d802dcfaf6eb5c267157baec1e724371c092aebe160e216be9466d2074518384"
+    },
+    {
+      "path": "nature_pack/Rock_3.glb",
+      "bytes": 5812,
+      "sha256": "8bf869b9b1e6ba368e621e9278eb36c71360f0f52045836515acb2e088844b5c"
+    },
+    {
+      "path": "nature_pack/Rock_4.glb",
+      "bytes": 8884,
+      "sha256": "a54d0c4fa12d62275b939f300cdb0a462d6e98c230f528a56817937b574e104c"
+    },
+    {
+      "path": "nature_pack/Rock_5.glb",
+      "bytes": 6644,
+      "sha256": "f442ae95e05245ec863aabfcd3e635180602abd9934b07acdaa654d06f138cab"
+    },
+    {
+      "path": "nature_pack/Rock_6.glb",
+      "bytes": 7760,
+      "sha256": "b95bb9299ac9e14cf8bad1924c776d3a4a493e71368c68116dae62449822ccdb"
+    },
+    {
+      "path": "nature_pack/Rock_7.glb",
+      "bytes": 6904,
+      "sha256": "c9724503a31319ba1498ab46d7dbbaf75f9103c1cde446d55c1b4fd78151731a"
+    },
+    {
+      "path": "nature_pack/Rock_Moss_1.glb",
+      "bytes": 6560,
+      "sha256": "f3350f34273f076e0adbae0097c899f8f107131b4fcd38cae8c5bc1719f583fe"
+    },
+    {
+      "path": "nature_pack/Rock_Moss_2.glb",
+      "bytes": 7084,
+      "sha256": "96a18f619e980e2893d1a9e6fe7cc68bdda83b379227d0b77ca7e7df80b05115"
+    },
+    {
+      "path": "nature_pack/Rock_Moss_3.glb",
+      "bytes": 6376,
+      "sha256": "797d8d82fb0edaa3cc3bc5756773a65b9eef98b049636700add910d31f66d8f9"
+    },
+    {
+      "path": "nature_pack/Rock_Moss_4.glb",
+      "bytes": 9932,
+      "sha256": "d329eaea58b06e4c098aeaf0e6954572f472bf8f79b9242816341aa3e203abb6"
+    },
+    {
+      "path": "nature_pack/Rock_Moss_5.glb",
+      "bytes": 7532,
+      "sha256": "e68fb12343d594558a7086e1715105d2aac00b840d4b86f42d5162458c3f719f"
+    },
+    {
+      "path": "nature_pack/Rock_Moss_6.glb",
+      "bytes": 8808,
+      "sha256": "8ab1a011df419c684c31a25be05fdd4ad2ebe4375956bd9cf8428d8df691cf07"
+    },
+    {
+      "path": "nature_pack/Rock_Moss_7.glb",
+      "bytes": 7484,
+      "sha256": "016a24cc1f84c9db184e0b41dc97f032b3157550aac5a1c0933ddeec1e29f15e"
+    },
+    {
+      "path": "nature_pack/Rock_Snow_1.glb",
+      "bytes": 8288,
+      "sha256": "5a8deba050790cbf727ee3ac85cabcd997e93460b5fe6ff8ef621e7fa1bdae6a"
+    },
+    {
+      "path": "nature_pack/Rock_Snow_2.glb",
+      "bytes": 9260,
+      "sha256": "9b7f39090bef73ad27b48baacdd9efbceda3ed629f60acb61e83485b21a1bc58"
+    },
+    {
+      "path": "nature_pack/Rock_Snow_3.glb",
+      "bytes": 7892,
+      "sha256": "5977e8982ba538a2cdbf37ff071f5a4ec481a7f5705bdc019d9d35c2309eb977"
+    },
+    {
+      "path": "nature_pack/Rock_Snow_4.glb",
+      "bytes": 13176,
+      "sha256": "48fb83057badb984a0add5d64cc286183d3b1374f35b099621141f7b8d93774e"
+    },
+    {
+      "path": "nature_pack/Rock_Snow_5.glb",
+      "bytes": 9480,
+      "sha256": "e81d968c39c320efdae88a96e1d7d328227e31649ae0d2ae8b235fd1464fa3bc"
+    },
+    {
+      "path": "nature_pack/Rock_Snow_6.glb",
+      "bytes": 12480,
+      "sha256": "9b4f854e5fe2082f2c6cb9fc5104eee0511685c2c78c05e72120f380ba0b7159"
+    },
+    {
+      "path": "nature_pack/Rock_Snow_7.glb",
+      "bytes": 11056,
+      "sha256": "8e51d9359ada387a6fca80efec6e898f58e8ae54e9d9e080c39c4780a4c5fd65"
+    },
+    {
+      "path": "nature_pack/TreeStump.glb",
+      "bytes": 16408,
+      "sha256": "319011cf886097ef880472e13c1047fe9af0ce6977d7e912fda3b256cda35c8c"
+    },
+    {
+      "path": "nature_pack/TreeStump_Moss.glb",
+      "bytes": 15376,
+      "sha256": "194f67985d88a6e4a0857971772a292ab517306c3f6c7820a7302bba4ee40803"
+    },
+    {
+      "path": "nature_pack/TreeStump_Snow.glb",
+      "bytes": 16780,
+      "sha256": "fd12aa78b68861ff313b097a99a50c761b60c81c49980cad3091b8f944ae817b"
+    },
+    {
+      "path": "nature_pack/Wheat.glb",
+      "bytes": 24108,
+      "sha256": "b91e74eafc42666e7effe60f346fcbb211bfacad1e0c68476cf354d2727671f9"
+    },
+    {
+      "path": "nature_pack/Willow_1.glb",
+      "bytes": 109088,
+      "sha256": "248b55686c0564e118402779a2c98bcc9cc144bb4a31ebc80231bfd825394645"
+    },
+    {
+      "path": "nature_pack/Willow_2.glb",
+      "bytes": 151272,
+      "sha256": "bd640b0e9b7a291b7a393abdea78b1f50eccfa32306839195cef36c4f3816285"
+    },
+    {
+      "path": "nature_pack/Willow_3.glb",
+      "bytes": 59144,
+      "sha256": "a86dc54cc1e44e6219923926497e45dfd45038e256a8a788382d1b8893c363fd"
+    },
+    {
+      "path": "nature_pack/Willow_4.glb",
+      "bytes": 87472,
+      "sha256": "a802f9de0fe2b71f1961e8588497be100622f225f451b9c4545ffc3ac0e83500"
+    },
+    {
+      "path": "nature_pack/Willow_5.glb",
+      "bytes": 90256,
+      "sha256": "8ff6df562e8cef136377ae321d1db5e237a33298cb6b6d4047d696f80a298177"
+    },
+    {
+      "path": "nature_pack/Willow_Autumn_1.glb",
+      "bytes": 109100,
+      "sha256": "ac9b3c62576814aafb32081da866b2c843a79759d08e339ccb86ae2df3f28765"
+    },
+    {
+      "path": "nature_pack/Willow_Autumn_2.glb",
+      "bytes": 151280,
+      "sha256": "38eef36f0dd9ac9a2cba2153e5f65d0869fd1e9e70ef2900aa78707bab8bb490"
+    },
+    {
+      "path": "nature_pack/Willow_Autumn_3.glb",
+      "bytes": 59136,
+      "sha256": "e09150e2727381a474d5fb1649532344c81d805a52d9305b8b8854c844eba3d6"
+    },
+    {
+      "path": "nature_pack/Willow_Autumn_4.glb",
+      "bytes": 87484,
+      "sha256": "6b2b17fe7a1484a7cfc8c6a3a70ab3db3af5b69b72f4b7e8a955418ab29a42ad"
+    },
+    {
+      "path": "nature_pack/Willow_Autumn_5.glb",
+      "bytes": 90264,
+      "sha256": "9f925eea689542481dd185a8d91d6099fe2e3597db035236b17606ba9affa204"
+    },
+    {
+      "path": "nature_pack/Willow_Dead_1.glb",
+      "bytes": 63968,
+      "sha256": "5a411dae0eaa40f1c7919106d569059cee16742dfa593938dd220c2147504589"
+    },
+    {
+      "path": "nature_pack/Willow_Dead_2.glb",
+      "bytes": 102152,
+      "sha256": "04d1f2b7fcd0ceb497e0c7f17d0ab9d5397877bce22ce7828342e15a293eb308"
+    },
+    {
+      "path": "nature_pack/Willow_Dead_3.glb",
+      "bytes": 23308,
+      "sha256": "b7845d72adb7e9069738998ad47a978514474b6f6a0b0453c28092491b7b6e36"
+    },
+    {
+      "path": "nature_pack/Willow_Dead_4.glb",
+      "bytes": 44044,
+      "sha256": "b3947242b1107eb31e776d07344c7228dd577e3e74fd39c26eacbba8df06ded3"
+    },
+    {
+      "path": "nature_pack/Willow_Dead_5.glb",
+      "bytes": 28492,
+      "sha256": "bf87922afc415d7239b2ed48685ea8c43cf2c337a29c09f7a8d4808ec5101e73"
+    },
+    {
+      "path": "nature_pack/Willow_Dead_Snow_1.glb",
+      "bytes": 69988,
+      "sha256": "6ce894e9d8823c8efb219cc39602ddef80d7cec5a9461d5401572e4bb085543a"
+    },
+    {
+      "path": "nature_pack/Willow_Dead_Snow_2.glb",
+      "bytes": 113788,
+      "sha256": "d6a14456bcf0044809d16b57c807ba7ace84a5105235df33c6ad8ffff996a3d5"
+    },
+    {
+      "path": "nature_pack/Willow_Dead_Snow_3.glb",
+      "bytes": 26516,
+      "sha256": "8c5ec91b6e23b8d8b74cf1caad98500546be804fc7886cd3910818cfcf312769"
+    },
+    {
+      "path": "nature_pack/Willow_Dead_Snow_4.glb",
+      "bytes": 48984,
+      "sha256": "eb7c2a00f5111843054e0f83069b445d1bc5c16b17ee8f12f5e5f48ecda9e0ee"
+    },
+    {
+      "path": "nature_pack/Willow_Dead_Snow_5.glb",
+      "bytes": 33212,
+      "sha256": "aa0f3fc4f09e959c41ed166f28ae269f83ec40907deca9767e62aac67bfd0cc9"
+    },
+    {
+      "path": "nature_pack/Willow_Snow_1.glb",
+      "bytes": 113596,
+      "sha256": "66f2341a0bd702469843a6a7be643350d8e6511a1c67673a32fcfb8672afd02d"
+    },
+    {
+      "path": "nature_pack/Willow_Snow_2.glb",
+      "bytes": 155996,
+      "sha256": "ac8c3949b847fe2306b97645f237cec9289fbdcfae02fb7edfa44fe07ce19144"
+    },
+    {
+      "path": "nature_pack/Willow_Snow_3.glb",
+      "bytes": 62984,
+      "sha256": "7ea0619adf5cbc27cc07f2ae4f01a8fabf90264fd8e969c2497979c2554e8646"
+    },
+    {
+      "path": "nature_pack/Willow_Snow_4.glb",
+      "bytes": 92196,
+      "sha256": "ed6467ec33941d4883b1e4bf64565b0bdae3125d9ddca475284c2d0e1075dcae"
+    },
+    {
+      "path": "nature_pack/Willow_Snow_5.glb",
+      "bytes": 96492,
+      "sha256": "71dd76dc2772725b799c3d2a883a85f4ff0ca3b8f2497d24f6afd93d7c66bea0"
+    },
+    {
+      "path": "nature_pack/WoodLog.glb",
+      "bytes": 29332,
+      "sha256": "cdb6f078ca41a7f429b674b764c9af7c32486eb83f49276b828bd218669e1ac7"
+    },
+    {
+      "path": "nature_pack/WoodLog_Moss.glb",
+      "bytes": 39980,
+      "sha256": "d148deb20a31a76b2afbc09b9f91af2433918f8ccbde2ecffce5783ad396e5b0"
+    },
+    {
+      "path": "nature_pack/WoodLog_Snow.glb",
+      "bytes": 17864,
+      "sha256": "6674cf23660ac8e15c186ed32f260f1815f24224a03353e9ec3fab39aaef7f5c"
+    },
+    {
+      "path": "rpg_items_pack/Armor_Black.glb",
+      "bytes": 59116,
+      "sha256": "a427d099c7bb380b241a3509bb636fe0ecc4132d90fd749b34711d2d79be56e5"
+    },
+    {
+      "path": "rpg_items_pack/Armor_Golden.glb",
+      "bytes": 58064,
+      "sha256": "d42352f397c1cc63aff51502a9ac28ad9d16704663c3d4b2e5225c8a18cab20f"
+    },
+    {
+      "path": "rpg_items_pack/Armor_Leather.glb",
+      "bytes": 17452,
+      "sha256": "80326a8e690cfa8813638f22c284f81ea0b0e8d525caa0ccd78f765933c66cfd"
+    },
+    {
+      "path": "rpg_items_pack/Armor_Metal.glb",
+      "bytes": 33440,
+      "sha256": "34690f8a1741ecd521cd4bf16a5bf4a3c8d0cb548198d49da023966653c0ed56"
+    },
+    {
+      "path": "rpg_items_pack/Armor_Metal2.glb",
+      "bytes": 39920,
+      "sha256": "f584937911ef122d874fe463912f534cdb153e63fabb05fc0c10d2f629216af0"
+    },
+    {
+      "path": "rpg_items_pack/Arrow.glb",
+      "bytes": 16836,
+      "sha256": "47ea38795fccadaddc22fad9896b1ade073fd97b69c59894e183e7f352ea2081"
+    },
+    {
+      "path": "rpg_items_pack/Arrow_Golden.glb",
+      "bytes": 14756,
+      "sha256": "a1b569e30309664a79ed7a486df3a1214c308b7842328d9492d11406843c24d7"
+    },
+    {
+      "path": "rpg_items_pack/Axe_Double.glb",
+      "bytes": 84232,
+      "sha256": "f403f3940042ac2579b88c032d5a3b3efc5d9c55b6a8586d9538bd4a6e525af2"
+    },
+    {
+      "path": "rpg_items_pack/Axe_Double_Golden.glb",
+      "bytes": 84244,
+      "sha256": "520a88595e7614ba8fd0188e83c9a72161f4e9ee658cd84f90af9d4123574e5d"
+    },
+    {
+      "path": "rpg_items_pack/Axe_small.glb",
+      "bytes": 54604,
+      "sha256": "b4eedc707dabb98883f0e18a096953dbea164b9d2d40a657bd44805886f33b8d"
+    },
+    {
+      "path": "rpg_items_pack/Axe_small_Golden.glb",
+      "bytes": 54616,
+      "sha256": "5e8892ad96c81d79b090b88ed7abf36db9d84b7e6506e7c7c5730be6665ed355"
+    },
+    {
+      "path": "rpg_items_pack/Backpack.glb",
+      "bytes": 217084,
+      "sha256": "404af15a4bc0a955d9d8133d16de7a4b900663f3a11f5364624ab8e7e9b6f68a"
+    },
+    {
+      "path": "rpg_items_pack/Bag.glb",
+      "bytes": 70352,
+      "sha256": "23e88aee3b14b9763555e242a95679957fa4334917c9f87d222b7ea390589c58"
+    },
+    {
+      "path": "rpg_items_pack/Bone.glb",
+      "bytes": 17192,
+      "sha256": "390d953550c2cc3fabe1cecd88b8e8dd803bdaa51e2d1fe6be609fef1beb2b35"
+    },
+    {
+      "path": "rpg_items_pack/Book1_Closed.glb",
+      "bytes": 17416,
+      "sha256": "9319ec9eb0530b2004e7151475db8238611e4b34b46f3e2d193f43fc5a6b1608"
+    },
+    {
+      "path": "rpg_items_pack/Book1_Open.glb",
+      "bytes": 25168,
+      "sha256": "8cb0f24d264ace445b992c8b411f8d637458663738f7a792f387074e2e6231d3"
+    },
+    {
+      "path": "rpg_items_pack/Book2_Closed.glb",
+      "bytes": 21344,
+      "sha256": "0461522b4eca8b48f18338a0378e3f74ad23847be1a252282cf59be9b688d859"
+    },
+    {
+      "path": "rpg_items_pack/Book2_Open.glb",
+      "bytes": 34976,
+      "sha256": "5e2341d6a227f5cffd4b9118388a34e2f8f0b875401e3f6dd35b399ff7cafb05"
+    },
+    {
+      "path": "rpg_items_pack/Book3_Closed.glb",
+      "bytes": 61620,
+      "sha256": "7921eaa2894a65c24353d3b7aa9c22134d3c72a20b1d9eead0f180ca900054f0"
+    },
+    {
+      "path": "rpg_items_pack/Book3_Open.glb",
+      "bytes": 29044,
+      "sha256": "632265646561b2aba1d703a9cd17e1d324f3505f7348212709ecb0ca69c2c0bf"
+    },
+    {
+      "path": "rpg_items_pack/Book4_Closed.glb",
+      "bytes": 40448,
+      "sha256": "4864229ae887a6f50e97d389c1c397a843240a47658cd3e397565e52e7449ea2"
+    },
+    {
+      "path": "rpg_items_pack/Book4_Open.glb",
+      "bytes": 27080,
+      "sha256": "015d6c9254f8046182474903554faca8d27cd646b3fde6326aa08f5243ec0d3b"
+    },
+    {
+      "path": "rpg_items_pack/Bow_Golden.glb",
+      "bytes": 45460,
+      "sha256": "95a308405e2696ada92ae5a3bfa709f338919d16ac8bde4bd364a3a8cbf11bbb"
+    },
+    {
+      "path": "rpg_items_pack/Bow_Wooden.glb",
+      "bytes": 39108,
+      "sha256": "0aca54204443e70af43a9cc7e98c5c9ae42c938595078c801f2303fedd2f6d8f"
+    },
+    {
+      "path": "rpg_items_pack/Chalice.glb",
+      "bytes": 22020,
+      "sha256": "8ba554489e4d3abd78b315ef2c71456524ab94a961fd492eadf736a8d5408b82"
+    },
+    {
+      "path": "rpg_items_pack/Chest_Closed.glb",
+      "bytes": 96748,
+      "sha256": "dd2fb4e207bfbe3ce9dfeae6a7286e681ec92f062d4d366ef15a2952b01dbc92"
+    },
+    {
+      "path": "rpg_items_pack/Chest_Ingots.glb",
+      "bytes": 131208,
+      "sha256": "f702c92ef95015ec35703280034e8f9fe88f49dcf31de05018c32e47746407c4"
+    },
+    {
+      "path": "rpg_items_pack/Chest_Open.glb",
+      "bytes": 95156,
+      "sha256": "7109636736dee7867787f2e3b143e0ba4c8bc76c9efe74f81984eaf875cab206"
+    },
+    {
+      "path": "rpg_items_pack/ChickenLeg.glb",
+      "bytes": 18296,
+      "sha256": "6f4b6a18e1eb4bf518a7a033b9aa19757d3e133def061a501ca0c4a858d95841"
+    },
+    {
+      "path": "rpg_items_pack/Coin.glb",
+      "bytes": 22304,
+      "sha256": "7163e6e639c6f7251cd8eef817a64c3038c9a6ce45668b177cc5c65ea45c0a6b"
+    },
+    {
+      "path": "rpg_items_pack/Coin_Skull.glb",
+      "bytes": 31200,
+      "sha256": "f09fc4060834d0fa600e1d1f6dd871cf5dfadcb57a3f2644f9f5993b595020c6"
+    },
+    {
+      "path": "rpg_items_pack/Coin_Star.glb",
+      "bytes": 25292,
+      "sha256": "558caa1769f7b0229c2218a821cf2523e279bb808195325c06364ba1e68889cc"
+    },
+    {
+      "path": "rpg_items_pack/Crown.glb",
+      "bytes": 33660,
+      "sha256": "615e631235ef61af91a14131f537640111018e0f445211fba8f2a4fefc336e9d"
+    },
+    {
+      "path": "rpg_items_pack/Crown2.glb",
+      "bytes": 47620,
+      "sha256": "c2b598cfd997ab367e2036a77d186cc02f5d2a0410209e49237b55d383c68e88"
+    },
+    {
+      "path": "rpg_items_pack/Crystal1.glb",
+      "bytes": 5208,
+      "sha256": "9858671248a3b70bd953074b4596ad49d4fa62ec58bad5d7644d096693ce01c8"
+    },
+    {
+      "path": "rpg_items_pack/Crystal1_Damaged.glb",
+      "bytes": 7972,
+      "sha256": "64258d3e38c2b5ba56353529cce8a74a09779dd0d2c2e524268eefa22eee36f4"
+    },
+    {
+      "path": "rpg_items_pack/Crystal2.glb",
+      "bytes": 10248,
+      "sha256": "56c9541ec50ae3ad3b202ec298527204e96dffcd3681b6c2595596c9a0aea18d"
+    },
+    {
+      "path": "rpg_items_pack/Crystal2_Damaged.glb",
+      "bytes": 7312,
+      "sha256": "fdd0dabbf61e62cf0b8d7dd8431572a337a0e58f450d267fb98f1bd3a1331e28"
+    },
+    {
+      "path": "rpg_items_pack/Crystal3.glb",
+      "bytes": 3084,
+      "sha256": "81a510d5ef0bd558ae9af007cc4942d6326d7d437eb5af8bcf94989a1c81c85c"
+    },
+    {
+      "path": "rpg_items_pack/Crystal3_Damaged.glb",
+      "bytes": 8988,
+      "sha256": "a3c696ac13783713955326a20dc9679c6df015dc9fedab5b1bbe5b4972a5d380"
+    },
+    {
+      "path": "rpg_items_pack/Crystal4.glb",
+      "bytes": 4028,
+      "sha256": "639e2e28dfc25bf853630d34ca6d7856f2dd68f1349e96bf4c94e6c3f5a31d2f"
+    },
+    {
+      "path": "rpg_items_pack/Crystal5.glb",
+      "bytes": 2968,
+      "sha256": "88cb76c75e5fe0d44542886db15668d857b0e1fcaaaea3d958550adbbf5d066d"
+    },
+    {
+      "path": "rpg_items_pack/Crystal5_Damaged.glb",
+      "bytes": 6228,
+      "sha256": "05d3f12988a3a270a9c7499b2e217e2185e6aa00303d6627d09794f054e23fc1"
+    },
+    {
+      "path": "rpg_items_pack/Dagger.glb",
+      "bytes": 42808,
+      "sha256": "59cdd0eeec26f70a43ed754b26dce9dae51fe3d1eee846d36fec92b951dd982c"
+    },
+    {
+      "path": "rpg_items_pack/Dagger_Golden.glb",
+      "bytes": 42824,
+      "sha256": "1f37dd74cf406e3040c32d5d767ef286d3f0516e3e33f450c5ff95cb4c58fbb9"
+    },
+    {
+      "path": "rpg_items_pack/Dart.glb",
+      "bytes": 16836,
+      "sha256": "e1b635f24884d78ee123979be7d5c2c02d8b010ce49ed93b324a50731be8fd57"
+    },
+    {
+      "path": "rpg_items_pack/Dart_Golden.glb",
+      "bytes": 14752,
+      "sha256": "bae9c2cdd53245314f8cc56eb566fcf8db8bf391ab67ba22a8a3720464894d1b"
+    },
+    {
+      "path": "rpg_items_pack/FishBone.glb",
+      "bytes": 33068,
+      "sha256": "d15fc15f86f84ba38b3a0cf18e5b23651f7541433b59d045233793b2a54fb51e"
+    },
+    {
+      "path": "rpg_items_pack/Glove.glb",
+      "bytes": 40796,
+      "sha256": "e4cfc171bab24a5b2df400f142b06b43a25a67c828870ffceadebc5a917280a6"
+    },
+    {
+      "path": "rpg_items_pack/Gold_Ingots.glb",
+      "bytes": 36696,
+      "sha256": "fea904965ac800dde95a79dc5de4c5c4bf8f6532f21ea515e6d87c76cb3e4bb4"
+    },
+    {
+      "path": "rpg_items_pack/Hammer_Double.glb",
+      "bytes": 105920,
+      "sha256": "372b0fe8863f4f58c4bc126ff5f73bc24e035569d6954b474c3b26226afe5b16"
+    },
+    {
+      "path": "rpg_items_pack/Hammer_Double_Golden.glb",
+      "bytes": 105936,
+      "sha256": "c9ba0e177491c2fbdcd79992a1f440afe7fa428189a8cfdd0f78b9f1d758805d"
+    },
+    {
+      "path": "rpg_items_pack/Heart.glb",
+      "bytes": 32796,
+      "sha256": "0423cbf79be1cf7e49fdfeea2548b0d2ba9543d69b2753bb3542f25d4d31c634"
+    },
+    {
+      "path": "rpg_items_pack/Heart_Broken.glb",
+      "bytes": 37708,
+      "sha256": "42524e234e937e4a336e80a2b8834fe7e9c3a6e1f607c9a8591fb879450ef858"
+    },
+    {
+      "path": "rpg_items_pack/Heart_Half.glb",
+      "bytes": 19676,
+      "sha256": "516c9a5ea4aa75c3c7d00a1f5f324951b66a7adc610024eb54e72f29138bfe11"
+    },
+    {
+      "path": "rpg_items_pack/Key1.glb",
+      "bytes": 16980,
+      "sha256": "65eb4ed65f7f6c350fee04ca2054baa3184b591f770445ebee5cfaad2d43d4b8"
+    },
+    {
+      "path": "rpg_items_pack/Key2.glb",
+      "bytes": 29200,
+      "sha256": "d1e85210a5c68bcad71d47ed4e261f2cc20736174fd091d71fad60849b4dab8a"
+    },
+    {
+      "path": "rpg_items_pack/Key3.glb",
+      "bytes": 41732,
+      "sha256": "1f816fc749379750bc5f443bb3c8184840e1c8da450754d3504d64d1c9a82252"
+    },
+    {
+      "path": "rpg_items_pack/Key4.glb",
+      "bytes": 38800,
+      "sha256": "2d447d3dbf30b91f8ff074e1c50773bb87270dde627c198339ec3021edcc0201"
+    },
+    {
+      "path": "rpg_items_pack/Mineral.glb",
+      "bytes": 90384,
+      "sha256": "2765cb07df13fad9d8a8e2194dd8446bc7afe098ae18097e58ae1059a855f715"
+    },
+    {
+      "path": "rpg_items_pack/Necklace1.glb",
+      "bytes": 59736,
+      "sha256": "37312414537eb4ae36e9db05e7928f83af99d8bbb24335944fc5568802d6c4fb"
+    },
+    {
+      "path": "rpg_items_pack/Necklace2.glb",
+      "bytes": 48516,
+      "sha256": "e79916f65a7c177d3458a2036958227c7694e882965dfd55f329f76112eea151"
+    },
+    {
+      "path": "rpg_items_pack/Necklace3.glb",
+      "bytes": 61920,
+      "sha256": "37ea8faac1315ae920a0d3536e5352be4894491a42fceaa59fa5c4873b79710a"
+    },
+    {
+      "path": "rpg_items_pack/Padlock.glb",
+      "bytes": 33852,
+      "sha256": "06dc72d51e8d1dc637ffdd5eac5ee626624bba6ab1dfcfb0b1f6a5f08af0fccf"
+    },
+    {
+      "path": "rpg_items_pack/Parchment.glb",
+      "bytes": 33000,
+      "sha256": "b6a9af0edf312acd17bd44fec9665a8906f4cee394885f113073ec72b111f4b5"
+    },
+    {
+      "path": "rpg_items_pack/Potion10_Empty.glb",
+      "bytes": 18716,
+      "sha256": "7616368142d11a4df1fd1cafbcc416c86f1126c5e237ed91988378cbfc8c3ab3"
+    },
+    {
+      "path": "rpg_items_pack/Potion10_Filled.glb",
+      "bytes": 22044,
+      "sha256": "5bdef7f25a2b04ee746c35a616cf2b36af585bd2eb4d139def3c13471fa8f742"
+    },
+    {
+      "path": "rpg_items_pack/Potion11_Empty.glb",
+      "bytes": 22076,
+      "sha256": "42881fa59b74de01c1a93c864e3b0179c6dc672d643a06066062711163c3e284"
+    },
+    {
+      "path": "rpg_items_pack/Potion11_Filled.glb",
+      "bytes": 25408,
+      "sha256": "ce26a205438d27533dffaa6aea94a62a6cc7f0be5e2d5c8d7f4fd7a336a0131f"
+    },
+    {
+      "path": "rpg_items_pack/Potion1_Empty.glb",
+      "bytes": 32444,
+      "sha256": "3b797074b292e476cf9158c15284a463a08ab53cb29c46b3bc542473857fe057"
+    },
+    {
+      "path": "rpg_items_pack/Potion1_Filled.glb",
+      "bytes": 37360,
+      "sha256": "ad7e6a90d6691ac70b00a776be190a3d01e047b579dfab8ece18582bc88f8892"
+    },
+    {
+      "path": "rpg_items_pack/Potion2_Empty.glb",
+      "bytes": 31336,
+      "sha256": "aea4350179c4b915403a321461fcb1ad5b117c927c948171f570d4c3b02e1e7d"
+    },
+    {
+      "path": "rpg_items_pack/Potion2_Filled.glb",
+      "bytes": 37096,
+      "sha256": "b3337834c36a30a7ef22de419b700905fac174414e4ab3084bfdaabc649768e3"
+    },
+    {
+      "path": "rpg_items_pack/Potion3_Empty.glb",
+      "bytes": 31340,
+      "sha256": "da3629ca40a684fb5227d080484941c2896ae98cf6a7466979c1de479a3075f0"
+    },
+    {
+      "path": "rpg_items_pack/Potion3_Filled.glb",
+      "bytes": 39980,
+      "sha256": "bc43094b3765a745e5c6043ec152f97b7230d3928ad248ca035f3fd17bd0b232"
+    },
+    {
+      "path": "rpg_items_pack/Potion4_Empty.glb",
+      "bytes": 31340,
+      "sha256": "f07ab494d0606251a02de92d9ad79f67673ea9c141d2ca7f64fd6763fdb178e4"
+    },
+    {
+      "path": "rpg_items_pack/Potion4_Filled.glb",
+      "bytes": 37676,
+      "sha256": "826e30bd8aaba0e534f5adef21856ee29bcf67906b1b17cc814db014976bf5b6"
+    },
+    {
+      "path": "rpg_items_pack/Potion5_Empty.glb",
+      "bytes": 35952,
+      "sha256": "76ccc4f72e6545f5bec790cfe9c580bdcf579f3194e840739169f3d9600c5b66"
+    },
+    {
+      "path": "rpg_items_pack/Potion5_Filled.glb",
+      "bytes": 42480,
+      "sha256": "c0addb2db9b759ff11479b9ace6698fbe46b808cb204e9a55f5ea6456bdb7763"
+    },
+    {
+      "path": "rpg_items_pack/Potion6_Empty.glb",
+      "bytes": 45176,
+      "sha256": "2caec07e7435f032bc631f2272f865167d815fd28877e9f4e4e7671f5efdca80"
+    },
+    {
+      "path": "rpg_items_pack/Potion6_Filled.glb",
+      "bytes": 56116,
+      "sha256": "048b5379a003df7cb1ef55845a579cb016acebfb2853ecbdf5918d4161e577bd"
+    },
+    {
+      "path": "rpg_items_pack/Potion7_Empty.glb",
+      "bytes": 26736,
+      "sha256": "0e8a211f7f27db80b9a1b5e7c8c22fd2bbf8a675da1669e53884e4c57da3f7a0"
+    },
+    {
+      "path": "rpg_items_pack/Potion7_Filled.glb",
+      "bytes": 34224,
+      "sha256": "4ea3ce29d2c276a40a192459635aa65481f339047be5bd0c5d8e472080e0b00f"
+    },
+    {
+      "path": "rpg_items_pack/Potion8_Empty.glb",
+      "bytes": 26736,
+      "sha256": "2c7c357b09769eee1720ae8cced561fdf6ebaf8d28b4f5ee6d02f1d79555eb5c"
+    },
+    {
+      "path": "rpg_items_pack/Potion8_Filled.glb",
+      "bytes": 34228,
+      "sha256": "7ad92744f2cd6d1003a1ccae1cd2d3e878b6d8462ccfe1aac51fdbb4db3fdee8"
+    },
+    {
+      "path": "rpg_items_pack/Potion9_Empty.glb",
+      "bytes": 29332,
+      "sha256": "c503319e619b1b2cd2a1036199f5a10bb394651f5307833fe439c708d02be428"
+    },
+    {
+      "path": "rpg_items_pack/Potion9_Filled.glb",
+      "bytes": 34124,
+      "sha256": "47965132a4500c65f9afc7637e3d8678164f671672b30ae71cef8d32f9113677"
+    },
+    {
+      "path": "rpg_items_pack/Pouch.glb",
+      "bytes": 24804,
+      "sha256": "e6d3f12a63cfb7b2b505ae60dec7e174dd33c16933c5db9e2286a7b55863ff7b"
+    },
+    {
+      "path": "rpg_items_pack/Ring1.glb",
+      "bytes": 12372,
+      "sha256": "c8c0413e14d5a137eb6da8eb7ecd74c1903fc649745d3ce604bdb981b417bfa4"
+    },
+    {
+      "path": "rpg_items_pack/Ring2.glb",
+      "bytes": 13308,
+      "sha256": "2055f638f0ce3632945900665fb714cce5176e75876a649cd8c88f45400f2437"
+    },
+    {
+      "path": "rpg_items_pack/Ring3.glb",
+      "bytes": 17364,
+      "sha256": "920b84bdda0107c78fd460b5fe27d02364a039d24e5eaf85d1338a63c0387816"
+    },
+    {
+      "path": "rpg_items_pack/Ring4.glb",
+      "bytes": 30364,
+      "sha256": "fe9617e0fe3ee4a2a58d0bb50ce8a20ce1e23fd899da40978a2f152da4ab62fb"
+    },
+    {
+      "path": "rpg_items_pack/Ring5.glb",
+      "bytes": 30500,
+      "sha256": "e29f90b22b1e8d96e8bbbc25b3b3b7ba4e6004c1b9b8f458a350a78a40f883fb"
+    },
+    {
+      "path": "rpg_items_pack/Ring6.glb",
+      "bytes": 20304,
+      "sha256": "16f6a77813809715c2547ad2b047e0f212e4e47bd99baf790520288aeceb659c"
+    },
+    {
+      "path": "rpg_items_pack/Ring7.glb",
+      "bytes": 17324,
+      "sha256": "7a6a4789541cd9f13abfd84d9a074b6bffabee5e47d2769b9201f0d65bf37343"
+    },
+    {
+      "path": "rpg_items_pack/Scroll.glb",
+      "bytes": 54328,
+      "sha256": "8fac47752a27580e0b5ebaf067e920235f1f129737773481163a1603b4b90017"
+    },
+    {
+      "path": "rpg_items_pack/Skull.glb",
+      "bytes": 20408,
+      "sha256": "5e29b14ddb0c3aeb48a68645b5395e10930e2d065c81caed97304d7fa85f9dfe"
+    },
+    {
+      "path": "rpg_items_pack/Skull2.glb",
+      "bytes": 91552,
+      "sha256": "abcf5e4de38fce8df6afecbc327a2d84da45db6a1ea5f92a30d37caca9e6b5da"
+    },
+    {
+      "path": "rpg_items_pack/Snowflake1.glb",
+      "bytes": 37396,
+      "sha256": "93931cd4d4f94caf0c1b900961724cffd4741e607cd20da5923452155b61f5bf"
+    },
+    {
+      "path": "rpg_items_pack/Snowflake2.glb",
+      "bytes": 22032,
+      "sha256": "008a67f764798c0b5f9b261755ad24286a8f07d2e72829ff2abe5ac702346d7f"
+    },
+    {
+      "path": "rpg_items_pack/Snowflake3.glb",
+      "bytes": 82924,
+      "sha256": "354bf019a5d433e69cd6f75165a36892bee38f2cb822fdca7330462ff7efb5b4"
+    },
+    {
+      "path": "rpg_items_pack/Star.glb",
+      "bytes": 13564,
+      "sha256": "20116775c0d19be74b0206402f9bba2e95e04d93f3588ae46c04295bea19476e"
+    },
+    {
+      "path": "rpg_items_pack/Sword.glb",
+      "bytes": 47240,
+      "sha256": "ebf6a37a1570d3c01822f3e65ae3dca76a76fcc1943ed33bdcd90dc75329218a"
+    },
+    {
+      "path": "rpg_items_pack/Sword_Golden.glb",
+      "bytes": 47252,
+      "sha256": "249f9508bff98e2453a21e273e888bd81051e5a62597ed7f79bbefae468392ce"
+    },
+    {
+      "path": "rpg_items_pack/Sword_big.glb",
+      "bytes": 50036,
+      "sha256": "eca13ae89d844d32ccc639c55e9d5c6077217c885bd5b0b3cf6b96d7ca0470b8"
+    },
+    {
+      "path": "rpg_items_pack/Sword_big_Golden.glb",
+      "bytes": 50048,
+      "sha256": "791661495de0e9dfd780f7707a9b66c1a1c2438460bac95293b5c584a923c4a3"
+    },
+    {
+      "path": "ships_pack/Boat.glb",
+      "bytes": 11828,
+      "sha256": "971239c4d24de2a30385acd94c09d9f76ea825488db135c88d7b3bc8c0cd5d05"
+    },
+    {
+      "path": "ships_pack/BoatWSail.glb",
+      "bytes": 58132,
+      "sha256": "dd0d959f66c058e2afcfc01227f80b83347b5105d324690596a0c0eb6e65fb95"
+    },
+    {
+      "path": "ships_pack/CruiseShip.glb",
+      "bytes": 61856,
+      "sha256": "e0ce08909dfaed9d8896321079bf2d14a9a740a426efd23a646530caa5b89569"
+    },
+    {
+      "path": "ships_pack/Lifeboat.glb",
+      "bytes": 37112,
+      "sha256": "2c4efdbf809ab54cd13859f7cf4bb566cfc233ddde8016ae0fa79434655606b4"
+    },
+    {
+      "path": "ships_pack/Sail_ship.glb",
+      "bytes": 214464,
+      "sha256": "797c86a5d558e543a623b7e963982f2c447941d79eeff19ee5ac77a4f02dc8ea"
+    },
+    {
+      "path": "ships_pack/Viking_boat.glb",
+      "bytes": 95164,
+      "sha256": "21dbd624298a2c454ec37bdaf2ebbc64a3217c515aafa3e157c5defc4923cc9c"
+    },
+    {
+      "path": "street_pack/Sign_NoParking.glb",
+      "bytes": 17892,
+      "sha256": "5a3c38bbfc13c2b14af3bd1a837e315614a4f5472a66261ee877b3660c1c3972"
+    },
+    {
+      "path": "street_pack/Sign_Stop.glb",
+      "bytes": 21668,
+      "sha256": "3beb1e17d5084e0db1a5fc82cf566341a3bdfc041b5dad44ded477e666995492"
+    },
+    {
+      "path": "street_pack/Sign_Triangle.glb",
+      "bytes": 6864,
+      "sha256": "19e4238b0e65004bbf435c3eab64d837a9a526f516d410ac6ac17f17844fde6e"
+    },
+    {
+      "path": "street_pack/Street_3Way.glb",
+      "bytes": 35824,
+      "sha256": "029a77436f8a752f236c64542c38e31bcd1cdbf56bd19de78defa001c91f65e4"
+    },
+    {
+      "path": "street_pack/Street_3Way_2.glb",
+      "bytes": 12680,
+      "sha256": "f0981c1a9471f0c7224a167d8e079bf761f115e1c9db3578e135e0506ed5fcbf"
+    },
+    {
+      "path": "street_pack/Street_4Way.glb",
+      "bytes": 46480,
+      "sha256": "0ac75c9b5098a11fda265c9ade5e6d2ec53a2710838acb77e9786cde7a3a0d85"
+    },
+    {
+      "path": "street_pack/Street_4Way_2.glb",
+      "bytes": 14604,
+      "sha256": "bb64f1c526662f10952111ff763a15ace49a51aef8243f6f879258c0298d510b"
+    },
+    {
+      "path": "street_pack/Street_Bridge.glb",
+      "bytes": 53300,
+      "sha256": "072acf8c0cb3d1375887e24fc82655a87e1bb6adf47644e140471e7c5d041d20"
+    },
+    {
+      "path": "street_pack/Street_Bridge_Ramp.glb",
+      "bytes": 83060,
+      "sha256": "87d86a5f44b8da2f7882ebb6bbf65ad3ab5a2232f7510a801ddbb99c84f369de"
+    },
+    {
+      "path": "street_pack/Street_Bridge_Underpass.glb",
+      "bytes": 45876,
+      "sha256": "d2582935a106301598f36baa8a9c7262348e4f5e7aa580247d79a72455ed0778"
+    },
+    {
+      "path": "street_pack/Street_Bridge_Water.glb",
+      "bytes": 54360,
+      "sha256": "8f9e2e8fd65604bf23c1d569b8b85a2e5a6d51aa14f2dd7b7cd6b34077693e07"
+    },
+    {
+      "path": "street_pack/Street_Bridge_WaterRamp.glb",
+      "bytes": 56972,
+      "sha256": "1707353ca51c9484ecce0d38a3a5002343790dbd883b3bc8c0ba5c3d1a8b6586"
+    },
+    {
+      "path": "street_pack/Street_Curve.glb",
+      "bytes": 16228,
+      "sha256": "62ddba3158dc2228764a0a0355fb95a1ef3083b4efd92fae5929d4766f3abf52"
+    },
+    {
+      "path": "street_pack/Street_Deadend.glb",
+      "bytes": 17728,
+      "sha256": "8424c96442562ef7a516bc250b7b765c08503ac6fdd697796c1ff60cfedbe1d0"
+    },
+    {
+      "path": "street_pack/Street_Elevated.glb",
+      "bytes": 21088,
+      "sha256": "28fe53dddbb220386eccb78e3f6e027f7fe1d515d6b05c2565e816f55db479d1"
+    },
+    {
+      "path": "street_pack/Street_Elevated_Ramp.glb",
+      "bytes": 22800,
+      "sha256": "cd051c40d0ab9910f99a6c7caf889319d7ffecd99e2ee8c16a1928547ba7c2b2"
+    },
+    {
+      "path": "street_pack/Street_Empty.glb",
+      "bytes": 2336,
+      "sha256": "6aa96966705267789eea2c015d0592677ef2a9327860a61ee289f2f206139630"
+    },
+    {
+      "path": "street_pack/Street_Empty_Water.glb",
+      "bytes": 3876,
+      "sha256": "38d69c01009c0e365f8ad17017d6df0b346e732f8b04229058cb0ce20c772f8a"
+    },
+    {
+      "path": "street_pack/Street_Straight.glb",
+      "bytes": 19752,
+      "sha256": "85e165d204e8301fc7bf4abeda37d60559239936459b740c0f940436c878e748"
+    },
+    {
+      "path": "street_pack/Streetlight_Double.glb",
+      "bytes": 135776,
+      "sha256": "841e66c9ad9a4d7672dbae1f2785a6eaaf06bf105ae8ace380883f51b344c96d"
+    },
+    {
+      "path": "street_pack/Streetlight_Single.glb",
+      "bytes": 58844,
+      "sha256": "4f1961684e00c8f3f653213a7cd04233d27a6e88805c940a9930e36469689842"
+    },
+    {
+      "path": "street_pack/Streetlight_Triple.glb",
+      "bytes": 152632,
+      "sha256": "136d32fd863c1f2eda3c71b1d34089785bf44f72f05dc06366f5ac00f7a4cea8"
+    },
+    {
+      "path": "street_pack/Streets_all.glb",
+      "bytes": 603628,
+      "sha256": "a77f3c4a723e1995d970e2d74025e0033efbee422f0afe566233a351698df609"
+    },
+    {
+      "path": "street_pack/TrafficLight.glb",
+      "bytes": 27560,
+      "sha256": "8b363143dedb5b98b9e011bc12eaf489aa9f26d368d940ad1138df0493534078"
+    },
+    {
+      "path": "street_pack/TrafficLight_2.glb",
+      "bytes": 30056,
+      "sha256": "106cfa6fe6bd171f3ee0fb63f22bbc35b38a240a4d3680590921fbafc404564a"
+    },
+    {
+      "path": "survival_pack/Axe.glb",
+      "bytes": 16196,
+      "sha256": "0dd80ed77a80d71bf3210410f1bfd7f1d0f1ac14feb4974cc4b4e540cbea57bb"
+    },
+    {
+      "path": "survival_pack/Axe_Small.glb",
+      "bytes": 12988,
+      "sha256": "1205b549c9772c1368b4f9043a8c61f9a08b8746e47509062f6d28d372905497"
+    },
+    {
+      "path": "survival_pack/Backpack.glb",
+      "bytes": 99444,
+      "sha256": "315a559dc389f0a3a98395222d56c2db45b4bd505c93db282c7e34011f6e5c0f"
+    },
+    {
+      "path": "survival_pack/Bandages.glb",
+      "bytes": 10904,
+      "sha256": "dd56a70b47a9ebf2107ec91e9d7523fafff35423abfe789fe8f70ac6ceb3d365"
+    },
+    {
+      "path": "survival_pack/Battery_Big.glb",
+      "bytes": 9024,
+      "sha256": "f5d0d274f6fc00cb183ac60a73ff89aa56c360f06e5a9b3d2591b6d35ce01039"
+    },
+    {
+      "path": "survival_pack/Battery_Small.glb",
+      "bytes": 10764,
+      "sha256": "3b6abff3aefbaed8fb10d5b85b88266624106f3ab8f249523b0cc472bf47d8ea"
+    },
+    {
+      "path": "survival_pack/BearTrap_Closed.glb",
+      "bytes": 35296,
+      "sha256": "05ae0b7672ebdbc4e2e825b11d327734d263db6aff24d959e3bc14af9f9e1879"
+    },
+    {
+      "path": "survival_pack/BearTrap_Open.glb",
+      "bytes": 35196,
+      "sha256": "bb7ecd20cc7503f4244e8696fad55267f97d1a9ddc39d520ac171a2584310784"
+    },
+    {
+      "path": "survival_pack/Bonfire.glb",
+      "bytes": 35756,
+      "sha256": "e8fe4435fa69adf252512b824569867721a186208cdfe82c3dc3df7f9e2487a0"
+    },
+    {
+      "path": "survival_pack/Bonfire_Fire.glb",
+      "bytes": 43676,
+      "sha256": "2d14eb6c59776a0f43fb3e3158793e2fad59b1360c150fc138e6f8216947462c"
+    },
+    {
+      "path": "survival_pack/Can_Broken.glb",
+      "bytes": 25460,
+      "sha256": "017e37b32959e82aad954514bcc3b658b9e501d5b5f433ccce35a20a0faa6a0a"
+    },
+    {
+      "path": "survival_pack/Can_Closed.glb",
+      "bytes": 25460,
+      "sha256": "66ea638e8c12f1c9efca4f6081ff864e689c5499ae654ecc86c7940256ea21ee"
+    },
+    {
+      "path": "survival_pack/Can_Open.glb",
+      "bytes": 26752,
+      "sha256": "8ffe4a53056e42c27aee913aea3773c838c0c4ab3583bce85e878a61336ec8d0"
+    },
+    {
+      "path": "survival_pack/Can_Red.glb",
+      "bytes": 21304,
+      "sha256": "233a200beb5ff9e36b0e6ac52415d64db506a2600cc7f8b0b0c83376a9f7b642"
+    },
+    {
+      "path": "survival_pack/Compass_Closed.glb",
+      "bytes": 28128,
+      "sha256": "a081a2d465793850b34fbc67c15a9672aa6e8371852319584d18b1ba1745d5e9"
+    },
+    {
+      "path": "survival_pack/Compass_Open.glb",
+      "bytes": 40552,
+      "sha256": "02b285836b276a907019df65f51674c3975364316b58fe859863921838867c7d"
+    },
+    {
+      "path": "survival_pack/FirstAidKit.glb",
+      "bytes": 44444,
+      "sha256": "69ba229801c2156228389ba4498f75ddc8663a768d794668e29780de4e803b5e"
+    },
+    {
+      "path": "survival_pack/FirstAidKit_Hard.glb",
+      "bytes": 18568,
+      "sha256": "6d665861ec5f79224ed1c99e5eb685015e053b3f73b1216def773a1afa9fd816"
+    },
+    {
+      "path": "survival_pack/FlareGun.glb",
+      "bytes": 31312,
+      "sha256": "0ceb763bef74624c710a278c3415f00469af9cbfb954781787b42615138872ec"
+    },
+    {
+      "path": "survival_pack/GasCan.glb",
+      "bytes": 45724,
+      "sha256": "cb193ac5fe3c8154f291fba8a7b5d02d995956d163cd1db7a03a2da5125d1108"
+    },
+    {
+      "path": "survival_pack/Knife.glb",
+      "bytes": 28692,
+      "sha256": "0b211bc51a86df64193d738b1ac13ad8f1bda3d03e2009fbf9c60203af247425"
+    },
+    {
+      "path": "survival_pack/Match.glb",
+      "bytes": 4232,
+      "sha256": "b1fcb4d5ea39384205f5b333a68c4a5ea5f820b1cff3d9bd0c2b2b57005f13f4"
+    },
+    {
+      "path": "survival_pack/Match_Burnt.glb",
+      "bytes": 5808,
+      "sha256": "79848a4edcf7ceea3d2ce165d0679e4aceab8c78af7902e8fc483582bbef656d"
+    },
+    {
+      "path": "survival_pack/Match_Fire.glb",
+      "bytes": 7824,
+      "sha256": "162cdb5575d91421f4481d3b872d4e551ea82c285f95c4791346ddc2f0c759ba"
+    },
+    {
+      "path": "survival_pack/Matchbox.glb",
+      "bytes": 26220,
+      "sha256": "73b12749bf739353c64447b3560a3a6b8e5b87386c54122b0668d91b5d5bf42d"
+    },
+    {
+      "path": "survival_pack/Pan.glb",
+      "bytes": 16756,
+      "sha256": "9dd43116c063db40bdf367935b9a47e0ae464f5ebdca7a83b8035bb597f9d94a"
+    },
+    {
+      "path": "survival_pack/Pan_Small.glb",
+      "bytes": 16624,
+      "sha256": "3ce4a974fd991481c334d0691c83792ef1db0694c2fb8f571a728b15137179ce"
+    },
+    {
+      "path": "survival_pack/Phone.glb",
+      "bytes": 15180,
+      "sha256": "7fcaf1ebff050a793f4083e5c4daacd4a7708a4938a97ac2b33b3677e9e0c2e8"
+    },
+    {
+      "path": "survival_pack/Pistol_1.glb",
+      "bytes": 60144,
+      "sha256": "267c2dc0652798aeac335e89c739111ace0ba1090a361c1de16d7bf09ab1b472"
+    },
+    {
+      "path": "survival_pack/Pistol_2.glb",
+      "bytes": 67684,
+      "sha256": "fadb3a6204be138362ac2d1d33eec7237e7fcc0ccac7b2b5c138b7078440bded"
+    },
+    {
+      "path": "survival_pack/Pot.glb",
+      "bytes": 20072,
+      "sha256": "9f061a0d008a27b5d77ad7ae25141052324ed3d7214dfd848c98670187a037a9"
+    },
+    {
+      "path": "survival_pack/Pot_Small.glb",
+      "bytes": 19900,
+      "sha256": "ca861c30c58a59ae9b5b00e3faa6ba65ae22738d9f1cc7754fb60ff13acf7c34"
+    },
+    {
+      "path": "survival_pack/PropaneTank.glb",
+      "bytes": 31956,
+      "sha256": "d38fa01373ffb00c255a877bc59686bbf7ab89ba63752a556c6e440483381bea"
+    },
+    {
+      "path": "survival_pack/Radio.glb",
+      "bytes": 28996,
+      "sha256": "9e5c7934f44ee538446e6f54cbe9c09d4e49a7e78ee2e7f16d4cc7483c43e710"
+    },
+    {
+      "path": "survival_pack/Raft.glb",
+      "bytes": 58392,
+      "sha256": "722c09e839edb2a300208cccb324a11f4d93f8946f7270e2daed54df306cc77d"
+    },
+    {
+      "path": "survival_pack/Raft_Paddle.glb",
+      "bytes": 16792,
+      "sha256": "077215574dd537a1951e4faaeb0ed9742545388530d460d426d10ba3a2238a94"
+    },
+    {
+      "path": "survival_pack/Revolver_1.glb",
+      "bytes": 58204,
+      "sha256": "d1260ba6e241d589f7a48d88b0350d4c3bb7000b0d81b8b3dadc45d790b7b141"
+    },
+    {
+      "path": "survival_pack/Revolver_2.glb",
+      "bytes": 53812,
+      "sha256": "6696867a49243671abde2fd22736b62ada795614e24fedbb333840ffdc8700a4"
+    },
+    {
+      "path": "survival_pack/Revolver_3.glb",
+      "bytes": 73808,
+      "sha256": "3d24e4743b9043e3d2f932b15e9bc558ffb491c04bc63b0384853bf13da02ee9"
+    },
+    {
+      "path": "survival_pack/Shotgun_1.glb",
+      "bytes": 70432,
+      "sha256": "f10b4e29e8d011c3c8b193c9354c1034121ab5606b1118feff7f2b9cd95f19b2"
+    },
+    {
+      "path": "survival_pack/Shotgun_2.glb",
+      "bytes": 55352,
+      "sha256": "128a0075192f82582e2e2acc363108cabcb32335086f16b1fa2f5e1186b2ff43"
+    },
+    {
+      "path": "survival_pack/Shotgun_SawedOff.glb",
+      "bytes": 55864,
+      "sha256": "b5d9d6ef843eea412e6422cbed55ac5325e5bd1f8a688c702d51f5cd88dea190"
+    },
+    {
+      "path": "survival_pack/Shotgun_ShortStock.glb",
+      "bytes": 86348,
+      "sha256": "3392d33d4a4df0821f52a87b83659e057a13b12973a23deffc200bb396a3fcb4"
+    },
+    {
+      "path": "survival_pack/Shovel.glb",
+      "bytes": 32448,
+      "sha256": "768f33c6bcd41e65208c7f0513d2a7010313fa44a932b4f5327a5bc66d22149b"
+    },
+    {
+      "path": "survival_pack/Tent.glb",
+      "bytes": 45036,
+      "sha256": "2f3519156ebbd28ab47a3d8600cecfcbbea63cc25eba044effa154b280d87d48"
+    },
+    {
+      "path": "survival_pack/Torch.glb",
+      "bytes": 37188,
+      "sha256": "62c1f1e63e889716480ac5484e342e82650461aab9a0158b65e2c3516a522d3c"
+    },
+    {
+      "path": "survival_pack/Trashcan.glb",
+      "bytes": 41848,
+      "sha256": "648e7e8ed89e871982ba31dc57104ef6d9f2141b44604447bdb5b02391891f53"
+    },
+    {
+      "path": "survival_pack/WaterBottle_1.glb",
+      "bytes": 11268,
+      "sha256": "bff3d4a192a1f95ab57041483588b5ef085cd664c6ca94c6e8469b9ccb91e691"
+    },
+    {
+      "path": "survival_pack/WaterBottle_2.glb",
+      "bytes": 26828,
+      "sha256": "9ef5d0642b4ba0ea26d9fe9dc08a69d1d75830ade841d389cb639f0b33b6074f"
+    },
+    {
+      "path": "survival_pack/WaterBottle_3.glb",
+      "bytes": 18792,
+      "sha256": "abdb532223cc06545a893eef3edcfb16df5fffc994a6927e74249dd2326b799c"
+    },
+    {
+      "path": "survival_pack/WoodLog.glb",
+      "bytes": 13904,
+      "sha256": "7c3489a6d7f39025dc86278f17ba005a62466061067a385fec88a61f79d03844"
+    },
+    {
+      "path": "survival_pack/WoodenTorch.glb",
+      "bytes": 27932,
+      "sha256": "70e30cc0576c263a2107ab7f2528dea98ed06e45761fb1a0e931efdd745ad281"
+    },
+    {
+      "path": "survival_pack/WoodenTorch_Fire.glb",
+      "bytes": 31420,
+      "sha256": "dac08f4ffc81561ef8ea6c43dc345d760aafe9134a59d629e96c95f49ae7a20d"
+    },
+    {
+      "path": "single_knight_pack/Club.glb",
+      "bytes": 36920,
+      "sha256": "94b53ae6e7f91e25dc924a64099b9a29f39f9bc2883c6eb3bf02f34048d1cee6"
+    },
+    {
+      "path": "single_knight_pack/Helmet1.glb",
+      "bytes": 52316,
+      "sha256": "4ced9cee6ac296d6765484d5e652f899678a36d7c0df9d86cd798076b1b86ff7"
+    },
+    {
+      "path": "single_knight_pack/Helmet2.glb",
+      "bytes": 44536,
+      "sha256": "2ed9db5510254cec06b5f5a2cb958692e4a8cb59fd8fc01d110cafa87539dba4"
+    },
+    {
+      "path": "single_knight_pack/Helmet3.glb",
+      "bytes": 62256,
+      "sha256": "b8e8ad38e47ea4662379c1075bd212ceb94cf7b3ac544cc031f775be388e8fbc"
+    },
+    {
+      "path": "single_knight_pack/Katana.glb",
+      "bytes": 39876,
+      "sha256": "1a3cd357f264c11daec43e5812d96d63900acd7de425a2c260e11b573b0c0f50"
+    },
+    {
+      "path": "single_knight_pack/KnightCharacter.glb",
+      "bytes": 393060,
+      "sha256": "b5da53738f593def15014a1c070d05b517e2145b494147c1d5b10eabcb9ad9c9"
+    },
+    {
+      "path": "single_knight_pack/ShortSword.glb",
+      "bytes": 39988,
+      "sha256": "d05596f5abaffce58658c017704bc5591f7241f975df1ad77126050cfe60a823"
+    },
+    {
+      "path": "single_knight_pack/ShoulderPads.glb",
+      "bytes": 10476,
+      "sha256": "407e3f439cfd8ac71a1603f68daaf61ef4178c740b233dee89b0b2994abcf014"
+    },
+    {
+      "path": "single_knight_pack/Sword.glb",
+      "bytes": 41252,
+      "sha256": "ceb74d75c8f5ae5f306c02e4af7c4b5c492a8b794a9319a46057ca6649f280b3"
+    },
+    {
+      "path": "cyberpunk_pack/AC.glb",
+      "bytes": 38900,
+      "sha256": "2f5f6b5f4c1a048ab10c7c023c3a1202b3ef00907931de9e16fdb7ade6b7aba8"
+    },
+    {
+      "path": "cyberpunk_pack/AC_Side.glb",
+      "bytes": 32568,
+      "sha256": "c5b39a05bf2da33a79f2da1909e3163eca3e84f64184d870237b445398a1c9df"
+    },
+    {
+      "path": "cyberpunk_pack/AC_Stacked.glb",
+      "bytes": 31756,
+      "sha256": "feb3799d187e0e9818647d748d52086af08f9006ddc315c2ee67935445c79ab2"
+    },
+    {
+      "path": "cyberpunk_pack/Antenna_1.glb",
+      "bytes": 6452,
+      "sha256": "87e3ae767a9115d0304b6d6e45b1307c9c17f7d0db0d3dbbdc0e4b889cd9ebff"
+    },
+    {
+      "path": "cyberpunk_pack/Antenna_2.glb",
+      "bytes": 15380,
+      "sha256": "8229cfaaa2475fdd429c87f861bd094249747f92a0d17e9f8eac97ace47c659d"
+    },
+    {
+      "path": "cyberpunk_pack/Cable_Long.glb",
+      "bytes": 15912,
+      "sha256": "b0744ac4e2ddf86ef21e4621452cea44315d23f366928de2bba9455913013513"
+    },
+    {
+      "path": "cyberpunk_pack/Cable_Small.glb",
+      "bytes": 8812,
+      "sha256": "34811b68d70ccdf58243e1bf59b2eb82df71fcae7b1484c82477d4cc971446a4"
+    },
+    {
+      "path": "cyberpunk_pack/Cable_Thick.glb",
+      "bytes": 8808,
+      "sha256": "12a1710e0ab691aa8d3b5b9d47833900ab1f0ee894ace17787c893138e30aab2"
+    },
+    {
+      "path": "cyberpunk_pack/Character.glb",
+      "bytes": 870232,
+      "sha256": "006e28f474c8fc20f010ed19c761856a07fbeb967c87e3f5b14474ef745ae844"
+    },
+    {
+      "path": "cyberpunk_pack/Collectible_Board.glb",
+      "bytes": 19984,
+      "sha256": "993bc5b41986840921dcf0ca61dc334f003cf45ea13fe2a59a6116f33c9b77ca"
+    },
+    {
+      "path": "cyberpunk_pack/Collectible_Gear.glb",
+      "bytes": 16352,
+      "sha256": "829ee90420dc369aa270a84a3cb80ed4a328576c5f8b276f42f4137a3fc01b8b"
+    },
+    {
+      "path": "cyberpunk_pack/Computer.glb",
+      "bytes": 36092,
+      "sha256": "f1bbaf7d599119f401af8fdf96efd3506096cc9d087081825bcaa642a2b8acfa"
+    },
+    {
+      "path": "cyberpunk_pack/Computer_Large.glb",
+      "bytes": 105704,
+      "sha256": "f756f7a40d0767fc6ba64ec499e282b899ce0300213df30c75962f96eaefe5b0"
+    },
+    {
+      "path": "cyberpunk_pack/Door.glb",
+      "bytes": 23696,
+      "sha256": "0b8a27b3eae479ec62e42b2c41a573937e275168b2a91998c4f0c5f6b9ebaaf1"
+    },
+    {
+      "path": "cyberpunk_pack/Enemy_2Legs.glb",
+      "bytes": 563656,
+      "sha256": "d5d1de1481560415c9006dd1989c2dd09ee1b59955c43bcd8d331445a5e69cb7"
+    },
+    {
+      "path": "cyberpunk_pack/Enemy_2Legs_Gun.glb",
+      "bytes": 324096,
+      "sha256": "fda86deed47bef0877f0e890de60c41101ca2f06937834b25110392b8b2afd7c"
+    },
+    {
+      "path": "cyberpunk_pack/Enemy_Flying.glb",
+      "bytes": 298324,
+      "sha256": "7e3a27532b43807b375e3d3ad9cbe1f7e20d8bb723f2dcc2a3c9efb38da73a5b"
+    },
+    {
+      "path": "cyberpunk_pack/Enemy_Flying_Gun.glb",
+      "bytes": 324204,
+      "sha256": "af82b5b458530b31ce9694cf0461649839e1e822a922203faa16f4c32c21e595"
+    },
+    {
+      "path": "cyberpunk_pack/Enemy_Large.glb",
+      "bytes": 430964,
+      "sha256": "1d21ee204a8080897623171baadcd3b4b10fd24c9c959eae2a94c0042a5462d7"
+    },
+    {
+      "path": "cyberpunk_pack/Enemy_Large_Gun.glb",
+      "bytes": 711592,
+      "sha256": "5c5f5b28c002592f590b23503c2cb98bf230293b165e56496d650bd6eeaafd9e"
+    },
+    {
+      "path": "cyberpunk_pack/Fence.glb",
+      "bytes": 13248,
+      "sha256": "3a20d02daec719edec255fe22e2d6a506900f43b9021301ff9d6ca310dc247e3"
+    },
+    {
+      "path": "cyberpunk_pack/Lever.glb",
+      "bytes": 17388,
+      "sha256": "6c52ae98575584beb79e93d4bee91ed47cca6aac70dfc1817304b361d9fa777c"
+    },
+    {
+      "path": "cyberpunk_pack/Light_Square.glb",
+      "bytes": 11776,
+      "sha256": "da9bda0c916a047f462e0c2017d6e71ac1ff101e5ed22c600fa07b849093834b"
+    },
+    {
+      "path": "cyberpunk_pack/Light_Street_1.glb",
+      "bytes": 19332,
+      "sha256": "5f733c872d67d773f55a707aaebc91763b71b3b1ec5e3f1aaa430971279c1840"
+    },
+    {
+      "path": "cyberpunk_pack/Light_Street_2.glb",
+      "bytes": 24672,
+      "sha256": "1b709d37b5c01617c1186ce7622277a3d18e2018c4820dc0e3a3e463d4cc5b25"
+    },
+    {
+      "path": "cyberpunk_pack/Lootbox.glb",
+      "bytes": 48716,
+      "sha256": "89f506be7730cbc1e188aaf8fb2ddbbd4fb5ec3997423a14747c15197d388ad9"
+    },
+    {
+      "path": "cyberpunk_pack/Pickup_Health.glb",
+      "bytes": 37216,
+      "sha256": "65446f5a8a9f84e265eb71323a0bb94965fde51c1dd0d53f882d13aab922360b"
+    },
+    {
+      "path": "cyberpunk_pack/Pickup_Heart.glb",
+      "bytes": 35576,
+      "sha256": "5d5bdcccbfae9d26657e78458b53cf31f996a0d08460a5c2a4c2d32ca1498ce6"
+    },
+    {
+      "path": "cyberpunk_pack/Pickup_Tank.glb",
+      "bytes": 27820,
+      "sha256": "c2265d71ac167eab649f7d39b0352067764ceb568369374f2c282ee5eb78d706"
+    },
+    {
+      "path": "cyberpunk_pack/Pipe_1.glb",
+      "bytes": 7056,
+      "sha256": "ee3099ea8f908f3d5e32e4975f8d2a663612da638afe37fb5238d4fd17b75865"
+    },
+    {
+      "path": "cyberpunk_pack/Pipe_2.glb",
+      "bytes": 6348,
+      "sha256": "9c389f7cd7df5b5e44f58086fc329440c384f940b281eb1409e060ea4e2459b5"
+    },
+    {
+      "path": "cyberpunk_pack/Pipe_Corner.glb",
+      "bytes": 8824,
+      "sha256": "6bb54104df70e5bfcf1ec3aef4700f7522188cc78e5f7d9134cddf395a998c34"
+    },
+    {
+      "path": "cyberpunk_pack/Pipe_Corner_2.glb",
+      "bytes": 8828,
+      "sha256": "38d523f7154a8c8a23627ac37783ed006bd27f104c50b29471348d90468ea20c"
+    },
+    {
+      "path": "cyberpunk_pack/Platform_1x1_Empty.glb",
+      "bytes": 9660,
+      "sha256": "af8b04fa4b9724b69170a7f8cb9f897ce5429c1f03f7a9d3c502b6bfdeafa5ad"
+    },
+    {
+      "path": "cyberpunk_pack/Platform_2x1_Empty.glb",
+      "bytes": 9664,
+      "sha256": "58e91121fb99ef845d3f6e2470d087e6bda0cc724e9a5441c5c2f7694470de9b"
+    },
+    {
+      "path": "cyberpunk_pack/Platform_2x2.glb",
+      "bytes": 485300,
+      "sha256": "a15c27e769b11b34d7b441cb8b057d9f53e68cd63b65366ed4aa17eb92422834"
+    },
+    {
+      "path": "cyberpunk_pack/Platform_2x2_Empty.glb",
+      "bytes": 9660,
+      "sha256": "f20cc0b1539a8fc057564269f9f3a76915f61c824e8cc3c6e7d12703725c7313"
+    },
+    {
+      "path": "cyberpunk_pack/Platform_4x1.glb",
+      "bytes": 177900,
+      "sha256": "45ed34d317157a7b4bb6221b6770038d48e923f4be76e822655ca043d5f5c011"
+    },
+    {
+      "path": "cyberpunk_pack/Platform_4x1_Empty.glb",
+      "bytes": 9656,
+      "sha256": "f60a56df8e123091b3c13f0f4c07e6c40053fd3eb02e677d060d091e867b144b"
+    },
+    {
+      "path": "cyberpunk_pack/Platform_4x2.glb",
+      "bytes": 498920,
+      "sha256": "3948b8456b62324bfd3cc0ea475798cc708c1c339eaf9015eb1908b31ad5fb15"
+    },
+    {
+      "path": "cyberpunk_pack/Platform_4x4.glb",
+      "bytes": 559456,
+      "sha256": "132fb6308ea4c2b5150f0dc51afc5c7fff3298645275ccbc11c6162d6db83ffc"
+    },
+    {
+      "path": "cyberpunk_pack/Platform_4x4_Empty.glb",
+      "bytes": 9648,
+      "sha256": "63f02dd1bc1d0c4fb28832922b9a7db902244624237e621f7100702b6fca02f0"
+    },
+    {
+      "path": "cyberpunk_pack/Rail_Corner.glb",
+      "bytes": 10832,
+      "sha256": "e93a2496ac72c4618dabeeb5a959d89428f57c2198f0e695dee461524ed2e39f"
+    },
+    {
+      "path": "cyberpunk_pack/Rail_Corner_2.glb",
+      "bytes": 10836,
+      "sha256": "213fe66db72a5739dd34d6e7cfa1be41a07e11eccf48e27814733a21dd48dff8"
+    },
+    {
+      "path": "cyberpunk_pack/Rail_Long.glb",
+      "bytes": 8024,
+      "sha256": "b1693e768fbc7b5a905c2ce9887d248218d764de3527e522f75cf385991e534d"
+    },
+    {
+      "path": "cyberpunk_pack/Rail_Short.glb",
+      "bytes": 8028,
+      "sha256": "fbdf0003a866f33e894984e12fc4c110f5c29593b2e72b27b17426cbe1880578"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_1.glb",
+      "bytes": 6660,
+      "sha256": "38c2276d352d1be8ff12914665ede66462245142664393f5c5307c44247ca6fc"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_2.glb",
+      "bytes": 6660,
+      "sha256": "99deb1a75c49383766ede2600734f324ebf4f83d0ee733b0af0a96c78c7506f7"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_3.glb",
+      "bytes": 6596,
+      "sha256": "c44ce0afb7d1a0a9983192d1982623959763fa5baa0bb2601ea14e77319194c9"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_4.glb",
+      "bytes": 6728,
+      "sha256": "0702ccfe94dbf0d1f9904106e2f8519dca88d50dac6eeeea09ef72f23456e21a"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_Corner_1.glb",
+      "bytes": 8404,
+      "sha256": "95d11ebf12c7aff3d7eeddac14a0ac6f8e16ff117454647c21529e09ba94df71"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_Corner_2.glb",
+      "bytes": 8404,
+      "sha256": "23e33561adf6f4bb82aa6c51d81716e8da256e85149a2e38a71f31ae61107fc5"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_Corner_3.glb",
+      "bytes": 8404,
+      "sha256": "19f2834a409e5fcf68a5ef103038b6d5339d845375bc0f6e97b009ef0b35f043"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_Corner_3_Fenced.glb",
+      "bytes": 17864,
+      "sha256": "d9cbf52ab5e27143edec64f742acf5f1691859caa3079e9c74b7839182d445b8"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_Corner_Hazard.glb",
+      "bytes": 8408,
+      "sha256": "fd0b483e9756b61111eb69279612e6707304b943f67712c0a1193145dae425db"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_Corner_Small1.glb",
+      "bytes": 8480,
+      "sha256": "1b19a4e5a7485dd6be807b9ca199d934105e6bdf51910cf3ded143a1acd475e9"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_Corner_Small2.glb",
+      "bytes": 8480,
+      "sha256": "65541ef6321609766cdf2cff27fd8299204dcfbcf8deb5bc5b1f0ec7e102d23f"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_Small_1.glb",
+      "bytes": 6676,
+      "sha256": "ae68b7b79fc010bb2df87557347c13c8abc154bc29a7489b34e256cbe36b28ff"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_Small_2.glb",
+      "bytes": 6676,
+      "sha256": "d13171530de7c8045d28b82b566a2d0e6c57abcfbf5fb9a9500e1983de72cc5c"
+    },
+    {
+      "path": "cyberpunk_pack/Sign_Small_3.glb",
+      "bytes": 6676,
+      "sha256": "6da51f6854f61df187f3d389a5a81d28ea3428634ec8e88cd1bafe9f326e3c3e"
+    },
+    {
+      "path": "cyberpunk_pack/Support.glb",
+      "bytes": 5972,
+      "sha256": "e1664b658b13300e1bfc10e97bb689461caf3a1525ee4e6c13022275acb3f8c1"
+    },
+    {
+      "path": "cyberpunk_pack/Support_Long.glb",
+      "bytes": 31744,
+      "sha256": "20b0298c9cec73a586b85a9f0101d361cb8c9349dc0840a633f44a9f71d0cd3e"
+    },
+    {
+      "path": "cyberpunk_pack/Support_Short.glb",
+      "bytes": 19092,
+      "sha256": "e25536ba14866c046be2a27130ae842dad0df772983458e045a0f11d8644435d"
+    },
+    {
+      "path": "cyberpunk_pack/TV_1.glb",
+      "bytes": 26712,
+      "sha256": "2590f8e1c487e1a683566dc592779ba91963ec9bc9ee40c3ef303497b30d2aae"
+    },
+    {
+      "path": "cyberpunk_pack/TV_2.glb",
+      "bytes": 28140,
+      "sha256": "f5708a8a10fbcb1c283adcaa76958bc6461348b43e52ff11889b81b0f880b33c"
+    },
+    {
+      "path": "cyberpunk_pack/TV_3.glb",
+      "bytes": 38088,
+      "sha256": "2aad80307562183d7e214c7197e5e9422d57bc38a9ed9a0cf458879e07317f36"
+    },
+    {
+      "path": "cyberpunk_pack/Tank.glb",
+      "bytes": 60052,
+      "sha256": "46233c12177dd622e37c35e7450277e2c8c41014405448503fe81a202d202590"
+    },
+    {
+      "path": "cyberpunk_pack/Turret_Cannon.glb",
+      "bytes": 74416,
+      "sha256": "1c731f445be1f70124d666a42fc70c7387de39ed7ad73b3af8604e3e79a8f4bd"
+    },
+    {
+      "path": "cyberpunk_pack/Turret_Gun.glb",
+      "bytes": 68932,
+      "sha256": "1f734f4ea8a07899a32fc8afa91a888902c1a3fe8c4120bfeeefe2eaac8e79db"
+    },
+    {
+      "path": "cyberpunk_pack/Turret_GunDouble.glb",
+      "bytes": 84856,
+      "sha256": "06dbb0e4f89a5a94827f522d518097db73bc00239ffa59902fdc3728ebc9e72a"
+    },
+    {
+      "path": "cyberpunk_pack/Turret_Teleporter.glb",
+      "bytes": 64868,
+      "sha256": "4f88b96c634ec9101a3842cc791d9cd7351e7211ad010d2bb0f7ebc61443fa83"
+    },
+    {
+      "path": "modular_sci_fi/Column_1.glb",
+      "bytes": 5948,
+      "sha256": "894bc434b60298416cc9ec837b2afbc51db5f4893580c85c64f21236b64c35a2"
+    },
+    {
+      "path": "modular_sci_fi/Column_2.glb",
+      "bytes": 11644,
+      "sha256": "cd3ba7c0a44726aeef80c6bb41e6c7fd028bd845068dd3d62d81e608d051f14c"
+    },
+    {
+      "path": "modular_sci_fi/Column_3.glb",
+      "bytes": 42384,
+      "sha256": "8512b847a3efbd59b9e0064d23d439745645c072048c50a0d3be6752440045c6"
+    },
+    {
+      "path": "modular_sci_fi/Column_Slim.glb",
+      "bytes": 16220,
+      "sha256": "499195cace5f77ec87b6f45450575ab7141732b813d96461d31e81e2dd88e332"
+    },
+    {
+      "path": "modular_sci_fi/Details_Arrow.glb",
+      "bytes": 3860,
+      "sha256": "044f5eb1b94667403c514f0be51323b226bcd409dfa87befda0d845cf06092f3"
+    },
+    {
+      "path": "modular_sci_fi/Details_Arrow_2.glb",
+      "bytes": 3848,
+      "sha256": "8cb924aaf36dde87488f74d28f9c985dab917a8fa6a739c5970756814ad65355"
+    },
+    {
+      "path": "modular_sci_fi/Details_Basic_1.glb",
+      "bytes": 7612,
+      "sha256": "b2b0899a47a7fb7d75464ca4c02c2ba2abc296c27103920f7bedd4ac8848cc6c"
+    },
+    {
+      "path": "modular_sci_fi/Details_Basic_2.glb",
+      "bytes": 10172,
+      "sha256": "1658c52d63af4456f7beda85254086b79d6b5117c0b521790fc949ec2a571090"
+    },
+    {
+      "path": "modular_sci_fi/Details_Basic_3.glb",
+      "bytes": 4344,
+      "sha256": "eb4c60edf5651fc91e38bef2fcf5eb5234e3f01193bb3fe44a5385a0a2769123"
+    },
+    {
+      "path": "modular_sci_fi/Details_Basic_4.glb",
+      "bytes": 8588,
+      "sha256": "33c205e41287aebbfbf82f4b8dd5ec53f89740fdb44bc5a57e8c5d2bf6a72999"
+    },
+    {
+      "path": "modular_sci_fi/Details_Cylinder.glb",
+      "bytes": 16336,
+      "sha256": "ace43186f114d63c4721dc849c3540a44c2b12d2a44d0e5c9f58a868a2d4da1a"
+    },
+    {
+      "path": "modular_sci_fi/Details_Cylinder_Long.glb",
+      "bytes": 16348,
+      "sha256": "ba0499e86f2ddb6a62b8fb30cba64000bfa6d73513b4dcabb93631f860c6fff4"
+    },
+    {
+      "path": "modular_sci_fi/Details_Dots.glb",
+      "bytes": 13380,
+      "sha256": "6a528b8bf35c3a796979d952504a6799c8c3028ebee7295bcdf68daecc823134"
+    },
+    {
+      "path": "modular_sci_fi/Details_Hexagon.glb",
+      "bytes": 4344,
+      "sha256": "210fd6c18f6a949a122abcb44d98a5bfa591674e7e8e2fe505b0a8f51862b5d7"
+    },
+    {
+      "path": "modular_sci_fi/Details_Output.glb",
+      "bytes": 14444,
+      "sha256": "95e43f29e365f65f25feaf2eb96ccedf47e7c49daf3a793e5fe3e2d6ebb37881"
+    },
+    {
+      "path": "modular_sci_fi/Details_Output_Small.glb",
+      "bytes": 7568,
+      "sha256": "288e39ee673cd2580f29d80c6113842ad90111955919f1c8c497c1584c6da553"
+    },
+    {
+      "path": "modular_sci_fi/Details_Pipes_Long.glb",
+      "bytes": 26912,
+      "sha256": "a13cc58df1504e4308894270325ecefc682308e4b640e0572222557463c3208d"
+    },
+    {
+      "path": "modular_sci_fi/Details_Pipes_Medium.glb",
+      "bytes": 26920,
+      "sha256": "4e41773aadde6d62a55773fc218c1aac421b81cec4164bf8472a9a96946deb90"
+    },
+    {
+      "path": "modular_sci_fi/Details_Pipes_Small.glb",
+      "bytes": 19856,
+      "sha256": "6d3ba09fd571a2a5f2ee885968c1ce70d64847f77f1718970773cbf79380e1b5"
+    },
+    {
+      "path": "modular_sci_fi/Details_Plate_Details.glb",
+      "bytes": 18408,
+      "sha256": "2b83b9c6e48fc97d4ec468ebe6b8650e04f47e912f07f162903e9b34f9add0af"
+    },
+    {
+      "path": "modular_sci_fi/Details_Plate_Large.glb",
+      "bytes": 15268,
+      "sha256": "35e0b24cd63030303320af277010a5cdb9e0f44043a6ab4e6c399fe497d29deb"
+    },
+    {
+      "path": "modular_sci_fi/Details_Plate_Long.glb",
+      "bytes": 15268,
+      "sha256": "bbdef01204dc8c0ef78556a9df020135f3f39fb2b7db3c50bf813586465eb597"
+    },
+    {
+      "path": "modular_sci_fi/Details_Plate_Small.glb",
+      "bytes": 13008,
+      "sha256": "0eb2b65d50cedb30315f7723538c4ed0b753e298372052b54e31d372456b3ebb"
+    },
+    {
+      "path": "modular_sci_fi/Details_Triangles.glb",
+      "bytes": 3148,
+      "sha256": "7309a1c995ef9958e099a08f0bd18b7b48702c579a28a7fc98de8afe6bcb6c72"
+    },
+    {
+      "path": "modular_sci_fi/Details_Vent_1.glb",
+      "bytes": 11692,
+      "sha256": "722c8d2a908e8c29b6de01cb7cb89a8a3b73b1973418b2c9c62f405ed55a4e21"
+    },
+    {
+      "path": "modular_sci_fi/Details_Vent_2.glb",
+      "bytes": 10472,
+      "sha256": "ebb16658571dc13823fa08be927ea166c83945ff1baf6335cb22b56c1700069a"
+    },
+    {
+      "path": "modular_sci_fi/Details_Vent_3.glb",
+      "bytes": 23084,
+      "sha256": "5a4fa7d7db641e1e25843422e9cafa6bb6ec775997679808ebf296f98011f785"
+    },
+    {
+      "path": "modular_sci_fi/Details_Vent_4.glb",
+      "bytes": 35424,
+      "sha256": "eabc99caa2748f99849d49f8fcf66250f38216690ee1b7605b83b562a8305113"
+    },
+    {
+      "path": "modular_sci_fi/Details_Vent_5.glb",
+      "bytes": 35424,
+      "sha256": "8729eb1cb46bcadcb092e13b48eacb6b98a591ee413608588960e50c60c744b4"
+    },
+    {
+      "path": "modular_sci_fi/Details_X.glb",
+      "bytes": 3680,
+      "sha256": "3b8c5c026448fbf7d13f35f69099c679756f5f897a5f7383ec13959289f2329e"
+    },
+    {
+      "path": "modular_sci_fi/DoorDoubleLong_Wall_SideA.glb",
+      "bytes": 21696,
+      "sha256": "369cdf060bba1117c326b23b05dcea36879dfceccf6fedd2a41d5de1a2ac8eab"
+    },
+    {
+      "path": "modular_sci_fi/DoorDouble_Wall_SideA.glb",
+      "bytes": 21736,
+      "sha256": "03464a6bebd2cd6dd384bf2a99b3046d954d1e0b973d7ca683bc3235fee99f18"
+    },
+    {
+      "path": "modular_sci_fi/DoorDouble_Wall_SideB.glb",
+      "bytes": 15088,
+      "sha256": "f12fcf99ba44c4b68f43ec07b5910f5f96aec37288a0d78792e6d060fe129cd6"
+    },
+    {
+      "path": "modular_sci_fi/DoorSingleLong_Wall_SideA.glb",
+      "bytes": 21924,
+      "sha256": "51dcf3f999995dc91adc8204e51861d97516c5f5c3d72cd1b0fb70e4394420fa"
+    },
+    {
+      "path": "modular_sci_fi/DoorSingle_Wall_SideA.glb",
+      "bytes": 21964,
+      "sha256": "9f332dbdf2d43ba3d762b33a7578f135376dd6cd7cd39f5b4198d0cb79fd2186"
+    },
+    {
+      "path": "modular_sci_fi/DoorSingle_Wall_SideB.glb",
+      "bytes": 15316,
+      "sha256": "68a73c457557869f70a2ff6abf12398ad94b86c3db72eace83aaeca68ca505d0"
+    },
+    {
+      "path": "modular_sci_fi/Door_Double.glb",
+      "bytes": 101844,
+      "sha256": "23ffe657c51f3aaef8ce1cdab73b7e96e1d63734d400346c8e5ce3a2b6c16bc4"
+    },
+    {
+      "path": "modular_sci_fi/Door_Single.glb",
+      "bytes": 67956,
+      "sha256": "e9c69390f9dca55199f7a6e9ec682db304eb6232e1f7f24806c30e45146809b9"
+    },
+    {
+      "path": "modular_sci_fi/FloorTile_Basic.glb",
+      "bytes": 21484,
+      "sha256": "1acd0a0d83fb6bec8a9f0e48884e32cb292e3b2d3db348244a65b95c0ead5e70"
+    },
+    {
+      "path": "modular_sci_fi/FloorTile_Basic2.glb",
+      "bytes": 33716,
+      "sha256": "919383395c28e2f02e2add38354ca2b1911767b5e985d71c45b48587450d56f0"
+    },
+    {
+      "path": "modular_sci_fi/FloorTile_Corner.glb",
+      "bytes": 23648,
+      "sha256": "5273475d205650e8e3390ea2cfc54ec5f6e6eea06c9802f810d275a22aa738ab"
+    },
+    {
+      "path": "modular_sci_fi/FloorTile_Double_Hallway.glb",
+      "bytes": 27888,
+      "sha256": "778683f28902b9fed74110879722a62f3678eeca1bbed10944c26d38652156cc"
+    },
+    {
+      "path": "modular_sci_fi/FloorTile_Empty.glb",
+      "bytes": 5840,
+      "sha256": "a31d2748b8b32b3455f3889284a1bfbc6e9d35c71be4d983ea6a18b4f3b824e1"
+    },
+    {
+      "path": "modular_sci_fi/FloorTile_InnerCorner.glb",
+      "bytes": 16996,
+      "sha256": "f4b9064713afbfa4aa52cd577d81f634741c05deea7ded428945cb04261acc9d"
+    },
+    {
+      "path": "modular_sci_fi/FloorTile_Side.glb",
+      "bytes": 17032,
+      "sha256": "81a917f22ed72449aabda4207a43a41fb84f7d2e6032714a711eb9092bb9e6d4"
+    },
+    {
+      "path": "modular_sci_fi/LongWindow_Wall_SideA.glb",
+      "bytes": 23356,
+      "sha256": "db3716f786dea7d6d4fe7b6c8a170d977d9ca9cd993e82a757f8316515c8ca24"
+    },
+    {
+      "path": "modular_sci_fi/LongWindow_Wall_SideB.glb",
+      "bytes": 22488,
+      "sha256": "de6151c9776f8e0603d0ed91178284cc758bb02a271140bdd06a60984159513c"
+    },
+    {
+      "path": "modular_sci_fi/Pipes.glb",
+      "bytes": 14672,
+      "sha256": "6e93e6263a6c1566fbf53bd90f59fe99acb6b6cd14977ab53ed7f018f377bf74"
+    },
+    {
+      "path": "modular_sci_fi/Props_Base.glb",
+      "bytes": 32660,
+      "sha256": "715698f629700135562b49ba0ec3ab5eafc34832bcfb7fbc8b3760c487ed81fc"
+    },
+    {
+      "path": "modular_sci_fi/Props_Capsule.glb",
+      "bytes": 73084,
+      "sha256": "720704c4be88ea443c540bc18053e554795aab040fd3376ea52cbed83dc6ca54"
+    },
+    {
+      "path": "modular_sci_fi/Props_Chest.glb",
+      "bytes": 266208,
+      "sha256": "e8d6b0b1496196e3c38226ffa1120b0987506a87861015cf29e72d630b33138d"
+    },
+    {
+      "path": "modular_sci_fi/Props_Computer.glb",
+      "bytes": 42080,
+      "sha256": "69d6ecda6377123c5751ecb59c99f851ccb15506d17a585067a21029d5bce6b6"
+    },
+    {
+      "path": "modular_sci_fi/Props_ComputerSmall.glb",
+      "bytes": 42088,
+      "sha256": "3935321927a9c5e24954135ba2c3ef16a9d0613babbe864855b407a0e0490353"
+    },
+    {
+      "path": "modular_sci_fi/Props_ContainerFull.glb",
+      "bytes": 258540,
+      "sha256": "fe13bb9f0b524c354a5dd11a5ddaa4724e98e1a7cccb34b8e0c477d9ba35c301"
+    },
+    {
+      "path": "modular_sci_fi/Props_Crate.glb",
+      "bytes": 146504,
+      "sha256": "d6c75dfe8b21b25bbca214fb3316be93df88b9e606018280f25961527065b7e4"
+    },
+    {
+      "path": "modular_sci_fi/Props_CrateLong.glb",
+      "bytes": 161692,
+      "sha256": "9edb4c9c92c7ad4726da3be286007e130451d700e2b63f9120d6622f0de41ffe"
+    },
+    {
+      "path": "modular_sci_fi/Props_Laser.glb",
+      "bytes": 87992,
+      "sha256": "2ac16fcfab4b264f90b1c4c381a2fe1635a6e7a4db7d0bac9560fb851d7c8a4c"
+    },
+    {
+      "path": "modular_sci_fi/Props_Pod.glb",
+      "bytes": 124636,
+      "sha256": "004a55d8ebdd1f1f3639d82930045a5507f6903f536fa3ea0e179adfed1bbf97"
+    },
+    {
+      "path": "modular_sci_fi/Props_Shelf.glb",
+      "bytes": 22788,
+      "sha256": "5a4dc22cf48e4024ec82b9c53d9a56e17bd6737abfe844b34c2e3e30b8e763b7"
+    },
+    {
+      "path": "modular_sci_fi/Props_Shelf_Tall.glb",
+      "bytes": 31484,
+      "sha256": "cb5b66032efa546ecf67ab5ae0ca1f816d4c7902787c0511ab034ebddfdf573b"
+    },
+    {
+      "path": "modular_sci_fi/Props_Statue.glb",
+      "bytes": 64224,
+      "sha256": "db98f7ecfb179c7af966fcfaab2204e198e39e267a873901f62d3d4b77b97927"
+    },
+    {
+      "path": "modular_sci_fi/Props_Teleporter_1.glb",
+      "bytes": 40044,
+      "sha256": "34b848df64be82001c584f09c838b2d1b6959a94b2463352f8452bd53dd26de6"
+    },
+    {
+      "path": "modular_sci_fi/Props_Teleporter_2.glb",
+      "bytes": 54256,
+      "sha256": "2c5fbc92f7983e20a9cba2c5886ac9ccbe0c67593346e3538c3bf795e0b2adb9"
+    },
+    {
+      "path": "modular_sci_fi/Props_Vessel.glb",
+      "bytes": 21528,
+      "sha256": "341ae9a1b7a87fabcb3114c208a4e0aa42f892c1a6ef8aebaa8abc9c4dae7498"
+    },
+    {
+      "path": "modular_sci_fi/Props_Vessel_Short.glb",
+      "bytes": 17216,
+      "sha256": "e301e37e26aec041ff50bb95771c12b8c07d40e9250155e16d54f2350f0cf91b"
+    },
+    {
+      "path": "modular_sci_fi/Props_Vessel_Tall.glb",
+      "bytes": 20668,
+      "sha256": "3ecf1e1dcd4f5dd15d00f4913a74e5fe457ee4ec474771538ea22b1edc547755"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_Corner_Pipes.glb",
+      "bytes": 31272,
+      "sha256": "ccc1ad7b46480487516a51d0ef862736910bb847469d1219457adfe5fc81bf61"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_Details.glb",
+      "bytes": 49448,
+      "sha256": "0ddacd1fc2844f2aefbd66d8708dd4c9fd659b0f8274a8a95427511e1a898ef6"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_Empty.glb",
+      "bytes": 5836,
+      "sha256": "3131cbee786adf2f28b97c5fdd9f380d87f65707a36b4e625bc1bee08b359caf"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_InnerCorner_Pipes.glb",
+      "bytes": 31228,
+      "sha256": "9a4defd17312d8136e9e1a4ee14a5dcb80b66f7c36f1c3a0df3424effc4fe9c8"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_OrangeVent.glb",
+      "bytes": 16888,
+      "sha256": "e6c4926a16628828b1ad165434f514fac505d0128e4e7be6912679bd62fce657"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_Pipes1.glb",
+      "bytes": 24932,
+      "sha256": "82684b489fb6782afd71cd51ab4a63847db13ab7d47f3d92ec3e1c22c340c149"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_Pipes2.glb",
+      "bytes": 52012,
+      "sha256": "1a5819b5bf5d5ea0a95360e912a790ec88d3ac3888baddbb3af8bc26b5097aa5"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_Plate.glb",
+      "bytes": 24004,
+      "sha256": "de41ef6af0099f44368207dc1dcef7d06d1c8527eff184a8ef08afc57334f37c"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_Plate2.glb",
+      "bytes": 24176,
+      "sha256": "f372545b819e67baeb9d9e56c097d6a1d649a08bdb6674ca24a6c2fca12dbafb"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_Sides_Pipes.glb",
+      "bytes": 21516,
+      "sha256": "fadc86b0c67759111182f39d731452ae1409c6586647a1faad27d9fc1733c78b"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_SmallVents.glb",
+      "bytes": 23496,
+      "sha256": "c23acade0e43e2b81890302a3a5af8237d446482f975ad995fd0e5380edf37b2"
+    },
+    {
+      "path": "modular_sci_fi/RoofTile_Vents.glb",
+      "bytes": 66428,
+      "sha256": "3ecb0f562475c468bed90fd612f2dc71a4a5374e32a8a39911a9050bad64c596"
+    },
+    {
+      "path": "modular_sci_fi/SmallWindows_Wall_SideA.glb",
+      "bytes": 46736,
+      "sha256": "ee52672d7a2a06162297bf10e3195c45e96532d02ee248188e4538d5068e689c"
+    },
+    {
+      "path": "modular_sci_fi/SmallWindows_Wall_SideB.glb",
+      "bytes": 44024,
+      "sha256": "aae2e0722708b3b2f45069ccb5d296549c743820bcba4f19fb1c185da47b4820"
+    },
+    {
+      "path": "modular_sci_fi/Staircase.glb",
+      "bytes": 20532,
+      "sha256": "660101cd3cecea0025d06b9b765edc40ae717cce7eefb38ec6fcc0c5b566b906"
+    },
+    {
+      "path": "modular_sci_fi/ThreeWindows_Wall_SideA.glb",
+      "bytes": 46736,
+      "sha256": "6f6a5629afb1017111e80cee2a6bc90a8e15b1e12984036ef3499c8cba1d97e5"
+    },
+    {
+      "path": "modular_sci_fi/ThreeWindows_Wall_SideB.glb",
+      "bytes": 44024,
+      "sha256": "785ea3757dd33e67037746375e4edb0c5542fc870e43daeee297e040a31c86fc"
+    },
+    {
+      "path": "modular_sci_fi/Wall_1.glb",
+      "bytes": 65248,
+      "sha256": "f6b0f085e5355ee310ab62a89eb7fa4c28705973cba84823d59f04f6f22bc831"
+    },
+    {
+      "path": "modular_sci_fi/Wall_2.glb",
+      "bytes": 102252,
+      "sha256": "1ada1b7edab33b6dca0635fec1c4e877191b0c83ad6f4cefb67a1f514d2759fb"
+    },
+    {
+      "path": "modular_sci_fi/Wall_3.glb",
+      "bytes": 64828,
+      "sha256": "2e0c058947509ec39fe533b61cf5583307eacc8fee372a49a984ce1d4d14fb35"
+    },
+    {
+      "path": "modular_sci_fi/Wall_4.glb",
+      "bytes": 75184,
+      "sha256": "2c5d5529fdc4da7da3ab584223e3b6da4dedf23499899de389fd1f53850160ba"
+    },
+    {
+      "path": "modular_sci_fi/Wall_5.glb",
+      "bytes": 72708,
+      "sha256": "67bba6b169ff5589da6cbd8e7c4639eb87117f2c26bea90f734ebcbbbe01b305"
+    },
+    {
+      "path": "modular_sci_fi/Wall_Empty.glb",
+      "bytes": 21000,
+      "sha256": "b19d72ddcbd38c20e9ac48e5d91f32fb6ef04164a080017d937e9e01c591d954"
+    },
+    {
+      "path": "modular_sci_fi/Window_Wall_SideA.glb",
+      "bytes": 23348,
+      "sha256": "0fa9080e95fa7bc304bdabf4c67dba5522224ca4dbd5597b31c40f3deb0dc067"
+    },
+    {
+      "path": "modular_sci_fi/Window_Wall_SideB.glb",
+      "bytes": 22476,
+      "sha256": "9fb22f1d315be58cece9555822d8b297ff038ea79786b133e62956daa9402797"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/AR_1.glb",
+      "bytes": 98500,
+      "sha256": "0370edb381d2f298efbc9ac7dd4ec11d22d3b0137bb135df1b89a2a284af9125"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/AR_2.glb",
+      "bytes": 98232,
+      "sha256": "f83ac0b0d52f97c22c6615034ebf8dc8c2b9725989e2e998aa7b603c3abad2cd"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/AR_3.glb",
+      "bytes": 104100,
+      "sha256": "a233a442a21c7889f583002f8ea7213cbe3ae926ba30531a6f3b954bad463d1e"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/AR_4.glb",
+      "bytes": 195268,
+      "sha256": "d249dddf433609cccf01d1abe4f8f13d9eee4e1ba33a4bd9617598e6e6a0af60"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/AR_5.glb",
+      "bytes": 66012,
+      "sha256": "24eebc259c822daf760a230dbe1a08fdbc76e40a5f95ee5cc45768bef9276db7"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/AR_6.glb",
+      "bytes": 105456,
+      "sha256": "0bb077776559d354b41834595c9c92ddd93318c1a893718ccf53e93f7e0a35ac"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Barrel_AR_1.glb",
+      "bytes": 41576,
+      "sha256": "d31a8aed1067745a8ba7dfd962fd626a2aa9ca55a8f568baac812bcdef09876a"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Barrel_AR_3.glb",
+      "bytes": 42724,
+      "sha256": "c2b2b838829b0efb8494cd4b008b47dc18a46910c52a65d1d9ba27d89c435ba7"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Barrel_Grenade_1.glb",
+      "bytes": 31776,
+      "sha256": "0c3f2a0865141ebde4571c04beaf144a5592e7fcc4b5e88367b9e334e03af81f"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Barrel_Pistol_1.glb",
+      "bytes": 14260,
+      "sha256": "e002b1d5273e2d56f87aa20edb076342e19f36862ed5b62b0d2c6eba6cd5c8ce"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Barrel_Pistol_2.glb",
+      "bytes": 22456,
+      "sha256": "f66a8c8bf4f70452d403c51096978cfea7d37503c2ddcf7206e6d8a37978af16"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Barrel_Single.glb",
+      "bytes": 10900,
+      "sha256": "8856c0cb810f0c4db632cbc5a46fb9a07a5b1f7cc85dcb22a61058ab2f44eb54"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Barrel_Sniper_1.glb",
+      "bytes": 17660,
+      "sha256": "2b4b5bf422215b02cd3c7d56434c3a02120165233ed733f38d4b65423dd2e2a2"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Barrel_Sniper_2.glb",
+      "bytes": 14156,
+      "sha256": "589250686ddc2aec83d0560bda8dcb96e4091b04857ce75057c27ff27ae2ae0f"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_AR4.glb",
+      "bytes": 36940,
+      "sha256": "a9992fb8da78aaac32d9f5e6db6f6cc0cd33ac5c2ca55be29fbedc8bd6c190bb"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_AR_1.glb",
+      "bytes": 13684,
+      "sha256": "15c8d383ad7c4c4a0c6f3fb636a2d430a5304f82ff2153a735337bae0480094b"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_AR_3.glb",
+      "bytes": 25880,
+      "sha256": "bce9574a3cbcb4f91e1b1edf657039ff315327f200cc347bfbf2e3302ee59801"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_AR_5.glb",
+      "bytes": 21492,
+      "sha256": "34163f0748e9ca81efbfbe228b5925071ad8aaff3a26b39ab1c8c4015b830604"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_AR_6.glb",
+      "bytes": 29292,
+      "sha256": "2c96bc4449b423c8117eff5d8e4fc4d95baf9df54e3ef4eb7e26da90cefe47c4"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Crossbow_1.glb",
+      "bytes": 50960,
+      "sha256": "ae9341912b7009d4381f7512395f434f659382a32e9f8a199487fc205bb9af86"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Crossbow_2.glb",
+      "bytes": 57648,
+      "sha256": "0b22a63a70e60de900a395a11a37d2f2c7cd06f1afbd5775c7b1f81d1be654f4"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Front_Sniper_1.glb",
+      "bytes": 38872,
+      "sha256": "f4575d5153100cd3b2251d14682c009f0dd0dbbe19ecef8723a454895b6c16f6"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Front_Sniper_3.glb",
+      "bytes": 26852,
+      "sha256": "940ff680a9da0a6eba49cd2c445e8196711be97b06864c93bfbd3d80ab20c61c"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Grenade_1.glb",
+      "bytes": 15332,
+      "sha256": "1fd6050b5e299e826024e2045480a0892984f537a94fb08adf6b008cd29031e6"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Grenade_2.glb",
+      "bytes": 22440,
+      "sha256": "381660a30e182477c47cf91fa33cd39c66904299085beaf50f01485333bd878f"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Grenade_3.glb",
+      "bytes": 39356,
+      "sha256": "a5f42031928ca69ffed1b404d3019c8ed91ac29c70a222fa973fa957ebde8f4e"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Pistol_1.glb",
+      "bytes": 9180,
+      "sha256": "f591cce5d89cc034265628566815394eb1a273f154631b0dc71ea79bf3e37971"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Pistol_2.glb",
+      "bytes": 12852,
+      "sha256": "35815b7bc051cd339fd35d21e65efd285b3a4f2ef7e551be99950a738472ecf5"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Pistol_3.glb",
+      "bytes": 22728,
+      "sha256": "1da9fcb2a19d7377d2d01c5e82460a67a61acb555b8d2ace44104d0909db8c45"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_SMG_1.glb",
+      "bytes": 21016,
+      "sha256": "0cb820776372495e8d1a2b5555d524de07a215237960c10e47d8d2bf01163f9f"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_SMG_2.glb",
+      "bytes": 32348,
+      "sha256": "010d1bf3be3af2ddf32f9a0d2eff295b0f7bcd390038b4a022920fe229d8f3f1"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Sniper_1.glb",
+      "bytes": 21828,
+      "sha256": "206ca517abb42027e4fa9f36c4ba98e0b9e049224bb6fd7b56b7c25e2c252091"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Sniper_2.glb",
+      "bytes": 31236,
+      "sha256": "dd55a9230c7972c5b47bbf6141ae1cb201829289eec38bf3e6bfa1322af461c2"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Body_Sniper_3.glb",
+      "bytes": 22480,
+      "sha256": "8280d5baa218d8cf220e0f6c5e5e2eec170a39ab17307857a37f6bc4b32e03b9"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Crossbow_1.glb",
+      "bytes": 109612,
+      "sha256": "6fbdd1834f9603c532a7d02b7e43fbd23277ea24bde1a7b18f83e673b1a7bbe9"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Crossbow_2.glb",
+      "bytes": 72872,
+      "sha256": "b2ae35cd1b06b5ebe0dcb08612f4ef91bc4791cedcf58a8024a3b5c7af11368d"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Cylinder_Pistol_1.glb",
+      "bytes": 24644,
+      "sha256": "9d5459bdf13d6446a9da888258e3baa7d11ac52ed16fac3c28954b37a7334ecb"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grenade.glb",
+      "bytes": 31904,
+      "sha256": "711e73c8fed47646afff166d1c1fcf7722beb19e13b0a78581fe295d5d1338c6"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grenade_1.glb",
+      "bytes": 70832,
+      "sha256": "3d460d09020709590d2e29216285a95b997f13eb285fb227e9a0682dd7d4d80c"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grenade_2.glb",
+      "bytes": 85696,
+      "sha256": "ad1206a8624a24b98874d383220362582a067dfcfa86baede7d609ff75bb581c"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grenade_3.glb",
+      "bytes": 96460,
+      "sha256": "6f4c4d2c4c27353a464d81b58a07d222ac7232aed298a6b8efc71022f92bf0f6"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grip_AR_1.glb",
+      "bytes": 29420,
+      "sha256": "bbfbd215c4e20ce7ab3693aa2aa418c8e4a769407f7c4ea965e907f8ebb4024c"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grip_AR_6.glb",
+      "bytes": 60976,
+      "sha256": "e0e6e6f3b9798b6f4d490795dba053f5d9bcb0871aa64e28881974e7b5ad4e6a"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grip_Grenade_1.glb",
+      "bytes": 14928,
+      "sha256": "9b0ad635758cfe96c555b28cbd4a9f0f99914ea008d1bedb8ce0797bb306089d"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grip_Grenade_2.glb",
+      "bytes": 40568,
+      "sha256": "ccd3c85b1e08c1bccba132bd40e5ce0afc94be9fd00c4863d52520ec6674f7eb"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grip_Grenade_3.glb",
+      "bytes": 40232,
+      "sha256": "a1654ce91beb02dc8ac6e0a46a85b924d34aee69fff4c61c57cec3ab3d581de9"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grip_Pistol_1.glb",
+      "bytes": 30644,
+      "sha256": "5f794d79647f893383d9e280953e4a198b19ab35333e0e442676b1916075420a"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grip_Pistol_2.glb",
+      "bytes": 19608,
+      "sha256": "b88bb46c55d16650c5381fb8ca7aaa7e9c4e6043d361aa5a5a0d11bc27b31aac"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grip_SMG_1.glb",
+      "bytes": 31544,
+      "sha256": "ee80a4d2386a075874cc1d94abd7b4be8026583e3e32e3542dc05ae69cca2186"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grip_Sniper_1.glb",
+      "bytes": 42112,
+      "sha256": "6536eafb4e622f2263f4f4ac356edfc56f527d263a0c5d15dd6972861e5be1e7"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Grip_Sniper_2.glb",
+      "bytes": 26980,
+      "sha256": "5ae26766a432437573af300f22a731970ce2459856b09275dfb8a29137c80f11"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Handguard_Pistol_3.glb",
+      "bytes": 10244,
+      "sha256": "608f529a8f2f82b94878dc611af3fb518cb48213ca9c8856d12864588aeea130"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Magazine_AR.glb",
+      "bytes": 10324,
+      "sha256": "8c80c0cee72ee0053985f161250258e4f8323110d61ec38e87def7749a3d7efd"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Magazine_SMG_1.glb",
+      "bytes": 9184,
+      "sha256": "80d7ec6373fec242e8da42958ab9767678e14b70c0d468f5bd52a62c764b21e1"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Magazine_Sniper_1.glb",
+      "bytes": 8680,
+      "sha256": "6904095b52d17ab83df70367ccf62a2d23a913f9f4593f871fa72c5ae3c5e401"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Pistol_1.glb",
+      "bytes": 71524,
+      "sha256": "1b0bdaba36a69f4c9821a10da5234c032283fca3d8ffec6445c7a6e352e3127a"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Pistol_2.glb",
+      "bytes": 55712,
+      "sha256": "c323f96420f3a3de3793f95af9efd307610a3fc253290e70d731175b94f97eb0"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Pistol_3.glb",
+      "bytes": 88464,
+      "sha256": "5c6e3e7b4ab68452c3e90513a36391d77d21dba3f890d1800e8d9216ef2c357e"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/SMG_1.glb",
+      "bytes": 83956,
+      "sha256": "4a92c6765ce2e7688afd962ec1b741c95ace183a90d448d7e094a342d62114f2"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/SMG_2.glb",
+      "bytes": 91088,
+      "sha256": "066a677cf1a4d053eefcd94830151cdbb18374a575288c5d972c098b79d7b295"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Scope_1.glb",
+      "bytes": 29752,
+      "sha256": "8c7b3d99b4b41f96026cfe37b5ebaf772e931935bbea93b1b7cd818e47210620"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Scope_2.glb",
+      "bytes": 32252,
+      "sha256": "f002c6acfafdbdb2aaa80cd31a876882a180ab66b707ac57fbb424ed750d4bbd"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Sight_1.glb",
+      "bytes": 15732,
+      "sha256": "02e21bda9f25b8e9befe25e4fbd8074971e4a53b8581a2699d140ca3f33dfdf9"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Sight_2.glb",
+      "bytes": 9988,
+      "sha256": "ecba12f53f84c0a17e162a239690dfdf6b95314df2093febd0db3d5ec59d730c"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Sight_3.glb",
+      "bytes": 11652,
+      "sha256": "ceaf29b322c48189ff77570fbf342782fc7673f829dca77bba701d8755cb952f"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Sniper_1.glb",
+      "bytes": 125128,
+      "sha256": "f802c0ba8fbc02e87329883b8486ed50c1f7d12eb2b0e5604ffcf247e77dfcd5"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Sniper_2.glb",
+      "bytes": 84024,
+      "sha256": "2eb922524bdc5c236dc85a7a649ad1e6cf478d9bdfb06398ed80b02f65b7c685"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Sniper_3.glb",
+      "bytes": 143004,
+      "sha256": "963ed4310d791f2035aecd241e6fd64444398e92c5ac4def6be1f4faff622f3e"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Stock_2.glb",
+      "bytes": 39448,
+      "sha256": "467d2cc9bf9cee01b8885c7ba7bb8658d3b2d4a5000de5b977d764ad4448c385"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Stock_AR_1.glb",
+      "bytes": 25568,
+      "sha256": "bf00338afbe2a9fd4dbea2d9334bdfa5875de320e6ecc06c3afa6390e92fc8b7"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Stock_AR_4.glb",
+      "bytes": 18932,
+      "sha256": "6656c9168c54eef3af8116579aec466fe921c6c0469c2979e7b91f812f25b845"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Stock_AR_6.glb",
+      "bytes": 10788,
+      "sha256": "d52bce87bfc211773302d238fba900c33b021e23fbdb33c8e25a2c42646484a5"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Stock_Grenade_1.glb",
+      "bytes": 20844,
+      "sha256": "6e5e7db09df7f47d74fe5adf451b609d32b6b72c8966b3c01aa7a4071fd391b4"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Stock_Grenade_2.glb",
+      "bytes": 14892,
+      "sha256": "e44a21c35233d53c61955a1dbb9caf7a74c68af949413bd606fdb05b74457491"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Stock_Pistol_3.glb",
+      "bytes": 21416,
+      "sha256": "e8d09b9e36562c9fcfccc4cac463732c56320049cdc90ddc23fb7ea4e7bde716"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Stock_SMG_1.glb",
+      "bytes": 21648,
+      "sha256": "b20762c54309ee6962b1b92c9d4dde23bcbf304e97a16af4ea6a93224ce88ad6"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Stock_Sniper_1.glb",
+      "bytes": 13760,
+      "sha256": "12e5a0014e0f696c87b671e22151e9c64e3f2eb08b626eed085af326acdc1cfe"
+    },
+    {
+      "path": "modular_sci_fi_guns_pack/Stock_Sniper_3.glb",
+      "bytes": 20640,
+      "sha256": "e305b553866a7afb916baad2d4d009340883d2e761c5e6137c64b25d2c18def2"
+    },
+    {
+      "path": "ultimate_space_pack/Astronaut_BarbaraTheBee-transformed.glb",
+      "bytes": 401772,
+      "sha256": "a1a782f7641e6eb33f0441f575a879dabc9a104c3be5e1aa517b671578eea10d"
+    },
+    {
+      "path": "ultimate_space_pack/Astronaut_FernandoTheFlamingo-transformed.glb",
+      "bytes": 398512,
+      "sha256": "22fc9f940e6310a3ad20f4c20318a4c27f1340a855e798ec4347fa3ec58c2492"
+    },
+    {
+      "path": "ultimate_space_pack/Astronaut_FinnTheFrog-transformed.glb",
+      "bytes": 402820,
+      "sha256": "2218ecb9d38b43a4cecd5d886f13b830b28844a044bf4bb416df5378d83a4a0b"
+    },
+    {
+      "path": "ultimate_space_pack/Astronaut_RaeTheRedPanda-transformed.glb",
+      "bytes": 399920,
+      "sha256": "16bbee54bc61ae94c32a9ef786c1c4a38482342ede76748bcdf262f940dee02e"
+    },
+    {
+      "path": "ultimate_space_pack/Base_Large-transformed.glb",
+      "bytes": 13744,
+      "sha256": "82f0ae43e91afc7e0c3fc1e35b0e587baf9a7a3bbc49d6b269f04eba65b6dec1"
+    },
+    {
+      "path": "ultimate_space_pack/Building_L-transformed.glb",
+      "bytes": 13216,
+      "sha256": "a3a37dc8d226a2c213f7eb52aa9be90f3ec705a37542719bf796cf87f973eb3e"
+    },
+    {
+      "path": "ultimate_space_pack/Bush_1-transformed.glb",
+      "bytes": 15180,
+      "sha256": "aee8054001dd806c3c9f9c7581cf163038a9b17188cbea923184419108e22dba"
+    },
+    {
+      "path": "ultimate_space_pack/Bush_2-transformed.glb",
+      "bytes": 10816,
+      "sha256": "06d99a5078adc9da505c85caded2f8cc0e81aef7073a0bb19bdd63378ba37605"
+    },
+    {
+      "path": "ultimate_space_pack/Bush_3-transformed.glb",
+      "bytes": 5464,
+      "sha256": "74e6e5052d7cc85a5e89d6776a17d024c114a6dba8480e499f3503df309cce14"
+    },
+    {
+      "path": "ultimate_space_pack/Connector-transformed.glb",
+      "bytes": 4016,
+      "sha256": "05d88ec09075543da0b21b6f67e89a8d060737525c44564f5456d9715f8bf54a"
+    },
+    {
+      "path": "ultimate_space_pack/Enemy_ExtraSmall-transformed.glb",
+      "bytes": 39032,
+      "sha256": "178d4479b08fe0cbdf953e288f5b21c8f1483c9578db5d726ad4985c7334c414"
+    },
+    {
+      "path": "ultimate_space_pack/Enemy_Flying-transformed.glb",
+      "bytes": 40860,
+      "sha256": "d3ebd094f1c571eec7da8d7c67f47c8c24b30abc9a0801ba20cdbaf2e3a371d1"
+    },
+    {
+      "path": "ultimate_space_pack/Enemy_Large-transformed.glb",
+      "bytes": 337444,
+      "sha256": "5133749a632d48758e61a8a5218f572215b0723c0ce1fc2b3909340df30b109a"
+    },
+    {
+      "path": "ultimate_space_pack/Enemy_Small-transformed.glb",
+      "bytes": 41152,
+      "sha256": "f1e40c6d74aaee5bbcdf1ee4628ce70fa54d0b8f8b41d276de7e372fd261a0f0"
+    },
+    {
+      "path": "ultimate_space_pack/GeodesicDome-transformed.glb",
+      "bytes": 9920,
+      "sha256": "825626d8070b81f3a68a6f793f620619ce21f0346cbc766cdf1e9d6aba78d3a6"
+    },
+    {
+      "path": "ultimate_space_pack/Grass_1-transformed.glb",
+      "bytes": 4552,
+      "sha256": "d8ab4160f34b440b2046e65046af256c8bb7a06116fc56eae30204a86c04ea3e"
+    },
+    {
+      "path": "ultimate_space_pack/Grass_2-transformed.glb",
+      "bytes": 3180,
+      "sha256": "641b117a2ca03ec7a9d7c912be9f02bd8aa29c33b49b968067c7d93d3a20ece5"
+    },
+    {
+      "path": "ultimate_space_pack/Grass_3-transformed.glb",
+      "bytes": 4924,
+      "sha256": "af7b7e278e27cddbae3fe6a84b92ccfac2ce02b5a283af7dc2b0e4c3fa278907"
+    },
+    {
+      "path": "ultimate_space_pack/House_Cylinder-transformed.glb",
+      "bytes": 7096,
+      "sha256": "0753c22e98cdd14bc4725d6f3517bdbe83c22067155cb3dd90a54545bed9b244"
+    },
+    {
+      "path": "ultimate_space_pack/House_Long-transformed.glb",
+      "bytes": 10624,
+      "sha256": "eca9d8276b78d1a9d3ff5716010150ef689fd372d93dd120bf61c13b88f480b9"
+    },
+    {
+      "path": "ultimate_space_pack/House_Open-transformed.glb",
+      "bytes": 6908,
+      "sha256": "bb2b9fa68cf493a4a4be0c08f2d008f568089c616e8367bd968640ddce87c02e"
+    },
+    {
+      "path": "ultimate_space_pack/House_OpenBack-transformed.glb",
+      "bytes": 6832,
+      "sha256": "5aa06423af6a3feec06dbb243fb1a1252ef670cf42d236b71ecc52795d3a7d4e"
+    },
+    {
+      "path": "ultimate_space_pack/House_Single-transformed.glb",
+      "bytes": 6500,
+      "sha256": "2d99a854754202301a7d9feabb271b301c60b16748df47e6c387a055fc845e0d"
+    },
+    {
+      "path": "ultimate_space_pack/House_Single_Support-transformed.glb",
+      "bytes": 5496,
+      "sha256": "04aa5970072bf4e8ba0fe5607cee03732ee10aa280fdf6cb00a799fe8b05b598"
+    },
+    {
+      "path": "ultimate_space_pack/Mech_BarbaraTheBee-transformed.glb",
+      "bytes": 183332,
+      "sha256": "8bdaa0faf38c4ac874f923b525b3dcf039de88e3a9ea5a61b0305260d77b8b6e"
+    },
+    {
+      "path": "ultimate_space_pack/Mech_FernandoTheFlamingo-transformed.glb",
+      "bytes": 175568,
+      "sha256": "c7f161f5d762f48c385b8430eea6f7150675116b9dd46fb8b0301a01f016771f"
+    },
+    {
+      "path": "ultimate_space_pack/Mech_FinnTheFrog-transformed.glb",
+      "bytes": 185608,
+      "sha256": "048badda8aa430f019ada6814bfbed4a7b96fb97cd5aee778ee300a0fcd085a5"
+    },
+    {
+      "path": "ultimate_space_pack/Mech_RaeTheRedPanda-transformed.glb",
+      "bytes": 175872,
+      "sha256": "2bd8357c8a87db4aa23f6bdd65d8d26ecbdd43be9feddecda908c44180c00507"
+    },
+    {
+      "path": "ultimate_space_pack/MetalSupport-transformed.glb",
+      "bytes": 4772,
+      "sha256": "a638dde4e4a1654415e3f7a3d9528235208a84d3ffea9d24c0ced981dc38f59c"
+    },
+    {
+      "path": "ultimate_space_pack/Pickup_Bullets-transformed.glb",
+      "bytes": 6168,
+      "sha256": "a871d7106a495bdbd67732db693e8f8f829a7ec1adb878a8ad7c700b1460c9e9"
+    },
+    {
+      "path": "ultimate_space_pack/Pickup_Crate-transformed.glb",
+      "bytes": 9260,
+      "sha256": "cc418716ce7f864f018b529efad35fc79fa393f109ba333b9ce924959da3c1b9"
+    },
+    {
+      "path": "ultimate_space_pack/Pickup_Health-transformed.glb",
+      "bytes": 4960,
+      "sha256": "28f0c6e96420edc22d4ba9c3150bb7ad146c337e620375fa6a6a7bce35fd65e1"
+    },
+    {
+      "path": "ultimate_space_pack/Pickup_Jar-transformed.glb",
+      "bytes": 3656,
+      "sha256": "2378a9955678297653d5830a3885c74ebf7d05d945b8bf8059cce4d21625d539"
+    },
+    {
+      "path": "ultimate_space_pack/Pickup_KeyCard-transformed.glb",
+      "bytes": 3564,
+      "sha256": "69e9349c403b5c00e3474eda189e8074ad4a5bc0ab4b0caa1c1c43a7e016ea15"
+    },
+    {
+      "path": "ultimate_space_pack/Pickup_Sphere-transformed.glb",
+      "bytes": 9076,
+      "sha256": "5e5c92874a01e97ab232c8c319e3ad638bbb2707494412aabfdb99cc98a768e2"
+    },
+    {
+      "path": "ultimate_space_pack/Pickup_Thunder-transformed.glb",
+      "bytes": 3624,
+      "sha256": "07eeb37480bf7383153ac50b8eef77d5f5bfb040a68e4824cc6db16a389f6cdb"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_1-transformed.glb",
+      "bytes": 14296,
+      "sha256": "c37b533a70b84fd7d9d9f19c4184a556a7c5026a8fae45f0735681d2fceadc66"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_10-transformed.glb",
+      "bytes": 11348,
+      "sha256": "25fd91173b91e8566a63780c51195aee96f7976952bcd36c7e5d5319b41afb77"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_11-transformed.glb",
+      "bytes": 12604,
+      "sha256": "6a1028d2f507f57ab37fb731818654c46a528daa0719ce3ad57eb12425eb83ab"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_2-transformed.glb",
+      "bytes": 14816,
+      "sha256": "05b7e7a8fc8cb8579cc354a5d785cc2fee20e674abd941a49a45fde3529a6b30"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_3-transformed.glb",
+      "bytes": 14564,
+      "sha256": "2433fbbfc198aefa4457e3f0826f2120842e33738c3223779be2c4866bb53039"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_4-transformed.glb",
+      "bytes": 14308,
+      "sha256": "95deff491ccda76f31eaf5ee3b1ce50b2d5e6c47fdd6dcf77bf693cdcdaab49d"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_5-transformed.glb",
+      "bytes": 9068,
+      "sha256": "4ef07c369c33b5d163354d7915be0ca62ff986a9ae26519f5ffd97673af0b05f"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_6-transformed.glb",
+      "bytes": 8332,
+      "sha256": "7877ce17b1a87833264e7f61e39459a18550eb39c2ef5e86c5e4b799027dbbbf"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_7-transformed.glb",
+      "bytes": 10392,
+      "sha256": "f8b0fb88e5e995bc8fc8a80ba6baa21a2ccc673d3bcb64a138f293d4f077ddb8"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_8-transformed.glb",
+      "bytes": 7776,
+      "sha256": "e5062b2060dfd0ec7b83770e8a675f3611993ea14cd3c196992632d0874cf24a"
+    },
+    {
+      "path": "ultimate_space_pack/Planet_9-transformed.glb",
+      "bytes": 11160,
+      "sha256": "00df9678ab81da537b8daaa91b5f2379d53ea8d3e406427041bd778e5a581cc1"
+    },
+    {
+      "path": "ultimate_space_pack/Plant_1-transformed.glb",
+      "bytes": 4692,
+      "sha256": "c6b5284fbd508ad6bc17a168b4a4766a4a5406f7476a294df3f1f82c18974af9"
+    },
+    {
+      "path": "ultimate_space_pack/Plant_2-transformed.glb",
+      "bytes": 3304,
+      "sha256": "f5d9d8394736108a9a576ccfa5c7076b71b7e12b58c088c0e31add6341490744"
+    },
+    {
+      "path": "ultimate_space_pack/Plant_3-transformed.glb",
+      "bytes": 10344,
+      "sha256": "71b630f159ce2e411a4726cc7d01bad4e23b71f6de8cb7c5ed08b05638fc14b8"
+    },
+    {
+      "path": "ultimate_space_pack/Ramp-transformed.glb",
+      "bytes": 3252,
+      "sha256": "6a73ea338a4173ddd004784180e1b97e46313d8e267dff59ad092e7e50fa7f0a"
+    },
+    {
+      "path": "ultimate_space_pack/Rock_1-transformed.glb",
+      "bytes": 3848,
+      "sha256": "62ac0fe1a059432d98c4ee7602f12660a6a6219f4ae49d0acaef0ec6ac39bca2"
+    },
+    {
+      "path": "ultimate_space_pack/Rock_2-transformed.glb",
+      "bytes": 3860,
+      "sha256": "7f14d953264a51d1adad581ffa17d5955a42222a08b9397cede5267ff36a08d2"
+    },
+    {
+      "path": "ultimate_space_pack/Rock_3-transformed.glb",
+      "bytes": 3860,
+      "sha256": "d7af983a8afe05d69eec441ebdb24641b1671d27a6e8779371105ae5de4637be"
+    },
+    {
+      "path": "ultimate_space_pack/Rock_4-transformed.glb",
+      "bytes": 5648,
+      "sha256": "239ccd568c46fa55289f2f1072ebad132da84f1069a9f95b7e9ec0d4c864485f"
+    },
+    {
+      "path": "ultimate_space_pack/Rock_Large_1-transformed.glb",
+      "bytes": 3832,
+      "sha256": "5f2b2a02321317cd6b858e835857eba181fda1838d050d734e6cf0478ab88a4c"
+    },
+    {
+      "path": "ultimate_space_pack/Rock_Large_2-transformed.glb",
+      "bytes": 5532,
+      "sha256": "6b7b87ee5a320c858f298002b238f492aebe3fbcf7bc36fd50e4fdda9807f5ae"
+    },
+    {
+      "path": "ultimate_space_pack/Rock_Large_3-transformed.glb",
+      "bytes": 5544,
+      "sha256": "ecf6b5a39889ccf30520eb22f8cd7f2ada4a0a59d9d0973d3cc93438623102f6"
+    },
+    {
+      "path": "ultimate_space_pack/Roof_Antenna-transformed.glb",
+      "bytes": 4464,
+      "sha256": "af1ad453f4e3a823d8fd589167e273537c0db8e45ecca68375a101b22063cd4c"
+    },
+    {
+      "path": "ultimate_space_pack/Roof_Opening-transformed.glb",
+      "bytes": 3784,
+      "sha256": "fbbcff78c7c7944b5d065a97352a675b50e9a88b789e239aa8e84131b54cb250"
+    },
+    {
+      "path": "ultimate_space_pack/Roof_Radar-transformed.glb",
+      "bytes": 6716,
+      "sha256": "101219698689732c1c3cc2b6c6c9586f78bfc629ba96b3e4044bd469b9c80d81"
+    },
+    {
+      "path": "ultimate_space_pack/Roof_VentL-transformed.glb",
+      "bytes": 2800,
+      "sha256": "0dcb7eaff9b48d283d6797528248eab390dfad78bc892e6625487e85b4b1207f"
+    },
+    {
+      "path": "ultimate_space_pack/Roof_VentR-transformed.glb",
+      "bytes": 2800,
+      "sha256": "0cefa6566763f3b8aecba155b042c3a631267abd36feef73eb2ab6acdc3af7a0"
+    },
+    {
+      "path": "ultimate_space_pack/Rover_1-transformed.glb",
+      "bytes": 28696,
+      "sha256": "75c74d16c185894aebc74b0067ac9ca539ac2c62e8632a5b7c22619953c05fc3"
+    },
+    {
+      "path": "ultimate_space_pack/Rover_2-transformed.glb",
+      "bytes": 31152,
+      "sha256": "ae89be4734a893fa9fbd916db28324af69989f05b5ea200cb79152b48d579d8c"
+    },
+    {
+      "path": "ultimate_space_pack/Rover_Round-transformed.glb",
+      "bytes": 28816,
+      "sha256": "3aba28cedc03076d5c81834d26c87f54a62b293c33007518e038d1195514d485"
+    },
+    {
+      "path": "ultimate_space_pack/SolarPanel_Ground-transformed.glb",
+      "bytes": 3688,
+      "sha256": "8b12bf897425168a1f1a7bad142d37e5879dc922fdbc013a169745d736ffaca6"
+    },
+    {
+      "path": "ultimate_space_pack/SolarPanel_Roof-transformed.glb",
+      "bytes": 5932,
+      "sha256": "44e07eea3c536f7e1ad6a5433ce846ebee1958b0b08274ef72b8400872e2b06e"
+    },
+    {
+      "path": "ultimate_space_pack/SolarPanel_Structure-transformed.glb",
+      "bytes": 7284,
+      "sha256": "ff3221509bb974a31d62ce1fd5ed54f50859110480faeb128553dcbb8cf9250e"
+    },
+    {
+      "path": "ultimate_space_pack/Spaceship_BarbaraTheBee-transformed.glb",
+      "bytes": 24588,
+      "sha256": "176d2b52af7092a8984c5bd7176b233daa942f9441141efd648c499f84709fec"
+    },
+    {
+      "path": "ultimate_space_pack/Spaceship_FernandoTheFlamingo-transformed.glb",
+      "bytes": 13336,
+      "sha256": "bcd2ee26232765e8174eb23e43a93074e29b5e04bf2f8433c17d8a3182c05a9c"
+    },
+    {
+      "path": "ultimate_space_pack/Spaceship_FinnTheFrog-transformed.glb",
+      "bytes": 16992,
+      "sha256": "fc65e8215f6201481c8c04691136eaf1a8cee82fd6bc02f5adc2b31a59cea750"
+    },
+    {
+      "path": "ultimate_space_pack/Spaceship_RaeTheRedPanda-transformed.glb",
+      "bytes": 10444,
+      "sha256": "245864b80d79a9efad062ade5e03bfdb9090f4bb5852404dbd90f1b6e6cb3284"
+    },
+    {
+      "path": "ultimate_space_pack/Stairs-transformed.glb",
+      "bytes": 3628,
+      "sha256": "85734912a2bd13e5c0e5c696687088ab18ea85af2275804dd93b992219fe2432"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Blob_1-transformed.glb",
+      "bytes": 23324,
+      "sha256": "31c06b223f5180dfebc57eb1b0bd3b7be463578a4a3d486eed9bb69a508ca18a"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Blob_2-transformed.glb",
+      "bytes": 21940,
+      "sha256": "e6d7068da49e3596fc17846dd8e15d1b68caf08fe7a4c32b887bf270c39af3d3"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Blob_3-transformed.glb",
+      "bytes": 9468,
+      "sha256": "803d08bc014a8d48814e8229c528c49859df81e46d12fd1278a0f8e56a5ef003"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Floating_1-transformed.glb",
+      "bytes": 12636,
+      "sha256": "5eb2d84876e93eb289cfa747866cc1bedb78b3fc1e914d7ea55dbdb489b6542f"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Floating_2-transformed.glb",
+      "bytes": 18944,
+      "sha256": "bfbc54ba9506cf21e6b252d064d53be06b8d64a18d7f8afc97abf0ca50472a4b"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Floating_3-transformed.glb",
+      "bytes": 19068,
+      "sha256": "5966c43a27c67c36dda9c5a73850c781397b4d22c565d659c44c3c1ae09beb18"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Lava_1-transformed.glb",
+      "bytes": 7024,
+      "sha256": "b5f70743c29dccdc9704ed282047d78f08e71b5ace3e02189cd9e7cb2e30f2d9"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Lava_2-transformed.glb",
+      "bytes": 6820,
+      "sha256": "3adf44910969e6cde1958f953d5e97e2178dbd98654b4094983c31b25a370ab2"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Lava_3-transformed.glb",
+      "bytes": 6528,
+      "sha256": "5ef0ffb2a3f2d2454bf54f0775c841eff16c22bdeb813897194899c9a2560531"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Light_1-transformed.glb",
+      "bytes": 10528,
+      "sha256": "5c09945fd5147465f96245d8d59506afe66c7b43da842b9a729ba0ffdec33e90"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Light_2-transformed.glb",
+      "bytes": 6332,
+      "sha256": "ecd6ccc38f4ac6e75eb4e286e4955cf25ae104c0a0d2831dc2a1986dd10067aa"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Spikes_1-transformed.glb",
+      "bytes": 11552,
+      "sha256": "d9d4a5ec018c028f3cad093afd828701cdf12989a1386ed40a962baeabfde642"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Spikes_2-transformed.glb",
+      "bytes": 8688,
+      "sha256": "701419433c3a38816ab7085166c775cd593c697e227d073f5b0d6e40cf553f26"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Spiral_1-transformed.glb",
+      "bytes": 5676,
+      "sha256": "ca15ed8cf88f1916d1f1f0600f5ec66b7eebe2cd717dfa19ac73c7aca326758c"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Spiral_2-transformed.glb",
+      "bytes": 8880,
+      "sha256": "7dbcdacee9117b66c974a2eba3aed299ed525354f0c1b6ce36f7a570bdcb30cd"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Spiral_3-transformed.glb",
+      "bytes": 8208,
+      "sha256": "eca9cc3a6fcd3e250d0a78b10fc9b4e1a8ed0537519c3fe8f0ab0e307be09254"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Swirl_1-transformed.glb",
+      "bytes": 10040,
+      "sha256": "7ebfe7f7a8802b6e07a557befed4ab5d0e0ca5e2cc1cf29749c16a8a5cbadd1b"
+    },
+    {
+      "path": "ultimate_space_pack/Tree_Swirl_2-transformed.glb",
+      "bytes": 6476,
+      "sha256": "27159712aa3d2ba15082d62ec8c8594db8d90ff701bc540fcd030d0468199ff1"
+    }
+  ]
+}
