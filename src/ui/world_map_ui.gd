@@ -14,7 +14,7 @@ var client: GameClient
 var map_area: Control
 var legend_box: VBoxContainer
 var coord_label: Label
-var filters := {"resources": true, "plants": true, "ore": true, "landmarks": true}
+var filters := {"resources": true, "plants": true, "ore": true, "landmarks": true, "death_bags": true}
 var zoom := 1.0
 var pan := Vector2.ZERO
 var dragging := false
@@ -76,6 +76,7 @@ func _ready() -> void:
 	_add_filter(side_col, "plants", "گیاهان و غذا")
 	_add_filter(side_col, "ore", "سنگ معدن")
 	_add_filter(side_col, "landmarks", "مکان‌های مهم")
+	_add_filter(side_col, "death_bags", "کیف‌های وسایل")
 	var hint := Label.new()
 	hint.text = "Drag: حرکت نقشه\nWheel: بزرگ‌نمایی\nنقطه آبی: شما"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -122,7 +123,7 @@ func _center_player() -> void:
 	_refresh_state()
 
 func _on_event(ev: Dictionary) -> void:
-	if str(ev.get("type", "")) in [Ids.EVT_DISCOVERED, Ids.EVT_NODE_DEPLETED, Ids.EVT_NODE_RESPAWNED, Ids.EVT_PLAYER_MOVED]:
+	if str(ev.get("type", "")) in [Ids.EVT_DISCOVERED, Ids.EVT_NODE_DEPLETED, Ids.EVT_NODE_RESPAWNED, Ids.EVT_PLAYER_MOVED, Ids.EVT_PLAYER_DIED, "world_state_changed"]:
 		_refresh_state()
 
 func _map_center() -> Vector2:
@@ -167,6 +168,17 @@ func _draw_map() -> void:
 		var marker_color := Color("#75D69A") if group == "plants" else (Color("#D9A6FF") if group == "ore" else Color("#E9D8A6"))
 		map_area.draw_circle(point, 5.0 * zoom, marker_color)
 		map_area.draw_arc(point, 6.5 * zoom, 0, TAU, 16, Color("#18252B"), 1.5)
+	# Persistent death bags are read from the authoritative world snapshot.
+	if bool(filters.get("death_bags", true)):
+		var bags: Dictionary = client.mirror.flags.get("death_bags", {})
+		for bag_id in bags:
+			var bag: Dictionary = bags[bag_id]
+			if int(bag.get("map_id", 1)) != int(client.mirror.players.get(client.player_id, {}).get("map_id", 1)): continue
+			var bag_point := _world_to_map(bag.get("pos", Vector3.ZERO))
+			if not Rect2(Vector2.ZERO, map_area.size).has_point(bag_point): continue
+			map_area.draw_circle(bag_point, 8.0 * zoom, Color("#D95B54"))
+			map_area.draw_arc(bag_point, 10.0 * zoom, 0, TAU, 20, Color.WHITE, 1.5)
+			map_area.draw_string(ThemeDB.fallback_font, bag_point + Vector2(-4, 4), "B", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
 	# Player marker and facing direction.
 	var player_point := _map_center()
 	map_area.draw_circle(player_point, 8.0, Color("#55C8FF"))
@@ -180,6 +192,7 @@ func _on_map_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed: zoom = minf(zoom * 1.15, 3.5)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed: zoom = maxf(zoom / 1.15, 0.45)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
+			if not event.pressed and not dragging: _try_recover_bag_at(event.position)
 			dragging = event.pressed
 			drag_start = event.position
 			pan_start = pan
@@ -188,12 +201,33 @@ func _on_map_input(event: InputEvent) -> void:
 		pan = pan_start + event.position - drag_start
 		map_area.queue_redraw()
 	elif event is InputEventScreenTouch:
+		if not event.pressed and not dragging: _try_recover_bag_at(event.position)
 		dragging = event.pressed
 		drag_start = event.position
 		pan_start = pan
 	elif event is InputEventScreenDrag and dragging:
 		pan = pan_start + event.position - drag_start
 		map_area.queue_redraw()
+
+
+func _try_recover_bag_at(screen_pos: Vector2) -> void:
+	if client == null or not client.connected: return
+	if not bool(filters.get("death_bags", true)): return
+	var bags: Dictionary = client.mirror.flags.get("death_bags", {})
+	var current_map := int(client.mirror.players.get(client.player_id, {}).get("map_id", 1))
+	var nearest_id := ""
+	var nearest_distance := 18.0
+	for bag_id in bags:
+		var bag: Dictionary = bags[bag_id]
+		if str(bag.get("owner", "")) != client.player_id: continue
+		if int(bag.get("map_id", 1)) != current_map: continue
+		var point := _world_to_map(bag.get("pos", Vector3.ZERO))
+		var distance := point.distance_to(screen_pos)
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest_id = str(bag_id)
+	if not nearest_id.is_empty():
+		client.send_command({"type": Ids.CMD_RECOVER_DEATH_BAG, "bag_id": nearest_id})
 
 func _exit_tree() -> void:
 	if client != null and client.event_received.is_connected(_on_event):
