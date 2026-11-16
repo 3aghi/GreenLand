@@ -55,6 +55,12 @@
 - **Claudeها:** پروفایل و اندازه‌گیری واقعی با `tools/bench/` (دستورها بالای هر فایل). هر تغییر پرفورمنس باید عدد قبل/بعد داشته باشد.
 - نتیجهٔ Cedar (همین جلسه): هنگ‌ها = پخش علف و ساخت مینی‌مپ روی main thread (حذف شد)؛ راه رفتن = فاز بر پایهٔ زمان به‌جای مسافت (اصلاح شد). جزئیات در `docs/team/logs/Cedar.md`.
 
+## CLAIMS — کارهایی که Atlas (Claude) برداشته؛ AI دیگر سراغشان نرود (2026-11-17)
+- IN PROGRESS (Atlas) **A. کاراکترهای مالک (Boy2/Girl2/GoldenDressGirl/WhiteWeddingDressGirl):** pipeline ساخت (`tools/owner_chars`)، وزن‌دهی/اسکلت، تکسچر ساخته‌شده، چهره، `owner_heroes.gd`، انتخاب در لابی. فایل‌ها: `assets/characters/owner/*`, `src/client/owner_heroes.gd`, `tools/owner_chars/*`.
+- IN PROGRESS (Atlas) **B. انیمیشن بازیکن انسان‌نما و locomotion:** `src/client/humanoid_moves.gd` (شمشیر/کمان/ماهی‌گیری/…)، شاخهٔ humanoid در `animation_driver.gd`، `rig_sync.gd`، سرعت راه رفتن بازیکن (`player_controller.gd` WALK/SPRINT). باقی: پرش/فرود/شنا/بالا رفتن/نشستن. Ember فقط انیمیشن موجودات (CreatureView) را بردارد.
+- IN PROGRESS (Atlas) **C. HUD موبایل P0-B و UI لابی/انتخاب کاراکتر:** `src/ui/*` (چیدمان landscape، hitbox، دکمهٔ بی‌اثر، همپوشانی). Quill فقط ورودی لمسی/joystick (`player_controller`, `touch_*`) را بردارد؛ هماهنگی در BOARD.
+- یادداشت مالک: شکل اصلی چهره/لباس در تکسچر اصلی بود که فایلش (`.fbm`) در دسترس نیست؛ اگر مالک تصویر تکسچر (basecolor/albedo) هر چهار مدل را بدهد، `build_character.py <Name> <bin> <out> <texture_dir>` مستقیم از آن استفاده می‌کند.
+
 ## Atlas — UI / آموزش / ادغام
 - DONE (Atlas, 2026-11-15) **کتابخانهٔ گل و گیاه سه‌بعدی** (CC-BY، کردیت در `assets/CREDITS.md`): ۲۸ گیاه تکی در `assets/models/flora/` + کاتالوگ `data/flora.json` با ۳ ردیف: `decor` (دیزاین نقشه)، `gather` (قابل جمع‌آوری)، `rare` (سه گیاه اژدهایی: ember_bloom، frost_bloom، moon_lotus) و بارگذار `FloraKit`. هفت resource node بازی (dragon_grass_patch، frost_lotus_patch، moonbloom_plant، sunpetal_patch، mushroom_patch، glimmer_mushroom_patch، moss_patch) مدل جدید گرفتند؛ گل‌های زمین (MultiMesh) سه‌بعدی شدند؛ لابی با این گیاهان تزیین شد. تست 1261/0.
 - TODO P1 (Nova) گیاهان جمع‌آوری جدید با داده + لوت + ترجمه: `rose`, `daisy`, `buttercup`, `lupine`, `amethyst_bud`, `red_lily`, `blue_lily`, `spotted_mushroom` — مدلشان آماده است (`data/flora.json`، `plant_node` خالی = هنوز resource node ندارند)؛ ایدهٔ نردبان کمیابی: decor < gather < rare، گیاه rare فقط در بیوم‌های خاص/شب/مناطق اژدها (Lumera/Tarnus/Colora در `docs/NEW_LANDS_DESIGN.md`) با respawn طولانی.
