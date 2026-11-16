@@ -66,7 +66,7 @@ def main() -> int:
             "file": relative.as_posix(),
             "bytes": size,
             "sha256": digest,
-            "source": f"{source}/{relative.as_posix()}",
+            "source": f"https://github.com/Hidencod/tge-assets/blob/{os.environ.get('KENNEY_SOURCE_COMMIT', 'not-recorded')}/{relative.as_posix()}",
         })
 
     # The original catalog points to optional WebP preview files. Remove those
@@ -90,7 +90,7 @@ def main() -> int:
         "files": manifest_files,
     }
     (destination / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8"
     )
 
     pack_rows = []
