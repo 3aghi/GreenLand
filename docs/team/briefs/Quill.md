@@ -24,3 +24,7 @@ CI سبز با لینک run، APK artifact، لاگ `docs/team/logs/Quill.md`.
 ---
 ## دستور مالک (2026-11-14 شب)
 شما فقط **کد بنویسید و طراحی/بهبود گرافیکی** بخش‌های حوزهٔ خودتان را انجام دهید. مالک بازی را روی گوشی اجرا کرد: هنگ و انیمیشن راه رفتن بد بود (Cedar علت‌ها را در `docs/team/logs/Cedar.md` رفع کرد). قبل از کار `BOARD.md` بخش «دستور مالک» را بخوانید؛ هیچ ادعای FPS یا تست سبز نکنید، فقط VERIFY بگذارید.
+
+
+## P0 OWNER OVERRIDE — PROVE ONE-WORLD / RPG / ANDROID QUALITY (2026-11-16)
+Read docs/team/OWNER_ONE_WORLD_COMPLETE_GAME.md §§1.2–1.4. Add deterministic tests proving any two realm configs load the same canonical island topology, region IDs, landmark IDs and authored sites while player/realm persistence remains separate. Test on-foot route distance/time from actual walk speed; profile chunk streaming, memory and Android frame pacing for the 8–9 hour world-scale target. Add world validation for ground placement, overlaps, habitat separation, build plots, portal transitions and blocked routes. Test node/tool damage curves, tier recipe reachability and rune XP/unlock/combination. Verify offline mode with networking disabled, save/reload, and APK pipeline. Never call CI/headless proof of real-device playability.
