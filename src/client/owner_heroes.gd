@@ -64,7 +64,7 @@ static func gait_profile(id: String) -> Dictionary:
 		"walk_arm_scale": 1.0, "run_arm_scale": 1.0, "elbow_scale": 1.0,
 		"pelvis_yaw_scale": 1.0, "pelvis_roll_scale": 1.0,
 		"torso_yaw_scale": 1.0, "torso_roll_scale": 1.0,
-		"lean_scale": 1.0, "lateral_sway_scale": 1.0,
+		"lean_scale": 1.0, "lateral_sway_scale": 1.0, "chest_share": 0.35, "arm_open_scale": 1.0,
 		"skirt_sway": 1.0, "skirt_spring": 30.0, "skirt_damping": 9.0,
 		"hair_spring": 34.0, "hair_damping": 9.5,
 	}
@@ -74,7 +74,7 @@ static func gait_profile(id: String) -> Dictionary:
 			"walk_arm_scale": 0.72, "run_arm_scale": 1.08, "elbow_scale": 0.92,
 			"pelvis_yaw_scale": 0.58, "pelvis_roll_scale": 0.48,
 			"torso_yaw_scale": 0.56, "torso_roll_scale": 0.58,
-			"lean_scale": 1.18, "lateral_sway_scale": 0.55,
+			"lean_scale": 1.18, "lateral_sway_scale": 0.55, "chest_share": 0.18, "arm_open_scale": 0.55,
 			"skirt_sway": 0.62, "skirt_spring": 34.0, "skirt_damping": 10.5,
 			"hair_spring": 38.0, "hair_damping": 10.0,
 		}, true)
@@ -84,7 +84,7 @@ static func gait_profile(id: String) -> Dictionary:
 			"walk_arm_scale": 0.82, "run_arm_scale": 0.92, "elbow_scale": 0.88,
 			"pelvis_yaw_scale": 1.12, "pelvis_roll_scale": 1.12,
 			"torso_yaw_scale": 0.88, "torso_roll_scale": 0.92,
-			"lean_scale": 0.92, "lateral_sway_scale": 1.08,
+			"lean_scale": 0.92, "lateral_sway_scale": 1.08, "chest_share": 0.36, "arm_open_scale": 0.88,
 		}, true)
 	elif id == "golden_girl":
 		profile.merge({
@@ -92,7 +92,7 @@ static func gait_profile(id: String) -> Dictionary:
 			"walk_arm_scale": 0.76, "run_arm_scale": 0.88, "elbow_scale": 0.86,
 			"pelvis_yaw_scale": 1.04, "pelvis_roll_scale": 1.08,
 			"torso_yaw_scale": 0.84, "torso_roll_scale": 0.88,
-			"lean_scale": 0.88, "lateral_sway_scale": 0.92,
+			"lean_scale": 0.88, "lateral_sway_scale": 0.92, "chest_share": 0.32, "arm_open_scale": 0.84,
 			"skirt_sway": 0.76, "skirt_spring": 22.0, "skirt_damping": 8.0,
 			"hair_spring": 28.0, "hair_damping": 8.5,
 		}, true)
@@ -102,7 +102,7 @@ static func gait_profile(id: String) -> Dictionary:
 			"walk_arm_scale": 0.74, "run_arm_scale": 0.86, "elbow_scale": 0.84,
 			"pelvis_yaw_scale": 1.02, "pelvis_roll_scale": 1.06,
 			"torso_yaw_scale": 0.82, "torso_roll_scale": 0.86,
-			"lean_scale": 0.86, "lateral_sway_scale": 0.90,
+			"lean_scale": 0.86, "lateral_sway_scale": 0.90, "chest_share": 0.30, "arm_open_scale": 0.82,
 			"skirt_sway": 0.70, "skirt_spring": 19.0, "skirt_damping": 7.8,
 			"hair_spring": 26.0, "hair_damping": 8.2,
 		}, true)
