@@ -57,15 +57,16 @@ var _hips_under_body := false     # procedural rig: hips pivot is a child of bod
 var _rest_root_pos := Vector3.ZERO
 var _root_target := Vector3.ZERO  # per-frame root offset requested by the active pose (bob, crouch, sway)
 var _root_off := Vector3.ZERO     # smoothed version actually applied
+var _thigh := THIGH_LEN           # per-rig leg segment lengths (parts["_thigh_len"] / parts["_shin_len"] override the defaults)
+var _shin := SHIN_LEN
 var _gait_w := 0.0                # 0 -> 1 while the gait settles in after a state change (root height follows it exactly)
 
 func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
 	_rest.clear()
 	for k in parts:
-		var n := parts[k] as Node3D
-		if n != null:
-			_rest[k] = n.rotation
+		if parts[k] is Node3D:                    # parts may also carry plain numbers (_thigh_len / _shin_len)
+			_rest[k] = (parts[k] as Node3D).rotation
 	_humanoid = parts.get("shin_l") != null and parts.get("shin_r") != null
 	_has_hips = parts.get("hips") != null
 	var hips_n := parts.get("hips") as Node3D
@@ -74,6 +75,8 @@ func bind(p_parts: Dictionary) -> void:
 	var root_n := parts.get("root") as Node3D
 	_rest_root_pos = root_n.position if root_n != null else Vector3.ZERO
 	_root_off = Vector3.ZERO
+	_thigh = float(parts.get("_thigh_len", THIGH_LEN))
+	_shin = float(parts.get("_shin_len", SHIN_LEN))
 
 func set_state(p_state: String, p_speed: float) -> void:
 	speed = p_speed
@@ -252,40 +255,42 @@ static func _bump(phase: float, center: float, half_width: float) -> float:
 
 ## Gait parameters for a ground speed (m/s). Everything is continuous in speed, so walk -> jog -> sprint has no seams.
 ## duty = fraction of the cycle a foot is planted (long for a walk, short for a sprint, which adds a flight phase).
-static func gait_for_speed(mps: float) -> Dictionary:
+static func gait_for_speed(mps: float, leg_len: float = THIGH_LEN + SHIN_LEN) -> Dictionary:
 	var g := smoothstep(1.2, 6.7, mps)
-	var stride := stride_for_speed(mps)
-	var duty := clampf(GAIT_EXCURSION / stride, 0.3, 0.64)
+	var k := leg_len / (THIGH_LEN + SHIN_LEN)                # shorter legs: shorter strides, higher cadence, lower foot lift
+	var stride := stride_for_speed(mps) * k
+	var duty := clampf(GAIT_EXCURSION * k / stride, 0.3, 0.64)
 	return {
 		"g": g,
 		"stride": stride,                                    # metres per full left+right cycle
 		"duty": duty,
 		"excursion": stride * duty,                          # how far a planted foot travels back relative to the hip
-		"clearance": lerpf(0.07, 0.17, g),                   # swing-foot lift
+		"clearance": lerpf(0.07, 0.17, g) * k,               # swing-foot lift
 		"lean": lerpf(0.03, 0.21, g),                        # forward trunk lean
 		"elbow": lerpf(0.22, 1.25, g),                       # mean elbow flexion
 		"arm": lerpf(0.35, 0.8, g),                          # arm swing amplitude, rad
 	}
 
 ## Vertical distance from the hip to the ankle for a hip angle and knee flexion (two-segment leg).
-static func leg_reach(hip: float, knee: float) -> float:
-	return THIGH_LEN * cos(hip) + SHIN_LEN * cos(hip - knee)
+static func leg_reach(hip: float, knee: float, thigh: float = THIGH_LEN, shin: float = SHIN_LEN) -> float:
+	return thigh * cos(hip) + shin * cos(hip - knee)
 
 ## Hip drop needed to keep a planted ankle at horizontal offset x from the hip (the leg is an inverted pendulum).
-static func stance_drop(x: float) -> float:
-	var l := THIGH_LEN + SHIN_LEN
+static func stance_drop(x: float, thigh: float = THIGH_LEN, shin: float = SHIN_LEN) -> float:
+	var l := thigh + shin
 	return l - sqrt(maxf(l * l - x * x, 0.04))
 
 ## Two-bone leg IK in the sagittal plane. (x, down) is the ankle relative to the hip (x forward, down positive).
 ## Returns [hip angle, knee flexion]. The target is pulled in to the leg's reach, keeping the vertical distance.
-static func solve_leg(x: float, down: float) -> Array:
-	var l := THIGH_LEN + SHIN_LEN
+static func solve_leg(x: float, down: float, thigh: float = THIGH_LEN, shin: float = SHIN_LEN) -> Array:
+	var l := thigh + shin
 	var d := clampf(down, 0.12, l - 0.002)
-	var xr := clampf(x, -sqrt(maxf(l * l - d * d, 0.0)) + 0.002, sqrt(maxf(l * l - d * d, 0.0)) - 0.002)
+	var reach := sqrt(maxf(l * l - d * d, 0.0))
+	var xr := clampf(x, -reach + 0.002, reach - 0.002)
 	var r := sqrt(xr * xr + d * d)
-	var cos_knee := clampf((THIGH_LEN * THIGH_LEN + SHIN_LEN * SHIN_LEN - r * r) / (2.0 * THIGH_LEN * SHIN_LEN), -1.0, 1.0)
+	var cos_knee := clampf((thigh * thigh + shin * shin - r * r) / (2.0 * thigh * shin), -1.0, 1.0)
 	var knee := PI - acos(cos_knee)                                  # 0 = straight
-	var cos_h := clampf((THIGH_LEN * THIGH_LEN + r * r - SHIN_LEN * SHIN_LEN) / (2.0 * THIGH_LEN * r), -1.0, 1.0)
+	var cos_h := clampf((thigh * thigh + r * r - shin * shin) / (2.0 * thigh * r), -1.0, 1.0)
 	var hip := atan2(xr, d) + acos(cos_h)                            # the knee points forward of the hip->ankle line
 	return [hip, knee]
 
@@ -296,11 +301,11 @@ func _set_leg(side: int, hip: float, knee: float, foot_extra: float = 0.0) -> fl
 	_add("leg" + sfx, Vector3(hip, 0, 0))
 	_add("shin" + sfx, Vector3(-knee, 0, 0))
 	_add("foot" + sfx, Vector3(clampf(-(hip - knee) + foot_extra, -0.95, 0.7), 0, 0))
-	return leg_reach(hip, knee)
+	return leg_reach(hip, knee, _thigh, _shin)
 
 ## Put the supporting foot on the ground: the root drops by however much the longest leg has shortened.
 func _ground_root(reach_a: float, reach_b: float) -> void:
-	_root_target.y += maxf(maxf(reach_a, reach_b) - (THIGH_LEN + SHIN_LEN), -0.24)
+	_root_target.y += maxf(maxf(reach_a, reach_b) - (_thigh + _shin), -0.24)
 
 ## Absolute pelvis / torso orientation -> part rotations for either rig layout (see _hips_under_body).
 ## torso_pitch: negative leans forward; chest_share of it goes to the chest pivot when the rig has one.
@@ -322,7 +327,7 @@ func _pose_core(pelvis_yaw: float, pelvis_roll: float, torso_yaw: float, torso_r
 ## from the leg geometry (bob), so the feet never sink into or float above the ground.
 func _pose_gait(dt: float) -> void:
 	var mps := _travel_speed if _travel_active else maxf(speed, 0.6)
-	var gp := gait_for_speed(mps)
+	var gp := gait_for_speed(mps, _thigh + _shin)
 	var g: float = gp["g"]
 	var stride: float = gp["stride"]
 	var duty: float = gp["duty"]
@@ -346,7 +351,7 @@ func _pose_gait(dt: float) -> void:
 		if psi < duty:
 			var u := psi / duty
 			xs[side] = 0.5 * excursion * (1.0 - 2.0 * u)
-			drop = maxf(drop, stance_drop(float(xs[side])) + spring * sin(PI * u))
+			drop = maxf(drop, stance_drop(float(xs[side]), _thigh, _shin) + spring * sin(PI * u))
 			any_stance = true
 			prog[side] = u
 		else:
@@ -364,7 +369,7 @@ func _pose_gait(dt: float) -> void:
 	# Hip height. Planted: exactly as low as the planted foot's reach demands (inverted pendulum). Flight phase of a run
 	# (both feet in the air): a parabola from the take-off height up to an apex and back down to the landing height.
 	if not any_stance:
-		var edge := stance_drop(0.5 * excursion)
+		var edge := stance_drop(0.5 * excursion, _thigh, _shin)
 		var p := minf(float(psis[0]), float(psis[1]))
 		var wf := clampf((p - duty) / maxf(0.5 - duty, 0.001), 0.0, 1.0)
 		drop = edge - 4.0 * (edge + 0.035 * g) * wf * (1.0 - wf)
@@ -373,10 +378,10 @@ func _pose_gait(dt: float) -> void:
 	_root_off.y = lerpf(_root_off.y, target_y, lerpf(0.15, 1.0, _gait_w))
 	_root_target.y = _root_off.y
 	_root_target.x += 0.03 * cos(_phase) * (1.0 - 0.5 * g)   # the body sways over the supporting foot
-	var stand := THIGH_LEN + SHIN_LEN
+	var stand := _thigh + _shin
 	for side in 2:
 		var down: float = stand + _root_off.y - float(lift[side])
-		var sol := solve_leg(float(xs[side]), down)
+		var sol := solve_leg(float(xs[side]), down, _thigh, _shin)
 		var hip: float = sol[0]
 		var knee: float = sol[1]
 		var shin_world := hip - knee
