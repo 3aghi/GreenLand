@@ -71,7 +71,7 @@ jobs:
           cp "${files[@]}" "$generated/"
           # The branch may have received docs/runtime commits while Blender was baking.
           # Rebase the generated binaries onto the latest branch without losing them.
-          git fetch origin "$GITHUB_REF_NAME"
+          git fetch origin "+refs/heads/$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME"
           git reset --hard "origin/$GITHUB_REF_NAME"
           cp "$generated"/* assets/characters/owner/
           git add assets/characters/owner/*.glb
