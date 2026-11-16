@@ -165,3 +165,9 @@
 - 2026-11-14 Quill: camera boom now samples the terrain-height callable at bounded intervals (max 32) and retracts quickly / extends smoothly before intersecting a ridge. This is terrain-aware obstruction handling, not wall/ceiling collision; current streamed world has no physics collision shapes. Tests added for flat ground and ridge retraction; CI verification pending.
 
 - 2026-11-14 Quill: item preview mesh cache completed; run `43629060396` passed static checks, import and `477 passed / 0 failed`; Android debug APK export, verification and artifact upload succeeded. No local Godot or physical-device FPS measurement was performed.
+
+
+## Quill — world-scale measurement handoff (2026-11-16)
+- DONE (Quill, branch `quill/world-scale-audit-20261116`): added `tools/bench/world_scale_audit.gd`, a deterministic grid/flood-fill audit that measures connected walkable land components and estimates the largest component's 4-neighbour route diameter at the current player walk speed (4.6 m/s). It prints the 8–9 hour target distance and ratio. It is a diagnostic only; it does not change terrain or claim the target is met.
+- Source facts motivating the audit: `TerrainSampler.ISLAND_RADIUS = 280m` and `island_at()` returns only `starter_island`; `PlayerController.WALK_SPEED = 4.6m/s`. The owner target therefore needs a measured multi-island redesign; the current authored terrain is still a single starter island.
+- VERIFY (Cedar/Claude with Godot 4.7.2): run `godot --headless --path . -s res://tools/bench/world_scale_audit.gd`; confirm parser/runtime, report component count/route distance/time, then rerun after canonical three-island terrain work. The grid is 8m and four-directional, so the result is an approximation, not a final navmesh path measurement.
