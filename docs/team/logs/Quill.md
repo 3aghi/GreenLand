@@ -151,3 +151,18 @@ TESTS: Added profile regression coverage for monotonic view radius, shadows, sha
 LIMITATIONS: This is a presentation-cost control, not a measured FPS claim. No real-device benchmark was available. Chunk quality changes rebuild the visible terrain presentation; validate transition hitching and the resulting foliage density on an Android landscape device.
 
 NEXT: Claude with Godot should inspect run `43695804513` for static checks, resource import, all tests and APK artifact; fix any parser/test issue on top of this code. Then test low↔medium↔high while raining/storming and moving through chunks on Android, and collect a before/after GPU/frame-time profile.
+## 2026-11-16 — Quill — owner-requested CC0 model library expansion
+
+READ FIRST: Pulled latest main at b03a98b29fc277c3b8491c8265a6da6e672ddfaa; read team README, ROSTER, BOARD, root NEXT_AI_PROMPT.md, Quill brief, all seven member logs, assets/models/README.md, assets/CREDITS.md, docs/THIRD_PARTY.md, and source_assets/model_library/INDEX.md. Existing main has 115 runtime GLBs and 725 model/archive files in the source library (~276.6 MiB). No open PR changes the model/library or credits paths. Existing source assets include several older packs with unverified provenance; this batch deliberately uses only a pinned CC0 source.
+
+SOURCE AUDIT: Selected 18 Quaternius packs from trebeljahr/quaternius-showcase at commit 0128ca510d653bb04d6d1e4885bd8890b5050b4f. Its LICENSES.md identifies the model files as Quaternius assets and records CC0-1.0 plus the original pack page for each selected pack. No showcase code or shaders are copied.
+
+IMPLEMENTATION IN PROGRESS: Added a reproducible importer that verifies the exact upstream commit, parses the upstream licence table, refuses any pack not marked CC0-1.0, checks exact expected GLB counts and GLB headers, and writes a SHA-256 manifest. A GitHub Actions workflow sparse-checks out only the selected packs, imports them into source_assets/model_library/quaternius_cc0_expansion/, then commits/pushes the downloaded binary assets to this branch. Target selection: 1,075 GLBs, approximately 56.4 MiB, across farming crops, dinosaurs, enemies, house interiors, medieval village/weapons/dungeons, nature, RPG items, ships, street modules, survival props, knight, cyberpunk, modular sci-fi, sci-fi guns and space assets.
+
+FILES: .github/workflows/import_cc0_model_library.yml, tools/import_cc0_model_library.py, source_assets/model_library/INDEX.md, docs/THIRD_PARTY.md, assets/CREDITS.md, docs/team/BOARD.md, this log. Downloaded GLBs will live only under ignored source_assets/; none is activated as a runtime override.
+
+TESTS: No local Godot runtime is available in this GPT session. The importer performs source/licence/count/header/hash validation in CI. After the workflow finishes, verify the actual imported count/bytes, confirm source_assets/ remains excluded from Godot imports/APK, and run python3 tools/check_all.py. Godot scene import/test and visual review are not claimed for archive-only assets.
+
+LIMITATIONS: A large archived model library is not the same as in-game installation. Each candidate must later be individually checked for mobile triangle/texture cost, orientation, scale and animation before moving it into assets/models/ or connecting it to game data.
+
+NEXT: Inspect the import workflow run and resulting commit, then create/update the PR for owner review. Keep the branch unmerged until the owner approves.

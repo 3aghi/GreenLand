@@ -20,3 +20,5 @@ Supplied by the project owner (downloaded from Sketchfab). Licence: Creative Com
 ## Music (assets/audio/music)
 All 11 tracks are original compositions by Atlas (Claude) for this project, synthesized by `tools/music` (no samples,
 no third-party material). Style inspired by 16-bit console FM/PSG sound; no melodies copied from any game.
+
+- source_assets/model_library/quaternius_cc0_expansion/ — 1,075 GLB models from 18 Quaternius packs (crops, dinosaurs, enemies, interiors, medieval village/weapons/dungeons, nature, RPG items, ships, survival, knight, cyberpunk, modular sci-fi and space). Creator: Quaternius. Licence: CC0-1.0. Upstream source and pack-by-pack URLs/licence evidence: https://github.com/trebeljahr/quaternius-showcase at commit 0128ca510d653bb04d6d1e4885bd8890b5050b4f, plus source_assets/model_library/quaternius_cc0_expansion/UPSTREAM_LICENSES.md. Archive-only; these files are not installed in the runtime game.

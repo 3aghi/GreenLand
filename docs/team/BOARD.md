@@ -62,7 +62,7 @@
 
 ## Lyra — گرافیک / asset
 - DONE (Atlas, 2026-11-15) موسیقی: ۱۰ آهنگ منطقه + آهنگ پرواز (`tools/music`، `assets/audio/music`) — Lyra: SFX (قدم، ضربه، جمع‌آوری، UI) هنوز نیست؛ همان سینتی‌سایزر (`tools/music/genesis.py`: render_fm/render_psg/render_noise) را می‌تواند برای افکت صوتی چیپ‌تیون به کار ببرد و در `assets/audio/catalog.json` بخش `sfx` ثبت کند.
-- TODO P0 بررسی و افزودن یک بستهٔ کوچک CC0 واقعاً سازگار با پروژه (ابتدا یک درخت و یک موجود یا سازه) در مسیرهای ModelOverride؛ هر فایل باید در بازی لود شود و در `assets/CREDITS.md` ثبت شود
+- IN PROGRESS (Quill, owner request 2026-11-16; assisting Lyra asset scope): expand the archived model library with a pinned, licence-audited Quaternius CC0 selection — target 1,075 GLBs across nature, crops, dinosaurs/enemies, interiors, medieval village/weapons/dungeons, RPG items, ships, survival props and sci-fi/space. Keep all files under source_assets/model_library/quaternius_cc0_expansion/ (not runtime-imported or APK-shipped); no bulk install into assets/models/. Verify the download workflow, exact file count/size and provenance before marking complete.
 - TODO P1 بهبود کاراکتر مرد/زن و لباس‌ها با بودجهٔ پلی‌گان مناسب موبایل
 - TODO P1 افکت‌های محیطی سبک (آب، آتش، ذره)، صدا و موسیقی CC0
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
@@ -120,3 +120,5 @@
 - 2026-11-14 Quill: camera boom now samples the terrain-height callable at bounded intervals (max 32) and retracts quickly / extends smoothly before intersecting a ridge. This is terrain-aware obstruction handling, not wall/ceiling collision; current streamed world has no physics collision shapes. Tests added for flat ground and ridge retraction; CI verification pending.
 
 - 2026-11-14 Quill: item preview mesh cache completed; run `43629060396` passed static checks, import and `477 passed / 0 failed`; Android debug APK export, verification and artifact upload succeeded. No local Godot or physical-device FPS measurement was performed.
+
+- VERIFY (Quill, 2026-11-16): branch quill/cc0-model-library-expansion; importer/workflow pins upstream trebeljahr/quaternius-showcase at 0128ca510d653bb04d6d1e4885bd8890b5050b4f, validates CC0-1.0 per selected pack, and downloads 1,075 GLBs (~56 MiB) into source_assets/model_library/quaternius_cc0_expansion/. After CI: verify actual count/bytes/SHA-256 manifest and check source_assets/ remains ignored by Godot; no runtime model activation is claimed.

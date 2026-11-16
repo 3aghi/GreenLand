@@ -1,0 +1,82 @@
+name: Import CC0 model library
+
+on:
+  push:
+    branches:
+      - quill/cc0-model-library-expansion
+    paths:
+      - ".github/workflows/import_cc0_model_library.yml"
+      - "tools/import_cc0_model_library.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cc0-model-library-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout pinned Quaternius CC0 source packs
+        uses: actions/checkout@v4
+        with:
+          repository: trebeljahr/quaternius-showcase
+          ref: 0128ca510d653bb04d6d1e4885bd8890b5050b4f
+          path: upstream
+          sparse-checkout: |
+            public/glb/crops_pack
+            public/glb/dinosaurs_pack
+            public/glb/easy_enemies_pack
+            public/glb/house_interior_pack
+            public/glb/medieval_village_pack
+            public/glb/medieval_weapons_pack
+            public/glb/modular_dungeon_1
+            public/glb/modular_dungeon_pack
+            public/glb/nature_pack
+            public/glb/rpg_items_pack
+            public/glb/ships_pack
+            public/glb/street_pack
+            public/glb/survival_pack
+            public/glb/single_knight_pack
+            public/glb/cyberpunk_pack
+            public/glb/modular_sci_fi
+            public/glb/modular_sci_fi_guns_pack
+            public/glb/ultimate_space_pack
+          sparse-checkout-cone-mode: true
+
+      - name: Checkout GreenLand branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          path: project
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Import and validate the model library
+        run: |
+          python3 project/tools/import_cc0_model_library.py \
+            --source upstream \
+            --destination project/source_assets/model_library/quaternius_cc0_expansion
+
+      - name: Commit and push downloaded model files
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          cd project
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source_assets/model_library/quaternius_cc0_expansion
+          if git diff --cached --quiet; then
+            echo "The pinned model library is already present."
+            exit 0
+          fi
+          git commit -m "assets: add 1075 CC0 Quaternius models to source library"
+          git push origin "HEAD:${BRANCH}"

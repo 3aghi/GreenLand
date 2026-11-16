@@ -803,3 +803,10 @@ If you have the texture files, put them in `source_assets/model_library/owner_ch
 | wine_glass | 6 | 140 | Wine Glass.glb |
 | wooden_pad | 8 | 168 | Wooden Pad.glb |
 | wooden_spoon | 6 | 152 | Wooden Spoon.glb |
+
+
+## quaternius_cc0_expansion
+
+A curated archive of 1,075 additional GLB models from 18 Quaternius packs. All included packs are listed as CC0-1.0 in UPSTREAM_LICENSES.md; pack-level official source URLs, counts and categories are in the subfolder README.md. Source revision is pinned in MANIFEST.json (trebeljahr/quaternius-showcase, commit 0128ca510d653bb04d6d1e4885bd8890b5050b4f). The manifest also records each model's size and SHA-256.
+
+This folder is an archive only. It remains under source_assets/ (excluded from Godot imports and Android builds). Select and validate individual models before installing them into assets/models/; do not bulk-copy the whole collection into runtime.
