@@ -173,6 +173,7 @@ func _draw_map() -> void:
 		var bags: Dictionary = client.mirror.flags.get("death_bags", {})
 		for bag_id in bags:
 			var bag: Dictionary = bags[bag_id]
+			if str(bag.get("owner", "")) != client.player_id: continue
 			if int(bag.get("map_id", 1)) != int(client.mirror.players.get(client.player_id, {}).get("map_id", 1)): continue
 			var bag_point := _world_to_map(bag.get("pos", Vector3.ZERO))
 			if not Rect2(Vector2.ZERO, map_area.size).has_point(bag_point): continue
@@ -192,7 +193,7 @@ func _on_map_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed: zoom = minf(zoom * 1.15, 3.5)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed: zoom = maxf(zoom / 1.15, 0.45)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
-			if not event.pressed and not dragging: _try_recover_bag_at(event.position)
+			if not event.pressed and dragging and event.position.distance_to(drag_start) < 10.0: _try_recover_bag_at(event.position)
 			dragging = event.pressed
 			drag_start = event.position
 			pan_start = pan
@@ -201,7 +202,7 @@ func _on_map_input(event: InputEvent) -> void:
 		pan = pan_start + event.position - drag_start
 		map_area.queue_redraw()
 	elif event is InputEventScreenTouch:
-		if not event.pressed and not dragging: _try_recover_bag_at(event.position)
+		if not event.pressed and dragging and event.position.distance_to(drag_start) < 14.0: _try_recover_bag_at(event.position)
 		dragging = event.pressed
 		drag_start = event.position
 		pan_start = pan
