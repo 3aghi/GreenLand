@@ -52,3 +52,7 @@ All seven agents must coordinate through BOARD and their own logs, respect file 
 
 ## معیار کیفیت محصول
 هر ویژگی باید در بازی قابل استفاده باشد، به ذخیره‌سازی/شبکه/اقتصاد موجود متصل شود، UI قابل فهم داشته باشد و تست یا روش بازبینی مشخص داشته باشد. هدف فقط زیاد شدن تعداد فایل و خطوط کد نیست؛ هدف یک بازی منسجم، قابل‌بازی، پایدار و بهینه برای موبایل است.
+
+
+## P0 OWNER CLARIFICATION — REALM TRAVEL + ONE GLOBAL HOME (2026-11-16)
+Players must be able to travel between any of the ten parallel realms as the same character, carry portable progression/inventory, gather realm-specific persistent loot in one realm, and build/keep their home in another. Every account has at most ONE home across all realms. The home remains in its realm while the owner travels; only a dedicated Home Relocation Stone moves the complete home (structures, storage, production, permissions and identity) to another valid plot/realm. No duplicate homes, no duplicated/lost contents, no second claim consuming materials. Implement authoritative idempotent travel/relocation with rollback/recovery online; preserve offline-first local travel/save. Read `docs/architecture/REALM_TRAVEL_AND_HOME_OWNERSHIP.md` before coding.
