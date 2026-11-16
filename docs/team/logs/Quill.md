@@ -165,3 +165,21 @@ CI: GitHub Actions run `43872056350` completed successfully. It validated the up
 LIMITATIONS: This is a source library only; none of the 1,883 models is wired into gameplay or placed in Lyra-owned `assets/models/`. No Godot runtime/model-render tests were run in this GPT session. Before use, Lyra should inspect style, scale, forward direction, animation, triangles and mobile material cost, then integrate selected models and add game-id mappings. No APK or device verification is claimed.
 
 NEXT: Lyra selects a small consistent set of creatures, plants and structures from the library for runtime adoption; each selected model must pass Godot import and rendered orientation/scale review.
+
+## 2026-11-16 — Quill — Kenney CC0 3D model library expansion
+
+READ FIRST: Followed the team protocol on the current `main` snapshot (`b03a98b`): team README, ROSTER, BOARD, NEXT_AI_PROMPT, Quill brief, all seven member logs, model-library README, credits and third-party provenance. The owner had already registered this cross-area library task in BOARD; Quill identity/ROSTER claim is unchanged.
+
+DONE: Imported **1,883 self-contained GLB models across 19 Kenney packs** into `source_assets/model_library/kenney_cc0/` (67,513,420 bytes / 64.39 MiB). Categories include nature, pets, characters, buildings, dungeons, vehicles, food, furniture, weapons and props. Added the source catalog, copied CC0 1.0 license, README, and per-file SHA-256/source URL manifest. Updated `source_assets/model_library/INDEX.md`, `assets/CREDITS.md` and `docs/THIRD_PARTY.md`. The full library stays under `source_assets/`; no model was added to runtime `assets/models/` or activated in gameplay.
+
+SOURCE: Kenney, via the pinned GLB conversion repository `Hidencod/tge-assets@3ddcc695adbba9fb918cf31b7c139b3f95b76910`. The imported repository LICENSE explicitly identifies the models and converted GLBs as CC0 1.0 Universal; official Kenney pack pages also show CC0. Quaternius was not used in this batch because its current QAL forbids standalone asset redistribution.
+
+FILES/TOOLS: `source_assets/model_library/kenney_cc0/**`, `tools/assets/import_kenney_library.py`, `.github/workflows/import-kenney-cc0.yml`, `source_assets/model_library/INDEX.md`, `assets/CREDITS.md`, `docs/THIRD_PARTY.md`.
+
+COMMITS: importer/workflow/docs and generated assets are on `quill/kenney-cc0-model-library`; generated model commit `53feb830`. Successful import workflow runs: `43871831890`, `43871840922`, and manifest-correction run `43872056350`. The duplicate 160-model importer was removed to avoid duplicate files and competing push workflows.
+
+TESTS/VERIFICATION: The import workflow checked the CC0 license text, exact count (1,883 source files and catalog entries), path parity, GLB copies, pack counts and SHA-256 manifest. Repository tree confirms 1,883 GLBs / 19 pack folders / 67,513,420 bytes. No local Godot runtime is available in this GPT session; no gameplay rendering, visual review, Android device test or mobile FPS claim is made. `source_assets/.gdignore` intentionally keeps this archive out of Godot imports.
+
+LIMITS: This is a source library, not a playable feature. The models have not been selected, retargeted, scaled, or integrated into game IDs. Existing 840-model tree count was before this branch; runtime model count is unchanged.
+
+NEXT: PR review/CI should verify `tools/check_all.py`, Android workflow and that `source_assets/` remains excluded from import. Lyra retains ownership of choosing and promoting selected models into runtime paths, including visual/scale/orientation checks.
