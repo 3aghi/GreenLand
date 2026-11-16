@@ -104,3 +104,10 @@ TOOLS: tools/shot/anim_strip.tscn (frame strip of any state on a hero; `pose:` m
 TESTS: 2044 passed / 0 failed (scene runner), new test_humanoid_moves.gd, test_owner_heroes.gd. NOT verified on a real phone: FPS with 110K-tri heroes (glb 6-11 MB each) — WAITING FOR DEVICE VERIFY; if slow, rebuild with `--tris 60000` (normal map keeps the detail).
 LIMITS: no gun item exists in data (crossbows use "shoot"); face has no painted features (provisional skin colour); jump / swim / climb / sit poses not done; skirt physics is simple.
 NEXT: real face/clothing detail textures; jump + landing + swim poses; per-hero idle emotes.
+
+## 2026-11-17 (2) — Atlas — claims + HUD action cluster (P0-B first step)
+CLAIMS recorded in BOARD (owner heroes, humanoid animation/locomotion, mobile HUD/lobby UI).
+DONE: `ActionButtonsUI` re-laid out: the old layout had jump/mount/interact/skill/pets buttons overlapping (found by the new `test_action_buttons_layout.gd`: no overlap, on screen, >= 8 px gap at 1280x720, 1600x720, 1280x960). Rendered 1280x720: docs/team/screens unchanged, check via tools/shot/shot.tscn.
+TESTS: 2168 passed / 0 failed. NOT on a real phone (WAITING FOR DEVICE VERIFY: thumb reach, hitbox size).
+FACES (heroes): the originals' eyes/lips lived in the lost texture; current faces are plain skin. Owner can supply the texture images to get the exact original look (build_character.py takes a texture dir).
+NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select polish, jump/swim/climb poses.
