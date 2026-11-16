@@ -64,7 +64,8 @@ var _gait_profile: Dictionary = {} # optional per-character gait tuning; absent 
 
 func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
-	_gait_profile = (parts.get("_gait_profile", {}) as Dictionary).duplicate(true)
+	var profile: Variant = parts.get("_gait_profile", {})
+	_gait_profile = profile.duplicate(true) if profile is Dictionary else {}
 	_rest.clear()
 	for k in parts:
 		if parts[k] is Node3D:                    # parts may also carry plain numbers (_thigh_len / _shin_len)
