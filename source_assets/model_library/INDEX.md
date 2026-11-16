@@ -811,10 +811,6 @@ If you have the texture files, put them in `source_assets/model_library/owner_ch
 | wooden_pad | 8 | 168 | Wooden Pad.glb |
 | wooden_spoon | 6 | 152 | Wooden Spoon.glb |
 
-## kenney_cc0_2026 — 160 curated GLB models (CC0 1.0)
-
-A curated starter library copied from Kenney's CC0 packs through the pinned GLB mirror at [Hidencod/tge-assets](https://github.com/Hidencod/tge-assets/tree/3ddcc695adbba9fb918cf31b7c139b3f95b76910). This folder is **library-only** and is not imported by Godot. The models are self-contained GLB files with embedded textures. Source licence and exact per-file SHA-256 manifest are stored beside the assets.
-
 | Pack | Models | Suggested use |
 |---|---:|---|
 | Cube Pets | 24 | pets, wildlife and unusual small creatures |
