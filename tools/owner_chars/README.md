@@ -9,8 +9,7 @@ The temporary `/tmp` intermediates can always be recreated from these FBX files.
 bash tools/owner_chars/rebuild_all.sh
 ```
 
-The script imports the project, extracts **all triangle surfaces** from each FBX with `export_mesh.gd`,
-extracts any embedded FBX Video textures with `fbx_textures.py`, and builds a rigged GLB at
+The script imports each original FBX with Blender into a temporary geometry-only GLB (so it does not depend on Godot's optional FBX2glTF loader), then uses `export_mesh.gd` to extract **all triangle surfaces** with node transforms. It extracts any embedded FBX Video textures with `fbx_textures.py` and builds a rigged GLB at
 `OWNER_HERO_TRIS=100000` triangles by default. Override with `OWNER_HERO_TRIS=90000` if a target device needs it.
 
 The build emits:
