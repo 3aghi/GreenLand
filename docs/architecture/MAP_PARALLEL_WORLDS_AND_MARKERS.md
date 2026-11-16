@@ -83,8 +83,8 @@ Owner clarification: 2026-11-16. This supersedes any interpretation that paralle
 
 - `src/sim/systems/map_system.gd` currently creates ten separately seeded maps, seeds ten portal structures and changes `player.map_id`. This conflicts with the one-canonical-geography requirement.
 - `src/ui/map_travel_ui.gd` is currently a ten-map portal destination list; it is not the parallel-world list described above.
-- `src/ui/world_map_ui.gd` currently draws terrain/resource markers but has no parallel-world button, death-bag, home or respawn-marker layers.
-- `src/sim/systems/survival_system.gd` currently applies configured coin loss and respawns at an owned bed/sleeping bag/home sign/hearth; it does not create a persistent death bag or let the player select among multiple anchors.
+- `src/ui/world_map_ui.gd` now draws the owner's death-bag marker from authoritative snapshot flags and supports tap-to-recover on the active legacy map. It still lacks the Parallel Worlds button and home/respawn marker layers.
+- `src/sim/systems/survival_system.gd` now applies configured inventory drop into a persistent death bag while retaining the configured coin loss; it still respawns automatically using the existing single-anchor priority and does not let the player select among multiple anchors.
 - `src/sim/systems/building_system.gd` binds a single `respawn_id`; it has no 24-hour wilderness expiry or home-area exemption.
 - These are gaps to implement, not merely missing UI polish.
 
@@ -97,3 +97,13 @@ Owner clarification: 2026-11-16. This supersedes any interpretation that paralle
 - Official Utopia site exposes gameplay guide and official YouTube channel; current feature research must include recent gameplay/update videos, not rely on the old Play Store description: https://utopia.herogame.com/index_en.html
 
 Do not copy Utopia names, assets, UI art or proprietary content. Implement original GreenLand systems with equivalent depth.
+
+
+## 10. First implementation slice — death bag (branch phase/death-bag-recovery-20261116)
+
+- Implemented in code: death moves the configured fraction of non-coin inventory into `world.flags.death_bags`, preserving configurable protected item IDs. Existing 10% coin loss remains separate; coins are not also placed in the bag.
+- Implemented in code: bag records owner, exact death position, legacy map_id, inventory and world tick/day/hour. It is part of WorldState flags, so normal world snapshots serialize it.
+- Implemented in code: `recover_death_bag` validates bag existence, owner, map and interaction distance; it transfers contents and removes the bag/marker in one simulation command. Duplicate pickup is rejected.
+- Implemented in UI: WorldMapUI renders the owner's bag marker and a tap requests recovery; short tap is distinguished from pan/drag.
+- Added `tests/cases/test_death_bag.gd` for creation, coin-loss compatibility, exact position, snapshot round-trip, owner access and duplicate recovery. Tests are **not run** in the GPT environment; Claude/CI must verify.
+- Explicitly not done: realm-scoped bag persistence, configurable bag expiry, multiple respawn anchors, 24-hour wilderness object/anchor expiry, home exemption/decay notices, and Parallel Worlds list/button. Current marker is scoped to the legacy `map_id`, not yet to a parallel realm.
