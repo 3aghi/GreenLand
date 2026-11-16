@@ -12,8 +12,8 @@ var client: GameClient
 var camera_rig: CameraRig
 var joystick: TouchJoystick
 var local_view: PlayerView
-const WALK_SPEED := 4.6
-const SPRINT_SPEED := 6.7          # must stay below Rules.MAX_MOVE_SPEED (server speed limit)
+const WALK_SPEED := 2.4           # natural walking pace (was 4.6: far too fast, owner feedback 2026-11-16)
+const SPRINT_SPEED := 5.8          # must stay below Rules.MAX_MOVE_SPEED (server speed limit)
 const JUMP_TIME := 0.75
 const JUMP_HEIGHT := 1.1
 var speed := WALK_SPEED

@@ -57,6 +57,7 @@ var _hips_under_body := false     # procedural rig: hips pivot is a child of bod
 var _rest_root_pos := Vector3.ZERO
 var _root_target := Vector3.ZERO  # per-frame root offset requested by the active pose (bob, crouch, sway)
 var _root_off := Vector3.ZERO     # smoothed version actually applied
+var _style: Dictionary = {}      # per-rig gait style (parts["_gait_style"])
 var _thigh := THIGH_LEN           # per-rig leg segment lengths (parts["_thigh_len"] / parts["_shin_len"] override the defaults)
 var _shin := SHIN_LEN
 var _gait_w := 0.0                # 0 -> 1 while the gait settles in after a state change (root height follows it exactly)
@@ -75,6 +76,7 @@ func bind(p_parts: Dictionary) -> void:
 	var root_n := parts.get("root") as Node3D
 	_rest_root_pos = root_n.position if root_n != null else Vector3.ZERO
 	_root_off = Vector3.ZERO
+	_style = parts.get("_gait_style", {}) as Dictionary
 	_thigh = float(parts.get("_thigh_len", THIGH_LEN))
 	_shin = float(parts.get("_shin_len", SHIN_LEN))
 
@@ -255,10 +257,10 @@ static func _bump(phase: float, center: float, half_width: float) -> float:
 
 ## Gait parameters for a ground speed (m/s). Everything is continuous in speed, so walk -> jog -> sprint has no seams.
 ## duty = fraction of the cycle a foot is planted (long for a walk, short for a sprint, which adds a flight phase).
-static func gait_for_speed(mps: float, leg_len: float = THIGH_LEN + SHIN_LEN) -> Dictionary:
+static func gait_for_speed(mps: float, leg_len: float = THIGH_LEN + SHIN_LEN, stride_mul: float = 1.0) -> Dictionary:
 	var g := smoothstep(1.2, 6.7, mps)
 	var k := leg_len / (THIGH_LEN + SHIN_LEN)                # shorter legs: shorter strides, higher cadence, lower foot lift
-	var stride := stride_for_speed(mps) * k
+	var stride := stride_for_speed(mps) * k * stride_mul
 	var duty := clampf(GAIT_EXCURSION * k / stride, 0.3, 0.64)
 	return {
 		"g": g,
@@ -327,7 +329,7 @@ func _pose_core(pelvis_yaw: float, pelvis_roll: float, torso_yaw: float, torso_r
 ## from the leg geometry (bob), so the feet never sink into or float above the ground.
 func _pose_gait(dt: float) -> void:
 	var mps := _travel_speed if _travel_active else maxf(speed, 0.6)
-	var gp := gait_for_speed(mps, _thigh + _shin)
+	var gp := gait_for_speed(mps, _thigh + _shin, _sv("stride", 1.0))
 	var g: float = gp["g"]
 	var stride: float = gp["stride"]
 	var duty: float = gp["duty"]
@@ -377,7 +379,7 @@ func _pose_gait(dt: float) -> void:
 	_gait_w = minf(_gait_w + dt / 0.12, 1.0)
 	_root_off.y = lerpf(_root_off.y, target_y, lerpf(0.15, 1.0, _gait_w))
 	_root_target.y = _root_off.y
-	_root_target.x += 0.03 * cos(_phase) * (1.0 - 0.5 * g)   # the body sways over the supporting foot
+	_root_target.x += 0.03 * cos(_phase) * (1.0 - 0.5 * g) * _sv("sway", 1.0)   # the body sways over the supporting foot
 	var stand := _thigh + _shin
 	for side in 2:
 		var down: float = stand + _root_off.y - float(lift[side])
@@ -399,18 +401,18 @@ func _pose_gait(dt: float) -> void:
 		_add("foot" + sfx, Vector3(clampf(net - shin_world, -0.95, 0.7), 0, 0))
 	# Pelvis turns toward the leading leg, the shoulders counter-rotate; the pelvis drops on the swing side.
 	var yaw := sin(_phase)
-	var pelvis_yaw := -lerpf(0.10, 0.16, g) * yaw
-	var pelvis_roll := 0.05 * cos(_phase)
-	var torso_yaw := lerpf(0.09, 0.2, g) * yaw
-	var torso_roll := -0.02 * cos(_phase)
-	var lean: float = gp["lean"]
+	var pelvis_yaw := -lerpf(0.10, 0.16, g) * yaw * _sv("pelvis_yaw", 1.0)
+	var pelvis_roll := 0.05 * cos(_phase) * _sv("pelvis_roll", 1.0)
+	var torso_yaw := lerpf(0.09, 0.2, g) * yaw * _sv("torso_yaw", 1.0)
+	var torso_roll := -0.02 * cos(_phase) * _sv("torso_roll", 1.0)
+	var lean: float = float(gp["lean"]) + _sv("lean", 0.0)
 	var nod := absf(sin(_phase)) * 0.02
 	_pose_core(pelvis_yaw, pelvis_roll, torso_yaw, torso_roll, -lean - nod)
 	# Head stays level and looks where the body goes.
 	_add("head", Vector3(lean * 0.85 - nod * 0.6, -torso_yaw * 0.8, -torso_roll * 0.8))
 	# Arms swing against their own-side leg; the elbow folds more as the hand comes forward.
-	var arm_amp: float = gp["arm"]
-	var elbow: float = gp["elbow"]
+	var arm_amp: float = float(gp["arm"]) * _sv("arm", 1.0)
+	var elbow: float = float(gp["elbow"]) + _sv("elbow", 0.0)
 	for side in 2:
 		var ph2 := _phase + PI * float(side)
 		var swing := -arm_amp * (sin(ph2) + 0.1 * sin(2.0 * ph2)) + 0.05
@@ -423,6 +425,10 @@ func _pose_gait(dt: float) -> void:
 	_add("hair", Vector3(-trail - 0.06 * absf(sin(_phase)), cos(_phase) * 0.05, sin(_phase) * 0.04))
 	_add("cape", Vector3(-0.12 - 0.5 * g - 0.06 * absf(sin(_phase)), 0, sin(_phase) * 0.05))
 	_add("tail", Vector3(0, sin(_phase) * 0.35, cos(_phase) * 0.1))
+
+## Per-character gait style (parts["_gait_style"], e.g. male / female presets in OwnerHeroes); 1.0 / 0.0 = neutral.
+func _sv(key: String, neutral: float) -> float:
+	return float(_style.get(key, neutral))
 
 func _pose_idle_humanoid() -> void:
 	var breath := sin(_clock * 2.2) * 0.028

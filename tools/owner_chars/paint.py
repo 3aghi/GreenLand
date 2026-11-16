@@ -30,7 +30,7 @@ def paint(P, N, Wv, J, L, pal, A_w, w):
     n = len(P)
     cloth = srgb_to_lin(hexc(pal["cloth"])); skin = srgb_to_lin(hexc(pal["skin"])); hair = srgb_to_lin(hexc(pal["hair"]))
     boots = srgb_to_lin(hexc(pal["boots"])); trim = srgb_to_lin(hexc(pal.get("trim", pal["cloth"])))
-    C = np.tile(cloth, (n, 1))
+    K = np.zeros(n, np.int64)                       # 0 cloth, 1 skin, 2 hair, 3 boots, 4 trim
     wd = lambda *bs: sum(Wv[:, BONE_INDEX[b]] for b in bs)
     head_w = wd("head", "hair", "neck")
     # hair: everything bound to the head/hair bones above the jaw that is not the face
@@ -43,14 +43,18 @@ def paint(P, N, Wv, J, L, pal, A_w, w):
     shin_leg = wd("leg_l", "leg_r", "shin_l", "shin_r") > 0.5
     legs_skin = shin_leg & (y < L.get("skin_leg_top", 0.0) * H) & (y > (L["ankle_y"] + 0.04) * H) if L["gender"] == "female" else np.zeros(n, bool)
     boot_m = (wd("foot_l", "foot_r") > 0.5) | (shin_leg & (y < (L["ankle_y"] + (0.10 if L["gender"] == "female" else 0.22)) * H))
-    C[legs_skin] = skin
-    C[boot_m] = boots
-    C[hands] = skin
-    C[neck] = skin
-    C[face] = skin
-    C[hair_m] = hair
+    K[legs_skin] = 1
+    K[boot_m] = 3
+    K[hands] = 1
+    K[neck] = 1
+    K[face] = 1
+    K[hair_m] = 2
     # hem trim: lowest band of the skirt/coat gets the trim colour
     hem = (y < (L["skirt_hem_y"] + 0.07) * H) & (y > (L["skirt_hem_y"] - 0.02) * H) & (wd("skirt_f", "skirt_b", "skirt_l", "skirt_r") > 0.3)
-    C[hem] = trim
+    K[hem] = 4
+    PAL = np.stack([cloth, skin, hair, boots, trim])
+    C = PAL[K]
+    paint.last_classes = K
+    paint.last_palette = PAL
     C = smooth_on_graph(C, A_w, w, iters=3, lam=0.5)
     return np.concatenate([C, np.ones((n, 1))], 1)

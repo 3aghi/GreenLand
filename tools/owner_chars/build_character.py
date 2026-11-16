@@ -47,12 +47,52 @@ def load_textures(tex_dir, prefix_hint):
     return out
 
 
+def bake_textures(name, L, P0, N0, UV, I, Ph, Nh, K, size=2048):
+    """Self-made textures (the original .fbm never existed): sharpened per-texel region albedo, hi-res normal map,
+    occlusion / roughness / metallic. Region classes come from paint.py (0 cloth, 1 skin, 2 hair, 3 boots, 4 trim)."""
+    from PIL import Image, ImageFilter
+    from bake_normal import bake_normal_map
+    from paint import hexc
+    pal = L["palette"]
+    PAL = np.stack([hexc(pal["cloth"]), hexc(pal["skin"]), hexc(pal["hair"]), hexc(pal["boots"]), hexc(pal.get("trim", pal["cloth"]))])
+    onehot = np.eye(5, dtype=np.float32)[K]
+    rgb, cover, ex = bake_normal_map(P0, N0, UV, I, Ph, Nh, size, extra=onehot)
+    Image.fromarray(rgb).save(os.path.join("/tmp/gl_in", f"normal_{name}.png"))
+    wgt = np.maximum(ex, 1e-4) ** 7                       # sharpen: crisp region borders inside a triangle
+    wgt /= wgt.sum(-1, keepdims=True)
+    albedo = wgt @ PAL
+    nrm = rgb.astype(np.float32) / 255.0 * 2 - 1
+    slope = np.clip(np.hypot(nrm[..., 0], nrm[..., 1]), 0, 1)        # how far the fine detail leans from the surface
+    ao = 1.0 - 0.55 * np.clip(slope * 1.6, 0, 1)
+    rng = np.random.default_rng(7)
+    mott = rng.normal(0, 1, (size // 4, size // 4)).astype(np.float32)
+    mott = np.asarray(Image.fromarray(((mott * 20) + 128).clip(0, 255).astype(np.uint8)).resize((size, size), Image.BICUBIC), np.float32) / 128.0 - 1.0
+    cloth_w = wgt[..., 0:1] + wgt[..., 4:5]
+    detail = 1.0 + 0.06 * mott[..., None] * (0.4 + cloth_w)
+    albedo = np.clip(albedo * (0.55 + 0.45 * ao[..., None]) * detail, 0, 1)
+    # skin: soft warm blush towards the cheeks / knuckles is not possible without a face map; keep it clean
+    base = Image.fromarray((albedo * 255 + 0.5).astype(np.uint8))
+    mat = {}
+    b = io.BytesIO(); base.save(b, 'JPEG', quality=90, optimize=True); mat["base_tex"] = (b.getvalue(), 'image/jpeg')
+    b = io.BytesIO(); Image.fromarray(rgb).save(b, 'JPEG', quality=90); mat["normal_tex"] = (b.getvalue(), 'image/jpeg')
+    rough = wgt @ np.array([0.62, 0.55, 0.42, 0.5, 0.35], np.float32)
+    metal0 = float(L.get("material", {}).get("metallic", 0.0))
+    metal = (wgt[..., 0] + wgt[..., 4]) * metal0 * 1.4 + wgt[..., 4] * 0.35
+    orm = np.stack([ao, rough, np.clip(metal, 0, 1)], -1)
+    b = io.BytesIO(); Image.fromarray((orm * 255 + 0.5).astype(np.uint8)).resize((1024, 1024), Image.LANCZOS).save(b, 'JPEG', quality=88)
+    mat["orm_tex"] = (b.getvalue(), 'image/jpeg')
+    print(f"textures baked: albedo {size}px, normal, ORM; UV coverage {cover:.1%}")
+    return mat
+
+
 def build(name, bin_path, out_dir, tex_dir=None, tris=36000):
     L = CHARACTERS[name]
     H = L["height"]
     P, N, UV, I = load_bin(bin_path)
     P, N, _ = to_game_space(P, N, H)
+    Ph, Nh = P.copy(), N.copy()                     # hi-res copy for the normal-map bake
     P, N, UV, I = simplify(P, N, UV, I, tris)
+    P0, N0 = P.copy(), N.copy()
     print(f"{name}: {len(P)} verts, {len(I)//3} tris after decimation")
     J, A = rig.fit_joints(P, L, L["arm_down_deg"])
     Wv = rig.compute_weights(P, I, J, L)
@@ -76,9 +116,11 @@ def build(name, bin_path, out_dir, tex_dir=None, tris=36000):
         mat.update(tex)
     else:
         mat.update({k: v for k, v in tex.items() if k != "base_tex"})
-        _, _, Aw = rig.weld_adjacency(P, I)[0:3][0], None, None
         w, nv, Aw = rig.weld_adjacency(P, I)
         COL = paint.paint(P, N, Wv, J, L, L["palette"], Aw, w)
+        if "--no-bake" not in sys.argv:
+            COL = None
+            mat.update(bake_textures(name, L, P0, N0, UV, I, Ph, Nh, paint.paint.last_classes))
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, L["uid"] + ".glb")
     write_glb(out, L["uid"], P, N, UV, I, COL, BONES, Jw, W4, J4, mat)

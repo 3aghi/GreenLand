@@ -30,7 +30,7 @@ func _ready() -> void:
 		var ar := sk.find_bone("arm_l"); sk.set_bone_pose_rotation(ar, Quaternion(Vector3.RIGHT, -float(P["arm_l"])))
 	var cam := Camera3D.new(); cam.fov = 30; add_child(cam)
 	var d := Vector3(sin(deg_to_rad(yaw)), 0.15, cos(deg_to_rad(yaw))).normalized()
-	cam.position = Vector3(0, 0.9, 0) + d * 4.6
+	cam.position = Vector3(0, 0.9, 0) + d * (float(a[4]) if a.size() > 4 else 4.6)
 	cam.look_at(Vector3(0, 0.9, 0), Vector3.UP)
 	var sun := DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-35, 30, 0); add_child(sun)
 	var env := WorldEnvironment.new(); env.environment = Environment.new()
