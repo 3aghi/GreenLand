@@ -9,6 +9,7 @@ TMP="${TMPDIR:-/tmp}/greenland_owner_heroes"
 OUT="$ROOT/assets/characters/owner"
 GENERATED="$OUT/source_import"
 
+rm -rf "$GENERATED"
 mkdir -p "$TMP/bin" "$TMP/textures" "$TMP/bake" "$OUT" /tmp/gl_in "$GENERATED"
 trap 'rm -rf "$GENERATED"' EXIT
 
