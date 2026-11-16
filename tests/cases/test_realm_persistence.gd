@@ -80,3 +80,15 @@ func run(t: TestCtx) -> void:
 
 	# The API rejects path traversal rather than allowing a caller-controlled file path.
 	t.check(not RealmPersistence.save_realm("../outside", source), "realm IDs cannot escape the save directory")
+	_cleanup_file("user://realms/worlds/" + realm_a + "/world.gls")
+	_cleanup_file("user://realms/worlds/" + realm_b + "/world.gls")
+	_cleanup_file("user://realms/accounts/" + account + "/profile.gls")
+	_cleanup_file("user://realms/accounts/" + account + "/outbox.gls")
+	_cleanup_file("user://realms/accounts/" + fail_account + "/profile.gls")
+	_cleanup_file("user://realms/transactions/" + op + ".txn")
+	_cleanup_file("user://realms/transactions/home_move_" + suffix + ".txn")
+
+static func _cleanup_file(path: String) -> void:
+	var absolute := ProjectSettings.globalize_path(path)
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(absolute)
