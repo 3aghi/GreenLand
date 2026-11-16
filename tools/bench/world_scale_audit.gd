@@ -1,3 +1,7 @@
+# STATUS: EXPERIMENTAL
+# PHASE: world-scale audit
+# DEPENDS: terrain_sampler.gd, player_controller.gd
+# SPEC: Estimate the longest connected on-foot route on the currently authored terrain grid.
 extends SceneTree
 ## Audits the currently authored walkable landmass and compares its traversable
 ## diameter with the owner's 8–9 hour on-foot world-scale target.
