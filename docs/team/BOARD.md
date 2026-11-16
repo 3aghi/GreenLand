@@ -165,3 +165,12 @@
 - 2026-11-14 Quill: camera boom now samples the terrain-height callable at bounded intervals (max 32) and retracts quickly / extends smoothly before intersecting a ridge. This is terrain-aware obstruction handling, not wall/ceiling collision; current streamed world has no physics collision shapes. Tests added for flat ground and ridge retraction; CI verification pending.
 
 - 2026-11-14 Quill: item preview mesh cache completed; run `43629060396` passed static checks, import and `477 passed / 0 failed`; Android debug APK export, verification and artifact upload succeeded. No local Godot or physical-device FPS measurement was performed.
+
+
+## دستور تکمیلی مالک — سفر بین Realmها و فقط یک خانه (2026-11-16)
+- **P0 Orion:** انتقال همان account/character بین ۱۰ Realm؛ حفظ inventory/XP/equipment/quest؛ هر Realm loot/spawn/player structures مستقل و پایدار؛ انتقال idempotent با rollback و بدون duplicate player session.
+- **P0 Orion + Atlas:** انتخاب Realm در لابی و گزینهٔ سفر بین Realmها در UI؛ این سفر باید به همان جهان canonical وصل باشد، نه map مستقل.
+- **P0 Nova + Orion:** حداکثر یک خانه برای هر account در کل ۱۰ Realm؛ claim دوم در هر Realm رد شود و مواد مصرف نشود.
+- **P0 Orion + Cedar:** Home Relocation Stone خانهٔ کامل را به plot معتبر Realm مقصد منتقل کند؛ تمام structureها، storage contents، production/crop state و permissions حفظ شوند؛ عملیات اتمیک و idempotent، بدون clone/loss.
+- **قانون رفتار:** خانه وقتی بازیکن به Realm دیگر می‌رود در Realm قبلی باقی می‌ماند؛ بازیکن می‌تواند به آن Realm برگردد. انتقال خانه فقط با سنگ جابه‌جایی انجام می‌شود.
+- قرارداد و ۱۲ تست پذیرش: `docs/architecture/REALM_TRAVEL_AND_HOME_OWNERSHIP.md`. قبل از کدنویسی، Orion مالک پروتکل انتقال و Nova مالک اقتصاد/آیتم سنگ را claim کنند و در صورت نیاز با Cedar روی plot validation هماهنگ شوند.
