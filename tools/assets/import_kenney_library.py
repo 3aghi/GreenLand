@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -52,12 +53,21 @@ def main() -> int:
         shutil.rmtree(destination)
     destination.mkdir(parents=True)
     total_bytes = 0
+    manifest_files = []
     for source_file in models:
         relative = source_file.relative_to(source)
         target_file = destination / relative
         target_file.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source_file, target_file)
-        total_bytes += source_file.stat().st_size
+        size = source_file.stat().st_size
+        digest = hashlib.sha256(source_file.read_bytes()).hexdigest()
+        total_bytes += size
+        manifest_files.append({
+            "file": relative.as_posix(),
+            "bytes": size,
+            "sha256": digest,
+            "source": f"{source}/{relative.as_posix()}",
+        })
 
     # The original catalog points to optional WebP preview files. Remove those
     # fields because this library intentionally stores only the self-contained GLBs.
@@ -69,6 +79,19 @@ def main() -> int:
         encoding="utf-8",
     )
     (destination / "LICENSE.txt").write_text(license_text.rstrip() + "\n", encoding="utf-8")
+    manifest = {
+        "library": "Kenney CC0 3D model library",
+        "creator": "Kenney",
+        "license": "CC0-1.0",
+        "source_repository": "https://github.com/Hidencod/tge-assets",
+        "source_commit": os.environ.get("KENNEY_SOURCE_COMMIT", "not-recorded"),
+        "model_count": len(manifest_files),
+        "total_model_bytes": total_bytes,
+        "files": manifest_files,
+    }
+    (destination / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+    )
 
     pack_rows = []
     for pack in catalog["packs"]:
