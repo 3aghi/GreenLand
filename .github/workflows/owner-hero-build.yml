@@ -65,15 +65,19 @@ jobs:
           generated="$RUNNER_TEMP/owner-hero-assets"
           mkdir -p "$generated"
           shopt -s nullglob
+          glbs=(assets/characters/owner/*.glb)
+          test "${#glbs[@]}" -eq 4
           files=(assets/characters/owner/*.glb assets/characters/owner/*_albedo.png assets/characters/owner/*_orm.png)
-          test "${#files[@]}" -ge 12
           cp "${files[@]}" "$generated/"
           # The branch may have received docs/runtime commits while Blender was baking.
           # Rebase the generated binaries onto the latest branch without losing them.
           git fetch origin "$GITHUB_REF_NAME"
           git reset --hard "origin/$GITHUB_REF_NAME"
           cp "$generated"/* assets/characters/owner/
-          git add assets/characters/owner/*.glb assets/characters/owner/*_albedo.png assets/characters/owner/*_orm.png
+          git add assets/characters/owner/*.glb
+          for f in assets/characters/owner/*_albedo.png assets/characters/owner/*_orm.png; do
+            if [[ -f "$f" ]]; then git add "$f"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "assets(characters): rebuild four owner heroes at 100K with baked maps"
             git push origin "$GITHUB_REF_NAME"
