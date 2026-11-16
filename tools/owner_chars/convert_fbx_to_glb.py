@@ -10,6 +10,7 @@ binary contract and all mesh nodes/surfaces.
 import os
 import sys
 import bpy
+import addon_utils
 
 
 def main():
@@ -22,6 +23,8 @@ def main():
     os.makedirs(os.path.dirname(output), exist_ok=True)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    addon_utils.enable("io_scene_fbx", default_set=True)
+    addon_utils.enable("io_scene_gltf2", default_set=True)
     bpy.ops.import_scene.fbx(filepath=source, use_anim=False, use_custom_normals=True)
     meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
     if not meshes:
