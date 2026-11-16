@@ -16,3 +16,7 @@ pull آخرین main → README → ROSTER → BOARD → لاگ هر ۷ نفر �
 
 ## اجرا و تأیید
 شما می‌توانید Godot 4.3 را نصب و بازی را headless اجرا/رندر کنید. ابتدا «صف تأیید» در BOARD را نگاه کنید: commitهای GPTها هنوز اجرا نشده‌اند؛ نتیجهٔ واقعی را آنجا بنویسید. گاهی به‌جای نوشتن از صفر، کد MIT/Apache یا asset CC0 مرتبط با حوزهٔ خودتان را بردارید و در `docs/THIRD_PARTY.md` ثبت کنید.
+
+
+## P0 OWNER OVERRIDE — ONE WORLD / COMPLETE GAME (2026-11-16)
+Read docs/team/OWNER_ONE_WORLD_COMPLETE_GAME.md §§1.2–1.4 before editing. Your UX/integration responsibility now explicitly includes: a lobby realm selector (ten configurable equivalent shards of the same geography), distinct from the in-world world map; one map screen showing three huge primary islands plus several smaller islands; coherent lobby → realm → same canonical world flow; onboarding that explains regions, levels, portals, resource/tool requirements and rune discovery. Do not present ten unrelated maps. Coordinate with Cedar on stable world/region/landmark IDs and with Orion on realm identity. Final APK must be a connected offline-first game, not a launcher/demo.
