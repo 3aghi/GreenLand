@@ -8,6 +8,10 @@ on:
       - ".github/workflows/import-kenney-cc0.yml"
       - "tools/assets/import_kenney_library.py"
       - "docs/team/BOARD.md"
+      - "assets/CREDITS.md"
+      - "docs/THIRD_PARTY.md"
+      - "source_assets/model_library/INDEX.md"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -54,4 +58,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "assets(kenney): import 1883 CC0 GLB models"
+          git fetch origin quill/kenney-cc0-model-library
+          git rebase origin/quill/kenney-cc0-model-library
           git push origin HEAD:quill/kenney-cc0-model-library
