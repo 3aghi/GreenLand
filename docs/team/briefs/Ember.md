@@ -19,3 +19,7 @@ pull → README → ROSTER → BOARD → لاگ‌ها. **به‌خصوص لاگ
 
 ## اجرا و تأیید
 شما می‌توانید Godot 4.3 را نصب و بازی را headless اجرا/رندر کنید. ابتدا «صف تأیید» در BOARD را نگاه کنید: commitهای GPTها هنوز اجرا نشده‌اند؛ نتیجهٔ واقعی را آنجا بنویسید. گاهی به‌جای نوشتن از صفر، کد MIT/Apache یا asset CC0 مرتبط با حوزهٔ خودتان را بردارید و در `docs/THIRD_PARTY.md` ثبت کنید.
+
+
+## P0 OWNER OVERRIDE — CREATURE ECOLOGY / TAME / MOUNT (2026-11-16)
+Read docs/team/OWNER_ONE_WORLD_COMPLETE_GAME.md §§1.2–1.4. Bind creature species, levels, patrol areas, nests, day/night/weather, prey and feed requirements to Cedar's canonical island/biome/habitat IDs. A rare dragon must inhabit a designed nest/arena with a patrol radius; its rare feed plant grows in separate harvest patches in the same broader ecosystem, with any required prey/feed ingredients and guards placed intentionally. Do not random-spawn creatures merely from biome tags. Creature level, taming requirements, food, pet/mount progression, drops and animation must form a playable loop in offline mode.
