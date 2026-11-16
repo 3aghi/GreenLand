@@ -133,8 +133,9 @@ static func build(id: String) -> Node3D:
 	root.add_child(rig)
 	rig.add_child(model)
 	var rest := {}                      # bone -> position in rig space (the model sits at the origin, unscaled)
+	var skeleton_to_rig := _transform_to_ancestor(skel, rig)
 	for i in skel.get_bone_count():
-		rest[skel.get_bone_name(i)] = (skel.global_transform * skel.get_bone_global_rest(i)).origin
+		rest[skel.get_bone_name(i)] = (skeleton_to_rig * skel.get_bone_global_rest(i)).origin
 	var proxies := {}
 	for part in ["body", "hips", "chest", "head", "hair", "skirt_f", "skirt_b", "skirt_l", "skirt_r"]:
 		var bone := {"body": "spine", "hips": "pelvis"}.get(part, part) as String
@@ -185,6 +186,16 @@ static func _pivot(parent: Node3D, pname: String, pos: Vector3) -> Node3D:
 static func _find_skeleton(node: Node) -> Skeleton3D:
 	var found := node.find_children("*", "Skeleton3D", true, false)
 	return found[0] as Skeleton3D if not found.is_empty() else null
+
+## Compose local transforms up to an ancestor; works before the rig enters the SceneTree.
+static func _transform_to_ancestor(node: Node3D, ancestor: Node3D) -> Transform3D:
+	var result := Transform3D.IDENTITY
+	var current: Node = node
+	while current != null and current != ancestor:
+		if current is Node3D:
+			result = (current as Node3D).transform * result
+		current = current.get_parent()
+	return result
 
 ## glTF import leaves vertex colours unused and culls back faces; the baked colours / textures are the look, and thin
 ## cloth must show from both sides.
