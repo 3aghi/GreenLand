@@ -653,3 +653,153 @@ Ideas: `rpg_items` (weapons/armor/potions for item previews), `modular_women` (f
 ## flora_cc_by (CC BY 4.0 — credit required, see assets/CREDITS.md)
 
 Whole packs as downloaded: `stylized_plant_pack`, `nature_asset_pack_handpainted`, `low_poly_flower_bed`, `free_forest_bits`, `dreamweaver_flower`, `stylized_flower`, `hand_painted_lotus_plant`, `fantasy_collection/` (gltf, 211k triangles — use single pieces only). Ready single plants are already split in `assets/models/flora/` (list: `data/flora.json`). To add another piece: add a line to `SPECS` in `tools/flora/export_flora.gd` and run `godot --headless --path . -s res://tools/flora/export_flora.gd`; to see what is in a pack use `tools/shot/model_shot.tscn`.
+
+## owner_characters (owner-supplied FBX, 2026-11-16 — licence UNKNOWN, owner approved use in GreenLand)
+
+Four very high-detail anime-style characters as delivered (binary FBX, **no skeleton, no animation, no embedded textures**; the textures `*_basecolor/metallic/normal/roughness.jpg` they reference — in `<Name>.fbm\` folders — were not included, so they are currently untextured). Each is ONE mesh of ~0.97 M triangles (500-660 k vertices), 1 UV set, normalised to 1.0 unit tall, T-pose, facing +X. Far too heavy for a phone: the game uses the optimised, rigged versions built by `tools/owner_chars/` into `assets/characters/owner/` (see `tools/owner_chars/README.md`).
+
+| file | MB | triangles | look |
+|---|---|---|---|
+| Boy2.fbx | 27 | 974808 | young man, long dark coat |
+| Girl2.fbx | 25 | 942120 | girl, short layered dress, long twin tails, boots |
+| GoldenDressGirl.fbx | 27 | 968466 | girl, golden gown with long tail, high heels |
+| WhiteWeddingDressGirl.fbx | 27 | 972598 | girl, white wedding dress with wide sleeves |
+
+If you have the texture files, put them in `source_assets/model_library/owner_characters/textures/<Name>/` (any of `*_basecolor.jpg`, `*_normal.jpg`, `*_roughness.jpg`, `*_metallic.jpg`) and re-run `tools/owner_chars/build_all.sh`.
+
+## cooking_assets (owner-supplied GLB kitchen set, 2026-11-16 — licence UNKNOWN)
+
+130 small kitchen props (knives, pans, pots, glasses, stoves, fridge, appliances, utensils), static, mostly low poly. Library only so far — candidates for a cooking station / kitchen decor / food-crafting item previews. Files renamed to snake_case; duplicates got a `_2`/`_3` suffix; the original file name is in the last column. Heavy ones: `mesh_strainer` (24 k tris), `strainer` (12 k), `grater` (10 k), `box_grater` (9.5 k), `rice_cooker` (7 k) — decimate before using in game.
+
+| file | KB | triangles | original name |
+|---|---|---|---|
+| beer_mug | 8 | 220 | Beer Mug.glb |
+| big_spoon | 21 | 582 | Big Spoon-sq7hMbCwna.glb |
+| big_spoon_2 | 11 | 310 | Big Spoon.glb |
+| blender | 41 | 890 | Blender.glb |
+| boning_knife | 23 | 596 | Boning Knife.glb |
+| bottle_opener | 11 | 256 | Bottle Opener.glb |
+| box_grater | 356 | 9504 | Box Grater.glb |
+| bread_knife | 81 | 1570 | Bread Knife.glb |
+| brush | 18 | 592 | Brush.glb |
+| bullet_blender | 32 | 724 | Bullet Blender.glb |
+| butter_knife | 8 | 198 | Butter Knife-BKnBHbosy0.glb |
+| butter_knife_2 | 8 | 214 | Butter Knife.glb |
+| can_opener | 36 | 926 | Can Opener.glb |
+| casserole_pot | 17 | 372 | Casserole Pot.glb |
+| cast_iron_skillet | 10 | 174 | Cast Iron Skillet.glb |
+| ceramic_pot_large | 13 | 440 | Ceramic Pot Large.glb |
+| champagne_flute | 8 | 230 | Champagne Flute.glb |
+| charcuterie_board | 13 | 380 | Charcuterie Board.glb |
+| chef_knife | 16 | 372 | Chef Knife.glb |
+| chopsticks | 17 | 408 | Chopsticks.glb |
+| cleaver | 29 | 828 | Cleaver.glb |
+| cloche | 17 | 526 | Cloche.glb |
+| cocktail_glass | 8 | 230 | Cocktail Glass.glb |
+| cognac_glass | 9 | 268 | Cognac Glass.glb |
+| cooler_box | 64 | 2282 | Cooler Box.glb |
+| cutensils_asian_turn | 11 | 306 | Cutensils Asian Turn.glb |
+| cutting_board | 10 | 132 | Cutting Board-eyGrmZeG0C.glb |
+| cutting_board_2 | 4 | 92 | Cutting Board-inI21Gcs8E.glb |
+| cutting_board_3 | 8 | 144 | Cutting Board.glb |
+| dutch_oven | 16 | 372 | Dutch Oven.glb |
+| electric_oven | 37 | 608 | Electric Oven.glb |
+| filleting_knife | 25 | 636 | Filleting Knife.glb |
+| food_processor | 37 | 840 | Food Processor.glb |
+| food_thermometer | 11 | 330 | Food Thermometer.glb |
+| footed_pilsner | 5 | 76 | Footed Pilsner.glb |
+| fork | 18 | 408 | Fork.glb |
+| frying_pan | 16 | 342 | Frying Pan.glb |
+| funnel | 10 | 250 | Funnel.glb |
+| glass | 5 | 76 | Glass.glb |
+| goblet | 7 | 172 | Goblet.glb |
+| grater | 353 | 10512 | Grater.glb |
+| hurricane_glass | 11 | 354 | Hurricane Glass.glb |
+| ice_cream_scooper | 12 | 296 | Ice cream Scooper.glb |
+| immersion_blender | 17 | 448 | Immersion Blender.glb |
+| induction_stove | 17 | 350 | Induction Stove.glb |
+| irish_coffee_glass | 15 | 580 | Irish Coffee Glass.glb |
+| juicer | 54 | 1466 | Juicer-u163YY9Vc1.glb |
+| juicer_2 | 28 | 1076 | Juicer.glb |
+| kettle | 24 | 618 | Kettle.glb |
+| laddle | 13 | 392 | Laddle-M4oByFc7tv.glb |
+| laddle_2 | 7 | 224 | Laddle.glb |
+| loaf_pan | 4 | 94 | Loaf Pan.glb |
+| margarita_glass | 9 | 210 | Margarita Glass.glb |
+| measuring_cup | 11 | 282 | Measuring Cup-q6i3XL52ge.glb |
+| measuring_cup_2 | 11 | 282 | Measuring Cup.glb |
+| measuring_spoon | 7 | 124 | Measuring Spoon-QivyLZPgyP.glb |
+| measuring_spoon_2 | 23 | 688 | Measuring Spoon-ZQxVJBNhzt.glb |
+| measuring_spoon_3 | 24 | 688 | Measuring Spoon-jswx1SrKlY.glb |
+| measuring_spoon_4 | 9 | 242 | Measuring Spoon.glb |
+| measuring_spoons | 40 | 1184 | Measuring Spoons-32oypFuMuX.glb |
+| measuring_spoons_2 | 74 | 2152 | Measuring Spoons-CYDutjpiBg.glb |
+| measuring_spoons_3 | 37 | 1164 | Measuring Spoons-IfAc3pnISo.glb |
+| measuring_spoons_4 | 31 | 968 | Measuring Spoons.glb |
+| meat_mallet | 31 | 518 | Meat Mallet.glb |
+| melon_baller | 11 | 296 | Melon Baller.glb |
+| mesh_strainer | 609 | 23786 | Mesh Strainer.glb |
+| microwave | 42 | 736 | Microwave.glb |
+| misc_hanger | 24 | 934 | Misc Hanger.glb |
+| misc_ice_tray | 37 | 1214 | Misc Ice Tray.glb |
+| mixing_bowl | 9 | 320 | Mixing Bowl.glb |
+| mortar_and_pestle | 8 | 248 | Mortar and pestle.glb |
+| muffin_tray | 45 | 1402 | Muffin Tray.glb |
+| mug | 9 | 232 | Mug-54cOZNS04L.glb |
+| mug_2 | 12 | 412 | Mug.glb |
+| naikiri_knife | 18 | 430 | Naikiri Knife.glb |
+| oven_mitts | 19 | 744 | Oven mitts.glb |
+| pan | 11 | 196 | Pan.glb |
+| pan_saute_pan | 19 | 452 | Pan Saute Pan.glb |
+| pan_skillet | 20 | 480 | Pan Skillet.glb |
+| pan_wok | 19 | 512 | Pan Wok.glb |
+| paring_knife | 17 | 388 | Paring Knife.glb |
+| pasta_spoon | 39 | 1088 | Pasta Spoon.glb |
+| peeler | 15 | 392 | Peeler.glb |
+| peeling_knife | 18 | 436 | Peeling Knife-SwX8v2Epgo.glb |
+| peeling_knife_2 | 20 | 474 | Peeling Knife-hrjJOzkYs2.glb |
+| peeling_knife_3 | 18 | 436 | Peeling Knife.glb |
+| pepper_grinder | 53 | 1625 | Pepper Grinder.glb |
+| pizza_cutter | 15 | 426 | Pizza Cutter.glb |
+| plate_oval | 11 | 252 | Plate Oval-06WhCScuAF.glb |
+| plate_oval_2 | 11 | 252 | Plate Oval.glb |
+| plate_rectangle | 5 | 52 | Plate Rectangle.glb |
+| pot_holder | 27 | 1060 | Pot Holder.glb |
+| refrigerator | 101 | 2082 | Refrigerator.glb |
+| rice_cooker | 264 | 7312 | Rice Cooker.glb |
+| rice_paddle | 9 | 324 | Rice Paddle.glb |
+| rolling_pin | 9 | 308 | Rolling Pin.glb |
+| rubber_spatula | 11 | 318 | Rubber Spatula.glb |
+| salmon_knife | 15 | 340 | Salmon Knife.glb |
+| salt_shaker | 18 | 418 | Salt Shaker.glb |
+| santoku_knife | 18 | 448 | Santoku Knife.glb |
+| sauce_pan | 19 | 448 | Sauce Pan-4oMIMFY6l5.glb |
+| sauce_pan_2 | 18 | 428 | Sauce Pan.glb |
+| scissors | 18 | 596 | Scissors.glb |
+| serving_bowl | 13 | 296 | Serving Bowl-3T563uwrc2.glb |
+| serving_bowl_2 | 12 | 296 | Serving Bowl-u03bgUQiBI.glb |
+| serving_bowl_3 | 13 | 296 | Serving Bowl.glb |
+| shot_glass | 5 | 92 | Shot Glass.glb |
+| skimmer | 139 | 4068 | Skimmer.glb |
+| spatula | 24 | 666 | Spatula-7Dtbkkz9pe.glb |
+| spatula_2 | 10 | 290 | Spatula.glb |
+| spoon | 11 | 324 | Spoon.glb |
+| steak_knife | 16 | 364 | Steak Knife.glb |
+| stock_pot | 22 | 472 | Stock Pot.glb |
+| stove | 34 | 672 | Stove.glb |
+| stove_oven | 118 | 2462 | Stove Oven.glb |
+| stovetop | 21 | 392 | Stovetop.glb |
+| strainer | 342 | 12512 | Strainer.glb |
+| teacup | 13 | 450 | Teacup.glb |
+| toaster | 26 | 660 | Toaster.glb |
+| toaster_oven | 30 | 668 | Toaster Oven.glb |
+| tomato_knife | 23 | 553 | Tomato Knife.glb |
+| tongs | 18 | 402 | Tongs-zQfZF9oMga.glb |
+| tongs_2 | 19 | 402 | Tongs.glb |
+| utility_knife | 22 | 556 | Utility Knife.glb |
+| vodka_glass | 5 | 76 | Vodka Glass.glb |
+| weizen_glass | 6 | 140 | Weizen Glass.glb |
+| whisk | 41 | 1682 | Whisk.glb |
+| wine_glass | 6 | 140 | Wine Glass.glb |
+| wooden_pad | 8 | 168 | Wooden Pad.glb |
+| wooden_spoon | 6 | 152 | Wooden Spoon.glb |
