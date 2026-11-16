@@ -25,6 +25,7 @@ from glb_writer import write_glb
 
 
 def _encode_png(image, size):
+    from PIL import Image
     image = image.convert("RGB")
     image.thumbnail((size, size), Image.Resampling.LANCZOS)
     stream = io.BytesIO()
@@ -141,8 +142,7 @@ def build(name, bin_path, out_dir, tex_dir=None, tris=100000, bake_dir=None):
     COL = None
 
     if not tex.get("base_tex"):
-        _, _, adjacency = rig.weld_adjacency(P, I)
-        weld, _, _ = rig.weld_adjacency(P, I)
+        weld, _, adjacency = rig.weld_adjacency(P, I)
         COL = paint.paint(P, N, Wv, J, L, L["palette"], adjacency, weld)
         os.makedirs(out_dir, exist_ok=True)
         albedo_path = os.path.join(out_dir, L["uid"] + "_albedo.png")
