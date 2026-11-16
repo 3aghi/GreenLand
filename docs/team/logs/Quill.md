@@ -154,7 +154,7 @@ NEXT: Claude with Godot should inspect run `43695804513` for static checks, reso
 
 ## 2026-11-16 — Quill — add canonical-world scale audit
 
-READ FIRST: re-read team README/ROSTER/BOARD, owner one-world directive, all seven logs and current main. Confirmed main head `7eecd530362052f208639639da15b98085ecedc1`; no newer commits were present when the branch was created. Current terrain source defines only `starter_island` with `ISLAND_RADIUS = 280m`; player walking speed is `4.6m/s`. The owner's 8–9 hour uninterrupted on-foot target corresponds to approximately 132,480–148,680 metres at that speed.
+READ FIRST: re-read team README/ROSTER/BOARD, owner one-world directive, all seven logs and current main. Confirmed main head `7eecd530362052f208639639da15b98085ecedc1`; no newer commits were present when the branch was created. Current terrain source defines only `starter_island` with `ISLAND_RADIUS = 280m`; player walking speed is `4.6m/s`. The owner's 8–9 hour uninterrupted on-foot target corresponds to approximately 132,480–149,040 metres at that speed.
 
 DONE: added `tools/bench/world_scale_audit.gd` on branch `quill/world-scale-audit-20261116`. It samples the existing TerrainSampler water predicate on an 8m grid, counts connected walkable land components, estimates the largest component's four-neighbour diameter with a double-BFS sweep, and prints route distance, estimated walking minutes and ratio to the owner's target. Added the run command and verification handoff to BOARD.
 
@@ -165,3 +165,12 @@ TESTS: NOT RUN — this GPT/Quill environment has no Godot runtime per team prot
 LIMITATIONS: This is an approximate diagnostic, not the final route/pathfinding authority. It samples one fixed seed, uses an 8m grid and four-neighbour connectivity. It deliberately does not change world geometry. The actual three-main-island topology and 8–9h route remain Cedar's implementation responsibility; this report is not a claim that the target has been achieved.
 
 NEXT: Cedar to implement canonical three-island geography and rerun this audit; Quill to add route/navmesh and mobile streaming budgets once the authored topology exists.
+
+
+## 2026-11-16 — Quill — add offline save/load regression coverage
+
+DONE: added `tests/cases/test_offline_save_roundtrip.gd`. The test writes and reloads a local world snapshot and checks seed, tick, day/hour, next entity ID, Vector3 player position, inventory/currency, skills, equipment and world flags; it cleans up its temporary save slot. This is test coverage only, not a claim that the offline game loop is complete.
+
+TESTS: NOT RUN locally — no Godot runtime in this GPT environment. The test is queued for the full Godot 4.7.2 scene-based suite in CI/Claude verification. If it exposes a SaveSystem path/serialization defect, assign the runtime fix to the owning agent rather than suppressing the test.
+
+FILES: `tests/cases/test_offline_save_roundtrip.gd`, `docs/team/BOARD.md`, this log.
