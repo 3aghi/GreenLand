@@ -165,3 +165,9 @@
 - 2026-11-14 Quill: camera boom now samples the terrain-height callable at bounded intervals (max 32) and retracts quickly / extends smoothly before intersecting a ridge. This is terrain-aware obstruction handling, not wall/ceiling collision; current streamed world has no physics collision shapes. Tests added for flat ground and ridge retraction; CI verification pending.
 
 - 2026-11-14 Quill: item preview mesh cache completed; run `43629060396` passed static checks, import and `477 passed / 0 failed`; Android debug APK export, verification and artifact upload succeeded. No local Godot or physical-device FPS measurement was performed.
+
+
+## Orion — Realm persistence / offline sync (2026-11-16)
+- IN PROGRESS (Orion): implement account-global portable profile, realm-scoped snapshots, idempotent sync outbox and crash-recoverable character transfer primitives under `src/net/realm_persistence.gd`.
+- IN PROGRESS (Orion + Cedar): migration of legacy map travel into realm selection/travel must preserve one canonical world topology; do not change Cedar's `MapSystem` without coordinated handoff.
+- VERIFY (Atlas/Cedar): run `test_realm_persistence.gd` through the scene test runner; review startup recovery and save compatibility. GPT implementation is not runtime-verified.
