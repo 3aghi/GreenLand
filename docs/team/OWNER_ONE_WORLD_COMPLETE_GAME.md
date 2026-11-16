@@ -14,6 +14,8 @@ The owner's comparison to Utopia: Origin describes a shared canonical world layo
 
 A player should recognize the same world geography whichever realm they enter. Realm-specific player activity and persistence may differ, but the underlying designed world map, island identities, landmarks, biome geography and authored spawn/resource rules must remain coherent and equivalent. Do not make ten different maps merely because there are ten realm/server choices.
 
+**Confirmed current-source finding (main at 2026-11-16):** this is not merely a suspicion. data/maps.json defines ten named map entries with different seed_offset values. src/sim/systems/map_system.gd explicitly declares "Ten parallel maps (1–10)", seeds one portal per destination, runs WorldGenerator.generate_initial separately for each map_id, charges portal_cost, changes the player's map_id on travel, and generates resources per map. This is the exact architecture the owner is correcting. The current code must be audited and deliberately migrated from ten parallel map identities/layouts to one canonical world plus realm/shard instances. Do not preserve the current portal-ring map travel as the main realm-selection model unless it is repurposed to a meaningful in-world transport between regions/islands. Preserve save compatibility and inventory/progression.
+
 If the current data/maps.json, MapSystem, portals, lobby selection or save schema models the ten entries as ten independent map layouts, audit and migrate that architecture. Preserve existing player saves and content where possible; do not delete systems or data blindly.
 
 ## 1. World architecture — the most important requirement
