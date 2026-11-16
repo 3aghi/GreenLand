@@ -120,6 +120,8 @@ static func transfer_character(source_realm: String, destination_realm: String, 
 	var journal_path := _transaction_path(operation_id)
 	if FileAccess.file_exists(journal_path):
 		var existing := _read_container(journal_path)
+		if str(existing.get("kind", "")) != "character_transfer" or str(existing.get("player_id", "")) != player_id or str(existing.get("source_realm", "")) != source_realm or str(existing.get("destination_realm", "")) != destination_realm:
+			return {"ok": false, "error": "operation_id_conflict"}
 		if str(existing.get("status", "")) == "committed":
 			_sync_transfer_profile(existing)
 			return {"ok": true, "duplicate": true}
@@ -173,7 +175,7 @@ static func relocate_home(account_id: String, source_realm: String, destination_
 	var journal_path := _transaction_path(operation_id)
 	if FileAccess.file_exists(journal_path):
 		var prior := _read_container(journal_path)
-		if str(prior.get("kind", "")) != "home_relocation":
+		if str(prior.get("kind", "")) != "home_relocation" or str(prior.get("account_id", "")) != account_id or str(prior.get("home_id", "")) != home_id or str(prior.get("source_realm", "")) != source_realm or str(prior.get("destination_realm", "")) != destination_realm:
 			return {"ok": false, "error": "operation_id_conflict"}
 		if str(prior.get("status", "")) == "committed":
 			return {"ok": true, "duplicate": true}
@@ -198,19 +200,29 @@ static func relocate_home(account_id: String, source_realm: String, destination_
 	var destination_homes: Dictionary = destination.get("homes", {})
 	if not source_homes.has(home_id) or destination_homes.has(home_id):
 		return {"ok": false, "error": "home_aggregate_missing_or_duplicate"}
-	var aggregate: Dictionary = source_homes[home_id].duplicate(true)
+	var raw_aggregate = source_homes[home_id]
+	if typeof(raw_aggregate) != TYPE_DICTIONARY:
+		return {"ok": false, "error": "home_aggregate_invalid"}
+	var aggregate: Dictionary = raw_aggregate.duplicate(true)
 	if str(aggregate.get("owner_account_id", "")) != account_id:
 		return {"ok": false, "error": "home_aggregate_owner_mismatch"}
-	var structure_ids: Array = aggregate.get("structure_ids", [])
+	var raw_structure_ids = aggregate.get("structure_ids", [])
+	if typeof(raw_structure_ids) != TYPE_ARRAY:
+		return {"ok": false, "error": "home_structure_list_invalid"}
+	var structure_ids: Array = raw_structure_ids
 	var source_structures: Dictionary = source.get("structures", {})
 	var destination_structures: Dictionary = destination.get("structures", {})
+	var seen_structures: Dictionary = {}
 	for structure_id in structure_ids:
 		var sid := str(structure_id)
-		if not source_structures.has(sid) or destination_structures.has(sid):
+		if seen_structures.has(sid) or not source_structures.has(sid) or destination_structures.has(sid):
 			return {"ok": false, "error": "home_structure_validation_failed"}
+		seen_structures[sid] = true
 		var structure: Dictionary = source_structures[sid]
 		if str(structure.get("owner_account_id", structure.get("owner", ""))) != account_id:
 			return {"ok": false, "error": "home_structure_owner_mismatch"}
+		if structure.has("home_id") and str(structure.get("home_id", "")) != home_id:
+			return {"ok": false, "error": "home_structure_link_mismatch"}
 	# Prepare complete after-images before writing anything.
 	var source_after := source.duplicate(true)
 	var destination_after := destination.duplicate(true)
