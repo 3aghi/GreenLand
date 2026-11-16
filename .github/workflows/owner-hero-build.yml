@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: owner-hero-rebuild-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   rebuild-owner-heroes:
     runs-on: ubuntu-24.04
