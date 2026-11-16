@@ -25,7 +25,7 @@ def _new_objects(before):
 def _import_ply(path):
     before = set(bpy.context.scene.objects)
     if hasattr(bpy.ops.wm, "ply_import"):
-        bpy.ops.wm.ply_import(filepath=path)
+        bpy.ops.wm.ply_import(filepath=path, forward_axis="NEGATIVE_Z", up_axis="Y")
     else:
         bpy.ops.import_mesh.ply(filepath=path)
     objects = [o for o in _new_objects(before) if o.type == "MESH"]
