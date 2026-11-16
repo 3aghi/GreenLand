@@ -35,3 +35,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Added data/world.json (3 primary + 7 small islands, 42 regions, 29 landmarks, 15 habitats, 6 plots), src/sim/world_def.gd (load/lookup/validate/hash/walk time), tests/cases/test_canonical_world.gd.
 - AUTOMATED TEST VERIFIED: scene runner 1952 passed, 0 failed (headless). Walk time 8.5 h is computed from data at 3.0 m/s, NOT measured in-game. CI/device: not verified.
 - Not done yet: TerrainSampler/Spawn/MapSystem still use the old 280 m island (migration plan in WORLD_ATLAS §5).
+
+## 2026-11-17 (2) — Terrain now uses the canonical world
+- src/sim/terrain_sampler.gd rewritten on WorldDef (islands with wobbly coasts, large-scale relief, region relief, lake, region biomes; starter basin unchanged). WorldGenerator generates nodes on any island. World map UI zooms to the whole world (buttons: whole world / island / local / +/-), island+region+landmark labels.
+- AUTOMATED TEST VERIFIED: scene runner 1965 passed, 0 failed. VISUAL REVIEWED (xvfb): world map + start area render. Terrain cost ~11-13 us/height headless desktop; phone NOT measured.
+- KNOWN GAPS: other islands unreachable (no boats/beacons placed there yet); habitats not spawned from world.json; origin shifting not implemented (float precision >20 km); generated_chunks flag growth.

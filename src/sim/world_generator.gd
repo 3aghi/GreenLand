@@ -67,7 +67,7 @@ static func ensure_around(sim: Simulation, pos: Vector3, radius: int, chunk_size
 	for cz in range(center.y - radius, center.y + radius + 1):
 		for cx in range(center.x - radius, center.x + radius + 1):
 			var mid := Vector2((float(cx) + 0.5) * chunk_size, (float(cz) + 0.5) * chunk_size)
-			if mid.length() > TerrainSampler.ISLAND_RADIUS + chunk_size: continue
+			if TerrainSampler.island_index_at(sim.world.world_seed, mid.x, mid.y) < 0 and TerrainSampler.island_index_at(sim.world.world_seed, mid.x + chunk_size, mid.y) < 0 and TerrainSampler.island_index_at(sim.world.world_seed, mid.x - chunk_size, mid.y) < 0 and TerrainSampler.island_index_at(sim.world.world_seed, mid.x, mid.y + chunk_size) < 0 and TerrainSampler.island_index_at(sim.world.world_seed, mid.x, mid.y - chunk_size) < 0: continue
 			generate_chunk(sim, Vector2i(cx, cz), chunk_size)
 
 static func _unit(seed: int, x: int, z: int, cx: int, cz: int, salt: int) -> float:

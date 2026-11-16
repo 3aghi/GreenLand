@@ -32,6 +32,8 @@ func _process(delta: float) -> void:
 	if _panel != "" and not _opened and _t > 2.0:
 		_opened = true
 		EventBus.ui_panel_requested.emit(_panel)
+		var zarg := OS.get_cmdline_user_args()
+		if zarg.size() > 7 and _flow.world_map_panel != null: _flow.world_map_panel._set_zoom(float(zarg[7]))
 	if _walk and _flow.joystick != null and _t > 1.5:
 		_flow.joystick.value = Vector2(0.0, -1.0)
 	if _cam == "close" and _flow.camera_rig != null:

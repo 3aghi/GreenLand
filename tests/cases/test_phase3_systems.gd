@@ -55,5 +55,5 @@ func run(t: TestCtx) -> void:
 
 static func shore_pos(seed_value: int) -> Vector3:
 	var z := 0.0
-	while z > -900.0 and not TerrainSampler.is_water(seed_value, 0.0, z): z -= 1.0
-	return Vector3(0.0, 0.0, z + 2.0)
+	while z > -900.0 and not TerrainSampler.is_water(seed_value, 40.0, z): z -= 1.0
+	return Vector3(40.0, 0.0, z + 2.0)

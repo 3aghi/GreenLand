@@ -24,7 +24,12 @@ var _player_pos := Vector3.ZERO
 var _world_seed := 1
 
 const MAP_BG := Color("#173D48")
+const MIN_ZOOM := 0.0010          # whole canonical world (~130 km) fits the screen
+const MAX_ZOOM := 3.5
+const OVERVIEW_ZOOM := 0.12       # below this the map switches to island/region overview mode
 const BIOME_COLORS := {
+	"meadow": Color("#91A96B"), "pine_forest": Color("#426F48"), "rocky_hills": Color("#8A8C7E"),
+	"frost_highlands": Color("#D5E2E4"), "ember_isle": Color("#B5603A"), "shore": Color("#D9C58D"),
 	"plains": Color("#91A96B"), "forest": Color("#426F48"),
 	"rainforest": Color("#285B46"), "mountain": Color("#77796D"),
 	"desert": Color("#C5A66C"), "snow": Color("#D5E2E4"),
@@ -86,6 +91,26 @@ func _ready() -> void:
 	center.text = "مرکز روی بازیکن"
 	center.pressed.connect(_center_player)
 	footer.add_child(center)
+	var world_btn := Button.new()
+	world_btn.text = "کل جهان"
+	world_btn.pressed.connect(func(): _set_zoom(0.0024))
+	footer.add_child(world_btn)
+	var island_btn := Button.new()
+	island_btn.text = "جزیره"
+	island_btn.pressed.connect(func(): _set_zoom(0.012))
+	footer.add_child(island_btn)
+	var local_btn := Button.new()
+	local_btn.text = "محلی"
+	local_btn.pressed.connect(func(): _set_zoom(1.0))
+	footer.add_child(local_btn)
+	var zoom_in := Button.new()
+	zoom_in.text = "+"
+	zoom_in.pressed.connect(func(): _set_zoom(zoom * 1.6))
+	footer.add_child(zoom_in)
+	var zoom_out := Button.new()
+	zoom_out.text = "−"
+	zoom_out.pressed.connect(func(): _set_zoom(zoom / 1.6))
+	footer.add_child(zoom_out)
 	var close := Button.new()
 	close.text = "بستن"
 	close.pressed.connect(queue_free)
@@ -117,6 +142,10 @@ func _refresh_state() -> void:
 		coord_label.text = "X %.0f   Z %.0f" % [_player_pos.x, _player_pos.z]
 	if map_area != null: map_area.queue_redraw()
 
+func _set_zoom(value: float) -> void:
+	zoom = clampf(value, MIN_ZOOM, MAX_ZOOM)
+	if map_area != null: map_area.queue_redraw()
+
 func _center_player() -> void:
 	pan = Vector2.ZERO
 	_refresh_state()
@@ -136,7 +165,8 @@ func _draw_map() -> void:
 	if client == null: return
 	var rect := map_area.get_rect()
 	map_area.draw_rect(Rect2(Vector2.ZERO, map_area.size), MAP_BG)
-	var cell := 34.0 * zoom
+	var px_per_m := 2.0 * zoom
+	var cell := maxf(34.0 * zoom, 8.0)      # coarse cells when zoomed far out keep sampling cheap
 	var center := _map_center()
 	var start_x := int(floor((-center.x) / cell)) - 1
 	var end_x := int(ceil((map_area.size.x - center.x) / cell)) + 1
@@ -144,8 +174,8 @@ func _draw_map() -> void:
 	var end_y := int(ceil((map_area.size.y - center.y) / cell)) + 1
 	for gx in range(start_x, end_x):
 		for gy in range(start_y, end_y):
-			var wx := _player_pos.x + (float(gx) + 0.5) * 17.0 / zoom
-			var wz := _player_pos.z + (float(gy) + 0.5) * 17.0 / zoom
+			var wx := _player_pos.x + (float(gx) + 0.5) * cell / px_per_m
+			var wz := _player_pos.z + (float(gy) + 0.5) * cell / px_per_m
 			var sample := Vector2(wx, wz)
 			var color := MAP_BG
 			if not TerrainSampler.is_water(_world_seed, wx, wz):
@@ -154,6 +184,10 @@ func _draw_map() -> void:
 			var r := Rect2(center + Vector2(gx, gy) * cell, Vector2(cell + 1, cell + 1))
 			if Rect2(Vector2.ZERO, map_area.size).intersects(r):
 				map_area.draw_rect(r, color)
+	_draw_world_labels()
+	if zoom < OVERVIEW_ZOOM:
+		_draw_player_marker()
+		return
 	# Natural resource nodes from the authoritative world snapshot.
 	for nid in client.mirror.nodes:
 		var node: Dictionary = client.mirror.nodes[nid]
@@ -167,6 +201,31 @@ func _draw_map() -> void:
 		var marker_color := Color("#75D69A") if group == "plants" else (Color("#D9A6FF") if group == "ore" else Color("#E9D8A6"))
 		map_area.draw_circle(point, 5.0 * zoom, marker_color)
 		map_area.draw_arc(point, 6.5 * zoom, 0, TAU, 16, Color("#18252B"), 1.5)
+	_draw_player_marker()
+
+func _draw_world_labels() -> void:
+	var def := WorldDef.shared()
+	var font := ThemeDB.fallback_font
+	var area := Rect2(Vector2.ZERO, map_area.size)
+	for isl in def.islands():
+		var pt := _world_to_map(Vector3(float(isl["center"][0]), 0.0, float(isl["center"][1])))
+		if zoom < 0.05:
+			var big := bool(isl.get("primary", false))
+			if area.has_point(pt): map_area.draw_string(font, pt - Vector2(40, 0), str(isl["display_name"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 20 if big else 13, Color.WHITE)
+	if zoom >= 0.004:
+		for r in def.regions():
+			var pr := _world_to_map(Vector3(float(r["center"][0]), 0.0, float(r["center"][1])))
+			if area.has_point(pr) and zoom < 0.3: map_area.draw_string(font, pr - Vector2(36, 0), str(r["theme"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.75))
+	if bool(filters.get("landmarks", true)) and zoom >= 0.006:
+		for l in def.landmarks():
+			var pl := _world_to_map(Vector3(float(l["pos"][0]), 0.0, float(l["pos"][1])))
+			if not area.has_point(pl): continue
+			var kind := str(l["kind"])
+			var col := Color("#FFD166") if kind in ["settlement", "beacon"] else (Color("#EF476F") if kind in ["dungeon", "boss_arena"] else Color("#9AD1D4"))
+			map_area.draw_rect(Rect2(pl - Vector2(4, 4), Vector2(8, 8)), col)
+			map_area.draw_rect(Rect2(pl - Vector2(5, 5), Vector2(10, 10)), Color("#18252B"), false, 1.5)
+
+func _draw_player_marker() -> void:
 	# Player marker and facing direction.
 	var player_point := _map_center()
 	map_area.draw_circle(player_point, 8.0, Color("#55C8FF"))
@@ -177,8 +236,8 @@ func _draw_map() -> void:
 
 func _on_map_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed: zoom = minf(zoom * 1.15, 3.5)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed: zoom = maxf(zoom / 1.15, 0.45)
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed: _set_zoom(zoom * 1.25)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed: _set_zoom(zoom / 1.25)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			dragging = event.pressed
 			drag_start = event.position

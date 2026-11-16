@@ -51,3 +51,27 @@ func run(t: TestCtx) -> void:
 	var fast := WorldDef.load_default()
 	fast.data["design"]["walk_speed_mps"] = 7.0
 	t.check(not fast.validate(data).is_empty(), "walk time outside 8-9 h is rejected")
+
+	# Terrain follows the canonical world (no more 280 m island).
+	var seed_value := 12345
+	t.check(TerrainSampler.height_at(seed_value, 0.0, 0.0) > 3.0, "starter centre stays dry land")
+	t.eq(TerrainSampler.island_at(seed_value, 3000.0, 500.0), "aurelia", "land continues far past the old 280 m coast")
+	t.check(not TerrainSampler.is_water(seed_value, 1500.0, 0.0), "no coast at 1.5 km")
+	t.eq(TerrainSampler.island_at(seed_value, 21000.0, -1000.0), "", "open sea outside islands")
+	t.check(TerrainSampler.is_water(seed_value, 21000.0, -1000.0), "open sea is water")
+	t.eq(TerrainSampler.island_at(seed_value, 42000.0, -8000.0), "borealis", "terrain knows Borealis")
+	t.check(not TerrainSampler.is_water(seed_value, 42000.0, -8000.0), "Borealis centre is land")
+	t.eq(TerrainSampler.region_at(seed_value, 0.0, 0.0), "aur_starter_meadow", "terrain region at origin")
+	# A walk from the origin to the Aurelia west coast ends in water after crossing many regions.
+	var x := 0.0
+	var regions := {}
+	while x > -17000.0:
+		if TerrainSampler.is_water(seed_value, x, 0.0): break
+		regions[TerrainSampler.region_at(seed_value, x, 0.0)] = true
+		x -= 100.0
+	t.check(x < -12000.0 and x > -17000.0, "Aurelia west coast is ~12-17 km from the origin (x=%.0f)" % x)
+	t.check(regions.size() >= 4, "walk crosses several regions (%d)" % regions.size())
+	# Starter-basin features unchanged.
+	t.check(TerrainSampler.height_at(seed_value, 130.0, -130.0) > 15.0, "starter mountain still there")
+	t.eq(TerrainSampler.biome_at(seed_value, 170.0, 150.0), "ember_isle", "starter volcano biome unchanged")
+	t.check(TerrainSampler.is_water(seed_value, 40.0, -85.0), "starter lake unchanged")

@@ -28,7 +28,7 @@ func run(t: TestCtx) -> void:
 	t.check(inside, "grass instances stay inside their chunk")
 
 	# Open sea: nothing grows.
-	var sea := ChunkStreamer.build_scatter(seed_value, Vector2i(40, 40))
+	var sea := ChunkStreamer.build_scatter(seed_value, Vector2i(650, -30))
 	t.eq(int(sea["grass_count"]) + int(sea["flower_count"]), 0, "no scatter in open water")
 
 	# Applying the buffers creates MultiMeshes with matching instance counts.

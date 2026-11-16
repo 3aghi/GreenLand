@@ -4,7 +4,7 @@ extends RefCounted
 func run(t: TestCtx) -> void:
 	var center := TerrainSampler.height_at(12345, 0.0, 0.0)
 	t.check(center > Rules.WATER_LEVEL, "starter island centre is above water")
-	t.check(TerrainSampler.is_water(12345, 700.0, 700.0), "far ocean sample is underwater")
+	t.check(TerrainSampler.is_water(12345, 21000.0, -1000.0), "far ocean sample is underwater")
 	t.eq(TerrainSampler.height_at(77, 12.5, -8.0), TerrainSampler.height_at(77, 12.5, -8.0), "terrain sample is deterministic")
 	var data := GameData.new()
 	t.check(data.load_all(), "game data loads for inventory test")
@@ -34,5 +34,5 @@ func run(t: TestCtx) -> void:
 
 static func shore_pos(seed_value: int) -> Vector3:
 	var z := 0.0
-	while z > -900.0 and not TerrainSampler.is_water(seed_value, 0.0, z): z -= 1.0
-	return Vector3(0.0, 0.0, z + 2.0)
+	while z > -900.0 and not TerrainSampler.is_water(seed_value, 40.0, z): z -= 1.0
+	return Vector3(40.0, 0.0, z + 2.0)

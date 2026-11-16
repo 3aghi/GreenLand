@@ -14,6 +14,12 @@ const COAST_MARGIN_M := 400.0       # region centres/sites stay this far inside 
 const NEAR_FEED_MAX_M := 800.0      # feed plants must be near (but separate from) the creature nest
 
 var data: Dictionary = {}
+static var _shared: WorldDef = null
+
+## Cached instance for UI/read-only use (the file is read once).
+static func shared() -> WorldDef:
+	if _shared == null: _shared = load_default()
+	return _shared
 
 static func load_default() -> WorldDef:
 	var w := WorldDef.new()

@@ -1,54 +1,193 @@
 # STATUS: DONE
 # PHASE: 1
-# DEPENDS: sim/rules.gd
-# SPEC: Pure deterministic starter-island height and biome sampler; no Nodes or stateful RNG.
-# API: height_at, biome_at, is_water, slope_at, island_at
+# DEPENDS: sim/rules.gd, sim/world_def.gd, data/world.json
+# SPEC: Pure deterministic sampler of the ONE canonical world (3 big islands + small islands from data/world.json);
+#   no Nodes or stateful RNG, thread-safe (flat arrays cached once). The old 280 m starter basin around the origin
+#   keeps its exact heights/biomes (save compatibility); the land now continues around it to the real coast.
+# API: height_at, biome_at, is_water, slope_at, island_at, island_index_at, coast_distance_at, region_at, warm_up
 class_name TerrainSampler
 extends RefCounted
 
-const ISLAND_RADIUS := 280.0     # handoff 009: was 60 (tiny). The island is now ~22x larger in area.
-const SHORE_WIDTH := 16.0
+const ISLAND_RADIUS := 280.0     # legacy: radius of the original starter basin (still used by starter-only features)
+const STARTER_RADIUS := 280.0
+const SHORE_WIDTH := 16.0        # starter shore constant kept for tools
 const MOUNTAIN_CENTER := Vector2(130.0, -130.0)
 const MOUNTAIN_RADIUS := 55.0
 const LAKE_CENTER := Vector2(40.0, -85.0)
 const LAKE_RADIUS := 28.0
 const VOLCANO_CENTER := Vector2(170.0, 150.0)
 const VOLCANO_RADIUS := 70.0
+const COAST_WOBBLE := 0.14       # fraction of island radius the coastline may wander
+const OPEN_SEA_HEIGHT := -1.4
 
-static func island_at(_world_seed: int, x: float, z: float) -> String:
-	return "starter_island" if Vector2(x, z).length() <= ISLAND_RADIUS else ""
+# Cached canonical-world arrays (built once; assignment of fully built arrays is atomic enough for worker threads).
+static var _ready_flag := false
+static var _isl_ids: PackedStringArray = PackedStringArray()
+static var _isl_c: PackedVector2Array = PackedVector2Array()
+static var _isl_r: PackedFloat32Array = PackedFloat32Array()
+static var _isl_relief: PackedFloat32Array = PackedFloat32Array()
+static var _reg_ids: PackedStringArray = PackedStringArray()
+static var _reg_isl: PackedInt32Array = PackedInt32Array()
+static var _reg_c: PackedVector2Array = PackedVector2Array()
+static var _reg_r: PackedFloat32Array = PackedFloat32Array()
+static var _reg_biome: PackedStringArray = PackedStringArray()
+static var _reg_amp: PackedFloat32Array = PackedFloat32Array()
+static var _reg_sigma: PackedFloat32Array = PackedFloat32Array()
+static var _lakes: PackedVector3Array = PackedVector3Array()
+
+## Builds the island/region tables. Call once from the main thread before spawning workers (also done lazily).
+static func warm_up() -> void:
+	if _ready_flag: return
+	var w := WorldDef.load_default()
+	var ids := PackedStringArray()
+	var cs := PackedVector2Array()
+	var rs := PackedFloat32Array()
+	var relief := PackedFloat32Array()
+	var index := {}
+	for isl in w.islands():
+		index[str(isl["id"])] = ids.size()
+		ids.append(str(isl["id"]))
+		cs.append(Vector2(float(isl["center"][0]), float(isl["center"][1])))
+		rs.append(float(isl["radius"]))
+		relief.append(30.0 if bool(isl.get("primary", false)) else 12.0)
+	var rid := PackedStringArray()
+	var ri := PackedInt32Array()
+	var rc := PackedVector2Array()
+	var rr := PackedFloat32Array()
+	var rb := PackedStringArray()
+	var ra := PackedFloat32Array()
+	var rsig := PackedFloat32Array()
+	for r in w.regions():
+		rid.append(str(r["id"]))
+		ri.append(int(index.get(str(r["island"]), -1)))
+		rc.append(Vector2(float(r["center"][0]), float(r["center"][1])))
+		rr.append(float(r["radius"]))
+		rb.append(str(r["biome"]))
+		var amp := 0.0
+		match str(r["biome"]):
+			"rocky_hills": amp = 34.0
+			"frost_highlands": amp = 42.0
+			"ember_isle": amp = 26.0
+		ra.append(amp)
+		rsig.append(float(r["radius"]) * 0.55)
+	var lakes := PackedVector3Array()
+	for l in w.landmarks():
+		if str(l.get("kind", "")) == "lake":
+			lakes.append(Vector3(float(l["pos"][0]), float(l["pos"][1]), 420.0))
+	_isl_ids = ids; _isl_c = cs; _isl_r = rs; _isl_relief = relief
+	_reg_ids = rid; _reg_isl = ri; _reg_c = rc; _reg_r = rr; _reg_biome = rb; _reg_amp = ra; _reg_sigma = rsig
+	_lakes = lakes
+	_ready_flag = true
+
+## Index of the island whose (wobbly) coast contains the point, or -1 over open sea. `edge_out[0]` receives the
+## distance to the coast in metres (positive inland) when an island is found.
+static func island_index_at(world_seed: int, x: float, z: float) -> int:
+	if not _ready_flag: warm_up()
+	var p := Vector2(x, z)
+	for i in _isl_ids.size():
+		var r := _isl_r[i]
+		var d := p.distance_to(_isl_c[i])
+		if d > r * (1.0 + COAST_WOBBLE): continue
+		if _coast_radius(world_seed, i, x, z) - d > 0.0: return i
+	return -1
+
+static func _coast_radius(world_seed: int, i: int, x: float, z: float) -> float:
+	var r := _isl_r[i]
+	return r * (1.0 + COAST_WOBBLE * _noise(world_seed + 17 * (i + 1), x, z, 2.2 / r))
+
+static func island_at(world_seed: int, x: float, z: float) -> String:
+	var i := island_index_at(world_seed, x, z)
+	return "" if i < 0 else str(_isl_ids[i])
+
+## Metres from the point to the coast (positive on land, negative at sea / far).
+static func coast_distance_at(world_seed: int, x: float, z: float) -> float:
+	var i := island_index_at(world_seed, x, z)
+	if i < 0: return -1.0
+	return _coast_radius(world_seed, i, x, z) - Vector2(x, z).distance_to(_isl_c[i])
+
+static func region_at(world_seed: int, x: float, z: float) -> String:
+	var i := island_index_at(world_seed, x, z)
+	if i < 0: return ""
+	var k := _nearest_region(world_seed, i, x, z)
+	return "" if k < 0 else str(_reg_ids[k])
+
+static func _nearest_region(world_seed: int, isl: int, x: float, z: float) -> int:
+	var p := Vector2(x, z)
+	var best := -1
+	var best_score := INF
+	var jitter := _noise(world_seed + 7, x, z, 0.0016) * 0.12   # organic region borders
+	for k in _reg_ids.size():
+		if _reg_isl[k] != isl: continue
+		var score := p.distance_to(_reg_c[k]) / _reg_r[k] + jitter * (1.0 if k % 2 == 0 else -1.0)
+		if score < best_score:
+			best_score = score
+			best = k
+	return best
 
 static func height_at(world_seed: int, x: float, z: float) -> float:
-	var distance := Vector2(x, z).length()
-	if distance >= ISLAND_RADIUS: return Rules.WATER_LEVEL - 1.4
-	var edge := clampf((ISLAND_RADIUS - distance) / SHORE_WIDTH, 0.0, 1.0)
+	var i := island_index_at(world_seed, x, z)
+	if i < 0: return Rules.WATER_LEVEL + OPEN_SEA_HEIGHT
+	var center := _isl_c[i]
+	var rel := Vector2(x, z) - center
+	var distance := rel.length()
+	var coast := _coast_radius(world_seed, i, x, z) - distance          # metres inland
+	var shore_w := clampf(_isl_r[i] * 0.012, SHORE_WIDTH, 200.0)
+	var edge := clampf(coast / shore_w, 0.0, 1.0)
 	var shore := smoothstep(0.0, 1.0, edge)
 	var meadow := -0.6 + shore * 4.5          # beach slopes into the sea; spawn area stays ~3.9 m
 	var hills := (_noise(world_seed, x, z, 0.02) * 0.5 + 0.5) * 9.0 + _noise(world_seed + 91, x, z, 0.07) * 1.4
 	var hill_mask := smoothstep(55.0, 140.0, distance) * shore
 	var h := meadow + hills * hill_mask
-	# Mountain (rocky), volcano bump (ember isle) and a lake.
-	var md := Vector2(x, z).distance_to(MOUNTAIN_CENTER)
-	h += 22.0 * exp(-(md * md) / (2.0 * 38.0 * 38.0)) * shore
-	var vd := Vector2(x, z).distance_to(VOLCANO_CENTER)
-	h += 12.0 * exp(-(vd * vd) / (2.0 * 30.0 * 30.0)) * shore
-	var ld := Vector2(x, z).distance_to(LAKE_CENTER)
-	if ld < LAKE_RADIUS:
-		h = lerpf(h, -2.0, 1.0 - smoothstep(8.0, LAKE_RADIUS, ld))
+	# Large-scale relief: only away from the island centre (starter basin untouched) and fading to beach at the coast.
+	var far := smoothstep(300.0, 1500.0, distance)
+	if far > 0.0:
+		var inland := smoothstep(0.0, 1.0, clampf(coast / (_isl_r[i] * 0.10), 0.0, 1.0))
+		var macro := (_noise(world_seed + 301, x, z, 0.0007) * 0.5 + 0.5) * _isl_relief[i]
+		var region_relief := 0.0
+		var p := Vector2(x, z)
+		for k in _reg_ids.size():
+			if _reg_isl[k] != i or _reg_amp[k] <= 0.0: continue
+			var dd := p.distance_to(_reg_c[k])
+			var sg := _reg_sigma[k]
+			if dd < sg * 3.0: region_relief += _reg_amp[k] * exp(-(dd * dd) / (2.0 * sg * sg))
+		h += (macro + region_relief) * far * inland
+	if i == 0:
+		# Legacy starter-basin features (mountain, volcano, lake) keep their exact shape and place.
+		var md := Vector2(x, z).distance_to(MOUNTAIN_CENTER)
+		h += 22.0 * exp(-(md * md) / (2.0 * 38.0 * 38.0)) * shore
+		var vd := Vector2(x, z).distance_to(VOLCANO_CENTER)
+		h += 12.0 * exp(-(vd * vd) / (2.0 * 30.0 * 30.0)) * shore
+		var ld := Vector2(x, z).distance_to(LAKE_CENTER)
+		if ld < LAKE_RADIUS:
+			h = lerpf(h, -2.0, 1.0 - smoothstep(8.0, LAKE_RADIUS, ld))
+	for lk in _lakes:
+		var dl := Vector2(x, z).distance_to(Vector2(lk.x, lk.y))
+		if dl < lk.z:
+			h = lerpf(h, -2.5, 1.0 - smoothstep(lk.z * 0.3, lk.z, dl))
 	return h
 
 static func biome_at(world_seed: int, x: float, z: float) -> String:
 	if is_water(world_seed, x, z): return "coral_reef"
+	var i := island_index_at(world_seed, x, z)
+	if i < 0: return "coral_reef"
 	var distance := Vector2(x, z).length()
-	if distance > ISLAND_RADIUS - SHORE_WIDTH * 0.6: return "shore"
-	if Vector2(x, z).distance_to(VOLCANO_CENTER) < VOLCANO_RADIUS: return "ember_isle"
-	var mountain_distance := Vector2(x, z).distance_to(MOUNTAIN_CENTER)
-	if mountain_distance < 18.0: return "frost_highlands"
-	if mountain_distance < MOUNTAIN_RADIUS: return "rocky_hills"
-	if distance > 90.0 and _noise(world_seed + 7, x, z, 0.02) > 0.2: return "rocky_hills"
-	if distance > 20.0 and x < -25.0 and _noise(world_seed + 13, x, z, 0.035) > -0.2: return "pine_forest"
-	if distance > 45.0 and _noise(world_seed + 21, x, z, 0.05) > 0.35: return "pine_forest"
-	return "meadow"
+	if i == 0 and distance <= STARTER_RADIUS:
+		# Original starter-basin rules (unchanged) so existing worlds keep their resources.
+		if Vector2(x, z).distance_to(VOLCANO_CENTER) < VOLCANO_RADIUS: return "ember_isle"
+		var mountain_distance := Vector2(x, z).distance_to(MOUNTAIN_CENTER)
+		if mountain_distance < 18.0: return "frost_highlands"
+		if mountain_distance < MOUNTAIN_RADIUS: return "rocky_hills"
+		if distance > 90.0 and _noise(world_seed + 7, x, z, 0.02) > 0.2: return "rocky_hills"
+		if distance > 20.0 and x < -25.0 and _noise(world_seed + 13, x, z, 0.035) > -0.2: return "pine_forest"
+		if distance > 45.0 and _noise(world_seed + 21, x, z, 0.05) > 0.35: return "pine_forest"
+		return "meadow"
+	if coast_distance_at(world_seed, x, z) < 60.0: return "shore"
+	var k := _nearest_region(world_seed, i, x, z)
+	var biome := "meadow" if k < 0 else str(_reg_biome[k])
+	# Sprinkle the neighbouring-terrain feel: small rocky / pine patches inside meadow regions.
+	if biome == "meadow" and _noise(world_seed + 7, x, z, 0.004) > 0.45: return "rocky_hills"
+	if biome == "meadow" and _noise(world_seed + 21, x, z, 0.003) > 0.35: return "pine_forest"
+	return biome
 
 static func is_water(world_seed: int, x: float, z: float) -> bool:
 	return height_at(world_seed, x, z) <= Rules.WATER_LEVEL
