@@ -121,9 +121,11 @@ static func transfer_character(source_realm: String, destination_realm: String, 
 	if FileAccess.file_exists(journal_path):
 		var existing := _read_container(journal_path)
 		if str(existing.get("status", "")) == "committed":
+			_sync_transfer_profile(existing)
 			return {"ok": true, "duplicate": true}
 		if not _apply_transfer_after_images(existing):
 			return {"ok": false, "error": "recovery_required"}
+		_sync_transfer_profile(existing)
 		existing["status"] = "committed"
 		_write_atomic(journal_path, existing)
 		return {"ok": true, "duplicate": true}
@@ -152,6 +154,8 @@ static func transfer_character(source_realm: String, destination_realm: String, 
 		return {"ok": false, "error": "journal_write_failed"}
 	if not _apply_transfer_after_images(journal):
 		return {"ok": false, "error": "recovery_required"}
+	if not _sync_transfer_profile(journal):
+		return {"ok": false, "error": "profile_sync_required"}
 	journal["status"] = "committed"
 	if not _write_atomic(journal_path, journal):
 		return {"ok": false, "error": "commit_marker_write_failed"}
@@ -168,11 +172,22 @@ static func recover_pending_transactions() -> int:
 		var journal := _read_container(ROOT + "transactions/" + filename)
 		if str(journal.get("kind", "")) != "character_transfer" or str(journal.get("status", "")) == "committed":
 			continue
-		if _apply_transfer_after_images(journal):
+		if _apply_transfer_after_images(journal) and _sync_transfer_profile(journal):
 			journal["status"] = "committed"
 			if _write_atomic(ROOT + "transactions/" + filename, journal):
 				recovered += 1
 	return recovered
+
+static func _sync_transfer_profile(journal: Dictionary) -> bool:
+	var player_id := str(journal.get("player_id", ""))
+	var destination_realm := str(journal.get("destination_realm", ""))
+	var destination_after = journal.get("destination_after", {})
+	if not _valid_id(player_id) or not _valid_id(destination_realm) or typeof(destination_after) != TYPE_DICTIONARY:
+		return false
+	var players: Dictionary = destination_after.get("players", {})
+	if not players.has(player_id):
+		return false
+	return sync_portable_character(player_id, players[player_id], destination_realm)
 
 static func _apply_transfer_after_images(journal: Dictionary) -> bool:
 	var source_realm := str(journal.get("source_realm", ""))
