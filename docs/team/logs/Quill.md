@@ -178,3 +178,5 @@ NEXT: Claude with Godot should inspect run `43695804513` for static checks, reso
 - An earlier Android run `43843655676` failed because it checked out the branch before the generated 100K assets had been committed (it saw the previous ~36K GLBs); it is superseded by the run against commit `6701890`.
 
 - Compatibility refinement: `RigSync` now uses spring-damped skirt/hair motion only when an owner-hero profile is explicitly supplied. Other rigs retain their legacy secondary motion, avoiding an unintended global animation change.
+
+- Follow-up CI run `43843645258` also completed successfully after rebuilding the four assets and re-running Godot import/tests/checks. Its mesh-export phase still logged `!is_inside_tree()` because `export_mesh.gd` executed in `_init()` before the SceneTree was initialized (separate from the `OwnerHeroes.build()` warning fixed in `6701890`). Changed the exporter entry point to `_initialize()` in commit `06a126a9308943f1d8429596b32bdeb06c4a479a`; a fresh asset rebuild is required to verify transform warnings are gone.
