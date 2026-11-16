@@ -86,3 +86,4 @@ NEXT: menu music, music ducking under panels, chiptune SFX (Lyra/Quill).
 ## 2026-11-16 pet XP sharing + evolution
 - Added `PetEvolutionSystem`, `data/pet_evolution.json` (wolf/cow chains, 5 stages), `pet_evolve` command, Evolve button, 6 new creatures + models, test `test_v062_pet_evolution.gd` (1303 tests pass), `docs/PET_EVOLUTION.md`.
 - Next (Atlas): placeholder-visual audit with the model library; calm/scary music.
+- Same day: every tameable pet now evolves (generic fallback) into a humanoid maiden; 14 structure + 8 plant drop-in models from the library; 1586 tests green.

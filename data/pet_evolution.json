@@ -16,24 +16,1086 @@
   },
   "families": {
     "wolf": {
-      "base_species": ["wolf", "black_wolf"],
+      "base_species": [
+        "wolf",
+        "black_wolf",
+        "grey_wolf",
+        "black_alpha_wolf",
+        "brown_wolf",
+        "brown_alpha_wolf"
+      ],
       "steps": [
-        {"partner_species": ["wolf", "black_wolf"], "min_level": 5, "partner_min_level": 5, "form": "werewolf_2", "skills": ["howl"]},
-        {"partner_species": ["black_alpha_wolf"], "min_level": 10, "partner_min_level": 10, "form": "werewolf_3", "skills": ["rend"]},
-        {"partner_species": ["brown_wolf"], "min_level": 15, "partner_min_level": 15, "form": "werewolf_4", "skills": ["moon_leap"]},
-        {"partner_species": ["brown_alpha_wolf"], "min_level": 20, "partner_min_level": 20, "form": "werewolf_5", "skills": ["pack_call"]},
-        {"partner_species": ["grey_wolf", "brown_alpha_wolf", "black_alpha_wolf"], "min_level": 25, "partner_min_level": 25, "form": "wolf_maiden", "skills": ["moon_blessing"], "final_type": "wolf_maiden"}
+        {
+          "partner_species": [
+            "wolf",
+            "black_wolf",
+            "grey_wolf"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "werewolf_2",
+          "skills": [
+            "howl"
+          ]
+        },
+        {
+          "partner_species": [
+            "black_alpha_wolf"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "werewolf_3",
+          "skills": [
+            "rend"
+          ]
+        },
+        {
+          "partner_species": [
+            "brown_wolf"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "werewolf_4",
+          "skills": [
+            "moon_leap"
+          ]
+        },
+        {
+          "partner_species": [
+            "brown_alpha_wolf"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "werewolf_5",
+          "skills": [
+            "pack_call"
+          ]
+        },
+        {
+          "partner_species": [
+            "grey_wolf",
+            "brown_alpha_wolf",
+            "black_alpha_wolf"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "wolf_maiden",
+          "skills": [
+            "moon_blessing"
+          ],
+          "final_type": "wolf_maiden"
+        }
       ]
     },
     "cow": {
-      "base_species": ["cow"],
+      "base_species": [
+        "cow"
+      ],
       "steps": [
-        {"partner_species": ["cow"], "min_level": 5, "partner_min_level": 5, "form": "cow_2", "skills": ["rich_milk"]},
-        {"partner_species": ["bull"], "min_level": 10, "partner_min_level": 10, "form": "cow_3", "skills": ["stomp"]},
-        {"partner_species": ["cow"], "min_level": 15, "partner_min_level": 15, "form": "cow_4", "skills": ["golden_milk"]},
-        {"partner_species": ["bull"], "min_level": 20, "partner_min_level": 20, "form": "cow_5", "skills": ["herd_charge"]},
-        {"partner_species": ["cow", "bull"], "min_level": 25, "partner_min_level": 25, "form": "cow_maiden", "skills": ["harvest_blessing"], "final_type": "cow_maiden"}
+        {
+          "partner_species": [
+            "cow"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "cow_2",
+          "skills": [
+            "rich_milk"
+          ]
+        },
+        {
+          "partner_species": [
+            "bull"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "cow_3",
+          "skills": [
+            "stomp"
+          ]
+        },
+        {
+          "partner_species": [
+            "cow"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "cow_4",
+          "skills": [
+            "golden_milk"
+          ]
+        },
+        {
+          "partner_species": [
+            "bull"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "cow_5",
+          "skills": [
+            "herd_charge"
+          ]
+        },
+        {
+          "partner_species": [
+            "cow",
+            "bull"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "cow_maiden",
+          "skills": [
+            "harvest_blessing"
+          ],
+          "final_type": "cow_maiden"
+        }
+      ]
+    },
+    "woolpuff": {
+      "base_species": [
+        "woolpuff"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "woolpuff"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "woolpuff_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "woolpuff"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "woolpuff_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "woolpuff"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "woolpuff_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "woolpuff"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "woolpuff_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "woolpuff"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "woolpuff_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "woolpuff_maiden"
+        }
+      ]
+    },
+    "boar": {
+      "base_species": [
+        "tusk_boar",
+        "boar"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "tusk_boar",
+            "boar"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "boar_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "tusk_boar",
+            "boar"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "boar_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "tusk_boar",
+            "boar"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "boar_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "tusk_boar",
+            "boar"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "boar_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "tusk_boar",
+            "boar"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "boar_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "boar_maiden"
+        }
+      ]
+    },
+    "sky_stag": {
+      "base_species": [
+        "sky_stag"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "sky_stag"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "sky_stag_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "sky_stag"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "sky_stag_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "sky_stag"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "sky_stag_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "sky_stag"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "sky_stag_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "sky_stag"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "sky_stag_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "sky_stag_maiden"
+        }
+      ]
+    },
+    "chicken": {
+      "base_species": [
+        "chicken"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "chicken"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "chicken_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "chicken"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "chicken_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "chicken"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "chicken_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "chicken"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "chicken_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "chicken"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "chicken_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "chicken_maiden"
+        }
+      ]
+    },
+    "pig": {
+      "base_species": [
+        "pig"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "pig"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "pig_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "pig"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "pig_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "pig"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "pig_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "pig"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "pig_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "pig"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "pig_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "pig_maiden"
+        }
+      ]
+    },
+    "bull": {
+      "base_species": [
+        "bull"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "bull"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "bull_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "bull"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "bull_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "bull"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "bull_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "bull"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "bull_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "bull"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "bull_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "bull_maiden"
+        }
+      ]
+    },
+    "rabbit": {
+      "base_species": [
+        "rabbit"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "rabbit"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "rabbit_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "rabbit"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "rabbit_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "rabbit"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "rabbit_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "rabbit"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "rabbit_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "rabbit"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "rabbit_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "rabbit_maiden"
+        }
+      ]
+    },
+    "horse": {
+      "base_species": [
+        "brown_horse",
+        "white_horse",
+        "horse"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "brown_horse",
+            "white_horse",
+            "horse"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "horse_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "brown_horse",
+            "white_horse",
+            "horse"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "horse_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "brown_horse",
+            "white_horse",
+            "horse"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "horse_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "brown_horse",
+            "white_horse",
+            "horse"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "horse_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "brown_horse",
+            "white_horse",
+            "horse"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "horse_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "horse_maiden"
+        }
+      ]
+    },
+    "ember_drake": {
+      "base_species": [
+        "ember_drake"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "ember_drake"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "ember_drake_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "ember_drake"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "ember_drake_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "ember_drake"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "ember_drake_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "ember_drake"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "ember_drake_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "ember_drake"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "ember_drake_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "ember_drake_maiden"
+        }
+      ]
+    },
+    "frost_lynx": {
+      "base_species": [
+        "frost_lynx"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "frost_lynx"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "frost_lynx_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "frost_lynx"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "frost_lynx_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "frost_lynx"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "frost_lynx_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "frost_lynx"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "frost_lynx_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "frost_lynx"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "frost_lynx_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "frost_lynx_maiden"
+        }
+      ]
+    },
+    "mossback_turtle": {
+      "base_species": [
+        "mossback_turtle"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "mossback_turtle"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "mossback_turtle_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "mossback_turtle"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "mossback_turtle_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "mossback_turtle"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "mossback_turtle_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "mossback_turtle"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "mossback_turtle_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "mossback_turtle"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "mossback_turtle_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "mossback_turtle_maiden"
+        }
+      ]
+    },
+    "cinder_hawk": {
+      "base_species": [
+        "cinder_hawk"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "cinder_hawk"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "cinder_hawk_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "cinder_hawk"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "cinder_hawk_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "cinder_hawk"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "cinder_hawk_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "cinder_hawk"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "cinder_hawk_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "cinder_hawk"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "cinder_hawk_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "cinder_hawk_maiden"
+        }
+      ]
+    },
+    "glacial_wyrm": {
+      "base_species": [
+        "glacial_wyrm"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "glacial_wyrm"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "glacial_wyrm_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "glacial_wyrm"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "glacial_wyrm_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "glacial_wyrm"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "glacial_wyrm_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "glacial_wyrm"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "glacial_wyrm_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "glacial_wyrm"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "glacial_wyrm_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "glacial_wyrm_maiden"
+        }
+      ]
+    },
+    "sheep": {
+      "base_species": [
+        "sheep"
+      ],
+      "steps": [
+        {
+          "partner_species": [
+            "sheep"
+          ],
+          "min_level": 5,
+          "partner_min_level": 5,
+          "form": "sheep_2",
+          "skills": [
+            "tough_hide"
+          ]
+        },
+        {
+          "partner_species": [
+            "sheep"
+          ],
+          "min_level": 10,
+          "partner_min_level": 10,
+          "form": "sheep_3",
+          "skills": [
+            "keen_senses"
+          ]
+        },
+        {
+          "partner_species": [
+            "sheep"
+          ],
+          "min_level": 15,
+          "partner_min_level": 15,
+          "form": "sheep_4",
+          "skills": [
+            "second_wind"
+          ]
+        },
+        {
+          "partner_species": [
+            "sheep"
+          ],
+          "min_level": 20,
+          "partner_min_level": 20,
+          "form": "sheep_5",
+          "skills": [
+            "fortune"
+          ]
+        },
+        {
+          "partner_species": [
+            "sheep"
+          ],
+          "min_level": 25,
+          "partner_min_level": 25,
+          "form": "sheep_maiden",
+          "skills": [
+            "maiden_blessing"
+          ],
+          "final_type": "sheep_maiden"
+        }
       ]
     }
+  },
+  "generic": {
+    "_doc": "Fallback for tameable species without a custom family: partner must be the same species.",
+    "steps": [
+      {
+        "min_level": 5,
+        "partner_min_level": 5,
+        "form": "stage_2",
+        "skills": [
+          "tough_hide"
+        ]
+      },
+      {
+        "min_level": 10,
+        "partner_min_level": 10,
+        "form": "stage_3",
+        "skills": [
+          "keen_senses"
+        ]
+      },
+      {
+        "min_level": 15,
+        "partner_min_level": 15,
+        "form": "stage_4",
+        "skills": [
+          "second_wind"
+        ]
+      },
+      {
+        "min_level": 20,
+        "partner_min_level": 20,
+        "form": "stage_5",
+        "skills": [
+          "fortune"
+        ]
+      },
+      {
+        "min_level": 25,
+        "partner_min_level": 25,
+        "form": "pet_maiden",
+        "skills": [
+          "maiden_blessing"
+        ],
+        "final_type": "pet_maiden"
+      }
+    ]
   }
 }

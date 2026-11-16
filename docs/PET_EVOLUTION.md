@@ -18,3 +18,12 @@
 - Spawn the new wolf variants in biomes (SpawnSystem), tame foods, and show stage/skills in the pet card (Lyra/Cedar).
 - Skill effects for `howl`, `rend`, `moon_leap`, `pack_call`, `moon_blessing`, cow skills (currently only names; aura is live).
 - Dedicated black/brown wolf and maiden art; real animations (attack/idle) for the maiden.
+
+## Update: all tameable pets evolve
+Every tameable species (companion, mount, farm/livestock, modded `gl_*`) has a 5-stage family. Custom chains: wolf, cow; shared families: horse, boar; all others (and unknown species) use `generic` in `data/pet_evolution.json` (same-species partner, levels 5/10/15/20/25). The final stage turns the pet into a humanoid maiden (`<family>_maiden`, or `pet_maiden`), always role `companion`, using the animated library characters via `ModelOverride.CREATURE_ALIAS`.
+
+## Placeholder audit (Atlas, 2026-11-16)
+Added library models (private-use, licences per docs/THIRD_PARTY.md) as drop-ins:
+- structures: stone_wall, fence, crop_field, beacon, hearth_cornerstone, portal_shop, map_portal, production_basket, boss_altar, dungeon_entrance, home_sign, workbench, animal_pen, floor_wood
+- plants: clay_bank, copper_vein, wheat/corn/soybean/potato patch, coral_cluster, seaweed_patch
+Still procedural (no fitting library model): campfire, furnace, well, anvil, bed, alchemy_table, aquarium, sleeping_bag, walls/roofs/stairs/windows, beehive, hawk_nest, mossback_shell; creatures tusk_boar, boar, brown_bear, mossback_turtle; item icons (rpg_items/ultimate_food could become 3D icons); player weapons/armor in hand.

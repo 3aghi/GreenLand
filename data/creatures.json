@@ -683,5 +683,245 @@
       "role": "none"
     },
     "loot_table": "loot_woolpuff"
+  },
+  "woolpuff_maiden": {
+    "name_key": "creature.woolpuff_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "boar_maiden": {
+    "name_key": "creature.boar_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "sky_stag_maiden": {
+    "name_key": "creature.sky_stag_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "chicken_maiden": {
+    "name_key": "creature.chicken_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "pig_maiden": {
+    "name_key": "creature.pig_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "bull_maiden": {
+    "name_key": "creature.bull_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "rabbit_maiden": {
+    "name_key": "creature.rabbit_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "horse_maiden": {
+    "name_key": "creature.horse_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "ember_drake_maiden": {
+    "name_key": "creature.ember_drake_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "frost_lynx_maiden": {
+    "name_key": "creature.frost_lynx_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "mossback_turtle_maiden": {
+    "name_key": "creature.mossback_turtle_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "cinder_hawk_maiden": {
+    "name_key": "creature.cinder_hawk_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "glacial_wyrm_maiden": {
+    "name_key": "creature.glacial_wyrm_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "sheep_maiden": {
+    "name_key": "creature.sheep_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "loot_table": "loot_woolpuff",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    }
+  },
+  "pet_maiden": {
+    "name_key": "creature.pet_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    },
+    "loot_table": "loot_woolpuff"
   }
 }

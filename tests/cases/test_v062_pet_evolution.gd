@@ -61,3 +61,20 @@ func run(t: TestCtx) -> void:
 	p["hp"] = 50.0
 	for i in int(Simulation.TICK_RATE * 7): sim.step()
 	t.check(float(p["hp"]) > 50.0, "maiden aura heals the owner")
+	test_all_tameable(t, data)
+
+
+## Every tameable species must have an evolution family ending in a maiden form.
+func test_all_tameable(t: TestCtx, data: GameData) -> void:
+	var sim := Simulation.new(data)
+	for id in data.table("creatures"):
+		var def: Dictionary = data.table("creatures")[id]
+		if not bool(def.get("tameable", false)): continue
+		var fam := PetEvolutionSystem.family_of(sim, str(id))
+		t.check(not fam.is_empty(), "tameable %s has an evolution family" % id)
+		if fam.is_empty(): continue
+		var steps: Array = fam["def"]["steps"]
+		t.eq(steps.size(), 5, "%s has 5 stages" % id)
+		var final_type := str((steps[4] as Dictionary).get("final_type", ""))
+		t.check(data.has_def("creatures", final_type), "%s final form %s exists" % [id, final_type])
+		t.check(ModelOverride.CREATURE_ALIAS.has(final_type), "%s has a humanoid model" % final_type)

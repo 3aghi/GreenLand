@@ -14,7 +14,20 @@ extends RefCounted
 const EXTS := ["glb", "gltf"]
 const FOLDER := {"creature": "creatures", "node": "plants", "structure": "structures"}
 
+## Final pet forms ("maidens") reuse the animated humanoid library models instead of duplicating the files.
+const CREATURE_ALIAS := {
+	"wolf_maiden": "animated_woman", "cow_maiden": "witch", "woolpuff_maiden": "medieval", "boar_maiden": "punk",
+	"sky_stag_maiden": "sci_fi_character", "chicken_maiden": "adventurer", "pig_maiden": "soldier", "bull_maiden": "suit",
+	"rabbit_maiden": "worker", "horse_maiden": "animated_woman", "ember_drake_maiden": "witch", "frost_lynx_maiden": "medieval",
+	"mossback_turtle_maiden": "punk", "cinder_hawk_maiden": "sci_fi_character", "glacial_wyrm_maiden": "adventurer", "sheep_maiden": "soldier",
+	"pet_maiden": "animated_woman", "black_wolf": "shadow_wolf", "black_alpha_wolf": "shadow_wolf", "brown_wolf": "wolf", "brown_alpha_wolf": "grey_wolf",
+}
+
 static func find(kind: String, id: String) -> String:
+	if kind == "creature" and CREATURE_ALIAS.has(id):
+		var a: String = CREATURE_ALIAS[id]
+		for p in ["res://assets/models/heroes/%s.glb" % a, "res://assets/models/creatures/%s.glb" % a]:
+			if ResourceLoader.exists(p): return p
 	var folder: String = FOLDER.get(kind, "")
 	if folder == "": return ""
 	for e in EXTS:

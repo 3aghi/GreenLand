@@ -713,5 +713,20 @@
   "creature.wolf_maiden": "بانوی گرگ",
   "creature.cow_maiden": "بانوی گاو",
   "petui.evolve_action": "تکامل",
-  "petui.confirm_evolve": "پت اول تکامل پیدا کند؟ پت دوم مصرف می‌شود. گونه و حداقل سطح به مرحله بستگی دارد."
+  "petui.confirm_evolve": "پت اول تکامل پیدا کند؟ پت دوم مصرف می‌شود. گونه و حداقل سطح به مرحله بستگی دارد.",
+  "creature.woolpuff_maiden": "بانوی پشمالو",
+  "creature.boar_maiden": "بانوی گراز نیش‌دار",
+  "creature.sky_stag_maiden": "بانوی گوزن آسمانی",
+  "creature.chicken_maiden": "بانوی مرغ",
+  "creature.pig_maiden": "بانوی خوک",
+  "creature.bull_maiden": "بانوی گاو نر",
+  "creature.rabbit_maiden": "بانوی خرگوش",
+  "creature.horse_maiden": "بانوی اسب قهوه‌ای",
+  "creature.ember_drake_maiden": "بانوی اژدهای اخگری",
+  "creature.frost_lynx_maiden": "بانوی سیاه‌گوش یخی",
+  "creature.mossback_turtle_maiden": "بانوی لاک‌پشت خزه‌ای",
+  "creature.cinder_hawk_maiden": "بانوی شاهین اخگری",
+  "creature.glacial_wyrm_maiden": "بانوی اژدهای یخ‌زاد",
+  "creature.sheep_maiden": "بانوی گوسفند",
+  "creature.pet_maiden": "بانو"
 }

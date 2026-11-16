@@ -73,7 +73,7 @@ func _aura(sim: Simulation, aura: Dictionary) -> void:
 
 static func is_companion_of(pet: Dictionary, owner_id: String) -> bool:
 	return bool(pet.get("tamed", false)) and bool(pet.get("alive", true)) \
-		and str(pet.get("owner", "")) == owner_id and str(pet.get("role", "")) == "companion"
+		and str(pet.get("owner", "")) == owner_id and (pet.get("expedition", {}) as Dictionary).is_empty()
 
 
 ## Adds xp to one pet and handles level-ups (shared by xp sharing and kills).
@@ -112,23 +112,29 @@ static func damage_mult(sim: Simulation, pet: Dictionary) -> float:
 	return 1.0 + float(b.get("damage_per_stage", 0.25)) * float(int(pet.get("pet_form", 0)))
 
 
-## The family dict {id, def} a species belongs to ({} when none).
+## The family {id, def} a species belongs to. Species without a custom family get the generic one (same-species partner).
 static func family_of(sim: Simulation, species: String) -> Dictionary:
 	var fams: Dictionary = sim.data.get_def("pet_evolution", "families")
 	for fid in fams:
 		var fam: Dictionary = fams[fid]
 		if species in (fam.get("base_species", []) as Array):
 			return {"id": str(fid), "def": fam}
-	return {}
+	var gen: Dictionary = sim.data.table("pet_evolution").get("generic", {})
+	if gen.is_empty() or species.is_empty(): return {}
+	var steps: Array = []
+	for st in gen.get("steps", []):
+		var s: Dictionary = (st as Dictionary).duplicate(true)
+		s["partner_species"] = [species]
+		steps.append(s)
+	return {"id": species, "def": {"base_species": [species], "steps": steps}}
 
 
 ## The step needed to evolve this pet next ({} when it is not evolvable or already final).
 static func next_step(sim: Simulation, pet: Dictionary) -> Dictionary:
-	var fid := str(pet.get("pet_family", ""))
-	if fid.is_empty():
-		fid = str(family_of(sim, str(pet.get("type", ""))).get("id", ""))
-	if fid.is_empty(): return {}
-	var steps: Array = sim.data.get_def("pet_evolution", "families").get(fid, {}).get("steps", [])
+	var species := str(pet.get("origin_type", pet.get("type", "")))
+	var fam := family_of(sim, species)
+	if fam.is_empty(): return {}
+	var steps: Array = fam["def"].get("steps", [])
 	var stage := int(pet.get("pet_form", 0))
 	if stage >= steps.size(): return {}
 	return steps[stage]
@@ -162,6 +168,8 @@ func _cmd_evolve(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var final_type := str(step.get("final_type", ""))
 	if not final_type.is_empty():
 		target["origin_type"] = str(target.get("type", ""))
+		target["origin_role"] = str(target.get("role", ""))
+		target["role"] = "companion"   # the maiden always follows and fights beside the owner
 		target["type"] = final_type
 		var fdef := sim.data.get_def("creatures", final_type)
 		if fdef.has("hp"): target["base_max_hp"] = float(fdef["hp"])

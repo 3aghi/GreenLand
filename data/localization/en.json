@@ -713,5 +713,20 @@
   "creature.wolf_maiden": "Wolf Maiden",
   "creature.cow_maiden": "Cow Maiden",
   "petui.evolve_action": "Evolve",
-  "petui.confirm_evolve": "Evolve the first pet? The second pet is consumed. Species and minimum levels depend on the stage."
+  "petui.confirm_evolve": "Evolve the first pet? The second pet is consumed. Species and minimum levels depend on the stage.",
+  "creature.woolpuff_maiden": "Woolpuff Maiden",
+  "creature.boar_maiden": "Tusk Boar Maiden",
+  "creature.sky_stag_maiden": "Sky Stag Maiden",
+  "creature.chicken_maiden": "Chicken Maiden",
+  "creature.pig_maiden": "Pig Maiden",
+  "creature.bull_maiden": "Bull Maiden",
+  "creature.rabbit_maiden": "Rabbit Maiden",
+  "creature.horse_maiden": "Brown Horse Maiden",
+  "creature.ember_drake_maiden": "Ember Drake Maiden",
+  "creature.frost_lynx_maiden": "Frost Lynx Maiden",
+  "creature.mossback_turtle_maiden": "Mossback Turtle Maiden",
+  "creature.cinder_hawk_maiden": "Cinder Hawk Maiden",
+  "creature.glacial_wyrm_maiden": "Glacial Wyrm Maiden",
+  "creature.sheep_maiden": "Sheep Maiden",
+  "creature.pet_maiden": "Maiden"
 }
