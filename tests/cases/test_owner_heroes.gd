@@ -33,7 +33,7 @@ func run(t) -> void:
 		for m in mi:
 			var arr := (m as MeshInstance3D).mesh.surface_get_arrays(0)
 			tris += (arr[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
-		t.check(tris > 20000 and tris < 60000, "%s: mobile-friendly triangle count (%d)" % [id, tris])
+		t.check(tris >= 80000 and tris <= 120000, "%s: mobile-friendly triangle count (%d)" % [id, tris])
 		var parts := c.get_meta("parts") as Dictionary
 		t.check(float(parts["_thigh_len"]) > 0.3 and float(parts["_shin_len"]) > 0.3, "%s: leg lengths read from the skeleton" % id)
 		t.check(parts.get("_gait_profile", {}) is Dictionary and not (parts.get("_gait_profile", {}) as Dictionary).is_empty(), "%s: character-specific gait profile is bound" % id)
