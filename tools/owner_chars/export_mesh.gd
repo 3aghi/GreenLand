@@ -17,7 +17,8 @@ func _init() -> void:
 		return
 	var model := scene.instantiate()
 	root.add_child(model)
-	model.force_update_transform()
+	if model is Node3D:
+		(model as Node3D).force_update_transform()
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
 	if meshes.is_empty():
 		push_error("no mesh in " + args[0])
