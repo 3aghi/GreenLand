@@ -419,7 +419,7 @@ func _pose_gait(dt: float) -> void:
 	var torso_roll := -0.02 * cos(_phase) * _profile_scale("torso_roll_scale")
 	var lean: float = gp["lean"]
 	var nod := absf(sin(_phase)) * 0.02
-	_pose_core(pelvis_yaw, pelvis_roll, torso_yaw, torso_roll, -lean - nod)
+	_pose_core(pelvis_yaw, pelvis_roll, torso_yaw, torso_roll, -lean - nod, _profile_scale("chest_share", 0.35))
 	# Head stays level and looks where the body goes.
 	_add("head", Vector3(lean * 0.85 - nod * 0.6, -torso_yaw * 0.8, -torso_roll * 0.8))
 	# Arms swing against their own-side leg; the elbow folds more as the hand comes forward.
@@ -429,7 +429,7 @@ func _pose_gait(dt: float) -> void:
 		var ph2 := _phase + PI * float(side)
 		var swing := -arm_amp * (sin(ph2) + 0.1 * sin(2.0 * ph2)) + 0.05
 		var sfx2 := "_l" if side == 0 else "_r"
-		var inward := (0.08 - 0.07 * g) * (1.0 if side == 0 else -1.0)
+		var inward := (0.08 - 0.07 * g) * _profile_scale("arm_open_scale") * (1.0 if side == 0 else -1.0)
 		_add("arm" + sfx2, Vector3(swing, 0, inward))
 		_add("fore" + sfx2, Vector3(clampf(elbow + 0.55 * swing, 0.08, 2.2), 0, 0))
 	# Hair and cape trail behind the movement, with a bounce at each footfall.
