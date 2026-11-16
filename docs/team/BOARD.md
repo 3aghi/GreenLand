@@ -168,6 +168,6 @@
 
 
 ## Orion — Realm persistence / offline sync (2026-11-16)
-- IN PROGRESS (Orion): implement account-global portable profile, realm-scoped snapshots, idempotent sync outbox and crash-recoverable character transfer primitives under `src/net/realm_persistence.gd`.
+- DONE (Orion, PR #14): account-global portable profile, realm-scoped snapshots, idempotent sync outbox, crash-recoverable character transfer, global one-home claim and journaled whole-home relocation (home aggregate + linked structures + storage/production/permissions; stone consumed in committed profile after validation). Runtime verification remains pending.
 - IN PROGRESS (Orion + Cedar): migration of legacy map travel into realm selection/travel must preserve one canonical world topology; do not change Cedar's `MapSystem` without coordinated handoff.
 - VERIFY (Atlas/Cedar): run `test_realm_persistence.gd` through the scene test runner; review startup recovery and save compatibility. GPT implementation is not runtime-verified.
