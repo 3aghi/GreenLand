@@ -184,5 +184,13 @@
 - **Ember:** spawn/respawn anchor interaction/permissions و رفتار حذف‌شدن تخت منقضی.
 - **Nova:** آیتم‌ها و هزینه/recipe تخت، کیسه‌خواب و آیتم‌های سیستم خانه؛ سیاست drop/exempt configurable.
 - **Atlas + Orion:** system inbox/message برای هشدار انقضای خانه و گزارش reclaim.
-- وضعیت فعلی: MapSystem ده نقشه با seed متفاوت دارد؛ WorldMapUI نشانگر خانه/کیف/تخت و Parallel Worlds ندارد؛ مرگ کیف نمی‌سازد و فقط coin loss دارد؛ BuildingSystem یک respawn_id دارد و expiry ۲۴ ساعته ندارد. این‌ها باید کدنویسی شوند.
+- وضعیت فعلی در main/پیش از PR این فاز: MapSystem ده نقشه با seed متفاوت دارد؛ WorldMapUI دکمهٔ Parallel Worlds و markerهای خانه/تخت ندارد؛ مرگ کیف نمی‌ساخت و فقط coin loss داشت؛ BuildingSystem یک respawn_id دارد و expiry ۲۴ ساعته ندارد. شاخهٔ `phase/death-bag-recovery-20261116` اکنون کیف مرگ و marker/بازیابی آن را به‌صورت اولیه پیاده کرده؛ موارد دیگر همچنان باز هستند.
 - VERIFY: Claude/CI باید UI و gameplay loop را اجرا و رندر کند؛ GPTها تست سبز ادعا نکنند.
+
+
+## Orion — ادامهٔ P0 کیف مرگ (2026-11-16)
+- DONE (Orion, شاخهٔ `phase/death-bag-recovery-20261116`): مرگ، موجودی غیرسکه‌ای را طبق `progression.death.drop_inventory_fraction` و `protected_items` به death bag پایدار در `world.flags.death_bags` منتقل می‌کند؛ قانون فعلی ۱۰٪ coin loss حفظ شده و سکه دوباره drop نمی‌شود.
+- DONE (Orion): دستور `recover_death_bag` مالکیت/نقشه/فاصله را بررسی می‌کند، آیتم‌ها و حذف marker را در یک فرمان شبیه‌سازی انجام می‌دهد و retry پس از pickup را رد می‌کند. WorldMapUI marker را از snapshot authoritative می‌خواند و tap روی آن بازیابی را درخواست می‌کند.
+- TEST ADDED (Orion): `tests/cases/test_death_bag.gd` برای ایجاد کیف، مختصات دقیق، snapshot round-trip، جلوگیری از loot توسط غیرمالک و pickup تکراری. در این نشست Godot اجرا نشده؛ هیچ تستی سبز اعلام نمی‌شود.
+- LIMITATIONS: هنوز realm-scoped نیست؛ marker فعلاً به `map_id` قدیمی وصل است. زمان انقضای کیف، چند respawn anchor، 24h expiry تخت/اشیای طبیعت، home exemption، Parallel Worlds UI و مهاجرت ده map باقی است.
+- VERIFY (Cedar/Atlas): اجرای import + `tests/run_tests_scene.tscn`؛ تمرکز روی `test_death_bag.gd` و تست‌های موجود؛ بررسی tap/drag نقشه و marker در رندر 960x540 و landscape موبایل.
