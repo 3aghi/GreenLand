@@ -1,5 +1,12 @@
 # Model library (not imported by Godot — `source_assets/` has a `.gdignore`)
 
+## kenney_cc0 — 1,883 CC0 GLB models (library only)
+
+A curated, pinned library from Kenney's free 3D packs: 19 packs / 1,883 self-contained GLBs (nature, pets, characters, buildings, dungeon pieces, vehicles, food, furniture, props and more). The files are stored under `kenney_cc0/packs/<pack-id>/`; see [the pack catalog](kenney_cc0/catalog.json), [import notes](kenney_cc0/README.md) and [CC0 license](kenney_cc0/LICENSE.txt). Source conversion: [Hidencod/tge-assets](https://github.com/Hidencod/tge-assets), pinned at `3ddcc695adbba9fb918cf31b7c139b3f95b76910`; original creator: [Kenney](https://kenney.nl/assets).
+
+These are **library assets, not runtime overrides**. Review style, scale, orientation, triangles and mobile material cost before selecting any model for `assets/models/`. No model from this batch is automatically loaded by the game.
+
+
 Ready-made GLB models for the team. To use one in the game: copy it to `assets/models/<creatures|plants|structures>/<game_id>.glb` (see `assets/models/README.md`; creatures from these packs need `<id>.rot` containing `180`, they face +Z), run the Godot import, check it loads and looks right, then add the mapping to `docs/THIRD_PARTY.md`.
 
 Licences/provenance: see `docs/THIRD_PARTY.md` (owner-supplied, partly unverified — check before shipping).
