@@ -22,7 +22,7 @@ jobs:
       - name: Import project resources
         run: timeout 500 godot --headless --editor --path . --import
       - name: Run GDScript tests
-        run: timeout 500 godot --headless --path . -s res://tests/run_tests.gd
+        run: timeout 500 godot --headless --path . res://tests/run_tests_scene.tscn
       - name: Install Android export prerequisites
         shell: sh
         run: |

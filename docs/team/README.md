@@ -11,7 +11,7 @@
 5. در BOARD یک کار از حوزهٔ خودتان انتخاب کنید و `IN PROGRESS (Name)` بزنید. یک کار را فقط یک نفر مالک باشد؛ همکاری بین حوزه‌ها باید در BOARD ثبت شود.
 
 ## پایان هر جلسه
-1. `timeout 500 godot --headless --path . -s res://tests/run_tests.gd` و `timeout 300 python3 tools/check_all.py` را اجرا کنید؛ import پروژه را هم بررسی کنید. فقط نتیجهٔ واقعی را گزارش کنید.
+1. `timeout 500 godot --headless --path . res://tests/run_tests_scene.tscn` و `timeout 300 python3 tools/check_all.py` را اجرا کنید؛ import پروژه را هم بررسی کنید. فقط نتیجهٔ واقعی را گزارش کنید.
 2. فقط لاگ خودتان را در `docs/team/logs/<name>.md` اضافه کنید.
 3. BOARD را با وضعیت، کارهای بعدی، مالک و وابستگی‌ها به‌روز کنید.
 4. commit کوچک و واضح بسازید. تغییرات دیگران را حفظ کنید؛ force push ممنوع.
