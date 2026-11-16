@@ -175,7 +175,7 @@ static func relocate_home(account_id: String, source_realm: String, destination_
 	var journal_path := _transaction_path(operation_id)
 	if FileAccess.file_exists(journal_path):
 		var prior := _read_container(journal_path)
-		if str(prior.get("kind", "")) != "home_relocation" or str(prior.get("account_id", "")) != account_id or str(prior.get("home_id", "")) != home_id or str(prior.get("source_realm", "")) != source_realm or str(prior.get("destination_realm", "")) != destination_realm:
+		if str(prior.get("kind", "")) != "home_relocation" or str(prior.get("account_id", "")) != account_id or str(prior.get("home_id", "")) != home_id or str(prior.get("source_realm", "")) != source_realm or str(prior.get("destination_realm", "")) != destination_realm or str(prior.get("stone_item_id", "")) != stone_item_id:
 			return {"ok": false, "error": "operation_id_conflict"}
 		if str(prior.get("status", "")) == "committed":
 			return {"ok": true, "duplicate": true}
@@ -254,7 +254,7 @@ static func relocate_home(account_id: String, source_realm: String, destination_
 	profile_after["home_relocated_at"] = int(Time.get_unix_time_from_system())
 	var journal := {
 		"format": FORMAT, "operation_id": operation_id, "kind": "home_relocation",
-		"status": "prepared", "account_id": account_id, "home_id": home_id,
+		"status": "prepared", "account_id": account_id, "home_id": home_id, "stone_item_id": stone_item_id,
 		"source_realm": source_realm, "destination_realm": destination_realm,
 		"source_after": source_after, "destination_after": destination_after,
 		"profile_after": profile_after
@@ -353,7 +353,7 @@ static func _read_container(path: String) -> Dictionary:
 static func _write_atomic(path: String, payload: Dictionary) -> bool:
 	var absolute := ProjectSettings.globalize_path(path)
 	var parent := absolute.get_base_dir()
-	if DirAccess.make_dir_recursive_absolute(parent) != OK:
+	if not DirAccess.dir_exists_absolute(parent) and DirAccess.make_dir_recursive_absolute(parent) != OK:
 		return false
 	var temp := absolute + ".tmp"
 	var backup := absolute + ".bak"
