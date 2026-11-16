@@ -17,6 +17,7 @@ func run(t) -> void:
 	var bride_profile := OwnerHeroes.gait_profile("white_bride")
 	t.check(float(boy_profile["walk_stride_scale"]) > float(girl_profile["walk_stride_scale"]), "Boy2 has a longer, firmer walking stride")
 	t.check(float(boy_profile["pelvis_yaw_scale"]) < float(girl_profile["pelvis_yaw_scale"]), "Boy2 keeps the torso steadier than the female gait")
+	t.check(float(boy_profile["chest_share"]) < float(girl_profile["chest_share"]) and float(boy_profile["arm_open_scale"]) < float(girl_profile["arm_open_scale"]), "Boy2 keeps chest/shoulders steadier and arms closer to the torso")
 	t.check(float(gold_profile["skirt_sway"]) < float(girl_profile["skirt_sway"]) and float(bride_profile["skirt_sway"]) < float(girl_profile["skirt_sway"]), "long-dress heroes use restrained independent skirt motion")
 	var dec := CharacterLook.decode(CharacterLook.encode(OwnerHeroes.outfit_for("white_bride"), {"hair_style": 1}))
 	t.check(str(dec["outfit"]) == "hero_white_bride", "hero outfit survives the network string")
