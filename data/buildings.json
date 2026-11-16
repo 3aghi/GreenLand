@@ -362,6 +362,18 @@
     "category": "special",
     "size": 3.0
   },
+  "dungeon_door": {
+    "name_key": "building.dungeon_door",
+    "cost": {"stone": 80},
+    "category": "special",
+    "size": 2.5
+  },
+  "dungeon_exit": {
+    "name_key": "building.dungeon_exit",
+    "cost": {"stone": 50},
+    "category": "special",
+    "size": 2.0
+  },
   "dungeon_entrance": {
     "name_key": "building.dungeon_entrance",
     "cost": {

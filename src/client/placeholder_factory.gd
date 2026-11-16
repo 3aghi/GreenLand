@@ -849,6 +849,15 @@ static func _make_structure(id: String) -> Node3D:
 			n.add_child(_box(Vector3(0.5, 2.4, 0.5), stone, Vector3(1.2, 1.2, 0)))
 			n.add_child(_box(Vector3(3.0, 0.4, 0.5), stone, Vector3(0, 2.5, 0)))
 			n.add_child(_box(Vector3(1.4, 1.8, 0.2), Color("#1a1020"), Vector3(0, 1.0, 0.1)))
+		"dungeon_door":
+			n.add_child(_box(Vector3(0.6, 3.0, 0.6), stone, Vector3(-1.3, 1.5, 0)))
+			n.add_child(_box(Vector3(0.6, 3.0, 0.6), stone, Vector3(1.3, 1.5, 0)))
+			n.add_child(_box(Vector3(3.2, 0.5, 0.6), stone, Vector3(0, 3.1, 0)))
+			n.add_child(_box(Vector3(2.0, 2.8, 0.3), Color("#3a2a55"), Vector3(0, 1.4, 0)))
+			n.add_child(_box(Vector3(0.4, 0.4, 0.34), Color("#d8b24a"), Vector3(0, 1.4, 0)))
+		"dungeon_exit":
+			n.add_child(_box(Vector3(2.0, 0.2, 2.0), stone, Vector3(0, 0.1, 0)))
+			n.add_child(_cyl(0.0, 0.7, 2.2, Color("#7fd6ff"), Vector3(0, 1.3, 0), 8, true))
 		"boss_altar":
 			n.add_child(_box(Vector3(2.5, 0.4, 2.5), stone, Vector3(0, 0.2, 0)))
 			n.add_child(_cyl(0.0, 0.6, 1.5, Color("#8B1E1E"), Vector3(0, 1.2, 0), 6, true))

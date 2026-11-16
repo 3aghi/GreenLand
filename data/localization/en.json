@@ -679,6 +679,8 @@
   "quest.map_explorer": "World Walker",
   "quest.dungeon_clear": "Ruin Raider",
   "quest.build_home": "Home Builder",
+  "building.dungeon_door": "Sealed Door",
+  "building.dungeon_exit": "Way Out",
   "building.dungeon_entrance": "Ruin Entrance",
   "skill.farming": "Farming",
   "item.floor_wood": "Wood Floor",

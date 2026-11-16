@@ -81,9 +81,10 @@ static func build(id: String) -> Node3D:
 	rig.name = "rig"
 	root.add_child(rig)
 	rig.add_child(model)
+	var skel_in_rig := _transform_in(rig, skel)   # not in the tree yet, so global_transform would be identity (and log errors)
 	var rest := {}                      # bone -> position in rig space (the model sits at the origin, unscaled)
 	for i in skel.get_bone_count():
-		rest[skel.get_bone_name(i)] = (skel.global_transform * skel.get_bone_global_rest(i)).origin
+		rest[skel.get_bone_name(i)] = (skel_in_rig * skel.get_bone_global_rest(i)).origin
 	var proxies := {}
 	for part in ["body", "hips", "chest", "head", "hair", "skirt_f", "skirt_b", "skirt_l", "skirt_r"]:
 		var bone := {"body": "spine", "hips": "pelvis"}.get(part, part) as String
@@ -116,6 +117,15 @@ static func build(id: String) -> Node3D:
 	root.set_meta("imported", true)
 	root.set_meta("hero", id)
 	return root
+
+## Transform of `node` relative to its ancestor `ancestor`, usable before either is inside the scene tree.
+static func _transform_in(ancestor: Node, node: Node3D) -> Transform3D:
+	var t := Transform3D.IDENTITY
+	var n: Node = node
+	while n != null and n != ancestor:
+		if n is Node3D: t = (n as Node3D).transform * t
+		n = n.get_parent()
+	return t
 
 static func arm_pos(rest: Dictionary, bone: String) -> Vector3:
 	return rest.get(bone, Vector3.ZERO)

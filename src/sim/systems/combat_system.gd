@@ -69,8 +69,11 @@ static func deal_damage(sim: Simulation, pid: String, target_id: String, damage:
 		sim.emit_event({"type": Ids.EVT_ATTACK, "player": pid, "target": target_id, "damage": damage, "crit": crit})
 	if float(creature["hp"]) <= 0.0:
 		creature["alive"] = false
-		if bool(creature.get("dungeon_boss", false)) and sim.world.flags.has("starter_ruins"):
-			sim.world.flags["starter_ruins"]["cleared"] = true
+		if bool(creature.get("dungeon_boss", false)):
+			# Mark THIS creature's dungeon as cleared (it used to flag starter_ruins for every dungeon's boss).
+			var cleared_bag: Dictionary = sim.world.flags.get("dungeons", {})
+			var cleared_id := str(creature.get("dungeon", "starter_ruins"))
+			if cleared_bag.has(cleared_id): (cleared_bag[cleared_id] as Dictionary)["cleared"] = true
 		var def := sim.data.get_def("creatures", str(creature.get("type", "")))
 		var kills: Dictionary = player.get("kills", {})
 		var creature_type := str(creature.get("type", ""))

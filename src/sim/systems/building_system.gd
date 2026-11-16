@@ -82,6 +82,8 @@ func _cmd_interact(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var def := sim.data.get_def("buildings", str(structure.get("building_id", "")))
 	if int(def.get("crop_plots", 0)) > 0: return FarmingSystem.interact(sim, pid, structure)
 	if bool(def.get("beacon", false)): return BeaconSystem.open_menu(sim, pid, structure)
+	if str(structure.get("building_id", "")) == "dungeon_door": return DungeonSystem.advance(sim, pid)
+	if str(structure.get("building_id", "")) == "dungeon_exit": return DungeonSystem.leave(sim, pid)
 	if str(structure.get("building_id", "")) == "dungeon_entrance":
 		sim.emit_event({"type": "toast", "player": pid, "text": "Entering ruins...", "to": pid})
 		# Direct enter via dungeon system command path

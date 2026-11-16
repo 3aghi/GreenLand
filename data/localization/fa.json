@@ -680,6 +680,8 @@
   "quest.map_explorer": "جهان‌گرد",
   "quest.dungeon_clear": "غارتگر ویرانه",
   "quest.build_home": "خانه‌ساز",
+  "building.dungeon_door": "درِ مهروموم‌شده",
+  "building.dungeon_exit": "راه خروج",
   "building.dungeon_entrance": "ورودی ویرانه",
   "item.floor_wood": "کف چوبی",
   "item.wall_wood": "دیوار چوبی",

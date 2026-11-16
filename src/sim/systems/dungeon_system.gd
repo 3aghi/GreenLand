@@ -8,30 +8,75 @@ const DUNGEONS := {
 	"starter_ruins": {"entrance": Vector2(-48, -8), "room": Vector2(-12, -12), "boss": "shadow_wolf", "boss_hp": 120, "loot": {"coin": 25, "iron_ingot": 2}},
 	"crystal_cavern": {"entrance": Vector2(95, -55), "room": Vector2(-20, 5), "boss": "ancient_golem", "boss_hp": 220, "loot": {"crystal": 4, "golem_core": 1, "coin": 50}},
 	"bone_crypt": {"entrance": Vector2(-80, 110), "room": Vector2(8, -20), "boss": "skeleton", "boss_hp": 150, "loot": {"bone": 8, "fang": 2, "coin": 35}},
+	# Multi-room dungeon: antechamber -> ossuary -> boss hall. Each encounter room has a sealed door that opens
+	# only when every guardian of that room is dead; clearing a room pays its reward once per player.
+	"hollow_crypt": {
+		"entrance": Vector2(62, 96), "room": Vector2(-60, 40), "boss": "black_alpha_wolf", "boss_hp": 180,
+		"loot": {"coin": 60, "iron_ingot": 3, "bone": 6},
+		"rooms": [
+			{"id": "antechamber", "encounter": [{"type": "skeleton", "count": 2}], "reward": {"coin": 10}},
+			{"id": "ossuary", "encounter": [{"type": "skeleton", "count": 2}, {"type": "shadow_wolf", "count": 1}], "reward": {"coin": 15, "bone": 4}},
+		],
+	},
 }
+
+const ROOM_SPACING := 26.0      # metres between consecutive room centres (along +x)
+const DOOR_OFFSET := Vector2(9.0, 0.0)
+const EXIT_OFFSET := Vector2(-7.0, 0.0)
+
+## Rooms of an encounter dungeon (empty for the classic boss-only dungeons).
+static func rooms_of(did: String) -> Array:
+	return (DUNGEONS.get(did, {}) as Dictionary).get("rooms", [])
+
+## Index of the boss hall: right after the last encounter room (0 for boss-only dungeons).
+static func boss_room_index(did: String) -> int:
+	return rooms_of(did).size()
+
+static func room_center(did: String, index: int) -> Vector2:
+	var base: Vector2 = (DUNGEONS[did] as Dictionary)["room"]
+	return base + Vector2(ROOM_SPACING * float(index), 0.0)
+
+static func creature_id(did: String, room: int, n: int) -> String:
+	return "dg_%s_%d_%d" % [did, room, n]
 
 func setup(sim: Simulation) -> void:
 	sim.register_command(Ids.CMD_DUNGEON_ENTER, _cmd_enter)
 	sim.register_command(Ids.CMD_DUNGEON_EXIT, _cmd_exit)
-	if not sim.world.flags.has("dungeons"):
-		var bag := {}
-		for did in DUNGEONS:
-			var d: Dictionary = DUNGEONS[did]
-			var e: Vector2 = d["entrance"]
-			bag[did] = {
-				"entrance": Vector3(e.x, TerrainSampler.height_at(sim.world.world_seed, e.x, e.y), e.y),
-				"cleared": false
-			}
-			# marker structure
-			var sid := sim.world.new_id("s")
-			sim.world.structures[sid] = {
-				"id": sid, "building_id": "dungeon_entrance", "type": "dungeon_entrance",
-				"owner": "", "pos": bag[did]["entrance"], "yaw": 0.0, "hp": 999,
-				"dungeon_id": did, "born_tick": sim.world.tick, "map_id": 1, "harvest": 0, "last_produce_tick": sim.world.tick
-			}
-			sim.emit_event({"type": Ids.EVT_STRUCTURE_PLACED, "structure": sim.world.structures[sid].duplicate(true)})
-		sim.world.flags["dungeons"] = bag
+	sim.register_command(Ids.CMD_DUNGEON_ADVANCE, _cmd_advance)
+	ensure_world(sim)
+
+## Creates every dungeon's entrance marker, door and exit structures that do not exist yet. Idempotent, so worlds
+## saved before a dungeon (or its doors/exits) existed get them on load.
+static func ensure_world(sim: Simulation) -> void:
+	var bag: Dictionary = sim.world.flags.get("dungeons", {})
+	for did in DUNGEONS:
+		var d: Dictionary = DUNGEONS[did]
+		var e: Vector2 = d["entrance"]
+		if not bag.has(did):
+			bag[did] = {"entrance": Vector3(e.x, TerrainSampler.height_at(sim.world.world_seed, e.x, e.y), e.y), "cleared": false}
+			_place(sim, "dungeon_entrance", bag[did]["entrance"], str(did))
+		var state: Dictionary = bag[did]
+		if not bool(state.get("props", false)):
+			state["props"] = true
+			var rooms := rooms_of(str(did))
+			for i in rooms.size():
+				_place(sim, "dungeon_door", _ground(sim, room_center(str(did), i) + DOOR_OFFSET), str(did), i)
+			_place(sim, "dungeon_exit", _ground(sim, room_center(str(did), boss_room_index(str(did))) + EXIT_OFFSET), str(did), boss_room_index(str(did)))
+	sim.world.flags["dungeons"] = bag
+	if not sim.world.flags.has("starter_ruins"):
 		sim.world.flags["starter_ruins"] = bag.get("starter_ruins", {})
+
+static func _ground(sim: Simulation, p: Vector2) -> Vector3:
+	return Vector3(p.x, TerrainSampler.height_at(sim.world.world_seed, p.x, p.y), p.y)
+
+static func _place(sim: Simulation, building_id: String, pos: Vector3, did: String, room: int = 0) -> void:
+	var sid := sim.world.new_id("s")
+	sim.world.structures[sid] = {
+		"id": sid, "building_id": building_id, "type": building_id,
+		"owner": "", "pos": pos, "yaw": 0.0, "hp": 999,
+		"dungeon_id": did, "dungeon_room": room, "born_tick": sim.world.tick, "map_id": 1, "harvest": 0, "last_produce_tick": sim.world.tick
+	}
+	sim.emit_event({"type": Ids.EVT_STRUCTURE_PLACED, "structure": sim.world.structures[sid].duplicate(true)})
 
 func _cmd_enter(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var player: Dictionary = sim.world.players[pid]
@@ -57,7 +102,13 @@ func _cmd_enter(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var def: Dictionary = DUNGEONS[chosen]
 	var room: Vector2 = def["room"]
 	player["dungeon"] = chosen
+	player["dungeon_room"] = 0
 	player["pos"] = Vector3(room.x, TerrainSampler.height_at(sim.world.world_seed, room.x, room.y) + 0.5, room.y)
+	if not rooms_of(chosen).is_empty():
+		_spawn_room(sim, chosen, 0)
+		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "Entered " + chosen.replace("_", " "), "to": pid})
+		return Simulation.ok()
 	var state: Dictionary = sim.world.flags.get("dungeons", {}).get(chosen, {})
 	var boss_id := "boss_" + chosen
 	if not bool(state.get("cleared", false)) and not sim.world.creatures.has(boss_id):
@@ -71,6 +122,91 @@ func _cmd_enter(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
 	sim.emit_event({"type": "toast", "player": pid, "text": "Entered " + chosen.replace("_", " "), "to": pid})
 	return Simulation.ok()
+
+## Spawns the guardians of encounter room `index` (or the boss when `index` is the boss hall). Idempotent.
+static func _spawn_room(sim: Simulation, did: String, index: int) -> void:
+	var rooms := rooms_of(did)
+	var center := room_center(did, index)
+	var ground := _ground(sim, center)
+	if index >= rooms.size():
+		var boss_id := "boss_" + did
+		var state: Dictionary = sim.world.flags.get("dungeons", {}).get(did, {})
+		if bool(state.get("cleared", false)) or sim.world.creatures.has(boss_id): return
+		var def: Dictionary = DUNGEONS[did]
+		var bhp := float(def.get("boss_hp", 100))
+		sim.world.creatures[boss_id] = {
+			"id": boss_id, "type": str(def.get("boss", "shadow_wolf")), "pos": ground + Vector3(4, 0.5, 0), "hp": bhp, "max_hp": bhp,
+			"alive": true, "owner": "", "dungeon_boss": true, "dungeon": did, "dungeon_room": index, "boss": true
+		}
+		sim.emit_event({"type": Ids.EVT_CREATURE_SPAWNED, "creature": sim.world.creatures[boss_id].duplicate(true)})
+		return
+	var n := 0
+	for group in (rooms[index] as Dictionary).get("encounter", []):
+		for k in int((group as Dictionary).get("count", 1)):
+			var cid := creature_id(did, index, n)
+			n += 1
+			if sim.world.creatures.has(cid): continue
+			var ctype := str((group as Dictionary).get("type", "skeleton"))
+			var hp := float(sim.data.get_def("creatures", ctype).get("hp", 30))
+			var angle := TAU * float(n) / float(maxi(1, _encounter_size(rooms[index] as Dictionary)))
+			sim.world.creatures[cid] = {
+				"id": cid, "type": ctype, "pos": ground + Vector3(cos(angle) * 4.5, 0.5, sin(angle) * 4.5), "hp": hp, "max_hp": hp,
+				"alive": true, "owner": "", "dungeon": did, "dungeon_room": index
+			}
+			sim.emit_event({"type": Ids.EVT_CREATURE_SPAWNED, "creature": sim.world.creatures[cid].duplicate(true)})
+
+static func _encounter_size(room: Dictionary) -> int:
+	var total := 0
+	for group in room.get("encounter", []): total += int((group as Dictionary).get("count", 1))
+	return total
+
+## True when room `index` was entered (its guardians exist) and every one of them is dead.
+static func room_cleared(sim: Simulation, did: String, index: int) -> bool:
+	var rooms := rooms_of(did)
+	if index >= rooms.size(): return false
+	var total := _encounter_size(rooms[index] as Dictionary)
+	if total <= 0: return true
+	for n in total:
+		var c: Dictionary = sim.world.creatures.get(creature_id(did, index, n), {})
+		if c.is_empty() or bool(c.get("alive", true)) and float(c.get("hp", 1.0)) > 0.0: return false
+	return true
+
+func _cmd_advance(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
+	return advance(sim, pid)
+
+## Opens the sealed door of the player's current room and moves them to the next one.
+static func advance(sim: Simulation, pid: String) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	var did := str(player.get("dungeon", ""))
+	if did.is_empty(): return Simulation.fail("not_inside")
+	var rooms := rooms_of(did)
+	var index := int(player.get("dungeon_room", 0))
+	if index >= rooms.size(): return Simulation.fail("last_room")
+	if not room_cleared(sim, did, index):
+		sim.emit_event({"type": "toast", "player": pid, "text": "The door is sealed. Defeat the guardians first.", "to": pid})
+		return Simulation.fail("room_not_cleared")
+	# Room reward: once per player per room (re-entering must not mint it again).
+	var claimed: Dictionary = player.get("dungeon_rooms_cleared", {})
+	var key := "%s:%d" % [did, index]
+	if not bool(claimed.get(key, false)):
+		claimed[key] = true
+		player["dungeon_rooms_cleared"] = claimed
+		var reward: Dictionary = (rooms[index] as Dictionary).get("reward", {})
+		for item_id in reward: InventoryOps.add(player["inv"], str(item_id), int(reward[item_id]))
+		if not reward.is_empty():
+			sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
+	index += 1
+	player["dungeon_room"] = index
+	_spawn_room(sim, did, index)
+	var c := room_center(did, index)
+	player["pos"] = Vector3(c.x, TerrainSampler.height_at(sim.world.world_seed, c.x, c.y) + 0.5, c.y)
+	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "The door opens..." if index < rooms.size() else "The boss hall.", "to": pid})
+	return Simulation.ok()
+
+## Used by the exit structure: same as the exit command.
+static func leave(sim: Simulation, pid: String) -> Dictionary:
+	return DungeonSystem.new()._cmd_exit(sim, pid, {})
 
 func _cmd_exit(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
 	var player: Dictionary = sim.world.players[pid]
@@ -96,6 +232,7 @@ func _cmd_exit(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
 			sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
 	var entrance: Vector3 = sim.world.flags.get("dungeons", {}).get(did, {}).get("entrance", sim.spawn_point())
 	player["dungeon"] = ""
+	player["dungeon_room"] = 0
 	player["pos"] = entrance + Vector3(2, 0, 0)
 	player["pos"].y = TerrainSampler.height_at(sim.world.world_seed, player["pos"].x, player["pos"].z)
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})

@@ -37,6 +37,7 @@ const CMD_FISH_REEL := "fish_reel"
 const CMD_ENCHANT := "enchant"
 const CMD_DUNGEON_ENTER := "dungeon_enter"
 const CMD_DUNGEON_EXIT := "dungeon_exit"
+const CMD_DUNGEON_ADVANCE := "dungeon_advance"   # open the sealed door of the current room (needs the room cleared)
 const CMD_REPAIR := "repair"
 const CMD_PLANT := "plant"                    # {structure_id, seed_id}
 const CMD_USE_ABILITY := "use_ability"        # {ability_id, target_id?}
