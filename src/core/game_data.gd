@@ -12,7 +12,7 @@ const DATA_DIR := "res://data/"
 const TABLES := [
 	"items", "recipes", "resource_nodes", "creatures", "buildings",
 	"biomes", "rarity", "skills", "loot_tables", "quests", "shops", "progression",
-	"crops", "abilities",
+	"crops", "abilities", "pet_evolution",
 	"maps",
 ]
 

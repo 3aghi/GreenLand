@@ -82,3 +82,7 @@ NEXT: menu music, music ducking under panels, chiptune SFX (Lyra/Quill).
 ## 2026-11-15 شب (۲) — گل و گیاه
 - ۸ فایل CC-BY مالک → کتابخانهٔ flora (۲۸ گیاه، ۱۰ مگ)، کاتالوگ سه‌ردیفه، `FloraKit`، override هفت گیاه بازی، گل‌های سه‌بعدی زمین و لابی؛ `ModelOverride` گیاهان انیمیشن‌دار را خودکار idle می‌کند.
 - تست 1261/0، check_all OK. بررسی نشده: FPS روی گوشی (زمین ۱۴ گل/chunk با مش‌های سبک)، شکل مخروط‌های سفید کنار نقطهٔ شروع (به کار من ربط ندارد؛ احتمالاً beacon Orion).
+
+## 2026-11-16 pet XP sharing + evolution
+- Added `PetEvolutionSystem`, `data/pet_evolution.json` (wolf/cow chains, 5 stages), `pet_evolve` command, Evolve button, 6 new creatures + models, test `test_v062_pet_evolution.gd` (1303 tests pass), `docs/PET_EVOLUTION.md`.
+- Next (Atlas): placeholder-visual audit with the model library; calm/scary music.

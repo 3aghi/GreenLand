@@ -705,5 +705,13 @@
   "magic.lightning": "Lightning",
   "magic.circle": "Heal",
   "magic.triangle": "Wall",
-  "magic.v": "Fly"
+  "magic.v": "Fly",
+  "creature.black_wolf": "Black Wolf",
+  "creature.black_alpha_wolf": "Black Alpha Wolf",
+  "creature.brown_wolf": "Brown Wolf",
+  "creature.brown_alpha_wolf": "Brown Alpha Wolf",
+  "creature.wolf_maiden": "Wolf Maiden",
+  "creature.cow_maiden": "Cow Maiden",
+  "petui.evolve_action": "Evolve",
+  "petui.confirm_evolve": "Evolve the first pet? The second pet is consumed. Species and minimum levels depend on the stage."
 }

@@ -345,7 +345,7 @@ func _recalculate_pet_hp(sim: Simulation, pet: Dictionary, restore_full: bool) -
 	pet["base_max_hp"] = base_hp
 	var level := int(pet.get("pet_level", 1))
 	var star := int(pet.get("pet_star", 0))
-	var max_hp := base_hp * (1.0 + float(cfg.get("hp_per_level", 0.1)) * float(level - 1)) * (1.0 + 0.12 * float(star))
+	var max_hp := base_hp * (1.0 + float(cfg.get("hp_per_level", 0.1)) * float(level - 1)) * (1.0 + 0.12 * float(star)) * PetEvolutionSystem.hp_mult(sim, pet)
 	pet["max_hp"] = roundf(max_hp)
 	pet["hp"] = float(pet["max_hp"]) if restore_full else minf(float(pet.get("hp", max_hp)), float(pet["max_hp"]))
 

@@ -58,7 +58,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 		var pdef := sim.data.get_def("creatures", str(pet.get("type", "")))
 		var level := int(pet.get("pet_level", 1))
 		var star := int(pet.get("pet_star", 0))
-		var dmg := maxf(2.0, float(pdef.get("damage", 2.0))) * (1.0 + float(cfg.get("damage_per_level", 0.12)) * float(level - 1)) * (1.0 + 0.10 * float(star))
+		var dmg := maxf(2.0, float(pdef.get("damage", 2.0))) * (1.0 + float(cfg.get("damage_per_level", 0.12)) * float(level - 1)) * (1.0 + 0.10 * float(star)) * PetEvolutionSystem.damage_mult(sim, pet)
 		pet["pet_next_attack"] = sim.world.tick + interval
 		CombatSystem.deal_damage(sim, owner_id, best, roundf(dmg), false, false)
 		sim.emit_event({"type": Ids.EVT_ATTACK, "player": str(pid), "target": best, "damage": roundf(dmg), "crit": false, "pet": true})
@@ -82,9 +82,7 @@ static func on_kill(sim: Simulation, owner_id: String, kill_pos: Vector3) -> voi
 		var new_level := mini(max_level, 1 + int(pet["pet_xp"]) / per_level)
 		if new_level > level:
 			pet["pet_level"] = new_level
-			var base_hp := float(pet.get("base_max_hp", pet.get("max_hp", 20.0)))
-			pet["base_max_hp"] = base_hp
-			pet["max_hp"] = roundf(base_hp * (1.0 + float(cfg.get("hp_per_level", 0.1)) * float(new_level - 1)) * (1.0 + 0.12 * float(pet.get("pet_star", 0))))
+			PetEvolutionSystem.recalc_hp(sim, pet)
 			pet["hp"] = pet["max_hp"]
 			sim.emit_event({"type": Ids.EVT_PET_LEVEL, "creature": str(cid), "level": new_level, "max_hp": pet["max_hp"], "owner": owner_id})
 

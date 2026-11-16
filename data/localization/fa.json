@@ -705,5 +705,13 @@
   "magic.lightning": "رعد",
   "magic.circle": "شفا",
   "magic.triangle": "دیوار",
-  "magic.v": "پرواز"
+  "magic.v": "پرواز",
+  "creature.black_wolf": "گرگ سیاه",
+  "creature.black_alpha_wolf": "گرگ آلفای سیاه",
+  "creature.brown_wolf": "گرگ قهوه‌ای",
+  "creature.brown_alpha_wolf": "گرگ آلفای قهوه‌ای",
+  "creature.wolf_maiden": "بانوی گرگ",
+  "creature.cow_maiden": "بانوی گاو",
+  "petui.evolve_action": "تکامل",
+  "petui.confirm_evolve": "پت اول تکامل پیدا کند؟ پت دوم مصرف می‌شود. گونه و حداقل سطح به مرحله بستگی دارد."
 }

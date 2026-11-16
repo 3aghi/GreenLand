@@ -55,6 +55,7 @@ func _init(p_data: GameData, p_world: WorldState = null) -> void:
 	add_system(FarmingSystem.new())
 	add_system(AbilitySystem.new())
 	add_system(PetSystem.new())
+	add_system(PetEvolutionSystem.new())
 	add_system(PvpSystem.new())
 	add_system(BeaconSystem.new())
 	add_system(WeatherSystem.new())

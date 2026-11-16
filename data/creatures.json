@@ -559,5 +559,129 @@
       "crystal": 3,
       "coin": 40
     }
+  },
+  "black_wolf": {
+    "name_key": "creature.black_wolf",
+    "hp": 52,
+    "damage": 16,
+    "speed": 5.5,
+    "behavior": "hostile",
+    "tameable": true,
+    "default_role": "companion",
+    "taming": {
+      "foods": [
+        "meat_feed",
+        "raw_meat"
+      ],
+      "difficulty": 2.5,
+      "required_feed_count": 4,
+      "requires_stun": true
+    },
+    "loot": {
+      "hide": 2,
+      "raw_meat": 2,
+      "fang": 1
+    }
+  },
+  "black_alpha_wolf": {
+    "name_key": "creature.black_alpha_wolf",
+    "hp": 70,
+    "damage": 20,
+    "speed": 5.5,
+    "behavior": "hostile",
+    "tameable": true,
+    "default_role": "companion",
+    "taming": {
+      "foods": [
+        "meat_feed",
+        "raw_meat"
+      ],
+      "difficulty": 2.5,
+      "required_feed_count": 4,
+      "requires_stun": true
+    },
+    "loot": {
+      "hide": 2,
+      "raw_meat": 2,
+      "fang": 1
+    }
+  },
+  "brown_wolf": {
+    "name_key": "creature.brown_wolf",
+    "hp": 55,
+    "damage": 16,
+    "speed": 5.5,
+    "behavior": "hostile",
+    "tameable": true,
+    "default_role": "companion",
+    "taming": {
+      "foods": [
+        "meat_feed",
+        "raw_meat"
+      ],
+      "difficulty": 2.5,
+      "required_feed_count": 4,
+      "requires_stun": true
+    },
+    "loot": {
+      "hide": 2,
+      "raw_meat": 2,
+      "fang": 1
+    }
+  },
+  "brown_alpha_wolf": {
+    "name_key": "creature.brown_alpha_wolf",
+    "hp": 75,
+    "damage": 21,
+    "speed": 5.5,
+    "behavior": "hostile",
+    "tameable": true,
+    "default_role": "companion",
+    "taming": {
+      "foods": [
+        "meat_feed",
+        "raw_meat"
+      ],
+      "difficulty": 2.5,
+      "required_feed_count": 4,
+      "requires_stun": true
+    },
+    "loot": {
+      "hide": 2,
+      "raw_meat": 2,
+      "fang": 1
+    }
+  },
+  "wolf_maiden": {
+    "name_key": "creature.wolf_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    },
+    "loot_table": "loot_woolpuff"
+  },
+  "cow_maiden": {
+    "name_key": "creature.cow_maiden",
+    "hp": 200,
+    "damage": 30,
+    "speed": 6.0,
+    "behavior": "passive",
+    "tameable": false,
+    "size": 1.0,
+    "default_role": "companion",
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    },
+    "loot_table": "loot_woolpuff"
   }
 }

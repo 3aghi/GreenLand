@@ -254,6 +254,8 @@ func _build_merge_controls() -> void:
 	_merge_row.add_child(status)
 	var valid := _merge_pair_valid()
 	_merge_row.add_child(PanelKit.action_button(Localization.tr_key("petui.merge_action"), _merge_selected, valid))
+	var both := not _merge_first_id.is_empty() and not _merge_second_id.is_empty()
+	_merge_row.add_child(PanelKit.action_button(Localization.tr_key("petui.evolve_action"), _evolve_selected, both and not valid))
 
 func _merge_pair_valid() -> bool:
 	if _merge_first_id.is_empty() or _merge_second_id.is_empty(): return false
@@ -347,6 +349,19 @@ func _merge_selected() -> void:
 	dialog.dialog_text = Localization.tr_key("petui.confirm_merge")
 	add_child(dialog)
 	dialog.confirmed.connect(func(): client.send_command({"type": "petui_merge", "target_id": target_id, "sacrifice_id": sacrifice_id}))
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered()
+
+## Family evolution (wolf -> werewolf ... -> maiden): the first selected pet evolves, the second is consumed.
+func _evolve_selected() -> void:
+	if _merge_first_id.is_empty() or _merge_second_id.is_empty(): return
+	var target_id := _merge_first_id
+	var partner_id := _merge_second_id
+	var dialog := ConfirmationDialog.new()
+	dialog.dialog_text = Localization.tr_key("petui.confirm_evolve")
+	add_child(dialog)
+	dialog.confirmed.connect(func(): client.send_command({"type": "pet_evolve", "target_id": target_id, "partner_id": partner_id}))
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)
 	dialog.popup_centered()

@@ -1,0 +1,39 @@
+{
+  "_doc": "Pet evolution families. A companion of a family's base species can be fused with a partner pet (consumed) to climb 5 stages. Stage 5 is the special final form. See docs/PET_EVOLUTION.md.",
+  "xp_share": {
+    "range": 48.0,
+    "ratio": 1.0,
+    "check_every_ticks": 5
+  },
+  "stage_bonus": {
+    "damage_per_stage": 0.25,
+    "hp_per_stage": 0.2
+  },
+  "aura": {
+    "interval_s": 6.0,
+    "range": 14.0,
+    "heal_per_stage": 1.5
+  },
+  "families": {
+    "wolf": {
+      "base_species": ["wolf", "black_wolf"],
+      "steps": [
+        {"partner_species": ["wolf", "black_wolf"], "min_level": 5, "partner_min_level": 5, "form": "werewolf_2", "skills": ["howl"]},
+        {"partner_species": ["black_alpha_wolf"], "min_level": 10, "partner_min_level": 10, "form": "werewolf_3", "skills": ["rend"]},
+        {"partner_species": ["brown_wolf"], "min_level": 15, "partner_min_level": 15, "form": "werewolf_4", "skills": ["moon_leap"]},
+        {"partner_species": ["brown_alpha_wolf"], "min_level": 20, "partner_min_level": 20, "form": "werewolf_5", "skills": ["pack_call"]},
+        {"partner_species": ["grey_wolf", "brown_alpha_wolf", "black_alpha_wolf"], "min_level": 25, "partner_min_level": 25, "form": "wolf_maiden", "skills": ["moon_blessing"], "final_type": "wolf_maiden"}
+      ]
+    },
+    "cow": {
+      "base_species": ["cow"],
+      "steps": [
+        {"partner_species": ["cow"], "min_level": 5, "partner_min_level": 5, "form": "cow_2", "skills": ["rich_milk"]},
+        {"partner_species": ["bull"], "min_level": 10, "partner_min_level": 10, "form": "cow_3", "skills": ["stomp"]},
+        {"partner_species": ["cow"], "min_level": 15, "partner_min_level": 15, "form": "cow_4", "skills": ["golden_milk"]},
+        {"partner_species": ["bull"], "min_level": 20, "partner_min_level": 20, "form": "cow_5", "skills": ["herd_charge"]},
+        {"partner_species": ["cow", "bull"], "min_level": 25, "partner_min_level": 25, "form": "cow_maiden", "skills": ["harvest_blessing"], "final_type": "cow_maiden"}
+      ]
+    }
+  }
+}
