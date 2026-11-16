@@ -23,3 +23,7 @@ pull → README → ROSTER → BOARD → لاگ‌ها → `docs/03_NETWORKING.m
 ---
 ## دستور مالک (2026-11-14 شب)
 شما فقط **کد بنویسید و طراحی/بهبود گرافیکی** بخش‌های حوزهٔ خودتان را انجام دهید. مالک بازی را روی گوشی اجرا کرد: هنگ و انیمیشن راه رفتن بد بود (Cedar علت‌ها را در `docs/team/logs/Cedar.md` رفع کرد). قبل از کار `BOARD.md` بخش «دستور مالک» را بخوانید؛ هیچ ادعای FPS یا تست سبز نکنید، فقط VERIFY بگذارید.
+
+
+## P0 OWNER OVERRIDE — SAME-WORLD REALMS / LOW-COST ONLINE LATER (2026-11-16)
+Read docs/team/OWNER_ONE_WORLD_COMPLETE_GAME.md §§1.2–1.4. Ten realm choices are configurable population/persistence shards of ONE canonical world; they must not generate ten different maps or require ten dedicated costly servers. Work now on local offline saves, realm identity/config contracts, sync outbox/idempotency/conflict policy and clear server-authoritative boundaries for shared homes, ownership, trades, currency/items, clan/chat, PvP/co-op and leaderboards. Do not build always-on MMO infrastructure yet; ordinary movement, gathering, crafting, AI, exploration and single-player combat must work with networking unavailable.
