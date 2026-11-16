@@ -183,3 +183,5 @@ TESTS/VERIFICATION: The import workflow checked the CC0 license text, exact coun
 LIMITS: This is a source library, not a playable feature. The models have not been selected, retargeted, scaled, or integrated into game IDs. Existing 840-model tree count was before this branch; runtime model count is unchanged.
 
 NEXT: PR review/CI should verify `tools/check_all.py`, Android workflow and that `source_assets/` remains excluded from import. Lyra retains ownership of choosing and promoting selected models into runtime paths, including visual/scale/orientation checks.
+
+- CI follow-up: PR run `43872315923` completed `tools/check_all.py`, Godot 4.7.2 resource import and the GDScript test step successfully. The workflow is currently installing Android export prerequisites; APK export/artifact is not yet confirmed. Test-count details were not available from the still-running job log at this check.
