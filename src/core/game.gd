@@ -13,7 +13,7 @@ var mode: int = Mode.NONE
 var host: GameHost = null
 var client: GameClient = null
 var current_slot: String = "autosave"
-var current_realm_id: String = "realm-01"
+var current_realm_id: String = "realm_01"
 var session_manager: SessionManager
 
 func _ready() -> void:
@@ -81,13 +81,25 @@ func save_current() -> bool:
 	return legacy_saved and realm_saved and profile_saved
 
 ## Lobby realm selection changes this save namespace; in-world region navigation does not.
+func available_realms() -> Array:
+	if data == null:
+		return []
+	var ids := data.table("realms").keys()
+	ids.sort()
+	var realms: Array = []
+	for realm_id in ids:
+		var definition: Dictionary = data.get_def("realms", str(realm_id))
+		if bool(definition.get("enabled", true)):
+			var entry := definition.duplicate(true)
+			entry["id"] = str(realm_id)
+			realms.append(entry)
+	return realms
+
 func select_realm(realm_id: String) -> bool:
-	if realm_id.is_empty() or realm_id.length() > 64 or host != null:
+	if host != null or data == null or not data.has_def("realms", realm_id):
 		return false
-	for i in realm_id.length():
-		var c := realm_id.unicode_at(i)
-		if not ((c >= 48 and c <= 57) or (c >= 65 and c <= 90) or (c >= 97 and c <= 122) or c == 45 or c == 95):
-			return false
+	if not bool(data.get_def("realms", realm_id).get("enabled", true)):
+		return false
 	current_realm_id = realm_id
 	return true
 
