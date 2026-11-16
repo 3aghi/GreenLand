@@ -50,7 +50,10 @@ def load_textures(tex_dir, prefix_hint):
     base = find("basecolor") or find("albedo") or find("diffuse")
     # FBX Video nodes sometimes have generic filenames. A single extracted image is the only safe fallback.
     if base is None and len(files) == 1:
-        base = files[0]
+        generic = files[0]
+        filename = os.path.basename(generic).lower()
+        if not any(kind in filename for kind in ("normal", "roughness", "metallic", "occlusion", "orm")):
+            base = generic
     if base:
         out["base_tex"] = _encode_png(Image.open(base), 2048)
 
