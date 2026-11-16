@@ -13,9 +13,12 @@ var mode: int = Mode.NONE
 var host: GameHost = null
 var client: GameClient = null
 var current_slot: String = "autosave"
+var current_realm_id: String = "realm-01"
 var session_manager: SessionManager
 
 func _ready() -> void:
+	# Finish interrupted offline realm transfers before opening a realm snapshot.
+	RealmPersistence.recover_pending_transactions()
 	data = GameData.new()
 	session_manager = SessionManager.new()
 	session_manager.name = "SessionManager"
@@ -34,9 +37,12 @@ func _process(delta: float) -> void:
 ## Start an offline game. If saved_snapshot is not empty the world is restored from it.
 func start_single_player(player_name: String, saved_snapshot: Dictionary = {}, gender: String = "male", outfit_id: String = "starter") -> void:
 	stop()
+	var resolved_snapshot := saved_snapshot
+	if resolved_snapshot.is_empty():
+		resolved_snapshot = RealmPersistence.load_realm(current_realm_id)
 	var world: WorldState = null
-	if not saved_snapshot.is_empty():
-		world = WorldState.from_dict(saved_snapshot)
+	if not resolved_snapshot.is_empty():
+		world = WorldState.from_dict(resolved_snapshot)
 	var sim := Simulation.new(data, world)
 	var pair := LoopbackTransport.create_pair()
 	host = GameHost.new(sim, pair[0])
@@ -65,7 +71,25 @@ func local_player_id() -> String:
 func save_current() -> bool:
 	if host == null:
 		return false
-	return SaveSystem.save_world(current_slot, host.sim.snapshot())
+	var snapshot := host.sim.snapshot()
+	var legacy_saved := SaveSystem.save_world(current_slot, snapshot)
+	var realm_saved := RealmPersistence.save_realm(current_realm_id, snapshot)
+	var profile_saved := true
+	var pid := local_player_id()
+	if not pid.is_empty() and snapshot.get("players", {}).has(pid):
+		profile_saved = RealmPersistence.sync_portable_character(pid, snapshot["players"][pid], current_realm_id)
+	return legacy_saved and realm_saved and profile_saved
+
+## Lobby realm selection changes this save namespace; in-world region navigation does not.
+func select_realm(realm_id: String) -> bool:
+	if realm_id.is_empty() or realm_id.length() > 64 or host != null:
+		return false
+	for i in realm_id.length():
+		var c := realm_id.unicode_at(i)
+		if not ((c >= 48 and c <= 57) or (c >= 65 and c <= 90) or (c >= 97 and c <= 122) or c == 45 or c == 95):
+			return false
+	current_realm_id = realm_id
+	return true
 
 func stop() -> void:
 	if session_manager != null: session_manager.stop_discovery()
