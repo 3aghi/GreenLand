@@ -166,3 +166,13 @@ TESTS: No local Godot runtime is available in this GPT session. The importer per
 LIMITATIONS: A large archived model library is not the same as in-game installation. Each candidate must later be individually checked for mobile triangle/texture cost, orientation, scale and animation before moving it into assets/models/ or connecting it to game data.
 
 NEXT: Inspect the import workflow run and resulting commit, then create/update the PR for owner review. Keep the branch unmerged until the owner approves.
+
+## 2026-11-16 — Quill — CC0 library import completed
+
+RESULT: GitHub Actions import run 43871851899 completed successfully. The importer downloaded and committed **1,075 GLB files from 18 CC0-1.0 packs**, totaling **58,567,380 bytes (55.85 MiB)**, under source_assets/model_library/quaternius_cc0_expansion/. Generated MANIFEST.json reports the same totals and contains 1,075 per-file SHA-256 entries; the Git tree independently confirms 1,075 GLBs and the exact byte total. Asset commit: 875a971737191424420ea36e66128f40ab07e8f5.
+
+CATEGORIES: 102 crop/farming models; 150 nature models; 6 dinosaurs; 6 easy enemies; 123 house interior models; 44 medieval village models; 24 medieval weapons; 89 dungeon modules; 106 RPG items; 6 ships; 25 street modules; 53 survival props; 9 animated knight variants; 71 cyberpunk models; 91 modular sci-fi pieces; 78 sci-fi guns; 92 space-kit models.
+
+SAFETY/INTEGRATION: Confirmed source_assets/.gdignore exists as an empty marker; the new collection remains outside Godot's import/runtime tree and is not copied into the APK. No game ids, runtime model overrides, or gameplay systems were changed. Existing 115 runtime GLBs remain untouched.
+
+FOLLOW-UP: Added a tools/check_all.py step to the importer workflow so the repository static checks run on the updated branch. The new check run is pending. No Godot runtime import, rendered visual inspection, or Android device test is claimed for the archived models.

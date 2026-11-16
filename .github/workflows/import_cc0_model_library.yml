@@ -66,6 +66,11 @@ jobs:
             --source upstream \
             --destination project/source_assets/model_library/quaternius_cc0_expansion
 
+      - name: Run repository static checks
+        run: |
+          cd project
+          timeout 300 python3 tools/check_all.py
+
       - name: Commit and push downloaded model files
         env:
           BRANCH: ${{ github.ref_name }}
