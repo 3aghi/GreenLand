@@ -1,0 +1,84 @@
+name: Owner hero texture and high-detail rebuild
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - quill/owner-heroes-texture-gait
+    paths:
+      - "tools/owner_chars/**"
+      - ".github/workflows/owner-hero-build.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild-owner-heroes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Install Godot 4.7.2 and Blender
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y blender unzip curl
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl -L --fail --retry 3 \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip" \
+            -o "$RUNNER_TEMP/godot/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT_BIN="$(find "$RUNNER_TEMP/godot" -maxdepth 1 -type f -name 'Godot_v4.7.2*' | head -n 1)"
+          test -n "$GODOT_BIN"
+          chmod +x "$GODOT_BIN"
+          echo "GODOT=$GODOT_BIN" >> "$GITHUB_ENV"
+          blender --version | head -n 1
+          "$GODOT_BIN" --version
+
+      - name: Install owner-character Python dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install numpy scipy meshoptimizer pillow
+
+      - name: Rebuild all four heroes from original FBX
+        shell: bash
+        run: |
+          set -euo pipefail
+          source .venv/bin/activate
+          export BLENDER=blender
+          export OWNER_HERO_TRIS=100000
+          bash tools/owner_chars/rebuild_all.sh
+
+      - name: Commit generated hero GLBs and texture atlases
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/characters/owner
+          if ! git diff --cached --quiet; then
+            git commit -m "assets(characters): rebuild four owner heroes at 100K with baked maps"
+            git push origin "$GITHUB_REF_NAME"
+          else
+            echo "No generated asset changes."
+          fi
+
+      - name: Run Godot import and full test suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 300 "$GODOT" --headless --editor --path . --import
+          timeout 500 "$GODOT" --headless --path . -s res://tests/run_tests.gd
+
+      - name: Run repository checks
+        run: |
+          source .venv/bin/activate
+          timeout 300 python3 tools/check_all.py
+          git diff --check
