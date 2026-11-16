@@ -13,7 +13,7 @@ const TABLES := [
 	"items", "recipes", "resource_nodes", "creatures", "buildings",
 	"biomes", "rarity", "skills", "loot_tables", "quests", "shops", "progression",
 	"crops", "abilities", "pet_evolution",
-	"maps",
+	"maps", "realms",
 ]
 
 var tables: Dictionary = {}
