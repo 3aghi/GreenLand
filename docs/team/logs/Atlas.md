@@ -95,3 +95,12 @@ FILES: src/client/{owner_heroes,rig_sync,animation_driver,character_builder,char
 TESTS: 1715 passed / check_all OK (test_mobile_controls compile error is pre-existing, EventBus).
 LIMITS: no real textures yet (vertex colours); skirt motion is simple; per-hero tailored attack/idle animations still to do.
 NEXT: bake albedo+normal map from the hi-res mesh; per-hero idle/emote animations; sleeve/skirt physics.
+
+## 2026-11-17 — Atlas — hero quality + full action animation set (owner request, P0-A)
+READ FIRST: OWNER_PLAYABLE_GAME_FREEZE.md, BOARD, all logs. Touches Ember's animation_driver additively (humanoid rigs only).
+DONE: (1) heroes rebuilt at ~110K tris with self-baked 2048 albedo + hi-res->low normal map + ORM (the `.fbm` textures never existed; normals come from the full 975K-tri FBX); (2) WALK_SPEED 4.6 -> 2.4, SPRINT 6.7 -> 5.8 (movement velocity, not only animation); gait styles per hero (male/female/gown); (3) new `src/client/humanoid_moves.gd`: key-framed sword combo (3 variants), spear thrust, club smash, axe chop, pickaxe mine, punch combo, bow draw+release, crossbow/gun shot, fishing (cast -> wait loop -> reel -> catch), sickle, hammer, gather, eat, spell cast; (4) weapon-> move mapping `PlayerView.action_anim`, rod press casts/reels and sends CMD_FISH_CAST/REEL.
+CONVENTIONS (verified by render): arm_r outward +z, arm_l outward -z; arm/leg +x forward; body +x leans back; body yaw + = turn left. Old humanoid arm poses in _pose_attack/_gather/... used the wrong sign for forward; humanoid rigs now use HumanoidMoves instead (procedural creatures keep the old functions).
+TOOLS: tools/shot/anim_strip.tscn (frame strip of any state on a hero; `pose:` mode for single joints), tools/owner_chars/bake_normal.py.
+TESTS: 2044 passed / 0 failed (scene runner), new test_humanoid_moves.gd, test_owner_heroes.gd. NOT verified on a real phone: FPS with 110K-tri heroes (glb 6-11 MB each) — WAITING FOR DEVICE VERIFY; if slow, rebuild with `--tris 60000` (normal map keeps the detail).
+LIMITS: no gun item exists in data (crossbows use "shoot"); face has no painted features (provisional skin colour); jump / swim / climb / sit poses not done; skirt physics is simple.
+NEXT: real face/clothing detail textures; jump + landing + swim poses; per-hero idle emotes.

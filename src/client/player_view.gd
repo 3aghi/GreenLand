@@ -100,15 +100,41 @@ func set_action(action: String) -> void:
 ## Used by the controller to pick chop/mine vs generic attack.
 func held_tool_kind() -> String:
 	var id := _held_item.to_lower()
-	if id.ends_with("pickaxe") or "pickaxe" in id:
-		return "pickaxe"
-	if id.ends_with("axe") or "axe" in id:
-		return "axe"
-	if "bow" in id or "crossbow" in id:
-		return "bow"
-	if id.ends_with("sword") or "sword" in id:
-		return "sword"
+	if id == "": return ""
+	if "pickaxe" in id: return "pickaxe"
+	if "sickle" in id: return "sickle"
+	if "fishing" in id or "rod" in id: return "rod"
+	if "hammer" in id or "mallet" in id: return "hammer"
+	if "crossbow" in id or "gun" in id or "rifle" in id or "musket" in id or "pistol" in id: return "gun"
+	if "bow" in id: return "bow"
+	if "spear" in id or "lance" in id or "trident" in id: return "spear"
+	if "club" in id or "mace" in id or "war_axe" in id or "greataxe" in id: return "club"
+	if "axe" in id: return "axe"
+	if "sword" in id or "blade" in id or "saber" in id or "knife" in id or "dagger" in id: return "sword"
 	return ""
+
+## Animation state for a primary action ("swing" = attack button, "gather" = interact) with the held item.
+static func action_anim(kind: String, gather: bool) -> String:
+	if gather:
+		match kind:
+			"axe": return "chop"
+			"pickaxe": return "mine"
+			"sickle": return "sickle"
+			"hammer": return "hammer"
+			"rod": return "fish_cast"
+		return "gather"
+	match kind:
+		"axe": return "chop"
+		"pickaxe": return "mine"
+		"sword": return "slash"
+		"spear": return "thrust"
+		"club": return "smash"
+		"bow": return "bow"
+		"gun": return "shoot"
+		"rod": return "fish_cast"
+		"sickle": return "sickle"
+		"hammer": return "hammer"
+	return "attack"
 
 var _equip: Dictionary = {}
 var _held_slot := "weapon"

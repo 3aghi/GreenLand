@@ -25,7 +25,12 @@ const ONE_SHOT_TIME := {
 	"hurt": 0.32,
 	"wave": 1.25,
 	"cast": 0.70,
+	# humanoid action moves (HumanoidMoves); durations for humanoid rigs come from HumanoidMoves.DURATION
+	"slash": 0.58, "thrust": 0.58, "smash": 0.78, "punch": 0.42, "bow": 1.15, "shoot": 0.6,
+	"fish_cast": 1.0, "fish_catch": 1.1, "sickle": 0.6, "hammer": 0.68, "eat": 1.5,
 }
+## What follows a finished one-shot (fishing keeps the rod out after the cast).
+const CHAIN := {"fish_cast": "fish_wait"}
 const DEATH_TIME := 0.75
 const BLEND_TIME := 0.14          # cross-fade between states, seconds
 const LEG_LENGTH := 0.9           # used to derive swing amplitude from stride length
@@ -35,6 +40,7 @@ const GAIT_EXCURSION := 0.88      # max fore/aft travel of a planted foot relati
 
 var parts: Dictionary = {}
 var state: String = "idle"
+var combo := 0                    # counts started attacks: picks the next sword / punch variant
 var speed: float = 0.0
 
 var _rest: Dictionary = {}
@@ -86,9 +92,12 @@ func set_state(p_state: String, p_speed: float) -> void:
 		return
 	if is_busy() and p_state in ["idle", "walk", "run"]:
 		return
+	if state in ["fish_wait", "fish_reel"] and p_state == "idle":
+		return                       # standing still keeps the rod out; walking away cancels it
 	_begin_blend()
 	state = p_state
 	_state_time = 0.0
+	if p_state in ["slash", "punch", "attack"]: combo += 1      # alternates the sword / punch variants
 
 ## Report real horizontal travel for the coming update() (metres moved this frame, and speed in m/s).
 ## Call every frame while moving; the report is consumed by the next update().
@@ -109,14 +118,19 @@ func _begin_blend() -> void:
 	_from_pose = _last_pose.duplicate()
 	_blend = 0.0
 
+## Length of a one-shot; humanoid rigs use the longer, hand-keyed durations.
+func one_shot_time(st: String) -> float:
+	if _humanoid and HumanoidMoves.DURATION.has(st): return float(HumanoidMoves.DURATION[st])
+	return float(ONE_SHOT_TIME.get(st, 0.0))
+
 func is_busy() -> bool:
-	return state in ONE_SHOT_TIME and _state_time < float(ONE_SHOT_TIME[state])
+	return state in ONE_SHOT_TIME and _state_time < one_shot_time(state)
 
 func update(dt: float) -> void:
 	_clock += dt
 	_state_time += dt
-	if state in ONE_SHOT_TIME and _state_time >= float(ONE_SHOT_TIME[state]):
-		state = "idle"
+	if state in ONE_SHOT_TIME and _state_time >= one_shot_time(state):
+		state = str(CHAIN.get(state, "idle"))
 		_state_time = 0.0
 	var root_part := parts.get("root") as Node3D
 	if root_part != null and root_part.has_meta("anim_player"):
@@ -124,7 +138,22 @@ func update(dt: float) -> void:
 	_reset_pose()
 	_root_target = Vector3.ZERO
 	if state != "walk" and state != "run": _gait_w = 0.0
+	var move := state
+	if _humanoid and move == "attack": move = "punch"
+	if _humanoid and HumanoidMoves.handles(move):
+		var dur := one_shot_time(move)
+		HumanoidMoves.apply(self, move, clampf(_state_time / maxf(dur, 0.001), 0.0, 1.0), combo, _clock, _sv("move_amp", 1.0))
+		_apply_blend(dt)
+		_apply_root_motion(dt)
+		_travel_active = false
+		return
 	match state:
+		"slash", "thrust", "smash", "bow", "shoot", "punch":
+			_pose_attack()
+		"hammer", "sickle", "eat":
+			_pose_gather()
+		"fish_cast", "fish_catch":
+			_pose_cast()
 		"walk":
 			if _humanoid: _pose_gait(dt)
 			else: _pose_locomotion(dt, 0.58, 7.2)

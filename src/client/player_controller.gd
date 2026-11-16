@@ -141,11 +141,11 @@ func _on_hud_action(action_id: String) -> void:
 		"swing":
 			if local_view != null:
 				var anim := "attack"
-				# prefer tool-specific action animation when known
+				# weapon / tool specific action animation (sword combo, bow draw, pickaxe swing, ...)
 				if local_view.has_method("held_tool_kind"):
-					var kind := str(local_view.held_tool_kind())
-					if kind == "axe": anim = "chop"
-					elif kind == "pickaxe": anim = "mine"
+					var held_kind := str(local_view.held_tool_kind())
+					anim = PlayerView.action_anim(held_kind, false)
+					if held_kind == "rod": anim = _fishing_press()
 				local_view.set_action(anim)
 		"climb":
 			if client != null:
@@ -154,14 +154,27 @@ func _on_hud_action(action_id: String) -> void:
 			if local_view != null:
 				var ganim := "gather"
 				if local_view.has_method("held_tool_kind"):
-					var kind2 := str(local_view.held_tool_kind())
-					if kind2 == "axe": ganim = "chop"
-					elif kind2 == "pickaxe": ganim = "mine"
+					var gkind := str(local_view.held_tool_kind())
+					ganim = PlayerView.action_anim(gkind, true)
+					if gkind == "rod": ganim = _fishing_press()
 				local_view.set_action(ganim)
 		"emote":
 			if local_view != null: local_view.set_action("wave")
 		"cast":
 			if local_view != null: local_view.set_action("cast")
+
+var _fishing := false
+
+## Rod in hand: first press casts the line (animation holds the rod out), the next press reels it in.
+func _fishing_press() -> String:
+	if client == null: return "fish_cast"
+	if not _fishing:
+		_fishing = true
+		client.send_command({"type": Ids.CMD_FISH_CAST})
+		return "fish_cast"
+	_fishing = false
+	client.send_command({"type": Ids.CMD_FISH_REEL})
+	return "fish_catch"
 
 func _on_event(ev: Dictionary) -> void:
 	if str(ev.get("player", "")) != client.player_id: return
