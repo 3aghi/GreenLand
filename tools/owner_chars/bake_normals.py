@@ -9,6 +9,7 @@ The build pipeline writes both meshes in the same game-space T-pose before A-pos
 import os
 import sys
 import bpy
+import addon_utils
 
 
 def _args():
@@ -27,6 +28,7 @@ def _import_ply(path):
     if hasattr(bpy.ops.wm, "ply_import"):
         bpy.ops.wm.ply_import(filepath=path, forward_axis="NEGATIVE_Z", up_axis="Y")
     else:
+        addon_utils.enable("io_mesh_ply", default_set=True)
         bpy.ops.import_mesh.ply(filepath=path)
     objects = [o for o in _new_objects(before) if o.type == "MESH"]
     if not objects:
@@ -45,6 +47,7 @@ def _import_obj(path):
     if hasattr(bpy.ops.wm, "obj_import"):
         bpy.ops.wm.obj_import(filepath=path, forward_axis="NEGATIVE_Z", up_axis="Y")
     else:
+        addon_utils.enable("io_scene_obj", default_set=True)
         bpy.ops.import_scene.obj(filepath=path, axis_forward="-Z", axis_up="Y")
     objects = [o for o in _new_objects(before) if o.type == "MESH"]
     if not objects:
