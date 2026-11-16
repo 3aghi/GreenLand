@@ -80,8 +80,8 @@ func save_current() -> bool:
 		profile_saved = RealmPersistence.sync_portable_character(pid, snapshot["players"][pid], current_realm_id)
 	return legacy_saved and realm_saved and profile_saved
 
-## Lobby realm selection changes this save namespace; in-world region navigation does not.
-func available_realms() -> Array:
+## Directory for the in-map Parallel Worlds list. Geographic portal navigation is separate.
+func parallel_world_directory() -> Array:
 	if data == null:
 		return []
 	var ids := data.table("realms").keys()
@@ -95,13 +95,6 @@ func available_realms() -> Array:
 			realms.append(entry)
 	return realms
 
-func select_realm(realm_id: String) -> bool:
-	if host != null or data == null or not data.has_def("realms", realm_id):
-		return false
-	if not bool(data.get_def("realms", realm_id).get("enabled", true)):
-		return false
-	current_realm_id = realm_id
-	return true
 
 func stop() -> void:
 	if session_manager != null: session_manager.stop_discovery()
