@@ -58,9 +58,12 @@ def main() -> int:
         relative = source_file.relative_to(source)
         target_file = destination / relative
         target_file.parent.mkdir(parents=True, exist_ok=True)
+        source_bytes = source_file.read_bytes()
+        if len(source_bytes) < 20 or source_bytes[:4] != b"glTF":
+            raise SystemExit(f"Invalid GLB header: {relative.as_posix()}")
         shutil.copy2(source_file, target_file)
-        size = source_file.stat().st_size
-        digest = hashlib.sha256(source_file.read_bytes()).hexdigest()
+        size = len(source_bytes)
+        digest = hashlib.sha256(source_bytes).hexdigest()
         total_bytes += size
         manifest_files.append({
             "file": relative.as_posix(),
