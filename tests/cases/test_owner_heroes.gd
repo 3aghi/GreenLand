@@ -34,6 +34,11 @@ func run(t) -> void:
 			var arr := (m as MeshInstance3D).mesh.surface_get_arrays(0)
 			tris += (arr[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
 		t.check(tris >= 80000 and tris <= 120000, "%s: mobile-friendly triangle count (%d)" % [id, tris])
+		var hero_material := (mi[0] as MeshInstance3D).get_active_material(0) as BaseMaterial3D if not mi.is_empty() else null
+		t.check(hero_material != null and hero_material.albedo_texture != null, "%s: 2K albedo texture is embedded" % id)
+		t.check(hero_material != null and hero_material.normal_texture != null, "%s: high-to-low normal map is embedded" % id)
+		if id == "golden_girl":
+			t.check(hero_material != null and hero_material.metallic_texture != null, "Golden Lady: metallic map is embedded")
 		var parts := c.get_meta("parts") as Dictionary
 		t.check(float(parts["_thigh_len"]) > 0.3 and float(parts["_shin_len"]) > 0.3, "%s: leg lengths read from the skeleton" % id)
 		t.check(parts.get("_gait_profile", {}) is Dictionary and not (parts.get("_gait_profile", {}) as Dictionary).is_empty(), "%s: character-specific gait profile is bound" % id)
