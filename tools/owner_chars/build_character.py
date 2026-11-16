@@ -57,7 +57,8 @@ def load_textures(tex_dir, prefix_hint):
     if base:
         out["base_tex"] = _encode_png(Image.open(base), 2048)
 
-    normal = find("normal") or find("normalmap")
+    normal = next((f for f in files if "baked_normal" in os.path.basename(f).lower()), None)
+    normal = normal or find("normal") or find("normalmap")
     if normal:
         out["normal_tex"] = _encode_png(Image.open(normal), 2048)
 
