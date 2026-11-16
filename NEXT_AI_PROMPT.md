@@ -52,3 +52,7 @@ All seven agents must coordinate through BOARD and their own logs, respect file 
 
 ## معیار کیفیت محصول
 هر ویژگی باید در بازی قابل استفاده باشد، به ذخیره‌سازی/شبکه/اقتصاد موجود متصل شود، UI قابل فهم داشته باشد و تست یا روش بازبینی مشخص داشته باشد. هدف فقط زیاد شدن تعداد فایل و خطوط کد نیست؛ هدف یک بازی منسجم، قابل‌بازی، پایدار و بهینه برای موبایل است.
+
+
+## OWNER CLARIFICATION — Map-driven parallel worlds (2026-11-16)
+Do NOT implement parallel-world selection as a lobby picker. Read `docs/architecture/MAP_PARALLEL_WORLDS_AND_MARKERS.md`. The player opens the existing World Map and taps a dedicated Parallel Worlds button. The list shows combined per-world icons for death bag, the player's home and valid respawn anchors. Geographic portal/beacon selection is separate. Implement persistent death bags, multiple map-visible respawn anchors, 24h wilderness expiry, home-contained object exemption, configurable home decay with advance system notifications, and idempotent offline world transfer. Current source gaps are explicitly audited in the architecture contract.
