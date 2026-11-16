@@ -34,7 +34,9 @@ func run(t) -> void:
 			var arr := (m as MeshInstance3D).mesh.surface_get_arrays(0)
 			tris += (arr[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
 		t.check(tris >= 80000 and tris <= 120000, "%s: mobile-friendly triangle count (%d)" % [id, tris])
-		var hero_material := (mi[0] as MeshInstance3D).get_active_material(0) as BaseMaterial3D if not mi.is_empty() else null
+		var hero_material: BaseMaterial3D = null
+		if not mi.is_empty():
+			hero_material = (mi[0] as MeshInstance3D).get_active_material(0) as BaseMaterial3D
 		t.check(hero_material != null and hero_material.albedo_texture != null, "%s: 2K albedo texture is embedded" % id)
 		t.check(hero_material != null and hero_material.normal_texture != null, "%s: high-to-low normal map is embedded" % id)
 		if id == "golden_girl":
