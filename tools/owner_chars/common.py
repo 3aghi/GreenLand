@@ -46,9 +46,25 @@ def simplify(P, N, UV, I, target_tris, uv_weight=2.0, normal_weight=0.5):
     w = np.array([normal_weight] * 3 + [uv_weight] * 2, np.float32)
     dst = np.zeros(len(I), np.uint32)
     err = np.zeros(1, np.float32)
-    n = mo.simplify_with_attributes(dst, I.astype(np.uint32), P, attrs, w, index_count=len(I), vertex_count=len(P),
-                                    vertex_positions_stride=12, vertex_attributes_stride=20, attribute_count=5,
-                                    target_index_count=int(target_tris) * 3, target_error=1.0, options=8, result_error=err)
+    n = 0
+    for opts, terr in ((8, 1.0), (8, 0.05), (0, 0.05), (0, 1.0)):
+        n = mo.simplify_with_attributes(dst, I.astype(np.uint32), P, attrs, w, index_count=len(I), vertex_count=len(P),
+                                        vertex_positions_stride=12, vertex_attributes_stride=20, attribute_count=5,
+                                        target_index_count=int(target_tris) * 3, target_error=terr, options=opts,
+                                        result_error=err)
+        if n >= 300:
+            break
     idx = dst[:n].astype(np.int64)
     used, inv = np.unique(idx, return_inverse=True)
-    return P[used], N[used], UV[used], inv.astype(np.int64).reshape(-1)
+    P, N, UV, I = P[used], N[used], UV[used], inv.astype(np.int64).reshape(-1)
+    if len(I) // 3 > target_tris * 1.15:
+        # Seam-locked meshes (lots of UV islands) stall; finish with the topology-free simplifier. Vertices are still
+        # a subset of the originals so normals / UVs stay exact.
+        d2 = np.zeros(len(I), np.uint32); e2 = np.zeros(1, np.float32)
+        n2 = mo.simplify_sloppy(d2, I.astype(np.uint32), P, index_count=len(I), vertex_count=len(P),
+                                vertex_positions_stride=12, target_index_count=int(target_tris) * 3,
+                                target_error=1.0, result_error=e2)
+        idx = d2[:n2].astype(np.int64)
+        used, inv = np.unique(idx, return_inverse=True)
+        P, N, UV, I = P[used], N[used], UV[used], inv.astype(np.int64).reshape(-1)
+    return P, N, UV, I

@@ -183,6 +183,18 @@ def add_secondary(P, Wv, J, L, kind):
     if kind in ("skirt", "coat"):
         depth = np.clip((top - y) / max(top - hem, 1e-6), 0, 1)
         depth = depth * depth * (3 - 2 * depth)
+        if kind in ("skirt", "coat"):
+            # Cloth outside the leg cylinders must not be dragged by a single leg (streaks / sheets stretched between
+            # the legs): hand most of the leg weight to the pelvis, which the depth term then gives to the skirt bones.
+            hx = L["hip_x"] * H
+            dist = np.minimum(np.hypot(x - hx, z), np.hypot(x + hx, z))
+            outside = np.clip((dist - 0.12) / 0.10, 0, 1) * np.clip((top - y) / 0.05, 0, 1)
+            for b in ("leg", "shin", "foot"):
+                for sd in ("l", "r"):
+                    ib = BONE_INDEX[b + "_" + sd]
+                    mv = Wv[:, ib] * outside * 0.85
+                    Wv[:, ib] -= mv
+                    Wv[:, ip] += mv
         # sectors around the vertical axis through the hip: front (-Z), back (+Z), left (-X), right (+X)
         ang = np.arctan2(x, -z)                     # 0 = front, +90deg = right
         sec = np.stack([np.cos(ang) ** 2 * (np.cos(ang) > 0), np.cos(ang) ** 2 * (np.cos(ang) < 0),

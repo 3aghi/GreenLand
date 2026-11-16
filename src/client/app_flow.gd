@@ -65,7 +65,7 @@ func _continue_game() -> void:
 
 func _start_world(snapshot: Dictionary) -> void:
 	_clear_root()
-	Game.start_single_player(str(SettingsStore.get_value("player", "name", "Player")), snapshot, str(SettingsStore.get_value("character", "gender", "male")), CharacterLook.current_packed())
+	Game.start_single_player(str(SettingsStore.get_value("player", "name", "Player")), snapshot, OwnerHeroes.gender_of(OwnerHeroes.selected_id(), str(SettingsStore.get_value("character", "gender", "male"))), CharacterLook.current_packed())
 	if snapshot.is_empty():
 		Game.host.sim.world.world_seed = randi()
 		Game.host.sim.rng.seed = Game.host.sim.world.world_seed

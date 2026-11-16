@@ -12,6 +12,10 @@ const HEIGHT := 1.78
 
 const HEROES := [
 	{"id": "custom", "name": "Custom Hero", "fa": "قهرمان دلخواه", "path": ""},
+	{"id": "boy2", "name": "Night Prince", "fa": "شاهزادهٔ شب", "path": "", "owner": true},
+	{"id": "girl2", "name": "Silver Maiden", "fa": "دختر نقره‌ای", "path": "", "owner": true},
+	{"id": "golden_girl", "name": "Golden Lady", "fa": "بانوی طلایی", "path": "", "owner": true},
+	{"id": "white_bride", "name": "White Bride", "fa": "عروس سفید", "path": "", "owner": true},
 	{"id": "adventurer", "name": "Adventurer", "fa": "ماجراجو", "path": "res://assets/models/heroes/adventurer.glb"},
 	{"id": "witch", "name": "Moon Witch", "fa": "جادوگر ماه", "path": "res://assets/models/heroes/witch.glb"},
 	{"id": "medieval", "name": "Knight Lady", "fa": "بانوی شوالیه", "path": "res://assets/models/heroes/medieval.glb"},
@@ -44,6 +48,9 @@ static func dots(index: int) -> String:
 	for i in HEROES.size():
 		parts.append("●" if i == wrap_index(index) else "○")
 	return " ".join(parts)
+
+static func is_owner(index: int) -> bool:
+	return bool(entry(index).get("owner", false))
 
 static func is_custom(index: int) -> bool:
 	return str(entry(index)["id"]) == CUSTOM

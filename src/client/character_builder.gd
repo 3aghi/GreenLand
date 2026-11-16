@@ -322,6 +322,10 @@ static func _build_imported_female() -> Node3D:
 
 static func build(gender: String, outfit_id: String, look: Dictionary = {}) -> Node3D:
 	_load()
+	var hero_id := OwnerHeroes.id_from_outfit(outfit_id)       # "hero_<id>": one of the owner's four characters
+	if hero_id != "":
+		var hero := OwnerHeroes.build(hero_id)
+		if hero != null: return hero
 	if gender == "female":
 		var imported := _build_imported_female()
 		if imported != null: return imported

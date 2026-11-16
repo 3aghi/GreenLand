@@ -12,7 +12,10 @@ func run(t: TestCtx) -> void:
 		seen[e["id"]] = true
 		t.check(str(e["name"]) != "" and str(e["fa"]) != "", "hero %s has English and Persian names" % e["id"])
 		if i > 0:
-			t.check(ResourceLoader.exists(str(e["path"])), "hero model %s exists" % e["path"])
+			if bool(e.get("owner", false)):
+				t.check(OwnerHeroes.available(str(e["id"])), "owner hero %s exists" % e["id"])
+			else:
+				t.check(ResourceLoader.exists(str(e["path"])), "hero model %s exists" % e["path"])
 			t.check(LobbyHeroes.index_of(str(e["id"])) == i, "index_of round-trips for %s" % e["id"])
 	t.check(LobbyHeroes.wrap_index(-1) == LobbyHeroes.count() - 1, "carousel wraps backwards")
 	t.check(LobbyHeroes.wrap_index(LobbyHeroes.count()) == 0, "carousel wraps forwards")
@@ -20,7 +23,7 @@ func run(t: TestCtx) -> void:
 	t.check(LobbyHeroes.dots(2).count("●") == 1 and LobbyHeroes.dots(2).count("○") == LobbyHeroes.count() - 1, "page dots mark exactly one hero")
 	t.check(LobbyHeroes.build_model("res://does/not/exist.glb") == null, "missing model returns null, not a crash")
 	# a loaded hero is scaled to the standard height and stands on the ground
-	var node := LobbyHeroes.build_model(str(LobbyHeroes.entry(1)["path"]))
+	var node := LobbyHeroes.build_model(str(LobbyHeroes.entry(LobbyHeroes.index_of("adventurer"))["path"]))
 	t.check(node != null, "first ready-made hero loads")
 	if node != null:
 		var box := LobbyHeroes.bounds(node)

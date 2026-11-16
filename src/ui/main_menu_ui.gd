@@ -32,7 +32,9 @@ const OUTFIT_LABELS := ["Survivor", "Royalty", "Celestial Guard", "Elite Ops", "
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = LobbyPalette.build_theme()
-	hero_index = LobbyHeroes.index_of(str(SettingsStore.get_value("character", "hero", LobbyHeroes.CUSTOM)))
+	var saved_hero := str(SettingsStore.get_value("character", "hero", ""))
+	if saved_hero == "": saved_hero = OwnerHeroes.default_id(str(SettingsStore.get_value("character", "gender", "male")))
+	hero_index = LobbyHeroes.index_of(saved_hero)
 	_build_backdrop()
 	_build_character_preview()
 	_build_title()
@@ -284,7 +286,15 @@ func _refresh_preview() -> void:
 	if gender_select != null: gender_select.disabled = not custom
 	if outfit_select != null: outfit_select.disabled = not custom
 	var node: Node3D = null
-	if not custom:
+	if LobbyHeroes.is_owner(hero_index):
+		var owner := OwnerHeroes.build(str(entry["id"]))
+		if owner != null:
+			OwnerHeroes.attach_idle(owner)
+			owner.rotation.y = PI
+			var oh := Node3D.new()
+			oh.add_child(owner)
+			node = oh
+	elif not custom:
 		node = LobbyHeroes.build_model(str(entry["path"]))
 	if node == null:
 		var gender := "female" if gender_select != null and gender_select.selected == 1 else str(SettingsStore.get_value("character", "gender", "male"))

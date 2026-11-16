@@ -62,4 +62,8 @@ static func decode(packed: String) -> Dictionary:
 static func current_packed(gender: String = "") -> String:
 	var g := gender if not gender.is_empty() else str(SettingsStore.get_value("character", "gender", "male"))
 	var outfit := str(SettingsStore.get_value("character", "outfit", "starter"))
+	var hero := OwnerHeroes.selected_id()
+	if hero != "":
+		g = OwnerHeroes.gender_of(hero, g)
+		outfit = OwnerHeroes.outfit_for(hero)
 	return encode(outfit, from_settings(g))
