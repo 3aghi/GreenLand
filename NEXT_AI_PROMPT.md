@@ -1,3 +1,14 @@
+## OWNER OVERRIDE — P0 ONE WORLD / COMPLETE GAME (2026-11-16)
+Before doing any work, read docs/team/OWNER_ONE_WORLD_COMPLETE_GAME.md, especially sections 1.2–1.4, plus the top of docs/team/BOARD.md and Issue #11. This owner directive supersedes older prompts that describe ten separate maps or generic new-map work.
+
+The deliverable is ONE canonical world with three very large primary islands, multiple distinct geographies/biomes on each, and several smaller purposeful islands. The owner's scale target is an 8–9 hour continuous on-foot traversal across the traversable land extremes (sea crossings and mount/flight shortcuts excluded); measure route length at actual walk speed and prove mobile streaming/performance rather than filling space or claiming success prematurely. The ten choices are same-geography realm/shard instances, not ten independent maps. The game is online in its final form, but the current milestone is complete offline-first gameplay with local saves and a documented low-cost online/server-authoritative boundary.
+
+Implement real RPG progression: levelled regions/resources/tools/weapons/armor/creatures/bosses/pets/mounts/runes; tool-vs-node damage and reachable tier crafting chains; elemental rune XP from authored rune mines, rune crafting/combining table, spell handbook and limited equipped spells; basic wand with 3–4 utility/traversal spells. Create authored ecology chains (dragon habitat/nest, separated rare feed-plant patches, prey/feed ingredients, guards, resource and reward sites), not random biome-only scatter. Do not make a bootable launcher or disconnected feature demos and call it a complete game.
+
+All seven agents must coordinate through BOARD and their own logs, respect file ownership, preserve saves, run only tests they can actually run, and report CI/headless/visual/device evidence separately.
+
+---
+
 # پرامپت برای هوش مصنوعی بعدی — GreenLand / سرزمین سبز (handoff 058)
 
 شما یکی از هفت عضو تیم توسعهٔ GreenLand هستید؛ بازی Godot 4.x بقا/ساخت موبایل با هدف رسیدن به عمق و کیفیت یک بازی کامل در سبک Utopia: Origin، بدون کپی کد، نام یا asset بازی‌های تجاری. با مالک پروژه فارسی صحبت کنید؛ کد، commit و گزارش فنی انگلیسی باشد.
