@@ -60,9 +60,11 @@ var _root_off := Vector3.ZERO     # smoothed version actually applied
 var _thigh := THIGH_LEN           # per-rig leg segment lengths (parts["_thigh_len"] / parts["_shin_len"] override the defaults)
 var _shin := SHIN_LEN
 var _gait_w := 0.0                # 0 -> 1 while the gait settles in after a state change (root height follows it exactly)
+var _gait_profile: Dictionary = {} # optional per-character gait tuning; absent profiles preserve legacy motion
 
 func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
+	_gait_profile = (parts.get("_gait_profile", {}) as Dictionary).duplicate(true)
 	_rest.clear()
 	for k in parts:
 		if parts[k] is Node3D:                    # parts may also carry plain numbers (_thigh_len / _shin_len)
@@ -271,6 +273,9 @@ static func gait_for_speed(mps: float, leg_len: float = THIGH_LEN + SHIN_LEN) ->
 		"arm": lerpf(0.35, 0.8, g),                          # arm swing amplitude, rad
 	}
 
+func _profile_scale(key: String, fallback: float = 1.0) -> float:
+	return maxf(0.0, float(_gait_profile.get(key, fallback)))
+
 ## Vertical distance from the hip to the ankle for a hip angle and knee flexion (two-segment leg).
 static func leg_reach(hip: float, knee: float, thigh: float = THIGH_LEN, shin: float = SHIN_LEN) -> float:
 	return thigh * cos(hip) + shin * cos(hip - knee)
@@ -329,6 +334,14 @@ func _pose_gait(dt: float) -> void:
 	var mps := _travel_speed if _travel_active else maxf(speed, 0.6)
 	var gp := gait_for_speed(mps, _thigh + _shin)
 	var g: float = gp["g"]
+	# Character-specific stride/cadence and arm style; the IK foot-plant solution remains shared.
+	var stride_scale := lerpf(_profile_scale("walk_stride_scale"), _profile_scale("run_stride_scale"), g)
+	gp["stride"] = float(gp["stride"]) * stride_scale
+	gp["excursion"] = float(gp["excursion"]) * stride_scale
+	gp["clearance"] = float(gp["clearance"]) * _profile_scale("clearance_scale")
+	gp["lean"] = float(gp["lean"]) * _profile_scale("lean_scale")
+	gp["arm"] = float(gp["arm"]) * lerpf(_profile_scale("walk_arm_scale"), _profile_scale("run_arm_scale"), g)
+	gp["elbow"] = float(gp["elbow"]) * _profile_scale("elbow_scale")
 	var stride: float = gp["stride"]
 	var duty: float = gp["duty"]
 	var excursion: float = gp["excursion"]
@@ -377,7 +390,7 @@ func _pose_gait(dt: float) -> void:
 	_gait_w = minf(_gait_w + dt / 0.12, 1.0)
 	_root_off.y = lerpf(_root_off.y, target_y, lerpf(0.15, 1.0, _gait_w))
 	_root_target.y = _root_off.y
-	_root_target.x += 0.03 * cos(_phase) * (1.0 - 0.5 * g)   # the body sways over the supporting foot
+	_root_target.x += 0.03 * cos(_phase) * (1.0 - 0.5 * g) * _profile_scale("lateral_sway_scale")   # the body sways over the supporting foot
 	var stand := _thigh + _shin
 	for side in 2:
 		var down: float = stand + _root_off.y - float(lift[side])
@@ -399,10 +412,10 @@ func _pose_gait(dt: float) -> void:
 		_add("foot" + sfx, Vector3(clampf(net - shin_world, -0.95, 0.7), 0, 0))
 	# Pelvis turns toward the leading leg, the shoulders counter-rotate; the pelvis drops on the swing side.
 	var yaw := sin(_phase)
-	var pelvis_yaw := -lerpf(0.10, 0.16, g) * yaw
-	var pelvis_roll := 0.05 * cos(_phase)
-	var torso_yaw := lerpf(0.09, 0.2, g) * yaw
-	var torso_roll := -0.02 * cos(_phase)
+	var pelvis_yaw := -lerpf(0.10, 0.16, g) * yaw * _profile_scale("pelvis_yaw_scale")
+	var pelvis_roll := 0.05 * cos(_phase) * _profile_scale("pelvis_roll_scale")
+	var torso_yaw := lerpf(0.09, 0.2, g) * yaw * _profile_scale("torso_yaw_scale")
+	var torso_roll := -0.02 * cos(_phase) * _profile_scale("torso_roll_scale")
 	var lean: float = gp["lean"]
 	var nod := absf(sin(_phase)) * 0.02
 	_pose_core(pelvis_yaw, pelvis_roll, torso_yaw, torso_roll, -lean - nod)
