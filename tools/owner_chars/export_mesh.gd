@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+# PHASE: 9
 extends SceneTree
 ## Export every triangle surface from an imported FBX scene into one aligned binary mesh.
 ## Layout (little endian): u32 vertex_count, u32 index_count, f32[3*n] positions,
