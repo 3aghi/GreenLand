@@ -79,6 +79,16 @@ func _process_secondary(dt: float) -> void:
 	var lr := _rot("leg_r").x
 	var fwd := maxf(maxf(ll, lr), 0.0)
 	var back := minf(minf(ll, lr), 0.0)
+	# Non-owner rigs retain the legacy secondary motion; owner heroes opt into per-character spring profiles.
+	if secondary_profile.is_empty():
+		_pose("skirt_f", Vector3(fwd * 0.55, 0, 0))
+		_pose("skirt_b", Vector3(back * 0.55, 0, 0))
+		_pose("skirt_l", Vector3(ll * 0.3, 0, -absf(ll) * 0.06))
+		_pose("skirt_r", Vector3(lr * 0.3, 0, absf(lr) * 0.06))
+		var legacy_swing := (absf(ll) + absf(lr)) * 0.5
+		var legacy_head := _rot("head")
+		_pose("hair", Vector3(0.05 * sin(_t * 1.9) + legacy_swing * 0.25, 0.04 * sin(_t * 1.3), -legacy_head.y * 0.3))
+		return
 	# Independent damped panels lag behind the legs instead of being rigidly pulled along with them.
 	var skirt_scale := maxf(0.0, float(secondary_profile.get("skirt_sway", 1.0)))
 	var skirt_k := maxf(1.0, float(secondary_profile.get("skirt_spring", 30.0)))
