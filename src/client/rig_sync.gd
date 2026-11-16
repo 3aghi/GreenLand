@@ -13,11 +13,19 @@ var leg_scale := 0.7             # skirted imported female damps the leg swing; 
 var secondary := false           # also drive foot / hand / hair / skirt bones (owner heroes)
 var _t := 0.0
 var _bone := {}                  # bone name -> index
+var secondary_profile: Dictionary = {}
+var _secondary_pose: Dictionary = {}
+var _secondary_velocity: Dictionary = {}
 
 func setup(p_skeleton: Skeleton3D, p_proxies: Dictionary) -> void:
 	skeleton = p_skeleton
 	proxies = p_proxies
 	for i in skeleton.get_bone_count(): _bone[skeleton.get_bone_name(i)] = i
+
+func set_secondary_profile(profile: Dictionary) -> void:
+	secondary_profile = profile.duplicate(true)
+	_secondary_pose.clear()
+	_secondary_velocity.clear()
 
 func _rot(part: String) -> Vector3:
 	var n := proxies.get(part) as Node3D
@@ -51,8 +59,19 @@ func _process(_dt: float) -> void:
 
 	if secondary: _process_secondary(_dt)
 
+func _spring_pose(bone: String, target: Vector3, dt: float, stiffness: float, damping: float) -> void:
+	var current: Vector3 = _secondary_pose.get(bone, Vector3.ZERO)
+	var velocity: Vector3 = _secondary_velocity.get(bone, Vector3.ZERO)
+	var acceleration := (target - current) * stiffness - velocity * damping
+	velocity += acceleration * dt
+	current += velocity * dt
+	_secondary_pose[bone] = current
+	_secondary_velocity[bone] = velocity
+	_pose(bone, current)
+
 func _process_secondary(dt: float) -> void:
-	_t += dt
+	var step := clampf(dt, 0.0, 0.05)
+	_t += step
 	for side in ["l", "r"]:
 		_pose("foot_" + side, _rot("foot_" + side))
 		_pose("hand_" + side, _rot("hand_" + side))
@@ -60,12 +79,17 @@ func _process_secondary(dt: float) -> void:
 	var lr := _rot("leg_r").x
 	var fwd := maxf(maxf(ll, lr), 0.0)
 	var back := minf(minf(ll, lr), 0.0)
-	# Skirt panels: the front lifts with the forward leg, the back with the trailing leg, the sides follow their leg.
-	_pose("skirt_f", Vector3(fwd * 0.55, 0, 0))
-	_pose("skirt_b", Vector3(back * 0.55, 0, 0))
-	_pose("skirt_l", Vector3(ll * 0.3, 0, -absf(ll) * 0.06))
-	_pose("skirt_r", Vector3(lr * 0.3, 0, absf(lr) * 0.06))
-	# Hair streams back with speed (leg swing amplitude) and breathes a little at rest.
+	# Independent damped panels lag behind the legs instead of being rigidly pulled along with them.
+	var skirt_scale := maxf(0.0, float(secondary_profile.get("skirt_sway", 1.0)))
+	var skirt_k := maxf(1.0, float(secondary_profile.get("skirt_spring", 30.0)))
+	var skirt_d := maxf(0.0, float(secondary_profile.get("skirt_damping", 9.0)))
+	_spring_pose("skirt_f", Vector3(fwd * 0.55 * skirt_scale, 0, 0), step, skirt_k, skirt_d)
+	_spring_pose("skirt_b", Vector3(back * 0.55 * skirt_scale, 0, 0), step, skirt_k, skirt_d)
+	_spring_pose("skirt_l", Vector3(ll * 0.3 * skirt_scale, 0, -absf(ll) * 0.06 * skirt_scale), step, skirt_k * 0.9, skirt_d)
+	_spring_pose("skirt_r", Vector3(lr * 0.3 * skirt_scale, 0, absf(lr) * 0.06 * skirt_scale), step, skirt_k * 0.9, skirt_d)
+	# Hair has its own lighter spring; it follows head turns and gait with a small delayed response.
 	var swing := (absf(ll) + absf(lr)) * 0.5
 	var hr := _rot("head")
-	_pose("hair", Vector3(0.05 * sin(_t * 1.9) + swing * 0.25, 0.04 * sin(_t * 1.3), -hr.y * 0.3))
+	var hair_k := maxf(1.0, float(secondary_profile.get("hair_spring", 34.0)))
+	var hair_d := maxf(0.0, float(secondary_profile.get("hair_damping", 9.5)))
+	_spring_pose("hair", Vector3(0.05 * sin(_t * 1.9) + swing * 0.25, 0.04 * sin(_t * 1.3), -hr.y * 0.3), step, hair_k, hair_d)
