@@ -57,6 +57,57 @@ static func gender_of(id: String, fallback: String = "male") -> String:
 	var d := get_def(id)
 	return fallback if d.is_empty() else str(d["gender"])
 
+## Per-hero locomotion/secondary-motion tuning. Returned as a copy so callers cannot mutate the registry.
+static func gait_profile(id: String) -> Dictionary:
+	var profile := {
+		"walk_stride_scale": 1.0, "run_stride_scale": 1.0,
+		"walk_arm_scale": 1.0, "run_arm_scale": 1.0, "elbow_scale": 1.0,
+		"pelvis_yaw_scale": 1.0, "pelvis_roll_scale": 1.0,
+		"torso_yaw_scale": 1.0, "torso_roll_scale": 1.0,
+		"lean_scale": 1.0, "lateral_sway_scale": 1.0,
+		"skirt_sway": 1.0, "skirt_spring": 30.0, "skirt_damping": 9.0,
+		"hair_spring": 34.0, "hair_damping": 9.5,
+	}
+	if id == "boy2":
+		profile.merge({
+			"walk_stride_scale": 1.14, "run_stride_scale": 1.10,
+			"walk_arm_scale": 0.72, "run_arm_scale": 1.08, "elbow_scale": 0.92,
+			"pelvis_yaw_scale": 0.58, "pelvis_roll_scale": 0.48,
+			"torso_yaw_scale": 0.56, "torso_roll_scale": 0.58,
+			"lean_scale": 1.18, "lateral_sway_scale": 0.55,
+			"skirt_sway": 0.62, "skirt_spring": 34.0, "skirt_damping": 10.5,
+			"hair_spring": 38.0, "hair_damping": 10.0,
+		}, true)
+	elif id == "girl2":
+		profile.merge({
+			"walk_stride_scale": 0.92, "run_stride_scale": 0.94,
+			"walk_arm_scale": 0.82, "run_arm_scale": 0.92, "elbow_scale": 0.88,
+			"pelvis_yaw_scale": 1.12, "pelvis_roll_scale": 1.12,
+			"torso_yaw_scale": 0.88, "torso_roll_scale": 0.92,
+			"lean_scale": 0.92, "lateral_sway_scale": 1.08,
+		}, true)
+	elif id == "golden_girl":
+		profile.merge({
+			"walk_stride_scale": 0.86, "run_stride_scale": 0.90,
+			"walk_arm_scale": 0.76, "run_arm_scale": 0.88, "elbow_scale": 0.86,
+			"pelvis_yaw_scale": 1.04, "pelvis_roll_scale": 1.08,
+			"torso_yaw_scale": 0.84, "torso_roll_scale": 0.88,
+			"lean_scale": 0.88, "lateral_sway_scale": 0.92,
+			"skirt_sway": 0.76, "skirt_spring": 22.0, "skirt_damping": 8.0,
+			"hair_spring": 28.0, "hair_damping": 8.5,
+		}, true)
+	elif id == "white_bride":
+		profile.merge({
+			"walk_stride_scale": 0.84, "run_stride_scale": 0.88,
+			"walk_arm_scale": 0.74, "run_arm_scale": 0.86, "elbow_scale": 0.84,
+			"pelvis_yaw_scale": 1.02, "pelvis_roll_scale": 1.06,
+			"torso_yaw_scale": 0.82, "torso_roll_scale": 0.86,
+			"lean_scale": 0.86, "lateral_sway_scale": 0.90,
+			"skirt_sway": 0.70, "skirt_spring": 19.0, "skirt_damping": 7.8,
+			"hair_spring": 26.0, "hair_damping": 8.2,
+		}, true)
+	return profile
+
 ## Hero the player picked in the lobby carousel ("" when the custom character is selected). Before any choice was made
 ## the default hero for the stored gender is used (Boy2 for male, Girl2 for female).
 static func selected_id() -> String:
@@ -97,19 +148,23 @@ static func build(id: String) -> Node3D:
 		var foot := _pivot(shin, "foot_" + side + "_pivot", rest.get("foot_" + side, Vector3.ZERO) - arm_pos(rest, "shin_" + side))
 		proxies["arm_" + side] = arm; proxies["fore_" + side] = fore; proxies["hand_" + side] = hand
 		proxies["leg_" + side] = leg; proxies["shin_" + side] = shin; proxies["foot_" + side] = foot
+	var profile := gait_profile(id)
 	var sync := RigSync.new()
 	sync.name = "RigSync"
 	sync.leg_scale = 1.0
 	sync.secondary = true
 	root.add_child(sync)
 	sync.setup(skel, proxies)
+	sync.set_secondary_profile(profile)
 	rig.add_child(CharacterBuilder._blob_shadow(0.5))
 	var parts := {"root": rig}
 	for part in proxies: parts[part] = proxies[part]
 	var hip: Vector3 = rest.get("leg_l", Vector3(0, 0.88, 0))
 	parts["_thigh_len"] = hip.y - float((rest.get("shin_l", Vector3(0, 0.44, 0)) as Vector3).y)
 	parts["_shin_len"] = float((rest.get("shin_l", Vector3.ZERO) as Vector3).y) - float((rest.get("foot_l", Vector3.ZERO) as Vector3).y)
+	parts["_gait_profile"] = profile
 	root.set_meta("parts", parts)
+	root.set_meta("gait_profile", profile)
 	root.set_meta("gender", str(def["gender"]))
 	root.set_meta("outfit_id", outfit_for(id))
 	root.set_meta("height", float(def["height"]))
