@@ -8,7 +8,7 @@
 | 2 | Cedar | Claude | دنیا: terrain، biome، nodeهای منابع، دانجن، باس‌ها (فاز/حمله)، پورتال و نقشه‌ها، `src/sim/modules/*world*`، `boss_system` | 2026-11-14 (Claude، چت دوم مالک) |
 | 3 | Ember | Claude | موجودات و پت: انیمیشن (`animation_driver.gd`)، AI، اهلی‌سازی، مانت (اسب/پرنده/شنا)، اعزام و ادغام پت، `creature_models.gd` | — |
 | 4 | Nova  | GPT    | اقتصاد و محتوا: آیتم‌ها، دستور ساخت، سطح/مهارت، بالانس، بازار/تجارت، `data/*.json` | — |
-| 5 | Orion | GPT    | چندنفره: کلن (نقش + انبار مشترک)، چت، PvP، سرور/ادمین، `src/net`، `src/server`، تله‌پورت/beacon | — |
+| 5 | Orion | GPT    | چندنفره: realm persistence/transfer، sync outbox، کلن، چت، PvP، سرور/ادمین، `src/net`، `src/server`، تله‌پورت/beacon | 2026-11-16 |
 | 6 | Lyra  | GPT    | گرافیک و دارایی‌های هنری: مدل‌های آماده (`assets/models`)، کاراکتر و لباس، مدل گیاه/سلاح، افکت، صدا، آیکن و `CREDITS.md` | — |
 | 7 | Quill | GPT    | کیفیت بصری در زمان اجرا: یکپارچه‌سازی حرکت/انیمیشن، دوربین و جلوه‌های runtime؛ تست‌های گرافیکی، CI/Android build، پرفورمنس موبایل، `tools/` و رفع باگ | 2026-11-14 (ChatGPT این گفتگو) |
 
