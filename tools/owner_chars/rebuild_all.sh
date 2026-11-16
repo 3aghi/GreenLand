@@ -20,7 +20,7 @@ for name in Boy2 Girl2 GoldenDressGirl WhiteWeddingDressGirl; do
     test -s "$fbx"
 
     echo "== $name: extract FBX mesh and any embedded images =="
-    "$GODOT_BIN" --headless --path "$ROOT" -s "$ROOT/tools/owner_chars/export_mesh.gd" -- \
+    "$GODOT_BIN" --headless --path "$ROOT" -s res://tools/owner_chars/export_mesh.gd -- \
         "res://source_assets/model_library/owner_characters/$name.fbx" "$bin"
     python3 "$ROOT/tools/owner_chars/fbx_textures.py" "$fbx" "$tex"
 
