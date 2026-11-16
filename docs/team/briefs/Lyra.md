@@ -23,3 +23,7 @@ NC/ND، asset تجاری یا کپی از Utopia: Origin، لینک یا فای�
 ---
 ## دستور مالک (2026-11-14 شب)
 شما فقط **کد بنویسید و طراحی/بهبود گرافیکی** بخش‌های حوزهٔ خودتان را انجام دهید. مالک بازی را روی گوشی اجرا کرد: هنگ و انیمیشن راه رفتن بد بود (Cedar علت‌ها را در `docs/team/logs/Cedar.md` رفع کرد). قبل از کار `BOARD.md` بخش «دستور مالک» را بخوانید؛ هیچ ادعای FPS یا تست سبز نکنید، فقط VERIFY بگذارید.
+
+
+## P0 OWNER OVERRIDE — ART MUST MATCH THE CANONICAL WORLD (2026-11-16)
+Read docs/team/OWNER_ONE_WORLD_COMPLETE_GAME.md §§1.2–1.4. Stop bulk asset dumps. Integrate existing licensed models into the actual authored three-main-island + smaller-island world: region-specific flora, rocks, terrain props, creatures, nests, ore nodes, ruins and structures. Coordinate model IDs with Cedar's habitat/landmark/resource registry and Ember's creature ecology. Correct scale, orientation, ground offset, materials, collision and visual style. The dragon/rare-feed-plant ecosystem must look intentionally composed and collision-safe. Register licenses/credits; no concept-only assets counted as integrated.
