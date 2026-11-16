@@ -803,3 +803,20 @@ If you have the texture files, put them in `source_assets/model_library/owner_ch
 | wine_glass | 6 | 140 | Wine Glass.glb |
 | wooden_pad | 8 | 168 | Wooden Pad.glb |
 | wooden_spoon | 6 | 152 | Wooden Spoon.glb |
+
+## kenney_cc0_2026 — 160 curated GLB models (CC0 1.0)
+
+A curated starter library copied from Kenney's CC0 packs through the pinned GLB mirror at [Hidencod/tge-assets](https://github.com/Hidencod/tge-assets/tree/3ddcc695adbba9fb918cf31b7c139b3f95b76910). This folder is **library-only** and is not imported by Godot. The models are self-contained GLB files with embedded textures. Source licence and exact per-file SHA-256 manifest are stored beside the assets.
+
+| Pack | Models | Suggested use |
+|---|---:|---|
+| Cube Pets | 24 | pets, wildlife and unusual small creatures |
+| Nature Kit | 54 | trees, plants, flowers, rocks, mushrooms, cliffs, campfires and tents |
+| Graveyard Kit | 22 | ghost, keeper, skeleton, vampire, zombie, crypt and graveyard props |
+| Castle Kit | 21 | towers, walls, gates, bridges, siege props |
+| Pirate Kit | 15 | ships, boats, cannons, docks and island props |
+| Mini Characters | 12 | six female and six male stylized character bases |
+| Food Kit | 12 | harvestable food and cooking ingredients |
+| **Total** | **160** | |
+
+Do not copy these models directly into assets/models/ without Lyra's review. Check scale, forward direction, animation clips, materials and mobile triangle/memory cost first. See assets/models/README.md for runtime override rules and docs/THIRD_PARTY.md for provenance.
