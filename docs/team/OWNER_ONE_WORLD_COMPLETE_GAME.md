@@ -188,3 +188,14 @@ The RPG progression is a core reason the reference game is compelling. It must b
 - Online services should initially handle only what truly needs shared authority: login/identity, realm directory/health, player presence, shared homes/ownership, trades/economy transfers, clan/chat, co-op/PvP, leaderboards, event scheduling and anti-cheat validation. Use event/batch sync and low-frequency persistence rather than a dedicated server tick for every local action.
 - Design local saves plus an explicit sync queue/outbox, idempotent operations, conflict policy and server-authoritative validation for shared state. A realm is a logical persistence/population namespace; it must not require one expensive dedicated machine per realm during development.
 - Do not implement the public online backend ahead of the offline playable milestone. Document interfaces and ownership now; implement online services later in cost-aware stages.
+
+
+## 1.6 نقشه، دنیاهای موازی، کیف مرگ، تخت اسپان و حذف ۲۴ ساعته (توضیح قطعی مالک، 2026-11-16)
+
+- انتخاب دنیای موازی از داخل **نقشهٔ جهان** انجام می‌شود: دکمهٔ جداگانهٔ «دنیاهای موازی» روی World Map، فهرست دنیاها را باز می‌کند. این انتخاب، صفحهٔ انتخاب سرور در لابی نیست.
+- نقشهٔ جغرافیایی، انتخاب پورتال/Beacon و انتخاب دنیای موازی سه مفهوم مرتبط اما مستقل‌اند. پورتال مقصد جغرافیایی را انتخاب می‌کند؛ دنیای موازی instance همان جغرافیا را عوض می‌کند.
+- فهرست دنیاها برای هر دنیا آیکون‌های ترکیبی نشان می‌دهد: کیف وسایل ازدست‌رفته، خانهٔ بازیکن، تخت/نقطهٔ اسپان معتبر. یک دنیا می‌تواند چند آیکون هم‌زمان داشته باشد. با خروج از دنیا، نشانگرهایش باقی می‌مانند.
+- مرگ باید کیف persistent در محل مرگ بسازد و روی نقشه علامت بزند؛ بازیکن بتواند به دنیای دیگر برود و بعد برگردد و کیفش را بازیابی کند. مرگ و ساخت کیف و ذخیره باید اتمیک/قابل‌بازیابی باشد.
+- چند تخت/کیسه‌خواب/نقطهٔ اسپان شخصی قابل ثبت و نمایش روی نقشه؛ انتخاب نقطه در زمان respawn. وسایل و سازه‌های موقت در طبیعت به‌طور پیش‌فرض پس از ۲۴ ساعت منقضی شوند؛ اشیای داخل Home معتبر از این تایمر معاف‌اند.
+- Home همیشگی نیست: سیاست inactivity/decay قابل تنظیم باشد، پیش از حذف با پیام سیستمی و deadline به مالک اخطار دهد و پس از reclaim نیز پیام نهایی ثبت کند. دورهٔ دقیق را فعلاً hardcode نکنید.
+- جزئیات قرارداد، وضعیت فعلی سورس و ۱۵ تست پذیرش در `docs/architecture/MAP_PARALLEL_WORLDS_AND_MARKERS.md` است. این سند جایگزین تفسیر «انتخاب Realm از لابی» می‌شود.
