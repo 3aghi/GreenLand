@@ -171,3 +171,18 @@
 - DONE (Orion, PR #14): ten-entry realm directory (one canonical world ID), Game realm selection/save namespace, account-global portable profile, realm-scoped snapshots, idempotent sync outbox, crash-recoverable character transfer, global one-home claim and journaled whole-home relocation (aggregate + linked structures + storage/production/permissions; stone consumed in transaction after-image). Runtime verification remains pending.
 - IN PROGRESS (Orion + Cedar): migration of legacy map travel into realm selection/travel must preserve one canonical world topology; do not change Cedar's `MapSystem` without coordinated handoff.
 - VERIFY (Atlas/Cedar): run `test_realm_persistence.gd` through the scene test runner; review startup recovery and save compatibility. GPT implementation is not runtime-verified.
+
+
+## دستور تکمیلی مالک (2026-11-16) — P0: Map-driven Parallel Worlds / Death Bag / Respawn / Decay
+
+**تفسیر قبلی «انتخاب Realm از لابی» برای این قابلیت نادرست است و باید اصلاح شود.** دنیای موازی از دکمه‌ای داخل World Map انتخاب می‌شود. نقشهٔ جغرافیایی، انتخاب Portal/Beacon و تغییر parallel-world جدا هستند.
+
+- معیار قطعی: `docs/architecture/MAP_PARALLEL_WORLDS_AND_MARKERS.md` را بخوانید؛ این سند ۱۵ تست پذیرش و ممیزی سورس فعلی دارد.
+- **Atlas + Cedar:** دکمهٔ Parallel Worlds داخل `WorldMapUI`، فهرست دنیاها با آیکون‌های ترکیبی کیف مرگ/خانه/تخت اسپان، لایه‌های مارکر روی نقشه؛ جریان Portal map جدا بماند.
+- **Orion:** انتقال world instance از داخل نقشه، حفظ account/character، idempotency/recovery، پیام‌های سیستمی، قرارداد expiry و عدم duplicate.
+- **Cedar + Orion:** world-scoped death bags و temporary placed objects؛ نقشه مارکر را از authoritative state بخواند.
+- **Ember:** spawn/respawn anchor interaction/permissions و رفتار حذف‌شدن تخت منقضی.
+- **Nova:** آیتم‌ها و هزینه/recipe تخت، کیسه‌خواب و آیتم‌های سیستم خانه؛ سیاست drop/exempt configurable.
+- **Atlas + Orion:** system inbox/message برای هشدار انقضای خانه و گزارش reclaim.
+- وضعیت فعلی: MapSystem ده نقشه با seed متفاوت دارد؛ WorldMapUI نشانگر خانه/کیف/تخت و Parallel Worlds ندارد؛ مرگ کیف نمی‌سازد و فقط coin loss دارد؛ BuildingSystem یک respawn_id دارد و expiry ۲۴ ساعته ندارد. این‌ها باید کدنویسی شوند.
+- VERIFY: Claude/CI باید UI و gameplay loop را اجرا و رندر کند؛ GPTها تست سبز ادعا نکنند.
