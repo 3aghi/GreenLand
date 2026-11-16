@@ -161,6 +161,110 @@ static func transfer_character(source_realm: String, destination_realm: String, 
 		return {"ok": false, "error": "commit_marker_write_failed"}
 	return {"ok": true, "duplicate": false}
 
+
+# Relocate the complete home aggregate. The account profile owns the single-home invariant;
+# realm snapshots own the aggregate and its structures. The stone is consumed only in the
+# journaled profile after-images, so validation failures never charge the player.
+static func relocate_home(account_id: String, source_realm: String, destination_realm: String, home_id: String, stone_item_id: String, operation_id: String) -> Dictionary:
+	if not _valid_id(account_id) or not _valid_id(source_realm) or not _valid_id(destination_realm) or not _valid_id(home_id) or not _valid_id(stone_item_id) or not _valid_id(operation_id):
+		return {"ok": false, "error": "invalid_identity"}
+	if source_realm == destination_realm:
+		return {"ok": false, "error": "already_in_home_realm"}
+	var journal_path := _transaction_path(operation_id)
+	if FileAccess.file_exists(journal_path):
+		var prior := _read_container(journal_path)
+		if str(prior.get("kind", "")) != "home_relocation":
+			return {"ok": false, "error": "operation_id_conflict"}
+		if str(prior.get("status", "")) == "committed":
+			return {"ok": true, "duplicate": true}
+		if not _apply_home_after_images(prior):
+			return {"ok": false, "error": "recovery_required"}
+		prior["status"] = "committed"
+		if not _write_atomic(journal_path, prior):
+			return {"ok": false, "error": "commit_marker_write_failed"}
+		return {"ok": true, "duplicate": true}
+	var profile := load_account_profile(account_id)
+	if str(profile.get("home_id", "")) != home_id or str(profile.get("home_realm_id", "")) != source_realm:
+		return {"ok": false, "error": "home_ownership_mismatch"}
+	var character: Dictionary = profile.get("character", {})
+	var inventory: Dictionary = character.get("inv", {})
+	if int(inventory.get(stone_item_id, 0)) < 1:
+		return {"ok": false, "error": "missing_relocation_stone"}
+	var source := load_realm(source_realm)
+	var destination := load_realm(destination_realm)
+	if source.is_empty() or destination.is_empty():
+		return {"ok": false, "error": "realm_not_found"}
+	var source_homes: Dictionary = source.get("homes", {})
+	var destination_homes: Dictionary = destination.get("homes", {})
+	if not source_homes.has(home_id) or destination_homes.has(home_id):
+		return {"ok": false, "error": "home_aggregate_missing_or_duplicate"}
+	var aggregate: Dictionary = source_homes[home_id].duplicate(true)
+	if str(aggregate.get("owner_account_id", "")) != account_id:
+		return {"ok": false, "error": "home_aggregate_owner_mismatch"}
+	var structure_ids: Array = aggregate.get("structure_ids", [])
+	var source_structures: Dictionary = source.get("structures", {})
+	var destination_structures: Dictionary = destination.get("structures", {})
+	for structure_id in structure_ids:
+		var sid := str(structure_id)
+		if not source_structures.has(sid) or destination_structures.has(sid):
+			return {"ok": false, "error": "home_structure_validation_failed"}
+		var structure: Dictionary = source_structures[sid]
+		if str(structure.get("owner_account_id", structure.get("owner", ""))) != account_id:
+			return {"ok": false, "error": "home_structure_owner_mismatch"}
+	# Prepare complete after-images before writing anything.
+	var source_after := source.duplicate(true)
+	var destination_after := destination.duplicate(true)
+	source_after["homes"].erase(home_id)
+	destination_after["homes"][home_id] = aggregate
+	for structure_id in structure_ids:
+		var sid := str(structure_id)
+		var moved_structure: Dictionary = source_after["structures"][sid].duplicate(true)
+		moved_structure["realm_id"] = destination_realm
+		destination_after["structures"][sid] = moved_structure
+		source_after["structures"].erase(sid)
+	var profile_after := profile.duplicate(true)
+	var character_after: Dictionary = profile_after.get("character", {}).duplicate(true)
+	var inventory_after: Dictionary = character_after.get("inv", {}).duplicate(true)
+	inventory_after[stone_item_id] = int(inventory_after[stone_item_id]) - 1
+	if int(inventory_after[stone_item_id]) <= 0:
+		inventory_after.erase(stone_item_id)
+	character_after["inv"] = inventory_after
+	profile_after["character"] = character_after
+	profile_after["home_realm_id"] = destination_realm
+	profile_after["home_relocated_at"] = int(Time.get_unix_time_from_system())
+	var journal := {
+		"format": FORMAT, "operation_id": operation_id, "kind": "home_relocation",
+		"status": "prepared", "account_id": account_id, "home_id": home_id,
+		"source_realm": source_realm, "destination_realm": destination_realm,
+		"source_after": source_after, "destination_after": destination_after,
+		"profile_after": profile_after
+	}
+	if not _write_atomic(journal_path, journal):
+		return {"ok": false, "error": "journal_write_failed"}
+	if not _apply_home_after_images(journal):
+		return {"ok": false, "error": "recovery_required"}
+	journal["status"] = "committed"
+	if not _write_atomic(journal_path, journal):
+		return {"ok": false, "error": "commit_marker_write_failed"}
+	return {"ok": true, "duplicate": false, "home_id": home_id, "realm_id": destination_realm}
+
+static func _apply_home_after_images(journal: Dictionary) -> bool:
+	var source_realm := str(journal.get("source_realm", ""))
+	var destination_realm := str(journal.get("destination_realm", ""))
+	var account_id := str(journal.get("account_id", ""))
+	var source_after = journal.get("source_after", {})
+	var destination_after = journal.get("destination_after", {})
+	var profile_after = journal.get("profile_after", {})
+	if not _valid_id(source_realm) or not _valid_id(destination_realm) or not _valid_id(account_id):
+		return false
+	if typeof(source_after) != TYPE_DICTIONARY or typeof(destination_after) != TYPE_DICTIONARY or typeof(profile_after) != TYPE_DICTIONARY:
+		return false
+	if not save_realm(destination_realm, destination_after):
+		return false
+	if not save_realm(source_realm, source_after):
+		return false
+	return save_account_profile(account_id, profile_after)
+
 static func recover_pending_transactions() -> int:
 	var dir := DirAccess.open(ROOT + "transactions/")
 	if dir == null:
@@ -170,9 +274,15 @@ static func recover_pending_transactions() -> int:
 		if not filename.ends_with(".txn"):
 			continue
 		var journal := _read_container(ROOT + "transactions/" + filename)
-		if str(journal.get("kind", "")) != "character_transfer" or str(journal.get("status", "")) == "committed":
+		var kind := str(journal.get("kind", ""))
+		if str(journal.get("status", "")) == "committed":
 			continue
-		if _apply_transfer_after_images(journal) and _sync_transfer_profile(journal):
+		var applied := false
+		if kind == "character_transfer":
+			applied = _apply_transfer_after_images(journal) and _sync_transfer_profile(journal)
+		elif kind == "home_relocation":
+			applied = _apply_home_after_images(journal)
+		if applied:
 			journal["status"] = "committed"
 			if _write_atomic(ROOT + "transactions/" + filename, journal):
 				recovered += 1
