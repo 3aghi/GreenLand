@@ -29,3 +29,9 @@ DONE: dungeon `hollow_crypt` with rooms/doors/encounters/rewards/exit (see BOARD
 MEASURED: frame_bench (dummy renderer, 12 s): avg 7.0 ms, max 10.8 ms, 0 frames > 33 ms. xvfb screenshot of gameplay renders; HUD right-hand cluster looks crowded (Atlas owns HUD) and trees are cube canopies (Lyra).
 PROBLEMS: nothing tested on a phone. No GLB for door/exit. Dungeon rooms share the open world (not instanced) like the existing dungeons. Could not fetch github.com/UtopiaCoder/utopia_origin (URL not on the session allowlist) so it is NOT reviewed.
 NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
+
+## 2026-11-17 — Canonical world (Cedar)
+- Audit: 10 maps = same 280 m island, only resource seed differs; no realm concept, no habitats (see docs/WORLD_ATLAS.md §1).
+- Added data/world.json (3 primary + 7 small islands, 42 regions, 29 landmarks, 15 habitats, 6 plots), src/sim/world_def.gd (load/lookup/validate/hash/walk time), tests/cases/test_canonical_world.gd.
+- AUTOMATED TEST VERIFIED: scene runner 1952 passed, 0 failed (headless). Walk time 8.5 h is computed from data at 3.0 m/s, NOT measured in-game. CI/device: not verified.
+- Not done yet: TerrainSampler/Spawn/MapSystem still use the old 280 m island (migration plan in WORLD_ATLAS §5).

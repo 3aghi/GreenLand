@@ -1,0 +1,1377 @@
+{
+ "world_id": "greenland_world",
+ "format": 1,
+ "units": "metres",
+ "axes": "x east, z south (Godot)",
+ "design": {
+  "walk_speed_mps": 3.0,
+  "target_cross_hours": [
+   8.0,
+   9.0
+  ],
+  "route_winding_note": "spine = ordered region centres coast-to-coast on each primary island; sea gaps excluded",
+  "streaming_note": "coordinates exceed float32 comfort (>20 km): renderer needs origin shifting, see docs/WORLD_ATLAS.md"
+ },
+ "realms": {
+  "count": 10,
+  "ids": [
+   "realm_01",
+   "realm_02",
+   "realm_03",
+   "realm_04",
+   "realm_05",
+   "realm_06",
+   "realm_07",
+   "realm_08",
+   "realm_09",
+   "realm_10"
+  ],
+  "shared": "world topology, island silhouettes, region ids, landmark ids, habitats, resource sites",
+  "per_realm": "population, player structures, ownership, events, persistence namespace"
+ },
+ "islands": [
+  {
+   "id": "aurelia",
+   "name_key": "island.aurelia",
+   "display_name": "Aurelia",
+   "theme": "temperate heartland",
+   "center": [
+    0,
+    0
+   ],
+   "radius": 16000,
+   "primary": true,
+   "identity": "Safe green heartland: meadow cradle at the centre, pine forests, grey hills, cinder hills, a great lake and a ruined west coast. Levels 1-24."
+  },
+  {
+   "id": "borealis",
+   "name_key": "island.borealis",
+   "display_name": "Borealis",
+   "theme": "frozen north",
+   "center": [
+    42000,
+    -8000
+   ],
+   "radius": 15000,
+   "primary": true,
+   "identity": "Cold island of frost marshes, iron ridges and glacier peaks. Levels 22-45."
+  },
+  {
+   "id": "pyrrhos",
+   "name_key": "island.pyrrhos",
+   "display_name": "Pyrrhos",
+   "theme": "volcanic desert and magic",
+   "center": [
+    20000,
+    38000
+   ],
+   "radius": 15000,
+   "primary": true,
+   "identity": "Scorched dunes, volcano belt and a crystal wild at the far end. Levels 40-60."
+  },
+  {
+   "id": "pearl_atoll",
+   "name_key": "island.pearl_atoll",
+   "display_name": "Pearl Atoll",
+   "theme": "coral fishing atoll",
+   "center": [
+    -26000,
+    6000
+   ],
+   "radius": 1800,
+   "primary": false,
+   "identity": "Reef fishing, pearls, coral; calm early boat target. Levels 5-12."
+  },
+  {
+   "id": "hawk_spire",
+   "name_key": "island.hawk_spire",
+   "display_name": "Hawk Spire",
+   "theme": "sky cliffs",
+   "center": [
+    22000,
+    -22000
+   ],
+   "radius": 1400,
+   "primary": false,
+   "identity": "Hawk nests and rare feathers; wind spells. Levels 18-26."
+  },
+  {
+   "id": "lantern_shoals",
+   "name_key": "island.lantern_shoals",
+   "display_name": "Lantern Shoals",
+   "theme": "glowing shoals",
+   "center": [
+    21000,
+    14000
+   ],
+   "radius": 2200,
+   "primary": false,
+   "identity": "Mid-sea stepping stone: glimmer mushrooms and a beacon between the three big islands. Levels 20-30."
+  },
+  {
+   "id": "sunken_observatory",
+   "name_key": "island.sunken_observatory",
+   "display_name": "Sunken Observatory",
+   "theme": "ancient ruins",
+   "center": [
+    -12000,
+    -26000
+   ],
+   "radius": 2600,
+   "primary": false,
+   "identity": "Ruined observatory island with a dungeon; rune lore. Levels 25-35."
+  },
+  {
+   "id": "frostfang_reach",
+   "name_key": "island.frostfang_reach",
+   "display_name": "Frostfang Reach",
+   "theme": "ice spires",
+   "center": [
+    62000,
+    18000
+   ],
+   "radius": 3000,
+   "primary": false,
+   "identity": "Glacial wyrm nest and frost lotus fields. Levels 40-50."
+  },
+  {
+   "id": "stormcape",
+   "name_key": "island.stormcape",
+   "display_name": "Stormcape",
+   "theme": "storm cliffs",
+   "center": [
+    40000,
+    58000
+   ],
+   "radius": 2000,
+   "primary": false,
+   "identity": "Thunder rune mine under permanent storm. Levels 45-55."
+  },
+  {
+   "id": "origin_peak",
+   "name_key": "island.origin_peak",
+   "display_name": "Origin Peak",
+   "theme": "endgame mountain",
+   "center": [
+    -6000,
+    62000
+   ],
+   "radius": 2400,
+   "primary": false,
+   "identity": "Top-tier island: final boss dungeon and rare rune stones. Levels 55-60."
+  }
+ ],
+ "regions": [
+  {
+   "id": "aur_west_shore",
+   "island": "aurelia",
+   "biome": "shore",
+   "theme": "beach and wreck coast",
+   "center": [
+    -15000,
+    558
+   ],
+   "radius": 1800,
+   "level_min": 3,
+   "level_max": 8
+  },
+  {
+   "id": "aur_ruin_coast",
+   "island": "aurelia",
+   "biome": "meadow",
+   "theme": "coastal ruins",
+   "center": [
+    -12000,
+    -558
+   ],
+   "radius": 2400,
+   "level_min": 5,
+   "level_max": 10
+  },
+  {
+   "id": "aur_whisper_pines",
+   "island": "aurelia",
+   "biome": "pine_forest",
+   "theme": "old pine forest",
+   "center": [
+    -7500,
+    401
+   ],
+   "radius": 3000,
+   "level_min": 6,
+   "level_max": 14
+  },
+  {
+   "id": "aur_lakeland",
+   "island": "aurelia",
+   "biome": "meadow",
+   "theme": "great lake and wetland",
+   "center": [
+    -3500,
+    -714
+   ],
+   "radius": 2600,
+   "level_min": 3,
+   "level_max": 9
+  },
+  {
+   "id": "aur_starter_meadow",
+   "island": "aurelia",
+   "biome": "meadow",
+   "theme": "meadow cradle (existing 280 m starter basin lives here)",
+   "center": [
+    0,
+    0
+   ],
+   "radius": 2500,
+   "level_min": 1,
+   "level_max": 6
+  },
+  {
+   "id": "aur_amber_fields",
+   "island": "aurelia",
+   "biome": "meadow",
+   "theme": "farmland and orchard",
+   "center": [
+    3500,
+    669
+   ],
+   "radius": 2400,
+   "level_min": 4,
+   "level_max": 10
+  },
+  {
+   "id": "aur_greywind_hills",
+   "island": "aurelia",
+   "biome": "rocky_hills",
+   "theme": "grey hills and quarries",
+   "center": [
+    6500,
+    -669
+   ],
+   "radius": 3000,
+   "level_min": 8,
+   "level_max": 16
+  },
+  {
+   "id": "aur_cinder_hills",
+   "island": "aurelia",
+   "biome": "ember_isle",
+   "theme": "cinder hills",
+   "center": [
+    9500,
+    1004
+   ],
+   "radius": 2600,
+   "level_min": 14,
+   "level_max": 22
+  },
+  {
+   "id": "aur_east_cliffs",
+   "island": "aurelia",
+   "biome": "rocky_hills",
+   "theme": "storm-cut east cliffs",
+   "center": [
+    14500,
+    -401
+   ],
+   "radius": 2200,
+   "level_min": 18,
+   "level_max": 24
+  },
+  {
+   "id": "bor_south_shore",
+   "island": "borealis",
+   "biome": "shore",
+   "theme": "ice beach",
+   "center": [
+    27500,
+    -6885
+   ],
+   "radius": 2200,
+   "level_min": 20,
+   "level_max": 26
+  },
+  {
+   "id": "bor_frost_marsh",
+   "island": "borealis",
+   "biome": "frost_highlands",
+   "theme": "frost lotus wetland",
+   "center": [
+    31500,
+    -8334
+   ],
+   "radius": 3000,
+   "level_min": 22,
+   "level_max": 30
+  },
+  {
+   "id": "bor_pale_forest",
+   "island": "borealis",
+   "biome": "pine_forest",
+   "theme": "snow pine forest",
+   "center": [
+    36500,
+    -6996
+   ],
+   "radius": 3000,
+   "level_min": 24,
+   "level_max": 32
+  },
+  {
+   "id": "bor_iron_ridges",
+   "island": "borealis",
+   "biome": "rocky_hills",
+   "theme": "iron ridge mines",
+   "center": [
+    41500,
+    -8780
+   ],
+   "radius": 3200,
+   "level_min": 28,
+   "level_max": 36
+  },
+  {
+   "id": "bor_glacier_basin",
+   "island": "borealis",
+   "biome": "frost_highlands",
+   "theme": "glacier basin",
+   "center": [
+    46000,
+    -7220
+   ],
+   "radius": 3000,
+   "level_min": 32,
+   "level_max": 40
+  },
+  {
+   "id": "bor_wyrm_peaks",
+   "island": "borealis",
+   "biome": "frost_highlands",
+   "theme": "glacial wyrm peaks",
+   "center": [
+    51000,
+    -9004
+   ],
+   "radius": 3000,
+   "level_min": 36,
+   "level_max": 45
+  },
+  {
+   "id": "bor_north_shore",
+   "island": "borealis",
+   "biome": "shore",
+   "theme": "frozen north coast",
+   "center": [
+    56500,
+    -7666
+   ],
+   "radius": 2000,
+   "level_min": 35,
+   "level_max": 42
+  },
+  {
+   "id": "pyr_ash_shore",
+   "island": "pyrrhos",
+   "biome": "shore",
+   "theme": "black-sand shore",
+   "center": [
+    6500,
+    39115
+   ],
+   "radius": 2000,
+   "level_min": 38,
+   "level_max": 44
+  },
+  {
+   "id": "pyr_dune_sea",
+   "island": "pyrrhos",
+   "biome": "meadow",
+   "theme": "desert dunes",
+   "center": [
+    11500,
+    37108
+   ],
+   "radius": 3600,
+   "level_min": 40,
+   "level_max": 48
+  },
+  {
+   "id": "pyr_oasis_belt",
+   "island": "pyrrhos",
+   "biome": "meadow",
+   "theme": "oasis and ruins",
+   "center": [
+    16500,
+    39450
+   ],
+   "radius": 2800,
+   "level_min": 42,
+   "level_max": 50
+  },
+  {
+   "id": "pyr_ember_range",
+   "island": "pyrrhos",
+   "biome": "ember_isle",
+   "theme": "volcano belt",
+   "center": [
+    22000,
+    37554
+   ],
+   "radius": 3200,
+   "level_min": 46,
+   "level_max": 54
+  },
+  {
+   "id": "pyr_drake_nesting",
+   "island": "pyrrhos",
+   "biome": "ember_isle",
+   "theme": "drake highlands",
+   "center": [
+    27500,
+    39672
+   ],
+   "radius": 3000,
+   "level_min": 50,
+   "level_max": 58
+  },
+  {
+   "id": "pyr_crystal_wild",
+   "island": "pyrrhos",
+   "biome": "rocky_hills",
+   "theme": "crystal wild",
+   "center": [
+    32000,
+    37666
+   ],
+   "radius": 2800,
+   "level_min": 52,
+   "level_max": 60
+  },
+  {
+   "id": "pyr_far_coast",
+   "island": "pyrrhos",
+   "biome": "shore",
+   "theme": "far crystal coast",
+   "center": [
+    34500,
+    38892
+   ],
+   "radius": 1500,
+   "level_min": 50,
+   "level_max": 58
+  },
+  {
+   "id": "pearl_reef",
+   "island": "pearl_atoll",
+   "biome": "coral_reef",
+   "theme": "coral lagoon",
+   "center": [
+    -26000,
+    6000
+   ],
+   "radius": 1300,
+   "level_min": 5,
+   "level_max": 12
+  },
+  {
+   "id": "hawk_cliffs",
+   "island": "hawk_spire",
+   "biome": "rocky_hills",
+   "theme": "wind cliffs",
+   "center": [
+    22000,
+    -22000
+   ],
+   "radius": 1000,
+   "level_min": 18,
+   "level_max": 26
+  },
+  {
+   "id": "lantern_glade",
+   "island": "lantern_shoals",
+   "biome": "meadow",
+   "theme": "glow shoals",
+   "center": [
+    21000,
+    14000
+   ],
+   "radius": 1600,
+   "level_min": 20,
+   "level_max": 30
+  },
+  {
+   "id": "observatory_ruins",
+   "island": "sunken_observatory",
+   "biome": "rocky_hills",
+   "theme": "ruined observatory",
+   "center": [
+    -12000,
+    -26000
+   ],
+   "radius": 1900,
+   "level_min": 25,
+   "level_max": 35
+  },
+  {
+   "id": "frostfang_spires",
+   "island": "frostfang_reach",
+   "biome": "frost_highlands",
+   "theme": "ice spires",
+   "center": [
+    62000,
+    18000
+   ],
+   "radius": 2200,
+   "level_min": 40,
+   "level_max": 50
+  },
+  {
+   "id": "storm_cliffs",
+   "island": "stormcape",
+   "biome": "rocky_hills",
+   "theme": "storm cliffs",
+   "center": [
+    40000,
+    58000
+   ],
+   "radius": 1500,
+   "level_min": 45,
+   "level_max": 55
+  },
+  {
+   "id": "origin_summit",
+   "island": "origin_peak",
+   "biome": "rocky_hills",
+   "theme": "endgame summit",
+   "center": [
+    -6000,
+    62000
+   ],
+   "radius": 1800,
+   "level_min": 55,
+   "level_max": 60
+  },
+  {
+   "id": "aur_nw_mistwood",
+   "island": "aurelia",
+   "biome": "pine_forest",
+   "theme": "mist forest",
+   "center": [
+    -8000,
+    -9500
+   ],
+   "radius": 4200,
+   "level_min": 10,
+   "level_max": 18
+  },
+  {
+   "id": "aur_ne_tors",
+   "island": "aurelia",
+   "biome": "rocky_hills",
+   "theme": "mountain tors",
+   "center": [
+    8500,
+    -10000
+   ],
+   "radius": 4200,
+   "level_min": 14,
+   "level_max": 22
+  },
+  {
+   "id": "aur_sw_reedfen",
+   "island": "aurelia",
+   "biome": "meadow",
+   "theme": "wetland fen",
+   "center": [
+    -7000,
+    9500
+   ],
+   "radius": 4200,
+   "level_min": 8,
+   "level_max": 16
+  },
+  {
+   "id": "aur_se_sunmeadow",
+   "island": "aurelia",
+   "biome": "meadow",
+   "theme": "sun meadows",
+   "center": [
+    8000,
+    9500
+   ],
+   "radius": 4200,
+   "level_min": 6,
+   "level_max": 14
+  },
+  {
+   "id": "bor_nw_ice_forest",
+   "island": "borealis",
+   "biome": "pine_forest",
+   "theme": "ice forest",
+   "center": [
+    35500,
+    -17500
+   ],
+   "radius": 4200,
+   "level_min": 28,
+   "level_max": 36
+  },
+  {
+   "id": "bor_ne_glacier",
+   "island": "borealis",
+   "biome": "frost_highlands",
+   "theme": "glacier shelf",
+   "center": [
+    49500,
+    -17800
+   ],
+   "radius": 4200,
+   "level_min": 34,
+   "level_max": 44
+  },
+  {
+   "id": "bor_sw_tundra",
+   "island": "borealis",
+   "biome": "frost_highlands",
+   "theme": "tundra and hot springs",
+   "center": [
+    35500,
+    1500
+   ],
+   "radius": 4200,
+   "level_min": 24,
+   "level_max": 32
+  },
+  {
+   "id": "bor_se_ridge",
+   "island": "borealis",
+   "biome": "rocky_hills",
+   "theme": "iron ridge foothills",
+   "center": [
+    49500,
+    1500
+   ],
+   "radius": 4200,
+   "level_min": 30,
+   "level_max": 40
+  },
+  {
+   "id": "pyr_nw_badlands",
+   "island": "pyrrhos",
+   "biome": "rocky_hills",
+   "theme": "red badlands",
+   "center": [
+    12500,
+    28500
+   ],
+   "radius": 4200,
+   "level_min": 42,
+   "level_max": 50
+  },
+  {
+   "id": "pyr_ne_ashlands",
+   "island": "pyrrhos",
+   "biome": "ember_isle",
+   "theme": "ash lands",
+   "center": [
+    28500,
+    28500
+   ],
+   "radius": 4200,
+   "level_min": 46,
+   "level_max": 56
+  },
+  {
+   "id": "pyr_sw_saltflats",
+   "island": "pyrrhos",
+   "biome": "meadow",
+   "theme": "salt flats",
+   "center": [
+    13000,
+    47500
+   ],
+   "radius": 4200,
+   "level_min": 40,
+   "level_max": 48
+  },
+  {
+   "id": "pyr_se_mirage",
+   "island": "pyrrhos",
+   "biome": "meadow",
+   "theme": "magic mirage garden",
+   "center": [
+    28000,
+    47500
+   ],
+   "radius": 4200,
+   "level_min": 48,
+   "level_max": 58
+  }
+ ],
+ "spines": {
+  "aurelia": [
+   "aur_west_shore",
+   "aur_ruin_coast",
+   "aur_whisper_pines",
+   "aur_lakeland",
+   "aur_starter_meadow",
+   "aur_amber_fields",
+   "aur_greywind_hills",
+   "aur_cinder_hills",
+   "aur_east_cliffs"
+  ],
+  "borealis": [
+   "bor_south_shore",
+   "bor_frost_marsh",
+   "bor_pale_forest",
+   "bor_iron_ridges",
+   "bor_glacier_basin",
+   "bor_wyrm_peaks",
+   "bor_north_shore"
+  ],
+  "pyrrhos": [
+   "pyr_ash_shore",
+   "pyr_dune_sea",
+   "pyr_oasis_belt",
+   "pyr_ember_range",
+   "pyr_drake_nesting",
+   "pyr_crystal_wild",
+   "pyr_far_coast"
+  ]
+ },
+ "landmarks": [
+  {
+   "id": "lm_world_beacon",
+   "kind": "beacon",
+   "region": "aur_starter_meadow",
+   "pos": [
+    0,
+    0
+   ],
+   "level": 1
+  },
+  {
+   "id": "lm_starter_ruins",
+   "kind": "dungeon",
+   "region": "aur_starter_meadow",
+   "pos": [
+    -48,
+    -8
+   ],
+   "level": 4,
+   "dungeon_id": "starter_ruins"
+  },
+  {
+   "id": "lm_crystal_cavern",
+   "kind": "dungeon",
+   "region": "aur_starter_meadow",
+   "pos": [
+    95,
+    -55
+   ],
+   "level": 8,
+   "dungeon_id": "crystal_cavern"
+  },
+  {
+   "id": "lm_bone_crypt",
+   "kind": "dungeon",
+   "region": "aur_starter_meadow",
+   "pos": [
+    -80,
+    110
+   ],
+   "level": 9,
+   "dungeon_id": "bone_crypt"
+  },
+  {
+   "id": "lm_hollow_crypt",
+   "kind": "dungeon",
+   "region": "aur_starter_meadow",
+   "pos": [
+    62,
+    96
+   ],
+   "level": 10,
+   "dungeon_id": "hollow_crypt"
+  },
+  {
+   "id": "lm_harbor_trader",
+   "kind": "settlement",
+   "region": "aur_west_shore",
+   "pos": [
+    -14800,
+    658
+   ],
+   "level": 3
+  },
+  {
+   "id": "lm_ruin_coast_wreck",
+   "kind": "ruin",
+   "region": "aur_ruin_coast",
+   "pos": [
+    -12100,
+    -458
+   ],
+   "level": 7
+  },
+  {
+   "id": "lm_great_lake",
+   "kind": "lake",
+   "region": "aur_lakeland",
+   "pos": [
+    -3500,
+    -714
+   ],
+   "level": 4
+  },
+  {
+   "id": "lm_amber_market",
+   "kind": "settlement",
+   "region": "aur_amber_fields",
+   "pos": [
+    3500,
+    669
+   ],
+   "level": 5
+  },
+  {
+   "id": "lm_greywind_quarry",
+   "kind": "mine",
+   "region": "aur_greywind_hills",
+   "pos": [
+    6500,
+    -669
+   ],
+   "level": 12
+  },
+  {
+   "id": "lm_cinder_forge",
+   "kind": "settlement",
+   "region": "aur_cinder_hills",
+   "pos": [
+    9400,
+    804
+   ],
+   "level": 18
+  },
+  {
+   "id": "lm_east_cliff_beacon",
+   "kind": "beacon",
+   "region": "aur_east_cliffs",
+   "pos": [
+    14400,
+    -401
+   ],
+   "level": 22
+  },
+  {
+   "id": "lm_borealis_landing",
+   "kind": "beacon",
+   "region": "bor_south_shore",
+   "pos": [
+    27500,
+    -6885
+   ],
+   "level": 21
+  },
+  {
+   "id": "lm_frost_marsh_camp",
+   "kind": "settlement",
+   "region": "bor_frost_marsh",
+   "pos": [
+    31500,
+    -8334
+   ],
+   "level": 24
+  },
+  {
+   "id": "lm_iron_ridge_mine",
+   "kind": "mine",
+   "region": "bor_iron_ridges",
+   "pos": [
+    41500,
+    -8780
+   ],
+   "level": 32
+  },
+  {
+   "id": "lm_glacier_vault",
+   "kind": "dungeon",
+   "region": "bor_glacier_basin",
+   "pos": [
+    46000,
+    -7220
+   ],
+   "level": 36,
+   "dungeon_id": "glacier_vault",
+   "planned": true
+  },
+  {
+   "id": "lm_wyrm_peak_arena",
+   "kind": "boss_arena",
+   "region": "bor_wyrm_peaks",
+   "pos": [
+    51000,
+    -9004
+   ],
+   "level": 42,
+   "boss": "glacial_wyrm"
+  },
+  {
+   "id": "lm_pyrrhos_landing",
+   "kind": "beacon",
+   "region": "pyr_ash_shore",
+   "pos": [
+    6500,
+    39115
+   ],
+   "level": 39
+  },
+  {
+   "id": "lm_oasis_town",
+   "kind": "settlement",
+   "region": "pyr_oasis_belt",
+   "pos": [
+    16500,
+    39450
+   ],
+   "level": 44
+  },
+  {
+   "id": "lm_ember_forge_mine",
+   "kind": "mine",
+   "region": "pyr_ember_range",
+   "pos": [
+    22000,
+    37554
+   ],
+   "level": 48,
+   "rune": "fire"
+  },
+  {
+   "id": "lm_drake_nest_arena",
+   "kind": "boss_arena",
+   "region": "pyr_drake_nesting",
+   "pos": [
+    27500,
+    39672
+   ],
+   "level": 54,
+   "boss": "ember_drake"
+  },
+  {
+   "id": "lm_crystal_wild_vault",
+   "kind": "dungeon",
+   "region": "pyr_crystal_wild",
+   "pos": [
+    32000,
+    37666
+   ],
+   "level": 56,
+   "dungeon_id": "crystal_vault",
+   "planned": true
+  },
+  {
+   "id": "lm_pearl_dock",
+   "kind": "settlement",
+   "region": "pearl_reef",
+   "pos": [
+    -26000,
+    6000
+   ],
+   "level": 6
+  },
+  {
+   "id": "lm_hawk_spire_nests",
+   "kind": "resource_site",
+   "region": "hawk_cliffs",
+   "pos": [
+    22000,
+    -22000
+   ],
+   "level": 20
+  },
+  {
+   "id": "lm_lantern_beacon",
+   "kind": "beacon",
+   "region": "lantern_glade",
+   "pos": [
+    21000,
+    14000
+   ],
+   "level": 22
+  },
+  {
+   "id": "lm_observatory_dungeon",
+   "kind": "dungeon",
+   "region": "observatory_ruins",
+   "pos": [
+    -12000,
+    -26000
+   ],
+   "level": 30,
+   "dungeon_id": "observatory",
+   "planned": true
+  },
+  {
+   "id": "lm_frostfang_nest",
+   "kind": "boss_arena",
+   "region": "frostfang_spires",
+   "pos": [
+    62000,
+    18000
+   ],
+   "level": 45,
+   "boss": "glacial_wyrm"
+  },
+  {
+   "id": "lm_storm_thunder_mine",
+   "kind": "mine",
+   "region": "storm_cliffs",
+   "pos": [
+    40000,
+    58000
+   ],
+   "level": 50,
+   "rune": "thunder"
+  },
+  {
+   "id": "lm_origin_summit_dungeon",
+   "kind": "dungeon",
+   "region": "origin_summit",
+   "pos": [
+    -6000,
+    62000
+   ],
+   "level": 58,
+   "dungeon_id": "origin_peak_keep",
+   "planned": true
+  }
+ ],
+ "habitats": [
+  {
+   "id": "hab_ember_drake_nest",
+   "kind": "creature_nest",
+   "region": "pyr_drake_nesting",
+   "pos": [
+    27500,
+    39672
+   ],
+   "radius": 60,
+   "creature": "ember_drake",
+   "roam_radius": 220,
+   "spawn_cap": 2,
+   "respawn_s": 1800,
+   "safe_gap_m": 150,
+   "chain": "ember_drake"
+  },
+  {
+   "id": "hab_drake_feed_a",
+   "kind": "plant_patch",
+   "region": "pyr_drake_nesting",
+   "pos": [
+    27920,
+    39532
+   ],
+   "radius": 45,
+   "node": "dragon_grass_patch",
+   "density": 0.35,
+   "respawn_s": 1200,
+   "collect_radius": 2.5,
+   "chain": "ember_drake"
+  },
+  {
+   "id": "hab_drake_feed_b",
+   "kind": "plant_patch",
+   "region": "pyr_drake_nesting",
+   "pos": [
+    27120,
+    39932
+   ],
+   "radius": 45,
+   "node": "dragon_grass_patch",
+   "density": 0.35,
+   "respawn_s": 1200,
+   "collect_radius": 2.5,
+   "chain": "ember_drake"
+  },
+  {
+   "id": "hab_drake_prey",
+   "kind": "creature_range",
+   "region": "pyr_drake_nesting",
+   "pos": [
+    27560,
+    40192
+   ],
+   "radius": 180,
+   "creature": "cinder_hawk",
+   "spawn_cap": 6,
+   "respawn_s": 600,
+   "chain": "ember_drake"
+  },
+  {
+   "id": "hab_drake_guard",
+   "kind": "creature_range",
+   "region": "pyr_drake_nesting",
+   "pos": [
+    27300,
+    39292
+   ],
+   "radius": 120,
+   "creature": "rock_golem",
+   "spawn_cap": 3,
+   "respawn_s": 900,
+   "chain": "ember_drake"
+  },
+  {
+   "id": "hab_drake_ore",
+   "kind": "resource_site",
+   "region": "pyr_drake_nesting",
+   "pos": [
+    28200,
+    39932
+   ],
+   "radius": 70,
+   "node": "crystal_node",
+   "density": 0.3,
+   "respawn_s": 2400,
+   "chain": "ember_drake"
+  },
+  {
+   "id": "hab_wyrm_nest",
+   "kind": "creature_nest",
+   "region": "bor_wyrm_peaks",
+   "pos": [
+    51000,
+    -9004
+   ],
+   "radius": 70,
+   "creature": "glacial_wyrm",
+   "roam_radius": 260,
+   "spawn_cap": 1,
+   "respawn_s": 2400,
+   "safe_gap_m": 160,
+   "chain": "glacial_wyrm"
+  },
+  {
+   "id": "hab_wyrm_lotus_a",
+   "kind": "plant_patch",
+   "region": "bor_frost_marsh",
+   "pos": [
+    31500,
+    -8334
+   ],
+   "radius": 60,
+   "node": "frost_lotus_patch",
+   "density": 0.4,
+   "respawn_s": 1200,
+   "collect_radius": 2.5,
+   "chain": "glacial_wyrm"
+  },
+  {
+   "id": "hab_wyrm_prey",
+   "kind": "creature_range",
+   "region": "bor_wyrm_peaks",
+   "pos": [
+    51350,
+    -8404
+   ],
+   "radius": 160,
+   "creature": "frost_lynx",
+   "spawn_cap": 5,
+   "respawn_s": 600,
+   "chain": "glacial_wyrm"
+  },
+  {
+   "id": "hab_starter_woolpuff",
+   "kind": "creature_range",
+   "region": "aur_starter_meadow",
+   "pos": [
+    -30,
+    40
+   ],
+   "radius": 70,
+   "creature": "woolpuff",
+   "spawn_cap": 6,
+   "respawn_s": 300
+  },
+  {
+   "id": "hab_starter_boar",
+   "kind": "creature_range",
+   "region": "aur_whisper_pines",
+   "pos": [
+    -7500,
+    401
+   ],
+   "radius": 150,
+   "creature": "tusk_boar",
+   "spawn_cap": 5,
+   "respawn_s": 420
+  },
+  {
+   "id": "hab_starter_wolf",
+   "kind": "creature_range",
+   "region": "aur_ruin_coast",
+   "pos": [
+    -12000,
+    -558
+   ],
+   "radius": 140,
+   "creature": "shadow_wolf",
+   "spawn_cap": 4,
+   "respawn_s": 600
+  },
+  {
+   "id": "hab_hawk_nests",
+   "kind": "resource_site",
+   "region": "hawk_cliffs",
+   "pos": [
+    22000,
+    -22000
+   ],
+   "radius": 200,
+   "node": "hawk_nest",
+   "density": 0.5,
+   "respawn_s": 1800
+  },
+  {
+   "id": "hab_pearl_coral",
+   "kind": "resource_site",
+   "region": "pearl_reef",
+   "pos": [
+    -26000,
+    6000
+   ],
+   "radius": 300,
+   "node": "coral_cluster",
+   "density": 0.5,
+   "respawn_s": 900
+  },
+  {
+   "id": "hab_lantern_glimmer",
+   "kind": "resource_site",
+   "region": "lantern_glade",
+   "pos": [
+    21000,
+    14000
+   ],
+   "radius": 250,
+   "node": "glimmer_mushroom_patch",
+   "density": 0.4,
+   "respawn_s": 1200
+  }
+ ],
+ "build_plots": [
+  {
+   "id": "plot_aur_start",
+   "region": "aur_starter_meadow",
+   "pos": [
+    -140.0,
+    -190.0
+   ],
+   "radius": 80,
+   "max_structures": 60
+  },
+  {
+   "id": "plot_aur_amber",
+   "region": "aur_amber_fields",
+   "pos": [
+    3700,
+    1019
+   ],
+   "radius": 80,
+   "max_structures": 60
+  },
+  {
+   "id": "plot_aur_lake",
+   "region": "aur_lakeland",
+   "pos": [
+    -3250,
+    -364
+   ],
+   "radius": 80,
+   "max_structures": 60
+  },
+  {
+   "id": "plot_bor_landing",
+   "region": "bor_south_shore",
+   "pos": [
+    27700,
+    -6635
+   ],
+   "radius": 80,
+   "max_structures": 60
+  },
+  {
+   "id": "plot_pyr_landing",
+   "region": "pyr_ash_shore",
+   "pos": [
+    6700,
+    39415
+   ],
+   "radius": 80,
+   "max_structures": 60
+  },
+  {
+   "id": "plot_lantern",
+   "region": "lantern_glade",
+   "pos": [
+    21650.0,
+    14650.0
+   ],
+   "radius": 80,
+   "max_structures": 60
+  }
+ ],
+ "tier_ladder": [
+  {
+   "tier": 1,
+   "levels": [
+    1,
+    9
+   ],
+   "note": "starter"
+  },
+  {
+   "tier": 2,
+   "levels": [
+    10,
+    19
+   ],
+   "note": "Aurelia hills/forests"
+  },
+  {
+   "tier": 3,
+   "levels": [
+    20,
+    29
+   ],
+   "note": "Aurelia east, Borealis landing, shoals"
+  },
+  {
+   "tier": 4,
+   "levels": [
+    30,
+    39
+   ],
+   "note": "Borealis interior, observatory"
+  },
+  {
+   "tier": 5,
+   "levels": [
+    40,
+    49
+   ],
+   "note": "Pyrrhos, Frostfang"
+  },
+  {
+   "tier": 6,
+   "levels": [
+    50,
+    60
+   ],
+   "note": "drake highlands, storm, origin peak"
+  }
+ ]
+}
