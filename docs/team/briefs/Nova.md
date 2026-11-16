@@ -24,3 +24,7 @@ pull → README → ROSTER → BOARD → لاگ‌ها → `NEXT_AI_PROMPT.md`. 
 ---
 ## دستور مالک (2026-11-14 شب)
 شما فقط **کد بنویسید و طراحی/بهبود گرافیکی** بخش‌های حوزهٔ خودتان را انجام دهید. مالک بازی را روی گوشی اجرا کرد: هنگ و انیمیشن راه رفتن بد بود (Cedar علت‌ها را در `docs/team/logs/Cedar.md` رفع کرد). قبل از کار `BOARD.md` بخش «دستور مالک» را بخوانید؛ هیچ ادعای FPS یا تست سبز نکنید، فقط VERIFY بگذارید.
+
+
+## P0 OWNER OVERRIDE — RPG PROGRESSION / GATHERING / RUNES (2026-11-16)
+Read docs/team/OWNER_ONE_WORLD_COMPLETE_GAME.md §§1.2–1.4. Own the progression rules/data: region levels, node levels/defense/HP/drops, pickaxe/axe tiers, weapon/armor levels, enemy/boss levels, pet/mount requirements and rune progression. Implement and test a smooth tool-vs-node damage curve. Owner example: level-50 ore gives ~2 damage with level-30 pickaxe and ~16 with level-40; treat as a design reference, not fixed universal values. Ensure every next-tier recipe has a reachable resource path (no deadlock). Rune mines grant elemental XP; levels unlock rune stones/formulas; a rune table combines them; spells are recorded in a handbook and limited loadout. Basic wand target: 3–4 utility/traversal spells; rune magic supplies combat/advanced utility. Keep all loops save-compatible and offline-playable.
