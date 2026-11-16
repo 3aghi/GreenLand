@@ -2,6 +2,16 @@ extends RefCounted
 ## Offline-first realm persistence, account-global home ownership and transfer recovery.
 
 func run(t: TestCtx) -> void:
+	var data := GameData.new()
+	t.check(data.load_all(), "game data including realm directory loads")
+	var realms := data.table("realms")
+	t.eq(realms.size(), 10, "ten configurable realm entries are available")
+	var canonical_worlds: Dictionary = {}
+	for realm_id in realms:
+		canonical_worlds[str(realms[realm_id].get("canonical_world_id", ""))] = true
+	t.eq(canonical_worlds.size(), 1, "all ten realm entries share one canonical world topology")
+	t.check(canonical_worlds.has("greenland_main"), "realm directory points to GreenLand canonical world")
+
 	var suffix := str(Time.get_ticks_usec())
 	var realm_a := "test_a_" + suffix
 	var realm_b := "test_b_" + suffix
