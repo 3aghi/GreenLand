@@ -20,3 +20,7 @@ Supplied by the project owner (downloaded from Sketchfab). Licence: Creative Com
 ## Music (assets/audio/music)
 All 11 tracks are original compositions by Atlas (Claude) for this project, synthesized by `tools/music` (no samples,
 no third-party material). Style inspired by 16-bit console FM/PSG sound; no melodies copied from any game.
+
+## Kenney CC0 3D model library (2026-11-16)
+
+- 160 curated GLB models by **Kenney**, from Cube Pets, Nature Kit, Graveyard Kit, Castle Kit, Pirate Kit, Mini Characters and Food Kit. Released under **CC0 1.0 Universal**; attribution is not required but appreciated. The models are staged library-only in source_assets/model_library/kenney_cc0_2026/ and are not yet used by the game. Official source: https://kenney.nl/ (each pack page identifies CC0); support/license statement: https://kenney.nl/support. The self-contained GLB conversions were retrieved from https://github.com/Hidencod/tge-assets at pinned commit 3ddcc695adbba9fb918cf31b7c139b3f95b76910; its LICENSE confirms Kenney authorship and CC0 1.0 for the converted models.
