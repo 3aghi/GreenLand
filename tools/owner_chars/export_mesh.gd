@@ -21,7 +21,10 @@ func _init() -> void:
 	root.add_child(model)
 	if model is Node3D:
 		(model as Node3D).force_update_transform()
-	var meshes := model.find_children("*", "MeshInstance3D", true, false)
+	var meshes: Array[Node] = []
+	if model is MeshInstance3D:
+		meshes.append(model)
+	meshes.append_array(model.find_children("*", "MeshInstance3D", true, false))
 	if meshes.is_empty():
 		push_error("no mesh in " + args[0])
 		model.queue_free()
