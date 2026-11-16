@@ -1,0 +1,43 @@
+name: Import Kenney CC0 model library
+
+on:
+  push:
+    branches:
+      - quill/kenney-cc0-model-library
+    paths:
+      - ".github/workflows/import_kenney_cc0.yml"
+      - "tools/assets/import_kenney_cc0.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kenney-cc0-import
+  cancel-in-progress: false
+
+jobs:
+  import-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Download and validate pinned CC0 GLB models
+        run: python3 tools/assets/import_kenney_cc0.py
+
+      - name: Commit and push the model library
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source_assets/model_library/kenney_cc0_2026
+          if git diff --cached --quiet; then
+            echo "Kenney model library is already up to date."
+          else
+            git commit -m "assets: add 160 Kenney CC0 GLB models"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
