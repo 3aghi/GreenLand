@@ -11,6 +11,7 @@ var skeleton: Skeleton3D
 var proxies: Dictionary = {}     # part name -> Node3D pivot driven by AnimationDriver
 var leg_scale := 0.7             # skirted imported female damps the leg swing; skinned owner heroes use 1.0
 var secondary := false           # also drive foot / hand / hair / skirt bones (owner heroes)
+var retarget: Dictionary = {}    # VRM rigs: contract bone -> {i, rest, a, h} (see OwnerHeroes._vrm_retarget); empty = contract skeleton
 var _t := 0.0
 var _bone := {}                  # bone name -> index
 
@@ -24,6 +25,15 @@ func _rot(part: String) -> Vector3:
 	return n.rotation if n != null else Vector3.ZERO
 
 func _pose(bone: String, euler: Vector3) -> void:
+	if not retarget.is_empty():
+		if retarget.has(bone):
+			var r: Dictionary = retarget[bone]
+			var b: Basis = (r["a"] as Basis) * Basis.from_euler(euler) * (r["h"] as Basis)
+			var q := b.get_rotation_quaternion()
+			skeleton.set_bone_pose_rotation(int(r["i"]), (r["rest"] as Quaternion) * q)
+			for f in r.get("follow", []):
+				skeleton.set_bone_pose_rotation(int(f["i"]), (f["rest"] as Quaternion) * q)
+		return
 	if not _bone.has(bone): return
 	skeleton.set_bone_pose_rotation(int(_bone[bone]), Basis.from_euler(euler).get_rotation_quaternion())
 

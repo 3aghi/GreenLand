@@ -803,3 +803,7 @@ If you have the texture files, put them in `source_assets/model_library/owner_ch
 | wine_glass | 6 | 140 | Wine Glass.glb |
 | wooden_pad | 8 | 168 | Wooden Pad.glb |
 | wooden_spoon | 6 | 152 | Wooden Spoon.glb |
+
+
+## vroid_samples (anime humanoids, VRM rig, textured faces)
+4 playable heroes: kuro (male), mika, yuna, rin (female). See `vroid_samples/README.md` for licences. Used by `src/client/owner_heroes.gd`.

@@ -7,10 +7,10 @@ const BONES := ["root", "pelvis", "spine", "chest", "neck", "head", "hair", "arm
 
 func run(t) -> void:
 	t.check(OwnerHeroes.ids().size() == 4, "four owner heroes registered")
-	t.check(OwnerHeroes.default_id("male") == "boy2" and OwnerHeroes.default_id("female") == "girl2", "defaults: Boy2 male, Girl2 female")
-	t.check(OwnerHeroes.id_from_outfit("hero_golden_girl") == "golden_girl" and OwnerHeroes.id_from_outfit("starter") == "", "outfit id parsing")
-	var dec := CharacterLook.decode(CharacterLook.encode(OwnerHeroes.outfit_for("white_bride"), {"hair_style": 1}))
-	t.check(str(dec["outfit"]) == "hero_white_bride", "hero outfit survives the network string")
+	t.check(OwnerHeroes.default_id("male") == "kuro" and OwnerHeroes.default_id("female") == "yuna", "defaults: Kuro male, Yuna female")
+	t.check(OwnerHeroes.id_from_outfit("hero_mika") == "mika" and OwnerHeroes.id_from_outfit("starter") == "", "outfit id parsing")
+	var dec := CharacterLook.decode(CharacterLook.encode(OwnerHeroes.outfit_for("rin"), {"hair_style": 1}))
+	t.check(str(dec["outfit"]) == "hero_rin", "hero outfit survives the network string")
 	for id in OwnerHeroes.ids():
 		t.check(OwnerHeroes.available(id), "%s: glb is present" % id)
 		var c := OwnerHeroes.build(id)
@@ -18,14 +18,15 @@ func run(t) -> void:
 		if c == null: continue
 		var skel := c.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 		var missing := []
-		for b in BONES:
-			if skel.find_bone(b) < 0: missing.append(b)
-		t.check(missing.is_empty(), "%s: all contract bones exist %s" % [id, missing])
+		for b in OwnerHeroes.VRM_MAP.values():
+			if skel.find_bone(str(b)) < 0: missing.append(b)
+		t.check(missing.is_empty(), "%s: all VRM humanoid bones exist %s" % [id, missing])
 		var mi := c.find_children("*", "MeshInstance3D", true, false)
 		var tris := 0
 		for m in mi:
-			var arr := (m as MeshInstance3D).mesh.surface_get_arrays(0)
-			tris += (arr[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+			var mesh := (m as MeshInstance3D).mesh
+			for sf in mesh.get_surface_count():
+				tris += (mesh.surface_get_arrays(sf)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
 		t.check(tris > 20000 and tris < 140000, "%s: mobile-friendly triangle count (%d)" % [id, tris])
 		var parts := c.get_meta("parts") as Dictionary
 		t.check(float(parts["_thigh_len"]) > 0.3 and float(parts["_shin_len"]) > 0.3, "%s: leg lengths read from the skeleton" % id)

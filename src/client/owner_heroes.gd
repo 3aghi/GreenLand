@@ -1,30 +1,38 @@
 # STATUS: DONE
 # PHASE: 9
 # DEPENDS: client/animation_driver.gd, client/rig_sync.gd, assets/characters/owner/*.glb
-# SPEC: The four hand-picked, high-detail characters supplied by the project owner (Boy2, Girl2, GoldenDressGirl,
-#   WhiteWeddingDressGirl; source in source_assets/model_library/owner_characters, built by tools/owner_chars).
-#   Registry + loader: every GLB is a skinned humanoid with the contract bones root, pelvis, spine, chest, neck, head,
-#   hair, arm/fore/hand_l/r, leg/shin/foot_l/r and skirt_f/b/l/r. build() wraps one in the same "parts" proxy layout the
-#   procedural characters use, so AnimationDriver / PlayerView / RigSync animate it unchanged (IK gait, attacks ...).
-#   Outfit id form: "hero_<id>". Defaults: boy2 (male), girl2 (female).
+# SPEC: The four playable heroes: VRoid / VRM sample anime humanoids kuro (male), yuna, mika, rin (female); sources and
+#   licences in source_assets/model_library/vroid_samples. Registry + loader: every GLB is a skinned VRM humanoid (J_Bip_*
+#   bones, T-pose). build() wraps one in the same "parts" proxy layout the procedural characters use and RigSync retargets
+#   the driver's rotations onto the VRM bones (arms hung down from the T-pose), so AnimationDriver / PlayerView animate it
+#   unchanged (IK gait, attacks, emotes ...). Outfit id form: "hero_<id>". Defaults: kuro (male), yuna (female).
 class_name OwnerHeroes
 extends RefCounted
 
 const PREFIX := "hero_"
-const DIR := "res://assets/characters/owner/"
+const DIR := "res://assets/characters/vrm/"
 
 const HEROES := [
-	{"id": "boy2", "emote": "flex", "gender": "male", "name": "Night Prince", "fa": "شاهزادهٔ شب", "file": "boy2.glb", "height": 1.80,
+	{"id": "kuro", "emote": "flex", "gender": "male", "name": "Kuro", "fa": "کورو", "file": "kuro.glb", "height": 1.78, "vrm": true, "flip": false,
 		"gait": {"stride": 1.06, "pelvis_yaw": 0.8, "pelvis_roll": 0.75, "torso_yaw": 1.0, "arm": 1.05, "elbow": 0.0, "lean": 0.015, "sway": 0.9, "move_amp": 1.0}},
-	{"id": "girl2", "emote": "curtsy", "gender": "female", "name": "Silver Maiden", "fa": "دختر نقره‌ای", "file": "girl2.glb", "height": 1.70,
+	{"id": "yuna", "emote": "curtsy", "gender": "female", "name": "Yuna", "fa": "یونا", "file": "yuna.glb", "height": 1.66, "vrm": true, "flip": false,
 		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
-	{"id": "golden_girl", "emote": "curtsy", "gender": "female", "name": "Golden Lady", "fa": "بانوی طلایی", "file": "golden_girl.glb", "height": 1.72,
-		"gait": {"stride": 0.9, "pelvis_yaw": 1.35, "pelvis_roll": 1.4, "torso_yaw": 0.75, "arm": 0.7, "elbow": 0.18, "sway": 1.4, "move_amp": 0.8}},
-	{"id": "white_bride", "emote": "curtsy", "gender": "female", "name": "White Bride", "fa": "عروس سفید", "file": "white_bride.glb", "height": 1.70,
-		"gait": {"stride": 0.85, "pelvis_yaw": 1.15, "pelvis_roll": 1.2, "torso_yaw": 0.7, "arm": 0.6, "elbow": 0.25, "sway": 1.2, "move_amp": 0.75}},
+	{"id": "mika", "emote": "curtsy", "gender": "female", "name": "Mika", "fa": "میکا", "file": "mika.glb", "height": 1.64, "vrm": true, "flip": false,
+		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
+	{"id": "rin", "emote": "curtsy", "gender": "female", "name": "Rin", "fa": "رین", "file": "rin.glb", "height": 1.66, "vrm": true, "flip": true,
+		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
 ]
-const DEFAULT_MALE := "boy2"
-const DEFAULT_FEMALE := "girl2"
+## Standard VRM humanoid bones behind the contract names the animation layer uses.
+const VRM_MAP := {
+	"pelvis": "J_Bip_C_Hips", "spine": "J_Bip_C_Spine", "chest": "J_Bip_C_Chest", "neck": "J_Bip_C_Neck", "head": "J_Bip_C_Head",
+	"arm_l": "J_Bip_L_UpperArm", "fore_l": "J_Bip_L_LowerArm", "hand_l": "J_Bip_L_Hand",
+	"leg_l": "J_Bip_L_UpperLeg", "shin_l": "J_Bip_L_LowerLeg", "foot_l": "J_Bip_L_Foot",
+	"arm_r": "J_Bip_R_UpperArm", "fore_r": "J_Bip_R_LowerArm", "hand_r": "J_Bip_R_Hand",
+	"leg_r": "J_Bip_R_UpperLeg", "shin_r": "J_Bip_R_LowerLeg", "foot_r": "J_Bip_R_Foot",
+}
+const ARM_OUT := 0.2   # sideways lean of the arms in the A-pose the driver's "arms hang down" convention expects
+const DEFAULT_MALE := "kuro"
+const DEFAULT_FEMALE := "yuna"
 
 static func ids() -> Array:
 	var out := []
@@ -50,7 +58,7 @@ static func default_id(gender: String) -> String:
 static func outfit_for(id: String) -> String:
 	return PREFIX + id
 
-## "hero_boy2" -> "boy2"; anything else -> "".
+## "hero_kuro" -> "kuro"; anything else -> "".
 static func id_from_outfit(outfit_id: String) -> String:
 	if outfit_id.begins_with(PREFIX):
 		var id := outfit_id.substr(PREFIX.length())
@@ -85,18 +93,30 @@ static func build(id: String) -> Node3D:
 	rig.name = "rig"
 	root.add_child(rig)
 	rig.add_child(model)
+	var vrm := bool(def.get("vrm", false))
+	if vrm: _vrm_fit(model, skel, def)
 	var skel_in_rig := _transform_in(rig, skel)   # not in the tree yet, so global_transform would be identity (and log errors)
 	var rest := {}                      # bone -> position in rig space (the model sits at the origin, unscaled)
-	for i in skel.get_bone_count():
-		rest[skel.get_bone_name(i)] = (skel_in_rig * skel.get_bone_global_rest(i)).origin
+	if vrm:
+		for c in VRM_MAP:
+			var bi := skel.find_bone(str(VRM_MAP[c]))
+			if bi >= 0: rest[c] = (skel_in_rig * skel.get_bone_global_rest(bi)).origin
+	else:
+		for i in skel.get_bone_count():
+			rest[skel.get_bone_name(i)] = (skel_in_rig * skel.get_bone_global_rest(i)).origin
 	var proxies := {}
 	for part in ["body", "hips", "chest", "head", "hair", "skirt_f", "skirt_b", "skirt_l", "skirt_r"]:
 		var bone := {"body": "spine", "hips": "pelvis"}.get(part, part) as String
 		proxies[part] = _pivot(rig, part + "_pivot", rest.get(bone, Vector3.ZERO))
 	for side in ["l", "r"]:
 		var arm := _pivot(rig, "arm_" + side + "_pivot", rest.get("arm_" + side, Vector3.ZERO))
-		var fore := _pivot(arm, "fore_" + side + "_pivot", rest.get("fore_" + side, Vector3.ZERO) - arm_pos(rest, "arm_" + side))
-		var hand := _pivot(fore, "hand_" + side + "_pivot", rest.get("hand_" + side, Vector3.ZERO) - arm_pos(rest, "fore_" + side))
+		var fore_off: Vector3 = rest.get("fore_" + side, Vector3.ZERO) - arm_pos(rest, "arm_" + side)
+		var hand_off: Vector3 = rest.get("hand_" + side, Vector3.ZERO) - arm_pos(rest, "fore_" + side)
+		if vrm:   # the T-pose arm is horizontal; the proxies describe the hanging arm the driver animates
+			fore_off = Vector3(0, -fore_off.length(), 0)
+			hand_off = Vector3(0, -hand_off.length(), 0)
+		var fore := _pivot(arm, "fore_" + side + "_pivot", fore_off)
+		var hand := _pivot(fore, "hand_" + side + "_pivot", hand_off)
 		var leg := _pivot(rig, "leg_" + side + "_pivot", rest.get("leg_" + side, Vector3.ZERO))
 		var shin := _pivot(leg, "shin_" + side + "_pivot", rest.get("shin_" + side, Vector3.ZERO) - arm_pos(rest, "leg_" + side))
 		var foot := _pivot(shin, "foot_" + side + "_pivot", rest.get("foot_" + side, Vector3.ZERO) - arm_pos(rest, "shin_" + side))
@@ -108,6 +128,7 @@ static func build(id: String) -> Node3D:
 	sync.secondary = true
 	root.add_child(sync)
 	sync.setup(skel, proxies)
+	if vrm: sync.retarget = _vrm_retarget(skel, skel_in_rig)
 	rig.add_child(CharacterBuilder._blob_shadow(0.5))
 	var parts := {"root": rig}
 	for part in proxies: parts[part] = proxies[part]
@@ -122,6 +143,51 @@ static func build(id: String) -> Node3D:
 	root.set_meta("imported", true)
 	root.set_meta("hero", id)
 	return root
+
+## Scale the model to the hero's height and turn it to face -Z (the game's forward).
+static func _vrm_fit(model: Node3D, skel: Skeleton3D, def: Dictionary) -> void:
+	var head := skel.find_bone(str(VRM_MAP["head"]))
+	var head_y := (_transform_in(model, skel) * skel.get_bone_global_rest(head)).origin.y
+	model.scale = Vector3.ONE * (float(def["height"]) / maxf(head_y * 1.13, 0.5))
+	if bool(def.get("flip", false)): model.rotation.y = PI
+
+## Per contract bone: the matrices that turn the driver's rig-space rotation into the VRM bone's local pose
+## (q = Gb^-1 * Gp * Hp^-1 * P * Hb, with H = rest pose after hanging the arms down), see RigSync.
+static func _vrm_retarget(skel: Skeleton3D, skel_in_rig: Transform3D) -> Dictionary:
+	var m := skel_in_rig.basis.orthonormalized()
+	var offs := {}                       # arm bone index -> rotation that hangs the T-pose arm down
+	for side in ["l", "r"]:
+		var ia := skel.find_bone(str(VRM_MAP["arm_" + side]))
+		var ie := skel.find_bone(str(VRM_MAP["fore_" + side]))
+		if ia < 0 or ie < 0: continue
+		var dir := ((skel_in_rig * skel.get_bone_global_rest(ie)).origin - (skel_in_rig * skel.get_bone_global_rest(ia)).origin).normalized()
+		var target := Vector3(signf(dir.x) * ARM_OUT, -1.0, 0.0).normalized()
+		offs[ia] = Basis(Quaternion(dir, target))
+	var out := {}
+	for c in VRM_MAP:
+		var i := skel.find_bone(str(VRM_MAP[c]))
+		if i < 0: continue
+		var p := skel.get_bone_parent(i)
+		var gp := _vrm_g(skel, m, p)
+		var follow := []     # VRM1 constraint bones (J_Aim_L_*) hang off the shoulder and must turn with the upper arm
+		if c.begins_with("arm_"):
+			var tag := "J_Aim_%s_" % c.substr(4).to_upper()
+			for k in skel.get_bone_count():
+				if skel.get_bone_name(k).begins_with(tag) and skel.get_bone_parent(k) == p:
+					follow.append({"i": k, "rest": skel.get_bone_rest(k).basis.get_rotation_quaternion()})
+		out[c] = {"i": i, "follow": follow, "rest": skel.get_bone_rest(i).basis.get_rotation_quaternion(),
+			"a": _vrm_g(skel, m, i).inverse() * gp * _vrm_h(skel, m, p, offs).inverse(), "h": _vrm_h(skel, m, i, offs)}
+	return out
+
+static func _vrm_g(skel: Skeleton3D, m: Basis, i: int) -> Basis:
+	return Basis.IDENTITY if i < 0 else m * skel.get_bone_global_rest(i).basis.orthonormalized()
+
+static func _vrm_h(skel: Skeleton3D, m: Basis, i: int, offs: Dictionary) -> Basis:
+	var j := i
+	while j >= 0:
+		if offs.has(j): return (offs[j] as Basis) * _vrm_g(skel, m, i)
+		j = skel.get_bone_parent(j)
+	return _vrm_g(skel, m, i)
 
 ## Transform of `node` relative to its ancestor `ancestor`, usable before either is inside the scene tree.
 static func _transform_in(ancestor: Node, node: Node3D) -> Transform3D:

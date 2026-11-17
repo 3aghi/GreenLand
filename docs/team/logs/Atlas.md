@@ -123,3 +123,7 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
 - HUD: safe-area insets (notch / rounded corners / gesture bar) applied to the HUD root via PlatformUtils.safe_margins; RoundButton minimum touch radius (MIN_HIT 30) so small shortcuts are easy to hit. Tests: 2356 passed.
 - Library review: no better character than the 4 owner heroes (others are 6-8K tri or cartoon); heroes kept at full triangle count (owner decision: no decimation).
 - Not done: chat/keyboard avoidance audit, real-phone FPS check, hero faces (need the owner's original textures).
+
+## 2026-11-18
+- Replaced the 4 owner FBX heroes with 4 free VRoid/VRM anime humanoids (kuro male default, yuna female default, mika, rin), fully textured with faces, ~25-28K tris, no decimation. Originals kept in source_assets/model_library/vroid_samples (+README with licences, INDEX.md updated).
+- OwnerHeroes loads VRM rigs; RigSync.retarget converts the driver's rotations onto J_Bip_* bones (T-pose arms hung down in the retarget maths; VRM1 J_Aim sleeve bones follow the upper arm). Old assets/characters/owner removed (kept in git history). Tests: 2356 passed.
