@@ -26,6 +26,11 @@ var _move_speed := 0.0
 var _locomoting := false
 var mounted := false               # seated on a mount (see MountRider): plays "ride" instead of walk/run
 var seat_height := 0.0
+# Fall after being shot/hooked off a flying mount (play_fall): the avatar drops from `_fall_h` with real gravity, tumbling.
+var _fall_h := 0.0
+var _fall_v := 0.0
+var _fall_spin := 0.0
+signal landed(hard: bool)
 
 func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id: String = "starter") -> void:
 	player_id = p_id
@@ -86,6 +91,7 @@ func _update_locomotion(delta: float) -> void:
 		_locomoting = false
 		animation.set_state("ride", _move_speed)
 		return
+	if _fall_h > 0.0: return                                      # tumbling: no walk/idle pose until we land
 	if _locomoting:
 		if _move_speed < MOVE_STOP_SPEED: _locomoting = false
 	elif _move_speed > MOVE_START_SPEED:
@@ -100,12 +106,41 @@ func _update_locomotion(delta: float) -> void:
 func set_mounted(value: bool, seat: float = 0.0) -> void:
 	mounted = value
 	seat_height = seat if value else 0.0
-	if is_instance_valid(avatar): avatar.position.y = seat_height
+	if is_instance_valid(avatar) and _fall_h <= 0.0: avatar.position.y = seat_height
 	if is_instance_valid(name_tag): name_tag.position.y = 2.25 + seat_height
 	if value:
 		animation.set_state("ride", _move_speed)
 	elif animation.state == "ride":
 		animation.set_state("idle", 0.0)
+
+## The rider was knocked out of the saddle `height` metres up. The view itself is already at the landing spot (host position);
+## only the avatar falls: tumbling under gravity (same constant as the host's MountKnockoff), then a hurt flinch on landing.
+func play_fall(height: float) -> void:
+	if not is_instance_valid(avatar) or height <= 0.05: return
+	_fall_h = height
+	_fall_v = 0.0
+	_fall_spin = 5.5 if (Time.get_ticks_usec() / 997) % 2 == 0 else -5.5
+	animation.set_state("hurt", 1.0)
+
+func is_falling() -> bool:
+	return _fall_h > 0.0
+
+func _update_fall(delta: float) -> void:
+	if _fall_h <= 0.0: return
+	_fall_v += MountKnockoff.GRAVITY * delta
+	_fall_h -= _fall_v * delta
+	if _fall_h > 0.0:
+		avatar.position.y = _fall_h
+		avatar.rotation.x += _fall_spin * delta                 # head-over-heels
+		avatar.rotation.z += 0.4 * _fall_spin * delta
+		return
+	var hard := _fall_v > 5.0                                    # faster than ~5 m/s = a real impact, not a hop
+	_fall_h = 0.0
+	_fall_v = 0.0
+	avatar.position.y = seat_height
+	avatar.rotation = Vector3.ZERO
+	animation.set_state("hurt", 1.0)
+	landed.emit(hard)
 
 func set_action(action: String) -> void:
 	# Map generic actions to richer one-shots when possible
@@ -215,6 +250,7 @@ func _process(delta: float) -> void:
 		global_position = global_position.lerp(_target_position, weight)
 		rotation.y = lerp_angle(rotation.y, _target_yaw, weight)
 	_update_locomotion(delta)
+	_update_fall(delta)
 	animation.update(delta)
 
 func _create_name_tag() -> void:

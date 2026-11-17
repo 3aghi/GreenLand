@@ -122,6 +122,11 @@ func _on_event(ev: Dictionary) -> void:
 				if str(ev.type) == Ids.EVT_MOUNTED:       # use the event itself, not the mirror (its update order is not guaranteed)
 					ridden_type = str(client.mirror.creatures.get(str(ev.creature), {}).get("type", ""))
 				MountRider.sync(rider, ridden_type, Game.data)
+		Ids.EVT_RIDER_UNSEATED:
+			var fallen := _players.get(str(ev.player)) as PlayerView
+			if is_instance_valid(fallen): fallen.play_fall(float(ev.get("height", 0.0)) + fallen.seat_height)
+			var startled := _creatures.get(str(ev.creature)) as CreatureView
+			if is_instance_valid(startled): startled.hit()          # the bird / dragon flinches as it is hit
 		Ids.EVT_PLAYER_HURT:
 			var attacker := _creatures.get(str(ev.get("cause", ""))) as CreatureView   # cause = the creature that hit (or a player id: no match)
 			if is_instance_valid(attacker): attacker.play_attack()

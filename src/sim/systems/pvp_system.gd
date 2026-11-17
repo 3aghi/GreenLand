@@ -65,7 +65,9 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	# Safe zone: cannot kill someone standing at portal/shop
 	if is_in_safe_zone(sim, tpos):
 		return Simulation.fail("safe_zone")
-	if Vector2(pos.x - tpos.x, pos.z - tpos.z).length() > float(stats.reach) + 0.8: return Simulation.fail("too_far")
+	# Bow / crossbow / sickle reach an airborne rider (see MountKnockoff); everything else keeps the normal weapon reach.
+	var unseat_reach := MountKnockoff.unseating_reach(sim, pid, target)
+	if Vector2(pos.x - tpos.x, pos.z - tpos.z).length() > maxf(float(stats.reach), unseat_reach) + 0.8: return Simulation.fail("too_far")
 	if sim.world.tick < int(player.get("attack_next_tick", 0)): return Simulation.fail("cooldown")
 	player["attack_next_tick"] = sim.world.tick + maxi(1, int(float(stats.speed) * Simulation.TICK_RATE))
 	var lock := sim.world.tick + int(float(cfg.get("toggle_cooldown_s", 120.0)) * Simulation.TICK_RATE)
@@ -81,6 +83,8 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	target["hp"] = maxf(0.0, float(target.get("hp", 1.0)) - damage)
 	sim.emit_event({"type": Ids.EVT_PLAYER_HURT, "player": target_id, "damage": damage, "cause": pid})
 	sim.emit_event({"type": Ids.EVT_VITALS, "player": target_id, "hp": target["hp"], "food": target["food"], "water": target["water"], "to": target_id})
+	if unseat_reach > 0.0 and float(target["hp"]) > 0.0:
+		MountKnockoff.unseat(sim, pid, target_id)
 	if float(target["hp"]) <= 0.0:
 		var kills: Dictionary = player.get("kills", {})
 		kills["player"] = int(kills.get("player", 0)) + 1

@@ -75,6 +75,7 @@ const EVT_CREATURE_DIED := "creature_died"
 const EVT_CREATURE_TAMED := "creature_tamed"
 const EVT_MOUNTED := "mounted"
 const EVT_DISMOUNTED := "dismounted"
+const EVT_RIDER_UNSEATED := "rider_unseated"   # {player, creature, attacker, height, damage, from, to} shot/hooked off a flying mount
 const EVT_ATTACK := "attack"
 const EVT_XP := "xp"            # private: {player, xp, level, skills, skill_xp, max_hp}
 const EVT_LEVEL_UP := "level_up"      # private: {player, level}

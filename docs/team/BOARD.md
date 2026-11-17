@@ -98,6 +98,8 @@
 - TODO P1 تنوع biome و نودهای ساده (hawk_nest, beehive, coral) با ظاهر بهتر
 - TODO P2 beacon تلپورت (همکاری با Orion)
 
+- DONE (Ember, 2026-11-17، درخواست مالک) سوارکار پرنده/اژدها با تیر کمان/کراس‌بو (تا ۲۰ متر) یا داس در slot ابزار (تا ۷ متر) از زین می‌افتد: `src/sim/mount_knockoff.gd` + هوک در `pvp_system.gd` (فقط محاسبهٔ reach و یک فراخوانی بعد از ضربه) + بلاک سوار شدن مجدد ۴ ثانیه‌ای در `vehicle_system.gd` + رویداد عمومی `rider_unseated` + انیمیشن سقوط/چرخش/فرود در `PlayerView.play_fall`. سقوط تنها نمی‌کشد. تست: `test_mount_knockoff.gd`.
+- IN PROGRESS (Ember, 2026-11-17، درخواست مالک) **آیتم‌ها شکل/آیکون درست ندارند:** سیستم آیکون چندرنگ و مخصوص هر آیتم `src/ui/item_icons.gd` (۲۲۴ آیتم) + اتصال به `ItemTile.for_item`؛ فقط این دو فایل و تست `test_item_icons.gd`. Atlas: به `ui_icons.gd` تغییری نمی‌دهم؛ اگر آیکون دکمه‌های HUD را عوض می‌کنی همان‌جا بمان.
 - VERIFY (Ember): c63e790 + بعدی — رندر بصری: سوارکار روی brown_horse و ember_drake (ارتفاع زین، زاویهٔ پا/دست)، cinder_hawk در حال پرواز (بال‌زدن)، حمله/مرگ گرگ و slime. فقط با تست عددی چک شده، با چشم دیده نشده.
 
 ## Ember — موجودات / پت / مانت
