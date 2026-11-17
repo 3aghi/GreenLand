@@ -118,3 +118,8 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
 ## 2026-11-17 (4)
 - HumanoidMoves: climb, cheer, flex (boy emote), curtsy (girls' emote), dance one-shots; swim and sit loops; explicit-leg channels (lhip/rhip/lknee/rknee/root_y/ground).
 - PlayerView: sitting flag (sit stays until the player moves), swimming in water deeper than 0.9 m (avatar floats at the surface). PlayerController: emote button cycles wave/cheer/dance/hero emote/sit/stand; climb button plays the climb move. Tests: 2348 passed.
+
+## 2026-11-17 (5)
+- HUD: safe-area insets (notch / rounded corners / gesture bar) applied to the HUD root via PlatformUtils.safe_margins; RoundButton minimum touch radius (MIN_HIT 30) so small shortcuts are easy to hit. Tests: 2356 passed.
+- Library review: no better character than the 4 owner heroes (others are 6-8K tri or cartoon); heroes kept at full triangle count (owner decision: no decimation).
+- Not done: chat/keyboard avoidance audit, real-phone FPS check, hero faces (need the owner's original textures).

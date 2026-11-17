@@ -33,10 +33,20 @@ var tutorial: TutorialUI
 var _fps_timer := 0.0
 var _last_chat := ""
 
+## Keep the HUD out of notches, rounded corners and the gesture bar (Android landscape).
+func _apply_safe_area() -> void:
+	var m := PlatformUtils.current_safe_margins(get_viewport().get_visible_rect().size)
+	offset_left = m.x
+	offset_top = m.y
+	offset_right = -m.z
+	offset_bottom = -m.w
+
 func _ready() -> void:
 	layout_direction = Control.LAYOUT_DIRECTION_LTR
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_apply_safe_area()
+	get_viewport().size_changed.connect(_apply_safe_area)
 	_build_top_left()
 	_build_left_dock()
 	vitals = VitalsUI.new()

@@ -53,8 +53,14 @@ func is_down() -> bool:
 func _center() -> Vector2:
 	return get_global_rect().get_center()
 
+## Touch target radius in canvas px: the drawn radius + 6, never below MIN_HIT (about 48 dp on a 1280-wide canvas phone),
+## so the small round shortcuts (pause, mail, chat ...) stay easy to hit without changing how they look.
+const MIN_HIT := 30.0
+static func hit_radius(r: float) -> float:
+	return maxf(r + 6.0, MIN_HIT)
+
 func _hit(p: Vector2) -> bool:
-	return p.distance_to(_center()) <= maxf(radius, get_global_rect().size.x * 0.5) + 6.0
+	return p.distance_to(_center()) <= hit_radius(maxf(radius, get_global_rect().size.x * 0.5))
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
