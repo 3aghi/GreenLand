@@ -10,9 +10,9 @@
 | 5 | Online dedicated server | 8 | 0 | 0 | 8 |
 | 6 | Art, audio and polish | 24 | 1 | 0 | 25 |
 | 7 | ? | 17 | 2 | 0 | 19 |
-| 8 | ? | 5 | 0 | 0 | 5 |
+| 8 | ? | 7 | 0 | 0 | 7 |
 | 9 | ? | 19 | 0 | 0 | 19 |
-| all | | 166 | 3 | 0 | 169 |
+| all | | 168 | 3 | 0 | 171 |
 
 Weighted completion: 99.1%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 

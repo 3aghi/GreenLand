@@ -18,3 +18,7 @@ DONE:
 TESTS: 2491 passed / 0 failed; check_all OK.
 PROBLEMS: arrows/bolts look small and all seed bags look alike (only tint differs); the knock-off fall itself is not eyeballed.
 NEXT: the extra unclaimed tasks requested by the owner (see BOARD).
+
+## 2026-11-18 — Ember — boss phases and slam telegraph
+DONE: BossPhasesSystem (module): 3 phases by hp, slam with red ground ring (telegraph, delay 1.7/1.4/1.0 s, radius 3.5/4.2/5 m); hit = still inside when it lands; EVT_BOSS_PHASE/TELEGRAPH/SLAM; client BossTelegraph ring (fills, flashes). Test test_boss_phases.gd. Tests 2914 pass; check_all OK.
+PROBLEMS: ring look and the boss rear-up animation are not eyeballed. Boss melee is unchanged.

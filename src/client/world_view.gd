@@ -17,6 +17,7 @@ var _nodes: Dictionary = {}
 var _creatures: Dictionary = {}
 var _structures: Dictionary = {}
 var _npcs: Dictionary = {}
+var _telegraphs: Array = []            # live BossTelegraph rings
 
 func _ready() -> void:
 	_ensure_roots()
