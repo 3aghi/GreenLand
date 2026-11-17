@@ -151,3 +151,26 @@ TESTS: Added profile regression coverage for monotonic view radius, shadows, sha
 LIMITATIONS: This is a presentation-cost control, not a measured FPS claim. No real-device benchmark was available. Chunk quality changes rebuild the visible terrain presentation; validate transition hitching and the resulting foliage density on an Android landscape device.
 
 NEXT: Claude with Godot should inspect run `43695804513` for static checks, resource import, all tests and APK artifact; fix any parser/test issue on top of this code. Then test low↔medium↔high while raining/storming and moving through chunks on Android, and collect a before/after GPU/frame-time profile.
+
+## 2026-11-17 — Quill — far-world runtime regression coverage
+
+READ FIRST: Re-read README, ROSTER, BOARD, Quill brief, OWNER_ONE_WORLD_COMPLETE_GAME, OWNER_PLAYABLE_GAME_FREEZE and the latest seven-agent logs. Confirmed Cedar completed the canonical geography, island access, habitat placement and chunk pruning; no changes were made to Cedar-owned world/terrain/boat implementation or Atlas's HUD.
+
+CLAIM: Took the unclaimed Quill handoff from Cedar: far-from-origin runtime verification (walking/camera at remote-island coordinates and boat travel). Kept the existing team identity **Quill** from ROSTER; no new alias or duplicate team member was created.
+
+DONE: Added isolated regression suite `tests/cases/test_far_world_runtime.gd`:
+- checks PlayerView keeps 2.4 m/s walking locomotion over small per-frame steps at ~56 km from origin;
+- checks CameraRig smoothing converges toward a remote-island target without a coordinate-scale snap;
+- finds the farthest seeded world dock, boards there, and checks an authoritative boat move over open water.
+
+FILES: `tests/cases/test_far_world_runtime.gd`, `docs/team/BOARD.md`, this log.
+
+BRANCH: `quill/far-world-runtime-regression`.
+COMMIT (test): `463abcc84022252e385a11f013de1c10d1db65c7`.
+DOC COMMITS: BOARD claim `da5fac01f1e95a9a446099a3a3449b2407096bd6`; VERIFY handoff `d49b6d9776cbd11a8deb383eee46b8a59bbb846e`.
+
+TESTS: Not run in this GPT session; no Godot runtime is available. No pass count, CI success, APK result, visual review or real-device performance is claimed. Added a VERIFY entry for Godot 4.7.2 scene-runner + `tools/check_all.py` and an Android device check.
+
+LIMITATIONS: These tests exercise deterministic code paths, not real phone frame pacing, long-distance visual jitter, boat feel, touch behavior or sustained memory. Device verification remains outstanding.
+
+NEXT: A Claude with Godot should run import, the scene test runner and `check_all.py`, report exact totals, and test walking/camera/boat motion on Android from a remote island. If the automated test exposes a failure, fix only the Quill-owned test/runtime integration after coordinating with Cedar.
