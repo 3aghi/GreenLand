@@ -22,6 +22,12 @@ var dive_controls: DiveControlsUI
 var hotbar: HotbarUI
 var action_buttons: ActionButtonsUI
 var toast: ToastUI
+var emote_wheel: EmoteWheelUI
+var photo_mode: PhotoModeUI
+
+func _on_emote_chosen(id: String) -> void:
+	if id == "photo": photo_mode.open()
+	else: EventBus.hud_action.emit("emote:" + id)
 var name_label: Label
 var level_label: Label
 var title_label: Label
@@ -76,6 +82,11 @@ func _ready() -> void:
 	toast = ToastUI.new()
 	toast.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(toast)
+	emote_wheel = EmoteWheelUI.new()
+	add_child(emote_wheel)
+	emote_wheel.chosen.connect(_on_emote_chosen)
+	photo_mode = PhotoModeUI.new()
+	add_child(photo_mode)
 	fps_label = UiKit.make_label("FPS", 12, Color(1, 1, 1, 0.8), 3)
 	UiKit.place(fps_label, Vector2(1.0, 1.0), Vector2(-40.0, -10.0), Vector2(80.0, 18.0))
 	fps_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -154,7 +165,7 @@ func _build_left_dock() -> void:
 	var activities := _round("map", 22.0, Vector2(0.0, 0.0), Vector2(44.0, 386.0), false)
 	activities.pressed.connect(_request.bind("activities"))
 	var balloon := _round("balloon", 22.0, Vector2(0.0, 1.0), Vector2(44.0, -190.0), true)
-	balloon.pressed.connect(func(): EventBus.hud_action.emit("emote"))
+	balloon.pressed.connect(func(): emote_wheel.open(OwnerHeroes.selected_id()))
 	var chat := _round("chat", 22.0, Vector2(0.0, 1.0), Vector2(44.0, -128.0), true)
 	chat.pressed.connect(_request.bind("chat"))
 	var social := _round("chat_group", 22.0, Vector2(0.0, 1.0), Vector2(44.0, -66.0), true)

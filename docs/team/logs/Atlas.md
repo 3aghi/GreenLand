@@ -127,3 +127,4 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
 ## 2026-11-18
 - Replaced the 4 owner FBX heroes with 4 free VRoid/VRM anime humanoids (kuro male default, yuna female default, mika, rin), fully textured with faces, ~25-28K tris, no decimation. Originals kept in source_assets/model_library/vroid_samples (+README with licences, INDEX.md updated).
 - OwnerHeroes loads VRM rigs; RigSync.retarget converts the driver's rotations onto J_Bip_* bones (T-pose arms hung down in the retarget maths; VRM1 J_Aim sleeve bones follow the upper arm). Old assets/characters/owner removed (kept in git history). Tests: 2356 passed.
+- Emote wheel (EmoteWheelUI: wave, cheer, dance, hero emote, sit, stand, photo) opened by the balloon button, and PhotoModeUI (hides HUD, shutter saves PNG to user://photos). Controller handles "emote:<name>". Tests: 3050 passed.

@@ -156,6 +156,9 @@ func _mount_speed() -> float:
 	return MountStamina.client_speed(def_speed, gallop, bool(me.get("mount_exhausted", false)), bool(me.get("mount_can_fly", false)))
 
 func _on_hud_action(action_id: String) -> void:
+	if action_id.begins_with("emote:"):   # chosen on the emote wheel
+		if local_view != null and not local_view.mounted: local_view.set_action(action_id.substr(6))
+		return
 	match action_id:
 		"dive_up":
 			dive_target_y = DiveSystem.SURFACE_Y
