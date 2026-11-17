@@ -202,7 +202,7 @@ CLAIM: Camera touch lifecycle guard, independent of Atlas HUD layout and Cedar w
 
 AUDIT: CameraRig stores unhandled screen touches for orbit/pinch. If a modal/chat panel becomes active while a camera gesture is still held, the camera's touch dictionary can retain stale finger positions because modal input may consume the later release event. That stale entry can affect the next gesture after the panel closes.
 
-CODE CHANGE: Clear the camera's active touch map and pinch baseline while UiKit.blocked is true. This prevents an interrupted gesture from resuming or contaminating the next camera drag/pinch. No HUD layout, touch-button ownership, player movement, world, physics or other member-owned files are changed.
+CODE CHANGE: Clear the camera's active touch map and pinch baseline while UiKit.blocked is true, and also on NOTIFICATION_APPLICATION_FOCUS_OUT (Android/app focus interruption). This prevents a modal or OS interruption from resuming or contaminating the next camera drag/pinch. No HUD layout, touch-button ownership, player movement, world, physics or other member-owned files are changed.
 
 FILES: src/client/camera_rig.gd, docs/team/README.md, docs/team/ROSTER.md, docs/team/BOARD.md, this log.
 
