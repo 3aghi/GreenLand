@@ -126,7 +126,11 @@ func _mount_speed() -> float:
 	var mount_id := str(me.get("mount_id", ""))
 	if mount_id.is_empty() or not client.mirror.creatures.has(mount_id): return 0.0
 	var type_id := str(client.mirror.creatures[mount_id].get("type", ""))
-	return minf(float(Game.data.get_def("creatures", type_id).get("speed", WALK_SPEED)), Rules.MAX_MOVE_SPEED) * 0.95
+	var def_speed := float(Game.data.get_def("creatures", type_id).get("speed", WALK_SPEED))
+	# Sprint toggle = gallop (drains the mount's stamina on the host); an exhausted mount only walks. Constants are shared
+	# with MovementSystem through MountStamina, so prediction and host agree.
+	var gallop := sprint_on or (joystick != null and joystick.sprint_latched)
+	return MountStamina.client_speed(def_speed, gallop, bool(me.get("mount_exhausted", false)), bool(me.get("mount_can_fly", false)))
 
 func _on_hud_action(action_id: String) -> void:
 	match action_id:

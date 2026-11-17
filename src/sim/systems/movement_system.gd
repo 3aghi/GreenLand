@@ -42,6 +42,9 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 				var ground_y := TerrainSampler.height_at(sim.world.world_seed, target_pos.x, target_pos.z)
 				var desired_y := float(cmd.get("fly_y", ground_y + 4.0))
 				target_pos.y = clampf(desired_y, ground_y + 0.5, ground_y + 12.0)
+		# A tired ground mount (see MountStamina) can only walk until it has recovered.
+		if not flying and MountStamina.is_exhausted(mount):
+			move_speed = float(mdef.get("speed", move_speed)) * MountStamina.EXHAUSTED_ALLOW
 	var sailing := SeaTravelSystem.is_sailing(p)
 	if sailing:
 		move_speed = Rules.BOAT_SPEED
@@ -70,8 +73,16 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		p["climbing"] = false
 		p.erase("climb_node")
 	if not mount_id.is_empty() and sim.world.creatures.has(mount_id):
-		sim.world.creatures[mount_id]["pos"] = target_pos
+		var ridden: Dictionary = sim.world.creatures[mount_id]
+		ridden["pos"] = target_pos
 		sim.emit_event({"type": Ids.EVT_CREATURE_MOVED, "creature": mount_id, "pos": target_pos})
+		if flying:
+			ridden["ride_last_tick"] = sim.world.tick   # in the air: flight stamina (above) applies, not ground regeneration
+		else:
+			var ride_def := sim.data.get_def("creatures", str(ridden.get("type", "")))
+			var ride_dist := Vector2(cur.x - target_pos.x, cur.z - target_pos.z).length()
+			if MountStamina.record_ride(ridden, float(ride_def.get("speed", 0.0)), ride_dist, ticks, sim.world.tick):
+				MountStamina.emit(sim, pid, mount_id, ridden)
 	p["yaw"] = float(cmd.get("yaw", p["yaw"]))
 	p["last_move_tick"] = sim.world.tick
 	p["last_input_seq"] = int(cmd.get("_seq", p.get("last_input_seq", 0)))

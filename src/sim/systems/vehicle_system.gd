@@ -30,6 +30,7 @@ func _cmd_mount(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if not creature.has("pet_stamina"):
 		creature["pet_stamina"] = 100.0
 	sim.emit_event({"type": Ids.EVT_MOUNTED, "player": pid, "creature": cid, "can_fly": can_fly, "to": pid})
+	MountStamina.emit(sim, pid, cid, creature)   # the rider's HUD / speed starts from the mount's real condition
 	return Simulation.ok()
 
 func _cmd_dismount(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
@@ -38,12 +39,27 @@ func _cmd_dismount(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary
 	if cid.is_empty(): return Simulation.fail("not_mounted")
 	if sim.world.creatures.has(cid): sim.world.creatures[cid].erase("mounted_by")
 	player["mount_id"] = ""
-	sim.emit_event({"type": Ids.EVT_DISMOUNTED, "player": pid, "creature": cid, "to": pid})
+	sim.emit_event({"type": Ids.EVT_DISMOUNTED, "player": pid, "creature": cid, "to": pid,
+		"player_fields": {"mount_stamina": MountStamina.MAX, "mount_exhausted": false}})
 	return Simulation.ok()
 
+## Resting mounts (nobody galloping them) recover stamina; a mounted one tells its rider.
+func _regen_resting_mounts(sim: Simulation) -> void:
+	var seconds := float(MountStamina.IDLE_TICKS) * Simulation.TICK_DT
+	for cid in sim.world.creatures:
+		var creature: Dictionary = sim.world.creatures[cid]
+		if not creature.has("pet_stamina") or not bool(creature.get("alive", true)):
+			continue
+		if not MountStamina.rest_tick(creature, sim.world.tick, seconds):
+			continue
+		var rider := str(creature.get("mounted_by", ""))
+		if not rider.is_empty() and sim.world.players.has(rider):
+			MountStamina.emit(sim, rider, str(cid), creature)
 
 ## Board a placeable raft (item use sets player.vehicle = raft).
 func tick(sim: Simulation, _dt: float) -> void:
+	if sim.world.tick % MountStamina.IDLE_TICKS == 0:
+		_regen_resting_mounts(sim)
 	for pid in sim.world.players:
 		var p: Dictionary = sim.world.players[pid]
 		if str(p.get("vehicle", "")) != "raft":
