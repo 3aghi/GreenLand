@@ -78,6 +78,11 @@ func move_basis() -> Basis:
 	return Basis(Vector3.UP, yaw)
 
 func _process(delta: float) -> void:
+	# A modal can consume the finger-up event. Drop the gesture while blocked so stale
+	# finger positions cannot resume orbit/pinch after the panel closes.
+	if UiKit.blocked and not _touches.is_empty():
+		_touches.clear()
+		_pinch_last = -1.0
 	_idle_drag_time += delta
 	var safe_delta := maxf(delta, 0.0)
 	var follow_weight := 1.0 - exp(-FOLLOW_SMOOTH * safe_delta)
