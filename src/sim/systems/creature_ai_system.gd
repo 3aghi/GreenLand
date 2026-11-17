@@ -77,7 +77,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 			_attack_player(sim, str(cid), creature, def, target_id, player)
 			continue
 		if distance < 0.1: continue
-		var speed := float(def.get("speed", 2.0))
+		var speed := float(def.get("speed", 2.0)) * float(creature.get("speed_mult", 1.0))
 		var direction := delta.normalized()
 		var step := minf(distance - MELEE_RANGE * 0.75, speed * THINK_TICKS * Simulation.TICK_DT)
 		var next_x := from.x + direction.x * step
