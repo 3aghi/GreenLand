@@ -18,6 +18,43 @@ const DUNGEONS := {
 			{"id": "ossuary", "encounter": [{"type": "skeleton", "count": 2}, {"type": "shadow_wolf", "count": 1}], "reward": {"coin": 15, "bone": 4}},
 		],
 	},
+	# Island dungeons (entrances match the landmarks of data/world.json; rooms sit on dry, flat ground 40 m east).
+	"glacier_vault": {
+		"entrance": Vector2(46000, -7220), "room": Vector2(46040, -7220), "boss": "frost_warden", "boss_hp": 520,
+		"loot": {"coin": 120, "crystal": 6, "frost_lotus_tonic": 2},
+		"rooms": [
+			{"id": "ice_gate", "encounter": [{"type": "ice_revenant", "count": 2}, {"type": "shadow_wolf", "count": 1}], "reward": {"coin": 30}},
+			{"id": "frozen_hall", "encounter": [{"type": "ice_revenant", "count": 3}], "reward": {"coin": 40, "crystal": 2}},
+			{"id": "rime_chamber", "encounter": [{"type": "ice_revenant", "count": 2}, {"type": "shadow_wolf", "count": 2}], "reward": {"coin": 50, "frost_lotus_tonic": 1}},
+		],
+	},
+	"crystal_vault": {
+		"entrance": Vector2(32000, 37666), "room": Vector2(32040, 37666), "boss": "crystal_colossus", "boss_hp": 640,
+		"loot": {"coin": 200, "crystal": 10, "mythril_ingot": 2},
+		"rooms": [
+			{"id": "glimmer_hall", "encounter": [{"type": "crystal_sentry", "count": 2}, {"type": "imp", "count": 2}], "reward": {"coin": 60}},
+			{"id": "prism_gallery", "encounter": [{"type": "crystal_sentry", "count": 3}], "reward": {"coin": 80, "crystal": 3}},
+			{"id": "geode_core", "encounter": [{"type": "rock_golem", "count": 2}, {"type": "crystal_sentry", "count": 2}], "reward": {"coin": 100, "golem_core": 1}},
+		],
+	},
+	"observatory": {
+		"entrance": Vector2(-12000, -26000), "room": Vector2(-11960, -26000), "boss": "star_keeper", "boss_hp": 420,
+		"loot": {"coin": 90, "crystal_lens": 1, "steel_ingot": 3},
+		"rooms": [
+			{"id": "dome_stairs", "encounter": [{"type": "skeleton", "count": 3}], "reward": {"coin": 25}},
+			{"id": "star_library", "encounter": [{"type": "skeleton", "count": 2}, {"type": "imp", "count": 2}], "reward": {"coin": 40, "crystal": 1}},
+		],
+	},
+	"origin_peak_keep": {
+		"entrance": Vector2(-6000, 62000), "room": Vector2(-5960, 62000), "boss": "origin_sentinel", "boss_hp": 900,
+		"loot": {"coin": 400, "gold_ingot": 4, "mythril_ingot": 4, "golem_core": 3},
+		"rooms": [
+			{"id": "gatehouse", "encounter": [{"type": "skeleton", "count": 3}, {"type": "shadow_wolf", "count": 2}], "reward": {"coin": 80}},
+			{"id": "armoury", "encounter": [{"type": "rock_golem", "count": 2}, {"type": "imp", "count": 3}], "reward": {"coin": 100, "steel_ingot": 2}},
+			{"id": "throne_approach", "encounter": [{"type": "crystal_sentry", "count": 2}, {"type": "ice_revenant", "count": 2}, {"type": "skeleton", "count": 2}], "reward": {"coin": 140, "mythril_ingot": 1}},
+			{"id": "last_stair", "encounter": [{"type": "rock_golem", "count": 2}, {"type": "crystal_sentry", "count": 2}], "reward": {"coin": 200, "gold_ingot": 1}},
+		],
+	},
 }
 
 const ROOM_SPACING := 26.0      # metres between consecutive room centres (along +x)

@@ -15,6 +15,10 @@ const KITS := {
 	"rock_golem": {"speed": [1.0, 1.1, 1.2]},
 	"brown_bear": {"speed": [1.0, 1.15, 1.35], "toast": {3: "The great bear goes berserk!"}},
 	"shadow_wolf": {"speed": [1.0, 1.1, 1.2]},
+	"frost_warden": {"speed": [1.0, 1.1, 1.25], "summon": {2: {"type": "ice_revenant", "count": 2}, 3: {"type": "ice_revenant", "count": 2}}, "toast": {2: "The Frost Warden calls the drowned cold!", 3: "The vault shudders — the Warden is enraged!"}},
+	"crystal_colossus": {"speed": [1.0, 1.0, 1.2], "summon": {2: {"type": "crystal_sentry", "count": 2}}, "toast": {2: "Crystals split from the Colossus and take shape!", 3: "The Colossus blazes with light!"}},
+	"star_keeper": {"speed": [1.0, 1.1, 1.3], "summon": {2: {"type": "skeleton", "count": 2}, 3: {"type": "imp", "count": 2}}, "toast": {2: "The Star Keeper summons the old astronomers!", 3: "The stars turn against you!"}},
+	"origin_sentinel": {"speed": [1.0, 1.1, 1.3], "summon": {2: {"type": "crystal_sentry", "count": 2}, 3: {"type": "rock_golem", "count": 2}}, "toast": {2: "The Sentinel raises its guard!", 3: "The Origin Sentinel awakens fully!"}},
 }
 
 func tick(sim: Simulation, _dt: float) -> void:

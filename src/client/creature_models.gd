@@ -109,6 +109,7 @@ const _KIND := {
 	"night_slime": "slime", "rock_golem": "golem", "gl_crystal_golem": "golem", "ancient_golem": "golem",
 	"imp": "imp", "skeleton": "skeleton", "gl_scorpion": "scorpion", "gl_turtle": "turtle", "mossback_turtle": "turtle",
 	"ember_drake": "dragon", "glacial_wyrm": "dragon",
+	"ice_revenant": "skeleton", "crystal_sentry": "golem", "frost_warden": "golem", "crystal_colossus": "golem", "star_keeper": "skeleton", "origin_sentinel": "golem",
 }
 
 static func make(id: String) -> Node3D:
@@ -510,6 +511,10 @@ static func _slime() -> Node3D:
 static func _golem(id: String) -> Node3D:
 	var stone := Color("#7E8188"); var dark := Color("#5D6068"); var glow := Color("#FFB347"); var moss := Color("#5E8A4E"); var sc := 1.7
 	if id == "gl_crystal_golem": stone = Color("#6A91AD"); dark = Color("#46657C"); glow = Color("#9FEBFF"); moss = Color("#B9F1FF"); sc = 1.7
+	if id == "frost_warden": stone = Color("#A9C7D6"); dark = Color("#6F94A8"); glow = Color("#BFF2FF"); moss = Color("#E6F7FF"); sc = 2.3
+	if id == "crystal_sentry": stone = Color("#8B6FB8"); dark = Color("#5A4580"); glow = Color("#E3B8FF"); moss = Color("#C99BFF"); sc = 1.6
+	if id == "crystal_colossus": stone = Color("#7A5CB0"); dark = Color("#4B3A78"); glow = Color("#F0C4FF"); moss = Color("#D9A8FF"); sc = 2.6
+	if id == "origin_sentinel": stone = Color("#D8C48A"); dark = Color("#8A7A4A"); glow = Color("#FFF2B0"); moss = Color("#FFE27A"); sc = 2.8
 	if id == "ancient_golem": stone = Color("#6F6A5E"); dark = Color("#4A463E"); glow = Color("#7CF2A6"); moss = Color("#4E7A3E"); sc = 2.1
 	var root := Node3D.new()
 	var rig := _pivot(root, "rig", Vector3.ZERO)

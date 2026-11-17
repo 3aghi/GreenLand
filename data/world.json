@@ -904,8 +904,7 @@
     -7220
    ],
    "level": 36,
-   "dungeon_id": "glacier_vault",
-   "planned": true
+   "dungeon_id": "glacier_vault"
   },
   {
    "id": "lm_wyrm_peak_arena",
@@ -969,8 +968,7 @@
     37666
    ],
    "level": 56,
-   "dungeon_id": "crystal_vault",
-   "planned": true
+   "dungeon_id": "crystal_vault"
   },
   {
    "id": "lm_pearl_dock",
@@ -1011,8 +1009,7 @@
     -26000
    ],
    "level": 30,
-   "dungeon_id": "observatory",
-   "planned": true
+   "dungeon_id": "observatory"
   },
   {
    "id": "lm_frostfang_nest",
@@ -1045,8 +1042,7 @@
     62000
    ],
    "level": 58,
-   "dungeon_id": "origin_peak_keep",
-   "planned": true
+   "dungeon_id": "origin_peak_keep"
   }
  ],
  "habitats": [

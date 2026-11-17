@@ -1,0 +1,10 @@
+{
+  "creatures": {
+    "ice_revenant":     {"name_key": "creature.ice_revenant", "behavior": "hostile", "hp": 70, "speed": 2.4, "damage": 22, "loot": {"coin": 6, "crystal": 1}, "tameable": false, "night_only": false, "size": 1.0, "xp": 28},
+    "crystal_sentry":   {"name_key": "creature.crystal_sentry", "behavior": "hostile", "hp": 150, "speed": 1.8, "damage": 30, "loot": {"coin": 10, "crystal": 2}, "tameable": false, "night_only": false, "size": 1.6, "xp": 45},
+    "frost_warden":     {"name_key": "creature.frost_warden", "behavior": "hostile", "hp": 520, "speed": 1.9, "damage": 30, "boss": true, "loot": {"coin": 120, "crystal": 6, "frost_lotus_tonic": 2, "golem_core": 1}, "tameable": false, "night_only": false, "size": 2.4, "xp": 300},
+    "crystal_colossus": {"name_key": "creature.crystal_colossus", "behavior": "hostile", "hp": 640, "speed": 1.8, "damage": 38, "boss": true, "loot": {"coin": 200, "crystal": 10, "golem_core": 2, "mythril_ingot": 2}, "tameable": false, "night_only": false, "size": 2.6, "xp": 520},
+    "star_keeper":      {"name_key": "creature.star_keeper", "behavior": "hostile", "hp": 420, "speed": 2.2, "damage": 28, "boss": true, "loot": {"coin": 90, "crystal_lens": 1, "steel_ingot": 3}, "tameable": false, "night_only": false, "size": 1.9, "xp": 260},
+    "origin_sentinel":  {"name_key": "creature.origin_sentinel", "behavior": "hostile", "hp": 900, "speed": 2.0, "damage": 48, "boss": true, "loot": {"coin": 400, "gold_ingot": 4, "mythril_ingot": 4, "golem_core": 3, "crystal": 12}, "tameable": false, "night_only": false, "size": 2.8, "xp": 900}
+  }
+}
