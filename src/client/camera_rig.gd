@@ -81,9 +81,17 @@ func _process(delta: float) -> void:
 	# A modal can consume the finger-up event. Drop the gesture while blocked so stale
 	# finger positions cannot resume orbit/pinch after the panel closes.
 	if UiKit.blocked and not _touches.is_empty():
-		_touches.clear()
-		_pinch_last = -1.0
+		_clear_touch_gesture()
 	_idle_drag_time += delta
+
+## Android can interrupt a gesture when the app loses focus without delivering finger-up.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_clear_touch_gesture()
+
+func _clear_touch_gesture() -> void:
+	_touches.clear()
+	_pinch_last = -1.0
 	var safe_delta := maxf(delta, 0.0)
 	var follow_weight := 1.0 - exp(-FOLLOW_SMOOTH * safe_delta)
 	_smoothed = _smoothed.lerp(_target, follow_weight)
