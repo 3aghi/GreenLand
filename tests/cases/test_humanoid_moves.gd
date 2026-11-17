@@ -11,7 +11,7 @@ func run(t) -> void:
 	t.eq(PlayerView.action_anim("axe", true), "chop", "axe chops")
 	t.eq(PlayerView.action_anim("rod", true), "fish_cast", "rod fishes")
 	t.eq(PlayerView.action_anim("", false), "attack", "bare hands punch")
-	var moves := ["slash", "thrust", "smash", "chop", "mine", "punch", "bow", "shoot", "fish_cast", "fish_catch", "sickle", "hammer", "gather", "eat", "cast", "attack"]
+	var moves := ["jump", "slash", "thrust", "smash", "chop", "mine", "punch", "bow", "shoot", "fish_cast", "fish_catch", "sickle", "hammer", "gather", "eat", "cast", "attack"]
 	for hero in ["boy2", "girl2"]:
 		var c := OwnerHeroes.build(hero)
 		if c == null:

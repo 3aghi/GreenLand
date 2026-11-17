@@ -14,6 +14,7 @@ extends RefCounted
 const DURATION := {
 	"slash": 0.58, "thrust": 0.58, "smash": 0.78, "chop": 0.78, "mine": 0.82, "punch": 0.42, "bow": 1.15, "shoot": 0.6,
 	"fish_cast": 1.0, "fish_catch": 1.1, "sickle": 0.6, "hammer": 0.68, "gather": 0.85, "eat": 1.5, "cast": 0.9,
+	"jump": 0.75,
 }
 const LOOPS := ["fish_wait", "fish_reel"]
 
@@ -212,6 +213,19 @@ static func _channels(name: String, combo: int) -> Dictionary:
 			"ar_z": [[0.2, 0.0], [1, 0.1]],
 			"fr_x": [[0, 0.3], [0.2, 2.45], [0.8, 2.4], [1, 0.3]],
 			"head_x": [[0.2, 0.18], [0.8, 0.12], [1, 0]]}
+		"jump":
+			return {          # crouch, spring up with the arms, tuck the knees in the air, absorb the landing
+			"ar_x": [[0, 0.3], [0.12, -0.5], [0.3, 1.7], [0.6, 0.9], [0.82, -0.4], [1, 0.3]],
+			"ar_z": [[0.3, 0.45], [0.6, 0.5], [1, 0.1]],
+			"fr_x": [[0, 0.3], [0.3, 0.5], [0.6, 0.9], [1, 0.3]],
+			"al_x": [[0, 0.05], [0.12, -0.5], [0.3, 1.7], [0.6, 0.9], [0.82, -0.4], [1, 0.05]],
+			"al_z": [[0.3, -0.45], [0.6, -0.5], [1, 0]],
+			"fl_x": [[0, 0.2], [0.3, 0.5], [0.6, 0.9], [1, 0.2]],
+			"body_x": [[0.12, -0.25], [0.3, 0.08], [0.6, -0.1], [0.82, -0.3], [1, 0]],
+			"head_x": [[0.12, -0.1], [0.3, 0.1], [0.82, -0.12], [1, 0]],
+			"crouch": [[0, 0], [0.12, 0.55], [0.3, 0.0], [0.5, 0.0], [0.78, 0.0], [0.88, 0.65], [1, 0]],
+			"lunge": [[0.3, 0.0], [0.5, 0.5], [0.78, 0.2], [1, 0]],
+			"air": [[0, 0], [0.26, 0], [0.34, 1], [0.7, 1], [0.78, 0], [1, 0]]}
 		"cast":
 			return {
 			"ar_x": [[0, 0.3], [0.3, 1.9], [0.65, 1.9], [0.78, 1.45], [1, 0.3]],
@@ -260,6 +274,14 @@ static func apply(d, name: String, t: float, combo: int, clock: float, amp: floa
 	var lunge: float = g.call("lunge") * amp
 	var crouch: float = g.call("crouch") * amp
 	# Front foot (left) steps forward and takes the load, the back foot pushes; crouch bends both knees.
+	var air: float = g.call("air")
+	if air > 0.01:
+		# Off the ground: the legs tuck (front knee up, back leg trailing) and the root is not pinned to the floor.
+		d._set_leg(0, 0.2 + 0.7 * air * lunge * 2.0, 0.5 + 0.9 * air)
+		d._set_leg(1, -0.1 * air, 0.4 + 0.7 * air)
+		d._add("hair", Vector3(-0.12 * air, 0, 0))
+		d._root_target = Vector3.ZERO
+		return
 	var r_a: float = d._set_leg(0, 0.4 * lunge + 0.5 * crouch, 0.45 * lunge + 1.0 * crouch)
 	var r_b: float = d._set_leg(1, -0.26 * lunge + 0.5 * crouch, 0.2 * lunge + 1.0 * crouch)
 	d._ground_root(r_a, r_b)

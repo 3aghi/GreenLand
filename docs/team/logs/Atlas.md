@@ -111,3 +111,6 @@ DONE: `ActionButtonsUI` re-laid out: the old layout had jump/mount/interact/skil
 TESTS: 2168 passed / 0 failed. NOT on a real phone (WAITING FOR DEVICE VERIFY: thumb reach, hitbox size).
 FACES (heroes): the originals' eyes/lips lived in the lost texture; current faces are plain skin. Owner can supply the texture images to get the exact original look (build_character.py takes a texture dir).
 NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select polish, jump/swim/climb poses.
+
+## 2026-11-17 (3)
+- Added "jump" humanoid animation (crouch, launch, leg tuck, landing) in HumanoidMoves; wired in AnimationDriver.ONE_SHOT_TIME and PlayerController jump action. Tests: 2306 passed.

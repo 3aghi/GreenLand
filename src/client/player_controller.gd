@@ -135,7 +135,9 @@ func _mount_speed() -> float:
 func _on_hud_action(action_id: String) -> void:
 	match action_id:
 		"jump":
-			if jump_clock < 0.0: jump_clock = 0.0
+			if jump_clock < 0.0:
+				jump_clock = 0.0
+				if local_view != null and not local_view.mounted: local_view.set_action("jump")
 		"sprint_toggle":
 			sprint_on = not sprint_on
 			EventBus.toast_requested.emit("ui.sprint_on" if sprint_on else "ui.sprint_off", [])
