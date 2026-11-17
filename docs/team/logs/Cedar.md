@@ -50,3 +50,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Ember had already shipped boss phases/slam telegraph (boss_phases_system.gd); I did NOT duplicate it. Added src/sim/modules/boss_kits_system.gd (per-boss summons + enrage speed), speed_mult in creature AI.
 - DungeonSystem.tick announces dungeon/room/total/cleared via EVT_PLAYER_STATE; src/ui/dungeon_banner_ui.gd shows "Room 2 / 3 · door open/locked" (one add_child in hud_ui.gd).
 - AUTOMATED TEST VERIFIED: 3553 passed, 0 failed. Banner layout not yet viewed on a phone.
+
+## 2026-11-18 — هدف ۴: تم بصری مناطق
+- هر منطقهٔ world.json حالا `look` دارد (۳۰ تم رنگی: بیابان، یخچال، خاکستر، نمک، کریستال، مرداب …)؛ `TerrainSampler.look_at` + `TerrainMeshBuilder.LOOK_COLORS`؛ چمن/گل فقط روی lookهای سبز.
+- ۷ بیوم جدید (desert, oasis, wetland, snow_forest, tundra, volcanic, crystal_wild) در `data/modules/world_biomes.json` با جدول نود/موجودات و ترجمه.
+- تست: test_region_looks (کل: 3982 سبز). با xvfb در پیرهوس بیابان زردِ درست دیده شد. روی گوشی تأیید نشده.

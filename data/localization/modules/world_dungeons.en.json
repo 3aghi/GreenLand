@@ -4,5 +4,12 @@
   "creature.frost_warden": "Frost Warden",
   "creature.crystal_colossus": "Crystal Colossus",
   "creature.star_keeper": "Star Keeper",
-  "creature.origin_sentinel": "Origin Sentinel"
+  "creature.origin_sentinel": "Origin Sentinel",
+  "biome.desert": "Desert",
+  "biome.oasis": "Oasis",
+  "biome.wetland": "Wetland",
+  "biome.snow_forest": "Snow Forest",
+  "biome.tundra": "Tundra",
+  "biome.volcanic": "Volcanic Waste",
+  "biome.crystal_wild": "Crystal Wild"
 }

@@ -4,5 +4,12 @@
   "creature.frost_warden": "نگهبان یخبندان",
   "creature.crystal_colossus": "غول کریستالی",
   "creature.star_keeper": "نگهبان ستارگان",
-  "creature.origin_sentinel": "دیدبان سرچشمه"
+  "creature.origin_sentinel": "دیدبان سرچشمه",
+  "biome.desert": "بیابان",
+  "biome.oasis": "واحه",
+  "biome.wetland": "تالاب",
+  "biome.snow_forest": "جنگل برفی",
+  "biome.tundra": "توندرا",
+  "biome.volcanic": "زمین آتشفشانی",
+  "biome.crystal_wild": "سرزمین کریستال"
 }

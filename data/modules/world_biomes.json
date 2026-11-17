@@ -1,0 +1,139 @@
+{
+ "biomes": {
+  "desert": {
+   "name_key": "biome.desert",
+   "temperature": 38,
+   "color": "#D9B36A",
+   "nodes": {
+    "boulder": 0.5,
+    "copper_vein": 0.4,
+    "gold_vein": 0.15,
+    "crystal_node": 0.1,
+    "gl_obsidian_cluster": 0.12,
+    "hawk_nest": 0.05
+   },
+   "creatures": {
+    "gl_scorpion": 1.6,
+    "cinder_hawk": 0.2,
+    "rock_golem": 0.3,
+    "imp": 0.3
+   }
+  },
+  "oasis": {
+   "name_key": "biome.oasis",
+   "temperature": 28,
+   "color": "#5DBB63",
+   "nodes": {
+    "sunpetal_patch": 0.8,
+    "moonbloom_plant": 0.5,
+    "apple_tree": 0.5,
+    "berry_bush": 0.7,
+    "mushroom_patch": 0.3,
+    "glimmer_mushroom_patch": 0.3,
+    "reed_patch": 0.4,
+    "gl_herb_patch": 0.3
+   },
+   "creatures": {
+    "gl_deer": 1.2,
+    "gl_swan": 0.5,
+    "sky_stag": 0.3,
+    "woolpuff": 0.6,
+    "gl_fox": 0.4
+   }
+  },
+  "wetland": {
+   "name_key": "biome.wetland",
+   "temperature": 16,
+   "color": "#5C7A45",
+   "nodes": {
+    "reed_patch": 1.3,
+    "moss_patch": 0.7,
+    "mushroom_patch": 0.5,
+    "gl_herb_patch": 0.4,
+    "sugar_cane_patch": 0.25,
+    "boulder": 0.15,
+    "berry_bush": 0.2
+   },
+   "creatures": {
+    "gl_turtle": 0.6,
+    "gl_swan": 0.5,
+    "boar": 0.5,
+    "gl_fox": 0.3,
+    "night_slime": 0.3
+   }
+  },
+  "snow_forest": {
+   "name_key": "biome.snow_forest",
+   "temperature": -4,
+   "color": "#C9DDE0",
+   "nodes": {
+    "pine_tree": 1.7,
+    "boulder": 0.3,
+    "glimmer_mushroom_patch": 0.2,
+    "moss_patch": 0.15,
+    "gl_ancient_tree": 0.03,
+    "iron_vein": 0.1
+   },
+   "creatures": {
+    "gl_moose": 0.7,
+    "frost_lynx": 0.6,
+    "shadow_wolf": 0.5,
+    "gl_goat": 0.3,
+    "grey_wolf": 0.4
+   }
+  },
+  "tundra": {
+   "name_key": "biome.tundra",
+   "temperature": -6,
+   "color": "#A9B8A2",
+   "nodes": {
+    "boulder": 0.6,
+    "iron_vein": 0.3,
+    "moss_patch": 0.35,
+    "crystal_node": 0.1,
+    "copper_vein": 0.15
+   },
+   "creatures": {
+    "gl_goat": 0.7,
+    "frost_lynx": 0.5,
+    "gl_moose": 0.4,
+    "grey_wolf": 0.4
+   }
+  },
+  "volcanic": {
+   "name_key": "biome.volcanic",
+   "temperature": 40,
+   "color": "#4A3A36",
+   "nodes": {
+    "boulder": 1.0,
+    "iron_vein": 0.6,
+    "gl_obsidian_cluster": 0.45,
+    "gold_vein": 0.25,
+    "crystal_node": 0.2,
+    "hawk_nest": 0.1
+   },
+   "creatures": {
+    "rock_golem": 1.0,
+    "imp": 1.0,
+    "cinder_hawk": 0.3,
+    "gl_scorpion": 0.4
+   }
+  },
+  "crystal_wild": {
+   "name_key": "biome.crystal_wild",
+   "temperature": 10,
+   "color": "#8E86C8",
+   "nodes": {
+    "crystal_node": 1.0,
+    "boulder": 0.5,
+    "gold_vein": 0.2,
+    "glimmer_mushroom_patch": 0.3
+   },
+   "creatures": {
+    "gl_crystal_golem": 0.8,
+    "imp": 0.5,
+    "rock_golem": 0.5
+   }
+  }
+ }
+}

@@ -34,6 +34,7 @@ static var _reg_isl: PackedInt32Array = PackedInt32Array()
 static var _reg_c: PackedVector2Array = PackedVector2Array()
 static var _reg_r: PackedFloat32Array = PackedFloat32Array()
 static var _reg_biome: PackedStringArray = PackedStringArray()
+static var _reg_look: PackedStringArray = PackedStringArray()
 static var _reg_amp: PackedFloat32Array = PackedFloat32Array()
 static var _reg_sigma: PackedFloat32Array = PackedFloat32Array()
 static var _lakes: PackedVector3Array = PackedVector3Array()
@@ -58,6 +59,7 @@ static func warm_up() -> void:
 	var rc := PackedVector2Array()
 	var rr := PackedFloat32Array()
 	var rb := PackedStringArray()
+	var rlook := PackedStringArray()
 	var ra := PackedFloat32Array()
 	var rsig := PackedFloat32Array()
 	for r in w.regions():
@@ -66,11 +68,14 @@ static func warm_up() -> void:
 		rc.append(Vector2(float(r["center"][0]), float(r["center"][1])))
 		rr.append(float(r["radius"]))
 		rb.append(str(r["biome"]))
+		rlook.append(str(r.get("look", "")))
 		var amp := 0.0
 		match str(r["biome"]):
 			"rocky_hills": amp = 34.0
 			"frost_highlands": amp = 42.0
 			"ember_isle": amp = 26.0
+			"volcanic": amp = 26.0
+			"crystal_wild": amp = 14.0
 		ra.append(amp)
 		rsig.append(float(r["radius"]) * 0.55)
 	var lakes := PackedVector3Array()
@@ -78,7 +83,7 @@ static func warm_up() -> void:
 		if str(l.get("kind", "")) == "lake":
 			lakes.append(Vector3(float(l["pos"][0]), float(l["pos"][1]), 420.0))
 	_isl_ids = ids; _isl_c = cs; _isl_r = rs; _isl_relief = relief
-	_reg_ids = rid; _reg_isl = ri; _reg_c = rc; _reg_r = rr; _reg_biome = rb; _reg_amp = ra; _reg_sigma = rsig
+	_reg_ids = rid; _reg_isl = ri; _reg_c = rc; _reg_r = rr; _reg_biome = rb; _reg_look = rlook; _reg_amp = ra; _reg_sigma = rsig
 	_lakes = lakes
 	_ready_flag = true
 
@@ -246,6 +251,16 @@ static func biome_at(world_seed: int, x: float, z: float) -> String:
 	if biome == "meadow" and _noise(CANON_SEED + 7, x, z, 0.004) > 0.45: return "rocky_hills"
 	if biome == "meadow" and _noise(CANON_SEED + 21, x, z, 0.003) > 0.35: return "pine_forest"
 	return biome
+
+## Visual theme of the ground ("desert", "glacier", ...), used only for colouring/scatter. Starter basin and
+## shore keep the biome-based look (returns "").
+static func look_at(world_seed: int, x: float, z: float) -> String:
+	var i := island_index_at(world_seed, x, z)
+	if i < 0: return ""
+	if i == 0 and Vector2(x, z).length() <= STARTER_RADIUS: return ""
+	if coast_distance_at(world_seed, x, z) < 60.0: return ""
+	var k := _nearest_region(world_seed, i, x, z)
+	return "" if k < 0 else str(_reg_look[k])
 
 static func is_water(world_seed: int, x: float, z: float) -> bool:
 	return height_at(world_seed, x, z) <= Rules.WATER_LEVEL

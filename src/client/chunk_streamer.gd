@@ -188,6 +188,8 @@ static func _flower_blob_mesh() -> ArrayMesh:
 
 ## Pure and thread-safe: decides where grass tufts and flowers go for one chunk and returns ready-to-upload
 ## MultiMesh buffers (12 floats per instance, +4 colour floats for flowers). Deterministic per chunk and seed.
+const GRASS_LOOKS := ["", "meadow", "pine", "sun_meadow", "mist_forest", "fen", "ruin_meadow", "oasis"]
+
 static func build_scatter(p_world_seed: int, chunk: Vector2i, quality: String = "high") -> Dictionary:
 	var profile := GraphicsQuality.profile_for(quality)
 	var grass_target := int(profile["grass_per_chunk"])
@@ -209,6 +211,7 @@ static func build_scatter(p_world_seed: int, chunk: Vector2i, quality: String = 
 		if h < 0.7: continue
 		var biome := TerrainSampler.biome_at(p_world_seed, x, z)
 		if biome != "meadow" and biome != "pine_forest": continue
+		if not GRASS_LOOKS.has(TerrainSampler.look_at(p_world_seed, x, z)): continue
 		if TerrainSampler.slope_at(p_world_seed, x, z) > 0.55: continue
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.7, 1.3))
 		var pos := Vector3(x, h - 0.02, z)

@@ -79,7 +79,8 @@ static func _normal(world_seed: int, x: float, z: float) -> Vector3:
 
 static func _vertex_color(world_seed: int, x: float, z: float, h: float, up: float) -> Color:
 	var biome := TerrainSampler.biome_at(world_seed, x, z)
-	var base := _biome_color(biome)
+	var look := TerrainSampler.look_at(world_seed, x, z)
+	var base := _look_color(look) if look != "" else _biome_color(biome)
 	# Soft large-scale tint so the grass is not one flat colour.
 	var tint := sin(x * 0.11 + z * 0.07) * 0.42 + sin(x * 0.043 - z * 0.09) * 0.38 + sin(x * 0.23 + z * 0.19) * 0.20
 	base = base.lightened(tint * 0.10) if tint > 0.0 else base.darkened(-tint * 0.09)
@@ -90,6 +91,18 @@ static func _vertex_color(world_seed: int, x: float, z: float, h: float, up: flo
 	if biome != "coral_reef" and up < 0.86:
 		base = base.lerp(Color("#8E8B84"), clampf((0.86 - up) * 3.0, 0.0, 0.8))
 	return base
+
+const LOOK_COLORS := {
+	"snow": "#EEF3F6", "snow_pine": "#C9DADC", "tundra": "#9FAE8E", "glacier": "#BFE0EE", "ice_beach": "#D8E8EC",
+	"frost_fen": "#8FA79A", "desert": "#DDB86E", "badlands": "#B5683C", "salt": "#EDE7DA", "black_sand": "#4A4745",
+	"lava_rock": "#5A3B34", "scorched": "#6E4A36", "ash": "#6B6967", "mirage": "#E3C98F", "oasis": "#6CBF63",
+	"crystal": "#8F88CC", "fen": "#5F7F4B", "mist_forest": "#3F7A5C", "sun_meadow": "#A8C74E", "cinder": "#5F5A55",
+	"grey_rock": "#868C92", "iron_rock": "#6F7479", "storm_rock": "#5E6670", "ruin_stone": "#8E8A7C", "ruin_meadow": "#6FAF58",
+	"reef_sand": "#F0E2B2", "summit": "#D9DEE6", "beach": "#EBD9A0", "pine": "#2F7847", "meadow": "#65B94C",
+}
+
+static func _look_color(look: String) -> Color:
+	return Color(str(LOOK_COLORS.get(look, "#65B94C")))
 
 static func _biome_color(biome: String) -> Color:
 	match biome:

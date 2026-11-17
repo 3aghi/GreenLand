@@ -173,7 +173,8 @@
    ],
    "radius": 1800,
    "level_min": 3,
-   "level_max": 8
+   "level_max": 8,
+   "look": "beach"
   },
   {
    "id": "aur_ruin_coast",
@@ -186,7 +187,8 @@
    ],
    "radius": 2400,
    "level_min": 5,
-   "level_max": 10
+   "level_max": 10,
+   "look": "ruin_meadow"
   },
   {
    "id": "aur_whisper_pines",
@@ -199,12 +201,13 @@
    ],
    "radius": 3000,
    "level_min": 6,
-   "level_max": 14
+   "level_max": 14,
+   "look": "pine"
   },
   {
    "id": "aur_lakeland",
    "island": "aurelia",
-   "biome": "meadow",
+   "biome": "wetland",
    "theme": "great lake and wetland",
    "center": [
     -3500,
@@ -212,7 +215,8 @@
    ],
    "radius": 2600,
    "level_min": 3,
-   "level_max": 9
+   "level_max": 9,
+   "look": "fen"
   },
   {
    "id": "aur_starter_meadow",
@@ -225,7 +229,8 @@
    ],
    "radius": 2500,
    "level_min": 1,
-   "level_max": 6
+   "level_max": 6,
+   "look": "meadow"
   },
   {
    "id": "aur_amber_fields",
@@ -238,7 +243,8 @@
    ],
    "radius": 2400,
    "level_min": 4,
-   "level_max": 10
+   "level_max": 10,
+   "look": "sun_meadow"
   },
   {
    "id": "aur_greywind_hills",
@@ -251,7 +257,8 @@
    ],
    "radius": 3000,
    "level_min": 8,
-   "level_max": 16
+   "level_max": 16,
+   "look": "grey_rock"
   },
   {
    "id": "aur_cinder_hills",
@@ -264,7 +271,8 @@
    ],
    "radius": 2600,
    "level_min": 14,
-   "level_max": 22
+   "level_max": 22,
+   "look": "cinder"
   },
   {
    "id": "aur_east_cliffs",
@@ -277,7 +285,8 @@
    ],
    "radius": 2200,
    "level_min": 18,
-   "level_max": 24
+   "level_max": 24,
+   "look": "grey_rock"
   },
   {
    "id": "bor_south_shore",
@@ -290,12 +299,13 @@
    ],
    "radius": 2200,
    "level_min": 20,
-   "level_max": 26
+   "level_max": 26,
+   "look": "ice_beach"
   },
   {
    "id": "bor_frost_marsh",
    "island": "borealis",
-   "biome": "frost_highlands",
+   "biome": "wetland",
    "theme": "frost lotus wetland",
    "center": [
     31500,
@@ -303,12 +313,13 @@
    ],
    "radius": 3000,
    "level_min": 22,
-   "level_max": 30
+   "level_max": 30,
+   "look": "frost_fen"
   },
   {
    "id": "bor_pale_forest",
    "island": "borealis",
-   "biome": "pine_forest",
+   "biome": "snow_forest",
    "theme": "snow pine forest",
    "center": [
     36500,
@@ -316,7 +327,8 @@
    ],
    "radius": 3000,
    "level_min": 24,
-   "level_max": 32
+   "level_max": 32,
+   "look": "snow_pine"
   },
   {
    "id": "bor_iron_ridges",
@@ -329,7 +341,8 @@
    ],
    "radius": 3200,
    "level_min": 28,
-   "level_max": 36
+   "level_max": 36,
+   "look": "iron_rock"
   },
   {
    "id": "bor_glacier_basin",
@@ -342,7 +355,8 @@
    ],
    "radius": 3000,
    "level_min": 32,
-   "level_max": 40
+   "level_max": 40,
+   "look": "glacier"
   },
   {
    "id": "bor_wyrm_peaks",
@@ -355,7 +369,8 @@
    ],
    "radius": 3000,
    "level_min": 36,
-   "level_max": 45
+   "level_max": 45,
+   "look": "snow"
   },
   {
    "id": "bor_north_shore",
@@ -368,7 +383,8 @@
    ],
    "radius": 2000,
    "level_min": 35,
-   "level_max": 42
+   "level_max": 42,
+   "look": "ice_beach"
   },
   {
    "id": "pyr_ash_shore",
@@ -381,12 +397,13 @@
    ],
    "radius": 2000,
    "level_min": 38,
-   "level_max": 44
+   "level_max": 44,
+   "look": "black_sand"
   },
   {
    "id": "pyr_dune_sea",
    "island": "pyrrhos",
-   "biome": "meadow",
+   "biome": "desert",
    "theme": "desert dunes",
    "center": [
     11500,
@@ -394,12 +411,13 @@
    ],
    "radius": 3600,
    "level_min": 40,
-   "level_max": 48
+   "level_max": 48,
+   "look": "desert"
   },
   {
    "id": "pyr_oasis_belt",
    "island": "pyrrhos",
-   "biome": "meadow",
+   "biome": "oasis",
    "theme": "oasis and ruins",
    "center": [
     16500,
@@ -407,12 +425,13 @@
    ],
    "radius": 2800,
    "level_min": 42,
-   "level_max": 50
+   "level_max": 50,
+   "look": "oasis"
   },
   {
    "id": "pyr_ember_range",
    "island": "pyrrhos",
-   "biome": "ember_isle",
+   "biome": "volcanic",
    "theme": "volcano belt",
    "center": [
     22000,
@@ -420,7 +439,8 @@
    ],
    "radius": 3200,
    "level_min": 46,
-   "level_max": 54
+   "level_max": 54,
+   "look": "lava_rock"
   },
   {
    "id": "pyr_drake_nesting",
@@ -433,12 +453,13 @@
    ],
    "radius": 3000,
    "level_min": 50,
-   "level_max": 58
+   "level_max": 58,
+   "look": "scorched"
   },
   {
    "id": "pyr_crystal_wild",
    "island": "pyrrhos",
-   "biome": "rocky_hills",
+   "biome": "crystal_wild",
    "theme": "crystal wild",
    "center": [
     32000,
@@ -446,7 +467,8 @@
    ],
    "radius": 2800,
    "level_min": 52,
-   "level_max": 60
+   "level_max": 60,
+   "look": "crystal"
   },
   {
    "id": "pyr_far_coast",
@@ -459,12 +481,13 @@
    ],
    "radius": 1500,
    "level_min": 50,
-   "level_max": 58
+   "level_max": 58,
+   "look": "black_sand"
   },
   {
    "id": "pearl_reef",
    "island": "pearl_atoll",
-   "biome": "coral_reef",
+   "biome": "shore",
    "theme": "coral lagoon",
    "center": [
     -26000,
@@ -472,7 +495,8 @@
    ],
    "radius": 1300,
    "level_min": 5,
-   "level_max": 12
+   "level_max": 12,
+   "look": "reef_sand"
   },
   {
    "id": "hawk_cliffs",
@@ -485,12 +509,13 @@
    ],
    "radius": 1000,
    "level_min": 18,
-   "level_max": 26
+   "level_max": 26,
+   "look": "grey_rock"
   },
   {
    "id": "lantern_glade",
    "island": "lantern_shoals",
-   "biome": "meadow",
+   "biome": "oasis",
    "theme": "glow shoals",
    "center": [
     21000,
@@ -498,7 +523,8 @@
    ],
    "radius": 1600,
    "level_min": 20,
-   "level_max": 30
+   "level_max": 30,
+   "look": "mirage"
   },
   {
    "id": "observatory_ruins",
@@ -511,7 +537,8 @@
    ],
    "radius": 1900,
    "level_min": 25,
-   "level_max": 35
+   "level_max": 35,
+   "look": "ruin_stone"
   },
   {
    "id": "frostfang_spires",
@@ -524,7 +551,8 @@
    ],
    "radius": 2200,
    "level_min": 40,
-   "level_max": 50
+   "level_max": 50,
+   "look": "glacier"
   },
   {
    "id": "storm_cliffs",
@@ -537,7 +565,8 @@
    ],
    "radius": 1500,
    "level_min": 45,
-   "level_max": 55
+   "level_max": 55,
+   "look": "storm_rock"
   },
   {
    "id": "origin_summit",
@@ -550,7 +579,8 @@
    ],
    "radius": 1800,
    "level_min": 55,
-   "level_max": 60
+   "level_max": 60,
+   "look": "summit"
   },
   {
    "id": "aur_nw_mistwood",
@@ -563,7 +593,8 @@
    ],
    "radius": 4200,
    "level_min": 10,
-   "level_max": 18
+   "level_max": 18,
+   "look": "mist_forest"
   },
   {
    "id": "aur_ne_tors",
@@ -576,12 +607,13 @@
    ],
    "radius": 4200,
    "level_min": 14,
-   "level_max": 22
+   "level_max": 22,
+   "look": "grey_rock"
   },
   {
    "id": "aur_sw_reedfen",
    "island": "aurelia",
-   "biome": "meadow",
+   "biome": "wetland",
    "theme": "wetland fen",
    "center": [
     -7000,
@@ -589,7 +621,8 @@
    ],
    "radius": 4200,
    "level_min": 8,
-   "level_max": 16
+   "level_max": 16,
+   "look": "fen"
   },
   {
    "id": "aur_se_sunmeadow",
@@ -602,12 +635,13 @@
    ],
    "radius": 4200,
    "level_min": 6,
-   "level_max": 14
+   "level_max": 14,
+   "look": "sun_meadow"
   },
   {
    "id": "bor_nw_ice_forest",
    "island": "borealis",
-   "biome": "pine_forest",
+   "biome": "snow_forest",
    "theme": "ice forest",
    "center": [
     35500,
@@ -615,7 +649,8 @@
    ],
    "radius": 4200,
    "level_min": 28,
-   "level_max": 36
+   "level_max": 36,
+   "look": "snow_pine"
   },
   {
    "id": "bor_ne_glacier",
@@ -628,12 +663,13 @@
    ],
    "radius": 4200,
    "level_min": 34,
-   "level_max": 44
+   "level_max": 44,
+   "look": "glacier"
   },
   {
    "id": "bor_sw_tundra",
    "island": "borealis",
-   "biome": "frost_highlands",
+   "biome": "tundra",
    "theme": "tundra and hot springs",
    "center": [
     35500,
@@ -641,7 +677,8 @@
    ],
    "radius": 4200,
    "level_min": 24,
-   "level_max": 32
+   "level_max": 32,
+   "look": "tundra"
   },
   {
    "id": "bor_se_ridge",
@@ -654,12 +691,13 @@
    ],
    "radius": 4200,
    "level_min": 30,
-   "level_max": 40
+   "level_max": 40,
+   "look": "iron_rock"
   },
   {
    "id": "pyr_nw_badlands",
    "island": "pyrrhos",
-   "biome": "rocky_hills",
+   "biome": "desert",
    "theme": "red badlands",
    "center": [
     12500,
@@ -667,12 +705,13 @@
    ],
    "radius": 4200,
    "level_min": 42,
-   "level_max": 50
+   "level_max": 50,
+   "look": "badlands"
   },
   {
    "id": "pyr_ne_ashlands",
    "island": "pyrrhos",
-   "biome": "ember_isle",
+   "biome": "volcanic",
    "theme": "ash lands",
    "center": [
     28500,
@@ -680,12 +719,13 @@
    ],
    "radius": 4200,
    "level_min": 46,
-   "level_max": 56
+   "level_max": 56,
+   "look": "ash"
   },
   {
    "id": "pyr_sw_saltflats",
    "island": "pyrrhos",
-   "biome": "meadow",
+   "biome": "desert",
    "theme": "salt flats",
    "center": [
     13000,
@@ -693,12 +733,13 @@
    ],
    "radius": 4200,
    "level_min": 40,
-   "level_max": 48
+   "level_max": 48,
+   "look": "salt"
   },
   {
    "id": "pyr_se_mirage",
    "island": "pyrrhos",
-   "biome": "meadow",
+   "biome": "oasis",
    "theme": "magic mirage garden",
    "center": [
     28000,
@@ -706,7 +747,8 @@
    ],
    "radius": 4200,
    "level_min": 48,
-   "level_max": 58
+   "level_max": 58,
+   "look": "mirage"
   }
  ],
  "spines": {
