@@ -108,6 +108,14 @@ static func coast_distance_at(world_seed: int, x: float, z: float) -> float:
 	if i < 0: return -1.0
 	return _coast_radius(world_seed, i, x, z) - Vector2(x, z).distance_to(_isl_c[i])
 
+## Metres from the point to the nearest island coast measured outwards (0 on land and at the shoreline, large in open sea).
+static func offshore_distance_at(world_seed: int, x: float, z: float) -> float:
+	if not _ready_flag: warm_up()
+	var best := INF
+	for i in _isl_c.size():
+		best = minf(best, Vector2(x, z).distance_to(_isl_c[i]) - _coast_radius(world_seed, i, x, z))
+	return maxf(0.0, best) if best != INF else 0.0
+
 ## Nearest point of dry land (height >= min_h) around (x, z), searched on expanding rings; Vector2.INF if none within max_r.
 static func nearest_land(world_seed: int, x: float, z: float, max_r: float = 2000.0, min_h: float = 1.0) -> Vector2:
 	if height_at(world_seed, x, z) >= min_h: return Vector2(x, z)

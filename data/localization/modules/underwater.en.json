@@ -1,0 +1,9 @@
+{
+  "item.air_bubble_potion": "Air Bubble Potion",
+  "ui.dive": "Dive",
+  "ui.dive_stop": "Leave water",
+  "ui.oxygen": "Breath",
+  "ui.drowning": "Drowning!",
+  "ui.dive_no_water": "No water nearby",
+  "ui.dive_swim_to_shore": "Swim to the shore first"
+}

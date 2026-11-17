@@ -1,0 +1,33 @@
+{
+  "items": {
+    "air_bubble_potion": {
+      "name_key": "item.air_bubble_potion",
+      "category": "consumable",
+      "rarity": "uncommon",
+      "stack": 30,
+      "icon": "items/air_bubble_potion",
+      "effects": {
+        "breath": 150
+      },
+      "weight": 0.3
+    }
+  },
+  "recipes": {
+    "air_bubble_potion": {
+      "station": "alchemy_table",
+      "inputs": {
+        "seaweed": 3,
+        "shell": 1,
+        "fresh_water": 1
+      },
+      "outputs": {
+        "air_bubble_potion": 1
+      },
+      "seconds": 8,
+      "skill": "crafting",
+      "min_level": 12,
+      "xp": 14,
+      "player_level": 12
+    }
+  }
+}

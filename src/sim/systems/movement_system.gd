@@ -55,6 +55,10 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 			p["vehicle"] = ""
 			target_pos.y = TerrainSampler.height_at(sim.world.world_seed, target_pos.x, target_pos.z)
 			sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": ""}, "to": pid})
+	elif DiveSystem.is_diving(p) and mount_id.is_empty():
+		# Swimming / diving (DiveSystem): moves through water in 3D; stepping onto land ends the dive after the move is accepted.
+		move_speed = DiveSystem.SWIM_SPEED
+		target_pos = DiveSystem.clamp_target(sim.world.world_seed, target_pos)
 	elif not flying:
 		if TerrainSampler.is_water(sim.world.world_seed, target_pos.x, target_pos.z):
 			sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": p["pos"], "yaw": p["yaw"], "to": pid})
@@ -83,6 +87,7 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 			var ride_dist := Vector2(cur.x - target_pos.x, cur.z - target_pos.z).length()
 			if MountStamina.record_ride(ridden, float(ride_def.get("speed", 0.0)), ride_dist, ticks, sim.world.tick):
 				MountStamina.emit(sim, pid, mount_id, ridden)
+	DiveSystem.after_move(sim, pid, p)
 	p["yaw"] = float(cmd.get("yaw", p["yaw"]))
 	p["last_move_tick"] = sim.world.tick
 	p["last_input_seq"] = int(cmd.get("_seq", p.get("last_input_seq", 0)))
