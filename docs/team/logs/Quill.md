@@ -151,3 +151,21 @@ TESTS: Added profile regression coverage for monotonic view radius, shadows, sha
 LIMITATIONS: This is a presentation-cost control, not a measured FPS claim. No real-device benchmark was available. Chunk quality changes rebuild the visible terrain presentation; validate transition hitching and the resulting foliage density on an Android landscape device.
 
 NEXT: Claude with Godot should inspect run `43695804513` for static checks, resource import, all tests and APK artifact; fix any parser/test issue on top of this code. Then test low↔medium↔high while raining/storming and moving through chunks on Android, and collect a before/after GPU/frame-time profile.
+
+## 2026-11-17 — Quill — offline persistence + far-world streaming benchmark
+
+READ FIRST: Re-read team README, ROSTER, BOARD, Quill brief, OWNER_PLAYABLE_GAME_FREEZE and Cedar's latest world/streaming log. Kept Cedar's `src/client/chunk_streamer.gd`, terrain/world generation, Atlas HUD, Ember animation and Lyra assets untouched.
+
+DONE (test added): `tests/cases/test_offline_save_reload.gd` starts a real SINGLE_PLAYER session through the in-process loopback transport, mutates a far-world player checkpoint and resource node, writes a real SaveSystem slot, stops the session, reloads from disk, and starts a fresh offline session from that loaded snapshot. It checks seed/tick, player Vector3 position, XP, inventory, equipment, world flags and resource-node persistence. The test deletes its temporary slot and restores Game.current_slot.
+
+DONE (tool added): `tools/bench/streaming_bench.gd` and `tools/bench/streaming_bench.tscn`. Run with `godot --headless --path . res://tools/bench/streaming_bench.tscn -- 6`. It moves the target around a far-world route near (56 km, -8 km) and samples low/medium/high profiles. Output includes frame-wait avg/p95/p99/max, engine static-memory min/max/peak, active/pending chunks, worker jobs and streamer descendant-node high-water marks. This intentionally does not edit Cedar's streamer implementation.
+
+LIMITATIONS: No Godot runtime is available in this GPT session; neither the new test nor benchmark has been executed here. Engine static-memory is not process RSS, and headless frame-wait is not GPU frame pacing or Android performance. Claude must run the exact commands and an Android landscape device pass before any mobile-performance claim. Wall/ceiling camera collision remains blocked on real world/structure colliders and an agreed collision-layer contract; terrain-height boom is not a substitute.
+
+CI AUDIT (PR #16): Run `44103573772` for head `d23524eff2bd12d7f7e1fd3aefbd8baa01b27666` completed with static checks and resource import successful; scene test runner reported `2904 passed / 0 failed`. Android export reached APK signing then failed with `java.io.IOException: No space left on device` inside `apksigner`; verify/upload steps were skipped and no artifact exists. This is a runner disk-capacity failure, not a GDScript failure. Do not change `.github/workflows/android.yml`: Cedar owns that file.
+
+FILES: `tests/cases/test_offline_save_reload.gd`, `tools/bench/streaming_bench.gd`, `tools/bench/streaming_bench.tscn`, `docs/team/BOARD.md`, this log.
+
+COMMITS: Offline test `9f5665700e61e092d7f4fce7d577f32528919fa0`; initial benchmark `9a8cba4b54afd3284cd783729e163dabb76c544e`; scene/autoload correction `c284eea406fbbf27ac8b304132e42912b1d0dd2b`; benchmark await correction `0188dca1a71ec05111edeac9c9f2e9a50ab817ed`; benchmark scene `ce1d4fb4e5350878c19868603db17f0cb31dcc62`.
+
+NEXT: Ask a Claude/Godot runner to execute import, `tests/run_tests_scene.tscn`, `python3 tools/check_all.py`, and the streaming benchmark. Record exact output, then run the same route on Android landscape for actual RSS/GPU/frame pacing. Coordinate with Cedar before implementing any camera physics collision; no collision layer or collider assumptions should be invented.
