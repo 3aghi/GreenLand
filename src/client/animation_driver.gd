@@ -193,6 +193,8 @@ func update(dt: float) -> void:
 			_pose_wave()
 		"death":
 			_pose_death()
+		"ride":
+			_pose_ride()
 		_:
 			if _humanoid: _pose_idle_humanoid()
 			else: _pose_idle()
@@ -497,6 +499,26 @@ func _pose_idle_humanoid() -> void:
 	_add("tail", Vector3(0, sin(_clock * 2.8) * 0.32, 0))
 	_add("cape", Vector3(-0.05 + sin(_clock * 1.5) * 0.025, 0, 0))
 	_add("hair", Vector3(-0.03 + sin(_clock * 1.9) * 0.03, sin(_clock * 1.4) * 0.02, 0))
+
+## Seated astride a mount (state "ride", `speed` = the mount's speed in m/s): thighs forward and apart, shins hanging,
+## hands forward on the reins. At a gallop the torso leans into the wind and the whole body rocks with the gait.
+## Not the same as a generic "sit": that one has to stay free for other features (see docs/team/BOARD.md).
+func _pose_ride() -> void:
+	var pace := clampf(speed / 6.0, 0.0, 1.6)           # 0 standing, ~1 canter, 1.6 flat-out gallop
+	var rock := sin(_clock * (5.5 + 5.0 * pace)) * (0.012 + 0.035 * pace)
+	_root_target.y += rock - 0.04                        # sink slightly into the saddle
+	_pose_core(0.0, 0.0, 0.0, 0.0, -0.05 - 0.28 * pace + rock * 1.5)
+	for side in ["_l", "_r"]:
+		var sgn := 1.0 if side == "_l" else -1.0
+		_add("leg" + side, Vector3(1.0 + 0.1 * pace, 0.0, sgn * 0.34))      # thigh forward, knee out around the barrel
+		_add("shin" + side, Vector3(-1.05, 0.0, 0.0))                          # knee bent, shin hangs down the flank
+		_add("foot" + side, Vector3(0.35, 0.0, 0.0))
+		_add("arm" + side, Vector3(0.55 + 0.1 * pace, 0.0, sgn * 0.12))     # reins
+		_add("fore" + side, Vector3(0.7, 0.0, 0.0))
+	_add("head", Vector3(0.12 * pace + 0.02 * sin(_clock * 0.9), sin(_clock * 0.37) * 0.08, 0.0))
+	_add("cape", Vector3(-0.2 - 0.35 * pace, 0.0, 0.0))
+	_add("hair", Vector3(0.1 + 0.25 * pace + rock * 2.0, 0.0, 0.0))
+	_add("tail", Vector3(0.0, sin(_clock * 2.8) * 0.32, 0.0))
 
 ## Symmetric crouch (0..1): hips and knees fold, feet stay flat, the body drops to keep the feet on the ground.
 func _crouch(amount: float) -> void:

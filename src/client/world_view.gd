@@ -115,6 +115,13 @@ func _on_event(ev: Dictionary) -> void:
 				hurt.set_health(float(ev.hp), float(client.mirror.creatures[str(ev.creature)].get("max_hp", 1)))
 				hurt.hit()
 				hurt.show_damage(float(ev.get("damage", 0)), bool(ev.get("crit", false)))
+		Ids.EVT_MOUNTED, Ids.EVT_DISMOUNTED:
+			var rider := _players.get(str(ev.player)) as PlayerView
+			if is_instance_valid(rider):
+				var ridden_type := ""
+				if str(ev.type) == Ids.EVT_MOUNTED:       # use the event itself, not the mirror (its update order is not guaranteed)
+					ridden_type = str(client.mirror.creatures.get(str(ev.creature), {}).get("type", ""))
+				MountRider.sync(rider, ridden_type, Game.data)
 		Ids.EVT_PLAYER_HURT:
 			var attacker := _creatures.get(str(ev.get("cause", ""))) as CreatureView   # cause = the creature that hit (or a player id: no match)
 			if is_instance_valid(attacker): attacker.play_attack()
@@ -139,6 +146,7 @@ func _add_player(pid: String, data: Dictionary) -> void:
 	_players[pid] = view
 	view.set_equipment(data.get("equip", {}), Game.data)
 	view.set_name_style(bool(data.get("in_safe_zone", false)), bool(data.get("pvp", false)))
+	MountRider.sync_from_mirror(view, data, client.mirror.creatures, Game.data)    # joined / snapshot while already riding
 
 func _local_map_id() -> int:
 	if client == null: return 1

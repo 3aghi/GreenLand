@@ -29,7 +29,8 @@ func _cmd_mount(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	player["mount_can_fly"] = can_fly
 	if not creature.has("pet_stamina"):
 		creature["pet_stamina"] = 100.0
-	sim.emit_event({"type": Ids.EVT_MOUNTED, "player": pid, "creature": cid, "can_fly": can_fly, "to": pid})
+	# Public (no "to"): other players must see the rider on the saddle too (client MountRider).
+	sim.emit_event({"type": Ids.EVT_MOUNTED, "player": pid, "creature": cid, "can_fly": can_fly})
 	MountStamina.emit(sim, pid, cid, creature)   # the rider's HUD / speed starts from the mount's real condition
 	return Simulation.ok()
 
@@ -39,7 +40,7 @@ func _cmd_dismount(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary
 	if cid.is_empty(): return Simulation.fail("not_mounted")
 	if sim.world.creatures.has(cid): sim.world.creatures[cid].erase("mounted_by")
 	player["mount_id"] = ""
-	sim.emit_event({"type": Ids.EVT_DISMOUNTED, "player": pid, "creature": cid, "to": pid,
+	sim.emit_event({"type": Ids.EVT_DISMOUNTED, "player": pid, "creature": cid,
 		"player_fields": {"mount_stamina": MountStamina.MAX, "mount_exhausted": false}})
 	return Simulation.ok()
 

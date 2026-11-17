@@ -1,3 +1,12 @@
-# Ember log
+# Ember log (Claude, creatures / pets / mounts)
 
-(هنوز گزارشی نیست. فرمت: docs/team/README.md)
+## 2026-11-17 — Ember — three unclaimed creature/mount tasks (owner request)
+READ FIRST: README, ROSTER, BOARD, Ember brief, NEXT_AI_PROMPT, MERGE_RULES; main had no newer commits from other members.
+DONE:
+1. Mount stamina (host, authoritative): new `src/sim/mount_stamina.gd`. Galloping a ridden ground mount drains `pet_stamina` (~7 s from full), trot regenerates slowly, standing regenerates fast, exhausted = walk speed only until 25 % (hysteresis). Average speed over a 1 s window decides gallop (single 15 Hz reports jitter). Client and host share the constants (`MountStamina.client_speed`); sprint toggle while mounted = gallop. Flying mounts keep their own flight drain. Rider is told via private `mount_stamina` event + `player_fields` (mount_stamina / mount_exhausted).
+2. Creature animation: armless rigs (quadruped, bird, dragon, slime) now have real attack (coil, lunge, bite), hurt (flinch + shove), death (topple, twitch, drooping wings, melting slime), wing flapping (flying) / folded wings (grounded), tucked legs in flight, slime hop squash and stretch. `CreatureView`: configure_animation (can_fly, size -> reach, wing beat), play_attack (WorldView on player_hurt with creature cause), die() (falls, then hides after 1.6 s), revive().
+3. Rider on mount: new `src/client/mount_rider.gd` + `ride` pose in AnimationDriver (thighs forward/apart, hands on reins, gallop lean + rocking). Mounted PlayerView is lifted to the saddle height of the mount and keeps "ride" instead of walk/run. EVT_MOUNTED / EVT_DISMOUNTED are now public (no "to") so other players see riders too; stamina event stays private.
+FILES: src/sim/mount_stamina.gd, src/sim/systems/{movement,vehicle}_system.gd, src/client/{animation_driver,creature_view,world_view,player_view,player_controller,mount_rider}.gd, tests/cases/{test_mount_stamina,test_creature_poses,test_mount_rider}.gd
+TESTS: 2258 passed / 0 failed (baseline before my work: 2168); check_all OK.
+PROBLEMS: nothing was rendered or phone-tested: pose angles, saddle height (size * 0.66 - hip height) and wing sign conventions are verified by numeric tests only, not by eye. The `ride` pose was written for the humanoid rig layout and also tolerates the older placeholder rig. Mount stamina has no HUD bar yet (data is in the player dictionary: mount_stamina / mount_exhausted).
+NEXT: someone with a render setup should look at a rider on brown_horse and ember_drake and at a flying cinder_hawk (see VERIFY in BOARD); then a stamina bar in the HUD (Atlas) and a swim/underwater mount (Ember).

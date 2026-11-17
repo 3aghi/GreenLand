@@ -24,6 +24,8 @@ var _prev_pos := Vector3.ZERO
 var _has_prev := false
 var _move_speed := 0.0
 var _locomoting := false
+var mounted := false               # seated on a mount (see MountRider): plays "ride" instead of walk/run
+var seat_height := 0.0
 
 func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id: String = "starter") -> void:
 	player_id = p_id
@@ -80,6 +82,10 @@ func _update_locomotion(delta: float) -> void:
 		animation.set_state("idle", 0.0)
 		return
 	_move_speed = lerpf(_move_speed, mps, 1.0 - exp(-14.0 * delta))
+	if mounted:
+		_locomoting = false
+		animation.set_state("ride", _move_speed)
+		return
 	if _locomoting:
 		if _move_speed < MOVE_STOP_SPEED: _locomoting = false
 	elif _move_speed > MOVE_START_SPEED:
@@ -88,6 +94,17 @@ func _update_locomotion(delta: float) -> void:
 		animation.set_state("run" if _move_speed > RUN_SPEED else "walk", _move_speed)
 		animation.set_travel(dist, _move_speed)
 	else:
+		animation.set_state("idle", 0.0)
+
+## Seat the avatar on a mount (raised by `seat`, "ride" pose) or stand it back on the ground. Called by MountRider.
+func set_mounted(value: bool, seat: float = 0.0) -> void:
+	mounted = value
+	seat_height = seat if value else 0.0
+	if is_instance_valid(avatar): avatar.position.y = seat_height
+	if is_instance_valid(name_tag): name_tag.position.y = 2.25 + seat_height
+	if value:
+		animation.set_state("ride", _move_speed)
+	elif animation.state == "ride":
 		animation.set_state("idle", 0.0)
 
 func set_action(action: String) -> void:
