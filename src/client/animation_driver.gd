@@ -67,14 +67,30 @@ var _style: Dictionary = {}      # per-rig gait style (parts["_gait_style"])
 var _thigh := THIGH_LEN           # per-rig leg segment lengths (parts["_thigh_len"] / parts["_shin_len"] override the defaults)
 var _shin := SHIN_LEN
 var _gait_w := 0.0                # 0 -> 1 while the gait settles in after a state change (root height follows it exactly)
+# Creature rigs (no humanoid skeleton): quadrupeds, birds, dragons, slimes, scorpions, turtles. See "Creature poses" below.
+var flying := false               # airborne winged creature (set by CreatureView): flaps in walk/run, hovers in idle
+var reach := 0.3                  # body length scale in metres for lunges / knock-back / hops (CreatureView sets it from the creature size)
+var wing_hz := 4.0                # wing beats per second while flying (big wings beat slowly)
+var _rest_scale: Dictionary = {}
+var _winged := false              # has wing_l and wing_r
+var _quad := false                # has a hind leg pair (leg_bl)
+var _legless := false             # no legs at all (slime)
+var _armless := false             # no arm_r to swing: attacks, flinches and dies with the whole body
+var _death_side := 1.0            # which side a dying creature topples to
 
 func bind(p_parts: Dictionary) -> void:
 	parts = p_parts
 	_rest.clear()
+	_rest_scale.clear()
 	for k in parts:
 		if parts[k] is Node3D:                    # parts may also carry plain numbers (_thigh_len / _shin_len)
 			_rest[k] = (parts[k] as Node3D).rotation
+			_rest_scale[k] = (parts[k] as Node3D).scale
 	_humanoid = parts.get("shin_l") != null and parts.get("shin_r") != null
+	_winged = parts.get("wing_l") != null and parts.get("wing_r") != null
+	_quad = parts.get("leg_bl") != null
+	_legless = not _humanoid and parts.get("leg_l") == null
+	_armless = not _humanoid and parts.get("arm_r") == null
 	_has_hips = parts.get("hips") != null
 	var hips_n := parts.get("hips") as Node3D
 	var body_n := parts.get("body") as Node3D
@@ -98,6 +114,7 @@ func set_state(p_state: String, p_speed: float) -> void:
 	state = p_state
 	_state_time = 0.0
 	if p_state in ["slash", "punch", "attack"]: combo += 1      # alternates the sword / punch variants
+	if p_state == "death": _death_side = -1.0 if (Time.get_ticks_usec() / 997) % 2 == 0 else 1.0
 
 ## Report real horizontal travel for the coming update() (metres moved this frame, and speed in m/s).
 ## Call every frame while moving; the report is consumed by the next update().
@@ -181,6 +198,7 @@ func update(dt: float) -> void:
 			else: _pose_idle()
 	_apply_blend(dt)
 	_apply_root_motion(dt)
+	_apply_creature_root()
 	_travel_active = false
 
 ## Humanoid root offset (body bob, crouch drop, weight shift), smoothed so state changes never pop.
@@ -212,6 +230,7 @@ func _reset_pose() -> void:
 		var n := parts[k] as Node3D
 		if n != null:
 			n.rotation = _rest[k]
+			n.scale = _rest_scale.get(k, Vector3.ONE)       # creature poses squash/stretch parts (slime hop, bite recoil)
 
 func _add(part: String, euler: Vector3) -> void:
 	var n := parts.get(part) as Node3D
@@ -232,6 +251,11 @@ func _pose_idle() -> void:
 	# subtle idle secondary motion (female pivots; no-op if missing)
 	_add("chest", Vector3(breath * 1.2, 0, 0))
 	_add("hips", Vector3(0, sin(_clock * 1.1) * 0.02, 0))
+	if _winged:
+		if flying: _wings_flap(0.55, 0.55)             # hovering
+		else: _wing_pose(0.03 * sin(_clock * 1.7))     # folded, with a faint shuffle
+	if _legless:
+		_squash(1.0 + 0.04 * sin(_clock * 2.2))        # a slime breathes by squashing
 
 func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 	if _travel_active:
@@ -273,6 +297,7 @@ func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 		s * 0.14 * run_boost,
 		c * 0.05 * run_boost
 	))
+	_pose_creature_extras(amplitude, s)
 
 # ---------------------------------------------------------------------------
 # Humanoid gait and helpers
@@ -480,6 +505,9 @@ func _crouch(amount: float) -> void:
 	_ground_root(r_l, r_r)
 
 func _pose_attack() -> void:
+	if _armless:
+		_pose_creature_attack()
+		return
 	# wind-up → strike → recover
 	var t := clampf(_state_time / float(ONE_SHOT_TIME["attack"]), 0.0, 1.0)
 	var wind := clampf(t / 0.28, 0.0, 1.0)
@@ -582,6 +610,9 @@ func _pose_wave() -> void:
 		_add("fore_l", Vector3(0.2, 0, 0))
 
 func _pose_hurt() -> void:
+	if _armless:
+		_pose_creature_hurt()
+		return
 	var t := clampf(_state_time / float(ONE_SHOT_TIME["hurt"]), 0.0, 1.0)
 	var k := sin(t * PI)
 	_add("body", Vector3(-0.4 * k, 0.15 * k, 0.18 * k))
@@ -598,6 +629,9 @@ func _pose_hurt() -> void:
 		_ground_root(r_a, r_b)
 
 func _pose_death() -> void:
+	if _armless:
+		_pose_creature_death()
+		return
 	var t := clampf(_state_time / DEATH_TIME, 0.0, 1.0)
 	var eased := 1.0 - pow(1.0 - t, 3.0)
 	_add("root", Vector3(-PI * 0.5 * eased, 0.1 * eased, 0))
@@ -614,3 +648,124 @@ func _pose_death() -> void:
 		var r_a := _set_leg(0, 0.7 * buckle, 1.3 * buckle)
 		var r_b := _set_leg(1, 0.5 * buckle, 1.0 * buckle)
 		_ground_root(r_a, r_b)
+
+# ---------------------------------------------------------------------------
+# Creature poses: rigs without arms (quadrupeds, birds, dragons, slimes, scorpions, turtles). They attack, flinch and
+# die with the whole body; winged ones flap. Imported models with their own clips are untouched (clips drive them).
+# Sign conventions (front is -Z): body/head +x = nose UP (-x = nose down); a hanging leg +x = foot swings forward;
+# tail +x = tail DOWN (-x = raised); _wing_pose(angle > 0) lifts both wing tips. Offsets are in the rig's own axes.
+# ---------------------------------------------------------------------------
+
+## Add on top of what the state already posed (unlike _add, which sets rest + euler).
+func _nudge(part: String, euler: Vector3) -> void:
+	var n := parts.get(part) as Node3D
+	if n != null: n.rotation += euler
+
+## Both wing tips up by `angle` radians (mirror-symmetric); `sweep` > 0 sweeps them forward.
+func _wing_pose(angle: float, sweep: float = 0.0) -> void:
+	_add("wing_r", Vector3(0.0, sweep, angle))
+	_add("wing_l", Vector3(0.0, -sweep, -angle))
+
+## Flapping flight: fast upstroke, strong downstroke, the body heaves against the wings.
+func _wings_flap(hz_mul: float, amp_mul: float) -> void:
+	var ph := _clock * TAU * wing_hz * hz_mul
+	var up := sin(ph)
+	_wing_pose(0.12 + 0.85 * amp_mul * up, -0.2 * amp_mul * cos(ph))
+	_nudge("body", Vector3(-0.05 * amp_mul * up, 0.0, 0.0))
+	_root_target.y -= 0.06 * reach * amp_mul * up
+
+func _scale_part(part: String, factor: Vector3) -> void:
+	var n := parts.get(part) as Node3D
+	if n != null: n.scale = (_rest_scale.get(part, Vector3.ONE) as Vector3) * factor
+
+## Volume-preserving squash (y_scale < 1) or stretch of the body.
+func _squash(y_scale: float) -> void:
+	var xz := 1.0 / sqrt(maxf(y_scale, 0.2))
+	_scale_part("body", Vector3(xz, y_scale, xz))
+
+## Extras on top of the generic walk/run cycle: wing flaps and tucked legs in flight, a flutter for running birds,
+## hops for slimes. `amplitude` is the swing of the current gait, `s` its sine phase.
+func _pose_creature_extras(amplitude: float, s: float) -> void:
+	if _winged:
+		if flying:
+			_wings_flap(1.35 if amplitude > 0.85 else 1.0, 1.0)
+			_add("leg_l", Vector3(-0.55, 0.0, 0.05))      # legs trail behind the body while airborne
+			_add("leg_r", Vector3(-0.55, 0.0, -0.05))
+			_add("leg_bl", Vector3(-0.8, 0.0, 0.05))
+			_add("leg_br", Vector3(-0.8, 0.0, -0.05))
+		elif not _quad and amplitude > 0.85:
+			_wing_pose(0.3 + 0.35 * sin(_clock * TAU * wing_hz * 1.6))     # a running bird flutters
+		else:
+			_wing_pose(0.02 * s)                                               # folded while walking
+	if _legless:
+		var hop := absf(sin(_phase * 0.5))              # one hop per half cycle: squashed on landing, stretched in the air
+		_root_target.y += 0.35 * reach * hop
+		_squash(0.82 + 0.32 * hop)
+
+## Bite / pounce / slam: coil back, then lunge forward and down, then recover.
+func _pose_creature_attack() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["attack"]), 0.0, 1.0)
+	var coil := smoothstep(0.0, 0.3, t) * (1.0 - smoothstep(0.3, 0.5, t))   # wind-up: full at t=0.3, released by 0.5
+	var k := 0.0                                                           # strike: peaks at t~0.52, over at 0.75
+	if t > 0.3: k = sin(clampf((t - 0.3) / 0.45, 0.0, 1.0) * PI)
+	_root_target.z = 0.2 * reach * coil - reach * k
+	_root_target.y = 0.15 * reach * k
+	if _legless:
+		_squash(1.0 - 0.3 * coil + 0.35 * k)
+		_root_target.z = 0.2 * reach * coil - 1.4 * reach * k
+		return
+	_add("body", Vector3(0.28 * coil - 0.3 * k, 0.0, 0.0))
+	_add("head", Vector3(0.35 * coil - 0.55 * k, sin(t * 38.0) * 0.15 * k, 0.0))     # nose up, then down with a bite shake
+	if _quad:
+		_add("leg_l", Vector3(0.7 * coil - 0.9 * k, 0.0, 0.0))                          # forepaws rear up, then rake down
+		_add("leg_r", Vector3(0.45 * coil - 0.6 * k, 0.0, 0.0))
+		_add("leg_bl", Vector3(-0.12 * coil + 0.12 * k, 0.0, 0.0))
+		_add("leg_br", Vector3(-0.12 * coil + 0.12 * k, 0.0, 0.0))
+	else:
+		_add("leg_l", Vector3(0.12 * k, 0.0, 0.0))
+		_add("leg_r", Vector3(0.12 * k, 0.0, 0.0))
+	_add("tail", Vector3(-0.3 * coil + 0.15 * k, sin(t * TAU) * 0.5 * k, 0.0))
+	if _winged:
+		_wing_pose(0.8 * coil - 0.35 * k, 0.3 * k)                                      # wings flare, then slam
+
+## Flinch: rear back, snap the head round, clamp the tail, get shoved backwards.
+func _pose_creature_hurt() -> void:
+	var t := clampf(_state_time / float(ONE_SHOT_TIME["hurt"]), 0.0, 1.0)
+	var k := sin(t * PI)
+	_root_target.z = 0.4 * reach * k
+	if _legless:
+		_squash(1.0 - 0.28 * k)
+		return
+	_add("body", Vector3(0.3 * k, 0.0, 0.14 * k))
+	_add("head", Vector3(0.38 * k, 0.2 * k, 0.0))
+	_add("leg_l", Vector3(0.16 * k, 0.0, 0.0))
+	_add("leg_r", Vector3(-0.1 * k, 0.0, 0.0))
+	_add("leg_bl", Vector3(0.1 * k, 0.0, 0.0))
+	_add("leg_br", Vector3(-0.1 * k, 0.0, 0.0))
+	_add("tail", Vector3(0.6 * k, 0.0, 0.0))
+	if _winged: _wing_pose(0.55 * k)
+
+## Topple onto one side with a few last twitches; wings droop; a slime melts. Stays down (the view hides it later).
+func _pose_creature_death() -> void:
+	var t := clampf(_state_time / DEATH_TIME, 0.0, 1.0)
+	var eased := 1.0 - pow(1.0 - t, 3.0)
+	if _legless:
+		_squash(1.0 - 0.75 * eased)
+		_add("head", Vector3(0.3 * eased, 0.0, 0.0))
+		return
+	_add("root", Vector3(0.0, 0.0, _death_side * PI * 0.5 * eased))
+	var twitch := sin(t * 34.0) * 0.14 * (1.0 - t)
+	_add("leg_l", Vector3(0.55 * eased + twitch, 0.0, 0.0))
+	_add("leg_r", Vector3(0.3 * eased - twitch, 0.0, 0.0))
+	_add("leg_bl", Vector3(-0.35 * eased + twitch, 0.0, 0.0))
+	_add("leg_br", Vector3(-0.2 * eased - twitch, 0.0, 0.0))
+	_add("head", Vector3(0.45 * eased, _death_side * 0.3 * eased, 0.0))
+	_add("tail", Vector3(0.5 * eased, 0.0, 0.0))
+	if _winged: _wing_pose(-0.9 * eased, 0.2 * eased)
+
+## Creature poses request body offsets (lunge, knock-back, hop) through _root_target; imported rigs animate themselves.
+func _apply_creature_root() -> void:
+	if _humanoid: return
+	var root_part := parts.get("root") as Node3D
+	if root_part == null or root_part.has_meta("anim_player"): return
+	root_part.position = _rest_root_pos + _root_target

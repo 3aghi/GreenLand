@@ -9,6 +9,8 @@ const SMOOTH := 10.0
 const ARRIVAL_DISTANCE := 0.06
 const RUN_SPEED := 5.6
 const MIN_TRAVEL := 0.00001
+const DEAD_LINGER := 1.6          # seconds a corpse stays visible after the fall animation
+var _dead := false
 var creature_id := ""
 var creature_type := ""
 var avatar: Node3D
@@ -29,6 +31,7 @@ func setup(id: String, type_id: String) -> void:
 	var game_data: Variant = _get_game_data()
 	if game_data != null:
 		def = game_data.get_def("creatures", type_id)
+	configure_animation(def)
 	health_label = Label3D.new()
 	health_label.position = Vector3(0, float(def.get("size", 1.0)) + 0.5, 0)
 	health_label.font_size = 18
@@ -42,6 +45,42 @@ func setup(id: String, type_id: String) -> void:
 	tamed_label.visible = false
 	add_child(tamed_label)
 	set_health(float(def.get("hp", 1)), float(def.get("hp", 1)))
+
+## Species-dependent animation inputs from the creature definition: flight, body scale for lunges and hops, wing beat.
+func configure_animation(def: Dictionary) -> void:
+	var size := float(def.get("size", 1.0))
+	animation.flying = bool(def.get("can_fly", false))
+	animation.reach = clampf(size * 0.35, 0.12, 1.2)
+	animation.wing_hz = clampf(6.5 - size * 2.2, 1.8, 7.0)      # small birds beat fast, dragons slowly
+
+## A creature bites / pounces / slams (WorldView calls this when it hurts a player).
+func play_attack() -> void:
+	if _dead: return
+	animation.set_state("attack", 0.0)
+
+## Plays the death animation, then hides the body a moment later (it stays down until then, not instantly gone).
+func die() -> void:
+	if _dead: return
+	_dead = true
+	_has_target = false
+	if tamed_label != null: tamed_label.visible = false
+	if health_label != null: health_label.visible = false
+	animation.set_state("death", 0.0)
+	var timer := get_tree().create_timer(AnimationDriver.DEATH_TIME + DEAD_LINGER) if is_inside_tree() else null
+	if timer != null: timer.timeout.connect(_hide_if_still_dead)
+
+func _hide_if_still_dead() -> void:
+	if _dead and is_instance_valid(self): visible = false
+
+## Respawned / revived creature: stand up again.
+func revive() -> void:
+	if not _dead: return
+	_dead = false
+	animation.state = "idle"
+	animation.set_state("idle", 0.0)
+
+func is_dead() -> bool:
+	return _dead
 
 func _get_game_data() -> Variant:
 	# Resolve the autoload through the SceneTree instead of a compile-time
@@ -114,12 +153,16 @@ func show_damage(amount: float, crit: bool) -> void:
 	tw.chain().tween_callback(l.queue_free)
 
 func hit() -> void:
-	if avatar == null: return
+	if avatar == null or _dead: return
+	if not animation.is_busy(): animation.set_state("hurt", 0.0)     # flinch; an attack already under way is not cut short
 	var tween := create_tween()
-	avatar.scale = Vector3(1.15, 0.85, 1.15)
+	avatar.scale = Vector3(1.08, 0.92, 1.08)
 	tween.tween_property(avatar, "scale", Vector3.ONE, 0.18)
 
 func _process(delta: float) -> void:
+	if _dead:
+		animation.update(delta)       # keep falling over; never stand up into a walk cycle
+		return
 	var previous_position := position
 	if _has_target:
 		var direction := _target - position

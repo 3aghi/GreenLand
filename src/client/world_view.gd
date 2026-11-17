@@ -115,9 +115,12 @@ func _on_event(ev: Dictionary) -> void:
 				hurt.set_health(float(ev.hp), float(client.mirror.creatures[str(ev.creature)].get("max_hp", 1)))
 				hurt.hit()
 				hurt.show_damage(float(ev.get("damage", 0)), bool(ev.get("crit", false)))
+		Ids.EVT_PLAYER_HURT:
+			var attacker := _creatures.get(str(ev.get("cause", ""))) as CreatureView   # cause = the creature that hit (or a player id: no match)
+			if is_instance_valid(attacker): attacker.play_attack()
 		Ids.EVT_CREATURE_DIED:
 			var defeated := _creatures.get(str(ev.creature)) as CreatureView
-			if is_instance_valid(defeated): defeated.visible = false
+			if is_instance_valid(defeated): defeated.die()
 		Ids.EVT_CREATURE_STATE:
 			var state_view := _creatures.get(str(ev.creature)) as CreatureView
 			if is_instance_valid(state_view): state_view.set_tame_state(bool(ev.stunned), float(ev.tame_progress))
@@ -159,6 +162,7 @@ func _add_creature(cid: String, data: Dictionary) -> void:
 	if _creatures.has(cid):
 		var existing := _creatures[cid] as CreatureView
 		if is_instance_valid(existing):
+			if bool(data.get("alive", true)): existing.revive()
 			existing.visible = bool(data.get("alive", true)) and (data.get("expedition", {}) as Dictionary).is_empty()
 			existing.set_tamed(bool(data.get("tamed", false)))
 		return
