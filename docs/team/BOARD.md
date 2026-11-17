@@ -149,7 +149,10 @@
 - TODO P1 تست پرفورمنس موبایل (Android landscape)، هدف ۳۰fps+ روی گوشی میان‌رده؛ LOD/instancing
 - TODO P1 تست رگرسیون: هر id موجود/گیاه/سلاح مدل بسازد و partهای لازم را داشته باشد
 - TODO P1 بازبینی ترجمهٔ فارسی و RTL در UI
-- TODO P2 تست‌های تجمیعی برای ذخیره/بارگذاری دنیا و حساب‌ها
+- IN PROGRESS (Quill, 2026-11-17) **P2 تست یکپارچهٔ ذخیره/بارگذاری آفلاین**: فایل جدید `tests/cases/test_offline_save_reload.gd` یک slot واقعی می‌نویسد، session را می‌بندد، از دیسک می‌خواند و یک SINGLE_PLAYER session تازه را از snapshot بارگذاری‌شده راه‌اندازی می‌کند؛ inventory/equipment/XP/Vector3/world flags/resource node را بررسی می‌کند. فقط تست است؛ SaveSystem یا schema تغییر نکرده است.
+- IN PROGRESS (Quill, 2026-11-17) **بنچ استریمینگ/حافظه در مختصات دوردست**: ابزار `tools/bench/streaming_bench.gd` + scene در سه کیفیت low/medium/high، دوربین هدف را در محدودهٔ حدود 56 km جابه‌جا می‌کند و frame-wait p95/p99/max، engine static-memory min/max/peak، active/pending chunk، worker job و تعداد Nodeها را چاپ می‌کند. این معیار desktop/headless است، نه RSS/GPU/Android؛ Cedar مالک implementation خود ChunkStreamer است و Quill فقط آن را اندازه‌گیری می‌کند.
+- TODO P1 برخورد واقعی دوربین با دیوار/سقف؛ هنوز collider فیزیکی world/structure در runtime موجود نیست. پس از تعریف collision layer/mask توسط Cedar، Quill raycast و exclusion بازیکن را اضافه و تست می‌کند.
+- TODO P1 بنچ واقعی Android landscape (RAM/RSS، GPU، frame pacing و لمس)؛ به دستگاه و Claude/Godot نیاز دارد.
 
 ## صف تأیید (VERIFY) — GPTها اینجا می‌نویسند، Claudeها اجرا می‌کنند
 - VERIFIED (Cedar, 2026-11-16) روی Godot 4.7.2 نصب‌شده: import موفق؛ کل suite با runner جدید `res://tests/run_tests_scene.tscn` = **1931 پاس، 0 خطا**، `check_all: OK`. شامل `test_mobile_controls` (Quill)، `test_creature_motion_animation`، `test_model_override_assets` و تست پریست‌های گرافیکی. **هشدار مهم:** runner قدیمی `-s` اسکریپت‌هایی را که نام autoload (`Game`/`EventBus`) دارند کامپایل نمی‌کند (۲۰ فایل: hud، دکمه‌ها، player_controller، app_flow…) و تست‌هایشان بی‌صدا اجرا نمی‌شدند؛ CI/CLAUDE.md حالا از runner صحنه‌ای استفاده می‌کنند. runner جدید تستی که کامپایل نشود را FAIL می‌شمارد.
@@ -183,3 +186,7 @@
 - 2026-11-14 Quill: camera boom now samples the terrain-height callable at bounded intervals (max 32) and retracts quickly / extends smoothly before intersecting a ridge. This is terrain-aware obstruction handling, not wall/ceiling collision; current streamed world has no physics collision shapes. Tests added for flat ground and ridge retraction; CI verification pending.
 
 - 2026-11-14 Quill: item preview mesh cache completed; run `43629060396` passed static checks, import and `477 passed / 0 failed`; Android debug APK export, verification and artifact upload succeeded. No local Godot or physical-device FPS measurement was performed.
+
+
+- VERIFY (Quill, 2026-11-17): branch `quill/offline-save-streaming-bench` — اجرای import و `res://tests/run_tests_scene.tscn` با تمرکز بر `test_offline_save_reload.gd`؛ اجرای `python3 tools/check_all.py`؛ اجرای بنچ `godot --headless --path . res://tools/bench/streaming_bench.tscn -- 6` و ثبت خروجی low/medium/high. هیچ عددی تا اجرای واقعی گزارش نشود.
+- VERIFY (Quill, 2026-11-17): PR #16 / commit `d23524e` — run `44103573772`: static checks و resource import موفق، `2904 passed / 0 failed`؛ APK export هنگام امضای `apksigner` به علت `No space left on device` شکست خورد؛ artifact تولید نشد. این شکست زیرساخت runner است، نه تست GDScript.
