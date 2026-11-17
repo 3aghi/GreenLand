@@ -15,6 +15,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Free disk space (runner was running out of space)
+        run: |
+          rm -rf source_assets
+          df -h / | tail -1
       - name: Install Python for static checks
         run: timeout 300 sh -c 'command -v python3 >/dev/null 2>&1 || (apt-get update && apt-get install -y python3)'
       - name: Run static data and GDScript checks
@@ -36,7 +40,7 @@ jobs:
           unzip -q /tmp/android-command-line-tools.zip -d /tmp/android-cli
           mv /tmp/android-cli/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-33" "build-tools;33.0.2" "platforms;android-34" "build-tools;34.0.0" "platforms;android-35" "build-tools;35.0.1"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" "platforms;android-35" "build-tools;35.0.1"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> "$GITHUB_ENV"
@@ -70,6 +74,9 @@ jobs:
           if [ ! -f "$TEMPLATE_DIR/version.txt" ]; then
             printf "4.7.2.stable\n" > "$TEMPLATE_DIR/version.txt"
           fi
+          rm -rf /tmp/godot-templates /tmp/godot-export-templates.tpz /tmp/android-command-line-tools.zip
+          find "$TEMPLATE_DIR" -type f ! -name 'android_*' ! -name version.txt -delete
+          df -h / | tail -1
           test -s "$TEMPLATE_DIR/android_debug.apk"
           test -s "$TEMPLATE_DIR/android_release.apk"
       - name: Export Android debug APK
