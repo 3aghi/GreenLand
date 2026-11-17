@@ -45,3 +45,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Docks/boats/island beacons (SeaTravelSystem), habitats (HabitatSystem + leash + refill, chain items removed from biome tables), node/chunk unloading with EVT_NODE_REMOVED, seed-independent geography (CANON_SEED).
 - AUTOMATED TEST VERIFIED: scene runner 2389 passed, 0 failed (headless). VISUAL (xvfb): terrain renders at 56 km / 39 km from origin, no static artefacts. NOT verified: phone performance, boat feel, motion jitter far from origin.
 - Handoffs on BOARD: Ember (dead wild creatures never removed; creature wander), Lyra (boat/dock/beacon models, island themes), Quill (phone check of far-from-origin motion).
+
+## 2026-11-18 — boss kits + dungeon HUD banner
+- Ember had already shipped boss phases/slam telegraph (boss_phases_system.gd); I did NOT duplicate it. Added src/sim/modules/boss_kits_system.gd (per-boss summons + enrage speed), speed_mult in creature AI.
+- DungeonSystem.tick announces dungeon/room/total/cleared via EVT_PLAYER_STATE; src/ui/dungeon_banner_ui.gd shows "Room 2 / 3 · door open/locked" (one add_child in hud_ui.gd).
+- AUTOMATED TEST VERIFIED: 3553 passed, 0 failed. Banner layout not yet viewed on a phone.

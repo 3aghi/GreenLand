@@ -39,6 +39,23 @@ static func room_center(did: String, index: int) -> Vector2:
 static func creature_id(did: String, room: int, n: int) -> String:
 	return "dg_%s_%d_%d" % [did, room, n]
 
+## Keeps the client informed (HUD "room 2 / 4" banner): emits player state whenever dungeon/room/cleared changes.
+func tick(sim: Simulation, _dt: float) -> void:
+	if sim.world.tick % 10 != 3: return
+	for pid in sim.world.players:
+		var player: Dictionary = sim.world.players[pid]
+		var did := str(player.get("dungeon", ""))
+		var room := int(player.get("dungeon_room", 0))
+		var total := rooms_of(did).size() + 1 if not did.is_empty() else 0
+		var cleared := false
+		if not did.is_empty():
+			cleared = room_cleared(sim, did, room) if room < rooms_of(did).size() else bool((sim.world.flags.get("dungeons", {}).get(did, {}) as Dictionary).get("cleared", false))
+		var sig := "%s|%d|%d|%s" % [did, room, total, str(cleared)]
+		if str(player.get("_dungeon_sig", "")) == sig: continue
+		player["_dungeon_sig"] = sig
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": str(pid), "to": str(pid),
+			"fields": {"dungeon": did, "dungeon_room": room, "dungeon_room_total": total, "dungeon_room_cleared": cleared}})
+
 func setup(sim: Simulation) -> void:
 	sim.register_command(Ids.CMD_DUNGEON_ENTER, _cmd_enter)
 	sim.register_command(Ids.CMD_DUNGEON_EXIT, _cmd_exit)

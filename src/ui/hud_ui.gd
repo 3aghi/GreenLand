@@ -22,6 +22,7 @@ var dive_controls: DiveControlsUI
 var hotbar: HotbarUI
 var action_buttons: ActionButtonsUI
 var toast: ToastUI
+var dungeon_banner: DungeonBannerUI
 var emote_wheel: EmoteWheelUI
 var photo_mode: PhotoModeUI
 
@@ -82,6 +83,8 @@ func _ready() -> void:
 	toast = ToastUI.new()
 	toast.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(toast)
+	dungeon_banner = DungeonBannerUI.new()
+	add_child(dungeon_banner)
 	emote_wheel = EmoteWheelUI.new()
 	add_child(emote_wheel)
 	emote_wheel.chosen.connect(_on_emote_chosen)
@@ -198,6 +201,7 @@ func _request(panel_id: String) -> void:
 
 func bind(p_client: GameClient) -> void:
 	client = p_client
+	dungeon_banner.bind(client)
 	minimap.bind(client)
 	vitals.bind(client)
 	mount_stamina_bar.bind(client)
