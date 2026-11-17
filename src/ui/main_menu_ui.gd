@@ -186,11 +186,32 @@ func _step_hero(direction: int) -> void:
 	SettingsStore.set_value("character", "hero", str(LobbyHeroes.entry(hero_index)["id"]))
 	_refresh_preview()
 
+var _drag_dist := 0.0
+
 func _on_stage_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-		_dragging = (event as InputEventMouseButton).pressed
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed:
+				_drag_dist = 0.0
+			elif _dragging and _drag_dist < 10.0 and preview_character != null:
+				_tap_preview()           # a tap (not a swipe) plays the next showcase animation
+			_dragging = mb.pressed
+		elif mb.pressed and lobby_ambience != null and mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+			lobby_ambience.zoom(-0.06)
+		elif mb.pressed and lobby_ambience != null and mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			lobby_ambience.zoom(0.06)
 	elif event is InputEventMouseMotion and _dragging and lobby_ambience != null:
+		_drag_dist += absf((event as InputEventMouseMotion).relative.x) + absf((event as InputEventMouseMotion).relative.y)
 		lobby_ambience.turn((event as InputEventMouseMotion).relative.x * 0.012)
+	elif event is InputEventMagnifyGesture and lobby_ambience != null:
+		lobby_ambience.zoom(-((event as InputEventMagnifyGesture).factor - 1.0) * 0.8)
+
+func _tap_preview() -> void:
+	var holder := preview_character
+	for c in holder.get_children():
+		if c is Node3D and (c as Node3D).has_meta("hero"):
+			OwnerHeroes.preview_next(c as Node3D)
 
 func _build_side_actions() -> void:
 	var panel := _panel(Vector2(22, 244), Vector2(280, 0), Vector2(0, 0))

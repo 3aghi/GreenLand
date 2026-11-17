@@ -48,6 +48,11 @@ func show_hero(node: Node3D) -> void:
 	if node != null:
 		_slot.add_child(node)
 
+var zoom_factor := 1.0     # 0.55 (close up) .. 1.35 (far), pinch / mouse wheel in the lobby
+
+func zoom(delta: float) -> void:
+	zoom_factor = clampf(zoom_factor + delta, 0.55, 1.35)
+
 func turn(radians: float) -> void:
 	_yaw_target += radians
 	_idle_turn = 0.0
@@ -61,7 +66,7 @@ func _process(delta: float) -> void:
 	if _slot != null:
 		_slot.rotation.y = _yaw + sin(_time * 0.5) * 0.2 * _idle_turn
 	if camera != null:
-		camera.position = _cam_base + Vector3(sin(_time * 0.23) * 0.14, sin(_time * 0.31) * 0.05, sin(_time * 0.17) * 0.1)
+		camera.position = _cam_look + (_cam_base - _cam_look) * zoom_factor + Vector3(sin(_time * 0.23) * 0.14, sin(_time * 0.31) * 0.05, sin(_time * 0.17) * 0.1)
 		camera.look_at(_cam_look, Vector3.UP)
 	if _ring_mat != null:
 		_ring_mat.emission_energy_multiplier = 1.0 + 0.4 * sin(_time * 1.8)

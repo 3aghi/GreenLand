@@ -12,6 +12,7 @@ var proxies: Dictionary = {}     # part name -> Node3D pivot driven by Animation
 var leg_scale := 0.7             # skirted imported female damps the leg swing; skinned owner heroes use 1.0
 var secondary := false           # also drive foot / hand / hair / skirt bones (owner heroes)
 var retarget: Dictionary = {}    # VRM rigs: contract bone -> {i, rest, a, h} (see OwnerHeroes._vrm_retarget); empty = contract skeleton
+var sway_bones: Array = []       # VRM hair strands: {i, rest, ph}; swung gently + with the walking speed
 var _t := 0.0
 var _bone := {}                  # bone name -> index
 
@@ -63,6 +64,12 @@ func _process(_dt: float) -> void:
 
 func _process_secondary(dt: float) -> void:
 	_t += dt
+	if not sway_bones.is_empty():
+		var sp := (absf(_rot("leg_l").x) + absf(_rot("leg_r").x)) * 0.5
+		for sb in sway_bones:
+			var a := 0.05 * sin(_t * 1.7 + float(sb["ph"])) + sp * 0.07
+			var b := 0.035 * sin(_t * 1.1 + float(sb["ph"]) * 1.3)
+			skeleton.set_bone_pose_rotation(int(sb["i"]), (sb["rest"] as Quaternion) * Quaternion.from_euler(Vector3(a, 0.0, b)))
 	for side in ["l", "r"]:
 		_pose("foot_" + side, _rot("foot_" + side))
 		_pose("hand_" + side, _rot("hand_" + side))
