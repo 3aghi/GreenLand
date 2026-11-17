@@ -34,12 +34,12 @@ func _run() -> void:
 		else:
 			streamer.set_quality(quality)
 		await get_tree().process_frame
-		await process_frame
+		await get_tree().process_frame
 		await _measure_profile(streamer, target, quality, seconds)
 
 	streamer.queue_free()
 	target.queue_free()
-	await process_frame
+	await get_tree().process_frame
 	print("STREAMBENCH done")
 	get_tree().quit()
 
@@ -62,7 +62,7 @@ func _measure_profile(streamer: ChunkStreamer, target: Node3D, quality: String, 
 		var offset: Vector2i = offsets[int(frame / 90) % offsets.size()]
 		target.global_position = FAR_ORIGIN + Vector3(float(offset.x * chunk_size), 0.0, float(offset.y * chunk_size))
 		var before := Time.get_ticks_usec()
-		await process_frame
+		await get_tree().process_frame
 		var after := Time.get_ticks_usec()
 		var frame_ms := float(after - before) / 1000.0
 		samples.append(frame_ms)
