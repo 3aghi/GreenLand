@@ -5,16 +5,16 @@
 | 0 | Foundation (done) | 21 | 0 | 0 | 21 |
 | 1 | Playable offline vertical slice (placeholder art) | 37 | 0 | 0 | 37 |
 | 2 | Survival depth and content | 17 | 0 | 0 | 17 |
-| 3 | World, exploration and vehicles | 8 | 0 | 0 | 8 |
+| 3 | World, exploration and vehicles | 11 | 0 | 0 | 11 |
 | 4 | Local Wi-Fi / hotspot multiplayer | 10 | 0 | 0 | 10 |
 | 5 | Online dedicated server | 8 | 0 | 0 | 8 |
-| 6 | Art, audio and polish | 25 | 1 | 0 | 26 |
+| 6 | Art, audio and polish | 27 | 1 | 0 | 28 |
 | 7 | ? | 17 | 2 | 0 | 19 |
 | 8 | ? | 7 | 0 | 0 | 7 |
 | 9 | ? | 19 | 0 | 0 | 19 |
-| all | | 169 | 3 | 0 | 172 |
+| all | | 174 | 3 | 0 | 177 |
 
-Weighted completion: 99.1%  (DONE=1, PARTIAL=0.5, EMPTY=0)
+Weighted completion: 99.2%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 
 ## Files not DONE
 ### Phase 6

@@ -25,6 +25,7 @@ var _last_sent_position := Vector3.ZERO
 var facing_yaw := 0.0
 var _send_timer := 0.0
 var _moving := false
+var dive_target_y := DiveSystem.SURFACE_Y   # where a diver is heading vertically (set by the dive_up / dive_down buttons)
 
 func bind(p_client: GameClient, p_camera: CameraRig, p_joystick: TouchJoystick, p_view: PlayerView) -> void:
 	client = p_client
@@ -67,12 +68,13 @@ func _process(delta: float) -> void:
 		var basis := camera_rig.move_basis() if camera_rig != null else Basis.IDENTITY
 		var direction3 := basis * Vector3(input_dir.x, 0.0, input_dir.y)
 		var direction := Vector3(direction3.x, 0.0, direction3.z).normalized()
-		var top_speed := Rules.BOAT_SPEED * 0.97 if _is_sailing() else mount_speed if mount_speed > 0.0 else (SPRINT_SPEED if (sprint_on or (joystick != null and joystick.sprint_latched)) else WALK_SPEED)
+		var top_speed := Rules.BOAT_SPEED * 0.97 if _is_sailing() else DiveSystem.CLIENT_SPEED if _is_diving() else mount_speed if mount_speed > 0.0 else (SPRINT_SPEED if (sprint_on or (joystick != null and joystick.sprint_latched)) else WALK_SPEED)
 		if client.mirror.players.get(client.player_id, {}).get("effects", {}).has("swift"): top_speed *= Rules.SWIFT_MULT
 		if not _is_sailing(): top_speed *= Encumbrance.speed_mult(Game.data, client.mirror.players.get(client.player_id, {}))
 		speed = top_speed * clampf(input_dir.length(), 0.45, 1.0)
 		_step(direction * speed * delta)
 		facing_yaw = atan2(-direction.x, -direction.z)
+	_update_dive_vertical(delta)
 	# Walk/run animation follows the avatar's real displacement (PlayerView._update_locomotion).
 	var jump_offset := 0.0
 	if jump_clock >= 0.0: jump_offset = sin(PI * jump_clock / JUMP_TIME) * JUMP_HEIGHT
@@ -102,8 +104,29 @@ func _update_boat_hull() -> void:
 		local_view.add_child(_boat_hull)
 	if _boat_hull != null and is_instance_valid(_boat_hull): _boat_hull.visible = sailing
 
+func _is_diving() -> bool:
+	return bool(client.mirror.players.get(client.player_id, {}).get("diving", false))
+
+## While diving the height follows dive_target_y at VERTICAL_SPEED, held between the seabed and the surface (same clamp as the host).
+func _update_dive_vertical(delta: float) -> void:
+	if not _is_diving():
+		dive_target_y = DiveSystem.SURFACE_Y
+		return
+	var seed := client.mirror.world_seed
+	var p := predicted_position
+	if not TerrainSampler.is_water(seed, p.x, p.z): return
+	var y := move_toward(p.y, dive_target_y, DiveSystem.VERTICAL_SPEED * delta)
+	predicted_position = DiveSystem.clamp_target(seed, Vector3(p.x, y, p.z))
+
 func _step(move: Vector3) -> void:
 	var world_seed := client.mirror.world_seed
+	if _is_diving():
+		# Swimming: water is passable in 3D (DiveSystem); land is entered at its own height, which ends the dive on the host.
+		for c in [move, Vector3(move.x, 0.0, 0.0), Vector3(0.0, 0.0, move.z)]:
+			if (c as Vector3).length_squared() < 0.000001: continue
+			var nxt: Vector3 = predicted_position + (c as Vector3)
+			predicted_position = DiveSystem.clamp_target(world_seed, Vector3(nxt.x, predicted_position.y, nxt.z))
+			return
 	if _is_sailing():
 		# Boats ride the water surface; steering into the shore steps out (the server confirms).
 		var nxt := predicted_position + move
@@ -134,6 +157,10 @@ func _mount_speed() -> float:
 
 func _on_hud_action(action_id: String) -> void:
 	match action_id:
+		"dive_up":
+			dive_target_y = DiveSystem.SURFACE_Y
+		"dive_down":
+			dive_target_y = Seabed.height_at(client.mirror.world_seed, predicted_position.x, predicted_position.z) + DiveSystem.FLOOR_CLEARANCE
 		"jump":
 			if jump_clock < 0.0:
 				jump_clock = 0.0

@@ -27,6 +27,7 @@ const SWIM_DEPTH := 0.9               # water deeper than this (m) at the feet =
 const SWIM_FLOAT := 0.55
 var _locomoting := false
 var sitting := false              # emote "sit": stays seated until the player moves
+var diving := false               # DiveSystem: swimming / diving (host-authoritative): below the surface the avatar stays at its real depth
 var swimming := false             # standing in deep water: front crawl, body floats at the surface
 var mounted := false               # seated on a mount (see MountRider): plays "ride" instead of walk/run
 var seat_height := 0.0
@@ -103,7 +104,7 @@ func _update_locomotion(delta: float) -> void:
 	var depth := Rules.WATER_LEVEL - position.y
 	swimming = depth > SWIM_DEPTH
 	if is_instance_valid(avatar) and _fall_h <= 0.0:
-		avatar.position.y = clampf(depth - SWIM_FLOAT, 0.0, 6.0) if swimming else seat_height
+		avatar.position.y = _swim_offset(depth) if swimming else seat_height
 	if _locomoting:
 		sitting = false
 		if swimming:
@@ -119,6 +120,17 @@ func _update_locomotion(delta: float) -> void:
 		pass                                                       # an emote / action is still playing
 	else:
 		animation.set_state("idle", 0.0)
+
+## Local height of the avatar inside the swimming view. Plain swimmers float at the surface; a diver floats there only
+## while within ~1 m of it and sinks to his real depth below that.
+func _swim_offset(depth: float) -> float:
+	var surface := clampf(depth - SWIM_FLOAT, 0.0, 6.0)
+	if not diving: return surface
+	var top := 1.0 - SWIM_FLOAT                                   # DiveSystem.SURFACE_Y is 1 m under the water line
+	return top * (1.0 - clampf((depth - 1.0) / 0.6, 0.0, 1.0))
+
+func set_diving(value: bool) -> void:
+	diving = value
 
 ## Seat the avatar on a mount (raised by `seat`, "ride" pose) or stand it back on the ground. Called by MountRider.
 func set_mounted(value: bool, seat: float = 0.0) -> void:

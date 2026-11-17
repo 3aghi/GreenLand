@@ -102,6 +102,7 @@ func _on_event(ev: Dictionary) -> void:
 				var safe := bool(fields.get("in_safe_zone", pdata.get("in_safe_zone", false)))
 				var pvp_on := bool(fields.get("pvp", pdata.get("pvp", false)))
 				st_view.set_name_style(safe, pvp_on)
+				if fields.has("diving"): st_view.set_diving(bool(fields["diving"]))
 			if str(ev.player) == client.player_id and (ev.get("fields", {}) as Dictionary).has("map_id"):
 				_sync_snapshot()
 		Ids.EVT_STRUCTURE_UPDATED:
@@ -156,6 +157,7 @@ func _add_player(pid: String, data: Dictionary) -> void:
 	_players[pid] = view
 	view.set_equipment(data.get("equip", {}), Game.data)
 	view.set_name_style(bool(data.get("in_safe_zone", false)), bool(data.get("pvp", false)))
+	view.set_diving(bool(data.get("diving", false)))
 	MountRider.sync_from_mirror(view, data, client.mirror.creatures, Game.data)    # joined / snapshot while already riding
 
 func _local_map_id() -> int:

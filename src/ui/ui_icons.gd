@@ -50,6 +50,8 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color)
 		"arrow": _arrow(ci, c, r, col)
 		"hand": _hand(ci, c, r, col)
 		"chevrons": _chevrons(ci, c, r, col)
+		"swim_up": _vee(ci, c, r, col, -1.0)
+		"swim_down": _vee(ci, c, r, col, 1.0)
 		"crosshair": _crosshair(ci, c, r, col)
 		"map": _map(ci, c, r, col)
 		"scroll": _scroll(ci, c, r, col)
@@ -422,3 +424,10 @@ static func _dragon(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
 	_poly(ci, [c + Vector2(-r * 0.78, r * 0.3), c + Vector2(-r * 0.4, -r * 0.42), c + Vector2(0, -r * 0.65), c + Vector2(r * 0.6, -r * 0.28), c + Vector2(r * 0.9, r * 0.18), c + Vector2(r * 0.35, r * 0.62), c + Vector2(-r * 0.25, r * 0.72)], col)
 	_poly(ci, [c + Vector2(-r * 0.3, -r * 0.32), c + Vector2(-r * 0.9, -r * 0.9), c + Vector2(-r * 0.55, -r * 0.1)], col.lightened(0.2))
 	ci.draw_circle(c + Vector2(r * 0.5, -r * 0.08), r * 0.07, Color(1.0, 0.8, 0.2))
+
+## Double chevron pointing up (dir -1) or down (dir 1): swim up / dive down.
+static func _vee(ci: CanvasItem, c: Vector2, r: float, col: Color, dir: float) -> void:
+	for k in 2:
+		var y := c.y + dir * (float(k) * 0.55 - 0.35) * r
+		var pts := PackedVector2Array([Vector2(c.x - r * 0.7, y - dir * r * 0.35), Vector2(c.x, y + dir * r * 0.35), Vector2(c.x + r * 0.7, y - dir * r * 0.35)])
+		ci.draw_polyline(pts, col, maxf(2.0, r * 0.22), true)

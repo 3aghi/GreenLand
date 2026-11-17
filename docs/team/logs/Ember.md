@@ -26,3 +26,9 @@ PROBLEMS: ring look and the boss rear-up animation are not eyeballed. Boss melee
 ## 2026-11-18 — Ember — mount stamina HUD bar
 DONE: MountStaminaUI (top-right under the vitals, only while riding; green/orange/red + pulsing "tired" label, en/fa key ui.mount_tired), wired in HudUI (3 lines). Test test_mount_stamina_ui.gd. Tests 2926 pass, check_all OK.
 PROBLEMS: not eyeballed; y=84 under the gauges is a guess for the 720 px layout. Underwater (oxygen / dive) NOT started: it needs a rule change (the host currently refuses moves into water) that touches Cedar's new-lands work, so coordinate first.
+
+## 2026-11-18 (late) — Ember — underwater: dive, oxygen, seabed
+DONE: host DiveSystem (module) + Seabed + movement/vehicle hooks + air_bubble_potion data (data/modules/underwater.json + loc en/fa); client UnderwaterView, OxygenBarUI, DiveControlsUI, PlayerView depth, controller dive input (buttons dive_up / dive_down), camera collides with the seabed while diving. Rendered tools/shot/underwater_shot.tscn: diver swims over a seabed in blue fog.
+RULES: walking into water is still refused; only a player with p.diving moves through water (3D, swim speed 2.6 host / 2.0 client). Entering needs water within 3.5 m; leaving needs dry land (stepping on land ends the dive). Oxygen drains only when feet < -1.6 (head under).
+PROBLEMS: terrain sheet is hidden while submerged (replaced by the 220 m seabed mesh) so objects/trees underwater are not drawn; HUD buttons (right edge, y 196..316) not tested on a phone; no underwater creatures/resources yet.
+NEXT (for Cedar/Lyra): map 13 Colora can reuse `dive`; coral/jellyfish models; underwater resource nodes (kelp, pearls).

@@ -11,6 +11,7 @@ var world_view: WorldView
 var camera_rig: CameraRig
 var sky_view: SkyView
 var water_view: WaterView
+var underwater_view: UnderwaterView
 var vfx_manager: VfxManager
 var controller: PlayerController
 var joystick: TouchJoystick
@@ -102,7 +103,10 @@ func _setup_game_scene(world_seed: int) -> void:
 	camera_rig = CameraRig.new()
 	game_root.add_child(camera_rig)
 	camera_rig.sensitivity_multiplier = float(SettingsStore.get_value("controls", "camera_sensitivity", 1.0))
-	camera_rig.terrain_height = func(x: float, z: float) -> float: return TerrainSampler.height_at(world_seed, x, z)
+	# A diver's camera collides with the seabed instead of the (flat, higher) terrain sheet.
+	camera_rig.terrain_height = func(x: float, z: float) -> float:
+		var me: Dictionary = Game.client.mirror.players.get(Game.client.player_id, {}) if Game.client != null else {}
+		return Seabed.height_at(world_seed, x, z) if bool(me.get("diving", false)) else TerrainSampler.height_at(world_seed, x, z)
 	sky_view = SkyView.new()
 	game_root.add_child(sky_view)
 	sky_view.bind(Game.client, camera_rig.camera)
@@ -117,6 +121,9 @@ func _setup_game_scene(world_seed: int) -> void:
 	var quality := _selected_graphics_quality()
 	var profile := GraphicsQuality.profile_for(quality)
 	streamer.configure(world_seed, camera_rig.camera, int(profile["view_radius"]), quality)
+	underwater_view = UnderwaterView.new()
+	game_root.add_child(underwater_view)
+	underwater_view.bind(Game.client, camera_rig, sky_view, streamer, world_view)
 	weather_view = WeatherView.new()
 	game_root.add_child(weather_view)
 	weather_view.bind(Game.client)
