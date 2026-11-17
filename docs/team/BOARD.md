@@ -150,7 +150,7 @@
 - TODO P1 تست رگرسیون: هر id موجود/گیاه/سلاح مدل بسازد و partهای لازم را داشته باشد
 - TODO P1 بازبینی ترجمهٔ فارسی و RTL در UI
 - IN PROGRESS (Quill, 2026-11-17) **P2 تست یکپارچهٔ ذخیره/بارگذاری آفلاین**: فایل جدید `tests/cases/test_offline_save_reload.gd` یک slot واقعی می‌نویسد، session را می‌بندد، از دیسک می‌خواند و یک SINGLE_PLAYER session تازه را از snapshot بارگذاری‌شده راه‌اندازی می‌کند؛ inventory/equipment/XP/Vector3/world flags/resource node را بررسی می‌کند. فقط تست است؛ SaveSystem یا schema تغییر نکرده است.
-- IN PROGRESS (Quill, 2026-11-17) **بنچ استریمینگ/حافظه در مختصات دوردست**: ابزار `tools/bench/streaming_bench.gd` + scene در سه کیفیت low/medium/high، دوربین هدف را در محدودهٔ حدود 56 km جابه‌جا می‌کند و frame-wait p95/p99/max، engine static-memory min/max/peak، active/pending chunk، worker job و تعداد Nodeها را چاپ می‌کند. این معیار desktop/headless است، نه RSS/GPU/Android؛ Cedar مالک implementation خود ChunkStreamer است و Quill فقط آن را اندازه‌گیری می‌کند.
+- IN PROGRESS (Quill, 2026-11-17) **بنچ استریمینگ/حافظه در مختصات دوردست**: ابزار `tools/bench/streaming_bench.gd` + scene در سه کیفیت low/medium/high، target آزمایشی را در محدودهٔ حدود 56 km جابه‌جا می‌کند و frame-wait p95/p99/max، engine static-memory min/max/peak، active/pending chunk، worker job و تعداد Nodeها را چاپ می‌کند. این معیار desktop/headless است، نه RSS/GPU/Android؛ Cedar مالک implementation خود ChunkStreamer است و Quill فقط آن را اندازه‌گیری می‌کند.
 - TODO P1 برخورد واقعی دوربین با دیوار/سقف؛ هنوز collider فیزیکی world/structure در runtime موجود نیست. پس از تعریف collision layer/mask توسط Cedar، Quill raycast و exclusion بازیکن را اضافه و تست می‌کند.
 - TODO P1 بنچ واقعی Android landscape (RAM/RSS، GPU، frame pacing و لمس)؛ به دستگاه و Claude/Godot نیاز دارد.
 
