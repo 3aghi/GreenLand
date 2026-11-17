@@ -20,3 +20,5 @@ Supplied by the project owner (downloaded from Sketchfab). Licence: Creative Com
 ## Music (assets/audio/music)
 All 11 tracks are original compositions by Atlas (Claude) for this project, synthesized by `tools/music` (no samples,
 no third-party material). Style inspired by 16-bit console FM/PSG sound; no melodies copied from any game.
+
+- `characters/vrm/*.glb` (2026-11-18) — VRoid Project sample avatars (AvatarSample_A/B/C, VRoid Hub licence: free use incl. commercial, modification and redistribution allowed, credit not required) and pixiv's `VRM1_Constraint_Twist_Sample` (VRM 1.0 licence https://vrm.dev/licenses/1.0/); see `source_assets/model_library/vroid_samples/README.md`. `models/landmarks/*.glb` come from the owner-supplied "Ultimate Fantasy RTS" library (licence unverified, see above).

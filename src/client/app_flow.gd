@@ -100,6 +100,10 @@ func _setup_game_scene(world_seed: int) -> void:
 	world_view = WorldView.new()
 	game_root.add_child(world_view)
 	world_view.bind(Game.client)
+	var landmark_view := LandmarkView.new()       # settlements / ruins / mines / arenas of the canonical world
+	landmark_view.name = "Landmarks"
+	game_root.add_child(landmark_view)
+	landmark_view.setup(world_seed)
 	camera_rig = CameraRig.new()
 	game_root.add_child(camera_rig)
 	camera_rig.sensitivity_multiplier = float(SettingsStore.get_value("controls", "camera_sensitivity", 1.0))
