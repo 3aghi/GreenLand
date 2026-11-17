@@ -1,6 +1,6 @@
-extends SceneTree
+extends Node
 ## Streaming + memory probe on a far-world route.
-## Run: godot --headless --path . -s res://tools/bench/streaming_bench.gd -- 6
+## Run: godot --headless --path . res://tools/bench/streaming_bench.tscn -- 6
 ## Measures engine static memory, chunk queue/worker/active counts and frame wait time.
 ## This is a repeatable desktop/headless workload probe, NOT Android RSS or GPU profiling.
 
@@ -18,12 +18,12 @@ func _run() -> void:
 
 	var target := Node3D.new()
 	target.name = "StreamingBenchTarget"
-	root.add_child(target)
+	add_child(target)
 	target.global_position = FAR_ORIGIN
 
 	var streamer := ChunkStreamer.new()
 	streamer.name = "StreamingBench"
-	root.add_child(streamer)
+	add_child(streamer)
 
 	print("STREAMBENCH start origin=%s seconds_per_profile=%.1f chunk_size=%.1f" % [
 		str(FAR_ORIGIN), seconds, TerrainMeshBuilder.CHUNK_SIZE])
@@ -33,7 +33,7 @@ func _run() -> void:
 			streamer.configure(424242, target, 2, quality)
 		else:
 			streamer.set_quality(quality)
-		await process_frame
+		await get_tree().process_frame
 		await process_frame
 		await _measure_profile(streamer, target, quality, seconds)
 
@@ -41,7 +41,7 @@ func _run() -> void:
 	target.queue_free()
 	await process_frame
 	print("STREAMBENCH done")
-	quit()
+	get_tree().quit()
 
 func _measure_profile(streamer: ChunkStreamer, target: Node3D, quality: String, seconds: float) -> void:
 	var samples: Array[float] = []
