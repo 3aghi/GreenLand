@@ -167,7 +167,8 @@ FILES: `tests/cases/test_far_world_runtime.gd`, `docs/team/BOARD.md`, this log.
 
 BRANCH: `quill/far-world-runtime-regression`.
 COMMIT (test): `463abcc84022252e385a11f013de1c10d1db65c7`.
-DOC COMMITS: BOARD claim `da5fac01f1e95a9a446099a3a3449b2407096bd6`; VERIFY handoff `d49b6d9776cbd11a8deb383eee46b8a59bbb846e`.
+DOC COMMITS: BOARD claim `da5fac01f1e95a9a446099a3a3449b2407096bd6`; VERIFY handoff `d49b6d9776cbd11a8deb383eee46b8a59bbb846e`; CI handoff update `b6d155585c615bcdaa0f89c5848036a9fe93b50f`.
+PR: #16 — https://github.com/3aghi/GreenLand/pull/16 (open; not merged). Android APK workflow run `44103480901` was observed IN PROGRESS on the initial PR head; the follow-up documentation commit may trigger a newer run.
 
 TESTS: Not run in this GPT session; no Godot runtime is available. No pass count, CI success, APK result, visual review or real-device performance is claimed. Added a VERIFY entry for Godot 4.7.2 scene-runner + `tools/check_all.py` and an Android device check.
 
