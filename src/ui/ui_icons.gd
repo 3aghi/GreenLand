@@ -11,6 +11,10 @@ class_name UiIcons
 extends RefCounted
 
 static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color) -> void:
+	if kind.begins_with("item:"):                       # "item:<category>:<id>" -> multi-colour per-item icon (ItemIcons)
+		var parts := kind.split(":", true, 2)
+		ItemIcons.draw(ci, parts[2], parts[1], c, r * 1.15, col.a)
+		return
 	match kind:
 		"sword": _sword(ci, c, r, col)
 		"wing": _wing(ci, c, r, col)

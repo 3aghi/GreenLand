@@ -201,7 +201,7 @@ func _on_event(ev: Dictionary) -> void:
 		for item_id in gained:
 			var def := Game.data.get_def("items", str(item_id))
 			var item_name := Localization.tr_key(str(def.get("name_key", item_id)))
-			EventBus.toast_requested.emit("ui.gathered_item", [item_name, int(gained[item_id]), UiIcons.item_icon(str(item_id), str(def.get("category", "material")))])
+			EventBus.toast_requested.emit("ui.gathered_item", [item_name, int(gained[item_id]), ItemIcons.kind_for(str(item_id), str(def.get("category", "material")))])
 	elif t == "treasure_found" and str(ev.get("player", "")) == client.player_id:
 		EventBus.toast_requested.emit("ui.treasure_found", [])
 	elif t == "pet_expedition_started" and str(ev.get("player", "")) == client.player_id:

@@ -10,3 +10,11 @@ FILES: src/sim/mount_stamina.gd, src/sim/systems/{movement,vehicle}_system.gd, s
 TESTS: 2258 passed / 0 failed (baseline before my work: 2168); check_all OK.
 PROBLEMS: nothing was rendered or phone-tested: pose angles, saddle height (size * 0.66 - hip height) and wing sign conventions are verified by numeric tests only, not by eye. The `ride` pose was written for the humanoid rig layout and also tolerates the older placeholder rig. Mount stamina has no HUD bar yet (data is in the player dictionary: mount_stamina / mount_exhausted).
 NEXT: someone with a render setup should look at a rider on brown_horse and ember_drake and at a flying cinder_hawk (see VERIFY in BOARD); then a stamina bar in the HUD (Atlas) and a swim/underwater mount (Ember).
+
+## 2026-11-17 (second request) — Ember — rider knock-off + item icons
+DONE:
+1. Airborne riders (bird/dragon) shot with a bow/crossbow (<=20 m) or hooked with a sickle (<=7 m) fall out of the saddle: `MountKnockoff` (host), `EVT_RIDER_UNSEATED`, fall damage (never lethal), 4 s remount block, client tumbling fall in `PlayerView.play_fall`. Test: test_mount_knockoff.gd.
+2. Item icons: `ItemIcons` (what to draw: shape + palette per id, metal tiers, `gl_*` module aliases) and `ItemIconShapes` (130 painters). Wired through `UiIcons.draw("item:<cat>:<id>")` into ItemTile, hotbar and the gather toast. `UiIcons.item_icon` kept for old callers/tests. Rendered a contact sheet under xvfb and checked all 264 ids by eye (tools/shot/icon_sheet.tscn).
+TESTS: 2491 passed / 0 failed; check_all OK.
+PROBLEMS: arrows/bolts look small and all seed bags look alike (only tint differs); the knock-off fall itself is not eyeballed.
+NEXT: the extra unclaimed tasks requested by the owner (see BOARD).

@@ -85,7 +85,7 @@ func refresh() -> void:
 			continue
 		var def := data.get_def("items", item_id)
 		var rarity_color := RarityStyle.color_of(data, str(def.get("rarity", "common")))
-		b.kind = UiIcons.item_icon(item_id, str(def.get("category", "material")))
+		b.kind = ItemIcons.kind_for(item_id, str(def.get("category", "material")))
 		b.icon_color = PlaceholderFactory.color_for(item_id, 0.35, 1.0).lightened(0.25)
 		b.fill = rarity_color.darkened(0.55)
 		b.fill.a = 0.78

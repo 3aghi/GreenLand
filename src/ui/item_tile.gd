@@ -31,7 +31,7 @@ static func make(p_kind: String, p_name: String, p_tint: Color = Color(0.9, 0.9,
 static func for_item(data: GameData, item_id: String, count: int = 0) -> ItemTile:
 	var def := data.get_def("items", item_id) if data != null else {}
 	var t := ItemTile.new()
-	t.kind = UiIcons.item_icon(item_id, str(def.get("category", "material")))
+	t.kind = ItemIcons.kind_for(item_id, str(def.get("category", "material")))
 	t.caption = Localization.tr_key(str(def.get("name_key", item_id)))
 	t.tint = PlaceholderFactory.color_for(item_id, 0.35, 1.0).lightened(0.25)
 	t.border = RarityStyle.color_of(data, str(def.get("rarity", "common")))
