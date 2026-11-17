@@ -16,6 +16,7 @@ extends Control
 var client: GameClient
 var minimap: MinimapUI
 var vitals: VitalsUI
+var mount_stamina_bar: MountStaminaUI
 var hotbar: HotbarUI
 var action_buttons: ActionButtonsUI
 var toast: ToastUI
@@ -53,6 +54,8 @@ func _ready() -> void:
 	vitals.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	vitals.anchor_left = 0.0
 	add_child(vitals)
+	mount_stamina_bar = MountStaminaUI.new()
+	add_child(mount_stamina_bar)
 	var pause := _round("list", 20.0, Vector2(1.0, 0.0), Vector2(-30.0, 104.0), false)
 	pause.kind = "scroll"
 	pause.pressed.connect(func(): EventBus.ui_panel_requested.emit("pause"))
@@ -180,6 +183,7 @@ func bind(p_client: GameClient) -> void:
 	client = p_client
 	minimap.bind(client)
 	vitals.bind(client)
+	mount_stamina_bar.bind(client)
 	tutorial.bind(client, Game.data)
 	hotbar.bind(client, Game.data)
 	action_buttons.bind(client)

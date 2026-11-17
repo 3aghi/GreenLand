@@ -403,6 +403,7 @@
   "ui.nothing_to_do": "چیزی برای کاشت یا برداشت نیست",
   "ui.nothing_to_interact": "چیزی برای تعامل نیست",
   "ui.overweight": "بار زیادی داری و کند شدی!",
+  "ui.mount_tired": "مانت خسته است",
   "ui.peace": "صلح",
   "ui.peace_zone": "منطقه صلح: اینجا PvP نیست",
   "ui.pet_level": "%s تو به سطح %d رسید!",

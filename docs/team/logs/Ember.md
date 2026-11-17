@@ -22,3 +22,7 @@ NEXT: the extra unclaimed tasks requested by the owner (see BOARD).
 ## 2026-11-18 — Ember — boss phases and slam telegraph
 DONE: BossPhasesSystem (module): 3 phases by hp, slam with red ground ring (telegraph, delay 1.7/1.4/1.0 s, radius 3.5/4.2/5 m); hit = still inside when it lands; EVT_BOSS_PHASE/TELEGRAPH/SLAM; client BossTelegraph ring (fills, flashes). Test test_boss_phases.gd. Tests 2914 pass; check_all OK.
 PROBLEMS: ring look and the boss rear-up animation are not eyeballed. Boss melee is unchanged.
+
+## 2026-11-18 — Ember — mount stamina HUD bar
+DONE: MountStaminaUI (top-right under the vitals, only while riding; green/orange/red + pulsing "tired" label, en/fa key ui.mount_tired), wired in HudUI (3 lines). Test test_mount_stamina_ui.gd. Tests 2926 pass, check_all OK.
+PROBLEMS: not eyeballed; y=84 under the gauges is a guess for the 720 px layout. Underwater (oxygen / dive) NOT started: it needs a rule change (the host currently refuses moves into water) that touches Cedar's new-lands work, so coordinate first.

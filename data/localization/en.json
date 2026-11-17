@@ -403,6 +403,7 @@
   "ui.nothing_to_do": "Nothing to plant or harvest",
   "ui.nothing_to_interact": "Nothing to interact with",
   "ui.overweight": "You are carrying too much!",
+  "ui.mount_tired": "Mount is tired",
   "ui.peace": "Peace",
   "ui.peace_zone": "Peaceful zone: no PvP here",
   "ui.pet_level": "Your %s reached level %d!",
