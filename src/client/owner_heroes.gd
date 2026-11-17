@@ -21,9 +21,9 @@ const HEROES := [
 		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
 	{"id": "rin", "emote": "curtsy", "gender": "female", "name": "Rin", "fa": "رین", "file": "rin.glb", "height": 1.66, "vrm": true, "flip": true,
 		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
-	# Hanieh: red-haired variant of Rin's model (same file, hair texture tinted red at load time).
+	# Hanieh: red-haired variant of Rin's model in an evening outfit (same file, materials tinted at load time).
 	{"id": "hanieh", "emote": "curtsy", "gender": "female", "name": "Hanieh", "fa": "هانیه", "file": "rin.glb", "height": 1.68, "vrm": true, "flip": true,
-		"hair_tint": Color(1.9, 0.5, 0.32),
+		"tints": {"hair": Color(1.9, 0.5, 0.32), "tops": Color(0.62, 0.04, 0.14), "bottoms": Color(0.08, 0.06, 0.09), "shoes": Color(0.75, 0.55, 0.2)},
 		"gait": {"stride": 0.94, "pelvis_yaw": 1.3, "pelvis_roll": 1.35, "torso_yaw": 0.8, "arm": 0.75, "elbow": 0.12, "sway": 1.4, "move_amp": 0.9}},
 ]
 ## Standard VRM humanoid bones behind the contract names the animation layer uses.
@@ -233,9 +233,10 @@ static func _fix_materials(model: Node, id: String) -> void:
 			if mat is BaseMaterial3D:
 				var bm := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
 				bm.cull_mode = BaseMaterial3D.CULL_DISABLED
-				var tint = get_def(id).get("hair_tint", null)
-				if tint is Color and ("hair" in bm.resource_name.to_lower() or "hair" in m.name.to_lower()):
-					bm.albedo_color = tint
+				var tints: Dictionary = get_def(id).get("tints", {})
+				for key in tints:   # colour variants of a shared model: tint the materials whose name contains the key
+					if str(key) in bm.resource_name.to_lower() or str(key) in m.name.to_lower():
+						bm.albedo_color = tints[key]
 				if bm.albedo_texture == null:
 					bm.vertex_color_use_as_albedo = true
 				m.mesh.surface_set_material(s, bm)
