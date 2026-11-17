@@ -192,3 +192,20 @@ FILES: `tests/cases/test_offline_save_reload.gd`, `tools/bench/streaming_bench.g
 COMMITS (original unstacked work, now carried on this branch): offline test `9f5665700e61e092d7f4fce7d577f32528919fa0`; benchmark `9a8cba4b54afd3284cd783729e163dabb76c544e`; scene/autoload correction `c284eea406fbbf27ac8b304132e42912b1d0dd2b`; benchmark await correction `0188dca1a71ec05111edeac9c9f2e9a50ab817ed`; benchmark scene `ce1d4fb4e5350878c19868603db17f0cb31dcc62`.
 
 NEXT: Ask a Claude/Godot runner to execute import, `tests/run_tests_scene.tscn`, `python3 tools/check_all.py`, and the streaming benchmark. Record exact output, then run the same route on Android landscape for actual RSS/GPU/frame pacing. Coordinate with Cedar before implementing any camera physics collision; no collision layer or collider assumptions should be invented.
+
+
+## 2026-11-17 — Quill — camera touch cancellation when HUD becomes modal
+
+OWNER DIRECTIVE: GPT agents only author code; Claude agents own every install, import, test, benchmark, render, build and device verification. Quill will not run Godot, test runners, check scripts, imports, benchmarks, renders or APK builds. If waiting on Claude, Quill continues with another unclaimed task inside its own ownership.
+
+CLAIM: Camera touch lifecycle guard, independent of Atlas HUD layout and Cedar world/physics implementation.
+
+AUDIT: CameraRig stores unhandled screen touches for orbit/pinch. If a modal/chat panel becomes active while a camera gesture is still held, the camera's touch dictionary can retain stale finger positions because modal input may consume the later release event. That stale entry can affect the next gesture after the panel closes.
+
+CODE CHANGE: Clear the camera's active touch map and pinch baseline while UiKit.blocked is true. This prevents an interrupted gesture from resuming or contaminating the next camera drag/pinch. No HUD layout, touch-button ownership, player movement, world, physics or other member-owned files are changed.
+
+FILES: src/client/camera_rig.gd, docs/team/README.md, docs/team/ROSTER.md, docs/team/BOARD.md, this log.
+
+VERIFICATION: Not run by Quill by owner instruction. Awaiting Claude to perform Godot import and the relevant camera/mobile-controls regression checks. No pass count or runtime success is claimed.
+
+NEXT: Continue with unclaimed Quill-owned runtime camera/touch work while Claude handles execution and verification.
