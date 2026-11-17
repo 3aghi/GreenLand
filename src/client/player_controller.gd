@@ -140,9 +140,14 @@ func _step(move: Vector3) -> void:
 		var next: Vector3 = predicted_position + (c as Vector3)
 		if (c as Vector3).length_squared() < 0.000001: continue
 		if TerrainSampler.is_water(world_seed, next.x, next.z): continue
+		if _solid_at(next) and not _solid_at(predicted_position): continue   # buildings / walls of landmarks (leaving one is always allowed)
 		predicted_position = next
 		predicted_position.y = TerrainSampler.height_at(world_seed, next.x, next.z)
 		return
+
+func _solid_at(pos: Vector3) -> bool:
+	var lv := get_tree().get_first_node_in_group("landmark_view") as LandmarkView if is_inside_tree() else null
+	return lv != null and lv.is_blocked(pos.x, pos.z)
 
 func _mount_speed() -> float:
 	var me: Dictionary = client.mirror.players.get(client.player_id, {})

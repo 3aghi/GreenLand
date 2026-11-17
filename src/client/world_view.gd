@@ -222,7 +222,7 @@ func _add_npc(npc_id: String, data: Dictionary) -> void:
 	var visual := AssetCatalog.make_visual("creature", "harbor_trader")
 	visual.position = data.get("pos", Vector3.ZERO)
 	var tag := Label3D.new()
-	tag.text = Localization.tr_key("npc.harbor_trader")
+	tag.text = Localization.tr_key("shop." + str(data.get("shop_id", "harbor_trader")))
 	tag.position = Vector3(0, 2.0, 0)
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	visual.add_child(tag)

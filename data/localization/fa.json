@@ -731,5 +731,10 @@
   "creature.cinder_hawk_maiden": "بانوی شاهین اخگری",
   "creature.glacial_wyrm_maiden": "بانوی اژدهای یخ‌زاد",
   "creature.sheep_maiden": "بانوی گوسفند",
-  "creature.pet_maiden": "بانو"
+  "creature.pet_maiden": "بانو",
+  "shop.village_merchant": "بازرگان روستا",
+  "shop.forge_merchant": "بازرگان کوره",
+  "shop.frost_trader": "بازرگان یخ‌زار",
+  "shop.reef_trader": "بازرگان مرجانی",
+  "shop.miner_vendor": "تأمین‌کنندهٔ معدن"
 }

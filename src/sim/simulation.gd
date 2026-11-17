@@ -61,6 +61,7 @@ func _init(p_data: GameData, p_world: WorldState = null) -> void:
 	add_system(WeatherSystem.new())
 	add_system(QuestSystem.new())
 	add_system(NPCSystem.new())
+	add_system(SettlementSystem.new())
 	add_system(TradeSystem.new())
 	add_system(FishingSystem.new())
 	add_system(VehicleSystem.new())

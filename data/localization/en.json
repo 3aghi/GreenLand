@@ -731,5 +731,10 @@
   "creature.cinder_hawk_maiden": "Cinder Hawk Maiden",
   "creature.glacial_wyrm_maiden": "Glacial Wyrm Maiden",
   "creature.sheep_maiden": "Sheep Maiden",
-  "creature.pet_maiden": "Maiden"
+  "creature.pet_maiden": "Maiden",
+  "shop.village_merchant": "Village Merchant",
+  "shop.forge_merchant": "Forge Merchant",
+  "shop.frost_trader": "Frost Trader",
+  "shop.reef_trader": "Reef Trader",
+  "shop.miner_vendor": "Miner's Supplier"
 }

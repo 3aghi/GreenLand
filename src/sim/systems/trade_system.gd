@@ -47,7 +47,7 @@ func _near_shop(sim: Simulation, pid: String, shop_id: String) -> bool:
 		var player: Dictionary = sim.world.players[pid]
 		var a: Vector3 = player.get("pos", Vector3.ZERO)
 		var b: Vector3 = npc.get("pos", Vector3.ZERO)
-		return Vector2(a.x - b.x, a.z - b.z).length() <= TRADE_REACH
+		if Vector2(a.x - b.x, a.z - b.z).length() <= TRADE_REACH: return true   # several stalls can share a shop
 	return false
 
 func _emit_inventory(sim: Simulation, pid: String, player: Dictionary) -> void:

@@ -74,5 +74,105 @@
       "iron_ore": 8,
       "feather": 2
     }
+  },
+  "village_merchant": {
+    "name_key": "shop.village_merchant",
+    "buys": {
+      "wheat": 2,
+      "carrot": 3,
+      "apple": 3,
+      "mushroom": 3,
+      "milk": 4,
+      "egg": 3,
+      "wool": 4,
+      "hide": 5,
+      "wood": 2,
+      "stone": 2
+    },
+    "sells": {
+      "bread": 12,
+      "wheat_seed": 2,
+      "carrot_seed": 2,
+      "rope": 6,
+      "torch": 4,
+      "bandage": 8,
+      "health_potion": 30,
+      "fishing_rod": 55
+    }
+  },
+  "forge_merchant": {
+    "name_key": "shop.forge_merchant",
+    "buys": {
+      "iron_ore": 8,
+      "copper_ore": 6,
+      "gold_ore": 14,
+      "copper_ingot": 14,
+      "iron_ingot": 18,
+      "steel_ingot": 40
+    },
+    "sells": {
+      "stone_pickaxe": 40,
+      "stone_axe": 40,
+      "repair_kit": 35,
+      "torch": 4,
+      "copper_ingot": 26,
+      "arrow": 3
+    }
+  },
+  "frost_trader": {
+    "name_key": "shop.frost_trader",
+    "buys": {
+      "hide": 5,
+      "bear_pelt": 20,
+      "leather": 8,
+      "raw_meat": 3,
+      "crystal": 25,
+      "wool": 4
+    },
+    "sells": {
+      "health_potion": 30,
+      "bandage": 8,
+      "cloth": 5,
+      "leather_tunic": 35,
+      "leather_boots": 20,
+      "leather_pants": 28,
+      "bread": 12
+    }
+  },
+  "reef_trader": {
+    "name_key": "shop.reef_trader",
+    "buys": {
+      "shell": 6,
+      "raw_meat": 3,
+      "sunpetal": 5,
+      "egg": 3,
+      "apple": 3
+    },
+    "sells": {
+      "fishing_rod": 55,
+      "rope": 6,
+      "arrow": 3,
+      "bread": 12,
+      "torch": 4,
+      "bandage": 8
+    }
+  },
+  "miner_vendor": {
+    "name_key": "shop.miner_vendor",
+    "buys": {
+      "stone": 2,
+      "iron_ore": 8,
+      "copper_ore": 6,
+      "gold_ore": 14,
+      "crystal": 25,
+      "golem_core": 60
+    },
+    "sells": {
+      "stone_pickaxe": 40,
+      "torch": 4,
+      "rope": 6,
+      "repair_kit": 35,
+      "health_potion": 30
+    }
   }
 }
