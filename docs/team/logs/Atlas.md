@@ -114,3 +114,7 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
 
 ## 2026-11-17 (3)
 - Added "jump" humanoid animation (crouch, launch, leg tuck, landing) in HumanoidMoves; wired in AnimationDriver.ONE_SHOT_TIME and PlayerController jump action. Tests: 2306 passed.
+
+## 2026-11-17 (4)
+- HumanoidMoves: climb, cheer, flex (boy emote), curtsy (girls' emote), dance one-shots; swim and sit loops; explicit-leg channels (lhip/rhip/lknee/rknee/root_y/ground).
+- PlayerView: sitting flag (sit stays until the player moves), swimming in water deeper than 0.9 m (avatar floats at the surface). PlayerController: emote button cycles wave/cheer/dance/hero emote/sit/stand; climb button plays the climb move. Tests: 2348 passed.

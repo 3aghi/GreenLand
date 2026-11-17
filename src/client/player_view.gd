@@ -23,7 +23,11 @@ const TELEPORT_SPEED := 30.0       # a jump this fast is a teleport/respawn, not
 var _prev_pos := Vector3.ZERO
 var _has_prev := false
 var _move_speed := 0.0
+const SWIM_DEPTH := 0.9               # water deeper than this (m) at the feet = swimming
+const SWIM_FLOAT := 0.55
 var _locomoting := false
+var sitting := false              # emote "sit": stays seated until the player moves
+var swimming := false             # standing in deep water: front crawl, body floats at the surface
 var mounted := false               # seated on a mount (see MountRider): plays "ride" instead of walk/run
 var seat_height := 0.0
 # Fall after being shot/hooked off a flying mount (play_fall): the avatar drops from `_fall_h` with real gravity, tumbling.
@@ -96,9 +100,23 @@ func _update_locomotion(delta: float) -> void:
 		if _move_speed < MOVE_STOP_SPEED: _locomoting = false
 	elif _move_speed > MOVE_START_SPEED:
 		_locomoting = true
+	var depth := Rules.WATER_LEVEL - position.y
+	swimming = depth > SWIM_DEPTH
+	if is_instance_valid(avatar) and _fall_h <= 0.0:
+		avatar.position.y = clampf(depth - SWIM_FLOAT, 0.0, 6.0) if swimming else seat_height
 	if _locomoting:
-		animation.set_state("run" if _move_speed > RUN_SPEED else "walk", _move_speed)
-		animation.set_travel(dist, _move_speed)
+		sitting = false
+		if swimming:
+			animation.set_state("swim", _move_speed)
+		else:
+			animation.set_state("run" if _move_speed > RUN_SPEED else "walk", _move_speed)
+			animation.set_travel(dist, _move_speed)
+	elif swimming:
+		animation.set_state("swim", 0.0)
+	elif sitting:
+		animation.set_state("sit", 0.0)
+	elif animation.is_busy():
+		pass                                                       # an emote / action is still playing
 	else:
 		animation.set_state("idle", 0.0)
 
@@ -147,6 +165,10 @@ func set_action(action: String) -> void:
 	var a := action
 	if a == "swing":
 		a = "attack"
+	sitting = a == "sit"
+	if a == "stand":
+		animation.set_state("idle", 0.0)
+		return
 	animation.set_state(a, 1.0)
 
 ## Used by the controller to pick chop/mine vs generic attack.

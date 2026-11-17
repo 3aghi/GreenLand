@@ -14,9 +14,19 @@ extends RefCounted
 const DURATION := {
 	"slash": 0.58, "thrust": 0.58, "smash": 0.78, "chop": 0.78, "mine": 0.82, "punch": 0.42, "bow": 1.15, "shoot": 0.6,
 	"fish_cast": 1.0, "fish_catch": 1.1, "sickle": 0.6, "hammer": 0.68, "gather": 0.85, "eat": 1.5, "cast": 0.9,
-	"jump": 0.75,
+	"jump": 0.75, "climb": 1.6, "cheer": 1.7, "flex": 1.9, "curtsy": 2.1, "dance": 3.2,
 }
-const LOOPS := ["fish_wait", "fish_reel"]
+const LOOPS := ["fish_wait", "fish_reel", "swim", "sit"]
+## Emote wheel: generic ones first, then the hero's own (OwnerHeroes `emote`), then sitting down.
+const EMOTES := ["wave", "cheer", "dance"]
+
+## Key-frames of an oscillation: base + amp * sin(2*pi*(cycles*t + phase)), sampled `steps` times over 0..1.
+static func osc(base: float, amp: float, cycles: float, phase: float = 0.0, steps: int = 24) -> Array:
+	var out := []
+	for i in steps + 1:
+		var t := float(i) / float(steps)
+		out.append([t, base + amp * sin(TAU * (cycles * t + phase))])
+	return out
 
 static func handles(state: String) -> bool:
 	return DURATION.has(state) or state in LOOPS
@@ -38,6 +48,53 @@ static func ev(t: float, keys: Array) -> float:
 
 static func _channels(name: String, combo: int) -> Dictionary:
 	match name:
+		"climb":     # hugging a trunk: hands and feet alternate, body close to the tree
+			return {
+				"ar_x": osc(2.5, 0.45, 2.0), "al_x": osc(2.5, 0.45, 2.0, 0.5), "ar_z": [[0, 0.25]], "al_z": [[0, -0.25]],
+				"fr_x": osc(0.6, 0.35, 2.0, 0.25), "fl_x": osc(0.6, 0.35, 2.0, 0.75),
+				"lhip": osc(0.85, 0.45, 2.0), "rhip": osc(0.85, 0.45, 2.0, 0.5),
+				"lknee": osc(1.3, 0.4, 2.0, 0.25), "rknee": osc(1.3, 0.4, 2.0, 0.75),
+				"body_x": [[0, -0.1]], "head_x": [[0, -0.35]], "root_y": osc(-0.06, 0.04, 4.0)}
+		"cheer":     # both arms up, two small hops
+			return {
+				"ar_x": [[0, 0.3], [0.15, 2.9], [0.4, 2.55], [0.6, 2.9], [0.8, 2.55], [1, 0.3]],
+				"al_x": [[0, 0.3], [0.15, 2.9], [0.4, 2.55], [0.6, 2.9], [0.8, 2.55], [1, 0.3]],
+				"ar_z": [[0, 0.1], [0.15, 0.35], [1, 0.1]], "al_z": [[0, -0.1], [0.15, -0.35], [1, -0.1]],
+				"fr_x": [[0, 0.3], [0.15, 0.2], [1, 0.3]], "fl_x": [[0, 0.2], [0.15, 0.2], [1, 0.2]],
+				"body_x": [[0, 0], [0.15, 0.12], [0.8, 0.12], [1, 0]], "head_x": [[0.15, 0.2], [0.8, 0.2], [1, 0]],
+				"lhip": [[0, 0], [0.3, 0.0], [0.38, 0.35], [0.5, 0], [0.6, 0.0], [0.68, 0.35], [0.8, 0]],
+				"rhip": [[0, 0], [0.3, 0.0], [0.38, 0.1], [0.5, 0], [0.6, 0.0], [0.68, 0.1], [0.8, 0]],
+				"lknee": [[0, 0], [0.38, 0.6], [0.5, 0], [0.68, 0.6], [0.8, 0]],
+				"rknee": [[0, 0], [0.38, 0.7], [0.5, 0], [0.68, 0.7], [0.8, 0]],
+				"root_y": [[0, 0], [0.3, 0], [0.38, 0.14], [0.5, 0], [0.6, 0], [0.68, 0.14], [0.8, 0]]}
+		"flex":      # strongman double-biceps pose (the boy's own emote)
+			return {
+				"ar_x": [[0, 0.1], [0.25, 0.15], [0.8, 0.15], [1, 0.1]], "al_x": [[0, 0.1], [0.25, 0.15], [0.8, 0.15], [1, 0.1]],
+				"ar_z": [[0, 0.1], [0.25, 1.45], [0.8, 1.45], [1, 0.1]], "al_z": [[0, -0.1], [0.25, -1.45], [0.8, -1.45], [1, -0.1]],
+				"fr_x": [[0, 0.3], [0.25, 2.3], [0.5, 2.45], [0.8, 2.3], [1, 0.3]],
+				"fl_x": [[0, 0.2], [0.25, 2.3], [0.5, 2.45], [0.8, 2.3], [1, 0.2]],
+				"body_x": [[0, 0], [0.25, 0.06], [0.8, 0.06], [1, 0]], "head_x": [[0.25, 0.1], [0.8, 0.1], [1, 0]],
+				"lunge": [[0, 0], [0.25, 0.1], [0.8, 0.1], [1, 0]], "crouch": [[0, 0], [0.25, 0.08], [0.8, 0.08], [1, 0]]}
+		"curtsy":    # polite dip, skirt held with both hands (the girls' own emote)
+			return {
+				"ar_x": [[0, 0.1], [0.3, 0.45], [0.7, 0.45], [1, 0.1]], "al_x": [[0, 0.1], [0.3, 0.45], [0.7, 0.45], [1, 0.1]],
+				"ar_z": [[0, 0.1], [0.3, 0.5], [0.7, 0.5], [1, 0.1]], "al_z": [[0, -0.1], [0.3, -0.5], [0.7, -0.5], [1, -0.1]],
+				"fr_x": [[0, 0.3], [0.3, 0.7], [0.7, 0.7], [1, 0.3]], "fl_x": [[0, 0.2], [0.3, 0.7], [0.7, 0.7], [1, 0.2]],
+				"body_x": [[0, 0], [0.3, -0.18], [0.7, -0.18], [1, 0]], "head_x": [[0.3, -0.25], [0.7, -0.25], [1, 0]],
+				"head_y": [[0, 0], [0.3, 0.12], [0.7, 0.12], [1, 0]],
+				"lunge": [[0, 0], [0.3, 0.25], [0.7, 0.25], [1, 0]], "crouch": [[0, 0], [0.3, 0.5], [0.7, 0.5], [1, 0]]}
+		"dance":     # freestyle: arms sway overhead, hips swing, small steps
+			return {
+				"ar_x": osc(1.5, 0.7, 2.0), "al_x": osc(1.5, 0.7, 2.0, 0.5),
+				"ar_z": osc(0.5, 0.2, 4.0), "al_z": osc(-0.5, 0.2, 4.0, 0.5),
+				"fr_x": osc(0.9, 0.4, 2.0, 0.25), "fl_x": osc(0.9, 0.4, 2.0, 0.75),
+				"hips_y": osc(0, 0.4, 2.0), "body_y": osc(0, 0.25, 2.0, 0.5), "body_z": osc(0, 0.1, 2.0),
+				"head_y": osc(0, 0.25, 2.0, 0.25),
+				"lhip": osc(0.1, 0.2, 4.0).map(func(k): return [k[0], maxf(float(k[1]), 0.0)]),
+				"rhip": osc(0.1, 0.2, 4.0, 0.5).map(func(k): return [k[0], maxf(float(k[1]), 0.0)]),
+				"lknee": osc(0.1, 0.35, 4.0, 0.0).map(func(k): return [k[0], maxf(float(k[1]), 0.0)]),
+				"rknee": osc(0.1, 0.35, 4.0, 0.5).map(func(k): return [k[0], maxf(float(k[1]), 0.0)]),
+				"root_y": osc(0.0, 0.04, 4.0, 0.25).map(func(k): return [k[0], absf(float(k[1]))])}
 		"slash":
 			match combo % 3:
 				0: return {       # horizontal sweep, right to left
@@ -247,6 +304,17 @@ static func _loop_channels(name: String, clock: float) -> Dictionary:
 		out = {"ar_x": 0.9 + 0.012 * sin(clock * 1.3) + 0.14 * twitch, "ar_z": 0.1, "fr_x": 0.75 - 0.1 * twitch,
 			"al_x": 0.6, "al_z": -0.15, "fl_x": 1.3, "body_x": -0.05, "head_x": -0.2 + 0.02 * sin(clock * 0.8),
 			"head_y": 0.04 * sin(clock * 0.45), "lunge": 0.15}
+	elif name == "swim":     # front crawl: arms windmill, legs flutter, body flat on the surface
+		var w := clock * 4.2
+		out = {"ar_x": w, "al_x": w + PI, "ar_z": 0.12, "al_z": -0.12, "fr_x": 0.25, "fl_x": 0.25,
+			"body_x": -1.15, "head_x": 0.95 + 0.06 * sin(w * 0.5), "body_y": 0.2 * sin(w * 0.5),
+			"lhip": -1.15 + 0.3 * sin(w * 3.0), "rhip": -1.15 - 0.3 * sin(w * 3.0), "lknee": 0.25, "rknee": 0.25,
+			"root_y": -0.5}
+	elif name == "sit":      # on the ground, legs out in front, hands resting on the thighs, slow breathing
+		var br := sin(clock * 1.6)
+		out = {"ar_x": 0.75, "al_x": 0.75, "ar_z": 0.12, "al_z": -0.12, "fr_x": 0.8, "fl_x": 0.8,
+			"body_x": -0.04 - 0.012 * br, "head_x": 0.02 * br, "head_y": 0.12 * sin(clock * 0.4),
+			"lhip": 1.5, "rhip": 1.45, "lknee": 0.3, "rknee": 0.4, "ground": 1.0}
 	else:   # fish_reel: the left hand cranks, the rod bends and the body leans back with each pull
 		var w := clock * 7.0
 		var pull := 0.5 + 0.5 * sin(w * 0.5)
@@ -274,6 +342,17 @@ static func apply(d, name: String, t: float, combo: int, clock: float, amp: floa
 	var lunge: float = g.call("lunge") * amp
 	var crouch: float = g.call("crouch") * amp
 	# Front foot (left) steps forward and takes the load, the back foot pushes; crouch bends both knees.
+	if c.has("lhip") or c.has("rhip"):
+		# Explicit legs (climb, swim, sit, cheer, dance): hip/knee per side; the root either follows `root_y` or is
+		# dropped until the longest leg reaches the floor (`ground`, used when sitting).
+		var ra: float = d._set_leg(0, g.call("lhip"), g.call("lknee"))
+		var rb: float = d._set_leg(1, g.call("rhip"), g.call("rknee"))
+		if g.call("ground") > 0.5:
+			d._root_target.y += maxf(maxf(ra, rb) - (d._thigh + d._shin), -1.2)
+		else:
+			d._root_target.y += g.call("root_y")
+		d._add("hair", Vector3(-0.1, 0, 0))
+		return
 	var air: float = g.call("air")
 	if air > 0.01:
 		# Off the ground: the legs tuck (front knee up, back leg trailing) and the root is not pinned to the floor.

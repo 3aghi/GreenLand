@@ -154,6 +154,7 @@ func _on_hud_action(action_id: String) -> void:
 					if held_kind == "rod": anim = _fishing_press()
 				local_view.set_action(anim)
 		"climb":
+			if local_view != null and not local_view.mounted: local_view.set_action("climb")
 			if client != null:
 				client.send_command({"type": Ids.CMD_CLIMB})
 		"gather":
@@ -165,11 +166,21 @@ func _on_hud_action(action_id: String) -> void:
 					if gkind == "rod": ganim = _fishing_press()
 				local_view.set_action(ganim)
 		"emote":
-			if local_view != null: local_view.set_action("wave")
+			if local_view != null: local_view.set_action(next_emote())
 		"cast":
 			if local_view != null: local_view.set_action("cast")
 
 var _fishing := false
+var _emote_i := -1
+
+## Emote button cycles: wave, cheer, dance, the hero's own emote (flex / curtsy), then sitting down; one more press stands up.
+func next_emote() -> String:
+	var wheel: Array = HumanoidMoves.EMOTES.duplicate()
+	var own := str(OwnerHeroes.get_def(OwnerHeroes.selected_id()).get("emote", ""))
+	if own != "": wheel.append(own)
+	wheel.append("sit")
+	_emote_i = (_emote_i + 1) % (wheel.size() + 1)
+	return "stand" if _emote_i >= wheel.size() else str(wheel[_emote_i])
 
 ## Rod in hand: first press casts the line (animation holds the rod out), the next press reels it in.
 func _fishing_press() -> String:

@@ -28,6 +28,7 @@ const ONE_SHOT_TIME := {
 	# humanoid action moves (HumanoidMoves); durations for humanoid rigs come from HumanoidMoves.DURATION
 	"slash": 0.58, "thrust": 0.58, "smash": 0.78, "punch": 0.42, "bow": 1.15, "shoot": 0.6,
 	"fish_cast": 1.0, "fish_catch": 1.1, "sickle": 0.6, "hammer": 0.68, "eat": 1.5, "jump": 0.75,
+	"climb": 1.6, "cheer": 1.7, "flex": 1.9, "curtsy": 2.1, "dance": 3.2,
 }
 ## What follows a finished one-shot (fishing keeps the rod out after the cast).
 const CHAIN := {"fish_cast": "fish_wait"}

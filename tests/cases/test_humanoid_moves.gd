@@ -11,7 +11,7 @@ func run(t) -> void:
 	t.eq(PlayerView.action_anim("axe", true), "chop", "axe chops")
 	t.eq(PlayerView.action_anim("rod", true), "fish_cast", "rod fishes")
 	t.eq(PlayerView.action_anim("", false), "attack", "bare hands punch")
-	var moves := ["jump", "slash", "thrust", "smash", "chop", "mine", "punch", "bow", "shoot", "fish_cast", "fish_catch", "sickle", "hammer", "gather", "eat", "cast", "attack"]
+	var moves := ["jump", "climb", "cheer", "flex", "curtsy", "dance", "swim", "sit", "slash", "thrust", "smash", "chop", "mine", "punch", "bow", "shoot", "fish_cast", "fish_catch", "sickle", "hammer", "gather", "eat", "cast", "attack"]
 	for hero in ["boy2", "girl2"]:
 		var c := OwnerHeroes.build(hero)
 		if c == null:
@@ -34,7 +34,7 @@ func run(t) -> void:
 						if not (is_finite(r.x) and is_finite(r.y) and is_finite(r.z)): ok = false
 				lowest = minf(lowest, root.position.y)
 			t.check(ok, "%s %s: finite pose" % [hero, m])
-			t.check(lowest > -0.3, "%s %s: body stays near its standing height (%.2f)" % [hero, m, lowest])
+			t.check(lowest > (-1.3 if m in ["swim", "sit"] else -0.3), "%s %s: body stays near its standing height (%.2f)" % [hero, m, lowest])
 			t.check(not drv.is_busy(), "%s %s: finishes" % [hero, m])
 			drv.set_state("idle", 0.0)
 			drv.update(0.5)

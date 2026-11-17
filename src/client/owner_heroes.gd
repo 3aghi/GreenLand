@@ -14,13 +14,13 @@ const PREFIX := "hero_"
 const DIR := "res://assets/characters/owner/"
 
 const HEROES := [
-	{"id": "boy2", "gender": "male", "name": "Night Prince", "fa": "شاهزادهٔ شب", "file": "boy2.glb", "height": 1.80,
+	{"id": "boy2", "emote": "flex", "gender": "male", "name": "Night Prince", "fa": "شاهزادهٔ شب", "file": "boy2.glb", "height": 1.80,
 		"gait": {"stride": 1.06, "pelvis_yaw": 0.8, "pelvis_roll": 0.75, "torso_yaw": 1.0, "arm": 1.05, "elbow": 0.0, "lean": 0.015, "sway": 0.9, "move_amp": 1.0}},
-	{"id": "girl2", "gender": "female", "name": "Silver Maiden", "fa": "دختر نقره‌ای", "file": "girl2.glb", "height": 1.70,
+	{"id": "girl2", "emote": "curtsy", "gender": "female", "name": "Silver Maiden", "fa": "دختر نقره‌ای", "file": "girl2.glb", "height": 1.70,
 		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
-	{"id": "golden_girl", "gender": "female", "name": "Golden Lady", "fa": "بانوی طلایی", "file": "golden_girl.glb", "height": 1.72,
+	{"id": "golden_girl", "emote": "curtsy", "gender": "female", "name": "Golden Lady", "fa": "بانوی طلایی", "file": "golden_girl.glb", "height": 1.72,
 		"gait": {"stride": 0.9, "pelvis_yaw": 1.35, "pelvis_roll": 1.4, "torso_yaw": 0.75, "arm": 0.7, "elbow": 0.18, "sway": 1.4, "move_amp": 0.8}},
-	{"id": "white_bride", "gender": "female", "name": "White Bride", "fa": "عروس سفید", "file": "white_bride.glb", "height": 1.70,
+	{"id": "white_bride", "emote": "curtsy", "gender": "female", "name": "White Bride", "fa": "عروس سفید", "file": "white_bride.glb", "height": 1.70,
 		"gait": {"stride": 0.85, "pelvis_yaw": 1.15, "pelvis_roll": 1.2, "torso_yaw": 0.7, "arm": 0.6, "elbow": 0.25, "sway": 1.2, "move_amp": 0.75}},
 ]
 const DEFAULT_MALE := "boy2"
