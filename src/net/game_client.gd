@@ -134,6 +134,8 @@ func _apply_event(ev: Dictionary) -> void:
 		Ids.EVT_NODE_SPAWNED:
 			var spawned: Dictionary = ev["node"]
 			mirror.nodes[str(spawned["id"])] = spawned
+		Ids.EVT_NODE_REMOVED:
+			mirror.nodes.erase(str(ev["node"]))
 		Ids.EVT_NODE_DAMAGED:
 			var hit := _node(str(ev["node"]))
 			if not hit.is_empty():

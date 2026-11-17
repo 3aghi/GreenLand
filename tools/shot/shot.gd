@@ -27,8 +27,19 @@ func _ready() -> void:
 var _panel := ""
 var _opened := false
 
+var _teleported := false
+
 func _process(delta: float) -> void:
 	_t += delta
+	# Optional far-from-origin probe: GL_START="x,z" teleports the local player after the world is up.
+	if not _teleported and _t > 1.5 and OS.get_environment("GL_START") != "" and Game.host != null:
+		_teleported = true
+		var xz := OS.get_environment("GL_START").split(",")
+		var wx := float(xz[0]); var wz := float(xz[1])
+		var spid := Game.client.player_id
+		var pl: Dictionary = Game.host.sim.world.players[spid]
+		pl["pos"] = Vector3(wx, TerrainSampler.height_at(Game.host.sim.world.world_seed, wx, wz), wz)
+		Game.host.sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": spid, "pos": pl["pos"], "yaw": 0.0, "to": spid})
 	if _panel != "" and not _opened and _t > 2.0:
 		_opened = true
 		EventBus.ui_panel_requested.emit(_panel)

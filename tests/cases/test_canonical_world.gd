@@ -65,13 +65,30 @@ func run(t: TestCtx) -> void:
 	# A walk from the origin to the Aurelia west coast ends in water after crossing many regions.
 	var x := 0.0
 	var regions := {}
-	while x > -17000.0:
+	while x > -19500.0:
 		if TerrainSampler.is_water(seed_value, x, 0.0): break
 		regions[TerrainSampler.region_at(seed_value, x, 0.0)] = true
 		x -= 100.0
-	t.check(x < -12000.0 and x > -17000.0, "Aurelia west coast is ~12-17 km from the origin (x=%.0f)" % x)
+	t.check(x < -12000.0 and x > -19500.0, "Aurelia west coast is 12-19 km from the origin (x=%.0f)" % x)
 	t.check(regions.size() >= 4, "walk crosses several regions (%d)" % regions.size())
 	# Starter-basin features unchanged.
 	t.check(TerrainSampler.height_at(seed_value, 130.0, -130.0) > 15.0, "starter mountain still there")
 	t.eq(TerrainSampler.biome_at(seed_value, 170.0, 150.0), "ember_isle", "starter volcano biome unchanged")
 	t.check(TerrainSampler.is_water(seed_value, 40.0, -85.0), "starter lake unchanged")
+
+	# Geography must not depend on the per-save world seed: identical silhouettes, every authored site on dry land.
+	var seeds := [1, 7, 12345, 99999, 424242, 2026]
+	for sd in seeds:
+		for l in w.landmarks():
+			var lx := float(l["pos"][0]); var lz := float(l["pos"][1])
+			if str(l["kind"]) == "lake": continue
+			t.check(not TerrainSampler.is_water(sd, lx, lz), "seed %d: landmark %s is on dry land" % [sd, l["id"]])
+		for h in w.habitats():
+			t.check(not TerrainSampler.is_water(sd, float(h["pos"][0]), float(h["pos"][1])), "seed %d: habitat %s is on dry land" % [sd, h["id"]])
+		for pl in w.build_plots():
+			t.check(not TerrainSampler.is_water(sd, float(pl["pos"][0]), float(pl["pos"][1])), "seed %d: plot %s is on dry land" % [sd, pl["id"]])
+	for probe in [Vector2(-15000, 2500), Vector2(14000, 0), Vector2(30000, -3000), Vector2(21000, 14000)]:
+		t.eq(TerrainSampler.island_at(1, probe.x, probe.y), TerrainSampler.island_at(424242, probe.x, probe.y), "island silhouette is seed independent at %s" % str(probe))
+	for r in w.regions():
+		if str(r["id"]) == "aur_lakeland": continue   # the great lake is the centre of its region
+		t.check(not TerrainSampler.is_water(1, float(r["center"][0]), float(r["center"][1])), "region %s centre is dry land" % r["id"])

@@ -272,7 +272,7 @@
    "biome": "rocky_hills",
    "theme": "storm-cut east cliffs",
    "center": [
-    14500,
+    13000,
     -401
    ],
    "radius": 2200,
@@ -860,7 +860,7 @@
    "kind": "beacon",
    "region": "aur_east_cliffs",
    "pos": [
-    14400,
+    12800.0,
     -401
    ],
    "level": 22

@@ -75,6 +75,10 @@ func _on_event(ev: Dictionary) -> void:
 			if is_instance_valid(view): view.set_remote_target(ev.pos, float(ev.get("yaw", 0.0)))
 		Ids.EVT_NODE_SPAWNED:
 			_add_node(str(ev.node.id), ev.node)
+		Ids.EVT_NODE_REMOVED:
+			var gone_view := _nodes.get(str(ev.node)) as Node3D
+			if is_instance_valid(gone_view): gone_view.queue_free()
+			_nodes.erase(str(ev.node))
 		Ids.EVT_NODE_DAMAGED:
 			var nv := _nodes.get(str(ev.node)) as Node3D
 			if nv != null and nv.has_method("hit"): nv.hit(str(ev.node))

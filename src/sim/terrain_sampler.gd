@@ -19,6 +19,9 @@ const VOLCANO_CENTER := Vector2(170.0, 150.0)
 const VOLCANO_RADIUS := 70.0
 const COAST_WOBBLE := 0.14       # fraction of island radius the coastline may wander
 const OPEN_SEA_HEIGHT := -1.4
+## Geography (coasts, large-scale relief, region borders, biome patches) is identical in every world and realm, so it
+## uses this constant instead of the per-save world_seed. Only fine hill detail and the legacy starter basin use world_seed.
+const CANON_SEED := 20261116
 
 # Cached canonical-world arrays (built once; assignment of fully built arrays is atomic enough for worker threads).
 static var _ready_flag := false
@@ -93,7 +96,7 @@ static func island_index_at(world_seed: int, x: float, z: float) -> int:
 
 static func _coast_radius(world_seed: int, i: int, x: float, z: float) -> float:
 	var r := _isl_r[i]
-	return r * (1.0 + COAST_WOBBLE * _noise(world_seed + 17 * (i + 1), x, z, 2.2 / r))
+	return r * (1.0 + COAST_WOBBLE * _noise(CANON_SEED + 17 * (i + 1), x, z, 2.2 / r))
 
 static func island_at(world_seed: int, x: float, z: float) -> String:
 	var i := island_index_at(world_seed, x, z)
@@ -162,7 +165,7 @@ static func _nearest_region(world_seed: int, isl: int, x: float, z: float) -> in
 	var p := Vector2(x, z)
 	var best := -1
 	var best_score := INF
-	var jitter := _noise(world_seed + 7, x, z, 0.0016) * 0.12   # organic region borders
+	var jitter := _noise(CANON_SEED + 7, x, z, 0.0016) * 0.12   # organic region borders
 	for k in _reg_ids.size():
 		if _reg_isl[k] != isl: continue
 		var score := p.distance_to(_reg_c[k]) / _reg_r[k] + jitter * (1.0 if k % 2 == 0 else -1.0)
@@ -189,7 +192,7 @@ static func height_at(world_seed: int, x: float, z: float) -> float:
 	var far := smoothstep(300.0, 1500.0, distance)
 	if far > 0.0:
 		var inland := smoothstep(0.0, 1.0, clampf(coast / (_isl_r[i] * 0.10), 0.0, 1.0))
-		var macro := (_noise(world_seed + 301, x, z, 0.0007) * 0.5 + 0.5) * _isl_relief[i]
+		var macro := (_noise(CANON_SEED + 301, x, z, 0.0007) * 0.5 + 0.5) * _isl_relief[i]
 		var region_relief := 0.0
 		var p := Vector2(x, z)
 		for k in _reg_ids.size():
@@ -232,8 +235,8 @@ static func biome_at(world_seed: int, x: float, z: float) -> String:
 	var k := _nearest_region(world_seed, i, x, z)
 	var biome := "meadow" if k < 0 else str(_reg_biome[k])
 	# Sprinkle the neighbouring-terrain feel: small rocky / pine patches inside meadow regions.
-	if biome == "meadow" and _noise(world_seed + 7, x, z, 0.004) > 0.45: return "rocky_hills"
-	if biome == "meadow" and _noise(world_seed + 21, x, z, 0.003) > 0.35: return "pine_forest"
+	if biome == "meadow" and _noise(CANON_SEED + 7, x, z, 0.004) > 0.45: return "rocky_hills"
+	if biome == "meadow" and _noise(CANON_SEED + 21, x, z, 0.003) > 0.35: return "pine_forest"
 	return biome
 
 static func is_water(world_seed: int, x: float, z: float) -> bool:

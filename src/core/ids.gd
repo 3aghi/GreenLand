@@ -65,6 +65,7 @@ const EVT_NODE_SPAWNED := "node_spawned"
 const EVT_NODE_DAMAGED := "node_damaged"
 const EVT_NODE_DEPLETED := "node_depleted"
 const EVT_NODE_RESPAWNED := "node_respawned"
+const EVT_NODE_REMOVED := "node_removed"   # far, untouched node unloaded by WorldGrowthSystem (regenerates deterministically)
 const EVT_STRUCTURE_PLACED := "structure_placed"
 const EVT_STRUCTURE_REMOVED := "structure_removed"
 const EVT_CRAFTED := "crafted"

@@ -40,3 +40,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - src/sim/terrain_sampler.gd rewritten on WorldDef (islands with wobbly coasts, large-scale relief, region relief, lake, region biomes; starter basin unchanged). WorldGenerator generates nodes on any island. World map UI zooms to the whole world (buttons: whole world / island / local / +/-), island+region+landmark labels.
 - AUTOMATED TEST VERIFIED: scene runner 1965 passed, 0 failed. VISUAL REVIEWED (xvfb): world map + start area render. Terrain cost ~11-13 us/height headless desktop; phone NOT measured.
 - KNOWN GAPS: other islands unreachable (no boats/beacons placed there yet); habitats not spawned from world.json; origin shifting not implemented (float precision >20 km); generated_chunks flag growth.
+
+## 2026-11-17 (3) — three world tasks done
+- Docks/boats/island beacons (SeaTravelSystem), habitats (HabitatSystem + leash + refill, chain items removed from biome tables), node/chunk unloading with EVT_NODE_REMOVED, seed-independent geography (CANON_SEED).
+- AUTOMATED TEST VERIFIED: scene runner 2389 passed, 0 failed (headless). VISUAL (xvfb): terrain renders at 56 km / 39 km from origin, no static artefacts. NOT verified: phone performance, boat feel, motion jitter far from origin.
+- Handoffs on BOARD: Ember (dead wild creatures never removed; creature wander), Lyra (boat/dock/beacon models, island themes), Quill (phone check of far-from-origin motion).
