@@ -31,6 +31,27 @@ func run(t: TestCtx) -> void:
 	t.check(UiKit.owner_of(7) == null, "cancelled action button releases its touch ownership")
 	UiKit.blocked = false
 
+	# Rim hysteresis prevents sprint toggling when a thumb trembles around the outer threshold.
+	var rim_joystick := TouchJoystick.new()
+	rim_joystick._origin = Vector2.ZERO
+	rim_joystick._update(Vector2(TouchJoystick.SPRINT_ENTER_MAG * rim_joystick.radius + 0.5, 0.0))
+	t.check(rim_joystick.sprint_latched, "pushing to the rim latches sprint")
+	rim_joystick._update(Vector2(TouchJoystick.SPRINT_EXIT_MAG * rim_joystick.radius + 1.0, 0.0))
+	t.check(rim_joystick.sprint_latched, "sprint remains latched inside the hysteresis band")
+	rim_joystick._update(Vector2(TouchJoystick.SPRINT_EXIT_MAG * rim_joystick.radius - 1.0, 0.0))
+	t.check(not rim_joystick.sprint_latched, "sprint releases below the lower hysteresis threshold")
+
+	# A joystick cancels itself on modal focus even if the controller is not polling it.
+	var modal_joystick := TouchJoystick.new()
+	modal_joystick._finger = 21
+	modal_joystick.value = Vector2(0.8, 0.2)
+	UiKit.claim(21, modal_joystick)
+	UiKit.blocked = true
+	modal_joystick._process(0.016)
+	t.check(modal_joystick.value.is_zero_approx(), "joystick modal guard clears movement without controller polling")
+	t.check(UiKit.owner_of(21) == null, "joystick modal guard releases its touch claim")
+	UiKit.blocked = false
+
 	# OS focus loss must release a joystick finger even when no touch-up arrives.
 	var focus_joystick := TouchJoystick.new()
 	focus_joystick._finger = 11
@@ -56,5 +77,7 @@ func run(t: TestCtx) -> void:
 
 	controller.free()
 	joystick.free()
+	rim_joystick.free()
+	modal_joystick.free()
 	action_button.free()
 	UiKit.reset()
