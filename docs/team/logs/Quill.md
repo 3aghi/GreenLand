@@ -422,3 +422,14 @@ STATUS: Code authored; waiting for Claude verification.
 - Follow-up inspection of the actual current `main` found that the newly active GPT member is **Lyra**: main `docs/team/ROSTER.md` shows the existing Lyra row claimed on 2026-11-18, and `docs/team/logs/Lyra.md` explicitly identifies a separate ChatGPT session working as Lyra. This is not an eighth roster row; it is the existing Lyra role now active. Quill will respect Lyra's art/catalog/credits ownership and coordinate only through BOARD.
 - The ROSTER snapshot on Quill's stacked PR branch is older and still shows Lyra unclaimed; use current `main` as the source of truth for team activity, while preserving the required PR stack.
 - Current `main` is `1dec050f337d26fb4479845c51174232c90c060a`. PR stack remains #16 (base `main`, base SHA `c30be19...`) → #18 → #19. Comparing PR #19 head with current main reports diverged history (97 commits ahead / 32 behind from the common merge base). Quill did not rebase or retarget the stack; Atlas/maintainer must reconcile the stack in order before merge to avoid overwriting concurrent main work.
+
+
+## 2026-11-18 — Quill — CI failure diagnosis and source fixes
+
+- Inspected failed PR #19 workflow run `44329998243` and its job log. Static data/GDScript checks and resource import succeeded; the scene-based test suite failed with `4341 passed, 1 failed` because `test_camera_rig_smoothing.gd:157` used `:=` on an untyped Array element, so Godot 4.7.2 could not infer `calls_after_first`.
+- Fixed the camera regression test by explicitly typing `calls_after_first: int`.
+- The same run exposed WeatherView lifecycle errors: clear/fog assigned `CPUParticles3D.amount = 0` (invalid in Godot) and the test manually called `_ready()` on a node outside the SceneTree before enabling particles. Fixed the runtime budget to keep `amount >= 1` while `emitting` remains false for clear/fog, and changed the test to add WeatherView to the active SceneTree so `_ready()`/emission follow the real lifecycle; the test also asserts fog leaves emission off with a valid amount.
+- New commits: `c3cb197f8494e6344df9722dea7f63d6fd42915f`, `9fe87e2809313d36c86c601a18b944d01be30d82`, `d890b7f9eaa8e532f314b5509963532b7c23ae35`.
+- CI runs triggered for intermediate commits `44331113692` and `44331153687` were still initializing at the time of this log; the latest final-head run must be checked after the push queue settles. No pass is claimed.
+- The same run also printed non-failing drawing-context errors from `ItemIconShapes` via `test_item_icons.gd`; those files are outside Quill ownership (Ember icon area), so no edits were made. Report them separately to Ember/Claude if they persist.
+- No local Godot/test/import/benchmark/build/device command was run by Quill; this diagnosis is from GitHub Actions logs only.
