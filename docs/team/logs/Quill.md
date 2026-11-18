@@ -292,3 +292,25 @@ REGRESSION COVERAGE: The ridge fixture now checks both that the camera stays on 
 FILES: src/client/camera_rig.gd, tests/cases/test_camera_rig_smoothing.gd, docs/team/BOARD.md, this log.
 
 VERIFICATION: Not run by Quill. Claude must run import and the full scene test suite, then inspect camera behavior along narrow ridges on Android landscape. No performance or runtime result is claimed.
+
+
+## 2026-11-18 — Quill — cinematic camera and player impact feedback
+
+OWNER DIRECTIVE: Continue growing the Quill runtime branch with real, mergeable features. GPT authors source and tests only; Claude owns all Godot execution, imports, test runs, benchmarks, renders, Android builds and device verification.
+
+SOURCE FINDINGS:
+- `Ids.EVT_PLAYER_HURT` carries the authoritative local-player damage amount; `Ids.EVT_PLAYER_DIED` is already emitted for death; `Ids.EVT_RIDER_UNSEATED` carries fall height/damage. These events already flow through the existing GameClient event signal.
+- `PlayerView.landed(hard)` already reports the completion and severity of the existing mount knock-off fall animation. No new fall simulation or animation system is needed.
+- The existing camera is called from PlayerController each frame, so sprint state and local-player feedback can be wired without changing AppFlow, WorldView, HUD or another member's files.
+
+IMPLEMENTED IN PR #19:
+1. CameraRig accepts an optional sprint flag in its existing follow method and eases the lens from the unchanged 62° default to 67° during actual sprint movement. The optional parameter preserves existing three-argument callers.
+2. CameraRig exposes a damped, deterministic, rotational-only impact API. It is applied after the stable look-at transform and does not translate the camera, so terrain/water clearance remains owned by the existing camera constraints.
+3. PlayerController forwards existing local-player hurt/death/rider-unseated events and the existing PlayerView.landed signal into the camera impulse. Damage and fall height scale the response; death and hard landing receive stronger feedback. Signal connect/disconnect is paired in bind/_exit_tree.
+4. Added pure regression assertions for sprint FOV, zero/non-zero damage response, fall-height ordering and the transient impact rotation helper.
+
+FILES: `src/client/camera_rig.gd`, `src/client/player_controller.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `docs/team/BOARD.md`, this log.
+
+VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then verify sprint FOV and the hit/death/knock-off/landing camera feedback on Android landscape. No test pass count, performance result, APK success or physical-device verification is claimed.
+
+NEXT: Continue with a low-risk mobile runtime optimization inside CameraRig/SkyView/WeatherView only after source review; do not edit Cedar's streamer/world or Lyra's assets. Wall/ceiling camera collision still requires a separate agreed collider/mask contract with Cedar.
