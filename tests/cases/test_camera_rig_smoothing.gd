@@ -112,6 +112,15 @@ func run(t: TestCtx) -> void:
 	var seabed_safe_position := water_rig._constrain_camera_position(dive_pivot, Vector3(0.0, water_level + 2.0, 0.0))
 	t.check(seabed_safe_position.y >= water_level - 8.0 + CameraRig.GROUND_MARGIN, "underwater camera preserves seabed clearance")
 
+	# Underwater atmosphere should deepen gradually rather than switch to a fixed fog value.
+	var shallow_depth := SkyView.underwater_depth_factor(1.0)
+	var mid_depth := SkyView.underwater_depth_factor(7.25)
+	var deep_depth := SkyView.underwater_depth_factor(SkyView.UNDERWATER_DEEP_FULL)
+	t.check(is_zero_approx(shallow_depth), "shallow water keeps the base underwater fog profile")
+	t.check(mid_depth > 0.0 and mid_depth < 1.0, "underwater fog darkening blends progressively with depth")
+	t.check(is_equal_approx(deep_depth, 1.0), "deep water reaches the full depth attenuation")
+	t.check(SkyView.underwater_fog_multiplier(deep_depth) > SkyView.underwater_fog_multiplier(shallow_depth), "deep water receives denser fog than shallow water")
+
 	coarse.follow(Vector3(3.0, 1.0, 7.0), 0.0, false)
 	coarse.snap_to_target()
 	t.check(coarse._smoothed.is_equal_approx(Vector3(3.0, 1.0, 7.0)), "snap_to_target immediately updates the follow pivot")
