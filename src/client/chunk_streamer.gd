@@ -246,6 +246,7 @@ func _apply_scatter(chunk_node: Node3D, data: Dictionary) -> void:
 		var inst := MultiMeshInstance3D.new()
 		inst.multimesh = mm
 		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		inst.visibility_range_end = GRASS_RANGE_M    # whole-chunk instance: far chunks drop out (saves a draw call each)
 		chunk_node.add_child(inst)
 	var flower_count := int(data.get("flower_count", 0))
 	if flower_count > 0:
@@ -254,6 +255,8 @@ func _apply_scatter(chunk_node: Node3D, data: Dictionary) -> void:
 # colour palette index -> real 3D flower (CC-BY flora library, light meshes only: 450-730 triangles each)
 const FLOWER_MODELS: Array[String] = ["red_lily", "blue_lily", "amethyst_bud"]
 const FLOWER_HEIGHT := 0.32
+const GRASS_RANGE_M := 70.0
+const FLOWER_RANGE_M := 48.0
 
 func _apply_flowers(chunk_node: Node3D, data: Dictionary, flower_count: int) -> void:
 	var buffer: PackedFloat32Array = data["flowers"]
@@ -287,6 +290,7 @@ func _apply_flowers(chunk_node: Node3D, data: Dictionary, flower_count: int) -> 
 		var finst := MultiMeshInstance3D.new()
 		finst.multimesh = fm
 		finst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		finst.visibility_range_end = FLOWER_RANGE_M  # up to 3 draw calls per chunk: only the nearby chunks need them
 		chunk_node.add_child(finst)
 
 ## Kept for tools/tests: builds and applies the scatter synchronously.

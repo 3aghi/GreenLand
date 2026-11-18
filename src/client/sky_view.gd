@@ -58,6 +58,7 @@ func set_quality(level: String) -> void:
 func _build() -> void:
 	sun = DirectionalLight3D.new()
 	sun.name = "Sun"
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL   # one shadow map: PSSM splits re-draw every caster per split
 	sun.shadow_enabled = true      # handoff 009: soft sun shadows on (short distance keeps phones fast)
 	sun.directional_shadow_max_distance = 60.0
 	sun.shadow_blur = 1.5

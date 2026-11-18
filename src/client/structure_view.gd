@@ -24,6 +24,9 @@ func add_structure(structure_id: String, building_type: String, world_pos: Vecto
 		light.light_color = Color(1.0, 0.48, 0.18)
 		light.light_energy = 1.25
 		light.omni_range = 8.0
+		light.distance_fade_enabled = true
+		light.distance_fade_begin = 35.0
+		light.distance_fade_length = 15.0
 		add_child(light)
 		_lights[structure_id] = light
 
@@ -34,6 +37,9 @@ func add_structure(structure_id: String, building_type: String, world_pos: Vecto
 		glow.light_color = Color(0.5, 0.9, 1.0) if building_type == "beacon" else Color(1.0, 0.62, 0.25)
 		glow.light_energy = 1.4
 		glow.omni_range = 12.0
+		glow.distance_fade_enabled = true
+		glow.distance_fade_begin = 40.0
+		glow.distance_fade_length = 20.0
 		add_child(glow)
 		_lights[structure_id] = glow
 

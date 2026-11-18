@@ -43,7 +43,7 @@ static func profile_for(level: String) -> Dictionary:
 			return {
 				"view_radius": 3,
 				"sun_shadows": true,
-				"shadow_distance": 42.0,
+				"shadow_distance": 28.0,
 				"shadow_blur": 1.0,
 				"fog_density": 0.005,
 				"stars": true,

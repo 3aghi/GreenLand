@@ -55,3 +55,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - هر منطقهٔ world.json حالا `look` دارد (۳۰ تم رنگی: بیابان، یخچال، خاکستر، نمک، کریستال، مرداب …)؛ `TerrainSampler.look_at` + `TerrainMeshBuilder.LOOK_COLORS`؛ چمن/گل فقط روی lookهای سبز.
 - ۷ بیوم جدید (desert, oasis, wetland, snow_forest, tundra, volcanic, crystal_wild) در `data/modules/world_biomes.json` با جدول نود/موجودات و ترجمه.
 - تست: test_region_looks (کل: 3982 سبز). با xvfb در پیرهوس بیابان زردِ درست دیده شد. روی گوشی تأیید نشده.
+
+## 2026-11-18 — کارایی (دستور مالک: فریم ×۲)
+- ابزار `tools/bench/render_info.tscn` (draw call/مش/نود با xvfb؛ آرگومان کیفیت low/medium/high). نتیجه medium: **۱۱۹۰ → ۵۲۹ draw call** (-۵۵٪).
+- علت‌ها: ۳۰ NPC فروشندهٔ کل دنیا همه ساخته می‌شدند (هرکدام ~۲۰ مش) → فقط تا ۱۴۰ متر؛ سایهٔ خورشید با ۴ split (PSSM) → یک نقشهٔ ortho + فاصلهٔ ۲۸ متر در medium؛ گل/چمن هر chunk تا ۳ draw → visibility range (گل ۴۸ م، چمن ۷۰ م)؛ نورهای omni دورتر محو می‌شوند؛ مش نودها دید ۷۵ م.
+- محدودیت: روی گوشی واقعی اندازه‌گیری نشده؛ draw call معیار تقریبی است. VERIFY: FPS واقعی روی گوشی.

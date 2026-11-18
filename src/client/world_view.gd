@@ -60,8 +60,31 @@ func _sync_snapshot() -> void:
 		_add_creature(str(cid), client.mirror.creatures[cid])
 	for sid in client.mirror.structures:
 		_add_structure(str(sid), client.mirror.structures[sid])
+	_npc_timer = 0.0
+	_stream_npcs()
+
+const NPC_SHOW_M := 140.0
+const NPC_HIDE_M := 180.0
+var _npc_timer := 0.0
+
+func _process(delta: float) -> void:
+	_npc_timer += delta
+	if _npc_timer >= 0.5:
+		_npc_timer = 0.0
+		_stream_npcs()
+
+## The canonical world has dozens of merchants; only the ones near the local player get a (rigged, ~20 mesh) view.
+func _stream_npcs() -> void:
+	if client == null: return
+	var me: Dictionary = client.mirror.players.get(client.player_id, {})
+	var origin: Vector3 = me.get("pos", Vector3.ZERO)
 	var npcs: Dictionary = client.mirror.flags.get("npcs", {})
-	for npc_id in npcs: _add_npc(str(npc_id), npcs[npc_id])
+	for npc_id in npcs:
+		var d := (Vector3(npcs[npc_id].get("pos", Vector3.ZERO)) - origin).length()
+		if not _npcs.has(str(npc_id)):
+			if d <= NPC_SHOW_M: _add_npc(str(npc_id), npcs[npc_id])
+		elif d > NPC_HIDE_M:
+			_remove_view(_npcs, str(npc_id))
 
 func _on_event(ev: Dictionary) -> void:
 	match str(ev.get("type", "")):

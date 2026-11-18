@@ -9,11 +9,23 @@ var _nodes: Dictionary = {}
 var _visuals: Dictionary = {}
 var _hit_timers: Dictionary = {}
 
+const FAR_M := 75.0
+
 func add_node(node_id: String, node_type: String, world_pos: Vector3, yaw: float = 0.0) -> void:
 	remove_node(node_id)
 	var visual := AssetCatalog.make_visual("node", node_type)
 	visual.position = world_pos
 	visual.rotation.y = yaw
+	for mi in visual.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.visibility_range_end <= 0.0:
+			m.visibility_range_end = FAR_M       # distant resources are fog-covered anyway; do not pay draw calls for them
+			m.visibility_range_end_margin = 6.0
+	for l in visual.find_children("*", "OmniLight3D", true, false):
+		var light := l as OmniLight3D
+		light.distance_fade_enabled = true       # glowing plants: no dynamic light cost when far away
+		light.distance_fade_begin = 30.0
+		light.distance_fade_length = 15.0
 	add_child(visual)
 	_nodes[node_id] = {"type": node_type, "position": world_pos, "yaw": yaw, "active": true}
 	_visuals[node_id] = visual
