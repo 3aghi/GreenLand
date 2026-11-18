@@ -209,3 +209,18 @@ FILES: src/client/camera_rig.gd, docs/team/README.md, docs/team/ROSTER.md, docs/
 VERIFICATION: Not run by Quill by owner instruction. Awaiting Claude to perform Godot import and the relevant camera/mobile-controls regression checks. No pass count or runtime success is claimed.
 
 NEXT: Continue with unclaimed Quill-owned runtime camera/touch work while Claude handles execution and verification.
+
+
+## 2026-11-18 — Quill — harden camera touch lifecycle on modal and focus loss
+
+OWNER DIRECTIVE: GPT agents author code and inspect source only. Claude agents own Godot execution, import, tests, benchmark, render, APK build and all device verification. No runtime command was run in this session.
+
+AUDIT: Reviewed the current main after Cedar's world-map/performance work and Atlas's landmark collision bake. The camera still had no guard against a touch gesture being interrupted by a modal or Android focus loss. A modal can consume finger-up; Android can also suspend the app without delivering the matching release. The earlier stacked PR implementation also needed its `_process` body kept separate from the new cleanup helper; the current PR head now has the complete follow/smoothing body in `_process` and a dedicated `_clear_touch_gesture()` helper.
+
+DONE IN PR #19: `CameraRig._process` clears stale fingers while `UiKit.blocked`; `_unhandled_input` refuses new camera input while blocked; `NOTIFICATION_APPLICATION_FOCUS_OUT` clears both the finger map and pinch baseline. Added regression assertions for modal clearing, blocked touch-start rejection, and app-focus-loss cleanup in `tests/cases/test_camera_rig_smoothing.gd`. Updated the camera contract note: current baked landmark circles are 2D walk footprints and do not provide the vertical 3D geometry needed for honest wall/ceiling camera collision, so that feature remains unimplemented rather than guessed.
+
+FILES: `src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `docs/team/BOARD.md`, this log.
+
+VERIFICATION: Not run by Quill per owner policy. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then verify modal open/close and Android focus-loss/recovery. No pass count is claimed for this PR.
+
+CI CONTEXT (separate from this PR): main commit `db0ac09`, Android run #290, reported `4001 passed / 0 failed`; static checks, import, APK export and APK verification passed. Artifact upload still hit the quota, but the workflow successfully published the rolling release at https://github.com/3aghi/GreenLand/releases/tag/latest-debug. The APK has not been verified on a physical device by Quill.
