@@ -31,6 +31,29 @@ func run(t: TestCtx) -> void:
 	t.check(UiKit.owner_of(7) == null, "cancelled action button releases its touch ownership")
 	UiKit.blocked = false
 
+	# OS focus loss must release a joystick finger even when no touch-up arrives.
+	var focus_joystick := TouchJoystick.new()
+	focus_joystick._finger = 11
+	focus_joystick.value = Vector2(0.9, 0.0)
+	focus_joystick.sprint_latched = true
+	UiKit.claim(11, focus_joystick)
+	focus_joystick._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	t.check(focus_joystick.value.is_zero_approx(), "application focus loss resets joystick movement")
+	t.check(not focus_joystick.sprint_latched, "application focus loss clears joystick sprint latch")
+	t.check(UiKit.owner_of(11) == null, "application focus loss releases joystick touch claim")
+
+	# A held repeat action must end without firing a final click after focus loss.
+	var focus_button := RoundButton.new()
+	focus_button._finger = 12
+	focus_button._down = true
+	UiKit.claim(12, focus_button)
+	var focus_button_clicked := [false]
+	focus_button.pressed.connect(func(): focus_button_clicked[0] = true)
+	focus_button._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	t.check(not focus_button.is_down(), "application focus loss cancels held action button")
+	t.check(UiKit.owner_of(12) == null, "application focus loss releases action touch claim")
+	t.check(not focus_button_clicked[0], "focus-loss cancellation does not emit a click")
+
 	controller.free()
 	joystick.free()
 	action_button.free()
