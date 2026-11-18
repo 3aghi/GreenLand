@@ -14,8 +14,8 @@ const MERCHANT_OFFSET := {"settlement": Vector2(0.0, 9.5), "mine": Vector2(-1.0,
 static func shop_for(lm: Dictionary, biome: String) -> String:
 	if str(lm.get("kind", "")) == "mine": return "miner_vendor"
 	match biome:
-		"frost_highlands", "glacier": return "frost_trader"
-		"ember_isle", "volcanic": return "forge_merchant"
+		"frost_highlands", "glacier", "snow_forest", "tundra": return "frost_trader"
+		"ember_isle", "volcanic", "crystal_wild": return "forge_merchant"
 		"coral_reef", "shore": return "reef_trader"
 	return "village_merchant"
 

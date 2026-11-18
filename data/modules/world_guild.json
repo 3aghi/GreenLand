@@ -1,0 +1,139 @@
+{
+ "quests": {
+  "guild_bronze": {
+   "name_key": "quest.guild_bronze",
+   "desc_key": "quest.guild_bronze.desc",
+   "objectives": [
+    {
+     "type": "kill",
+     "types": [
+      "grey_wolf",
+      "wolf",
+      "boar",
+      "tusk_boar"
+     ],
+     "count": 10
+    }
+   ],
+   "rewards": {
+    "xp": 120,
+    "items": {
+     "bread": 4
+    }
+   }
+  },
+  "guild_silver": {
+   "name_key": "quest.guild_silver",
+   "desc_key": "quest.guild_silver.desc",
+   "objectives": [
+    {
+     "type": "kill",
+     "types": [
+      "night_slime",
+      "skeleton",
+      "imp"
+     ],
+     "count": 15
+    }
+   ],
+   "rewards": {
+    "xp": 260,
+    "items": {
+     "iron_ingot": 4
+    }
+   }
+  },
+  "guild_gold": {
+   "name_key": "quest.guild_gold",
+   "desc_key": "quest.guild_gold.desc",
+   "objectives": [
+    {
+     "type": "kill",
+     "types": [
+      "brown_bear",
+      "shadow_wolf",
+      "black_alpha_wolf"
+     ],
+     "count": 5
+    },
+    {
+     "type": "dungeon_clear",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 600,
+    "items": {
+     "steel_ingot": 3,
+     "health_potion": 3
+    }
+   }
+  },
+  "guild_platinum": {
+   "name_key": "quest.guild_platinum",
+   "desc_key": "quest.guild_platinum.desc",
+   "objectives": [
+    {
+     "type": "kill",
+     "types": [
+      "rock_golem",
+      "frost_lynx",
+      "ancient_golem"
+     ],
+     "count": 8
+    },
+    {
+     "type": "dungeon_clear",
+     "count": 3
+    }
+   ],
+   "rewards": {
+    "xp": 1400,
+    "items": {
+     "gold_ingot": 4
+    }
+   }
+  },
+  "guild_mythril": {
+   "name_key": "quest.guild_mythril",
+   "desc_key": "quest.guild_mythril.desc",
+   "objectives": [
+    {
+     "type": "kill",
+     "types": [
+      "ember_drake",
+      "glacial_wyrm"
+     ],
+     "count": 3
+    },
+    {
+     "type": "dungeon_clear",
+     "count": 6
+    }
+   ],
+   "rewards": {
+    "xp": 3200,
+    "items": {
+     "mythril_ingot": 3
+    }
+   }
+  },
+  "guild_origin": {
+   "name_key": "quest.guild_origin",
+   "desc_key": "quest.guild_origin.desc",
+   "objectives": [
+    {
+     "type": "dungeon_clear",
+     "count": 8
+    }
+   ],
+   "rewards": {
+    "xp": 7000,
+    "items": {
+     "mythril_ingot": 6,
+     "gold_coin": 10
+    }
+   }
+  }
+ }
+}

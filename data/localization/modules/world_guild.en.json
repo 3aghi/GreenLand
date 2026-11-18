@@ -1,0 +1,14 @@
+{
+  "quest.guild_bronze": "Bronze Adventurer",
+  "quest.guild_bronze.desc": "Defeat 10 wolves and boars.",
+  "quest.guild_silver": "Silver Adventurer",
+  "quest.guild_silver.desc": "Defeat 15 night slimes, skeletons or imps.",
+  "quest.guild_gold": "Gold Adventurer",
+  "quest.guild_gold.desc": "Defeat 5 brown bears or shadow wolves and clear a dungeon.",
+  "quest.guild_platinum": "Platinum Adventurer",
+  "quest.guild_platinum.desc": "Defeat 8 rock golems or frost lynxes and clear 3 dungeons.",
+  "quest.guild_mythril": "Mythril Adventurer",
+  "quest.guild_mythril.desc": "Defeat 3 drakes or wyrms and clear 6 dungeons.",
+  "quest.guild_origin": "Origin Adventurer",
+  "quest.guild_origin.desc": "Clear all 8 dungeons of the world."
+}
