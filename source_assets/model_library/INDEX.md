@@ -2,7 +2,7 @@
 
 Ready-made GLB models for the team. To use one in the game: copy it to `assets/models/<creatures|plants|structures>/<game_id>.glb` (see `assets/models/README.md`; creatures from these packs need `<id>.rot` containing `180`, they face +Z), run the Godot import, check it loads and looks right, then add the mapping to `docs/THIRD_PARTY.md`.
 
-Licences/provenance: see `docs/THIRD_PARTY.md` (owner-supplied, partly unverified — check before shipping).
+Owner confirmation (2026-11-18): every model in this supplied library is approved for use in GreenLand. Where an archive has no named public licence or author, do not infer one; retain known source/author credits. See `docs/THIRD_PARTY.md`.
 
 Ideas: `rpg_items` (weapons/armor/potions for item previews), `modular_women` (female character candidates), `pirate_kit` (ship, cannon, barrels, palm trees), `animated_fish` (fishing + aquarium), `ultimate_food` (crop/food icons or nodes), `ultimate_fantasy_rts` (town buildings, walls, towers), `homely_house_set` (house + fence pieces).
 
@@ -80,6 +80,8 @@ Ideas: `rpg_items` (weapons/armor/potions for item previews), `modular_women` (f
 | worm | 16 | 240 | no |  |
 | yellow_tang | 143 | 1342 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
 | zebra_clown_fish | 160 | 1530 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
+
+Runtime selection (2026-11-18): `clownfish`, `blue_tang` and `butterfly_fish` are copied unchanged to `assets/models/creatures/` with `.rot=180` sidecars. Their `Swimming_*` clips are catalogued below; a runtime swim-state mapping is still required before animation is guaranteed in gameplay.
 
 ## avatars_100_r1
 
@@ -654,7 +656,7 @@ Ideas: `rpg_items` (weapons/armor/potions for item previews), `modular_women` (f
 
 Whole packs as downloaded: `stylized_plant_pack`, `nature_asset_pack_handpainted`, `low_poly_flower_bed`, `free_forest_bits`, `dreamweaver_flower`, `stylized_flower`, `hand_painted_lotus_plant`, `fantasy_collection/` (gltf, 211k triangles — use single pieces only). Ready single plants are already split in `assets/models/flora/` (list: `data/flora.json`). To add another piece: add a line to `SPECS` in `tools/flora/export_flora.gd` and run `godot --headless --path . -s res://tools/flora/export_flora.gd`; to see what is in a pack use `tools/shot/model_shot.tscn`.
 
-## owner_characters (owner-supplied FBX, 2026-11-16 — licence UNKNOWN, owner approved use in GreenLand)
+## owner_characters (owner-supplied FBX, 2026-11-16 — owner-approved for GreenLand use on 2026-11-18; public licence not asserted)
 
 Four very high-detail anime-style characters as delivered (binary FBX, **no skeleton, no animation, no embedded textures**; the textures `*_basecolor/metallic/normal/roughness.jpg` they reference — in `<Name>.fbm\` folders — were not included, so they are currently untextured). Each is ONE mesh of ~0.97 M triangles (500-660 k vertices), 1 UV set, normalised to 1.0 unit tall, T-pose, facing +X. Far too heavy for a phone: the game uses the optimised, rigged versions built by `tools/owner_chars/` into `assets/characters/owner/` (see `tools/owner_chars/README.md`).
 
@@ -667,7 +669,7 @@ Four very high-detail anime-style characters as delivered (binary FBX, **no skel
 
 If you have the texture files, put them in `source_assets/model_library/owner_characters/textures/<Name>/` (any of `*_basecolor.jpg`, `*_normal.jpg`, `*_roughness.jpg`, `*_metallic.jpg`) and re-run `tools/owner_chars/build_all.sh`.
 
-## cooking_assets (owner-supplied GLB kitchen set, 2026-11-16 — licence UNKNOWN)
+## cooking_assets (owner-supplied GLB kitchen set, 2026-11-16 — owner-approved for GreenLand use on 2026-11-18; public licence not asserted)
 
 130 small kitchen props (knives, pans, pots, glasses, stoves, fridge, appliances, utensils), static, mostly low poly. Library only so far — candidates for a cooking station / kitchen decor / food-crafting item previews. Files renamed to snake_case; duplicates got a `_2`/`_3` suffix; the original file name is in the last column. Heavy ones: `mesh_strainer` (24 k tris), `strainer` (12 k), `grater` (10 k), `box_grater` (9.5 k), `rice_cooker` (7 k) — decimate before using in game.
 

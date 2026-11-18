@@ -15,3 +15,9 @@ Rules the loader applies automatically:
   by state. Models without clips still get a simple body sway/bounce.
 - Keep each model under ~5 MB / 20k triangles for phones. Check the licence (CC0 or CC-BY is fine; note the author in
   `assets/CREDITS.md`).
+
+
+## Aquatic model notes
+
+- Reef fish copied from `source_assets/model_library/animated_fish/` use `Swimming_Normal`, `Swimming_Fast` and `Swimming_Impulse` animation clips. The current generic model override aliases idle/walk/run/gallop, so a swim-state/clip mapping must be added by the runtime owner before these clips are relied on in gameplay.
+- Owner-supplied library models are approved for GreenLand use by the project owner (2026-11-18); keep the source and attribution records in `assets/CREDITS.md` and `docs/THIRD_PARTY.md`.
