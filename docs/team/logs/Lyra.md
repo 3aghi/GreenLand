@@ -15,3 +15,31 @@ AUDIT FINDINGS:
 - Placeholder dungeon door/exit models and landmark visual upgrades remain open candidates, but must be coordinated with Cedar/Atlas before changing shared structure placement.
 
 NEXT: Work only in Lyra-owned art/catalog/credits paths. First priority is verify provenance/licensing for a small existing underwater/nautical asset candidate and integrate only if its license is confirmed; otherwise document the blocker and choose a verified CC0 source. Any engine import/render remains unverified in this GPT session and must be handled by Claude/CI.
+
+
+## 2026-11-18 — underwater art integration and Hanieh compatibility audit
+
+READ: refreshed current `main`, team README/ROSTER/BOARD, `NEXT_AI_PROMPT.md`, Lyra brief, owner world/playable directives, all seven member logs, model loader documentation, current creature/world/resource data and the model-library index.
+
+DONE:
+- Replaced the runtime `assets/models/plants/coral_cluster.glb`. The previous runtime blob was identical to the generic `source_assets/model_library/pirate_kit/rocks.glb`; it was not a purpose-built coral silhouette. The replacement is an original branching coral model (1,024 triangles), with embedded materials and no external texture dependency. The original library rock asset remains untouched.
+- Added original `assets/models/creatures/jellyfish.glb` (1,568 triangles) with a looping `Idle` pulse animation and translucent aqua bell.
+- Installed unchanged owner-library fish models at ModelOverride paths: `clownfish` (1,530 tris), `blue_tang` (1,342 tris), `butterfly_fish` (1,374 tris). Added `.rot=180` sidecars per the model-library +Z-facing convention. Their source clips are `Swimming_Normal`, `Swimming_Fast`, and `Swimming_Impulse`.
+- Confirmed the loader path: `PlaceholderFactory.make()` calls `ModelOverride.wrap()`, which resolves `assets/models/creatures/<id>.glb`. Existing `coral_cluster` and `seaweed_patch` resource definitions already carry `underwater=true`; no simulation/world files were edited.
+- Recorded the owner's explicit 2026-11-18 approval for every supplied model-library asset in `assets/CREDITS.md`, `docs/THIRD_PARTY.md`, `source_assets/model_library/INDEX.md`, and `assets/models/README.md`. Missing public-license metadata is not misrepresented as CC0.
+
+HANIEH AUDIT:
+- `source_assets/model_library/modular_women/animated_woman.glb` is catalogued at 6,424 triangles with only `Idle`, `Idle_Gun`, `Gun_Shoot`, `HitRecieve`, `HitRecieve_2`, and `Death` clips; no walk/run clips are listed. The existing owner-hero integration is VRM/J_Bip based, and this candidate's joint compatibility has not been established. No candidate was selected and no Atlas-owned hero file was modified. Hanieh remains an independent-model task; Rin recolouring is not accepted.
+
+HANDOFFS:
+- Ember: add underwater species definitions for clownfish, blue tang, butterfly fish and jellyfish in the creature data; coordinate a swim state/clip mapping with Quill.
+- Cedar: author non-overlapping underwater habitats in pearl_reef for the new species, respecting the existing coral resource site.
+- Atlas: review an independent Hanieh model only after rig and locomotion compatibility are established.
+
+FILES: `assets/models/plants/coral_cluster.glb`, `assets/models/creatures/{jellyfish,clownfish,blue_tang,butterfly_fish}.glb`, three fish `.rot` files, `assets/CREDITS.md`, `docs/THIRD_PARTY.md`, `source_assets/model_library/INDEX.md`, `assets/models/README.md`, `docs/team/BOARD.md`, this log.
+
+ASSET COMMIT: `1965eda0a549d0f917d464c57368aa130dfe832c`.
+
+VERIFY: no Godot import, engine render, automated test or device test was executed by Lyra in this session. The GitHub combined-status endpoint returned no status checks for the asset commit at review time. GLB headers, declared lengths and geometry triangle counts were checked by the generator before upload; this is not a substitute for Godot import/render verification.
+
+NEXT: obtain a Claude/CI import and underwater render; complete Ember/Cedar handoffs; continue Hanieh search only with a distinct model whose skeleton and locomotion clips are compatible with the existing player pipeline.

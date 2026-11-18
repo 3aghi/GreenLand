@@ -81,7 +81,7 @@ Ideas: `rpg_items` (weapons/armor/potions for item previews), `modular_women` (f
 | yellow_tang | 143 | 1342 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
 | zebra_clown_fish | 160 | 1530 | yes | Attack, Death, Out_Of_Water, Swimming_Fast, Swimming_Impulse, Swimming_Normal |
 
-Runtime selection (2026-11-18): `clownfish`, `blue_tang` and `butterfly_fish` are copied unchanged to `assets/models/creatures/` with `.rot=180` sidecars. Their `Swimming_*` clips are catalogued below; a runtime swim-state mapping is still required before animation is guaranteed in gameplay.
+Runtime selection (2026-11-18): `clownfish` (1,530 tris), `blue_tang` (1,342) and `butterfly_fish` (1,374) are copied unchanged to `assets/models/creatures/` with `.rot=180` sidecars. Their `Swimming_*` clips are catalogued below; their creature-data registration and runtime swim-state mapping are still pending.
 
 ## avatars_100_r1
 
