@@ -8,6 +8,7 @@ extends SimSystem
 const THINK_TICKS := 4
 const AGGRO_RANGE := 18.0
 const MELEE_RANGE := 1.7
+const WANDER_ACTIVE_M := 90.0
 
 func tick(sim: Simulation, _dt: float) -> void:
 	if sim.world.tick % THINK_TICKS != 0: return
@@ -21,6 +22,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 			sim.emit_event({"type": Ids.EVT_CREATURE_STATE, "creature": str(cid), "stunned": false, "tame_progress": float(creature.get("tame_progress", 0.0))})
 		var def := sim.data.get_def("creatures", str(creature.get("type", "")))
 		var owner := str(creature.get("owner", ""))
+		var medium := CreatureMedium.medium_of(def)
 		var target_id := owner if bool(creature.get("tamed", false)) else _nearest_player(sim, creature)
 		# Habitat creatures are leashed: with no target, or when dragged past the leash, they walk back home.
 		if creature.has("home") and not bool(creature.get("tamed", false)):
@@ -33,11 +35,13 @@ func tick(sim: Simulation, _dt: float) -> void:
 				var back_step := minf(away, float(def.get("speed", 2.0)) * THINK_TICKS * Simulation.TICK_DT)
 				var bx := here.x + back.x * back_step
 				var bz := here.z + back.y * back_step
-				if not TerrainSampler.is_water(sim.world.world_seed, bx, bz):
-					creature["pos"] = Vector3(bx, TerrainSampler.height_at(sim.world.world_seed, bx, bz), bz)
+				if CreatureMedium.can_enter(medium, sim.world.world_seed, bx, bz):
+					creature["pos"] = CreatureMedium.place(creature, def, sim.world.world_seed, bx, bz)
 					sim.emit_event({"type": Ids.EVT_CREATURE_MOVED, "creature": str(cid), "pos": creature["pos"]})
 				continue
-		if target_id.is_empty(): continue
+		if target_id.is_empty():
+			if bool(def.get("wander", false)) and not bool(creature.get("tamed", false)): _wander(sim, str(cid), creature, def, medium)
+			continue
 		if not sim.world.players.has(target_id): continue
 		var player: Dictionary = sim.world.players[target_id]
 		var from: Vector3 = creature.get("pos", Vector3.ZERO)
@@ -70,6 +74,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 			delta = -delta
 			should_chase = true
 		elif not should_chase:
+			if bool(def.get("wander", false)) and not bool(creature.get("tamed", false)): _wander(sim, str(cid), creature, def, medium)
 			continue
 		if near_safe and distance <= MELEE_RANGE and not bool(creature.get("tamed", false)):
 			continue  # do not attack while player is near fire/hearth
@@ -82,8 +87,10 @@ func tick(sim: Simulation, _dt: float) -> void:
 		var step := minf(distance - MELEE_RANGE * 0.75, speed * THINK_TICKS * Simulation.TICK_DT)
 		var next_x := from.x + direction.x * step
 		var next_z := from.z + direction.y * step
-		if TerrainSampler.is_water(sim.world.world_seed, next_x, next_z): continue
-		creature["pos"] = Vector3(next_x, TerrainSampler.height_at(sim.world.world_seed, next_x, next_z), next_z)
+		if not CreatureMedium.can_enter(medium, sim.world.world_seed, next_x, next_z): continue
+		if CreatureMedium.swims(medium) and TerrainSampler.is_water(sim.world.world_seed, next_x, next_z):
+			creature["swim_y"] = to.y + 0.6                    # swimmers follow a diver up and down
+		creature["pos"] = CreatureMedium.place(creature, def, sim.world.world_seed, next_x, next_z)
 		sim.emit_event({"type": Ids.EVT_CREATURE_MOVED, "creature": str(cid), "pos": creature["pos"]})
 
 func _nearest_player(sim: Simulation, creature: Dictionary) -> String:
@@ -112,3 +119,31 @@ func _attack_player(sim: Simulation, creature_id: String, creature: Dictionary, 
 	sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": player["hp"], "food": player["food"], "water": player["water"], "to": pid})
 	if float(player["hp"]) <= 0.0:
 		sim.emit_event({"type": Ids.EVT_PLAYER_DIED, "player": pid, "cause": creature_id})
+
+## Idle roaming for creatures with `wander` (water / amphibious animals, birds): a slowly changing heading, kept inside the leash
+## and inside the creature's medium. Only near players (no point simulating empty ocean).
+func _wander(sim: Simulation, cid: String, creature: Dictionary, def: Dictionary, medium: String) -> void:
+	var here: Vector3 = creature.get("pos", Vector3.ZERO)
+	var watched := false
+	for pid in sim.world.players:
+		var pp: Vector3 = (sim.world.players[pid] as Dictionary).get("pos", Vector3.ZERO)
+		if Vector2(pp.x - here.x, pp.z - here.z).length() < WANDER_ACTIVE_M:
+			watched = true
+			break
+	if not watched: return
+	if not creature.has("wander_dir") or sim.rng.randf() < 0.07: creature["wander_dir"] = sim.rng.randf_range(0.0, TAU)
+	var ang := float(creature["wander_dir"])
+	if creature.has("home"):
+		var home: Vector3 = creature["home"]
+		var leash := float(creature.get("leash", 0.0))
+		if leash > 0.0 and Vector2(here.x - home.x, here.z - home.z).length() > leash:
+			ang = atan2(home.z - here.z, home.x - here.x)
+	var step := float(def.get("speed", 2.0)) * 0.35 * THINK_TICKS * Simulation.TICK_DT
+	var nx := here.x + cos(ang) * step
+	var nz := here.z + sin(ang) * step
+	if not CreatureMedium.can_enter(medium, sim.world.world_seed, nx, nz):
+		creature["wander_dir"] = ang + PI * (0.5 + sim.rng.randf())          # turn away from the shore / the open sea
+		return
+	if sim.rng.randf() < 0.12: creature["swim_y"] = lerpf(-1.0, Seabed.height_at(sim.world.world_seed, nx, nz) + 1.0, sim.rng.randf())
+	creature["pos"] = CreatureMedium.place(creature, def, sim.world.world_seed, nx, nz)
+	sim.emit_event({"type": Ids.EVT_CREATURE_MOVED, "creature": cid, "pos": creature["pos"]})

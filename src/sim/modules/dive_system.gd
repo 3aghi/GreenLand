@@ -75,6 +75,20 @@ func _set_diving(sim: Simulation, pid: String, p: Dictionary, value: bool) -> vo
 	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"diving": value}})
 	sim.emit_event({"type": Ids.EVT_OXYGEN, "player": pid, "oxygen": float(p["oxygen"]), "submerged": false, "player_fields": {"oxygen": float(p["oxygen"]), "diving": value}, "to": pid})
 
+## A rider on a water-going mount (dolphin, turtle, otter, serpent) enters the water with it.
+static func start_dive(sim: Simulation, pid: String, p: Dictionary) -> void:
+	p["diving"] = true
+	p["oxygen"] = float(p.get("oxygen", OXY_MAX))
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"diving": true}})
+	sim.emit_event({"type": Ids.EVT_OXYGEN, "player": pid, "oxygen": float(p["oxygen"]), "submerged": false, "player_fields": {"oxygen": float(p["oxygen"]), "diving": true}, "to": pid})
+
+## Does the rider's mount give him air? (Any water-going mount carries its rider's breath.)
+static func mount_gives_air(sim: Simulation, p: Dictionary) -> bool:
+	var mid := str(p.get("mount_id", ""))
+	if mid.is_empty() or not sim.world.creatures.has(mid): return false
+	var def := sim.data.get_def("creatures", str((sim.world.creatures[mid] as Dictionary).get("type", "")))
+	return CreatureMedium.swims(CreatureMedium.medium_of(def))
+
 ## Called by MovementSystem after an accepted move: reaching land ends the dive.
 static func after_move(sim: Simulation, pid: String, p: Dictionary) -> void:
 	if not is_diving(p): return
@@ -102,6 +116,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 		var sub := submerged(p)
 		var oxy := float(p.get("oxygen", OXY_MAX))
 		var before := oxy
+		if sub and mount_gives_air(sim, p): sub = false
 		if sub:
 			var drain := OXY_DRAIN_PER_S * (BREATH_DRAIN_MULT if StatusEffectSystem.has(p, "breath") else 1.0)
 			oxy = maxf(0.0, oxy - drain * dt)

@@ -32,3 +32,9 @@ DONE: host DiveSystem (module) + Seabed + movement/vehicle hooks + air_bubble_po
 RULES: walking into water is still refused; only a player with p.diving moves through water (3D, swim speed 2.6 host / 2.0 client). Entering needs water within 3.5 m; leaving needs dry land (stepping on land ends the dive). Oxygen drains only when feet < -1.6 (head under).
 PROBLEMS: terrain sheet is hidden while submerged (replaced by the 220 m seabed mesh) so objects/trees underwater are not drawn; HUD buttons (right edge, y 196..316) not tested on a phone; no underwater creatures/resources yet.
 NEXT (for Cedar/Lyra): map 13 Colora can reuse `dive`; coral/jellyfish models; underwater resource nodes (kelp, pearls).
+
+## 2026-11-19 — Ember — locomotion media, sea fauna, water pets/mounts/boss
+DONE: CreatureMedium (land/surface/aquatic/amphibious/air/all) drives creature AI (chase, leash, wander when a player is within 90 m); AquaticSpawnSystem (ambient sea life by depth, one kraken boss per deep diver); water mounts (rider auto-dives, mount gives air, aquatic-only mounts refuse land with mount_water_only); new creatures in data/modules/underwater.json: river_otter, ink_octopus (pets), tide_turtle, silver_dolphin, tempest_serpent (mounts), kraken (boss); procedural models in AquaticModels. Tests: tests/cases/test_creature_media.gd.
+CHANGE: wild flying creatures now hover at fly_height instead of terrain height.
+PROBLEMS: new models not yet rendered in a screenshot; kraken uses BossPhasesSystem only if boss flag is honoured (tested spawn, not full fight).
+NEXT: render shot of new models, underwater resources (kelp, pearls), coral/jellyfish (Lyra).

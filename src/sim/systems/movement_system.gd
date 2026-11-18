@@ -25,13 +25,18 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if StatusEffectSystem.has(p, "swift"): move_speed *= Rules.SWIFT_MULT
 	var mount_id := str(p.get("mount_id", ""))
 	var flying := false
+	var swim_ride := false       # on a water-going mount (dolphin, turtle, otter, serpent) and heading into / through water
 	var will_check_fly := not mount_id.is_empty() and sim.world.creatures.has(mount_id)
 	if not mount_id.is_empty() and sim.world.creatures.has(mount_id):
 		var mount: Dictionary = sim.world.creatures[mount_id]
 		var mdef := sim.data.get_def("creatures", str(mount.get("type", "")))
 		move_speed = float(mdef.get("speed", move_speed)) * 1.15
 		# Flying mounts (dragons) — Utopia-style limited flight with stamina
-		flying = bool(p.get("mount_can_fly", false)) or bool(mdef.get("can_fly", false))
+		var mmed := CreatureMedium.medium_of(mdef)
+		swim_ride = CreatureMedium.swims(mmed) and (DiveSystem.is_diving(p) or TerrainSampler.is_water(sim.world.world_seed, target_pos.x, target_pos.z))
+		if swim_ride and CreatureMedium.lives_in_water_only(mmed) and not TerrainSampler.is_water(sim.world.world_seed, target_pos.x, target_pos.z):
+			return Simulation.fail("mount_water_only")            # a dolphin cannot carry its rider onto the beach
+		flying = (bool(p.get("mount_can_fly", false)) or bool(mdef.get("can_fly", false))) and not swim_ride
 		if flying:
 			var stam := float(mount.get("pet_stamina", 100.0))
 			if stam <= 0.0:
@@ -55,9 +60,11 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 			p["vehicle"] = ""
 			target_pos.y = TerrainSampler.height_at(sim.world.world_seed, target_pos.x, target_pos.z)
 			sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": ""}, "to": pid})
-	elif DiveSystem.is_diving(p) and mount_id.is_empty():
+	elif (DiveSystem.is_diving(p) and mount_id.is_empty()) or swim_ride:
 		# Swimming / diving (DiveSystem): moves through water in 3D; stepping onto land ends the dive after the move is accepted.
-		move_speed = DiveSystem.SWIM_SPEED
+		# A water mount carries its rider at the mount's own speed.
+		if mount_id.is_empty(): move_speed = DiveSystem.SWIM_SPEED
+		elif not DiveSystem.is_diving(p): DiveSystem.start_dive(sim, pid, p)
 		target_pos = DiveSystem.clamp_target(sim.world.world_seed, target_pos)
 	elif not flying:
 		if TerrainSampler.is_water(sim.world.world_seed, target_pos.x, target_pos.z):

@@ -109,6 +109,7 @@ const _KIND := {
 	"night_slime": "slime", "rock_golem": "golem", "gl_crystal_golem": "golem", "ancient_golem": "golem",
 	"imp": "imp", "skeleton": "skeleton", "gl_scorpion": "scorpion", "gl_turtle": "turtle", "mossback_turtle": "turtle",
 	"ember_drake": "dragon", "glacial_wyrm": "dragon",
+	"river_otter": "quad", "tide_turtle": "turtle", "silver_dolphin": "aquatic", "ink_octopus": "aquatic", "tempest_serpent": "aquatic", "kraken": "aquatic",
 	"ice_revenant": "skeleton", "crystal_sentry": "golem", "frost_warden": "golem", "crystal_colossus": "golem", "star_keeper": "skeleton", "origin_sentinel": "golem",
 }
 
@@ -125,6 +126,7 @@ static func make(id: String) -> Node3D:
 		"scorpion": n = _scorpion()
 		"turtle": n = _turtle(id)
 		"dragon": n = _dragon(id)
+		"aquatic": n = AquaticModels.make(id)
 	return n
 
 # ---------------------------------------------------------------------------
@@ -153,6 +155,9 @@ static func _quad_spec(id: String) -> Dictionary:
 			sp.merge({"coat": c, "belly": c.lightened(0.28), "legc": c.darkened(0.15), "bl": 0.62, "bh": 0.28, "bw": 0.2, "legl": 0.5, "legt": 0.055,
 				"neck_ang": 0.45, "nl": 0.26, "thigh": 0.85, "hw": 0.12, "hh": 0.125, "hl": 0.3, "sl": 0.2, "ear": "point_tall", "tail": "bushy", "hoof": false, "tail_col": c.darkened(0.2),
 				"ruff": c.lightened(0.1), "eye_glow": Color("#FF3030") if id == "shadow_wolf" else Color(0, 0, 0, 0)}, true)
+		"river_otter":
+			sp.merge({"coat": Color("#7A5A3C"), "belly": Color("#D8C2A0"), "legc": Color("#5A4028"), "bl": 0.5, "bh": 0.17, "bw": 0.13, "legl": 0.16, "legt": 0.045,
+				"neck_ang": 0.45, "nl": 0.12, "hw": 0.1, "hh": 0.09, "hl": 0.2, "sl": 0.1, "ear": "side", "tail": "short", "hoof": false, "tail_col": Color("#6A4C32"), "muzzle": Color("#D8C2A0")}, true)
 		"gl_fox":
 			sp.merge({"coat": Color("#D2762E"), "belly": Color("#F4E6D0"), "legc": Color("#3B2A22"), "bl": 0.4, "bh": 0.2, "bw": 0.14, "legl": 0.3, "legt": 0.04,
 				"neck_ang": 0.5, "nl": 0.16, "hw": 0.09, "hh": 0.09, "hl": 0.2, "sl": 0.15, "ear": "point_tall", "tail": "bushy_big", "hoof": false, "tail_col": Color("#D2762E"),
@@ -646,11 +651,12 @@ static func _scorpion() -> Node3D:
 
 static func _turtle(id: String) -> Node3D:
 	var moss := id == "mossback_turtle"
-	var shell := Color("#477B56") if moss else Color("#4C8B61")
-	var skin := Color("#8BAE79") if moss else Color("#9AA66A")
+	var tide := id == "tide_turtle"
+	var shell := Color("#477B56") if moss else (Color("#2F7C8C") if tide else Color("#4C8B61"))
+	var skin := Color("#8BAE79") if moss else (Color("#7FB6A8") if tide else Color("#9AA66A"))
 	var root := Node3D.new()
 	var rig := _pivot(root, "rig", Vector3.ZERO)
-	rig.scale = Vector3.ONE * (1.9 if moss else 0.85)
+	rig.scale = Vector3.ONE * (1.9 if moss else (1.6 if tide else 0.85))
 	var body := _pivot(rig, "body", Vector3(0, 0.3, 0))
 	ell(body, Vector3(0.55, 0.3, 0.68), shell, Vector3(0, 0.15, 0))
 	ell(body, Vector3(0.5, 0.22, 0.62), shell.lightened(0.1), Vector3(0, 0.3, 0))

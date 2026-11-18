@@ -5,5 +5,11 @@
   "ui.oxygen": "Breath",
   "ui.drowning": "Drowning!",
   "ui.dive_no_water": "No water nearby",
-  "ui.dive_swim_to_shore": "Swim to the shore first"
+  "ui.dive_swim_to_shore": "Swim to the shore first",
+  "creature.river_otter": "River Otter",
+  "creature.tide_turtle": "Tide Turtle",
+  "creature.silver_dolphin": "Silver Dolphin",
+  "creature.ink_octopus": "Ink Octopus",
+  "creature.tempest_serpent": "Tempest Serpent",
+  "creature.kraken": "Kraken"
 }

@@ -5,5 +5,11 @@
   "ui.oxygen": "نفس",
   "ui.drowning": "در حال غرق شدن!",
   "ui.dive_no_water": "آبی نزدیک نیست",
-  "ui.dive_swim_to_shore": "اول به ساحل شنا کن"
+  "ui.dive_swim_to_shore": "اول به ساحل شنا کن",
+  "creature.river_otter": "سمور رودخانه",
+  "creature.tide_turtle": "لاک‌پشت جزر و مد",
+  "creature.silver_dolphin": "دلفین نقره‌ای",
+  "creature.ink_octopus": "اختاپوس مرکبی",
+  "creature.tempest_serpent": "مار طوفان",
+  "creature.kraken": "کراکن"
 }

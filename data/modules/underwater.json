@@ -29,5 +29,206 @@
       "xp": 14,
       "player_level": 12
     }
+  },
+  "creatures": {
+    "river_otter": {
+      "name_key": "creature.river_otter",
+      "behavior": "passive",
+      "hp": 22,
+      "speed": 3.6,
+      "damage": 0,
+      "loot": {
+        "raw_meat": 1,
+        "hide": 1
+      },
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "shore_fish",
+          "reef_fish"
+        ],
+        "difficulty": 3,
+        "role": "companion",
+        "requires_stun": false
+      },
+      "night_only": false,
+      "size": 0.7,
+      "medium": "amphibious",
+      "wander": true,
+      "spawn": {
+        "water": {
+          "min_depth": 0.5,
+          "max_depth": 5.0,
+          "weight": 3
+        }
+      }
+    },
+    "tide_turtle": {
+      "name_key": "creature.tide_turtle",
+      "behavior": "passive",
+      "hp": 80,
+      "speed": 2.4,
+      "damage": 0,
+      "loot": {
+        "shell": 2,
+        "raw_meat": 2,
+        "leather": 1
+      },
+      "tameable": true,
+      "rideable": true,
+      "taming": {
+        "foods": [
+          "seaweed",
+          "moss"
+        ],
+        "difficulty": 4,
+        "role": "mount",
+        "requires_stun": false,
+        "required_feed_count": 4,
+        "capture_tool": "saddle"
+      },
+      "night_only": false,
+      "size": 1.7,
+      "medium": "amphibious",
+      "wander": true,
+      "xp": 40,
+      "spawn": {
+        "water": {
+          "min_depth": 1.0,
+          "max_depth": 7.0,
+          "weight": 2
+        }
+      }
+    },
+    "silver_dolphin": {
+      "name_key": "creature.silver_dolphin",
+      "behavior": "passive",
+      "hp": 70,
+      "speed": 5.8,
+      "damage": 0,
+      "loot": {
+        "raw_meat": 3,
+        "fang": 1
+      },
+      "tameable": true,
+      "rideable": true,
+      "taming": {
+        "foods": [
+          "reef_fish",
+          "shore_fish",
+          "deep_fish"
+        ],
+        "difficulty": 5,
+        "role": "mount",
+        "requires_stun": false,
+        "required_feed_count": 6,
+        "capture_tool": "saddle"
+      },
+      "night_only": false,
+      "size": 1.9,
+      "medium": "aquatic",
+      "wander": true,
+      "xp": 60,
+      "depth_pref": 0.2,
+      "spawn": {
+        "water": {
+          "min_depth": 4.0,
+          "max_depth": 30.0,
+          "weight": 3
+        }
+      }
+    },
+    "ink_octopus": {
+      "name_key": "creature.ink_octopus",
+      "behavior": "neutral",
+      "hp": 38,
+      "speed": 2.8,
+      "damage": 6,
+      "loot": {
+        "raw_meat": 2,
+        "shell": 1
+      },
+      "tameable": true,
+      "taming": {
+        "foods": [
+          "shell",
+          "seaweed"
+        ],
+        "difficulty": 4,
+        "role": "companion",
+        "requires_stun": false
+      },
+      "night_only": false,
+      "size": 1.1,
+      "medium": "aquatic",
+      "wander": true,
+      "depth_pref": 0.9,
+      "spawn": {
+        "water": {
+          "min_depth": 2.0,
+          "max_depth": 30.0,
+          "weight": 2
+        }
+      }
+    },
+    "tempest_serpent": {
+      "name_key": "creature.tempest_serpent",
+      "behavior": "hostile",
+      "hp": 150,
+      "speed": 6.2,
+      "damage": 19,
+      "loot": {
+        "crystal": 3,
+        "fang": 2,
+        "coin": 40
+      },
+      "tameable": true,
+      "rideable": true,
+      "taming": {
+        "foods": [
+          "thunderfin",
+          "moon_koi"
+        ],
+        "difficulty": 8,
+        "role": "mount",
+        "requires_stun": true,
+        "required_feed_count": 8,
+        "capture_tool": "saddle"
+      },
+      "night_only": false,
+      "size": 2.1,
+      "medium": "all",
+      "can_fly": true,
+      "fly_height": 6.0,
+      "wander": true,
+      "xp": 150,
+      "spawn": {
+        "water": {
+          "min_depth": 10.0,
+          "max_depth": 40.0,
+          "weight": 0.15
+        }
+      }
+    },
+    "kraken": {
+      "name_key": "creature.kraken",
+      "behavior": "hostile",
+      "hp": 650,
+      "speed": 3.2,
+      "damage": 24,
+      "boss": true,
+      "loot": {
+        "adamant_shard": 2,
+        "crystal": 6,
+        "shell": 8,
+        "coin": 120
+      },
+      "tameable": false,
+      "night_only": false,
+      "size": 3.4,
+      "medium": "aquatic",
+      "depth_pref": 0.7,
+      "xp": 600
+    }
   }
 }

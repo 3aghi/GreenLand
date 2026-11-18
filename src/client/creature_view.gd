@@ -112,7 +112,7 @@ func set_target(pos: Vector3) -> void:
 	_target = pos
 	var direction := pos - position
 	direction.y = 0.0
-	_has_target = direction.length_squared() > ARRIVAL_DISTANCE * ARRIVAL_DISTANCE
+	_has_target = direction.length_squared() > ARRIVAL_DISTANCE * ARRIVAL_DISTANCE or absf(pos.y - position.y) > 0.15     # swimmers / flyers also move vertically
 	if _has_target:
 		_target_yaw = atan2(-direction.x, -direction.z)
 	elif not animation.is_busy():

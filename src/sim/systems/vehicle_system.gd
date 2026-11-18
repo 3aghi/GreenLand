@@ -22,7 +22,7 @@ func _cmd_mount(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if Vector2(player_pos.x - creature_pos.x, player_pos.z - creature_pos.z).length() > Rules.INTERACT_REACH: return Simulation.fail("too_far")
 	if InventoryOps.count(sim.world.players[pid]["inv"], "saddle") < 1: return Simulation.fail("need_saddle")
 	if not str(player.get("mount_id", "")).is_empty(): return Simulation.fail("already_mounted")
-	if DiveSystem.is_diving(player): return Simulation.fail("diving")
+	if DiveSystem.is_diving(player) and not CreatureMedium.swims(CreatureMedium.medium_of(def)): return Simulation.fail("diving")
 	if MountKnockoff.remount_blocked(sim, player): return Simulation.fail("mount_startled")   # just shot out of the saddle
 	player["mount_id"] = cid
 	creature["mounted_by"] = pid
