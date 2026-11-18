@@ -97,6 +97,21 @@ func run(t: TestCtx) -> void:
 	t.check(ridge_distance < 7.2, "camera boom retracts before crossing a terrain ridge")
 	t.check(ridge_distance >= CameraRig.MIN_COLLISION_DISTANCE, "camera boom preserves a safe minimum distance")
 
+	# Deep swimming moves the camera pivot below the waterline so SkyView can fade underwater.
+	var water_level := Rules.WATER_LEVEL
+	var water_rig := CameraRig.new()
+	var surface_pivot := water_rig._camera_pivot_for(Vector3(0.0, water_level + 0.2, 0.0))
+	var dive_pivot := water_rig._camera_pivot_for(Vector3(0.0, water_level - 1.0, 0.0))
+	t.check(surface_pivot.y > water_level, "above-water camera keeps its normal shoulder-height pivot")
+	t.check(is_equal_approx(dive_pivot.y, water_level - CameraRig.UNDERWATER_PIVOT_DEPTH), "deep-swim camera pivot moves below the waterline")
+	var underwater_position := water_rig._constrain_camera_position(dive_pivot, Vector3(0.0, water_level + 2.0, 0.0))
+	t.check(underwater_position.y <= water_level - CameraRig.UNDERWATER_SURFACE_MARGIN, "underwater camera remains below the surface")
+	var above_water_position := water_rig._constrain_camera_position(surface_pivot, Vector3(0.0, water_level - 2.0, 0.0))
+	t.check(above_water_position.y >= water_level + 0.3, "above-water camera still respects the water-plane floor")
+	water_rig.terrain_height = func(_x: float, _z: float) -> float: return water_level - 8.0
+	var seabed_safe_position := water_rig._constrain_camera_position(dive_pivot, Vector3(0.0, water_level + 2.0, 0.0))
+	t.check(seabed_safe_position.y >= water_level - 8.0 + CameraRig.GROUND_MARGIN, "underwater camera preserves seabed clearance")
+
 	coarse.follow(Vector3(3.0, 1.0, 7.0), 0.0, false)
 	coarse.snap_to_target()
 	t.check(coarse._smoothed.is_equal_approx(Vector3(3.0, 1.0, 7.0)), "snap_to_target immediately updates the follow pivot")
@@ -109,3 +124,4 @@ func run(t: TestCtx) -> void:
 	terrain_ridge.free()
 	modal_rig.free()
 	focus_rig.free()
+	water_rig.free()
