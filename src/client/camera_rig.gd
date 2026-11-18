@@ -34,6 +34,9 @@ const BOOM_SAMPLE_SPACING := 0.75
 const BOOM_RETRACT_PADDING := 0.2
 const BOOM_RETRACT_SPEED := 24.0
 const BOOM_EXTEND_SPEED := 5.0
+const UNDERWATER_TRIGGER_DEPTH := 0.9
+const UNDERWATER_PIVOT_DEPTH := 1.1
+const UNDERWATER_SURFACE_MARGIN := 0.35
 
 var camera: Camera3D = null
 var terrain_height: Callable = Callable()
@@ -94,7 +97,7 @@ func _process(delta: float) -> void:
 func _update_camera_transform(delta: float = 0.0) -> void:
 	if camera == null or not camera.is_inside_tree():
 		return
-	var pivot := _smoothed + Vector3(0, PIVOT_HEIGHT, 0)
+	var pivot := _camera_pivot_for(_smoothed)
 	var dir := Basis(Vector3.UP, yaw) * Vector3(0, sin(pitch), cos(pitch))
 	var safe_distance := _terrain_safe_distance(pivot, dir, distance)
 	if delta <= 0.0:
@@ -105,13 +108,32 @@ func _update_camera_transform(delta: float = 0.0) -> void:
 		var boom_weight := 1.0 - exp(-response_speed * delta)
 		_resolved_distance = lerpf(_resolved_distance, safe_distance, boom_weight)
 	var cam_pos := pivot + dir * _resolved_distance
-	var floor_y := Rules.WATER_LEVEL + 0.3
-	if terrain_height.is_valid():
-		floor_y = maxf(floor_y, float(terrain_height.call(cam_pos.x, cam_pos.z)) + GROUND_MARGIN)
-	if cam_pos.y < floor_y:
-		cam_pos.y = floor_y
+	cam_pos = _constrain_camera_position(pivot, cam_pos)
 	camera.global_position = cam_pos
 	camera.look_at(pivot, Vector3.UP)
+
+## Keep the camera target below the surface while the avatar is swimming deeply enough
+## for the existing PlayerView swim threshold. This lets SkyView's underwater blend follow
+## the actual camera instead of leaving it stranded above the water plane.
+func _camera_pivot_for(player_position: Vector3) -> Vector3:
+	var pivot := player_position + Vector3(0.0, PIVOT_HEIGHT, 0.0)
+	if player_position.y <= Rules.WATER_LEVEL - UNDERWATER_TRIGGER_DEPTH:
+		pivot.y = minf(pivot.y, Rules.WATER_LEVEL - UNDERWATER_PIVOT_DEPTH)
+	return pivot
+
+## Water is a floor only for an above-water avatar. Underwater, keep the camera below
+## the surface while still respecting the sampled seabed/terrain clearance.
+func _constrain_camera_position(pivot: Vector3, desired_position: Vector3) -> Vector3:
+	var result := desired_position
+	var underwater := pivot.y < Rules.WATER_LEVEL - UNDERWATER_SURFACE_MARGIN
+	var floor_y := pivot.y - 0.5 if underwater else Rules.WATER_LEVEL + 0.3
+	if terrain_height.is_valid():
+		floor_y = maxf(floor_y, float(terrain_height.call(result.x, result.z)) + GROUND_MARGIN)
+	if underwater:
+		result.y = minf(result.y, Rules.WATER_LEVEL - UNDERWATER_SURFACE_MARGIN)
+	if result.y < floor_y:
+		result.y = floor_y
+	return result
 
 ## Finds the first terrain ridge along the camera boom and retracts before it.
 ## Sampling is bounded so the cost stays predictable on mobile devices.
