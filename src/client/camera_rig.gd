@@ -11,8 +11,9 @@
 #   func snap_to_target() -> void
 # NOTES: facing_yaw uses the same convention as player yaw: forward = Basis(UP, yaw) * -Z.
 #   Only unhandled touches rotate the camera, so accepted UI touches do not turn it.
-#   Terrain sampling retracts the boom before the camera enters a hillside. Wall/ceiling physics
-#   obstruction requires collision geometry; the current streamed world has no physics colliders.
+#   Terrain sampling retracts the boom before the camera enters a hillside. Wall/ceiling obstruction
+#   remains a separate task until camera-queryable 3D collision geometry is available.
+#   Touch gestures are discarded whenever a modal blocks input or the app loses focus.
 class_name CameraRig
 extends Node3D
 
@@ -78,6 +79,9 @@ func move_basis() -> Basis:
 	return Basis(Vector3.UP, yaw)
 
 func _process(delta: float) -> void:
+	# A modal can consume finger-up; never let an old gesture resume after it closes.
+	if UiKit.blocked and not _touches.is_empty():
+		_clear_touch_gesture()
 	_idle_drag_time += delta
 	var safe_delta := maxf(delta, 0.0)
 	var follow_weight := 1.0 - exp(-FOLLOW_SMOOTH * safe_delta)
@@ -128,7 +132,19 @@ func _terrain_safe_distance(pivot: Vector3, direction: Vector3, desired_distance
 			)
 	return desired_distance
 
+## Android may interrupt a gesture without delivering the matching finger-up event.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_clear_touch_gesture()
+
+func _clear_touch_gesture() -> void:
+	_touches.clear()
+	_pinch_last = -1.0
+
 func _unhandled_input(event: InputEvent) -> void:
+	if UiKit.blocked:
+		_clear_touch_gesture()
+		return
 	if event is InputEventScreenTouch:
 		var st := event as InputEventScreenTouch
 		if st.pressed:
