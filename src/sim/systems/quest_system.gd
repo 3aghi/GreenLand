@@ -52,6 +52,9 @@ func _objective_progress(sim: Simulation, player: Dictionary, objective: Diction
 				return kill_total
 			return int(kills.get(str(objective.get("creature", "")), 0))
 		"map": return 1 if bool(player.get("visited_maps", {}).get(str(int(objective.get("map_id", 1))), false)) else 0
+		"codex":
+			# a Codex entry "category:id" has been discovered (place visited, material held, dungeon cleared ...)
+			return 1 if bool(((player.get("codex", {}) as Dictionary).get("seen", {}) as Dictionary).get(str(objective.get("key", "")), false)) else 0
 		"dungeon_clear": return (player.get("dungeons_cleared", {}) as Dictionary).size()
 		"harvest": return int(player.get("harvested", {}).get(str(objective.get("item", "")), 0))
 		"tame":

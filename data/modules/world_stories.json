@@ -1,0 +1,269 @@
+{
+ "quests": {
+  "story_aurelia": {
+   "name_key": "quest.story_aurelia",
+   "desc_key": "quest.story_aurelia.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_ruin_coast_wreck",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "places:lm_great_lake",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "places:lm_amber_market",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "dungeons:starter_ruins",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 150,
+    "items": {
+     "health_potion": 3,
+     "gold_coin": 2
+    }
+   }
+  },
+  "story_borealis": {
+   "name_key": "quest.story_borealis",
+   "desc_key": "quest.story_borealis.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_frost_marsh_camp",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "places:lm_wyrm_peak_arena",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:frost_salt",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "dungeons:glacier_vault",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 600,
+    "items": {
+     "frost_salt": 3,
+     "gold_coin": 5
+    }
+   }
+  },
+  "story_pyrrhos": {
+   "name_key": "quest.story_pyrrhos",
+   "desc_key": "quest.story_pyrrhos.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_oasis_town",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "places:lm_drake_nest_arena",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:ember_crystal",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "dungeons:crystal_vault",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 1200,
+    "items": {
+     "ember_crystal": 3,
+     "gold_coin": 8
+    }
+   }
+  },
+  "story_pearl_atoll": {
+   "name_key": "quest.story_pearl_atoll",
+   "desc_key": "quest.story_pearl_atoll.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_pearl_dock",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:shell",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 120,
+    "items": {
+     "shell": 4,
+     "gold_coin": 1
+    }
+   }
+  },
+  "story_hawk_spire": {
+   "name_key": "quest.story_hawk_spire",
+   "desc_key": "quest.story_hawk_spire.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_hawk_spire_nests",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:sky_ore",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:hawk_feather",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 300,
+    "items": {
+     "sky_ore": 3,
+     "gold_coin": 3
+    }
+   }
+  },
+  "story_lantern_shoals": {
+   "name_key": "quest.story_lantern_shoals",
+   "desc_key": "quest.story_lantern_shoals.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "materials:glow_pearl",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:glimmer_mushroom",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 350,
+    "items": {
+     "glow_pearl": 3,
+     "gold_coin": 3
+    }
+   }
+  },
+  "story_sunken_observatory": {
+   "name_key": "quest.story_sunken_observatory",
+   "desc_key": "quest.story_sunken_observatory.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "dungeons:observatory",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:star_shard",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 500,
+    "items": {
+     "star_shard": 3,
+     "gold_coin": 4
+    }
+   }
+  },
+  "story_frostfang_reach": {
+   "name_key": "quest.story_frostfang_reach",
+   "desc_key": "quest.story_frostfang_reach.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_frostfang_nest",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:frostfang_shard",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 1000,
+    "items": {
+     "frostfang_shard": 3,
+     "gold_coin": 6
+    }
+   }
+  },
+  "story_stormcape": {
+   "name_key": "quest.story_stormcape",
+   "desc_key": "quest.story_stormcape.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_storm_thunder_mine",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:storm_glass",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 1500,
+    "items": {
+     "storm_glass": 3,
+     "gold_coin": 8
+    }
+   }
+  },
+  "story_origin_peak": {
+   "name_key": "quest.story_origin_peak",
+   "desc_key": "quest.story_origin_peak.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "dungeons:origin_peak_keep",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:origin_core",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 3000,
+    "items": {
+     "origin_core": 3,
+     "gold_coin": 15
+    }
+   }
+  }
+ }
+}

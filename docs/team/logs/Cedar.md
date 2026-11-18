@@ -61,3 +61,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - علت‌ها: ۳۰ NPC فروشندهٔ کل دنیا همه ساخته می‌شدند (هرکدام ~۲۰ مش) → فقط تا ۱۴۰ متر؛ سایهٔ خورشید با ۴ split (PSSM) → یک نقشهٔ ortho + فاصلهٔ ۲۸ متر در medium؛ گل/چمن هر chunk تا ۳ draw → visibility range (گل ۴۸ م، چمن ۷۰ م)؛ نورهای omni دورتر محو می‌شوند؛ مش نودها دید ۷۵ م.
 - محدودیت: روی گوشی واقعی اندازه‌گیری نشده؛ draw call معیار تقریبی است. VERIFY: FPS واقعی روی گوشی.
 - نقشه: `src/ui/world_map_ui.gd` (بازنویسی)، `src/ui/map_memory.gd` (fog + pin، ذخیره در user://map_memory.json)، minimap tap → پنل map، `BeaconSystem.sync_points`. محدودیت: لمس/pinch روی گوشی واقعی تست نشده (فقط ریاضی + xvfb).
+
+## 2026-11-19 — زنجیرهٔ تأمین، رویدادها، Codex، داستان جزایر
+- مواد یکتا + رسپی‌ها (data/modules/world_supply.json، recipes.json)، `tools/supply_chain.py` (تحلیل منبع هر آیتم).
+- `world_events_system.gd` (+ world_events.json، تاجر سیار wandering_trader)، `codex_system.gd` + `codex_ui.gd`، objective جدید `codex` در quest_system، ۱۰ quest داستانی.
+- تست‌ها: test_world_supply_chain, test_world_events, test_codex, test_island_stories (کل 4625 سبز). تعادل روی گوشی تأیید نشده.

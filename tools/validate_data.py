@@ -154,6 +154,14 @@ def main():
                     if cid not in t["creatures"]: err(f"quests.{qid}: objective references unknown creature {cid}")
                 continue
             if kind == "tame" and "creature" not in o: continue
+            if kind == "codex":
+                cat, _, cid = str(o.get("key", "")).partition(":")
+                pool = {"materials": items, "creatures": t["creatures"], "biomes": t["biomes"]}.get(cat)
+                if cat not in ("materials", "creatures", "biomes", "places", "dungeons") or not cid:
+                    err(f"quests.{qid}: bad codex key {o.get('key')}")
+                elif pool is not None and cid not in pool:
+                    err(f"quests.{qid}: codex key references unknown {cat} id {cid}")
+                continue
             ref = {"gather": ("item", items), "craft": ("recipe", t["recipes"]),
                    "build": ("building", t["buildings"]), "kill": ("creature", t["creatures"]),
                    "tame": ("creature", t["creatures"]), "harvest": ("item", items)}.get(kind)
