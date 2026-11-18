@@ -108,6 +108,7 @@ func run(t: TestCtx) -> void:
 	t.check(sprint_fov > walk_fov, "sprint camera widens FOV without changing the normal view")
 	t.check(is_zero_approx(CameraRig.impact_strength_for_damage(0.0)), "zero damage produces no camera impact")
 	t.check(CameraRig.impact_strength_for_damage(18.0) > CameraRig.impact_strength_for_damage(2.0), "larger hits produce stronger camera feedback")
+	t.check(is_zero_approx(CameraRig.impact_strength_for_fall(0.0)), "a zero-height dismount does not create a fall impact")
 	t.check(CameraRig.impact_strength_for_fall(8.0) > CameraRig.impact_strength_for_fall(1.0), "higher mount falls produce stronger camera feedback")
 	var impact_offset := CameraRig.impact_rotation_at(0.08, 0.8)
 	t.check(impact_offset.length_squared() > 0.0, "camera impact creates a transient rotational impulse")
