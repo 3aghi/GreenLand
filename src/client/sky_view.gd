@@ -16,6 +16,11 @@ extends Node3D
 
 const STAR_COUNT := 140
 const SKY_RADIUS := 300.0
+const UNDERWATER_ENTER_DEPTH := -0.25
+const UNDERWATER_FULL_DEPTH := 1.25
+const UNDERWATER_FOG_COLOR := Color(0.035, 0.16, 0.23, 1.0)
+const UNDERWATER_FOG_MULTIPLIER := 2.6
+const UNDERWATER_BLEND_SPEED := 3.5
 
 # [hour, colour] key frames, wrapping at 24.
 const TOP_KEYS := [[0.0, "#0A0E2A"], [5.0, "#0F1838"], [6.5, "#4A6FA8"], [9.0, "#3D8FE0"], [17.0, "#3D8FE0"], [18.5, "#5A4A8A"], [20.0, "#0F1838"]]
@@ -36,6 +41,8 @@ var _moon: MeshInstance3D = null
 var _hour: float = 8.0
 var _have_hour: bool = false
 var _quality_stars_enabled := true
+var _quality_fog_density := 0.006
+var _underwater_blend := 0.0
 
 func _ready() -> void:
 	_build()
@@ -51,9 +58,10 @@ func set_quality(level: String) -> void:
 	sun.shadow_enabled = bool(profile["sun_shadows"])
 	sun.directional_shadow_max_distance = float(profile["shadow_distance"])
 	sun.shadow_blur = float(profile["shadow_blur"])
-	env.fog_density = float(profile["fog_density"])
+	_quality_fog_density = float(profile["fog_density"])
 	_quality_stars_enabled = bool(profile["stars"])
-	_stars.visible = _quality_stars_enabled and float(compute(_hour)["night"]) > 0.02
+	_stars.visible = _quality_stars_enabled and float(compute(_hour)["night"]) > 0.02 and _underwater_blend < 0.98
+	_apply_underwater_fog()
 
 func _build() -> void:
 	sun = DirectionalLight3D.new()
@@ -73,7 +81,8 @@ func _build() -> void:
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.fog_enabled = true
-	env.fog_density = 0.006
+	_quality_fog_density = 0.006
+	env.fog_density = _quality_fog_density
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.adjustment_enabled = true
 	env.adjustment_saturation = 1.08
@@ -132,7 +141,9 @@ func _process(delta: float) -> void:
 		_hour += delta * 24.0 / TimeSystem.DAY_LENGTH_SECONDS
 		var diff := wrapf(target - _hour, -12.0, 12.0)
 		_hour = wrapf(_hour + diff * clampf(delta * 2.0, 0.0, 1.0), 0.0, 24.0)
+	_update_underwater_blend(delta)
 	_apply(compute(_hour))
+	_apply_underwater_fog()
 	if follow_node != null:
 		var p := follow_node.global_position
 		_stars.global_position = p
@@ -155,10 +166,27 @@ func _apply(v: Dictionary) -> void:
 	env.ambient_light_energy = float(v["ambient_energy"])
 	env.fog_light_color = v["fog"] as Color
 	var night := float(v["night"])
-	_star_mat.albedo_color = Color(1, 1, 1, night)
-	_stars.visible = _quality_stars_enabled and night > 0.02
+	_star_mat.albedo_color = Color(1, 1, 1, night * (1.0 - _underwater_blend))
+	_stars.visible = _quality_stars_enabled and night > 0.02 and _underwater_blend < 0.98
 	_last_moon_dir = -(v["sun_pos"] as Vector3)
-	_moon.visible = _last_moon_dir.y > -0.05 and night > 0.02
+	_moon.visible = _last_moon_dir.y > -0.05 and night > 0.02 and _underwater_blend < 0.5
+
+## Blend the existing world fog into a denser blue underwater atmosphere using the active camera depth.
+## This reuses SkyView's WorldEnvironment; it creates no second environment or per-frame scene objects.
+func _update_underwater_blend(delta: float) -> void:
+	var depth := -1.0
+	if follow_node != null and is_instance_valid(follow_node):
+		depth = Rules.WATER_LEVEL - follow_node.global_position.y
+	var target := smoothstep(UNDERWATER_ENTER_DEPTH, UNDERWATER_FULL_DEPTH, depth)
+	var weight := 1.0 - exp(-UNDERWATER_BLEND_SPEED * maxf(delta, 0.0))
+	_underwater_blend = lerpf(_underwater_blend, target, weight)
+
+func _apply_underwater_fog() -> void:
+	if env == null:
+		return
+	var daylight_fog := _ramp(FOG_KEYS, _hour)
+	env.fog_light_color = daylight_fog.lerp(UNDERWATER_FOG_COLOR, _underwater_blend)
+	env.fog_density = _quality_fog_density * lerpf(1.0, UNDERWATER_FOG_MULTIPLIER, _underwater_blend)
 
 ## Pure function: lighting values for a game hour (0..24). No Nodes are touched.
 ## Keys: sun_pos (unit vector toward the sun), light_from (unit vector toward the active light:
