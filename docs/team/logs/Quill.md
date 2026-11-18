@@ -224,3 +224,14 @@ FILES: `src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `
 VERIFICATION: Not run by Quill per owner policy. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then verify modal open/close and Android focus-loss/recovery. No pass count is claimed for this PR.
 
 CI CONTEXT (separate from this PR): main commit `db0ac09`, Android run #290, reported `4001 passed / 0 failed`; static checks, import, APK export and APK verification passed. Artifact upload still hit the quota, but the workflow successfully published the rolling release at https://github.com/3aghi/GreenLand/releases/tag/latest-debug. The APK has not been verified on a physical device by Quill.
+
+
+## 2026-11-18 — Quill — cancel all held mobile controls on Android focus loss
+
+FOLLOW-UP: Extended the camera guard to the other Quill-owned raw-touch controls. `TouchJoystick` now resets movement, sprint latch and its UiKit finger claim on `NOTIFICATION_APPLICATION_FOCUS_OUT`. `RoundButton` now ends a held/repeating action with `_end(false)` on focus loss, releasing its finger claim without firing a click. This closes the case where Android backgrounds/suspends the app before a finger-up event and the game resumes with movement or a held attack still active.
+
+REGRESSION COVERAGE ADDED: `test_mobile_controls.gd` now checks joystick vector reset, sprint-latch reset, joystick claim release, held-button cancellation, button claim release and no synthetic click on focus loss. `test_camera_rig_smoothing.gd` checks modal and focus-loss camera gesture cleanup.
+
+FILES: `src/client/camera_rig.gd`, `src/ui/virtual_joystick.gd`, `src/ui/round_button.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `tests/cases/test_mobile_controls.gd`, `docs/team/BOARD.md`, this log.
+
+VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then manually background/resume the Android app while joystick and a repeat action are held. No pass count or device verification is claimed.
