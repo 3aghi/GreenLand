@@ -331,3 +331,6 @@ REGRESSION COVERAGE ADDED: `tests/cases/test_camera_rig_smoothing.gd` counts cal
 FILES: `src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `docs/team/BOARD.md`, this log.
 
 VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then inspect stationary/moving camera behavior on Android landscape, especially narrow ridges and dive/surface transitions. No test pass count, measured FPS, APK result or device verification is claimed.
+
+
+FOLLOW-UP DETAIL: Rider knock-off camera feedback now uses the same effective fall height as the existing PlayerView animation (`event.height + seat_height`). A zero-height dismount produces no fall impulse, avoiding false camera shake when the avatar is not actually dropping.
