@@ -56,6 +56,33 @@ func run(t: TestCtx) -> void:
 	var reduced_zoom := 7.2 - reduced.distance
 	t.check(absf(normal_zoom - reduced_zoom * 2.0) < 0.001, "camera pinch zoom delta scales with sensitivity")
 
+	# A modal must discard existing gestures and ignore new touches until it closes.
+	var was_blocked := UiKit.blocked
+	UiKit.blocked = false
+	var modal_rig := CameraRig.new()
+	modal_rig._touches[3] = Vector2(20.0, 30.0)
+	modal_rig._touches[4] = Vector2(120.0, 30.0)
+	modal_rig._pinch_last = 100.0
+	UiKit.blocked = true
+	modal_rig._process(0.016)
+	t.check(modal_rig._touches.is_empty(), "modal opening clears active camera fingers")
+	t.check(is_equal_approx(modal_rig._pinch_last, -1.0), "modal opening resets pinch baseline")
+	var blocked_touch := InputEventScreenTouch.new()
+	blocked_touch.index = 8
+	blocked_touch.pressed = true
+	modal_rig._unhandled_input(blocked_touch)
+	t.check(modal_rig._touches.is_empty(), "camera ignores new touch starts while UI is blocked")
+	UiKit.blocked = was_blocked
+
+	# Android focus loss can omit finger-up; the next gesture must start cleanly.
+	var focus_rig := CameraRig.new()
+	focus_rig._touches[1] = Vector2(10.0, 10.0)
+	focus_rig._touches[2] = Vector2(110.0, 10.0)
+	focus_rig._pinch_last = 100.0
+	focus_rig._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	t.check(focus_rig._touches.is_empty(), "application focus loss clears camera fingers")
+	t.check(is_equal_approx(focus_rig._pinch_last, -1.0), "application focus loss resets pinch baseline")
+
 	var terrain_clear := CameraRig.new()
 	terrain_clear.terrain_height = func(_x: float, _z: float) -> float: return 0.0
 	var boom_pivot := Vector3(0.0, CameraRig.PIVOT_HEIGHT, 0.0)
@@ -80,3 +107,5 @@ func run(t: TestCtx) -> void:
 	reduced.free()
 	terrain_clear.free()
 	terrain_ridge.free()
+	modal_rig.free()
+	focus_rig.free()
