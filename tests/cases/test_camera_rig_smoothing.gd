@@ -102,7 +102,7 @@ func run(t: TestCtx) -> void:
 	var water_rig := CameraRig.new()
 	var dive_coarse := CameraRig.new()
 	var dive_fine := CameraRig.new()
-	water_rig._underwater_camera_blend = 1.0
+	water_rig._underwater_camera_blend = 0.0
 	dive_coarse._smoothed = Vector3(0.0, water_level - 1.0, 0.0)
 	dive_fine._smoothed = dive_coarse._smoothed
 	dive_coarse._update_underwater_camera_blend(0.1)
@@ -111,6 +111,7 @@ func run(t: TestCtx) -> void:
 	t.check(dive_coarse._underwater_camera_blend > 0.0 and dive_coarse._underwater_camera_blend < 1.0, "underwater camera transition is eased instead of snapping")
 	t.check(is_equal_approx(dive_coarse._underwater_camera_blend, dive_fine._underwater_camera_blend), "underwater camera transition is frame-rate independent")
 	var surface_pivot := water_rig._camera_pivot_for(Vector3(0.0, water_level + 0.2, 0.0))
+	water_rig._underwater_camera_blend = 1.0
 	var dive_pivot := water_rig._camera_pivot_for(Vector3(0.0, water_level - 1.0, 0.0))
 	t.check(surface_pivot.y > water_level, "above-water camera keeps its normal shoulder-height pivot")
 	t.check(is_equal_approx(dive_pivot.y, water_level - CameraRig.UNDERWATER_PIVOT_DEPTH), "deep-swim camera pivot moves below the waterline")
