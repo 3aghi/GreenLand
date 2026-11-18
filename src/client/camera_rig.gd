@@ -6,9 +6,10 @@
 # API:
 #   var camera: Camera3D
 #   var terrain_height: Callable               # (x: float, z: float) -> float ; optional terrain sampler
-#   func follow(pos: Vector3, facing_yaw: float, moving: bool) -> void
+#   func follow(pos: Vector3, facing_yaw: float, moving: bool, sprinting: bool = false) -> void
 #   func move_basis() -> Basis
 #   func snap_to_target() -> void
+#   func trigger_impact(strength: float, duration: float = 0.42) -> void
 # NOTES: facing_yaw uses the same convention as player yaw: forward = Basis(UP, yaw) * -Z.
 #   Only unhandled touches rotate the camera, so accepted UI touches do not turn it.
 #   Terrain sampling retracts the boom before the camera enters a hillside. Wall/ceiling obstruction
