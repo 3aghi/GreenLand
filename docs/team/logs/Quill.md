@@ -240,3 +240,18 @@ VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://te
 ## 2026-11-18 — Quill — latest main CI/release observation
 
 Read-only verification of GitHub Actions run #297 for main commit `1a93a689e2c8712da23a481d55bc345061ca82f7`: `4144 passed / 0 failed`; static checks, resource import, Android debug export and APK verification succeeded. Artifact upload still reports storage quota exhaustion, but the workflow's rolling GitHub Release step succeeded and replaced `GreenLand.apk` at https://github.com/3aghi/GreenLand/releases/tag/latest-debug (asset updated 12:01:47 UTC). This confirms CI/APK delivery only; no real Android device was tested by Quill.
+
+
+## 2026-11-18 — Quill — underwater camera follow and atmosphere integration
+
+OWNER DIRECTIVE: Continue substantive runtime work on the Quill branch, preserve existing features, avoid parallel systems, and leave execution/build/device verification to Claude.
+
+SOURCE FINDING: AppFlow._setup_game_scene binds the existing SkyView to camera_rig.camera. However, CameraRig._update_camera_transform previously treated Rules.WATER_LEVEL + 0.3 as an unconditional camera floor. That forced the camera above the water even when the avatar was swimming deeply enough to enter the existing swim state, preventing the already-added SkyView underwater blend from observing a submerged camera.
+
+IMPLEMENTED: The existing CameraRig now moves its follow pivot below the surface once the player position crosses the existing 0.9 m swim-depth threshold, keeps the camera below the water surface while submerged, and continues to respect the existing terrain-height callback plus ground margin for seabed clearance. Above-water behavior retains its former water-plane floor. No swim simulation, WaterView, SkyView, world, HUD, or other member-owned implementation was changed; no second camera or environment was created.
+
+REGRESSION COVERAGE ADDED: tests/cases/test_camera_rig_smoothing.gd now checks normal above-water pivot, underwater pivot, underwater surface clamp, unchanged above-water floor, and seabed clearance through the same terrain callback used by AppFlow.
+
+FILES: src/client/camera_rig.gd, tests/cases/test_camera_rig_smoothing.gd, docs/team/BOARD.md, this log.
+
+VERIFICATION: Not run by Quill per owner policy. Claude must run Godot 4.7.2 import and res://tests/run_tests_scene.tscn, then verify dive/surface transitions on Android landscape. No pass count or device verification is claimed.
