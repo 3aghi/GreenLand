@@ -31,6 +31,7 @@ const FOLLOW_SMOOTH := 10.0
 const GROUND_MARGIN := 0.6
 const BOOM_TERRAIN_CLEARANCE := 0.45
 const BOOM_SAMPLE_SPACING := 0.75
+const BOOM_REFINEMENT_STEPS := 4
 const BOOM_RETRACT_PADDING := 0.2
 const BOOM_RETRACT_SPEED := 24.0
 const BOOM_EXTEND_SPEED := 5.0
@@ -154,9 +155,20 @@ func _terrain_safe_distance(pivot: Vector3, direction: Vector3, desired_distance
 		var sample_pos := pivot + direction * desired_distance * fraction
 		var terrain_y := float(terrain_height.call(sample_pos.x, sample_pos.z))
 		if sample_pos.y < terrain_y + BOOM_TERRAIN_CLEARANCE:
-			var last_safe_fraction := float(sample_index - 1) / float(sample_count)
+			var low_distance := desired_distance * float(sample_index - 1) / float(sample_count)
+			var high_distance := desired_distance * fraction
+			# Refine only an actual obstruction. Four bounded samples reduce visible over-retraction
+			# without turning the mobile camera check into an unbounded terrain query.
+			for _step in BOOM_REFINEMENT_STEPS:
+				var mid_distance := (low_distance + high_distance) * 0.5
+				var mid_pos := pivot + direction * mid_distance
+				var mid_terrain := float(terrain_height.call(mid_pos.x, mid_pos.z))
+				if mid_pos.y < mid_terrain + BOOM_TERRAIN_CLEARANCE:
+					high_distance = mid_distance
+				else:
+					low_distance = mid_distance
 			return clampf(
-				desired_distance * last_safe_fraction - BOOM_RETRACT_PADDING,
+				low_distance - BOOM_RETRACT_PADDING,
 				MIN_COLLISION_DISTANCE,
 				desired_distance
 			)
