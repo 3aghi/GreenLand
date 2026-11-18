@@ -218,7 +218,15 @@ func _terrain_safe_distance(pivot: Vector3, direction: Vector3, desired_distance
 	var callable_hash := terrain_height.hash()
 	# Once the camera is effectively stationary, reuse its last bounded terrain result.
 	# Tight tolerances prevent the cache from hiding movement across a ridge or a dive transition.
-	if _terrain_cache_valid 	and callable_hash == _terrain_cache_callable_hash 	and pivot.distance_to(_terrain_cache_pivot) <= BOOM_CACHE_PIVOT_EPSILON 	and normalized_direction.dot(_terrain_cache_direction) >= BOOM_CACHE_DIRECTION_DOT 	and absf(desired_distance - _terrain_cache_desired_distance) <= BOOM_CACHE_DISTANCE_EPSILON 	and absf(_underwater_camera_blend - _terrain_cache_underwater_blend) <= BOOM_CACHE_UNDERWATER_EPSILON:
+	var cache_matches := (
+		_terrain_cache_valid
+		and callable_hash == _terrain_cache_callable_hash
+		and pivot.distance_to(_terrain_cache_pivot) <= BOOM_CACHE_PIVOT_EPSILON
+		and normalized_direction.dot(_terrain_cache_direction) >= BOOM_CACHE_DIRECTION_DOT
+		and absf(desired_distance - _terrain_cache_desired_distance) <= BOOM_CACHE_DISTANCE_EPSILON
+		and absf(_underwater_camera_blend - _terrain_cache_underwater_blend) <= BOOM_CACHE_UNDERWATER_EPSILON
+	)
+	if cache_matches:
 		return _terrain_cache_result
 
 	var safe_distance := desired_distance
