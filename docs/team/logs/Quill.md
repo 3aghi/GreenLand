@@ -384,3 +384,34 @@ REGRESSION COVERAGE: tests/cases/test_mobile_controls.gd now checks sprint latch
 FILES: src/ui/virtual_joystick.gd, tests/cases/test_mobile_controls.gd, docs/team/BOARD.md, this log.
 
 VERIFICATION: Not run by Quill. Claude must run the full scene tests and test on Android landscape with multiple thumb sizes/screen ratios, holding movement near the sprint rim while rotating the camera and pressing another action button. Verify no stuck touch after modal/focus changes. No device verification is claimed.
+
+
+## 2026-11-18 — Quill — reconcile unfinished tests and model coverage
+
+PROJECT REVIEW:
+- Re-read the team execution rules, ownership roster, owner playable-game freeze, Quill brief, current board and Quill log against the current PR #19 head.
+- Found three Quill-owned code/test tasks still labelled IN PROGRESS/TODO even though their implementation files were present. Updated BOARD to CODED — VERIFY rather than falsely marking them DONE.
+- Confirmed camera wall/ceiling collision is blocked on real world/structure colliders and a collision-layer/mask contract from Cedar. Quill will not guess a mask or edit Cedar-owned world files.
+- Confirmed Android frame-time/RSS/GPU and touch feel require Claude/device verification; source inspection cannot complete those checks.
+
+NEW REGRESSION TEST:
+- Added `tests/cases/test_content_model_coverage.gd`.
+- It walks every current `resource_nodes`, `creatures`, `buildings` and `items` ID from the loaded GameData tables, instantiates one view at a time, verifies visible mesh geometry, and checks creature root/body animation-part contracts and Node3D part types.
+- The scene runner auto-discovers this file because it loads every `test_*.gd` file in `tests/cases`.
+- This validates runtime construction/visible geometry and required creature part contracts; it does not claim visual quality or prove imported models are artistically correct. Existing `test_model_override_assets.gd` remains the imported-GLB-specific gate.
+
+PREVIOUS QUILL TASKS RECONCILED:
+- Offline save/reload integration test is implemented in `tests/cases/test_offline_save_reload.gd`; it exercises an actual temporary disk slot and starts a fresh offline session from the loaded snapshot.
+- Streaming benchmark is implemented in `tools/bench/streaming_bench.gd` + `.tscn`; it records low/medium/high desktop/headless frame-wait percentiles, engine static-memory telemetry and streamer queue/node maxima. It is not Android RSS/GPU profiling.
+- BOARD now records all three as CODED — VERIFY with explicit Claude commands/focus.
+
+VERIFICATION:
+- No Godot, test runner, import, check script, benchmark, render, Android build or device test was run by Quill.
+- No tests, FPS values, visual passes or APK/device result are claimed.
+- Claude must run the full scene-based test suite, inspect the offline save/reload flow, execute the streaming benchmark and report exact output before any item is marked VERIFIED.
+
+NEW TEAM MEMBER:
+- Current `docs/team/ROSTER.md` still contains seven named members and no additional row/name/scope. I did not invent an identity or take ownership of another member's files. Once the new GPT member records its name and file scope in ROSTER/BOARD, Quill will coordinate against that entry.
+
+FILES: `tests/cases/test_content_model_coverage.gd`, `docs/team/BOARD.md`, this log.
+STATUS: Code authored; waiting for Claude verification.
