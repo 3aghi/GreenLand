@@ -255,3 +255,16 @@ REGRESSION COVERAGE ADDED: tests/cases/test_camera_rig_smoothing.gd now checks n
 FILES: src/client/camera_rig.gd, tests/cases/test_camera_rig_smoothing.gd, docs/team/BOARD.md, this log.
 
 VERIFICATION: Not run by Quill per owner policy. Claude must run Godot 4.7.2 import and res://tests/run_tests_scene.tscn, then verify dive/surface transitions on Android landscape. No pass count or device verification is claimed.
+
+
+## 2026-11-18 — Quill — depth-aware underwater atmosphere and eased transitions
+
+FOLLOW-UP: Made the camera's underwater pivot transition exponential and frame-rate independent instead of snapping at the swim threshold. The camera switches its water-surface constraint only once the smoothed pivot is actually below the surface margin, avoiding an intermediate frame where the camera could be forced below its own look target.
+
+SKY INTEGRATION: The existing SkyView now derives a second depth factor from the bound camera's actual depth. Shallow water retains the original underwater fog profile; deeper water progressively blends toward darker blue fog, up to a denser depth multiplier, while ambient light color and energy attenuate smoothly. The existing graphics-quality fog density remains the base multiplier. When no follow camera is bound, underwater blend targets remain zero rather than introducing a small unintended tint.
+
+REGRESSION COVERAGE: Added pure checks for frame-rate-independent underwater camera blend, above-water vs submerged pivot/floor behavior, seabed clearance, and shallow-to-deep fog response. Tests were authored only; not executed by Quill.
+
+FILES: src/client/camera_rig.gd, src/client/sky_view.gd, tests/cases/test_camera_rig_smoothing.gd, docs/team/BOARD.md, this log.
+
+VERIFICATION: Claude must run Godot 4.7.2 import and res://tests/run_tests_scene.tscn. On Android landscape, verify dive, deep dive, surfacing, low/medium/high quality, and camera clearance near seabed. No runtime or APK success is claimed by Quill.
