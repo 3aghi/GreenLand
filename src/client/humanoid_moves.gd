@@ -14,9 +14,9 @@ extends RefCounted
 const DURATION := {
 	"slash": 0.58, "thrust": 0.58, "smash": 0.78, "chop": 0.78, "mine": 0.82, "punch": 0.42, "bow": 1.15, "shoot": 0.6,
 	"fish_cast": 1.0, "fish_catch": 1.1, "sickle": 0.6, "hammer": 0.68, "gather": 0.85, "eat": 1.5, "cast": 0.9,
-	"jump": 0.75, "look": 2.6, "stretch": 2.2, "climb": 1.6, "cheer": 1.7, "flex": 1.9, "curtsy": 2.1, "dance": 3.2,
+	"jump": 0.75, "look": 2.6, "stretch": 2.2, "climb": 1.6, "cheer": 1.7, "flex": 1.9, "curtsy": 2.1, "dance": 3.2, "handshake": 2.0,
 }
-const LOOPS := ["fish_wait", "fish_reel", "swim", "sit"]
+const LOOPS := ["fish_wait", "fish_reel", "swim", "sit", "sleep"]
 ## Emote wheel: generic ones first, then the hero's own (OwnerHeroes `emote`), then sitting down.
 const EMOTES := ["wave", "cheer", "dance"]
 
@@ -79,6 +79,12 @@ static func _channels(name: String, combo: int) -> Dictionary:
 				"lknee": [[0, 0], [0.38, 0.6], [0.5, 0], [0.68, 0.6], [0.8, 0]],
 				"rknee": [[0, 0], [0.38, 0.7], [0.5, 0], [0.68, 0.7], [0.8, 0]],
 				"root_y": [[0, 0], [0.3, 0], [0.38, 0.14], [0.5, 0], [0.6, 0], [0.68, 0.14], [0.8, 0]]}
+		"handshake": # right hand out, firm pump, a nod at the end (the partner plays its own copy)
+			return {
+				"ar_x": [[0, 0.1], [0.2, 1.2], [0.8, 1.2], [1, 0.1]], "ar_z": [[0, 0.1], [0.2, 0.05], [1, 0.1]],
+				"fr_x": [[0, 0.3], [0.2, 0.55], [0.3, 0.8], [0.4, 0.5], [0.5, 0.8], [0.6, 0.5], [0.7, 0.8], [0.8, 0.55], [1, 0.3]],
+				"al_x": [[0, 0.1], [1, 0.1]], "body_x": [[0, 0], [0.2, 0.06], [0.8, 0.06], [1, 0]],
+				"head_x": [[0, 0], [0.75, 0.0], [0.85, 0.3], [1, 0]]}
 		"flex":      # strongman double-biceps pose (the boy's own emote)
 			return {
 				"ar_x": [[0, 0.1], [0.25, 0.15], [0.8, 0.15], [1, 0.1]], "al_x": [[0, 0.1], [0.25, 0.15], [0.8, 0.15], [1, 0.1]],
@@ -326,6 +332,11 @@ static func _loop_channels(name: String, clock: float) -> Dictionary:
 		var br := sin(clock * 1.6)
 		out = {"ar_x": 0.75, "al_x": 0.75, "ar_z": 0.12, "al_z": -0.12, "fr_x": 0.8, "fl_x": 0.8,
 			"body_x": -0.04 - 0.012 * br, "head_x": 0.02 * br, "head_y": 0.12 * sin(clock * 0.4),
+			"lhip": 1.5, "rhip": 1.45, "lknee": 0.3, "rknee": 0.4, "ground": 1.0}
+	elif name == "sleep":    # dozing sitting up: slumped forward, head dropped, deep slow breathing
+		var sb := sin(clock * 1.0)
+		out = {"ar_x": 0.9, "al_x": 0.9, "ar_z": 0.1, "al_z": -0.1, "fr_x": 1.2, "fl_x": 1.2,
+			"body_x": -0.42 - 0.02 * sb, "head_x": -0.7 - 0.03 * sb, "head_y": 0.15,
 			"lhip": 1.5, "rhip": 1.45, "lknee": 0.3, "rknee": 0.4, "ground": 1.0}
 	else:   # fish_reel: the left hand cranks, the rod bends and the body leans back with each pull
 		var w := clock * 7.0

@@ -11,10 +11,10 @@
 | 6 | Art, audio and polish | 27 | 1 | 0 | 28 |
 | 7 | ? | 17 | 2 | 0 | 19 |
 | 8 | ? | 7 | 0 | 0 | 7 |
-| 9 | ? | 26 | 0 | 0 | 26 |
-| all | | 181 | 3 | 0 | 184 |
+| 9 | ? | 26 | 0 | 1 | 27 |
+| all | | 181 | 3 | 1 | 185 |
 
-Weighted completion: 99.2%  (DONE=1, PARTIAL=0.5, EMPTY=0)
+Weighted completion: 98.6%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 
 ## Files not DONE
 ### Phase 6
@@ -22,3 +22,5 @@ Weighted completion: 99.2%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 ### Phase 7
 - [PARTIAL] src/sim/modules/greenland_world_activities.gd
 - [PARTIAL] src/sim/systems/clan_system.gd
+### Phase 9
+- [EMPTY] src/sim/landmark_colliders.gd

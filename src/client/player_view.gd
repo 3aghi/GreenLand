@@ -28,6 +28,7 @@ const SWIM_FLOAT := 0.55
 var _locomoting := false
 var _idle_clock := 0.0
 var _next_fidget := 10.0
+var rest_state := ""              # "sit" / "sleep" while resting
 var sitting := false              # emote "sit": stays seated until the player moves
 var diving := false               # DiveSystem: swimming / diving (host-authoritative): below the surface the avatar stays at its real depth
 var swimming := false             # standing in deep water: front crawl, body floats at the surface
@@ -110,6 +111,7 @@ func _update_locomotion(delta: float) -> void:
 	if _locomoting:
 		_idle_clock = 0.0
 		sitting = false
+		rest_state = ""
 		if swimming:
 			animation.set_state("swim", _move_speed)
 		else:
@@ -118,7 +120,7 @@ func _update_locomotion(delta: float) -> void:
 	elif swimming:
 		animation.set_state("swim", 0.0)
 	elif sitting:
-		animation.set_state("sit", 0.0)
+		animation.set_state(rest_state if rest_state != "" else "sit", 0.0)
 	elif animation.is_busy():
 		pass                                                       # an emote / action is still playing
 	else:
@@ -185,7 +187,8 @@ func set_action(action: String) -> void:
 	var a := action
 	if a == "swing":
 		a = "attack"
-	sitting = a == "sit"
+	sitting = a == "sit" or a == "sleep"
+	rest_state = a if sitting else ""
 	if a == "stand":
 		animation.set_state("idle", 0.0)
 		return

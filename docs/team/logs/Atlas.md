@@ -132,3 +132,10 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
 - Hanieh outfit tints (evening colours). LandmarkView: kit-built settlements / ruins / mines / boss arenas / resource sites streamed around the camera (23 models in assets/models/landmarks, no colliders yet). Tests: 3471 passed.
 - Landmarks: client-side colliders (LandmarkView.is_blocked, PlayerController._solid_at), regional themes (frost / ember / reef / meadow layouts + tints), SettlementSystem merchants (portal_shop stall + npcs flag per settlement / mine, 5 new shops, localized), TradeSystem._near_shop fix for several stalls per shop. Tests: 3516 passed. Server has no collision yet.
 - Idle fidgets: standing still 9-17 s triggers "look" (glance left/right) or "stretch" (arms up) one-shots (HumanoidMoves + PlayerView). Tests: 4036 passed.
+
+## 2026-11-18 (creature facing, server collision, more states)
+- Creatures now turn toward the player they hit / are hit by (CreatureView.face_toward, `by` on EVT_CREATURE_DAMAGED).
+- Server-side collision: tools/bake/bake_colliders.gd bakes LandmarkView footprints into data/landmark_colliders.json;
+  LandmarkColliders (src/sim) is checked in MovementSystem (refuses moves into buildings/walls unless already inside; not for flying/mounted).
+  RERUN the bake after changing LandmarkView.plan (test_landmark_colliders fails when stale).
+- New states: handshake (one-shot), sleep (loop, dozing seated); wheel gained handshake / eat / sleep.

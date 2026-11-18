@@ -66,6 +66,12 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		target_pos.y = TerrainSampler.height_at(sim.world.world_seed, target_pos.x, target_pos.z)
 	# Carry weight is authoritative on the host as well as in client prediction.
 	move_speed *= Encumbrance.speed_mult(sim.data, p)
+	# Buildings and walls are solid on the host too (a client may not walk through them); someone already
+	# standing inside one (old save, spawn) may still walk out.
+	if not flying and mount_id.is_empty() and LandmarkColliders.blocked(target_pos.x, target_pos.z) \
+			and not LandmarkColliders.blocked(float((p["pos"] as Vector3).x), float((p["pos"] as Vector3).z)):
+		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": p["pos"], "yaw": p["yaw"], "to": pid})
+		return Simulation.fail("blocked")
 	var allowed := move_speed * float(ticks) * Simulation.TICK_DT + Rules.MOVE_SLACK
 	var cur: Vector3 = p["pos"]
 	var dist := cur.distance_to(target_pos) if not flying else Vector2(cur.x - target_pos.x, cur.z - target_pos.z).length()

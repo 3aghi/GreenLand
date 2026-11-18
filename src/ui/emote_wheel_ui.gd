@@ -13,7 +13,7 @@ const RADIUS := 128.0
 
 const LABELS := {
 	"wave": "سلام", "cheer": "تشویق", "dance": "رقص", "flex": "عضله", "curtsy": "تعظیم",
-	"sit": "نشستن", "stand": "ایستادن", "photo": "عکس",
+	"sit": "نشستن", "sleep": "خواب", "eat": "غذا", "handshake": "دست دادن", "stand": "ایستادن", "photo": "عکس",
 }
 
 ## Items in wheel order for the given hero id ("" = custom character).
@@ -21,7 +21,7 @@ static func items_for(hero_id: String) -> Array:
 	var out: Array = HumanoidMoves.EMOTES.duplicate()
 	var own := str(OwnerHeroes.get_def(hero_id).get("emote", ""))
 	if own != "": out.append(own)
-	out.append_array(["sit", "stand", "photo"])
+	out.append_array(["handshake", "eat", "sit", "sleep", "stand", "photo"])
 	return out
 
 ## Centre offsets of `n` entries spread on a circle starting at the top, clockwise.
