@@ -43,6 +43,7 @@ var _sky_mat: ProceduralSkyMaterial = null
 var _stars: MultiMeshInstance3D = null
 var _star_mat: StandardMaterial3D = null
 var _moon: MeshInstance3D = null
+var _underwater_bubbles: CPUParticles3D = null
 var _hour: float = 8.0
 var _have_hour: bool = false
 var _quality_stars_enabled := true
@@ -69,6 +70,8 @@ func set_quality(level: String) -> void:
 	_quality_fog_density = float(profile["fog_density"])
 	_quality_stars_enabled = bool(profile["stars"])
 	_stars.visible = _quality_stars_enabled and float(compute(_hour)["night"]) > 0.02 and _underwater_blend < 0.98
+	if _underwater_bubbles != null:
+		_underwater_bubbles.amount = maxi(4, int(profile["vfx_particle_amount"]))
 	_apply_underwater_fog()
 
 func _build() -> void:
@@ -140,6 +143,39 @@ func _build() -> void:
 	_moon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_moon)
 
+	_build_underwater_bubbles()
+
+func _build_underwater_bubbles() -> void:
+	var bubble_mesh := SphereMesh.new()
+	bubble_mesh.radius = 0.045
+	bubble_mesh.height = 0.09
+	bubble_mesh.radial_segments = 6
+	bubble_mesh.rings = 4
+	var bubble_material := StandardMaterial3D.new()
+	bubble_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	bubble_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	bubble_material.albedo_color = Color(0.65, 0.85, 1.0, 0.32)
+	bubble_material.roughness = 0.15
+	bubble_mesh.material = bubble_material
+	_underwater_bubbles = CPUParticles3D.new()
+	_underwater_bubbles.name = "UnderwaterBubbles"
+	_underwater_bubbles.mesh = bubble_mesh
+	_underwater_bubbles.amount = 10
+	_underwater_bubbles.lifetime = 3.0
+	_underwater_bubbles.one_shot = false
+	_underwater_bubbles.emitting = false
+	_underwater_bubbles.visible = false
+	_underwater_bubbles.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	_underwater_bubbles.emission_sphere_radius = 2.8
+	_underwater_bubbles.direction = Vector3.UP
+	_underwater_bubbles.spread = 22.0
+	_underwater_bubbles.initial_velocity_min = 0.12
+	_underwater_bubbles.initial_velocity_max = 0.42
+	_underwater_bubbles.gravity = Vector3(0.0, 0.22, 0.0)
+	_underwater_bubbles.randomness = 0.7
+	_underwater_bubbles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_underwater_bubbles)
+
 func _process(delta: float) -> void:
 	if client != null:
 		var target := client.mirror.hour
@@ -152,10 +188,17 @@ func _process(delta: float) -> void:
 	_update_underwater_blend(delta)
 	_apply(compute(_hour))
 	_apply_underwater_fog()
-	if follow_node != null:
+	var has_follow := follow_node != null and is_instance_valid(follow_node)
+	if has_follow:
 		var p := follow_node.global_position
 		_stars.global_position = p
 		_moon.global_position = p + _last_moon_dir * SKY_RADIUS
+		_underwater_bubbles.global_position = p
+		_underwater_bubbles.emitting = underwater_bubbles_active(_underwater_blend, true)
+		_underwater_bubbles.visible = _underwater_blend > 0.02
+	else:
+		_underwater_bubbles.emitting = false
+		_underwater_bubbles.visible = false
 
 var _last_moon_dir: Vector3 = Vector3.UP
 
@@ -211,6 +254,9 @@ static func underwater_depth_factor(depth: float) -> float:
 
 static func underwater_fog_multiplier(depth_factor: float) -> float:
 	return lerpf(UNDERWATER_FOG_MULTIPLIER, UNDERWATER_DEEP_FOG_MULTIPLIER, clampf(depth_factor, 0.0, 1.0))
+
+static func underwater_bubbles_active(blend: float, has_follow: bool) -> bool:
+	return has_follow and blend > 0.1
 
 ## Pure function: lighting values for a game hour (0..24). No Nodes are touched.
 ## Keys: sun_pos (unit vector toward the sun), light_from (unit vector toward the active light:
