@@ -16,6 +16,9 @@ var sprint_latched := false
 var left_handed := false
 var radius := 70.0
 var knob_radius := 28.0
+const MOVE_DEADZONE := 0.14
+const SPRINT_ENTER_MAG := 0.97
+const SPRINT_EXIT_MAG := 0.90
 var _finger := -999
 var _origin := Vector2.ZERO
 var _knob := Vector2.ZERO
@@ -74,11 +77,15 @@ func _update(point: Vector2) -> void:
 	_knob = _origin + delta
 	var v := delta / radius
 	var mag := v.length()
-	if mag < 0.14:
+	if mag < MOVE_DEADZONE:
 		value = Vector2.ZERO
 	else:
-		value = v.normalized() * clampf((mag - 0.14) / 0.86, 0.0, 1.0)
-	sprint_latched = mag > 0.97
+		value = v.normalized() * clampf((mag - MOVE_DEADZONE) / (1.0 - MOVE_DEADZONE), 0.0, 1.0)
+	# A small hysteresis band prevents the sprint latch flickering when a thumb rests at the rim.
+	if sprint_latched:
+		sprint_latched = mag > SPRINT_EXIT_MAG
+	else:
+		sprint_latched = mag >= SPRINT_ENTER_MAG
 	queue_redraw()
 
 func _reset() -> void:
@@ -93,6 +100,11 @@ func _reset() -> void:
 ## Cancel a held touch when a modal panel takes focus.
 func cancel_touch() -> void:
 	_reset()
+
+## Keep touch ownership safe even if the controller is temporarily not processing (e.g. during a scene transition).
+func _process(_delta: float) -> void:
+	if UiKit.blocked and _finger != -999:
+		_reset()
 
 
 ## Android may interrupt a held joystick without delivering its finger-up event.
