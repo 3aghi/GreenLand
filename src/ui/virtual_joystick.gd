@@ -95,6 +95,11 @@ func cancel_touch() -> void:
 	_reset()
 
 
+## Android may interrupt a held joystick without delivering its finger-up event.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_reset()
+
 func _exit_tree() -> void:
 	if _finger != -999: UiKit.release(_finger, self)
 
