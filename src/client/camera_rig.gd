@@ -133,7 +133,7 @@ func _camera_pivot_for(player_position: Vector3) -> Vector3:
 ## the surface while still respecting the sampled seabed/terrain clearance.
 func _constrain_camera_position(pivot: Vector3, desired_position: Vector3) -> Vector3:
 	var result := desired_position
-	var underwater := _underwater_camera_blend >= 0.5
+	var underwater := pivot.y < Rules.WATER_LEVEL - UNDERWATER_SURFACE_MARGIN
 	var floor_y := pivot.y - 0.5 if underwater else Rules.WATER_LEVEL + 0.3
 	if terrain_height.is_valid():
 		floor_y = maxf(floor_y, float(terrain_height.call(result.x, result.z)) + GROUND_MARGIN)
