@@ -1,7 +1,8 @@
 # STATUS: DONE
 # PHASE: 2
 # DEPENDS: client/sky_view.gd
-# SPEC: GL Compatibility-safe rain, storm and fog particle visuals from weather events.
+# SPEC: GL Compatibility-safe weather presentation: quality-scaled rain, smoothed wind gusts,
+#   local shadowless storm lightning and fog particle visuals from weather events.
 class_name WeatherView
 extends Node3D
 
