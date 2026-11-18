@@ -215,3 +215,10 @@
 - CI VERIFIED (main `db0ac09`, run #290): `4001 passed / 0 failed`, static checks/import/APK export/signature verification succeeded. Artifact upload hit the storage quota, but the rolling `latest-debug` GitHub Release successfully replaced and published `GreenLand.apk`. This is CI/APK delivery only, not real-device verification: https://github.com/3aghi/GreenLand/releases/tag/latest-debug
 
 - CI VERIFIED (main `1a93a68`, run #297): `4144 passed / 0 failed`; static checks, resource import, Android debug export and APK verification succeeded. Artifact upload is still blocked by the GitHub storage quota, but `GreenLand.apk` was successfully published to the rolling Release `latest-debug` at 12:01:47 UTC. This is not real-device verification.
+
+
+## Quill — 2026-11-18 cinematic camera and impact feedback
+- CODED — VERIFY (PR #19): CameraRig now eases the field of view from 62° to 67° only while the local player is actually sprinting; walking and idle retain the original 62° view. The existing follow API remains backward-compatible through its optional sprint argument.
+- CODED — VERIFY (PR #19): Added a short, damped, rotational-only camera impulse for player damage, death, mount knock-off and hard/soft landing. PlayerController forwards the existing authoritative events and PlayerView.landed signal into CameraRig; movement, HP, physics and server authority are unchanged. Rotational feedback is applied after look-at, so it does not translate the camera into terrain or through the water surface.
+- REGRESSION COVERAGE ADDED (not executed by Quill): `tests/cases/test_camera_rig_smoothing.gd` covers sprint FOV target, damage/fall intensity ordering and deterministic transient impact response.
+- VERIFY (Claude): run Godot 4.7.2 import + `res://tests/run_tests_scene.tscn`; on Android landscape verify walk↔sprint FOV easing, creature/player damage, death, mount knock-off, soft/hard landing, and ensure camera rotation settles without affecting aim/look controls. Quill did not run tests/import/build/device checks.
