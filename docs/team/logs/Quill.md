@@ -281,3 +281,14 @@ REGRESSION COVERAGE: Added pure checks for wind-driven rain direction and normal
 FILES: src/client/sky_view.gd, src/client/weather_view.gd, tests/cases/test_camera_rig_smoothing.gd, tests/cases/test_quests_weather.gd, docs/team/BOARD.md, this log.
 
 VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and res://tests/run_tests_scene.tscn, then visually inspect underwater bubbles/depth fog and storm wind/lightning on Android landscape at all quality profiles. No pass count, FPS claim or APK/device verification is made.
+
+
+## 2026-11-18 — Quill — precise terrain boom refinement
+
+CAMERA POLISH: The terrain-aware camera boom previously sampled at up to 0.75 m intervals and retracted to the last coarse safe sample. On a narrow ridge this could pull the camera farther inward than necessary. When a blocked sample is found, CameraRig now performs four bounded binary-refinement queries between the last safe and first blocked distances, then applies the existing safety padding. Clear paths retain the original bounded sample count; refinement runs only when an obstruction is detected. This does not claim wall/ceiling collision, which still requires real 3D collision geometry.
+
+REGRESSION COVERAGE: The ridge fixture now checks both that the camera stays on the safe side of the terrain edge and that its retraction is within the four-step refinement error bound, in addition to the existing flat-ground and minimum-distance checks.
+
+FILES: src/client/camera_rig.gd, tests/cases/test_camera_rig_smoothing.gd, docs/team/BOARD.md, this log.
+
+VERIFICATION: Not run by Quill. Claude must run import and the full scene test suite, then inspect camera behavior along narrow ridges on Android landscape. No performance or runtime result is claimed.
