@@ -262,6 +262,10 @@ func _on_event(ev: Dictionary) -> void:
 	elif t == "world_event":
 		if str(ev.get("player", "")) == client.player_id:
 			EventBus.toast_requested.emit("ui.world_event", [Localization.tr_key("event.%s.%s" % [str(ev.get("event", "")), str(ev.get("phase", "start"))])])
+	elif t == "codex_entry" and str(ev.get("player", "")) == client.player_id:
+		EventBus.toast_requested.emit("ui.codex_entry", [])
+	elif t == "codex_milestone" and str(ev.get("player", "")) == client.player_id:
+		EventBus.toast_requested.emit("ui.codex_milestone", [int(ev.get("pct", 0))])
 	elif t == Ids.EVT_CHAT:
 		chat_label.text = "%s: %s" % [str(ev.get("name", "")), str(ev.get("text", ""))]
 

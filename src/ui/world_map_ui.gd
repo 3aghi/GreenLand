@@ -119,6 +119,9 @@ func _ready() -> void:
 	_footer_button(footer, "محلی", func(): _set_zoom(0.6))
 	_footer_button(footer, "+", func(): _set_zoom(zoom * 1.6))
 	_footer_button(footer, "−", func(): _set_zoom(zoom / 1.6))
+	_footer_button(footer, "دفترچه", func():
+		EventBus.ui_panel_requested.emit("codex")
+		queue_free())
 	_footer_button(footer, "بستن", queue_free)
 	set_process(true)
 

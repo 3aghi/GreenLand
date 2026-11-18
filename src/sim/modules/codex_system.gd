@@ -1,0 +1,95 @@
+# STATUS: DONE
+# PHASE: 9
+# DEPENDS: sim/simulation.gd, player counters (kills, tamed, gathered, discoveries, dungeons_cleared), data/world.json landmarks
+# SPEC: Discovery journal / Codex (idea #3 of docs/team/IDEAS_ROADMAP.md). Five categories - creatures (first kill/tame),
+#   materials (first time held/gathered), biomes (exploration discoveries), places (walk within 30 m of a world landmark) and
+#   dungeons (cleared). Each first discovery pays XP and emits "codex_entry"; every 25 % of a category pays a milestone reward
+#   (data/modules/world_codex.json). player["codex"] = {"seen": {"cat:id": true}, "milestones": {"cat:25": true}} is mirrored to
+#   the client through EVT_PLAYER_STATE; catalog() lists what exists so UI can show "?" for undiscovered entries.
+class_name CodexSystem
+extends SimSystem
+
+const CHECK_EVERY_TICKS := 40
+const PLACE_REACH_M := 30.0
+const CATEGORIES := ["creatures", "materials", "biomes", "places", "dungeons"]
+
+## {category: [ids]} of everything that can be discovered.
+static func catalog(data: GameData) -> Dictionary:
+	var out := {"creatures": [], "materials": [], "biomes": [], "places": [], "dungeons": []}
+	for id in data.table("creatures"):
+		var def: Dictionary = data.get_def("creatures", str(id))
+		if not def.has("name_key") or bool(def.get("codex_hidden", false)) or str(id).begins_with("gl_hidden"): continue
+		out["creatures"].append(str(id))
+	for id in data.table("items"):
+		if str(data.get_def("items", str(id)).get("category", "")) == "material": out["materials"].append(str(id))
+	for id in data.table("biomes"): out["biomes"].append(str(id))
+	for l in WorldDef.shared().landmarks():
+		if str(l["kind"]) != "beacon" and str(l["kind"]) != "dungeon": out["places"].append(str(l["id"]))
+	for id in DungeonSystem.DUNGEONS: out["dungeons"].append(str(id))
+	return out
+
+func tick(sim: Simulation, _dt: float) -> void:
+	if sim.world.tick % CHECK_EVERY_TICKS != 11: return
+	for pid in sim.world.players:
+		var player: Dictionary = sim.world.players[pid]
+		if not bool(player.get("online", true)): continue
+		scan(sim, str(pid), player)
+
+## Detects new discoveries for one player. Public so tests and quests can call it directly.
+func scan(sim: Simulation, pid: String, player: Dictionary) -> int:
+	var codex: Dictionary = player.get("codex", {"seen": {}, "milestones": {}})
+	var seen: Dictionary = codex["seen"]
+	var fresh: Array = []
+	var kills: Dictionary = player.get("kills", {})
+	var tamed: Dictionary = player.get("tamed", {})
+	for c in kills: if int(kills[c]) > 0: _mark(seen, "creatures:" + str(c), fresh)
+	for c in tamed: if int(tamed[c]) > 0: _mark(seen, "creatures:" + str(c), fresh)
+	var inv: Dictionary = player.get("inv", {})
+	for item in inv: if int(inv[item]) > 0: _mark(seen, "materials:" + str(item), fresh)
+	for item in player.get("gathered", {}): _mark(seen, "materials:" + str(item), fresh)
+	for item in player.get("harvested", {}): _mark(seen, "materials:" + str(item), fresh)
+	for key in player.get("discoveries", {}):
+		if str(key).begins_with("biome:"): _mark(seen, "biomes:" + str(key).trim_prefix("biome:"), fresh)
+	for d in player.get("dungeons_cleared", {}): _mark(seen, "dungeons:" + str(d), fresh)
+	var pos: Vector3 = player.get("pos", Vector3.ZERO)
+	for l in WorldDef.shared().landmarks():
+		var kind := str(l["kind"])
+		if kind == "beacon" or kind == "dungeon": continue
+		var lx := float(l["pos"][0])
+		var lz := float(l["pos"][1])
+		if absf(pos.x - lx) < PLACE_REACH_M and absf(pos.z - lz) < PLACE_REACH_M and Vector2(pos.x - lx, pos.z - lz).length() <= PLACE_REACH_M:
+			_mark(seen, "places:" + str(l["id"]), fresh)
+	if fresh.is_empty(): return 0
+	var cfg: Dictionary = sim.data.get_def("codex_config", "main")
+	var xp_each := int(cfg.get("xp_per_entry", 4))
+	player["xp"] = int(player.get("xp", 0)) + xp_each * fresh.size()
+	player["codex"] = codex
+	for key in fresh: sim.emit_event({"type": "codex_entry", "player": pid, "entry": key, "to": pid})
+	_milestones(sim, pid, player, codex, cfg)
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"codex": codex.duplicate(true)}, "to": pid})
+	return fresh.size()
+
+func _mark(seen: Dictionary, key: String, fresh: Array) -> void:
+	if not seen.has(key):
+		seen[key] = true
+		fresh.append(key)
+
+func _milestones(sim: Simulation, pid: String, player: Dictionary, codex: Dictionary, cfg: Dictionary) -> void:
+	var catalog_now := catalog(sim.data)
+	var seen: Dictionary = codex["seen"]
+	var done: Dictionary = codex["milestones"]
+	for cat in catalog_now:
+		var total := (catalog_now[cat] as Array).size()
+		if total == 0: continue
+		var have := 0
+		for id in catalog_now[cat]: if seen.has("%s:%s" % [cat, id]): have += 1
+		for step in cfg.get("milestones", []):
+			var pct := int(step["pct"])
+			var key := "%s:%d" % [cat, pct]
+			if done.has(key) or have * 100 < pct * total: continue
+			done[key] = true
+			var reward: Dictionary = step.get("reward", {})
+			for item in reward: InventoryOps.add(player["inv"], str(item), int(reward[item]))
+			player["xp"] = int(player.get("xp", 0)) + int(step.get("xp", 0))
+			sim.emit_event({"type": "codex_milestone", "player": pid, "category": cat, "pct": pct, "to": pid})
+			sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})

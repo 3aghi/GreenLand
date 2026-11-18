@@ -292,6 +292,7 @@ func _on_panel_requested(panel_id: String) -> void:
 		"quests": _open_quests()
 		"equipment": _open_equipment()
 		"map": _open_world_map()
+		"codex": _open_codex()
 		"chat": _toggle_chat()
 		"crafting": _open_crafting()
 		"skills": _open_skills()
@@ -408,6 +409,12 @@ func _open_lobby() -> void:
 
 func _toggle_chat() -> void:
 	if chat_panel != null: chat_panel.visible = not chat_panel.visible
+
+func _open_codex() -> void:
+	if Game.client == null: return
+	var codex := CodexUI.new()
+	_present(codex, get_viewport().get_visible_rect().size * 0.9)
+	codex.bind(Game.client)
 
 func _open_world_map() -> void:
 	if Game.client == null: return

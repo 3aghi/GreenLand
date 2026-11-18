@@ -1,0 +1,41 @@
+{
+ "codex_config": {
+  "main": {
+   "xp_per_entry": 4,
+   "milestones": [
+    {
+     "pct": 25,
+     "xp": 60,
+     "reward": {
+      "coin": 40,
+      "health_potion": 2
+     }
+    },
+    {
+     "pct": 50,
+     "xp": 150,
+     "reward": {
+      "coin": 120,
+      "weathered_map": 1
+     }
+    },
+    {
+     "pct": 75,
+     "xp": 320,
+     "reward": {
+      "coin": 300,
+      "gold_ingot": 2
+     }
+    },
+    {
+     "pct": 100,
+     "xp": 700,
+     "reward": {
+      "coin": 800,
+      "mythril_ingot": 2
+     }
+    }
+   ]
+  }
+ }
+}
