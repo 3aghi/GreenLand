@@ -143,3 +143,9 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
 ## 2026-11-18 (biome decor)
 - ChunkStreamer.build_decor: ferns, leaf rosettes, mushrooms, ivy, mossy rocks from the flora library scattered per biome (DECOR table),
   MultiMesh per model per chunk, visibility 90 m, budget `decor_per_chunk` in GraphicsQuality (6/14/28). Not rendered visually yet (VERIFY on device).
+
+## 2026-11-19 (support for Quill's open items)
+- Reviewed Quill's work (GraphicsQuality profiles, modal touch guard): on main, all of its tests pass in the full headless run (4319/0). Its old PR CI failure was the runner-disk issue, fixed by Cedar's CI commits.
+- Added tests/cases/test_vertical_slice.gd: gather -> craft -> equip -> WorldPersistence save -> reload -> tick (offline P0 slice).
+- Not done on purpose: poly-reduction of flora (owner: keep full triangle counts).
+- Quill still owes: real-device check of low/medium/high transitions while raining, FPS profile (needs a phone).
