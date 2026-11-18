@@ -26,6 +26,8 @@ var _move_speed := 0.0
 const SWIM_DEPTH := 0.9               # water deeper than this (m) at the feet = swimming
 const SWIM_FLOAT := 0.55
 var _locomoting := false
+var _idle_clock := 0.0
+var _next_fidget := 10.0
 var sitting := false              # emote "sit": stays seated until the player moves
 var diving := false               # DiveSystem: swimming / diving (host-authoritative): below the surface the avatar stays at its real depth
 var swimming := false             # standing in deep water: front crawl, body floats at the surface
@@ -106,6 +108,7 @@ func _update_locomotion(delta: float) -> void:
 	if is_instance_valid(avatar) and _fall_h <= 0.0:
 		avatar.position.y = _swim_offset(depth) if swimming else seat_height
 	if _locomoting:
+		_idle_clock = 0.0
 		sitting = false
 		if swimming:
 			animation.set_state("swim", _move_speed)
@@ -120,6 +123,11 @@ func _update_locomotion(delta: float) -> void:
 		pass                                                       # an emote / action is still playing
 	else:
 		animation.set_state("idle", 0.0)
+		_idle_clock += delta
+		if _idle_clock > _next_fidget:   # standing around: now and then glance about or stretch
+			_idle_clock = 0.0
+			_next_fidget = 9.0 + float(abs(hash(str(get_instance_id()) + str(Time.get_ticks_msec() / 1000))) % 800) / 100.0
+			animation.set_state("look" if int(Time.get_ticks_msec() / 1000) % 2 == 0 else "stretch", 0.0)
 
 ## Local height of the avatar inside the swimming view. Plain swimmers float at the surface; a diver floats there only
 ## while within ~1 m of it and sinks to his real depth below that.

@@ -14,7 +14,7 @@ extends RefCounted
 const DURATION := {
 	"slash": 0.58, "thrust": 0.58, "smash": 0.78, "chop": 0.78, "mine": 0.82, "punch": 0.42, "bow": 1.15, "shoot": 0.6,
 	"fish_cast": 1.0, "fish_catch": 1.1, "sickle": 0.6, "hammer": 0.68, "gather": 0.85, "eat": 1.5, "cast": 0.9,
-	"jump": 0.75, "climb": 1.6, "cheer": 1.7, "flex": 1.9, "curtsy": 2.1, "dance": 3.2,
+	"jump": 0.75, "look": 2.6, "stretch": 2.2, "climb": 1.6, "cheer": 1.7, "flex": 1.9, "curtsy": 2.1, "dance": 3.2,
 }
 const LOOPS := ["fish_wait", "fish_reel", "swim", "sit"]
 ## Emote wheel: generic ones first, then the hero's own (OwnerHeroes `emote`), then sitting down.
@@ -48,6 +48,18 @@ static func ev(t: float, keys: Array) -> float:
 
 static func _channels(name: String, combo: int) -> Dictionary:
 	match name:
+		"look":      # idle fidget: glances left, then right, shifts weight
+			return {
+				"head_y": [[0, 0], [0.2, 0.7], [0.4, 0.7], [0.55, -0.7], [0.75, -0.7], [1, 0]],
+				"head_x": [[0, 0], [0.2, 0.05], [0.55, 0.05], [1, 0]],
+				"body_y": [[0, 0], [0.2, 0.2], [0.4, 0.2], [0.55, -0.2], [0.75, -0.2], [1, 0]],
+				"hips_y": [[0, 0], [0.2, 0.1], [0.55, -0.1], [1, 0]]}
+		"stretch":   # idle fidget: both arms up and back, a lean back, then relax
+			return {
+				"ar_x": [[0, 0.1], [0.3, 2.6], [0.65, 2.6], [1, 0.1]], "al_x": [[0, 0.1], [0.3, 2.6], [0.65, 2.6], [1, 0.1]],
+				"ar_z": [[0, 0.1], [0.3, 0.4], [0.65, 0.4], [1, 0.1]], "al_z": [[0, -0.1], [0.3, -0.4], [0.65, -0.4], [1, -0.1]],
+				"fr_x": [[0, 0.3], [0.3, 0.1], [1, 0.3]], "fl_x": [[0, 0.2], [0.3, 0.1], [1, 0.2]],
+				"body_x": [[0, 0], [0.3, 0.2], [0.65, 0.2], [1, 0]], "head_x": [[0.3, 0.3], [0.65, 0.3], [1, 0]]}
 		"climb":     # hugging a trunk: hands and feet alternate, body close to the tree
 			return {
 				"ar_x": osc(2.5, 0.45, 2.0), "al_x": osc(2.5, 0.45, 2.0, 0.5), "ar_z": [[0, 0.25]], "al_z": [[0, -0.25]],
