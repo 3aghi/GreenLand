@@ -30,6 +30,15 @@ func _ready() -> void:
 	rain.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 	rain.emission_box_extents = Vector3(24.0, 8.0, 24.0)
 	rain.position.y = 8.0
+	var streak_mesh := BoxMesh.new()
+	streak_mesh.size = Vector3(0.018, 0.28, 0.018)
+	var streak_material := StandardMaterial3D.new()
+	streak_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	streak_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	streak_material.albedo_color = Color(0.68, 0.8, 0.94, 0.62)
+	streak_material.roughness = 1.0
+	streak_mesh.material = streak_material
+	rain.mesh = streak_mesh
 	add_child(rain)
 	_lightning = OmniLight3D.new()
 	_lightning.name = "StormLightning"
@@ -53,7 +62,7 @@ func _process(delta: float) -> void:
 
 ## Rain leans with a smoothed local gust; the direction is normalized so particle speed stays stable.
 func _update_wind(delta: float) -> void:
-	var wet := _weather == "rain" or _weather == "storm"
+	var wet := is_rain_weather(_weather)
 	if wet:
 		_gust_timer -= maxf(delta, 0.0)
 		if _gust_timer <= 0.0:
@@ -89,19 +98,34 @@ func set_quality(level: String) -> void:
 
 func set_weather(value: String) -> void:
 	var previous := _weather
-	_weather = value
+	_weather = normalise_weather(value)
 	var profile := GraphicsQuality.profile_for(_quality)
-	rain.emitting = value == "rain" or value == "storm"
-	var base_amount := int(profile["rain_amount"])
-	rain.amount = int(round(float(base_amount) * (1.6 if value == "storm" else 1.0)))
-	rain.speed_scale = 1.5 if value == "storm" else 1.0
-	if value == "storm" and previous != "storm":
+	rain.emitting = is_rain_weather(_weather)
+	rain.amount = rain_particle_count(_weather, _quality)
+	rain.speed_scale = 1.5 if _weather == "storm" else 1.0
+	if _weather == "storm" and previous != "storm":
 		_lightning_timer = randf_range(3.0, 7.0)
-	if value != "storm":
+	if _weather != "storm":
 		_lightning_flash = 0.0
 		if _lightning != null:
 			_lightning.light_energy = 0.0
 			_lightning.visible = false
+
+static func normalise_weather(value: String) -> String:
+	var weather := value.strip_edges().to_lower()
+	return weather if ["clear", "rain", "storm", "fog"].has(weather) else "clear"
+
+static func is_rain_weather(value: String) -> bool:
+	var weather := normalise_weather(value)
+	return weather == "rain" or weather == "storm"
+
+## Keep the CPU particle budget tied to the existing graphics profiles and canonical weather states.
+static func rain_particle_count(weather: String, quality: String) -> int:
+	var normalized_weather := normalise_weather(weather)
+	if not is_rain_weather(normalized_weather):
+		return 0
+	var base_amount := int(GraphicsQuality.profile_for(quality)["rain_amount"])
+	return int(round(float(base_amount) * (1.6 if normalized_weather == "storm" else 1.0)))
 
 func _on_event(ev: Dictionary) -> void:
 	if str(ev.get("type", "")) == Ids.EVT_WEATHER: set_weather(str(ev.get("weather", "clear")))
