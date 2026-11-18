@@ -154,7 +154,7 @@ func run(t: TestCtx) -> void:
 		cached_calls[0] += 1
 		return 0.0
 	var cached_first := terrain_cached._terrain_safe_distance(boom_pivot, boom_direction, 7.2)
-	var calls_after_first := cached_calls[0]
+	var calls_after_first: int = int(cached_calls[0])
 	var cached_second := terrain_cached._terrain_safe_distance(boom_pivot, boom_direction, 7.2)
 	t.check(is_equal_approx(cached_first, cached_second), "cached terrain boom keeps the same safe distance")
 	t.check(cached_calls[0] == calls_after_first, "stationary camera reuses terrain samples instead of querying every frame")
