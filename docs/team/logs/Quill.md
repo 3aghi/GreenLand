@@ -334,3 +334,37 @@ VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://te
 
 
 FOLLOW-UP DETAIL: Rider knock-off camera feedback now uses the same effective fall height as the existing PlayerView animation (`event.height + seat_height`). A zero-height dismount produces no fall impulse, avoiding false camera shake when the avatar is not actually dropping.
+
+
+## 2026-11-18 — Quill — adaptive camera framing and weather presentation completion
+
+OWNER CONTEXT: This work stays within Quill's runtime camera/effects/mobile scope and is intended to make the existing playable loop clearer. It does not replace the owner's P0 playable-game freeze. No other agent-owned files were edited.
+
+### Camera mode profiles
+- Added six presentation profiles selected from existing local player state: foot, sprint, mounted, swimming, sailing and falling.
+- Profiles ease three values together: FOV, boom distance offset and pivot height. Foot retains the original 62° / zero-offset / 1.6 m baseline. Sprint widens to 67°; mounted and sailing pull the view back and raise the framing; swimming lowers/shortens it; falling widens the lens and gives a little more distance.
+- PlayerController chooses mode from existing _is_sailing(), PlayerView.is_falling(), .swimming, .mounted and sprint input. No movement speed, physics, host authority, mount state or boat behavior changed.
+- The follow API remains backward-compatible: the new mode string is optional; older callers retain foot/sprint framing based on the existing optional sprint flag.
+- Camera profiles are pure data and the transition is exponential/frame-rate independent. The user-selected base zoom is not overwritten; profile distance is only a bounded offset before the existing terrain-safe boom check.
+
+### Weather atmosphere and visible effects
+- SkyView now reads client.mirror.flags.weather (the existing canonical GameClient mirror field) and applies eased fog/ambient profiles for clear, rain, storm and fog.
+- Weather fog layers multiplicatively with the existing graphics-quality base density and underwater depth multiplier. Fog color and ambient tint/energy are blended into the one existing WorldEnvironment; no second environment, weather simulation, or per-frame node allocation was introduced.
+- WeatherView now gives its existing CPU rain particles a small unshaded BoxMesh streak and shared material. The previous particle emitter had no explicit mesh, so the existing rain state had no defined streak geometry. Rain counts are centralized against the existing GraphicsQuality profiles; clear/fog produce zero rain particles and storm uses the existing 1.6× intensity budget.
+- Storm lightning now has a deterministic primary/secondary pulse envelope and moves its existing local shadowless OmniLight to a randomized point in the nearby overhead volume. Low quality still reduces range/energy; no new asset or global shadow light was added.
+
+### Regression coverage authored (not run)
+- test_camera_rig_smoothing.gd: mode priority, mounted/swimming/sailing/falling profile ordering and eased mode transition, in addition to earlier camera smoothing/terrain/underwater/impact/cache coverage.
+- test_quests_weather.gd: clear/rain/storm/fog atmosphere ordering and normalization, quality-scaled rain counts, rain mesh/material existence, actual rain/fog state behavior, and primary/secondary lightning envelope.
+- Tests were authored only. Quill did not run Godot, import, the test runner, benchmark, render, Android build or device verification.
+
+FILES: src/client/camera_rig.gd, src/client/player_controller.gd, src/client/sky_view.gd, src/client/weather_view.gd, tests/cases/test_camera_rig_smoothing.gd, tests/cases/test_quests_weather.gd, docs/team/BOARD.md, this log.
+
+CLAUDE VERIFY HANDOFF:
+1. Godot 4.7.2 import and res://tests/run_tests_scene.tscn.
+2. Camera mode transitions on foot, sprint, mount, swim, boat and knock-off fall; check user zoom remains stable and camera does not clip ridge/seabed.
+3. Inspect rain streak visibility and density at low/medium/high; fog/rain/storm transitions; underwater + weather combined fog; storm's double flash and randomized local lighting.
+4. Capture actual low-end Android frame-time and memory before/after. Do not infer FPS from code or test counts.
+5. Keep any fixes in Quill-owned files; coordinate if world collision or HUD integration becomes necessary.
+
+LIMITATIONS: Camera wall/ceiling collision still needs an agreed physics collider/mask contract from Cedar; this stage deliberately did not guess a collision mask. Weather has no thunder audio because no approved existing thunder asset/audio event was found in the Quill scope. No weather simulation or new weather type was added.
