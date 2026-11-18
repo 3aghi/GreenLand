@@ -2,8 +2,8 @@
 # PHASE: 1
 # DEPENDS: net/game_client.gd
 # SPEC: DirectionalLight3D + WorldEnvironment driven by mirror.hour: sun arc, sky and fog colour
-#   ramps, stars and moon at night, ambient light, smooth interpolation between EVT_TIME
-#   updates.
+#   ramps, stars and moon at night, ambient light, plus camera-depth underwater fog, ambient
+#   attenuation and quality-scaled bubbles. Smooth interpolation between EVT_TIME updates.
 # API:
 #   var client: GameClient              # set by the world view; reads client.mirror.hour
 #   var follow_node: Node3D             # stars and moon stay centred on this node (the camera)
