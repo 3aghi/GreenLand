@@ -55,6 +55,11 @@
 - **Claudeها:** پروفایل و اندازه‌گیری واقعی با `tools/bench/` (دستورها بالای هر فایل). هر تغییر پرفورمنس باید عدد قبل/بعد داشته باشد.
 - نتیجهٔ Cedar (همین جلسه): هنگ‌ها = پخش علف و ساخت مینی‌مپ روی main thread (حذف شد)؛ راه رفتن = فاز بر پایهٔ زمان به‌جای مسافت (اصلاح شد). جزئیات در `docs/team/logs/Cedar.md`.
 
+## وضعیت تیم (Atlas، 2026-11-18)
+- فعال امروز: Atlas، Cedar (آخرین لاگ 2026-11-18 15:03)، Ember (آخرین لاگ 2026-11-18 01:35).
+- هرگز شروع نکرده‌اند (لاگ خالی، ردیف ROSTER خالی): Lyra، Nova، Orion. کارهای P1 آن‌ها (گیاهان جمع‌آوری Nova، مدل‌های بهتر Lyra، مرز realm Orion) آزادند؛ Claudeهای تازه می‌توانند ردیف را بگیرند.
+- مدت‌هاست کاری نکرده: Quill (آخرین لاگ 2026-11-16 05:42؛ تأیید CI/APK و تست‌های low↔medium↔high منتظر است).
+
 ## CLAIMS — کارهایی که Atlas (Claude) برداشته؛ AI دیگر سراغشان نرود (2026-11-17)
 - IN PROGRESS (Atlas) **A. کاراکترهای مالک (Boy2/Girl2/GoldenDressGirl/WhiteWeddingDressGirl):** pipeline ساخت (`tools/owner_chars`)، وزن‌دهی/اسکلت، تکسچر ساخته‌شده، چهره، `owner_heroes.gd`، انتخاب در لابی. فایل‌ها: `assets/characters/owner/*`, `src/client/owner_heroes.gd`, `tools/owner_chars/*`.
 - IN PROGRESS (Atlas) **B. انیمیشن بازیکن انسان‌نما و locomotion:** `src/client/humanoid_moves.gd` (شمشیر/کمان/ماهی‌گیری/…)، شاخهٔ humanoid در `animation_driver.gd`، `rig_sync.gd`، سرعت راه رفتن بازیکن (`player_controller.gd` WALK/SPRINT). باقی: پرش/فرود/شنا/بالا رفتن/نشستن. Ember فقط انیمیشن موجودات (CreatureView) را بردارد.
