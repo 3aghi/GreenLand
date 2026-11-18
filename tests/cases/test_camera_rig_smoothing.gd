@@ -181,6 +181,7 @@ func run(t: TestCtx) -> void:
 	reduced.free()
 	terrain_clear.free()
 	terrain_ridge.free()
+	terrain_cached.free()
 	modal_rig.free()
 	focus_rig.free()
 	water_rig.free()
