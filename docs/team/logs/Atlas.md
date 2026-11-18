@@ -139,3 +139,7 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
   LandmarkColliders (src/sim) is checked in MovementSystem (refuses moves into buildings/walls unless already inside; not for flying/mounted).
   RERUN the bake after changing LandmarkView.plan (test_landmark_colliders fails when stale).
 - New states: handshake (one-shot), sleep (loop, dozing seated); wheel gained handshake / eat / sleep.
+
+## 2026-11-18 (biome decor)
+- ChunkStreamer.build_decor: ferns, leaf rosettes, mushrooms, ivy, mossy rocks from the flora library scattered per biome (DECOR table),
+  MultiMesh per model per chunk, visibility 90 m, budget `decor_per_chunk` in GraphicsQuality (6/14/28). Not rendered visually yet (VERIFY on device).

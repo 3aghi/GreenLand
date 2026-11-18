@@ -24,6 +24,7 @@ static func profile_for(level: String) -> Dictionary:
 				"rain_amount": 160,
 				"vfx_particle_amount": 6,
 				"grass_per_chunk": 120,
+				"decor_per_chunk": 6,
 				"flowers_per_chunk": 4,
 			}
 		"high":
@@ -37,6 +38,7 @@ static func profile_for(level: String) -> Dictionary:
 				"rain_amount": 500,
 				"vfx_particle_amount": 16,
 				"grass_per_chunk": 360,
+				"decor_per_chunk": 28,
 				"flowers_per_chunk": 14,
 			}
 		_:
@@ -50,5 +52,6 @@ static func profile_for(level: String) -> Dictionary:
 				"rain_amount": 320,
 				"vfx_particle_amount": 10,
 				"grass_per_chunk": 240,
+				"decor_per_chunk": 14,
 				"flowers_per_chunk": 8,
 			}

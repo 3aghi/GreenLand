@@ -225,7 +225,50 @@ static func build_scatter(p_world_seed: int, chunk: Vector2i, quality: String = 
 			flowers.append_array(PackedFloat32Array([col.r, col.g, col.b, col.a]))
 			variants.append(variant)
 			flower_count += 1
-	return {"grass": grass, "grass_count": grass_count, "flowers": flowers, "flower_count": flower_count, "flower_variants": variants}
+	return {"grass": grass, "grass_count": grass_count, "flowers": flowers, "flower_count": flower_count, "flower_variants": variants,
+		"decor": build_decor(p_world_seed, chunk, int(profile.get("decor_per_chunk", 0)))}
+
+## Biome dressing from the flora library: [model id, relative weight, height in metres]. Rocks and ferns break up bare terrain.
+const DECOR := {
+	"meadow": [["bed_leaf", 4, 0.3], ["broad_leaf", 3, 0.5], ["sprout", 3, 0.5], ["rock_round", 1, 0.6]],
+	"pine_forest": [["fern", 6, 0.45], ["glow_mushrooms", 2, 0.35], ["ivy", 2, 0.6], ["rock_round", 2, 0.6], ["rock_tall", 1, 1.3]],
+	"rocky_hills": [["rock_tall", 3, 1.3], ["rock_round", 4, 0.6], ["sprout", 1, 0.5]],
+	"shore": [["sprout", 3, 0.5], ["broad_leaf", 2, 0.5], ["rock_round", 1, 0.6]],
+	"frost_highlands": [["rock_tall", 2, 1.3], ["rock_round", 3, 0.6]],
+	"ember_isle": [["rock_tall", 3, 1.3], ["rock_round", 2, 0.6]],
+}
+const DECOR_RANGE_M := 90.0
+
+## Pure and thread-safe: {model id: transform buffer} of decor props for one chunk (deterministic).
+static func build_decor(p_world_seed: int, chunk: Vector2i, count: int) -> Dictionary:
+	var out := {}
+	if count <= 0: return out
+	var size := TerrainMeshBuilder.CHUNK_SIZE
+	var origin := Vector2(float(chunk.x) * size, float(chunk.y) * size)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(Vector3i(chunk.x, chunk.y, p_world_seed + 7919))
+	for i in count:
+		var x := origin.x + rng.randf() * size
+		var z := origin.y + rng.randf() * size
+		var h := TerrainSampler.height_at(p_world_seed, x, z)
+		if h < 0.7: continue
+		var biome := TerrainSampler.biome_at(p_world_seed, x, z)
+		if not DECOR.has(biome): continue
+		if TerrainSampler.slope_at(p_world_seed, x, z) > 0.8: continue
+		var list: Array = DECOR[biome]
+		var total := 0
+		for e in list: total += int(e[1])
+		var roll := rng.randi() % total
+		var pick: Array = list[0]
+		for e in list:
+			roll -= int(e[1])
+			if roll < 0:
+				pick = e
+				break
+		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.75, 1.35))
+		if not out.has(pick[0]): out[pick[0]] = PackedFloat32Array()
+		_push_transform(out[pick[0]], basis, Vector3(x, h - 0.04, z))
+	return out
 
 ## MultiMesh buffer layout for TRANSFORM_3D: three rows of (basis row xyz, origin component).
 static func _push_transform(buffer: PackedFloat32Array, b: Basis, o: Vector3) -> void:
@@ -251,6 +294,29 @@ func _apply_scatter(chunk_node: Node3D, data: Dictionary) -> void:
 	var flower_count := int(data.get("flower_count", 0))
 	if flower_count > 0:
 		_apply_flowers(chunk_node, data, flower_count)
+	_apply_decor(chunk_node, data.get("decor", {}))
+
+func _apply_decor(chunk_node: Node3D, decor: Dictionary) -> void:
+	for id in decor:
+		var buf: PackedFloat32Array = decor[id]
+		var mesh := FloraKit.merged_mesh(str(id), _decor_height(str(id)))
+		if mesh == null or buf.size() < 12: continue
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = mesh
+		mm.instance_count = buf.size() / 12
+		mm.buffer = buf
+		var inst := MultiMeshInstance3D.new()
+		inst.multimesh = mm
+		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		inst.visibility_range_end = DECOR_RANGE_M
+		chunk_node.add_child(inst)
+
+static func _decor_height(id: String) -> float:
+	for biome in DECOR:
+		for e in DECOR[biome]:
+			if e[0] == id: return float(e[2])
+	return 0.5
 
 # colour palette index -> real 3D flower (CC-BY flora library, light meshes only: 450-730 triangles each)
 const FLOWER_MODELS: Array[String] = ["red_lily", "blue_lily", "amethyst_bud"]
