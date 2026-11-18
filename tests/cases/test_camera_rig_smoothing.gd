@@ -102,6 +102,17 @@ func run(t: TestCtx) -> void:
 	t.check(ridge_distance <= refined_limit + 0.001, "camera boom never extends beyond the refined ridge clearance")
 	t.check(ridge_distance >= refined_limit - refinement_error - 0.01, "camera boom binary refinement avoids coarse over-retraction")
 
+	# Sprint FOV and impact feedback are subtle, deterministic camera-only presentation.
+	var sprint_fov := CameraRig.camera_fov_target(true)
+	var walk_fov := CameraRig.camera_fov_target(false)
+	t.check(sprint_fov > walk_fov, "sprint camera widens FOV without changing the normal view")
+	t.check(is_zero_approx(CameraRig.impact_strength_for_damage(0.0)), "zero damage produces no camera impact")
+	t.check(CameraRig.impact_strength_for_damage(18.0) > CameraRig.impact_strength_for_damage(2.0), "larger hits produce stronger camera feedback")
+	t.check(CameraRig.impact_strength_for_fall(8.0) > CameraRig.impact_strength_for_fall(1.0), "higher mount falls produce stronger camera feedback")
+	var impact_offset := CameraRig.impact_rotation_at(0.08, 0.8)
+	t.check(impact_offset.length_squared() > 0.0, "camera impact creates a transient rotational impulse")
+	t.check(CameraRig.impact_rotation_at(-0.1, 1.0).is_zero_approx(), "camera impact is inactive before it is triggered")
+
 	# Deep swimming moves the camera pivot below the waterline so SkyView can fade underwater.
 	var water_level := Rules.WATER_LEVEL
 	var water_rig := CameraRig.new()
@@ -142,7 +153,8 @@ func run(t: TestCtx) -> void:
 	t.check(not SkyView.underwater_bubbles_active(0.1, true), "underwater bubbles stay off during the surface transition")
 	t.check(SkyView.underwater_bubbles_active(0.5, true), "underwater bubbles activate after the camera submerges")
 
-	coarse.follow(Vector3(3.0, 1.0, 7.0), 0.0, false)
+	coarse.follow(Vector3(3.0, 1.0, 7.0), 0.0, false, true)
+	t.check(coarse._sprinting, "camera follow records sprint presentation state")
 	coarse.snap_to_target()
 	t.check(coarse._smoothed.is_equal_approx(Vector3(3.0, 1.0, 7.0)), "snap_to_target immediately updates the follow pivot")
 
