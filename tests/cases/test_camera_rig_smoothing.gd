@@ -100,14 +100,26 @@ func run(t: TestCtx) -> void:
 	# Deep swimming moves the camera pivot below the waterline so SkyView can fade underwater.
 	var water_level := Rules.WATER_LEVEL
 	var water_rig := CameraRig.new()
+	var dive_coarse := CameraRig.new()
+	var dive_fine := CameraRig.new()
+	water_rig._underwater_camera_blend = 1.0
+	dive_coarse._smoothed = Vector3(0.0, water_level - 1.0, 0.0)
+	dive_fine._smoothed = dive_coarse._smoothed
+	dive_coarse._update_underwater_camera_blend(0.1)
+	for i in 10:
+		dive_fine._update_underwater_camera_blend(0.01)
+	t.check(dive_coarse._underwater_camera_blend > 0.0 and dive_coarse._underwater_camera_blend < 1.0, "underwater camera transition is eased instead of snapping")
+	t.check(is_equal_approx(dive_coarse._underwater_camera_blend, dive_fine._underwater_camera_blend), "underwater camera transition is frame-rate independent")
 	var surface_pivot := water_rig._camera_pivot_for(Vector3(0.0, water_level + 0.2, 0.0))
 	var dive_pivot := water_rig._camera_pivot_for(Vector3(0.0, water_level - 1.0, 0.0))
 	t.check(surface_pivot.y > water_level, "above-water camera keeps its normal shoulder-height pivot")
 	t.check(is_equal_approx(dive_pivot.y, water_level - CameraRig.UNDERWATER_PIVOT_DEPTH), "deep-swim camera pivot moves below the waterline")
 	var underwater_position := water_rig._constrain_camera_position(dive_pivot, Vector3(0.0, water_level + 2.0, 0.0))
 	t.check(underwater_position.y <= water_level - CameraRig.UNDERWATER_SURFACE_MARGIN, "underwater camera remains below the surface")
+	water_rig._underwater_camera_blend = 0.0
 	var above_water_position := water_rig._constrain_camera_position(surface_pivot, Vector3(0.0, water_level - 2.0, 0.0))
 	t.check(above_water_position.y >= water_level + 0.3, "above-water camera still respects the water-plane floor")
+	water_rig._underwater_camera_blend = 1.0
 	water_rig.terrain_height = func(_x: float, _z: float) -> float: return water_level - 8.0
 	var seabed_safe_position := water_rig._constrain_camera_position(dive_pivot, Vector3(0.0, water_level + 2.0, 0.0))
 	t.check(seabed_safe_position.y >= water_level - 8.0 + CameraRig.GROUND_MARGIN, "underwater camera preserves seabed clearance")
@@ -134,3 +146,5 @@ func run(t: TestCtx) -> void:
 	modal_rig.free()
 	focus_rig.free()
 	water_rig.free()
+	dive_coarse.free()
+	dive_fine.free()
