@@ -314,3 +314,20 @@ FILES: `src/client/camera_rig.gd`, `src/client/player_controller.gd`, `tests/cas
 VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then verify sprint FOV and the hit/death/knock-off/landing camera feedback on Android landscape. No test pass count, performance result, APK success or physical-device verification is claimed.
 
 NEXT: Continue with a low-risk mobile runtime optimization inside CameraRig/SkyView/WeatherView only after source review; do not edit Cedar's streamer/world or Lyra's assets. Wall/ceiling camera collision still requires a separate agreed collider/mask contract with Cedar.
+
+
+## 2026-11-18 — Quill — stationary terrain-boom cache for mobile
+
+SOURCE FINDING: CameraRig's terrain-aware boom can perform a bounded multi-sample height scan on every process frame, even when the camera is stationary and its boom geometry has not changed. The separate final seabed/floor clearance query is still needed each frame and was deliberately left intact.
+
+IMPLEMENTED IN PR #19:
+- Cache the previous terrain-boom safe distance only when the terrain callback hash, pivot position, normalized boom direction, desired distance and underwater blend all remain within very tight tolerances.
+- The cache is invalidated when the sampler is absent, the requested distance is below the collision threshold, the camera snaps to a new target, or any tracked query input changes.
+- A changed underwater blend forces a new scan, so diving/surfacing cannot silently reuse an above-water boom result. Camera movement, orbit, zoom and a changed terrain callback also invalidate through the key.
+- The cache skips only the repeated boom sample/refinement scan for an effectively stationary camera; it does not skip the final terrain/seabed floor check and makes no blanket FPS claim.
+
+REGRESSION COVERAGE ADDED: `tests/cases/test_camera_rig_smoothing.gd` counts calls through a stable terrain callback, checks that the second identical query reuses the cached distance, and checks that an underwater blend change forces new samples.
+
+FILES: `src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `docs/team/BOARD.md`, this log.
+
+VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then inspect stationary/moving camera behavior on Android landscape, especially narrow ridges and dive/surface transitions. No test pass count, measured FPS, APK result or device verification is claimed.
