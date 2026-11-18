@@ -13,7 +13,7 @@ Rules the loader applies automatically:
   `<id>.glb` and add `<id>.rot` containing the degrees to turn (e.g. `180`).
 - If the file contains animation clips named `idle`, `walk`, `run`, `attack` (case-insensitive, any prefix), they play
   by state. Models without clips still get a simple body sway/bounce.
-- Keep each model under ~5 MB / 20k triangles for phones. Owner-supplied model-library assets are approved for GreenLand use (2026-11-18); retain known source/author details and do not infer a public licence when the supplied archive omits one. Record credits in `assets/CREDITS.md`.
+- Keep each model under ~5 MB / 20k triangles for phones. Owner-supplied model-library assets are approved for GreenLand use (2026-11-14); retain known source/author details and do not infer a public licence when the supplied archive omits one. Record credits in `assets/CREDITS.md`.
 
 
 ## Aquatic model notes

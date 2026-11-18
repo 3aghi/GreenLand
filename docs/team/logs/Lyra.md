@@ -26,7 +26,7 @@ DONE:
 - Added original `assets/models/creatures/jellyfish.glb` (1,568 triangles) with a looping `Idle` pulse animation and translucent aqua bell.
 - Installed unchanged owner-library fish models at ModelOverride paths: `clownfish` (1,530 tris), `blue_tang` (1,342 tris), `butterfly_fish` (1,374 tris). Added `.rot=180` sidecars per the model-library +Z-facing convention. Their source clips are `Swimming_Normal`, `Swimming_Fast`, and `Swimming_Impulse`.
 - Confirmed the loader path: `PlaceholderFactory.make()` calls `ModelOverride.wrap()`, which resolves `assets/models/creatures/<id>.glb`. Existing `coral_cluster` and `seaweed_patch` resource definitions already carry `underwater=true`; no simulation/world files were edited.
-- Recorded the owner's explicit 2026-11-18 approval for every supplied model-library asset in `assets/CREDITS.md`, `docs/THIRD_PARTY.md`, `source_assets/model_library/INDEX.md`, and `assets/models/README.md`. Missing public-license metadata is not misrepresented as CC0.
+- Recorded the owner's explicit 2026-11-14 approval for every supplied model-library asset in `assets/CREDITS.md`, `docs/THIRD_PARTY.md`, `source_assets/model_library/INDEX.md`, and `assets/models/README.md`. Missing public-license metadata is not misrepresented as CC0.
 
 HANIEH AUDIT:
 - `source_assets/model_library/modular_women/animated_woman.glb` is catalogued at 6,424 triangles with only `Idle`, `Idle_Gun`, `Gun_Shoot`, `HitRecieve`, `HitRecieve_2`, and `Death` clips; no walk/run clips are listed. The existing owner-hero integration is VRM/J_Bip based, and this candidate's joint compatibility has not been established. No candidate was selected and no Atlas-owned hero file was modified. Hanieh remains an independent-model task; Rin recolouring is not accepted.
@@ -43,3 +43,6 @@ ASSET COMMIT: `1965eda0a549d0f917d464c57368aa130dfe832c`.
 VERIFY: no Godot import, engine render, automated test or device test was executed by Lyra in this session. The GitHub combined-status endpoint returned no status checks for the asset commit at review time. GLB headers, declared lengths and geometry triangle counts were checked by the generator before upload; this is not a substitute for Godot import/render verification.
 
 NEXT: obtain a Claude/CI import and underwater render; complete Ember/Cedar handoffs; continue Hanieh search only with a distinct model whose skeleton and locomotion clips are compatible with the existing player pipeline.
+
+
+DATE CORRECTION (2026-11-18): the owner's explicit approval for all supplied model-library assets was given on 2026-11-14 in the conversation, not on the repository integration date. The approval dates in CREDITS, THIRD_PARTY, INDEX, README and the Lyra BOARD entry were corrected to 2026-11-14; 2026-11-18 remains the date these records and runtime assets were committed.
