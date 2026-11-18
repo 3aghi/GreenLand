@@ -1,8 +1,8 @@
 # STATUS: DONE
 # PHASE: 2
 # DEPENDS: client/sky_view.gd
-# SPEC: GL Compatibility-safe weather presentation: quality-scaled rain, smoothed wind gusts,
-#   local shadowless storm lightning and fog particle visuals from weather events.
+# SPEC: GL Compatibility-safe weather presentation: visible quality-scaled rain streaks, smoothed
+#   wind gusts, local shadowless multi-pulse storm lightning and mirror-driven world fog.
 class_name WeatherView
 extends Node3D
 
@@ -16,6 +16,8 @@ var _gust_timer := 0.0
 var _lightning: OmniLight3D
 var _lightning_timer := 10.0
 var _lightning_flash := 0.0
+var _lightning_elapsed := -1.0
+var _lightning_strength := 1.0
 
 func _ready() -> void:
 	rain = CPUParticles3D.new()
@@ -77,15 +79,34 @@ func _update_wind(delta: float) -> void:
 
 ## Storm flashes are local, short, shadowless and quality-scaled to avoid a costly global light.
 func _update_lightning(delta: float) -> void:
-	_lightning_flash = maxf(0.0, _lightning_flash - maxf(delta, 0.0) * 8.0)
+	var safe_delta := maxf(delta, 0.0)
 	if _weather == "storm":
-		_lightning_timer -= maxf(delta, 0.0)
+		_lightning_timer -= safe_delta
 		if _lightning_timer <= 0.0:
-			_lightning_flash = 1.0
+			_lightning_elapsed = 0.0
+			_lightning_strength = randf_range(0.78, 1.0)
+			_lightning.position = Vector3(randf_range(-22.0, 22.0), randf_range(14.0, 26.0), randf_range(-22.0, 22.0))
 			_lightning_timer = randf_range(8.0, 16.0)
+	if _lightning_elapsed >= 0.0:
+		_lightning_flash = lightning_flash_at(_lightning_elapsed, _lightning_strength)
+		_lightning_elapsed += safe_delta
+		if _lightning_elapsed > 0.42:
+			_lightning_elapsed = -1.0
+			_lightning_flash = 0.0
+	else:
+		_lightning_flash = 0.0
 	if _lightning != null:
 		_lightning.light_energy = _lightning_flash * (2.6 if _quality == "low" else 4.0)
 		_lightning.visible = _lightning_flash > 0.01
+
+## A brief primary flash followed by a weaker secondary pulse gives storms a more natural strike rhythm.
+static func lightning_flash_at(elapsed: float, strength: float = 1.0) -> float:
+	if elapsed < 0.0 or elapsed > 0.42 or strength <= 0.0:
+		return 0.0
+	var primary := exp(-22.0 * elapsed)
+	var secondary_elapsed := elapsed - 0.11
+	var secondary := 0.0 if secondary_elapsed < 0.0 else 0.48 * exp(-25.0 * secondary_elapsed)
+	return clampf((primary + secondary) * clampf(strength, 0.0, 1.0), 0.0, 1.25)
 
 static func rain_direction_for_wind(wind: Vector2) -> Vector3:
 	return Vector3(wind.x, -1.0, wind.y).normalized()
@@ -99,13 +120,13 @@ func set_quality(level: String) -> void:
 func set_weather(value: String) -> void:
 	var previous := _weather
 	_weather = normalise_weather(value)
-	var profile := GraphicsQuality.profile_for(_quality)
 	rain.emitting = is_rain_weather(_weather)
 	rain.amount = rain_particle_count(_weather, _quality)
 	rain.speed_scale = 1.5 if _weather == "storm" else 1.0
 	if _weather == "storm" and previous != "storm":
 		_lightning_timer = randf_range(3.0, 7.0)
 	if _weather != "storm":
+		_lightning_elapsed = -1.0
 		_lightning_flash = 0.0
 		if _lightning != null:
 			_lightning.light_energy = 0.0
