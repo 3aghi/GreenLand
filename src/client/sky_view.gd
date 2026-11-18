@@ -184,11 +184,12 @@ func _apply(v: Dictionary) -> void:
 ## Blend the existing world fog into a denser blue underwater atmosphere using the active camera depth.
 ## This reuses SkyView's WorldEnvironment; it creates no second environment or per-frame scene objects.
 func _update_underwater_blend(delta: float) -> void:
-	var depth := 0.0
+	var target := 0.0
+	var deep_target := 0.0
 	if follow_node != null and is_instance_valid(follow_node):
-		depth = maxf(Rules.WATER_LEVEL - follow_node.global_position.y, 0.0)
-	var target := smoothstep(UNDERWATER_ENTER_DEPTH, UNDERWATER_FULL_DEPTH, depth)
-	var deep_target := underwater_depth_factor(depth)
+		var depth := maxf(Rules.WATER_LEVEL - follow_node.global_position.y, 0.0)
+		target = smoothstep(UNDERWATER_ENTER_DEPTH, UNDERWATER_FULL_DEPTH, depth)
+		deep_target = underwater_depth_factor(depth)
 	var weight := 1.0 - exp(-UNDERWATER_BLEND_SPEED * maxf(delta, 0.0))
 	_underwater_blend = lerpf(_underwater_blend, target, weight)
 	_underwater_depth_blend = lerpf(_underwater_depth_blend, deep_target, weight)
