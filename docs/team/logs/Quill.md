@@ -415,3 +415,10 @@ NEW TEAM MEMBER:
 
 FILES: `tests/cases/test_content_model_coverage.gd`, `docs/team/BOARD.md`, this log.
 STATUS: Code authored; waiting for Claude verification.
+
+
+## 2026-11-18 — Quill — correction after checking latest main
+
+- Follow-up inspection of the actual current `main` found that the newly active GPT member is **Lyra**: main `docs/team/ROSTER.md` shows the existing Lyra row claimed on 2026-11-18, and `docs/team/logs/Lyra.md` explicitly identifies a separate ChatGPT session working as Lyra. This is not an eighth roster row; it is the existing Lyra role now active. Quill will respect Lyra's art/catalog/credits ownership and coordinate only through BOARD.
+- The ROSTER snapshot on Quill's stacked PR branch is older and still shows Lyra unclaimed; use current `main` as the source of truth for team activity, while preserving the required PR stack.
+- Current `main` is `1dec050f337d26fb4479845c51174232c90c060a`. PR stack remains #16 (base `main`, base SHA `c30be19...`) → #18 → #19. Comparing PR #19 head with current main reports diverged history (97 commits ahead / 32 behind from the common merge base). Quill did not rebase or retarget the stack; Atlas/maintainer must reconcile the stack in order before merge to avoid overwriting concurrent main work.
