@@ -37,6 +37,7 @@ const BOOM_EXTEND_SPEED := 5.0
 const UNDERWATER_TRIGGER_DEPTH := 0.9
 const UNDERWATER_PIVOT_DEPTH := 1.1
 const UNDERWATER_SURFACE_MARGIN := 0.35
+const UNDERWATER_CAMERA_BLEND_SPEED := 4.0
 
 var camera: Camera3D = null
 var terrain_height: Callable = Callable()
@@ -55,6 +56,7 @@ var _touches: Dictionary = {}      # finger index -> position
 var _pinch_last: float = -1.0
 var _first: bool = true
 var _resolved_distance: float = 7.2
+var _underwater_camera_blend := 0.0
 
 func _ready() -> void:
 	_resolved_distance = distance
@@ -92,6 +94,7 @@ func _process(delta: float) -> void:
 	if _moving and _idle_drag_time > RECENTRE_DELAY:
 		var recenter_weight := 1.0 - exp(-RECENTRE_SPEED * safe_delta)
 		yaw = lerp_angle(yaw, _facing_yaw, recenter_weight)
+	_update_underwater_camera_blend(safe_delta)
 	_update_camera_transform(safe_delta)
 
 func _update_camera_transform(delta: float = 0.0) -> void:
@@ -115,17 +118,22 @@ func _update_camera_transform(delta: float = 0.0) -> void:
 ## Keep the camera target below the surface while the avatar is swimming deeply enough
 ## for the existing PlayerView swim threshold. This lets SkyView's underwater blend follow
 ## the actual camera instead of leaving it stranded above the water plane.
+func _update_underwater_camera_blend(delta: float) -> void:
+	var target := 1.0 if _smoothed.y <= Rules.WATER_LEVEL - UNDERWATER_TRIGGER_DEPTH else 0.0
+	var weight := 1.0 - exp(-UNDERWATER_CAMERA_BLEND_SPEED * maxf(delta, 0.0))
+	_underwater_camera_blend = lerpf(_underwater_camera_blend, target, weight)
+
 func _camera_pivot_for(player_position: Vector3) -> Vector3:
 	var pivot := player_position + Vector3(0.0, PIVOT_HEIGHT, 0.0)
-	if player_position.y <= Rules.WATER_LEVEL - UNDERWATER_TRIGGER_DEPTH:
-		pivot.y = minf(pivot.y, Rules.WATER_LEVEL - UNDERWATER_PIVOT_DEPTH)
+	var underwater_pivot_y := minf(pivot.y, Rules.WATER_LEVEL - UNDERWATER_PIVOT_DEPTH)
+	pivot.y = lerpf(pivot.y, underwater_pivot_y, clampf(_underwater_camera_blend, 0.0, 1.0))
 	return pivot
 
 ## Water is a floor only for an above-water avatar. Underwater, keep the camera below
 ## the surface while still respecting the sampled seabed/terrain clearance.
 func _constrain_camera_position(pivot: Vector3, desired_position: Vector3) -> Vector3:
 	var result := desired_position
-	var underwater := pivot.y < Rules.WATER_LEVEL - UNDERWATER_SURFACE_MARGIN
+	var underwater := _underwater_camera_blend >= 0.5
 	var floor_y := pivot.y - 0.5 if underwater else Rules.WATER_LEVEL + 0.3
 	if terrain_height.is_valid():
 		floor_y = maxf(floor_y, float(terrain_height.call(result.x, result.z)) + GROUND_MARGIN)
