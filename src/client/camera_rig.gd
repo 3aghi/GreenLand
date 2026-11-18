@@ -42,6 +42,8 @@ const BOOM_RETRACT_SPEED := 24.0
 const BASE_FOV := 62.0
 const SPRINT_FOV := 67.0
 const FOV_BLEND_SPEED := 5.0
+const CAMERA_MODE_BLEND_SPEED := 4.5
+const CAMERA_MODES := ["foot", "sprint", "mounted", "swimming", "sailing", "falling"]
 const BOOM_EXTEND_SPEED := 5.0
 const UNDERWATER_TRIGGER_DEPTH := 0.9
 const UNDERWATER_PIVOT_DEPTH := 1.1
@@ -67,6 +69,13 @@ var _first: bool = true
 var _resolved_distance: float = 7.2
 var _underwater_camera_blend := 0.0
 var _sprinting := false
+var _camera_mode := "foot"
+var _mode_fov := BASE_FOV
+var _target_mode_fov := BASE_FOV
+var _mode_distance_offset := 0.0
+var _target_mode_distance_offset := 0.0
+var _mode_pivot_height := PIVOT_HEIGHT
+var _target_mode_pivot_height := PIVOT_HEIGHT
 var _impact_elapsed := -1.0
 var _impact_duration := 0.0
 var _impact_strength := 0.0
@@ -87,11 +96,15 @@ func _ready() -> void:
 	add_child(camera)
 	camera.make_current()
 
-func follow(pos: Vector3, facing_yaw: float, moving: bool, sprinting: bool = false) -> void:
+func follow(pos: Vector3, facing_yaw: float, moving: bool, sprinting: bool = false, mode: String = "") -> void:
 	_target = pos
 	_facing_yaw = facing_yaw
 	_moving = moving
 	_sprinting = moving and sprinting
+	var requested_mode := mode.strip_edges().to_lower()
+	if requested_mode.is_empty():
+		requested_mode = "sprint" if _sprinting else "foot"
+	_set_camera_mode(requested_mode)
 	if _first:
 		_first = false
 		yaw = facing_yaw
@@ -114,6 +127,52 @@ func trigger_impact(strength: float, duration: float = 0.42) -> void:
 ## Sprint camera widens slightly to communicate speed while keeping the default view unchanged.
 static func camera_fov_target(sprinting: bool) -> float:
 	return SPRINT_FOV if sprinting else BASE_FOV
+
+## Select a framing profile from the existing player presentation state. This never changes simulation.
+static func select_camera_mode(sailing: bool, falling: bool, swimming: bool, mounted: bool, sprinting: bool) -> String:
+	if falling:
+		return "falling"
+	if sailing:
+		return "sailing"
+	if swimming:
+		return "swimming"
+	if mounted:
+		return "mounted"
+	if sprinting:
+		return "sprint"
+	return "foot"
+
+## Pure, data-only camera framing profiles. Distance and pivot offsets are added to user zoom/base height.
+static func camera_profile_for(mode: String) -> Dictionary:
+	match mode.strip_edges().to_lower():
+		"sprint":
+			return {"fov": SPRINT_FOV, "distance_offset": 0.55, "pivot_height": 1.68}
+		"mounted":
+			return {"fov": 65.0, "distance_offset": 1.1, "pivot_height": 2.0}
+		"swimming":
+			return {"fov": 64.0, "distance_offset": -0.35, "pivot_height": 1.4}
+		"sailing":
+			return {"fov": 66.0, "distance_offset": 1.25, "pivot_height": 1.42}
+		"falling":
+			return {"fov": 68.0, "distance_offset": 0.7, "pivot_height": 1.72}
+		_:
+			return {"fov": BASE_FOV, "distance_offset": 0.0, "pivot_height": PIVOT_HEIGHT}
+
+func _set_camera_mode(mode: String) -> void:
+	var next_mode := mode if CAMERA_MODES.has(mode) else "foot"
+	if next_mode == _camera_mode:
+		return
+	_camera_mode = next_mode
+	var profile := camera_profile_for(_camera_mode)
+	_target_mode_fov = float(profile["fov"])
+	_target_mode_distance_offset = float(profile["distance_offset"])
+	_target_mode_pivot_height = float(profile["pivot_height"])
+
+func _update_camera_mode(delta: float) -> void:
+	var weight := 1.0 - exp(-CAMERA_MODE_BLEND_SPEED * maxf(delta, 0.0))
+	_mode_fov = lerpf(_mode_fov, _target_mode_fov, weight)
+	_mode_distance_offset = lerpf(_mode_distance_offset, _target_mode_distance_offset, weight)
+	_mode_pivot_height = lerpf(_mode_pivot_height, _target_mode_pivot_height, weight)
 
 ## Deterministic damped impact rotation; kept pure so the response can be regression-tested.
 static func impact_rotation_at(elapsed: float, strength: float) -> Vector2:
@@ -143,6 +202,7 @@ func _process(delta: float) -> void:
 		var recenter_weight := 1.0 - exp(-RECENTRE_SPEED * safe_delta)
 		yaw = lerp_angle(yaw, _facing_yaw, recenter_weight)
 	_update_underwater_camera_blend(safe_delta)
+	_update_camera_mode(safe_delta)
 	_update_camera_transform(safe_delta)
 
 func _update_camera_transform(delta: float = 0.0) -> void:
@@ -150,7 +210,8 @@ func _update_camera_transform(delta: float = 0.0) -> void:
 		return
 	var pivot := _camera_pivot_for(_smoothed)
 	var dir := Basis(Vector3.UP, yaw) * Vector3(0, sin(pitch), cos(pitch))
-	var safe_distance := _terrain_safe_distance(pivot, dir, distance)
+	var requested_distance := clampf(distance + _mode_distance_offset, MIN_DISTANCE, MAX_DISTANCE)
+	var safe_distance := _terrain_safe_distance(pivot, dir, requested_distance)
 	if delta <= 0.0:
 		_resolved_distance = safe_distance
 	else:
@@ -168,7 +229,7 @@ func _update_camera_transform(delta: float = 0.0) -> void:
 ## The impact is rotational only, so it cannot push the camera through terrain or the water surface.
 func _apply_camera_presentation(delta: float) -> void:
 	var weight := 1.0 if delta <= 0.0 else 1.0 - exp(-FOV_BLEND_SPEED * maxf(delta, 0.0))
-	camera.fov = lerpf(camera.fov, camera_fov_target(_sprinting), weight)
+	camera.fov = lerpf(camera.fov, _mode_fov, weight)
 	if _impact_elapsed < 0.0:
 		return
 	var rotation_offset := impact_rotation_at(_impact_elapsed, _impact_strength)
@@ -189,7 +250,7 @@ func _update_underwater_camera_blend(delta: float) -> void:
 	_underwater_camera_blend = lerpf(_underwater_camera_blend, target, weight)
 
 func _camera_pivot_for(player_position: Vector3) -> Vector3:
-	var pivot := player_position + Vector3(0.0, PIVOT_HEIGHT, 0.0)
+	var pivot := player_position + Vector3(0.0, _mode_pivot_height, 0.0)
 	var underwater_pivot_y := minf(pivot.y, Rules.WATER_LEVEL - UNDERWATER_PIVOT_DEPTH)
 	pivot.y = lerpf(pivot.y, underwater_pivot_y, clampf(_underwater_camera_blend, 0.0, 1.0))
 	return pivot
