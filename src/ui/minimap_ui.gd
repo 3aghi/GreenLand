@@ -54,7 +54,18 @@ class MapJob:
 	var yaw := 0.0
 	var world_radius := 70.0
 
+var _memory_timer := 0.0
+var _memory_changed := 0
+
 func _process(delta: float) -> void:
+	_memory_timer += delta
+	if _memory_timer >= 1.0 and client != null:
+		_memory_timer = 0.0
+		var key := MapMemory.key_for(int(client.mirror.world_seed), client.player_id)
+		if MapMemory.touch(key, _player_pos()): _memory_changed += 1
+		if _memory_changed >= 20:
+			_memory_changed = 0
+			MapMemory.flush()
 	_since_regen += delta
 	_poll_map_task()
 	if _map_task == -1 and client != null and _since_regen >= REGEN_MIN_INTERVAL and _map_is_stale():
@@ -110,7 +121,7 @@ func _centre() -> Vector2:
 	return Vector2(size.x * 0.5, size.y * 0.5 + (0.0 if expanded else 20.0))
 
 func open_full_map() -> void:
-	_set_expanded(true)
+	EventBus.ui_panel_requested.emit("map")
 
 func _gui_input(event: InputEvent) -> void:
 	var pressed := false
@@ -132,7 +143,7 @@ func _gui_input(event: InputEvent) -> void:
 				return
 		_set_expanded(false)
 	else:
-		_set_expanded(true)
+		EventBus.ui_panel_requested.emit("map")       # the real map (zoom, pins, portals, fog of war)
 
 func _request_travel(structure_id: String) -> void:
 	if client == null or structure_id.is_empty():

@@ -60,3 +60,4 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - ابزار `tools/bench/render_info.tscn` (draw call/مش/نود با xvfb؛ آرگومان کیفیت low/medium/high). نتیجه medium: **۱۱۹۰ → ۵۲۹ draw call** (-۵۵٪).
 - علت‌ها: ۳۰ NPC فروشندهٔ کل دنیا همه ساخته می‌شدند (هرکدام ~۲۰ مش) → فقط تا ۱۴۰ متر؛ سایهٔ خورشید با ۴ split (PSSM) → یک نقشهٔ ortho + فاصلهٔ ۲۸ متر در medium؛ گل/چمن هر chunk تا ۳ draw → visibility range (گل ۴۸ م، چمن ۷۰ م)؛ نورهای omni دورتر محو می‌شوند؛ مش نودها دید ۷۵ م.
 - محدودیت: روی گوشی واقعی اندازه‌گیری نشده؛ draw call معیار تقریبی است. VERIFY: FPS واقعی روی گوشی.
+- نقشه: `src/ui/world_map_ui.gd` (بازنویسی)، `src/ui/map_memory.gd` (fog + pin، ذخیره در user://map_memory.json)، minimap tap → پنل map، `BeaconSystem.sync_points`. محدودیت: لمس/pinch روی گوشی واقعی تست نشده (فقط ریاضی + xvfb).

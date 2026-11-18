@@ -72,12 +72,27 @@ func tick(sim: Simulation, _dt: float) -> void:
 			sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": str(pid), "fields": {"beacons": known.duplicate()}, "to": str(pid)})
 
 
+		sync_points(sim, str(pid), player)
+
 		# Track sanctuary status for nametag / UI (white name in safe zone)
 		var was_safe := bool(player.get("in_safe_zone", false))
 		var now_safe := PvpSystem.is_in_safe_zone(sim, pos)
 		if now_safe != was_safe:
 			player["in_safe_zone"] = now_safe
 			sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": str(pid), "fields": {"in_safe_zone": now_safe}, "to": str(pid)})
+
+## player["beacon_points"] = {structure id: Vector3}: where each discovered portal is, so the client map can draw and
+## travel to portals that are far outside the streamed/visible area (the client mirror only holds nearby structures).
+static func sync_points(sim: Simulation, pid: String, player: Dictionary) -> void:
+	var points: Dictionary = player.get("beacon_points", {})
+	var changed := false
+	for sid in player.get("beacons", []):
+		if points.has(str(sid)) or not sim.world.structures.has(str(sid)): continue
+		points[str(sid)] = sim.world.structures[str(sid)].get("pos", Vector3.ZERO)
+		changed = true
+	if changed:
+		player["beacon_points"] = points
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"beacon_points": points.duplicate()}, "to": pid})
 
 static func _is_beacon(sim: Simulation, structure: Dictionary) -> bool:
 	return bool(sim.data.get_def("buildings", str(structure.get("building_id", ""))).get("beacon", false))
