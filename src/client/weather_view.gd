@@ -67,13 +67,12 @@ func _update_wind(delta: float) -> void:
 
 ## Storm flashes are local, short, shadowless and quality-scaled to avoid a costly global light.
 func _update_lightning(delta: float) -> void:
+	_lightning_flash = maxf(0.0, _lightning_flash - maxf(delta, 0.0) * 8.0)
 	if _weather == "storm":
 		_lightning_timer -= maxf(delta, 0.0)
 		if _lightning_timer <= 0.0:
 			_lightning_flash = 1.0
 			_lightning_timer = randf_range(8.0, 16.0)
-	else:
-		_lightning_flash = maxf(0.0, _lightning_flash - maxf(delta, 0.0) * 8.0)
 	if _lightning != null:
 		_lightning.light_energy = _lightning_flash * (2.6 if _quality == "low" else 4.0)
 		_lightning.visible = _lightning_flash > 0.01
@@ -83,6 +82,8 @@ static func rain_direction_for_wind(wind: Vector2) -> Vector3:
 
 func set_quality(level: String) -> void:
 	_quality = GraphicsQuality.normalise(level)
+	if _lightning != null:
+		_lightning.omni_range = 36.0 if _quality == "low" else 56.0
 	set_weather(_weather)
 
 func set_weather(value: String) -> void:
