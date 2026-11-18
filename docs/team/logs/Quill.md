@@ -368,3 +368,19 @@ CLAUDE VERIFY HANDOFF:
 5. Keep any fixes in Quill-owned files; coordinate if world collision or HUD integration becomes necessary.
 
 LIMITATIONS: Camera wall/ceiling collision still needs an agreed physics collider/mask contract from Cedar; this stage deliberately did not guess a collision mask. Weather has no thunder audio because no approved existing thunder asset/audio event was found in the Quill scope. No weather simulation or new weather type was added.
+
+
+## 2026-11-18 — Quill — joystick sprint hysteresis and modal self-cancellation
+
+SOURCE FINDING: The joystick sprint latch used a single 0.97 rim threshold. Small thumb movement around that boundary could repeatedly toggle sprint on/off. Modal cancellation was also performed by PlayerController polling; the joystick itself had no independent modal guard if the controller was temporarily not processing.
+
+IMPLEMENTED:
+- Named the existing 0.14 radial movement deadzone and added separate sprint enter/exit thresholds: 0.97 to engage and 0.90 to disengage. Once sprint is latched, small rim movement inside the band no longer flickers the state.
+- Added a lightweight joystick _process guard that calls the existing cancel_touch/_reset path whenever UiKit.blocked is true and a finger is still claimed. It releases the same UiKit ownership token and clears movement/sprint values; it does not create another input manager.
+- Existing Android focus-loss cleanup remains unchanged.
+
+REGRESSION COVERAGE: tests/cases/test_mobile_controls.gd now checks sprint latch at the rim, retention inside the hysteresis band, release below the exit threshold, and modal self-cancellation even without PlayerController polling. Existing modal/focus tests for RoundButton and TouchJoystick remain.
+
+FILES: src/ui/virtual_joystick.gd, tests/cases/test_mobile_controls.gd, docs/team/BOARD.md, this log.
+
+VERIFICATION: Not run by Quill. Claude must run the full scene tests and test on Android landscape with multiple thumb sizes/screen ratios, holding movement near the sprint rim while rotating the camera and pressing another action button. Verify no stuck touch after modal/focus changes. No device verification is claimed.
