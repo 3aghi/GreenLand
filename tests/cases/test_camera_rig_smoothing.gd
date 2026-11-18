@@ -113,6 +113,22 @@ func run(t: TestCtx) -> void:
 	t.check(impact_offset.length_squared() > 0.0, "camera impact creates a transient rotational impulse")
 	t.check(CameraRig.impact_rotation_at(-0.1, 1.0).is_zero_approx(), "camera impact is inactive before it is triggered")
 
+
+	# The mobile camera should reuse the bounded terrain result only while its full query state is stable.
+	var cached_calls := [0]
+	var terrain_cached := CameraRig.new()
+	terrain_cached.terrain_height = func(_x: float, _z: float) -> float:
+		cached_calls[0] += 1
+		return 0.0
+	var cached_first := terrain_cached._terrain_safe_distance(boom_pivot, boom_direction, 7.2)
+	var calls_after_first := cached_calls[0]
+	var cached_second := terrain_cached._terrain_safe_distance(boom_pivot, boom_direction, 7.2)
+	t.check(is_equal_approx(cached_first, cached_second), "cached terrain boom keeps the same safe distance")
+	t.check(cached_calls[0] == calls_after_first, "stationary camera reuses terrain samples instead of querying every frame")
+	terrain_cached._underwater_camera_blend = 0.5
+	terrain_cached._terrain_safe_distance(boom_pivot, boom_direction, 7.2)
+	t.check(cached_calls[0] > calls_after_first, "underwater transition invalidates the terrain sample cache")
+
 	# Deep swimming moves the camera pivot below the waterline so SkyView can fade underwater.
 	var water_level := Rules.WATER_LEVEL
 	var water_rig := CameraRig.new()
