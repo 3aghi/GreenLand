@@ -131,6 +131,9 @@ func _on_event(ev: Dictionary) -> void:
 		Ids.EVT_STRUCTURE_UPDATED:
 			_remove_view(_structures, str(ev.structure.id))
 			_add_structure(str(ev.structure.id), ev.structure)
+		Ids.EVT_STRUCTURE_MOVED:
+			var moved_view := _structures.get(str(ev.structure)) as StructureView
+			if is_instance_valid(moved_view): moved_view.move_structure(str(ev.structure), ev.pos, float(ev.yaw))
 		Ids.EVT_STRUCTURE_REMOVED:
 			_remove_view(_structures, str(ev.structure))
 		Ids.EVT_CREATURE_SPAWNED:

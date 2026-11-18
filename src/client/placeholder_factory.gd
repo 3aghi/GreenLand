@@ -860,6 +860,35 @@ static func _make_structure(id: String) -> Node3D:
 			n.add_child(_box(Vector3(1.9, 0.12, 3.0), dark_wood, Vector3(0, 0.3, 0)))
 			n.add_child(_box(Vector3(0.12, 1.8, 0.12), dark_wood, Vector3(0, 1.0, -0.6)))
 			n.add_child(_box(Vector3(1.1, 1.3, 0.04), Color("#E8E2CF"), Vector3(0, 1.2, -0.45)))
+		"vessel_skiff", "vessel_sloop", "vessel_galleon":
+			var big := 1.0 if id == "vessel_skiff" else (1.7 if id == "vessel_sloop" else 2.8)
+			n.add_child(_box(Vector3(1.5 * big, 0.5 * big, 3.4 * big), wood, Vector3(0, 0.25 * big, 0)))
+			n.add_child(_box(Vector3(1.7 * big, 0.12, 3.0 * big), dark_wood, Vector3(0, 0.55 * big, 0)))
+			n.add_child(_box(Vector3(0.12 * big, 2.6 * big, 0.12 * big), dark_wood, Vector3(0, 1.8 * big, -0.3 * big)))
+			n.add_child(_box(Vector3(1.2 * big, 1.7 * big, 0.05), Color("#E8E2CF"), Vector3(0, 2.0 * big, -0.2 * big)))
+		"vessel_steam_car":
+			var steel := Color("#7B8290")
+			n.add_child(_box(Vector3(1.6, 0.55, 3.0), steel, Vector3(0, 0.75, 0)))
+			n.add_child(_box(Vector3(1.4, 0.7, 1.2), Color("#9A6B3F"), Vector3(0, 1.3, 0.5)))
+			n.add_child(_cyl(0.4, 0.4, 1.3, Color("#B5603E"), Vector3(0, 1.2, -0.9), 12))
+			n.add_child(_cyl(0.12, 0.16, 0.9, Color("#33363D"), Vector3(0, 2.1, -1.1), 8))
+			for wx in [-0.9, 0.9]:
+				for wz in [-0.95, 0.95]:
+					var wheel := _cyl(0.42, 0.42, 0.22, Color("#2B2D33"), Vector3(wx, 0.42, wz), 12)
+					wheel.rotation.z = PI * 0.5
+					n.add_child(wheel)
+		"vessel_airship":
+			var env := _sphere(1.0, Color("#C9484E"), Vector3(0, 4.6, 0))
+			env.scale = Vector3(1.8, 1.5, 4.2)
+			n.add_child(env)
+			n.add_child(_box(Vector3(1.5, 0.7, 3.2), wood, Vector3(0, 1.4, 0)))
+			n.add_child(_box(Vector3(2.4, 0.08, 3.6), dark_wood, Vector3(0, 0.95, 0)))
+			n.add_child(_box(Vector3(0.1, 1.6, 1.4), Color("#8A2E34"), Vector3(0, 4.8, 4.3)))
+			n.add_child(_box(Vector3(2.6, 0.1, 1.0), Color("#8A2E34"), Vector3(0, 4.6, 4.2)))
+			n.add_child(_cyl(0.15, 0.15, 0.9, Color("#33363D"), Vector3(0, 1.5, 1.9), 8))
+			for sx in [-0.6, 0.6]:
+				for sz in [-1.2, 1.2]:
+					n.add_child(_cyl(0.05, 0.05, 2.0, dark_wood, Vector3(sx, 2.2, sz), 5))   # rigging up to the envelope
 		"boat_dock":
 			for k in 6:
 				n.add_child(_box(Vector3(1.6, 0.14, 0.5), wood, Vector3(0, 0.45, float(k) * 0.55 - 1.4)))

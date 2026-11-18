@@ -149,3 +149,11 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
 - Added tests/cases/test_vertical_slice.gd: gather -> craft -> equip -> WorldPersistence save -> reload -> tick (offline P0 slice).
 - Not done on purpose: poly-reduction of flora (owner: keep full triangle counts).
 - Quill still owes: real-device check of low/medium/high transitions while raining, FPS profile (needs a phone).
+
+## 2026-11-19 (vessels: ships, steam car, airship)
+- New: VesselSystem (src/sim/systems/vessel_system.gd), VesselDeck, docs/VESSELS.md, tests/cases/test_vessels.gd, tools/shot/vessel_shot.
+- Data: 5 vessels (buildings), 5 kits, 7 parts (steel_gear, steam_core, sail_cloth, brass_fitting, airship_envelope, ship_wheel, fuel_canister),
+  5 gear items (tempest_cutlass, stormcaller_trident, captains_coat, aeronaut_goggles, sea_legs_boots), recipes, en/fa names, shop + loot entries.
+- Hooks (other areas, minimal): MovementSystem (drive branch + deck walking), BuildingSystem/BuildingRules (deck building, no vessel via build menu),
+  StorageSystem (vessel hold), InventorySystem (kit use), client player_controller/world_view/structure_view/game_client/interaction_finder.
+- Tests 4400/0. NOT verified on a phone. Ember (mounts) / Cedar (world): vessels use `p.vehicle == "vessel"` + `p.vessel_id`; legacy "boat"/"raft" untouched.

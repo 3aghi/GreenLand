@@ -82,6 +82,15 @@ const FIXED := {
 	"honey_toast": ["toast", "#D9A05A", "#9A6A2E", "#F2B22E"], "glimmer_stew": ["bowl", "#4FD1C5", "#2E8F9A", "#D6FFF8"],
 	"thunderfin_skewer": ["skewer", "#F2D24B", "#8A5E34", "#C9783A"], "truffle": ["truffle", "#4A3A2E", "#2A201A", "#9A8A74"],
 	"burnt_food": ["burnt", "#2A2A2E", "#17171A", "#6A6A72"],
+	# vessels and their parts
+	"steel_gear": ["ingot", "#8D98A8", "", ""], "brass_fitting": ["ingot", "#C9A24A", "", ""], "gl_silver_ingot": ["ingot", "#DDE3EA", "", ""],
+	"steam_core": ["lens", "#F2762E", "#4A4F58", "#FFD27A"], "sail_cloth": ["cloth", "#F2EEE4", "#C9C1A8", "#4F7AC9"],
+	"airship_envelope": ["cloth", "#C9484E", "#8A2E34", "#F2C94C"], "ship_wheel": ["compass", "#A9743F", "#6E4A28", "#C9A24A"],
+	"fuel_canister": ["toolbox", "#C23A3A", "#7A2020", "#F2D24B"], "air_bubble_potion": ["potion", "#7FD0F5", "#3E8FC2", "#E8F8FF"],
+	"kit_skiff": ["raft", "#B98A52", "#7A5630", "#CBB27A"], "kit_sloop": ["raft", "#C9A05A", "#7A5630", "#F2EEE4"],
+	"kit_galleon": ["raft", "#7A5630", "#4A3220", "#C9484E"], "kit_steam_car": ["raft", "#8D98A8", "#4A4F58", "#F2762E"],
+	"kit_airship": ["raft", "#C9484E", "#8A2E34", "#F2C94C"],
+	"tempest_cutlass": ["sword", "#7FD0F5", "#8A5E34", "#C9A24A"], "stormcaller_trident": ["spear", "#4FD1C5", "#8A5E34", "#C9A24A"],
 	# consumables / misc
 	"bandage": ["bandage", "#F2EEE4", "#C9C1A8", "#C23A3A"], "repair_kit": ["toolbox", "#C9663A", "#8A3E22", "#C9D0D8"],
 	"master_repair_kit": ["toolbox", "#4A7AC9", "#2E4E8A", "#F2D24B"],

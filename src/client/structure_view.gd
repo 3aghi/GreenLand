@@ -44,6 +44,19 @@ func add_structure(structure_id: String, building_type: String, world_pos: Vecto
 		_lights[structure_id] = glow
 
 
+## A vessel or a piece on its deck moved on the host.
+func move_structure(structure_id: String, world_pos: Vector3, yaw: float) -> void:
+	var visual := _visuals.get(structure_id) as Node3D
+	if not is_instance_valid(visual): return
+	var delta := world_pos - visual.position
+	visual.position = world_pos
+	visual.rotation.y = yaw
+	var light := _lights.get(structure_id) as Node3D
+	if is_instance_valid(light): light.position += delta      # campfire / lantern glow follows its piece
+	if structures.has(structure_id):
+		structures[structure_id]["position"] = world_pos
+		structures[structure_id]["yaw"] = yaw
+
 func set_aquarium_fish(structure_id: String, fish_counts: Dictionary) -> void:
 	var visual := _visuals.get(structure_id) as Node3D
 	if not is_instance_valid(visual): return

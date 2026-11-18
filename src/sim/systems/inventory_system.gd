@@ -18,6 +18,7 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var def := sim.data.get_def("items", item_id)
 	if def.is_empty(): return Simulation.fail("unknown_item")
 	if InventoryOps.count(player["inv"], item_id) < 1: return Simulation.fail("missing_item")
+	if not str(def.get("place_vessel", "")).is_empty(): return VesselSystem.deploy(sim, pid, item_id)
 	if str(def.get("place_vehicle", "")) == "raft":
 		InventoryOps.remove(player["inv"], item_id, 1)
 		player["vehicle"] = "raft"

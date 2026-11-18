@@ -27,6 +27,7 @@ func _cmd_place(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var building_id := str(cmd.get("building_id", ""))
 	var def := sim.data.get_def("buildings", building_id)
 	if def.is_empty(): return Simulation.fail("unknown_building")
+	if def.has("vessel"): return Simulation.fail("use_kit")      # vessels are deployed from kits (VesselSystem)
 	var pos: Vector3 = cmd.get("pos", Vector3.ZERO)
 	var yaw := float(cmd.get("yaw", 0.0))
 	var player: Dictionary = sim.world.players[pid]
@@ -34,13 +35,26 @@ func _cmd_place(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var snapped := BuildingRules.snap(sim.world, sim.data, building_id, pos, yaw)
 	pos = snapped.pos
 	yaw = float(snapped.yaw)
-	var placement := BuildingRules.can_place(sim.world, sim.data, building_id, pos, yaw)
-	if not bool(placement.ok): return Simulation.fail(str(placement.error))
+	# Building on a vessel's deck: house pieces, beds and chests ride along with the ship.
+	var deck := VesselDeck.vessel_at(sim.world.structures, sim.data, cmd.get("pos", Vector3.ZERO).x, cmd.get("pos", Vector3.ZERO).z, float(player.get("pos", Vector3.ZERO).y))
+	if not deck.is_empty():
+		if str(deck.get("owner", "")) != pid: return Simulation.fail("not_owner")
+		if VesselSystem.attached(sim, str(deck["id"])).size() >= VesselSystem.deck_capacity(sim, deck): return Simulation.fail("deck_full")
+		pos = Vector3(pos.x, VesselDeck.deck_y(deck), pos.z)
+		var on_deck := BuildingRules.can_place_on_deck(sim.world, sim.data, building_id, pos)
+		if not bool(on_deck.ok): return Simulation.fail(str(on_deck.error))
+	else:
+		var placement := BuildingRules.can_place(sim.world, sim.data, building_id, pos, yaw)
+		if not bool(placement.ok): return Simulation.fail(str(placement.error))
 	var cost: Dictionary = def.get("cost", {})
 	if not InventoryOps.has_all(player["inv"], cost): return Simulation.fail("missing_materials")
 	InventoryOps.take_all(player["inv"], cost)
 	var id := sim.world.new_id("s")
 	var structure := {"id": id, "building_id": building_id, "type": building_id, "owner": pid, "pos": pos, "yaw": yaw, "hp": 100, "born_tick": sim.world.tick, "last_produce_tick": sim.world.tick, "harvest": 0, "map_id": int(player.get("map_id", 1))}
+	if not deck.is_empty():
+		structure["vessel"] = str(deck["id"])
+		structure["vessel_local"] = VesselDeck.to_local(deck, pos)
+		structure["vessel_yaw"] = yaw - float(deck.get("yaw", 0.0))
 	sim.world.structures[id] = structure
 	var built: Dictionary = player.get("built", {})
 	built[building_id] = int(built.get(building_id, 0)) + 1
@@ -55,6 +69,7 @@ func _cmd_remove(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var structure: Dictionary = sim.world.structures[sid]
 	if str(structure.get("owner", "")) != pid: return Simulation.fail("not_owner")
 	var def := sim.data.get_def("buildings", str(structure.get("building_id", "")))
+	if def.has("vessel"): return Simulation.fail("use_pickup")
 	var refund: Dictionary = {}
 	for item_id in def.get("cost", {}):
 		var amount := int(floor(float(def["cost"][item_id]) * 0.5))
@@ -77,9 +92,10 @@ func _cmd_interact(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if not sim.world.structures.has(sid): return Simulation.fail("no_such_structure")
 	var structure: Dictionary = sim.world.structures[sid]
 	var player: Dictionary = sim.world.players[pid]
-	if _flat_distance(player.get("pos", Vector3.ZERO), structure.get("pos", Vector3.ZERO)) > Rules.INTERACT_REACH:
-		return Simulation.fail("too_far")
 	var def := sim.data.get_def("buildings", str(structure.get("building_id", "")))
+	if _flat_distance(player.get("pos", Vector3.ZERO), structure.get("pos", Vector3.ZERO)) > Rules.INTERACT_REACH + (float(def.get("vessel", {}).get("radius", 0.0)) if def.has("vessel") else 0.0):
+		return Simulation.fail("too_far")
+	if def.has("vessel"): return VesselSystem.interact(sim, pid, structure)
 	if int(def.get("crop_plots", 0)) > 0: return FarmingSystem.interact(sim, pid, structure)
 	if bool(def.get("beacon", false)): return BeaconSystem.open_menu(sim, pid, structure)
 	if str(structure.get("building_id", "")) == "boat_dock": return SeaTravelSystem.interact_dock(sim, pid, structure)

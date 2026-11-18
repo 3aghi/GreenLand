@@ -89,7 +89,7 @@ static func pick(mirror: WorldState, pid: String, data: GameData = null, terrain
 
 	for sid in mirror.structures:
 		var st: Dictionary = mirror.structures[sid]
-		var s3 := _score(pos, fwd, st["pos"] as Vector3, Rules.INTERACT_REACH)
+		var s3 := _score(pos, fwd, st["pos"] as Vector3, Rules.INTERACT_REACH + float(VesselDeck.def_of(data, st).get("radius", 0.0)))
 		if s3 < best_score:
 			best_score = s3
 			best = _entry("structure", str(sid), str(st.get("type", "")), "interact", "buildings", data, pos, st["pos"] as Vector3)

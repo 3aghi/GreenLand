@@ -68,9 +68,10 @@ func _process(delta: float) -> void:
 		var basis := camera_rig.move_basis() if camera_rig != null else Basis.IDENTITY
 		var direction3 := basis * Vector3(input_dir.x, 0.0, input_dir.y)
 		var direction := Vector3(direction3.x, 0.0, direction3.z).normalized()
-		var top_speed := Rules.BOAT_SPEED * 0.97 if _is_sailing() else DiveSystem.CLIENT_SPEED if _is_diving() else mount_speed if mount_speed > 0.0 else (SPRINT_SPEED if (sprint_on or (joystick != null and joystick.sprint_latched)) else WALK_SPEED)
+		var drive := _driven_vessel()
+		var top_speed := float(VesselDeck.def_of(Game.data, drive).get("speed", 6.0)) * 0.97 if not drive.is_empty() else Rules.BOAT_SPEED * 0.97 if _is_sailing() else DiveSystem.CLIENT_SPEED if _is_diving() else mount_speed if mount_speed > 0.0 else (SPRINT_SPEED if (sprint_on or (joystick != null and joystick.sprint_latched)) else WALK_SPEED)
 		if client.mirror.players.get(client.player_id, {}).get("effects", {}).has("swift"): top_speed *= Rules.SWIFT_MULT
-		if not _is_sailing(): top_speed *= Encumbrance.speed_mult(Game.data, client.mirror.players.get(client.player_id, {}))
+		if not _is_sailing() and drive.is_empty(): top_speed *= Encumbrance.speed_mult(Game.data, client.mirror.players.get(client.player_id, {}))
 		speed = top_speed * clampf(input_dir.length(), 0.45, 1.0)
 		_step(direction * speed * delta)
 		facing_yaw = atan2(-direction.x, -direction.z)
@@ -91,6 +92,12 @@ func _process(delta: float) -> void:
 		_last_sent_position = predicted_position
 
 ## Moves the predicted position, refusing to enter water (the server would reject it) but sliding along the shore.
+## The vessel (structure dict from the mirror) the local player is driving, or {}.
+func _driven_vessel() -> Dictionary:
+	var me: Dictionary = client.mirror.players.get(client.player_id, {})
+	var sid := str(me.get("vessel_id", ""))
+	return client.mirror.structures.get(sid, {}) if not sid.is_empty() else {}
+
 func _is_sailing() -> bool:
 	return str(client.mirror.players.get(client.player_id, {}).get("vehicle", "")) == "boat"
 
@@ -127,6 +134,23 @@ func _step(move: Vector3) -> void:
 			var nxt: Vector3 = predicted_position + (c as Vector3)
 			predicted_position = DiveSystem.clamp_target(world_seed, Vector3(nxt.x, predicted_position.y, nxt.z))
 			return
+	var drive := _driven_vessel()
+	if not drive.is_empty():
+		var vd := VesselDeck.def_of(Game.data, drive)
+		var vnext := predicted_position + move
+		match str(vd.get("medium", "sea")):
+			"sea":
+				var r := float(vd.get("radius", 2.0)) * 0.6
+				for off in [Vector3.ZERO, Vector3(r, 0, 0), Vector3(-r, 0, 0), Vector3(0, 0, r), Vector3(0, 0, -r)]:
+					if not TerrainSampler.is_water(world_seed, vnext.x + off.x, vnext.z + off.z): return
+				predicted_position = Vector3(vnext.x, Rules.BOAT_WATER_Y, vnext.z)
+			"land":
+				if TerrainSampler.is_water(world_seed, vnext.x, vnext.z) or TerrainSampler.slope_at(world_seed, vnext.x, vnext.z) > 0.9: return
+				predicted_position = Vector3(vnext.x, TerrainSampler.height_at(world_seed, vnext.x, vnext.z), vnext.z)
+			_:
+				var ground := maxf(TerrainSampler.height_at(world_seed, vnext.x, vnext.z), Rules.BOAT_WATER_Y)
+				predicted_position = Vector3(vnext.x, ground + 8.0, vnext.z)
+		return
 	if _is_sailing():
 		# Boats ride the water surface; steering into the shore steps out (the server confirms).
 		var nxt := predicted_position + move
@@ -139,6 +163,10 @@ func _step(move: Vector3) -> void:
 	for c in candidates:
 		var next: Vector3 = predicted_position + (c as Vector3)
 		if (c as Vector3).length_squared() < 0.000001: continue
+		var deck := VesselDeck.vessel_at(client.mirror.structures, Game.data, next.x, next.z, predicted_position.y)
+		if not deck.is_empty():
+			predicted_position = Vector3(next.x, VesselDeck.deck_y(deck), next.z)   # walking on a ship's deck
+			return
 		if TerrainSampler.is_water(world_seed, next.x, next.z): continue
 		if _solid_at(next) and not _solid_at(predicted_position): continue   # buildings / walls of landmarks (leaving one is always allowed)
 		predicted_position = next

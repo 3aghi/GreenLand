@@ -154,6 +154,11 @@ func _apply_event(ev: Dictionary) -> void:
 		Ids.EVT_STRUCTURE_PLACED:
 			var placed: Dictionary = ev["structure"]
 			mirror.structures[str(placed["id"])] = placed
+		Ids.EVT_STRUCTURE_MOVED:
+			var moved: Dictionary = mirror.structures.get(str(ev["structure"]), {})
+			if not moved.is_empty():
+				moved["pos"] = ev["pos"]
+				moved["yaw"] = ev["yaw"]
 		Ids.EVT_STRUCTURE_UPDATED:
 			var updated: Dictionary = ev["structure"]
 			mirror.structures[str(updated["id"])] = updated

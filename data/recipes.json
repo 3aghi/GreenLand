@@ -2242,5 +2242,282 @@
     "skill": "farming",
     "min_level": 4,
     "xp": 10
+  },
+  "steel_gear": {
+    "station": "anvil",
+    "inputs": {
+      "steel_ingot": 2,
+      "iron_ingot": 1
+    },
+    "outputs": {
+      "steel_gear": 1
+    },
+    "seconds": 8,
+    "skill": "crafting",
+    "min_level": 18,
+    "xp": 54,
+    "player_level": 18
+  },
+  "steam_core": {
+    "station": "anvil",
+    "inputs": {
+      "steel_plate": 1,
+      "steel_gear": 3,
+      "coal": 6
+    },
+    "outputs": {
+      "steam_core": 1
+    },
+    "seconds": 20,
+    "skill": "crafting",
+    "min_level": 24,
+    "xp": 72,
+    "player_level": 24
+  },
+  "sail_cloth": {
+    "station": "workbench",
+    "inputs": {
+      "cloth": 6,
+      "rope": 2
+    },
+    "outputs": {
+      "sail_cloth": 1
+    },
+    "seconds": 6,
+    "skill": "crafting",
+    "min_level": 8,
+    "xp": 24,
+    "player_level": 8
+  },
+  "brass_fitting": {
+    "station": "furnace",
+    "inputs": {
+      "iron_ingot": 2,
+      "coal": 1
+    },
+    "outputs": {
+      "brass_fitting": 2
+    },
+    "seconds": 6,
+    "skill": "crafting",
+    "min_level": 12,
+    "xp": 36,
+    "player_level": 12
+  },
+  "airship_envelope": {
+    "station": "workbench",
+    "inputs": {
+      "sail_cloth": 8,
+      "rope": 10,
+      "leather": 6
+    },
+    "outputs": {
+      "airship_envelope": 1
+    },
+    "seconds": 25,
+    "skill": "crafting",
+    "min_level": 26,
+    "xp": 78,
+    "player_level": 26
+  },
+  "ship_wheel": {
+    "station": "workbench",
+    "inputs": {
+      "plank": 6,
+      "brass_fitting": 2
+    },
+    "outputs": {
+      "ship_wheel": 1
+    },
+    "seconds": 10,
+    "skill": "crafting",
+    "min_level": 12,
+    "xp": 36,
+    "player_level": 12
+  },
+  "fuel_canister": {
+    "station": "workbench",
+    "inputs": {
+      "coal": 4,
+      "plank": 1
+    },
+    "outputs": {
+      "fuel_canister": 2
+    },
+    "seconds": 5,
+    "skill": "crafting",
+    "min_level": 10,
+    "xp": 30,
+    "player_level": 10
+  },
+  "kit_skiff": {
+    "station": "workbench",
+    "inputs": {
+      "plank": 14,
+      "rope": 4,
+      "sail_cloth": 1
+    },
+    "outputs": {
+      "kit_skiff": 1
+    },
+    "seconds": 30,
+    "skill": "crafting",
+    "min_level": 10,
+    "xp": 30,
+    "player_level": 10
+  },
+  "kit_sloop": {
+    "station": "workbench",
+    "inputs": {
+      "plank": 30,
+      "rope": 8,
+      "sail_cloth": 3,
+      "ship_wheel": 1
+    },
+    "outputs": {
+      "kit_sloop": 1
+    },
+    "seconds": 30,
+    "skill": "crafting",
+    "min_level": 16,
+    "xp": 48,
+    "player_level": 16
+  },
+  "kit_galleon": {
+    "station": "anvil",
+    "inputs": {
+      "plank": 80,
+      "steel_plate": 2,
+      "sail_cloth": 8,
+      "ship_wheel": 1,
+      "steel_gear": 4,
+      "rope": 16
+    },
+    "outputs": {
+      "kit_galleon": 1
+    },
+    "seconds": 30,
+    "skill": "crafting",
+    "min_level": 26,
+    "xp": 78,
+    "player_level": 26
+  },
+  "kit_steam_car": {
+    "station": "anvil",
+    "inputs": {
+      "steel_plate": 1,
+      "steel_gear": 6,
+      "steam_core": 1,
+      "plank": 10,
+      "leather": 4
+    },
+    "outputs": {
+      "kit_steam_car": 1
+    },
+    "seconds": 30,
+    "skill": "crafting",
+    "min_level": 24,
+    "xp": 72,
+    "player_level": 24
+  },
+  "kit_airship": {
+    "station": "anvil",
+    "inputs": {
+      "airship_envelope": 1,
+      "steam_core": 1,
+      "steel_gear": 4,
+      "ship_wheel": 1,
+      "plank": 40,
+      "brass_fitting": 6
+    },
+    "outputs": {
+      "kit_airship": 1
+    },
+    "seconds": 30,
+    "skill": "crafting",
+    "min_level": 30,
+    "xp": 90,
+    "player_level": 30
+  },
+  "tempest_cutlass": {
+    "station": "anvil",
+    "inputs": {
+      "steel_ingot": 5,
+      "brass_fitting": 2,
+      "sail_cloth": 1
+    },
+    "outputs": {
+      "tempest_cutlass": 1
+    },
+    "seconds": 18,
+    "skill": "crafting",
+    "min_level": 28,
+    "xp": 84,
+    "player_level": 28
+  },
+  "stormcaller_trident": {
+    "station": "anvil",
+    "inputs": {
+      "steel_ingot": 6,
+      "brass_fitting": 3,
+      "rope": 2
+    },
+    "outputs": {
+      "stormcaller_trident": 1
+    },
+    "seconds": 18,
+    "skill": "crafting",
+    "min_level": 28,
+    "xp": 84,
+    "player_level": 28
+  },
+  "captains_coat": {
+    "station": "anvil",
+    "inputs": {
+      "steel_plate": 1,
+      "leather": 8,
+      "sail_cloth": 4,
+      "brass_fitting": 4
+    },
+    "outputs": {
+      "captains_coat": 1
+    },
+    "seconds": 24,
+    "skill": "crafting",
+    "min_level": 30,
+    "xp": 90,
+    "player_level": 30
+  },
+  "aeronaut_goggles": {
+    "station": "workbench",
+    "inputs": {
+      "leather": 3,
+      "brass_fitting": 2,
+      "steel_gear": 1
+    },
+    "outputs": {
+      "aeronaut_goggles": 1
+    },
+    "seconds": 12,
+    "skill": "crafting",
+    "min_level": 22,
+    "xp": 66,
+    "player_level": 22
+  },
+  "sea_legs_boots": {
+    "station": "workbench",
+    "inputs": {
+      "leather": 5,
+      "rope": 2,
+      "brass_fitting": 1
+    },
+    "outputs": {
+      "sea_legs_boots": 1
+    },
+    "seconds": 10,
+    "skill": "crafting",
+    "min_level": 16,
+    "xp": 48,
+    "player_level": 16
   }
 }

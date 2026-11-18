@@ -364,13 +364,17 @@
   },
   "dungeon_door": {
     "name_key": "building.dungeon_door",
-    "cost": {"stone": 80},
+    "cost": {
+      "stone": 80
+    },
     "category": "special",
     "size": 2.5
   },
   "dungeon_exit": {
     "name_key": "building.dungeon_exit",
-    "cost": {"stone": 50},
+    "cost": {
+      "stone": 50
+    },
     "category": "special",
     "size": 2.0
   },
@@ -381,5 +385,91 @@
     },
     "category": "special",
     "size": 2.5
+  },
+  "vessel_skiff": {
+    "name_key": "building.vessel_skiff",
+    "cost": {},
+    "category": "vessel",
+    "size": 3.2,
+    "slots": 12,
+    "vessel": {
+      "medium": "sea",
+      "speed": 7.0,
+      "deck_slots": 0,
+      "radius": 1.6,
+      "kit": "kit_skiff",
+      "model": "small_ship",
+      "hp": 320
+    }
+  },
+  "vessel_sloop": {
+    "name_key": "building.vessel_sloop",
+    "cost": {},
+    "category": "vessel",
+    "size": 5.2,
+    "slots": 24,
+    "vessel": {
+      "medium": "sea",
+      "speed": 9.5,
+      "deck_slots": 3,
+      "radius": 2.6,
+      "kit": "kit_sloop",
+      "model": "small_ship",
+      "hp": 440
+    }
+  },
+  "vessel_galleon": {
+    "name_key": "building.vessel_galleon",
+    "cost": {},
+    "category": "vessel",
+    "size": 10.0,
+    "slots": 48,
+    "vessel": {
+      "medium": "sea",
+      "speed": 8.0,
+      "deck_slots": 8,
+      "radius": 5.0,
+      "kit": "kit_galleon",
+      "model": "ship",
+      "hp": 680
+    }
+  },
+  "vessel_steam_car": {
+    "name_key": "building.vessel_steam_car",
+    "cost": {},
+    "category": "vessel",
+    "size": 3.2,
+    "slots": 24,
+    "vessel": {
+      "medium": "land",
+      "speed": 15.0,
+      "deck_slots": 1,
+      "radius": 1.6,
+      "kit": "kit_steam_car",
+      "model": "steam_car",
+      "hp": 440,
+      "fuel_item": "fuel_canister",
+      "fuel_per_100m": 0.5,
+      "tank": 30
+    }
+  },
+  "vessel_airship": {
+    "name_key": "building.vessel_airship",
+    "cost": {},
+    "category": "vessel",
+    "size": 6.4,
+    "slots": 36,
+    "vessel": {
+      "medium": "air",
+      "speed": 11.0,
+      "deck_slots": 4,
+      "radius": 3.2,
+      "kit": "kit_airship",
+      "model": "airship",
+      "hp": 560,
+      "fuel_item": "fuel_canister",
+      "fuel_per_100m": 0.5,
+      "tank": 30
+    }
   }
 }

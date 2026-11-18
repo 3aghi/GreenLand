@@ -2179,5 +2179,151 @@
     "rarity": "uncommon",
     "stack": 20,
     "weight": 0.2
+  },
+  "steel_gear": {
+    "name_key": "item.steel_gear",
+    "stack": 99,
+    "rarity": "uncommon",
+    "weight": 1.5,
+    "category": "material"
+  },
+  "steam_core": {
+    "name_key": "item.steam_core",
+    "stack": 99,
+    "rarity": "rare",
+    "weight": 3.0,
+    "category": "material"
+  },
+  "sail_cloth": {
+    "name_key": "item.sail_cloth",
+    "stack": 99,
+    "rarity": "uncommon",
+    "weight": 0.6,
+    "category": "material"
+  },
+  "brass_fitting": {
+    "name_key": "item.brass_fitting",
+    "stack": 99,
+    "rarity": "uncommon",
+    "weight": 0.5,
+    "category": "material"
+  },
+  "airship_envelope": {
+    "name_key": "item.airship_envelope",
+    "stack": 99,
+    "rarity": "rare",
+    "weight": 6.0,
+    "category": "material"
+  },
+  "ship_wheel": {
+    "name_key": "item.ship_wheel",
+    "stack": 99,
+    "rarity": "uncommon",
+    "weight": 3.0,
+    "category": "material"
+  },
+  "fuel_canister": {
+    "name_key": "item.fuel_canister",
+    "stack": 99,
+    "rarity": "uncommon",
+    "weight": 1.0,
+    "category": "material"
+  },
+  "kit_skiff": {
+    "name_key": "item.kit_skiff",
+    "stack": 1,
+    "rarity": "rare",
+    "weight": 20.0,
+    "category": "vehicle",
+    "place_vessel": "vessel_skiff"
+  },
+  "kit_sloop": {
+    "name_key": "item.kit_sloop",
+    "stack": 1,
+    "rarity": "rare",
+    "weight": 20.0,
+    "category": "vehicle",
+    "place_vessel": "vessel_sloop"
+  },
+  "kit_galleon": {
+    "name_key": "item.kit_galleon",
+    "stack": 1,
+    "rarity": "rare",
+    "weight": 20.0,
+    "category": "vehicle",
+    "place_vessel": "vessel_galleon"
+  },
+  "kit_steam_car": {
+    "name_key": "item.kit_steam_car",
+    "stack": 1,
+    "rarity": "rare",
+    "weight": 20.0,
+    "category": "vehicle",
+    "place_vessel": "vessel_steam_car"
+  },
+  "kit_airship": {
+    "name_key": "item.kit_airship",
+    "stack": 1,
+    "rarity": "epic",
+    "weight": 20.0,
+    "category": "vehicle",
+    "place_vessel": "vessel_airship"
+  },
+  "tempest_cutlass": {
+    "name_key": "item.tempest_cutlass",
+    "stack": 1,
+    "rarity": "epic",
+    "weight": 2.4,
+    "category": "weapon",
+    "slot": "weapon",
+    "damage": 27,
+    "durability": 520,
+    "reach": 2.6,
+    "speed": 1.15
+  },
+  "stormcaller_trident": {
+    "name_key": "item.stormcaller_trident",
+    "stack": 1,
+    "rarity": "epic",
+    "weight": 3.2,
+    "category": "weapon",
+    "slot": "weapon",
+    "damage": 25,
+    "durability": 500,
+    "reach": 3.4,
+    "speed": 0.95
+  },
+  "captains_coat": {
+    "name_key": "item.captains_coat",
+    "stack": 1,
+    "rarity": "epic",
+    "weight": 3.8,
+    "category": "armor",
+    "slot": "chest",
+    "armor": 15,
+    "warmth": 6,
+    "durability": 420
+  },
+  "aeronaut_goggles": {
+    "name_key": "item.aeronaut_goggles",
+    "stack": 1,
+    "rarity": "rare",
+    "weight": 0.6,
+    "category": "armor",
+    "slot": "head",
+    "armor": 4,
+    "warmth": 1,
+    "durability": 240
+  },
+  "sea_legs_boots": {
+    "name_key": "item.sea_legs_boots",
+    "stack": 1,
+    "rarity": "rare",
+    "weight": 1.6,
+    "category": "armor",
+    "slot": "feet",
+    "armor": 6,
+    "warmth": 1,
+    "durability": 260
   }
 }

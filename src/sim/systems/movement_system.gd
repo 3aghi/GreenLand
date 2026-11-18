@@ -51,7 +51,18 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		if not flying and MountStamina.is_exhausted(mount):
 			move_speed = float(mdef.get("speed", move_speed)) * MountStamina.EXHAUSTED_ALLOW
 	var sailing := SeaTravelSystem.is_sailing(p)
-	if sailing:
+	var vessel := VesselSystem.driven(sim, p)
+	var driving := not vessel.is_empty()
+	var drive_air := false
+	if driving:
+		var vcheck := VesselSystem.validate_move(sim, vessel, target_pos, cmd)
+		if not bool(vcheck["ok"]):
+			sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": p["pos"], "yaw": p["yaw"], "to": pid})
+			return Simulation.fail(str(vcheck["error"]))
+		target_pos = vcheck["pos"]
+		move_speed = float(vcheck["speed"])
+		drive_air = str(VesselDeck.def_of(sim.data, vessel).get("medium", "")) == "air"
+	elif sailing:
 		move_speed = Rules.BOAT_SPEED
 		if TerrainSampler.is_water(sim.world.world_seed, target_pos.x, target_pos.z):
 			target_pos.y = Rules.BOAT_WATER_Y
@@ -67,15 +78,23 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		elif not DiveSystem.is_diving(p): DiveSystem.start_dive(sim, pid, p)
 		target_pos = DiveSystem.clamp_target(sim.world.world_seed, target_pos)
 	elif not flying:
-		if TerrainSampler.is_water(sim.world.world_seed, target_pos.x, target_pos.z):
-			sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": p["pos"], "yaw": p["yaw"], "to": pid})
-			return Simulation.fail("water")
-		target_pos.y = TerrainSampler.height_at(sim.world.world_seed, target_pos.x, target_pos.z)
+		var deck := VesselDeck.vessel_at(sim.world.structures, sim.data, target_pos.x, target_pos.z, float(p["pos"].y))
+		if not deck.is_empty():
+			# Walking on a boat / airship deck: the vessel carries you, and water below does not matter.
+			target_pos.y = VesselDeck.deck_y(deck)
+			p["on_vessel"] = str(deck["id"])
+			p["vessel_local"] = VesselDeck.to_local(deck, target_pos)
+		else:
+			if TerrainSampler.is_water(sim.world.world_seed, target_pos.x, target_pos.z):
+				sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": p["pos"], "yaw": p["yaw"], "to": pid})
+				return Simulation.fail("water")
+			target_pos.y = TerrainSampler.height_at(sim.world.world_seed, target_pos.x, target_pos.z)
+			p["on_vessel"] = ""
 	# Carry weight is authoritative on the host as well as in client prediction.
 	move_speed *= Encumbrance.speed_mult(sim.data, p)
 	# Buildings and walls are solid on the host too (a client may not walk through them); someone already
 	# standing inside one (old save, spawn) may still walk out.
-	if not flying and mount_id.is_empty() and LandmarkColliders.blocked(target_pos.x, target_pos.z) \
+	if not flying and not drive_air and mount_id.is_empty() and LandmarkColliders.blocked(target_pos.x, target_pos.z) \
 			and not LandmarkColliders.blocked(float((p["pos"] as Vector3).x), float((p["pos"] as Vector3).z)):
 		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": p["pos"], "yaw": p["yaw"], "to": pid})
 		return Simulation.fail("blocked")
@@ -86,6 +105,9 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": cur, "yaw": p["yaw"], "to": pid})
 		return Simulation.fail("too_fast")
 	p["pos"] = target_pos
+	if driving:
+		p["yaw"] = float(cmd.get("yaw", p["yaw"]))
+		VesselSystem.after_move(sim, pid, vessel, cur, target_pos, float(p["yaw"]))
 	if bool(p.get("climbing", false)):
 		p["climbing"] = false
 		p.erase("climb_node")
