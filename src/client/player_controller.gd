@@ -83,7 +83,14 @@ func _process(delta: float) -> void:
 	local_view.rotation.y = facing_yaw
 	if camera_rig != null:
 		var camera_sprinting := _moving and not _is_sailing() and (sprint_on or (joystick != null and joystick.sprint_latched))
-		camera_rig.follow(predicted_position, facing_yaw, _moving, camera_sprinting)
+		var camera_mode := CameraRig.select_camera_mode(
+			_is_sailing(),
+			local_view.is_falling(),
+			local_view.swimming,
+			local_view.mounted,
+			camera_sprinting
+		)
+		camera_rig.follow(predicted_position, facing_yaw, _moving, camera_sprinting, camera_mode)
 	_send_timer += delta
 	if _send_timer >= SEND_INTERVAL:
 		_send_timer = 0.0
