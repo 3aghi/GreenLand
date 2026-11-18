@@ -202,3 +202,8 @@
 
 
 - VERIFY (Quill, 2026-11-17): stacked branch `quill/offline-save-streaming-bench-stacked` — اجرای import و `res://tests/run_tests_scene.tscn` با تمرکز بر `test_offline_save_reload.gd`؛ اجرای `python3 tools/check_all.py`؛ اجرای بنچ `godot --headless --path . res://tools/bench/streaming_bench.tscn -- 6` و ثبت خروجی low/medium/high. هیچ عددی تا اجرای واقعی گزارش نشود.
+
+
+## Quill — 2026-11-18 follow-up
+- VERIFY (Quill, 2026-11-18): PR #19 camera touch lifecycle guard — modal-blocked input clears active touch/pinch state, new touch starts are ignored while blocked, and Android application focus loss clears the gesture. Added regression assertions in `tests/cases/test_camera_rig_smoothing.gd`. Claude must run the scene test suite/import and verify modal open/close plus Android focus-loss/recovery; Quill did not execute tests.
+- CI VERIFIED (main `db0ac09`, run #290): `4001 passed / 0 failed`, static checks/import/APK export/signature verification succeeded. Artifact upload hit the storage quota, but the rolling `latest-debug` GitHub Release successfully replaced and published `GreenLand.apk`. This is CI/APK delivery only, not real-device verification: https://github.com/3aghi/GreenLand/releases/tag/latest-debug
