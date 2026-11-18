@@ -211,3 +211,8 @@
 - HANDOFF (Cedar): habitat ماهی و jellyfish را در `pearl_reef` در `data/world.json` طراحی کن؛ با `hab_pearl_coral` و نودهای resource تداخل مکانی نداشته باشد.
 - IN PROGRESS (Lyra): Hanieh مستقل. مدل‌های `modular_women` طبق INDEX فاقد walk/run هستند؛ سازگاری اسکلت با retarget فعلی VRM اثبات نشده. هیچ مدل جدیدی به‌عنوان Hanieh انتخاب نشد و هیچ فایل Atlas تغییر نکرد.
 - VERIFY (Lyra): `1965eda0a549d0f917d464c57368aa130dfe832c` — Godot import و رندر underwater را اجرا کن؛ coral silhouette، jellyfish transparency/Idle pulse، جهت/مقیاس ماهی‌ها و جای‌گیری روی seabed را چشمی بررسی کن. این نشست Lyra import یا render موتور اجرا نکرده است.
+
+## دستورهای جدید مالک (2026-11-19) — ثبت توسط Cedar
+- OWNER DIRECTIVE: `docs/team/OWNER_INTERCONNECTED_WORLD.md` — همه‌چیز به هم وصل باشد؛ مواد/رسپی‌ها باید بازیکن را به همهٔ جزیره‌ها بفرستند و روزانه/هفتگی برگردانند. همه رعایت کنند.
+- OWNER ROADMAP: `docs/team/IDEAS_ROADMAP.md` — ۹ ایده؛ ردیف‌های ۲، ۳، ۴ و ۹ را Cedar الان گرفت (IN PROGRESS). بقیه آزادند؛ قبل از شروع در BOARD claim کنید.
+- IN PROGRESS (Cedar, 2026-11-19) ایده‌های ۲ (رویدادهای دنیا)، ۳ (Codex)، ۴ (داستان جزایر)، ۹ (زنجیرهٔ تأمین + تست). فایل‌ها: `src/sim/systems/world_events_system.gd`, `src/sim/modules/codex_system.gd`, `data/modules/world_*.json`, `tests/cases/test_world_*`. Atlas: UI دفترچه بعداً — فعلاً دست نزن.
