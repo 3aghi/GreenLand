@@ -1,3 +1,7 @@
+# STATUS: DONE
+# PHASE: 9
+# DEPENDS: data/landmark_colliders.json
+# SPEC: Baked walk-blocking circles of landmark buildings/walls; MovementSystem refuses moves into them.
 class_name LandmarkColliders
 extends RefCounted
 ## Server-side walk-blocking circles of landmark buildings and walls, baked from LandmarkView by
