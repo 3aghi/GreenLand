@@ -1,0 +1,18 @@
+{
+  "node.meteor_fragment": "Meteor Fragment",
+  "node.event_chest": "Treasure Chest",
+  "shop.wandering_trader": "Traveling Merchant",
+  "ui.world_event": "%s",
+  "event.traveling_merchant.start": "A traveling merchant has set up camp nearby — rare materials for sale!",
+  "event.traveling_merchant.end": "The traveling merchant packed up and left.",
+  "event.meteor_shower.start": "Meteor fragments fell nearby!",
+  "event.meteor_shower.end": "The meteor fragments crumbled to dust.",
+  "event.treasure_flare.start": "A treasure flare lit up the sky — a chest is nearby!",
+  "event.treasure_flare.end": "The treasure flare faded.",
+  "event.night_raid.start": "A night raid is attacking! Defend yourself!",
+  "event.night_raid.end": "The raiders retreated.",
+  "event.traveling_merchant": "Traveling Merchant",
+  "event.meteor_shower": "Meteor Shower",
+  "event.treasure_flare": "Treasure Flare",
+  "event.night_raid": "Night Raid"
+}

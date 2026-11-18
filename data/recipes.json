@@ -1,2523 +1,2534 @@
 {
-  "plank": {
-    "station": "none",
-    "inputs": {
-      "wood": 2
-    },
-    "outputs": {
-      "plank": 2
-    },
-    "seconds": 1.5,
-    "skill": "crafting",
-    "min_level": 1,
-    "xp": 5,
-    "player_level": 1
-  },
-  "rope": {
-    "station": "none",
-    "inputs": {
-      "fiber": 3
-    },
-    "outputs": {
-      "rope": 1
-    },
-    "seconds": 1.5,
-    "skill": "crafting",
-    "min_level": 1,
-    "xp": 5,
-    "player_level": 1
-  },
-  "torch": {
-    "station": "none",
-    "inputs": {
-      "wood": 1,
-      "resin": 1
-    },
-    "outputs": {
-      "torch": 1
-    },
-    "seconds": 1.5,
-    "skill": "crafting",
-    "min_level": 1,
-    "xp": 5,
-    "player_level": 1
-  },
-  "stone_axe": {
-    "station": "none",
-    "inputs": {
-      "wood": 2,
-      "stone": 3,
-      "rope": 1
-    },
-    "outputs": {
-      "stone_axe": 1
-    },
-    "seconds": 3.0,
-    "skill": "crafting",
-    "min_level": 1,
-    "xp": 5,
-    "player_level": 1
-  },
-  "stone_pickaxe": {
-    "station": "none",
-    "inputs": {
-      "wood": 2,
-      "stone": 3,
-      "rope": 1
-    },
-    "outputs": {
-      "stone_pickaxe": 1
-    },
-    "seconds": 3.0,
-    "skill": "crafting",
-    "min_level": 1,
-    "xp": 5,
-    "player_level": 1
-  },
-  "stone_sickle": {
-    "station": "none",
-    "inputs": {
-      "wood": 1,
-      "flint": 2,
-      "rope": 1
-    },
-    "outputs": {
-      "stone_sickle": 1
-    },
-    "seconds": 3.0,
-    "skill": "crafting",
-    "min_level": 1,
-    "xp": 5,
-    "player_level": 1
-  },
-  "wooden_spear": {
-    "station": "none",
-    "inputs": {
-      "wood": 3,
-      "flint": 1
-    },
-    "outputs": {
-      "wooden_spear": 1
-    },
-    "seconds": 3.0,
-    "skill": "crafting",
-    "min_level": 1,
-    "xp": 5,
-    "player_level": 1
-  },
-  "cooked_meat": {
-    "station": "campfire",
-    "inputs": {
-      "raw_meat": 1
-    },
-    "outputs": {
-      "cooked_meat": 1
-    },
-    "seconds": 6.0,
-    "skill": "cooking",
-    "min_level": 1,
-    "xp": 4,
-    "player_level": 1
-  },
-  "berry_jam": {
-    "station": "campfire",
-    "inputs": {
-      "berry": 5,
-      "sand": 1
-    },
-    "outputs": {
-      "berry_jam": 1
-    },
-    "seconds": 8.0,
-    "skill": "cooking",
-    "min_level": 2,
-    "xp": 8,
-    "player_level": 2
-  },
-  "iron_ingot": {
-    "station": "furnace",
-    "inputs": {
-      "iron_ore": 2,
-      "coal": 1
-    },
-    "outputs": {
-      "iron_ingot": 1
-    },
-    "seconds": 8.0,
-    "skill": "crafting",
-    "min_level": 10,
-    "xp": 10,
-    "player_level": 10
-  },
-  "iron_axe": {
-    "station": "workbench",
-    "inputs": {
-      "iron_ingot": 3,
-      "plank": 2,
-      "rope": 1
-    },
-    "outputs": {
-      "iron_axe": 1
-    },
-    "seconds": 5.0,
-    "skill": "crafting",
-    "min_level": 10,
-    "xp": 20,
-    "player_level": 10
-  },
-  "iron_pickaxe": {
-    "station": "workbench",
-    "inputs": {
-      "iron_ingot": 3,
-      "plank": 2,
-      "rope": 1
-    },
-    "outputs": {
-      "iron_pickaxe": 1
-    },
-    "seconds": 5.0,
-    "skill": "crafting",
-    "min_level": 11,
-    "xp": 20,
-    "player_level": 11
-  },
-  "short_bow": {
-    "station": "workbench",
-    "inputs": {
-      "plank": 4,
-      "rope": 2,
-      "resin": 1
-    },
-    "outputs": {
-      "short_bow": 1
-    },
-    "seconds": 5.0,
-    "skill": "crafting",
-    "min_level": 10,
-    "xp": 15,
-    "player_level": 10
-  },
-  "arrow": {
-    "station": "workbench",
-    "inputs": {
-      "stick": 2,
-      "flint": 1,
-      "feather": 1
-    },
-    "outputs": {
-      "arrow": 6
-    },
-    "seconds": 4,
-    "skill": "crafting",
-    "min_level": 8,
-    "xp": 6,
-    "player_level": 8
-  },
-  "hide_vest": {
-    "station": "workbench",
-    "inputs": {
-      "hide": 6,
-      "rope": 2
-    },
-    "outputs": {
-      "hide_vest": 1
-    },
-    "seconds": 6.0,
-    "skill": "crafting",
-    "min_level": 4,
-    "xp": 14,
-    "player_level": 4
-  },
-  "iron_helmet": {
-    "station": "workbench",
-    "inputs": {
-      "iron_ingot": 5,
-      "hide": 2
-    },
-    "outputs": {
-      "iron_helmet": 1
-    },
-    "seconds": 7.0,
-    "skill": "crafting",
-    "min_level": 14,
-    "xp": 25,
-    "player_level": 14
-  },
-  "fishing_rod": {
-    "station": "workbench",
-    "inputs": {
-      "wood": 2,
-      "rope": 2,
-      "bone": 1
-    },
-    "outputs": {
-      "fishing_rod": 1
-    },
-    "seconds": 4.0,
-    "skill": "crafting",
-    "min_level": 8,
-    "xp": 10,
-    "player_level": 8
-  },
-  "saddle": {
-    "station": "workbench",
-    "inputs": {
-      "plank": 6,
-      "leather": 2,
-      "rope": 2
-    },
-    "outputs": {
-      "saddle": 1
-    },
-    "seconds": 8.0,
-    "skill": "crafting",
-    "min_level": 12,
-    "xp": 30,
-    "player_level": 12
-  },
-  "bandage": {
-    "station": "none",
-    "inputs": {
-      "cloth": 1,
-      "fiber": 1
-    },
-    "outputs": {
-      "bandage": 2
-    },
-    "seconds": 2,
-    "skill": "crafting",
-    "min_level": 2,
-    "xp": 4,
-    "player_level": 2
-  },
-  "cloth": {
-    "station": "none",
-    "inputs": {
-      "fiber": 4,
-      "wool": 1
-    },
-    "outputs": {
-      "cloth": 1
-    },
-    "seconds": 2,
-    "skill": "crafting",
-    "min_level": 2,
-    "xp": 4,
-    "player_level": 2
-  },
-  "stick": {
-    "station": "none",
-    "inputs": {
-      "wood": 1
-    },
-    "outputs": {
-      "stick": 3
-    },
-    "seconds": 1,
-    "skill": "crafting",
-    "min_level": 1,
-    "xp": 2,
-    "player_level": 1
-  },
-  "charcoal": {
-    "station": "campfire",
-    "inputs": {
-      "wood": 3
-    },
-    "outputs": {
-      "charcoal": 1
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 2,
-    "xp": 4,
-    "player_level": 2
-  },
-  "leather": {
-    "station": "campfire",
-    "inputs": {
-      "hide": 2
-    },
-    "outputs": {
-      "leather": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 3,
-    "xp": 6,
-    "player_level": 3
-  },
-  "nails": {
-    "station": "anvil",
-    "inputs": {
-      "iron_ingot": 1
-    },
-    "outputs": {
-      "nails": 8
-    },
-    "seconds": 4,
-    "skill": "crafting",
-    "min_level": 3,
-    "xp": 6,
-    "player_level": 3
-  },
-  "copper_ingot": {
-    "station": "furnace",
-    "inputs": {
-      "copper_ore": 2,
-      "coal": 1
-    },
-    "outputs": {
-      "copper_ingot": 1
-    },
-    "seconds": 7,
-    "skill": "crafting",
-    "min_level": 5,
-    "xp": 8,
-    "player_level": 5
-  },
-  "gold_ingot": {
-    "station": "furnace",
-    "inputs": {
-      "gold_ore": 2,
-      "coal": 1
-    },
-    "outputs": {
-      "gold_ingot": 1
-    },
-    "seconds": 9,
-    "skill": "crafting",
-    "min_level": 20,
-    "xp": 12,
-    "player_level": 20
-  },
-  "steel_ingot": {
-    "station": "furnace",
-    "inputs": {
-      "iron_ingot": 2,
-      "coal": 2
-    },
-    "outputs": {
-      "steel_ingot": 1
-    },
-    "seconds": 12,
-    "skill": "crafting",
-    "min_level": 18,
-    "xp": 24,
-    "player_level": 18
-  },
-  "repair_kit": {
-    "station": "workbench",
-    "inputs": {
-      "iron_ingot": 1,
-      "leather": 1,
-      "nails": 4
-    },
-    "outputs": {
-      "repair_kit": 2
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 10,
-    "xp": 10,
-    "player_level": 10
-  },
-  "copper_axe": {
-    "station": "workbench",
-    "inputs": {
-      "copper_ingot": 3,
-      "plank": 2,
-      "rope": 1
-    },
-    "outputs": {
-      "copper_axe": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 5,
-    "xp": 24,
-    "player_level": 5
-  },
-  "copper_pickaxe": {
-    "station": "workbench",
-    "inputs": {
-      "copper_ingot": 3,
-      "plank": 2,
-      "rope": 1
-    },
-    "outputs": {
-      "copper_pickaxe": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 5,
-    "xp": 24,
-    "player_level": 5
-  },
-  "copper_sickle": {
-    "station": "workbench",
-    "inputs": {
-      "copper_ingot": 2,
-      "plank": 1,
-      "rope": 1
-    },
-    "outputs": {
-      "copper_sickle": 1
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 6,
-    "xp": 18,
-    "player_level": 6
-  },
-  "steel_axe": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 3,
-      "plank": 2,
-      "rope": 1
-    },
-    "outputs": {
-      "steel_axe": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 18,
-    "xp": 24,
-    "player_level": 18
-  },
-  "steel_pickaxe": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 3,
-      "plank": 2,
-      "rope": 1
-    },
-    "outputs": {
-      "steel_pickaxe": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 19,
-    "xp": 24,
-    "player_level": 19
-  },
-  "steel_sickle": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 2,
-      "plank": 1,
-      "rope": 1
-    },
-    "outputs": {
-      "steel_sickle": 1
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 20,
-    "xp": 18,
-    "player_level": 20
-  },
-  "copper_sword": {
-    "station": "workbench",
-    "inputs": {
-      "copper_ingot": 3,
-      "plank": 1,
-      "rope": 1
-    },
-    "outputs": {
-      "copper_sword": 1
-    },
-    "seconds": 7,
-    "skill": "crafting",
-    "min_level": 7,
-    "xp": 26,
-    "player_level": 7
-  },
-  "iron_sword": {
-    "station": "anvil",
-    "inputs": {
-      "iron_ingot": 3,
-      "plank": 1,
-      "rope": 1
-    },
-    "outputs": {
-      "iron_sword": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 12,
-    "xp": 32,
-    "player_level": 12
-  },
-  "steel_sword": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 3,
-      "leather": 1,
-      "rope": 1
-    },
-    "outputs": {
-      "steel_sword": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 20,
-    "xp": 50,
-    "player_level": 20
-  },
-  "stone_club": {
-    "station": "workbench",
-    "inputs": {
-      "wood": 4,
-      "stone": 4,
-      "rope": 1
-    },
-    "outputs": {
-      "stone_club": 1
-    },
-    "seconds": 4,
-    "skill": "crafting",
-    "min_level": 2,
-    "xp": 10,
-    "player_level": 2
-  },
-  "iron_spear": {
-    "station": "anvil",
-    "inputs": {
-      "iron_ingot": 2,
-      "plank": 2,
-      "rope": 1
-    },
-    "outputs": {
-      "iron_spear": 1
-    },
-    "seconds": 7,
-    "skill": "crafting",
-    "min_level": 13,
-    "xp": 28,
-    "player_level": 13
-  },
-  "war_axe": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 3,
-      "plank": 2,
-      "leather": 1
-    },
-    "outputs": {
-      "war_axe": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 25,
-    "xp": 55,
-    "player_level": 25
-  },
-  "hunter_bow": {
-    "station": "workbench",
-    "inputs": {
-      "plank": 4,
-      "rope": 2,
-      "feather": 3,
-      "leather": 1
-    },
-    "outputs": {
-      "hunter_bow": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 22,
-    "xp": 35,
-    "player_level": 22
-  },
-  "iron_arrow": {
-    "station": "workbench",
-    "inputs": {
-      "stick": 2,
-      "iron_ingot": 1,
-      "feather": 2
-    },
-    "outputs": {
-      "iron_arrow": 8
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 12,
-    "xp": 12,
-    "player_level": 12
-  },
-  "leather_cap": {
-    "station": "workbench",
-    "inputs": {
-      "leather": 3,
-      "rope": 1
-    },
-    "outputs": {
-      "leather_cap": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 4,
-    "xp": 18,
-    "player_level": 4
-  },
-  "leather_tunic": {
-    "station": "workbench",
-    "inputs": {
-      "leather": 5,
-      "rope": 1
-    },
-    "outputs": {
-      "leather_tunic": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 4,
-    "xp": 18,
-    "player_level": 4
-  },
-  "leather_pants": {
-    "station": "workbench",
-    "inputs": {
-      "leather": 4,
-      "rope": 1
-    },
-    "outputs": {
-      "leather_pants": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 5,
-    "xp": 18,
-    "player_level": 5
-  },
-  "leather_boots": {
-    "station": "workbench",
-    "inputs": {
-      "leather": 3,
-      "rope": 1
-    },
-    "outputs": {
-      "leather_boots": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 5,
-    "xp": 18,
-    "player_level": 5
-  },
-  "copper_helm": {
-    "station": "anvil",
-    "inputs": {
-      "copper_ingot": 3,
-      "leather": 1
-    },
-    "outputs": {
-      "copper_helm": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 8,
-    "xp": 36,
-    "player_level": 8
-  },
-  "copper_plate": {
-    "station": "anvil",
-    "inputs": {
-      "copper_ingot": 5,
-      "leather": 1
-    },
-    "outputs": {
-      "copper_plate": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 8,
-    "xp": 36,
-    "player_level": 8
-  },
-  "copper_greaves": {
-    "station": "anvil",
-    "inputs": {
-      "copper_ingot": 4,
-      "leather": 1
-    },
-    "outputs": {
-      "copper_greaves": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 9,
-    "xp": 36,
-    "player_level": 9
-  },
-  "copper_sabatons": {
-    "station": "anvil",
-    "inputs": {
-      "copper_ingot": 3,
-      "leather": 1
-    },
-    "outputs": {
-      "copper_sabatons": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 9,
-    "xp": 36,
-    "player_level": 9
-  },
-  "steel_helm": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 3,
-      "leather": 1
-    },
-    "outputs": {
-      "steel_helm": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 22,
-    "xp": 54,
-    "player_level": 22
-  },
-  "steel_plate": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 5,
-      "leather": 1
-    },
-    "outputs": {
-      "steel_plate": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 22,
-    "xp": 54,
-    "player_level": 22
-  },
-  "steel_greaves": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 4,
-      "leather": 1
-    },
-    "outputs": {
-      "steel_greaves": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 23,
-    "xp": 54,
-    "player_level": 23
-  },
-  "steel_sabatons": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 3,
-      "leather": 1
-    },
-    "outputs": {
-      "steel_sabatons": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 23,
-    "xp": 54,
-    "player_level": 23
-  },
-  "bread": {
-    "station": "campfire",
-    "inputs": {
-      "flour": 2
-    },
-    "outputs": {
-      "bread": 1
-    },
-    "seconds": 6,
-    "skill": "cooking",
-    "min_level": 7,
-    "xp": 6,
-    "player_level": 7
-  },
-  "flour": {
-    "station": "mill",
-    "inputs": {
-      "wheat": 3
-    },
-    "outputs": {
-      "flour": 1
-    },
-    "seconds": 4,
-    "skill": "cooking",
-    "min_level": 6,
-    "xp": 4,
-    "player_level": 6
-  },
-  "roast_egg": {
-    "station": "campfire",
-    "inputs": {
-      "egg": 1
-    },
-    "outputs": {
-      "roast_egg": 1
-    },
-    "seconds": 4,
-    "skill": "cooking",
-    "min_level": 5,
-    "xp": 4,
-    "player_level": 5
-  },
-  "cooked_fish": {
-    "station": "campfire",
-    "inputs": {
-      "shore_fish": 1
-    },
-    "outputs": {
-      "cooked_fish": 1
-    },
-    "seconds": 5,
-    "skill": "cooking",
-    "min_level": 8,
-    "xp": 5,
-    "player_level": 8
-  },
-  "fish_stew": {
-    "station": "campfire",
-    "inputs": {
-      "reef_fish": 1,
-      "carrot": 1,
-      "mushroom": 1
-    },
-    "outputs": {
-      "fish_stew": 1
-    },
-    "seconds": 9,
-    "skill": "cooking",
-    "min_level": 12,
-    "xp": 14,
-    "player_level": 12
-  },
-  "mushroom_soup": {
-    "station": "campfire",
-    "inputs": {
-      "mushroom": 3,
-      "milk": 1
-    },
-    "outputs": {
-      "mushroom_soup": 1
-    },
-    "seconds": 8,
-    "skill": "cooking",
-    "min_level": 10,
-    "xp": 10,
-    "player_level": 10
-  },
-  "apple_pie": {
-    "station": "campfire",
-    "inputs": {
-      "apple": 2,
-      "flour": 2,
-      "egg": 1
-    },
-    "outputs": {
-      "apple_pie": 1
-    },
-    "seconds": 12,
-    "skill": "cooking",
-    "min_level": 14,
-    "xp": 20,
-    "player_level": 14
-  },
-  "hearty_stew": {
-    "station": "campfire",
-    "inputs": {
-      "cooked_meat": 1,
-      "carrot": 2,
-      "mushroom": 2,
-      "fresh_water": 1
-    },
-    "outputs": {
-      "hearty_stew": 1
-    },
-    "seconds": 12,
-    "skill": "cooking",
-    "min_level": 16,
-    "xp": 24,
-    "player_level": 16
-  },
-  "health_potion": {
-    "station": "alchemy_table",
-    "inputs": {
-      "sunpetal": 3,
-      "fresh_water": 1,
-      "crystal": 1
-    },
-    "outputs": {
-      "health_potion": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 15,
-    "xp": 16,
-    "player_level": 15
-  },
-  "swift_potion": {
-    "station": "alchemy_table",
-    "inputs": {
-      "sunpetal": 2,
-      "feather": 2,
-      "fresh_water": 1
-    },
-    "outputs": {
-      "swift_potion": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 18,
-    "xp": 16,
-    "player_level": 18
-  },
-  "strength_potion": {
-    "station": "alchemy_table",
-    "inputs": {
-      "moonbloom": 2,
-      "bear_pelt": 1,
-      "fresh_water": 1
-    },
-    "outputs": {
-      "strength_potion": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 20,
-    "xp": 26,
-    "player_level": 20
-  },
-  "regen_potion": {
-    "station": "alchemy_table",
-    "inputs": {
-      "moonbloom": 2,
-      "sunpetal": 2,
-      "slime_gel": 1,
-      "fresh_water": 1
-    },
-    "outputs": {
-      "regen_potion": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 25,
-    "xp": 26,
-    "player_level": 25
-  },
-  "pumpkin_soup": {
-    "station": "campfire",
-    "inputs": {
-      "pumpkin": 1,
-      "milk": 1
-    },
-    "outputs": {
-      "pumpkin_soup": 1
-    },
-    "seconds": 8,
-    "skill": "cooking",
-    "min_level": 12,
-    "xp": 12,
-    "player_level": 12
-  },
-  "baked_potato": {
-    "station": "campfire",
-    "inputs": {
-      "potato": 2
-    },
-    "outputs": {
-      "baked_potato": 1
-    },
-    "seconds": 5,
-    "skill": "cooking",
-    "min_level": 8,
-    "xp": 5,
-    "player_level": 8
-  },
-  "stamina_stew": {
-    "station": "campfire",
-    "inputs": {
-      "potato": 2,
-      "pumpkin": 1,
-      "cooked_meat": 1,
-      "carrot": 1
-    },
-    "outputs": {
-      "stamina_stew": 1
-    },
-    "seconds": 12,
-    "skill": "cooking",
-    "min_level": 18,
-    "xp": 30,
-    "player_level": 18
-  },
-  "wooden_club": {
-    "station": "none",
-    "inputs": {
-      "wood": 3
-    },
-    "outputs": {
-      "wooden_club": 1
-    },
-    "seconds": 2,
-    "skill": "crafting",
-    "min_level": 1,
-    "xp": 5
-  },
-  "apple_jam": {
-    "station": "campfire",
-    "inputs": {
-      "apple": 3
-    },
-    "outputs": {
-      "apple_jam": 1
-    },
-    "seconds": 6,
-    "skill": "cooking",
-    "min_level": 3,
-    "xp": 6,
-    "player_level": 3
-  },
-  "egg_crepe": {
-    "station": "campfire",
-    "inputs": {
-      "egg": 1,
-      "flour": 1
-    },
-    "outputs": {
-      "egg_crepe": 1
-    },
-    "seconds": 6,
-    "skill": "cooking",
-    "min_level": 10,
-    "xp": 8,
-    "player_level": 10
-  },
-  "pork_bun": {
-    "station": "campfire",
-    "inputs": {
-      "raw_meat": 1,
-      "flour": 2
-    },
-    "outputs": {
-      "pork_bun": 1
-    },
-    "seconds": 8,
-    "skill": "cooking",
-    "min_level": 12,
-    "xp": 12,
-    "player_level": 12
-  },
-  "corn_soup": {
-    "station": "campfire",
-    "inputs": {
-      "corn": 2,
-      "milk": 1
-    },
-    "outputs": {
-      "corn_soup": 1
-    },
-    "seconds": 8,
-    "skill": "cooking",
-    "min_level": 11,
-    "xp": 10,
-    "player_level": 11
-  },
-  "honey_toast": {
-    "station": "campfire",
-    "inputs": {
-      "bread": 1,
-      "honey": 1
-    },
-    "outputs": {
-      "honey_toast": 1
-    },
-    "seconds": 6,
-    "skill": "cooking",
-    "min_level": 9,
-    "xp": 18,
-    "player_level": 9
-  },
-  "meat_feed": {
-    "station": "cooking_pot",
-    "inputs": {
-      "raw_meat": 2
-    },
-    "outputs": {
-      "meat_feed": 1
-    },
-    "seconds": 3,
-    "skill": "cooking",
-    "min_level": 2,
-    "xp": 6
-  },
-  "spiced_meat_feed": {
-    "station": "campfire",
-    "inputs": {
-      "raw_meat": 3,
-      "berry": 2,
-      "coal": 1
-    },
-    "outputs": {
-      "spiced_meat_feed": 2
-    },
-    "seconds": 12,
-    "skill": "cooking",
-    "min_level": 16,
-    "xp": 18,
-    "player_level": 16
-  },
-  "ember_drake_feed": {
-    "station": "workbench",
-    "inputs": {
-      "dragon_grass": 2,
-      "ember_fish": 2,
-      "uncommon_meat_feed": 1
-    },
-    "outputs": {
-      "ember_drake_feed": 1
-    },
-    "seconds": 24,
-    "skill": "crafting",
-    "min_level": 35,
-    "xp": 45,
-    "player_level": 35
-  },
-  "frost_lynx_feed": {
-    "station": "workbench",
-    "inputs": {
-      "raw_meat": 3,
-      "frost_lotus": 1,
-      "glimmer_mushroom": 1
-    },
-    "outputs": {
-      "frost_lynx_feed": 1
-    },
-    "seconds": 12.0,
-    "skill": "cooking",
-    "min_level": 28,
-    "xp": 24,
-    "player_level": 28
-  },
-  "mossback_feed": {
-    "station": "workbench",
-    "inputs": {
-      "seaweed": 2,
-      "moss": 2,
-      "mossback_scale": 1
-    },
-    "outputs": {
-      "mossback_feed": 1
-    },
-    "seconds": 10.0,
-    "skill": "cooking",
-    "min_level": 22,
-    "xp": 20,
-    "player_level": 22
-  },
-  "cinder_hawk_feed": {
-    "station": "workbench",
-    "inputs": {
-      "ember_fish": 2,
-      "hawk_feather": 1,
-      "honey": 1
-    },
-    "outputs": {
-      "cinder_hawk_feed": 1
-    },
-    "seconds": 14.0,
-    "skill": "cooking",
-    "min_level": 40,
-    "xp": 28,
-    "player_level": 40
-  },
-  "glimmer_stew": {
-    "station": "campfire",
-    "inputs": {
-      "glimmer_mushroom": 2,
-      "potato": 1,
-      "fresh_water": 1
-    },
-    "outputs": {
-      "glimmer_stew": 1
-    },
-    "seconds": 9.0,
-    "skill": "cooking",
-    "min_level": 30,
-    "xp": 14,
-    "player_level": 30
-  },
-  "thunderfin_skewer": {
-    "station": "campfire",
-    "inputs": {
-      "thunderfin": 1,
-      "fiber": 1
-    },
-    "outputs": {
-      "thunderfin_skewer": 1
-    },
-    "seconds": 8.0,
-    "skill": "cooking",
-    "min_level": 28,
-    "xp": 18,
-    "player_level": 28
-  },
-  "frost_lotus_tonic": {
-    "station": "gl_cooking_pot",
-    "inputs": {
-      "frost_lotus": 2,
-      "honey": 1,
-      "fresh_water": 1
-    },
-    "outputs": {
-      "frost_lotus_tonic": 1
-    },
-    "seconds": 12.0,
-    "skill": "cooking",
-    "min_level": 32,
-    "xp": 26,
-    "player_level": 32
-  },
-  "glacial_wyrm_feed": {
-    "station": "workbench",
-    "inputs": {
-      "frost_lotus": 2,
-      "deep_fish": 2,
-      "uncommon_meat_feed": 1
-    },
-    "outputs": {
-      "glacial_wyrm_feed": 1
-    },
-    "seconds": 30.0,
-    "skill": "crafting",
-    "min_level": 45,
-    "xp": 60,
-    "player_level": 45
-  },
-  "ornamental_bait": {
-    "station": "none",
-    "inputs": {
-      "fiber": 2,
-      "berry": 1
-    },
-    "outputs": {
-      "ornamental_bait": 3
-    },
-    "seconds": 3.0,
-    "skill": "fishing",
-    "min_level": 15,
-    "xp": 8,
-    "player_level": 15
-  },
-  "aquarium_glass": {
-    "station": "furnace",
-    "inputs": {
-      "sand": 4,
-      "coal": 1
-    },
-    "outputs": {
-      "aquarium_glass": 2
-    },
-    "seconds": 8.0,
-    "skill": "crafting",
-    "min_level": 20,
-    "xp": 12,
-    "player_level": 20
-  },
-  "treasure_compass": {
-    "station": "workbench",
-    "inputs": {
-      "iron_ingot": 2,
-      "aquarium_glass": 1,
-      "fiber": 3
-    },
-    "outputs": {
-      "treasure_compass": 1
-    },
-    "seconds": 12.0,
-    "skill": "crafting",
-    "min_level": 40,
-    "xp": 20,
-    "player_level": 40
-  },
-  "treasure_scroll": {
-    "station": "workbench",
-    "inputs": {
-      "fiber": 8,
-      "resin": 2,
-      "wood": 2
-    },
-    "outputs": {
-      "treasure_scroll": 1
-    },
-    "seconds": 10.0,
-    "skill": "crafting",
-    "min_level": 45,
-    "xp": 15,
-    "player_level": 45
-  },
-  "weathered_map": {
-    "station": "none",
-    "inputs": {
-      "treasure_scroll": 1,
-      "fiber": 3
-    },
-    "outputs": {
-      "weathered_map": 1
-    },
-    "seconds": 6.0,
-    "skill": "crafting",
-    "min_level": 50,
-    "xp": 12,
-    "player_level": 50
-  },
-  "mythril_ingot": {
-    "station": "furnace",
-    "inputs": {
-      "steel_ingot": 2,
-      "gold_ingot": 1
-    },
-    "outputs": {
-      "mythril_ingot": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 55,
-    "player_level": 55,
-    "xp": 40
-  },
-  "mythril_sword": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 4,
-      "leather": 1
-    },
-    "outputs": {
-      "mythril_sword": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 60,
-    "player_level": 60,
-    "xp": 60
-  },
-  "mythril_axe": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 3,
-      "stick": 2
-    },
-    "outputs": {
-      "mythril_axe": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 58,
-    "player_level": 58,
-    "xp": 55
-  },
-  "mythril_pickaxe": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 3,
-      "stick": 2
-    },
-    "outputs": {
-      "mythril_pickaxe": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 58,
-    "player_level": 58,
-    "xp": 55
-  },
-  "mythril_helm": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 3
-    },
-    "outputs": {
-      "mythril_helm": 1
-    },
-    "seconds": 9,
-    "skill": "crafting",
-    "min_level": 62,
-    "player_level": 62,
-    "xp": 50
-  },
-  "mythril_plate": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 6
-    },
-    "outputs": {
-      "mythril_plate": 1
-    },
-    "seconds": 12,
-    "skill": "crafting",
-    "min_level": 65,
-    "player_level": 65,
-    "xp": 70
-  },
-  "mythril_greaves": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 4
-    },
-    "outputs": {
-      "mythril_greaves": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 63,
-    "player_level": 63,
-    "xp": 55
-  },
-  "mythril_sabatons": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 3
-    },
-    "outputs": {
-      "mythril_sabatons": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 63,
-    "player_level": 63,
-    "xp": 50
-  },
-  "legend_bow": {
-    "station": "workbench",
-    "inputs": {
-      "mythril_ingot": 2,
-      "rope": 3,
-      "leather": 2
-    },
-    "outputs": {
-      "legend_bow": 1
-    },
-    "seconds": 12,
-    "skill": "crafting",
-    "min_level": 75,
-    "player_level": 75,
-    "xp": 90
-  },
-  "dragon_plate": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 8,
-      "gold_ingot": 4
-    },
-    "outputs": {
-      "dragon_plate": 1
-    },
-    "seconds": 15,
-    "skill": "crafting",
-    "min_level": 90,
-    "player_level": 90,
-    "xp": 120
-  },
-  "iron_plate": {
-    "station": "anvil",
-    "inputs": {
-      "iron_ingot": 5
-    },
-    "outputs": {
-      "iron_plate": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 17,
-    "player_level": 17,
-    "xp": 35
-  },
-  "iron_greaves": {
-    "station": "anvil",
-    "inputs": {
-      "iron_ingot": 4
-    },
-    "outputs": {
-      "iron_greaves": 1
-    },
-    "seconds": 7,
-    "skill": "crafting",
-    "min_level": 17,
-    "player_level": 17,
-    "xp": 30
-  },
-  "iron_sabatons": {
-    "station": "anvil",
-    "inputs": {
-      "iron_ingot": 3
-    },
-    "outputs": {
-      "iron_sabatons": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 17,
-    "player_level": 17,
-    "xp": 25
-  },
-  "steel_knife": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 1,
-      "stick": 1
-    },
-    "outputs": {
-      "steel_knife": 1
-    },
-    "seconds": 4,
-    "skill": "crafting",
-    "min_level": 21,
-    "player_level": 21,
-    "xp": 28
-  },
-  "steel_spear": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 2,
-      "stick": 3
-    },
-    "outputs": {
-      "steel_spear": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 24,
-    "player_level": 24,
-    "xp": 32
-  },
-  "reinforced_shield": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 3,
-      "plank": 4
-    },
-    "outputs": {
-      "reinforced_shield": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 26,
-    "player_level": 26,
-    "xp": 40
-  },
-  "traveler_cloak": {
-    "station": "workbench",
-    "inputs": {
-      "cloth": 6,
-      "leather": 2
-    },
-    "outputs": {
-      "traveler_cloak": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 27,
-    "player_level": 27,
-    "xp": 30
-  },
-  "frost_arrow": {
-    "station": "workbench",
-    "inputs": {
-      "iron_arrow": 10,
-      "frost_lotus_tonic": 1
-    },
-    "outputs": {
-      "frost_arrow": 10
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 29,
-    "player_level": 29,
-    "xp": 25
-  },
-  "survival_pack": {
-    "station": "workbench",
-    "inputs": {
-      "leather": 5,
-      "cloth": 4,
-      "rope": 2
-    },
-    "outputs": {
-      "survival_pack": 1
-    },
-    "seconds": 7,
-    "skill": "crafting",
-    "min_level": 31,
-    "player_level": 31,
-    "xp": 35
-  },
-  "golden_amulet": {
-    "station": "anvil",
-    "inputs": {
-      "gold_ingot": 2
-    },
-    "outputs": {
-      "golden_amulet": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 33,
-    "player_level": 33,
-    "xp": 40
-  },
-  "hunter_trap": {
-    "station": "workbench",
-    "inputs": {
-      "iron_ingot": 2,
-      "rope": 1
-    },
-    "outputs": {
-      "hunter_trap": 2
-    },
-    "seconds": 4,
-    "skill": "crafting",
-    "min_level": 34,
-    "player_level": 34,
-    "xp": 22
-  },
-  "ember_arrow": {
-    "station": "workbench",
-    "inputs": {
-      "iron_arrow": 10,
-      "charcoal": 5
-    },
-    "outputs": {
-      "ember_arrow": 10
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 36,
-    "player_level": 36,
-    "xp": 28
-  },
-  "chain_coif": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 3
-    },
-    "outputs": {
-      "chain_coif": 1
-    },
-    "seconds": 7,
-    "skill": "crafting",
-    "min_level": 37,
-    "player_level": 37,
-    "xp": 35
-  },
-  "ring_of_vigor": {
-    "station": "anvil",
-    "inputs": {
-      "gold_ingot": 1,
-      "iron_ingot": 1
-    },
-    "outputs": {
-      "ring_of_vigor": 1
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 38,
-    "player_level": 38,
-    "xp": 40
-  },
-  "heavy_crossbow": {
-    "station": "workbench",
-    "inputs": {
-      "steel_ingot": 3,
-      "plank": 4,
-      "rope": 2
-    },
-    "outputs": {
-      "heavy_crossbow": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 39,
-    "player_level": 39,
-    "xp": 55
-  },
-  "crystal_lens": {
-    "station": "alchemy_table",
-    "inputs": {
-      "gold_ingot": 1,
-      "aquarium_glass": 1
-    },
-    "outputs": {
-      "crystal_lens": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 42,
-    "player_level": 42,
-    "xp": 45
-  },
-  "silver_saber": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 2,
-      "gold_ingot": 1
-    },
-    "outputs": {
-      "silver_saber": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 44,
-    "player_level": 44,
-    "xp": 50
-  },
-  "ranger_hood": {
-    "station": "workbench",
-    "inputs": {
-      "leather": 4,
-      "cloth": 3
-    },
-    "outputs": {
-      "ranger_hood": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 46,
-    "player_level": 46,
-    "xp": 35
-  },
-  "storm_bolt": {
-    "station": "workbench",
-    "inputs": {
-      "iron_arrow": 5,
-      "copper_ingot": 1
-    },
-    "outputs": {
-      "storm_bolt": 5
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 48,
-    "player_level": 48,
-    "xp": 30
-  },
-  "master_repair_kit": {
-    "station": "workbench",
-    "inputs": {
-      "repair_kit": 2,
-      "steel_ingot": 1
-    },
-    "outputs": {
-      "master_repair_kit": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 52,
-    "player_level": 52,
-    "xp": 40
-  },
-  "adamant_shard": {
-    "station": "furnace",
-    "inputs": {
-      "mythril_ingot": 1,
-      "steel_ingot": 2
-    },
-    "outputs": {
-      "adamant_shard": 2
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 54,
-    "player_level": 54,
-    "xp": 50
-  },
-  "mythril_sickle": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 2,
-      "stick": 1
-    },
-    "outputs": {
-      "mythril_sickle": 1
-    },
-    "seconds": 7,
-    "skill": "crafting",
-    "min_level": 57,
-    "player_level": 57,
-    "xp": 45
-  },
-  "mythril_spear": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 3,
-      "stick": 3
-    },
-    "outputs": {
-      "mythril_spear": 1
-    },
-    "seconds": 9,
-    "skill": "crafting",
-    "min_level": 61,
-    "player_level": 61,
-    "xp": 55
-  },
-  "mythril_shield": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 4,
-      "plank": 2
-    },
-    "outputs": {
-      "mythril_shield": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 64,
-    "player_level": 64,
-    "xp": 60
-  },
-  "mythril_gauntlets": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 2
-    },
-    "outputs": {
-      "mythril_gauntlets": 1
-    },
-    "seconds": 7,
-    "skill": "crafting",
-    "min_level": 68,
-    "player_level": 68,
-    "xp": 45
-  },
-  "titan_blade": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 6,
-      "adamant_shard": 4
-    },
-    "outputs": {
-      "titan_blade": 1
-    },
-    "seconds": 14,
-    "skill": "crafting",
-    "min_level": 70,
-    "player_level": 70,
-    "xp": 100
-  },
-  "shadow_cloak": {
-    "station": "workbench",
-    "inputs": {
-      "traveler_cloak": 1,
-      "cloth": 8,
-      "gold_ingot": 1
-    },
-    "outputs": {
-      "shadow_cloak": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 72,
-    "player_level": 72,
-    "xp": 80
-  },
-  "storm_greatbow": {
-    "station": "workbench",
-    "inputs": {
-      "legend_bow": 1,
-      "adamant_shard": 3,
-      "rope": 4
-    },
-    "outputs": {
-      "storm_greatbow": 1
-    },
-    "seconds": 14,
-    "skill": "crafting",
-    "min_level": 78,
-    "player_level": 78,
-    "xp": 110
-  },
-  "aegis_plate": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_plate": 1,
-      "adamant_shard": 6
-    },
-    "outputs": {
-      "aegis_plate": 1
-    },
-    "seconds": 16,
-    "skill": "crafting",
-    "min_level": 82,
-    "player_level": 82,
-    "xp": 120
-  },
-  "crown_of_isles": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_helm": 1,
-      "gold_ingot": 4
-    },
-    "outputs": {
-      "crown_of_isles": 1
-    },
-    "seconds": 12,
-    "skill": "crafting",
-    "min_level": 88,
-    "player_level": 88,
-    "xp": 100
-  },
-  "dragon_helm": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 5,
-      "gold_ingot": 2
-    },
-    "outputs": {
-      "dragon_helm": 1
-    },
-    "seconds": 12,
-    "skill": "crafting",
-    "min_level": 92,
-    "player_level": 92,
-    "xp": 110
-  },
-  "dragon_greaves": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 6,
-      "adamant_shard": 2
-    },
-    "outputs": {
-      "dragon_greaves": 1
-    },
-    "seconds": 12,
-    "skill": "crafting",
-    "min_level": 95,
-    "player_level": 95,
-    "xp": 115
-  },
-  "dragon_gauntlets": {
-    "station": "anvil",
-    "inputs": {
-      "mythril_ingot": 4,
-      "adamant_shard": 2
-    },
-    "outputs": {
-      "dragon_gauntlets": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 98,
-    "player_level": 98,
-    "xp": 120
-  },
-  "crown_of_origin": {
-    "station": "anvil",
-    "inputs": {
-      "crown_of_isles": 1,
-      "adamant_shard": 8,
-      "gold_ingot": 6
-    },
-    "outputs": {
-      "crown_of_origin": 1
-    },
-    "seconds": 20,
-    "skill": "crafting",
-    "min_level": 100,
-    "player_level": 100,
-    "xp": 200
-  },
-  "sleeping_bag": {
-    "station": "none",
-    "inputs": {
-      "cloth": 6,
-      "leather": 2
-    },
-    "outputs": {
-      "sleeping_bag": 1
-    },
-    "seconds": 4,
-    "skill": "crafting",
-    "min_level": 3,
-    "player_level": 3,
-    "xp": 15
-  },
-  "home_sign": {
-    "station": "none",
-    "inputs": {
-      "plank": 4,
-      "nails": 2
-    },
-    "outputs": {
-      "home_sign": 1
-    },
-    "seconds": 3,
-    "skill": "crafting",
-    "min_level": 4,
-    "player_level": 4,
-    "xp": 12
-  },
-  "recall_scroll": {
-    "station": "alchemy_table",
-    "inputs": {
-      "cloth": 2,
-      "charcoal": 1
-    },
-    "outputs": {
-      "recall_scroll": 2
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 12,
-    "player_level": 12,
-    "xp": 20
-  },
-  "bed": {
-    "station": "none",
-    "inputs": {
-      "plank": 4,
-      "cloth": 3
-    },
-    "outputs": {
-      "bed": 1
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 5,
-    "player_level": 5,
-    "xp": 18
-  },
-  "collar": {
-    "station": "none",
-    "inputs": {
-      "leather": 1,
-      "iron_ingot": 1
-    },
-    "outputs": {
-      "collar": 2
-    },
-    "seconds": 4,
-    "skill": "crafting",
-    "min_level": 5,
-    "xp": 12
-  },
-  "snare": {
-    "station": "none",
-    "inputs": {
-      "rope": 2,
-      "wood": 1
-    },
-    "outputs": {
-      "snare": 2
-    },
-    "seconds": 3,
-    "skill": "crafting",
-    "min_level": 3,
-    "xp": 8
-  },
-  "wheat_feed": {
-    "station": "none",
-    "inputs": {
-      "wheat": 5
-    },
-    "outputs": {
-      "wheat_feed": 1
-    },
-    "seconds": 2,
-    "skill": "farming",
-    "min_level": 2,
-    "xp": 4
-  },
-  "raft": {
-    "station": "none",
-    "inputs": {
-      "plank": 12,
-      "rope": 4
-    },
-    "outputs": {
-      "raft": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 6,
-    "xp": 25
-  },
-  "floor_wood": {
-    "station": "none",
-    "inputs": {
-      "plank": 4
-    },
-    "outputs": {
-      "floor_wood": 1
-    },
-    "seconds": 2,
-    "skill": "crafting",
-    "min_level": 2,
-    "xp": 4
-  },
-  "wall_wood": {
-    "station": "none",
-    "inputs": {
-      "plank": 3
-    },
-    "outputs": {
-      "wall_wood": 1
-    },
-    "seconds": 2,
-    "skill": "crafting",
-    "min_level": 2,
-    "xp": 4
-  },
-  "door_wood": {
-    "station": "none",
-    "inputs": {
-      "plank": 4,
-      "nails": 2
-    },
-    "outputs": {
-      "door_wood": 1
-    },
-    "seconds": 3,
-    "skill": "crafting",
-    "min_level": 3,
-    "xp": 6
-  },
-  "roof_wood": {
-    "station": "none",
-    "inputs": {
-      "plank": 5
-    },
-    "outputs": {
-      "roof_wood": 1
-    },
-    "seconds": 3,
-    "skill": "crafting",
-    "min_level": 3,
-    "xp": 6
-  },
-  "stairs_wood": {
-    "station": "none",
-    "inputs": {
-      "plank": 6
-    },
-    "outputs": {
-      "stairs_wood": 1
-    },
-    "seconds": 3,
-    "skill": "crafting",
-    "min_level": 3,
-    "xp": 6
-  },
-  "fur_coat": {
-    "station": "none",
-    "inputs": {
-      "hide": 6,
-      "cloth": 2
-    },
-    "outputs": {
-      "fur_coat": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 8,
-    "xp": 20
-  },
-  "production_basket": {
-    "station": "none",
-    "inputs": {
-      "cloth": 4,
-      "plank": 2
-    },
-    "outputs": {
-      "production_basket": 1
-    },
-    "seconds": 4,
-    "skill": "farming",
-    "min_level": 4,
-    "xp": 10
-  },
-  "steel_gear": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 2,
-      "iron_ingot": 1
-    },
-    "outputs": {
-      "steel_gear": 1
-    },
-    "seconds": 8,
-    "skill": "crafting",
-    "min_level": 18,
-    "xp": 54,
-    "player_level": 18
-  },
-  "steam_core": {
-    "station": "anvil",
-    "inputs": {
-      "steel_plate": 1,
-      "steel_gear": 3,
-      "coal": 6
-    },
-    "outputs": {
-      "steam_core": 1
-    },
-    "seconds": 20,
-    "skill": "crafting",
-    "min_level": 24,
-    "xp": 72,
-    "player_level": 24
-  },
-  "sail_cloth": {
-    "station": "workbench",
-    "inputs": {
-      "cloth": 6,
-      "rope": 2
-    },
-    "outputs": {
-      "sail_cloth": 1
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 8,
-    "xp": 24,
-    "player_level": 8
-  },
-  "brass_fitting": {
-    "station": "furnace",
-    "inputs": {
-      "iron_ingot": 2,
-      "coal": 1
-    },
-    "outputs": {
-      "brass_fitting": 2
-    },
-    "seconds": 6,
-    "skill": "crafting",
-    "min_level": 12,
-    "xp": 36,
-    "player_level": 12
-  },
-  "airship_envelope": {
-    "station": "workbench",
-    "inputs": {
-      "sail_cloth": 8,
-      "rope": 10,
-      "leather": 6
-    },
-    "outputs": {
-      "airship_envelope": 1
-    },
-    "seconds": 25,
-    "skill": "crafting",
-    "min_level": 26,
-    "xp": 78,
-    "player_level": 26
-  },
-  "ship_wheel": {
-    "station": "workbench",
-    "inputs": {
-      "plank": 6,
-      "brass_fitting": 2
-    },
-    "outputs": {
-      "ship_wheel": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 12,
-    "xp": 36,
-    "player_level": 12
-  },
-  "fuel_canister": {
-    "station": "workbench",
-    "inputs": {
-      "coal": 4,
-      "plank": 1
-    },
-    "outputs": {
-      "fuel_canister": 2
-    },
-    "seconds": 5,
-    "skill": "crafting",
-    "min_level": 10,
-    "xp": 30,
-    "player_level": 10
-  },
-  "kit_skiff": {
-    "station": "workbench",
-    "inputs": {
-      "plank": 14,
-      "rope": 4,
-      "sail_cloth": 1
-    },
-    "outputs": {
-      "kit_skiff": 1
-    },
-    "seconds": 30,
-    "skill": "crafting",
-    "min_level": 10,
-    "xp": 30,
-    "player_level": 10
-  },
-  "kit_sloop": {
-    "station": "workbench",
-    "inputs": {
-      "plank": 30,
-      "rope": 8,
-      "sail_cloth": 3,
-      "ship_wheel": 1
-    },
-    "outputs": {
-      "kit_sloop": 1
-    },
-    "seconds": 30,
-    "skill": "crafting",
-    "min_level": 16,
-    "xp": 48,
-    "player_level": 16
-  },
-  "kit_galleon": {
-    "station": "anvil",
-    "inputs": {
-      "plank": 80,
-      "steel_plate": 2,
-      "sail_cloth": 8,
-      "ship_wheel": 1,
-      "steel_gear": 4,
-      "rope": 16
-    },
-    "outputs": {
-      "kit_galleon": 1
-    },
-    "seconds": 30,
-    "skill": "crafting",
-    "min_level": 26,
-    "xp": 78,
-    "player_level": 26
-  },
-  "kit_steam_car": {
-    "station": "anvil",
-    "inputs": {
-      "steel_plate": 1,
-      "steel_gear": 6,
-      "steam_core": 1,
-      "plank": 10,
-      "leather": 4
-    },
-    "outputs": {
-      "kit_steam_car": 1
-    },
-    "seconds": 30,
-    "skill": "crafting",
-    "min_level": 24,
-    "xp": 72,
-    "player_level": 24
-  },
-  "kit_airship": {
-    "station": "anvil",
-    "inputs": {
-      "airship_envelope": 1,
-      "steam_core": 1,
-      "steel_gear": 4,
-      "ship_wheel": 1,
-      "plank": 40,
-      "brass_fitting": 6
-    },
-    "outputs": {
-      "kit_airship": 1
-    },
-    "seconds": 30,
-    "skill": "crafting",
-    "min_level": 30,
-    "xp": 90,
-    "player_level": 30
-  },
-  "tempest_cutlass": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 5,
-      "brass_fitting": 2,
-      "sail_cloth": 1
-    },
-    "outputs": {
-      "tempest_cutlass": 1
-    },
-    "seconds": 18,
-    "skill": "crafting",
-    "min_level": 28,
-    "xp": 84,
-    "player_level": 28
-  },
-  "stormcaller_trident": {
-    "station": "anvil",
-    "inputs": {
-      "steel_ingot": 6,
-      "brass_fitting": 3,
-      "rope": 2
-    },
-    "outputs": {
-      "stormcaller_trident": 1
-    },
-    "seconds": 18,
-    "skill": "crafting",
-    "min_level": 28,
-    "xp": 84,
-    "player_level": 28
-  },
-  "captains_coat": {
-    "station": "anvil",
-    "inputs": {
-      "steel_plate": 1,
-      "leather": 8,
-      "sail_cloth": 4,
-      "brass_fitting": 4
-    },
-    "outputs": {
-      "captains_coat": 1
-    },
-    "seconds": 24,
-    "skill": "crafting",
-    "min_level": 30,
-    "xp": 90,
-    "player_level": 30
-  },
-  "aeronaut_goggles": {
-    "station": "workbench",
-    "inputs": {
-      "leather": 3,
-      "brass_fitting": 2,
-      "steel_gear": 1
-    },
-    "outputs": {
-      "aeronaut_goggles": 1
-    },
-    "seconds": 12,
-    "skill": "crafting",
-    "min_level": 22,
-    "xp": 66,
-    "player_level": 22
-  },
-  "sea_legs_boots": {
-    "station": "workbench",
-    "inputs": {
-      "leather": 5,
-      "rope": 2,
-      "brass_fitting": 1
-    },
-    "outputs": {
-      "sea_legs_boots": 1
-    },
-    "seconds": 10,
-    "skill": "crafting",
-    "min_level": 16,
-    "xp": 48,
-    "player_level": 16
-  }
+ "plank": {
+  "station": "none",
+  "inputs": {
+   "wood": 2
+  },
+  "outputs": {
+   "plank": 2
+  },
+  "seconds": 1.5,
+  "skill": "crafting",
+  "min_level": 1,
+  "xp": 5,
+  "player_level": 1
+ },
+ "rope": {
+  "station": "none",
+  "inputs": {
+   "fiber": 3
+  },
+  "outputs": {
+   "rope": 1
+  },
+  "seconds": 1.5,
+  "skill": "crafting",
+  "min_level": 1,
+  "xp": 5,
+  "player_level": 1
+ },
+ "torch": {
+  "station": "none",
+  "inputs": {
+   "wood": 1,
+   "resin": 1
+  },
+  "outputs": {
+   "torch": 1
+  },
+  "seconds": 1.5,
+  "skill": "crafting",
+  "min_level": 1,
+  "xp": 5,
+  "player_level": 1
+ },
+ "stone_axe": {
+  "station": "none",
+  "inputs": {
+   "wood": 2,
+   "stone": 3,
+   "rope": 1
+  },
+  "outputs": {
+   "stone_axe": 1
+  },
+  "seconds": 3.0,
+  "skill": "crafting",
+  "min_level": 1,
+  "xp": 5,
+  "player_level": 1
+ },
+ "stone_pickaxe": {
+  "station": "none",
+  "inputs": {
+   "wood": 2,
+   "stone": 3,
+   "rope": 1
+  },
+  "outputs": {
+   "stone_pickaxe": 1
+  },
+  "seconds": 3.0,
+  "skill": "crafting",
+  "min_level": 1,
+  "xp": 5,
+  "player_level": 1
+ },
+ "stone_sickle": {
+  "station": "none",
+  "inputs": {
+   "wood": 1,
+   "flint": 2,
+   "rope": 1
+  },
+  "outputs": {
+   "stone_sickle": 1
+  },
+  "seconds": 3.0,
+  "skill": "crafting",
+  "min_level": 1,
+  "xp": 5,
+  "player_level": 1
+ },
+ "wooden_spear": {
+  "station": "none",
+  "inputs": {
+   "wood": 3,
+   "flint": 1
+  },
+  "outputs": {
+   "wooden_spear": 1
+  },
+  "seconds": 3.0,
+  "skill": "crafting",
+  "min_level": 1,
+  "xp": 5,
+  "player_level": 1
+ },
+ "cooked_meat": {
+  "station": "campfire",
+  "inputs": {
+   "raw_meat": 1
+  },
+  "outputs": {
+   "cooked_meat": 1
+  },
+  "seconds": 6.0,
+  "skill": "cooking",
+  "min_level": 1,
+  "xp": 4,
+  "player_level": 1
+ },
+ "berry_jam": {
+  "station": "campfire",
+  "inputs": {
+   "berry": 5,
+   "sand": 1
+  },
+  "outputs": {
+   "berry_jam": 1
+  },
+  "seconds": 8.0,
+  "skill": "cooking",
+  "min_level": 2,
+  "xp": 8,
+  "player_level": 2
+ },
+ "iron_ingot": {
+  "station": "furnace",
+  "inputs": {
+   "iron_ore": 2,
+   "coal": 1
+  },
+  "outputs": {
+   "iron_ingot": 1
+  },
+  "seconds": 8.0,
+  "skill": "crafting",
+  "min_level": 10,
+  "xp": 10,
+  "player_level": 10
+ },
+ "iron_axe": {
+  "station": "workbench",
+  "inputs": {
+   "iron_ingot": 3,
+   "plank": 2,
+   "rope": 1
+  },
+  "outputs": {
+   "iron_axe": 1
+  },
+  "seconds": 5.0,
+  "skill": "crafting",
+  "min_level": 10,
+  "xp": 20,
+  "player_level": 10
+ },
+ "iron_pickaxe": {
+  "station": "workbench",
+  "inputs": {
+   "iron_ingot": 3,
+   "plank": 2,
+   "rope": 1
+  },
+  "outputs": {
+   "iron_pickaxe": 1
+  },
+  "seconds": 5.0,
+  "skill": "crafting",
+  "min_level": 11,
+  "xp": 20,
+  "player_level": 11
+ },
+ "short_bow": {
+  "station": "workbench",
+  "inputs": {
+   "plank": 4,
+   "rope": 2,
+   "resin": 1
+  },
+  "outputs": {
+   "short_bow": 1
+  },
+  "seconds": 5.0,
+  "skill": "crafting",
+  "min_level": 10,
+  "xp": 15,
+  "player_level": 10
+ },
+ "arrow": {
+  "station": "workbench",
+  "inputs": {
+   "stick": 2,
+   "flint": 1,
+   "feather": 1
+  },
+  "outputs": {
+   "arrow": 6
+  },
+  "seconds": 4,
+  "skill": "crafting",
+  "min_level": 8,
+  "xp": 6,
+  "player_level": 8
+ },
+ "hide_vest": {
+  "station": "workbench",
+  "inputs": {
+   "hide": 6,
+   "rope": 2
+  },
+  "outputs": {
+   "hide_vest": 1
+  },
+  "seconds": 6.0,
+  "skill": "crafting",
+  "min_level": 4,
+  "xp": 14,
+  "player_level": 4
+ },
+ "iron_helmet": {
+  "station": "workbench",
+  "inputs": {
+   "iron_ingot": 5,
+   "hide": 2
+  },
+  "outputs": {
+   "iron_helmet": 1
+  },
+  "seconds": 7.0,
+  "skill": "crafting",
+  "min_level": 14,
+  "xp": 25,
+  "player_level": 14
+ },
+ "fishing_rod": {
+  "station": "workbench",
+  "inputs": {
+   "wood": 2,
+   "rope": 2,
+   "bone": 1
+  },
+  "outputs": {
+   "fishing_rod": 1
+  },
+  "seconds": 4.0,
+  "skill": "crafting",
+  "min_level": 8,
+  "xp": 10,
+  "player_level": 8
+ },
+ "saddle": {
+  "station": "workbench",
+  "inputs": {
+   "plank": 6,
+   "leather": 2,
+   "rope": 2
+  },
+  "outputs": {
+   "saddle": 1
+  },
+  "seconds": 8.0,
+  "skill": "crafting",
+  "min_level": 12,
+  "xp": 30,
+  "player_level": 12
+ },
+ "bandage": {
+  "station": "none",
+  "inputs": {
+   "cloth": 1,
+   "fiber": 1
+  },
+  "outputs": {
+   "bandage": 2
+  },
+  "seconds": 2,
+  "skill": "crafting",
+  "min_level": 2,
+  "xp": 4,
+  "player_level": 2
+ },
+ "cloth": {
+  "station": "none",
+  "inputs": {
+   "fiber": 4,
+   "wool": 1
+  },
+  "outputs": {
+   "cloth": 1
+  },
+  "seconds": 2,
+  "skill": "crafting",
+  "min_level": 2,
+  "xp": 4,
+  "player_level": 2
+ },
+ "stick": {
+  "station": "none",
+  "inputs": {
+   "wood": 1
+  },
+  "outputs": {
+   "stick": 3
+  },
+  "seconds": 1,
+  "skill": "crafting",
+  "min_level": 1,
+  "xp": 2,
+  "player_level": 1
+ },
+ "charcoal": {
+  "station": "campfire",
+  "inputs": {
+   "wood": 3
+  },
+  "outputs": {
+   "charcoal": 1
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 2,
+  "xp": 4,
+  "player_level": 2
+ },
+ "leather": {
+  "station": "campfire",
+  "inputs": {
+   "hide": 2
+  },
+  "outputs": {
+   "leather": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 3,
+  "xp": 6,
+  "player_level": 3
+ },
+ "nails": {
+  "station": "anvil",
+  "inputs": {
+   "iron_ingot": 1
+  },
+  "outputs": {
+   "nails": 8
+  },
+  "seconds": 4,
+  "skill": "crafting",
+  "min_level": 3,
+  "xp": 6,
+  "player_level": 3
+ },
+ "copper_ingot": {
+  "station": "furnace",
+  "inputs": {
+   "copper_ore": 2,
+   "coal": 1
+  },
+  "outputs": {
+   "copper_ingot": 1
+  },
+  "seconds": 7,
+  "skill": "crafting",
+  "min_level": 5,
+  "xp": 8,
+  "player_level": 5
+ },
+ "gold_ingot": {
+  "station": "furnace",
+  "inputs": {
+   "gold_ore": 2,
+   "coal": 1,
+   "glow_pearl": 1
+  },
+  "outputs": {
+   "gold_ingot": 1
+  },
+  "seconds": 9,
+  "skill": "crafting",
+  "min_level": 20,
+  "xp": 12,
+  "player_level": 20
+ },
+ "steel_ingot": {
+  "station": "furnace",
+  "inputs": {
+   "iron_ingot": 2,
+   "coal": 2,
+   "sky_ore": 1
+  },
+  "outputs": {
+   "steel_ingot": 1
+  },
+  "seconds": 12,
+  "skill": "crafting",
+  "min_level": 18,
+  "xp": 24,
+  "player_level": 18
+ },
+ "repair_kit": {
+  "station": "workbench",
+  "inputs": {
+   "iron_ingot": 1,
+   "leather": 1,
+   "nails": 4
+  },
+  "outputs": {
+   "repair_kit": 2
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 10,
+  "xp": 10,
+  "player_level": 10
+ },
+ "copper_axe": {
+  "station": "workbench",
+  "inputs": {
+   "copper_ingot": 3,
+   "plank": 2,
+   "rope": 1
+  },
+  "outputs": {
+   "copper_axe": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 5,
+  "xp": 24,
+  "player_level": 5
+ },
+ "copper_pickaxe": {
+  "station": "workbench",
+  "inputs": {
+   "copper_ingot": 3,
+   "plank": 2,
+   "rope": 1
+  },
+  "outputs": {
+   "copper_pickaxe": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 5,
+  "xp": 24,
+  "player_level": 5
+ },
+ "copper_sickle": {
+  "station": "workbench",
+  "inputs": {
+   "copper_ingot": 2,
+   "plank": 1,
+   "rope": 1
+  },
+  "outputs": {
+   "copper_sickle": 1
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 6,
+  "xp": 18,
+  "player_level": 6
+ },
+ "steel_axe": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 3,
+   "plank": 2,
+   "rope": 1
+  },
+  "outputs": {
+   "steel_axe": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 18,
+  "xp": 24,
+  "player_level": 18
+ },
+ "steel_pickaxe": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 3,
+   "plank": 2,
+   "rope": 1
+  },
+  "outputs": {
+   "steel_pickaxe": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 19,
+  "xp": 24,
+  "player_level": 19
+ },
+ "steel_sickle": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 2,
+   "plank": 1,
+   "rope": 1
+  },
+  "outputs": {
+   "steel_sickle": 1
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 20,
+  "xp": 18,
+  "player_level": 20
+ },
+ "copper_sword": {
+  "station": "workbench",
+  "inputs": {
+   "copper_ingot": 3,
+   "plank": 1,
+   "rope": 1
+  },
+  "outputs": {
+   "copper_sword": 1
+  },
+  "seconds": 7,
+  "skill": "crafting",
+  "min_level": 7,
+  "xp": 26,
+  "player_level": 7
+ },
+ "iron_sword": {
+  "station": "anvil",
+  "inputs": {
+   "iron_ingot": 3,
+   "plank": 1,
+   "rope": 1
+  },
+  "outputs": {
+   "iron_sword": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 12,
+  "xp": 32,
+  "player_level": 12
+ },
+ "steel_sword": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 3,
+   "leather": 1,
+   "rope": 1
+  },
+  "outputs": {
+   "steel_sword": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 20,
+  "xp": 50,
+  "player_level": 20
+ },
+ "stone_club": {
+  "station": "workbench",
+  "inputs": {
+   "wood": 4,
+   "stone": 4,
+   "rope": 1
+  },
+  "outputs": {
+   "stone_club": 1
+  },
+  "seconds": 4,
+  "skill": "crafting",
+  "min_level": 2,
+  "xp": 10,
+  "player_level": 2
+ },
+ "iron_spear": {
+  "station": "anvil",
+  "inputs": {
+   "iron_ingot": 2,
+   "plank": 2,
+   "rope": 1
+  },
+  "outputs": {
+   "iron_spear": 1
+  },
+  "seconds": 7,
+  "skill": "crafting",
+  "min_level": 13,
+  "xp": 28,
+  "player_level": 13
+ },
+ "war_axe": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 3,
+   "plank": 2,
+   "leather": 1
+  },
+  "outputs": {
+   "war_axe": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 25,
+  "xp": 55,
+  "player_level": 25
+ },
+ "hunter_bow": {
+  "station": "workbench",
+  "inputs": {
+   "plank": 4,
+   "rope": 2,
+   "feather": 3,
+   "leather": 1
+  },
+  "outputs": {
+   "hunter_bow": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 22,
+  "xp": 35,
+  "player_level": 22
+ },
+ "iron_arrow": {
+  "station": "workbench",
+  "inputs": {
+   "stick": 2,
+   "iron_ingot": 1,
+   "feather": 2
+  },
+  "outputs": {
+   "iron_arrow": 8
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 12,
+  "xp": 12,
+  "player_level": 12
+ },
+ "leather_cap": {
+  "station": "workbench",
+  "inputs": {
+   "leather": 3,
+   "rope": 1
+  },
+  "outputs": {
+   "leather_cap": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 4,
+  "xp": 18,
+  "player_level": 4
+ },
+ "leather_tunic": {
+  "station": "workbench",
+  "inputs": {
+   "leather": 5,
+   "rope": 1
+  },
+  "outputs": {
+   "leather_tunic": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 4,
+  "xp": 18,
+  "player_level": 4
+ },
+ "leather_pants": {
+  "station": "workbench",
+  "inputs": {
+   "leather": 4,
+   "rope": 1
+  },
+  "outputs": {
+   "leather_pants": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 5,
+  "xp": 18,
+  "player_level": 5
+ },
+ "leather_boots": {
+  "station": "workbench",
+  "inputs": {
+   "leather": 3,
+   "rope": 1
+  },
+  "outputs": {
+   "leather_boots": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 5,
+  "xp": 18,
+  "player_level": 5
+ },
+ "copper_helm": {
+  "station": "anvil",
+  "inputs": {
+   "copper_ingot": 3,
+   "leather": 1
+  },
+  "outputs": {
+   "copper_helm": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 8,
+  "xp": 36,
+  "player_level": 8
+ },
+ "copper_plate": {
+  "station": "anvil",
+  "inputs": {
+   "copper_ingot": 5,
+   "leather": 1
+  },
+  "outputs": {
+   "copper_plate": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 8,
+  "xp": 36,
+  "player_level": 8
+ },
+ "copper_greaves": {
+  "station": "anvil",
+  "inputs": {
+   "copper_ingot": 4,
+   "leather": 1
+  },
+  "outputs": {
+   "copper_greaves": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 9,
+  "xp": 36,
+  "player_level": 9
+ },
+ "copper_sabatons": {
+  "station": "anvil",
+  "inputs": {
+   "copper_ingot": 3,
+   "leather": 1
+  },
+  "outputs": {
+   "copper_sabatons": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 9,
+  "xp": 36,
+  "player_level": 9
+ },
+ "steel_helm": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 3,
+   "leather": 1,
+   "frost_salt": 1
+  },
+  "outputs": {
+   "steel_helm": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 22,
+  "xp": 54,
+  "player_level": 22
+ },
+ "steel_plate": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 5,
+   "leather": 1,
+   "frost_salt": 1
+  },
+  "outputs": {
+   "steel_plate": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 22,
+  "xp": 54,
+  "player_level": 22
+ },
+ "steel_greaves": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 4,
+   "leather": 1,
+   "frost_salt": 1
+  },
+  "outputs": {
+   "steel_greaves": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 23,
+  "xp": 54,
+  "player_level": 23
+ },
+ "steel_sabatons": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 3,
+   "leather": 1,
+   "frost_salt": 1
+  },
+  "outputs": {
+   "steel_sabatons": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 23,
+  "xp": 54,
+  "player_level": 23
+ },
+ "bread": {
+  "station": "campfire",
+  "inputs": {
+   "flour": 2
+  },
+  "outputs": {
+   "bread": 1
+  },
+  "seconds": 6,
+  "skill": "cooking",
+  "min_level": 7,
+  "xp": 6,
+  "player_level": 7
+ },
+ "flour": {
+  "station": "mill",
+  "inputs": {
+   "wheat": 3
+  },
+  "outputs": {
+   "flour": 1
+  },
+  "seconds": 4,
+  "skill": "cooking",
+  "min_level": 6,
+  "xp": 4,
+  "player_level": 6
+ },
+ "roast_egg": {
+  "station": "campfire",
+  "inputs": {
+   "egg": 1
+  },
+  "outputs": {
+   "roast_egg": 1
+  },
+  "seconds": 4,
+  "skill": "cooking",
+  "min_level": 5,
+  "xp": 4,
+  "player_level": 5
+ },
+ "cooked_fish": {
+  "station": "campfire",
+  "inputs": {
+   "shore_fish": 1
+  },
+  "outputs": {
+   "cooked_fish": 1
+  },
+  "seconds": 5,
+  "skill": "cooking",
+  "min_level": 8,
+  "xp": 5,
+  "player_level": 8
+ },
+ "fish_stew": {
+  "station": "campfire",
+  "inputs": {
+   "reef_fish": 1,
+   "carrot": 1,
+   "mushroom": 1
+  },
+  "outputs": {
+   "fish_stew": 1
+  },
+  "seconds": 9,
+  "skill": "cooking",
+  "min_level": 12,
+  "xp": 14,
+  "player_level": 12
+ },
+ "mushroom_soup": {
+  "station": "campfire",
+  "inputs": {
+   "mushroom": 3,
+   "milk": 1
+  },
+  "outputs": {
+   "mushroom_soup": 1
+  },
+  "seconds": 8,
+  "skill": "cooking",
+  "min_level": 10,
+  "xp": 10,
+  "player_level": 10
+ },
+ "apple_pie": {
+  "station": "campfire",
+  "inputs": {
+   "apple": 2,
+   "flour": 2,
+   "egg": 1
+  },
+  "outputs": {
+   "apple_pie": 1
+  },
+  "seconds": 12,
+  "skill": "cooking",
+  "min_level": 14,
+  "xp": 20,
+  "player_level": 14
+ },
+ "hearty_stew": {
+  "station": "campfire",
+  "inputs": {
+   "cooked_meat": 1,
+   "carrot": 2,
+   "mushroom": 2,
+   "fresh_water": 1
+  },
+  "outputs": {
+   "hearty_stew": 1
+  },
+  "seconds": 12,
+  "skill": "cooking",
+  "min_level": 16,
+  "xp": 24,
+  "player_level": 16
+ },
+ "health_potion": {
+  "station": "alchemy_table",
+  "inputs": {
+   "sunpetal": 3,
+   "fresh_water": 1,
+   "crystal": 1
+  },
+  "outputs": {
+   "health_potion": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 15,
+  "xp": 16,
+  "player_level": 15
+ },
+ "swift_potion": {
+  "station": "alchemy_table",
+  "inputs": {
+   "sunpetal": 2,
+   "feather": 2,
+   "fresh_water": 1
+  },
+  "outputs": {
+   "swift_potion": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 18,
+  "xp": 16,
+  "player_level": 18
+ },
+ "strength_potion": {
+  "station": "alchemy_table",
+  "inputs": {
+   "moonbloom": 2,
+   "bear_pelt": 1,
+   "fresh_water": 1
+  },
+  "outputs": {
+   "strength_potion": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 20,
+  "xp": 26,
+  "player_level": 20
+ },
+ "regen_potion": {
+  "station": "alchemy_table",
+  "inputs": {
+   "moonbloom": 2,
+   "sunpetal": 2,
+   "slime_gel": 1,
+   "fresh_water": 1
+  },
+  "outputs": {
+   "regen_potion": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 25,
+  "xp": 26,
+  "player_level": 25
+ },
+ "pumpkin_soup": {
+  "station": "campfire",
+  "inputs": {
+   "pumpkin": 1,
+   "milk": 1
+  },
+  "outputs": {
+   "pumpkin_soup": 1
+  },
+  "seconds": 8,
+  "skill": "cooking",
+  "min_level": 12,
+  "xp": 12,
+  "player_level": 12
+ },
+ "baked_potato": {
+  "station": "campfire",
+  "inputs": {
+   "potato": 2
+  },
+  "outputs": {
+   "baked_potato": 1
+  },
+  "seconds": 5,
+  "skill": "cooking",
+  "min_level": 8,
+  "xp": 5,
+  "player_level": 8
+ },
+ "stamina_stew": {
+  "station": "campfire",
+  "inputs": {
+   "potato": 2,
+   "pumpkin": 1,
+   "cooked_meat": 1,
+   "carrot": 1
+  },
+  "outputs": {
+   "stamina_stew": 1
+  },
+  "seconds": 12,
+  "skill": "cooking",
+  "min_level": 18,
+  "xp": 30,
+  "player_level": 18
+ },
+ "wooden_club": {
+  "station": "none",
+  "inputs": {
+   "wood": 3
+  },
+  "outputs": {
+   "wooden_club": 1
+  },
+  "seconds": 2,
+  "skill": "crafting",
+  "min_level": 1,
+  "xp": 5
+ },
+ "apple_jam": {
+  "station": "campfire",
+  "inputs": {
+   "apple": 3
+  },
+  "outputs": {
+   "apple_jam": 1
+  },
+  "seconds": 6,
+  "skill": "cooking",
+  "min_level": 3,
+  "xp": 6,
+  "player_level": 3
+ },
+ "egg_crepe": {
+  "station": "campfire",
+  "inputs": {
+   "egg": 1,
+   "flour": 1
+  },
+  "outputs": {
+   "egg_crepe": 1
+  },
+  "seconds": 6,
+  "skill": "cooking",
+  "min_level": 10,
+  "xp": 8,
+  "player_level": 10
+ },
+ "pork_bun": {
+  "station": "campfire",
+  "inputs": {
+   "raw_meat": 1,
+   "flour": 2
+  },
+  "outputs": {
+   "pork_bun": 1
+  },
+  "seconds": 8,
+  "skill": "cooking",
+  "min_level": 12,
+  "xp": 12,
+  "player_level": 12
+ },
+ "corn_soup": {
+  "station": "campfire",
+  "inputs": {
+   "corn": 2,
+   "milk": 1
+  },
+  "outputs": {
+   "corn_soup": 1
+  },
+  "seconds": 8,
+  "skill": "cooking",
+  "min_level": 11,
+  "xp": 10,
+  "player_level": 11
+ },
+ "honey_toast": {
+  "station": "campfire",
+  "inputs": {
+   "bread": 1,
+   "honey": 1
+  },
+  "outputs": {
+   "honey_toast": 1
+  },
+  "seconds": 6,
+  "skill": "cooking",
+  "min_level": 9,
+  "xp": 18,
+  "player_level": 9
+ },
+ "meat_feed": {
+  "station": "cooking_pot",
+  "inputs": {
+   "raw_meat": 2
+  },
+  "outputs": {
+   "meat_feed": 1
+  },
+  "seconds": 3,
+  "skill": "cooking",
+  "min_level": 2,
+  "xp": 6
+ },
+ "spiced_meat_feed": {
+  "station": "campfire",
+  "inputs": {
+   "raw_meat": 3,
+   "berry": 2,
+   "coal": 1
+  },
+  "outputs": {
+   "spiced_meat_feed": 2
+  },
+  "seconds": 12,
+  "skill": "cooking",
+  "min_level": 16,
+  "xp": 18,
+  "player_level": 16
+ },
+ "ember_drake_feed": {
+  "station": "workbench",
+  "inputs": {
+   "dragon_grass": 2,
+   "ember_fish": 2,
+   "uncommon_meat_feed": 1
+  },
+  "outputs": {
+   "ember_drake_feed": 1
+  },
+  "seconds": 24,
+  "skill": "crafting",
+  "min_level": 35,
+  "xp": 45,
+  "player_level": 35
+ },
+ "frost_lynx_feed": {
+  "station": "workbench",
+  "inputs": {
+   "raw_meat": 3,
+   "frost_lotus": 1,
+   "glimmer_mushroom": 1
+  },
+  "outputs": {
+   "frost_lynx_feed": 1
+  },
+  "seconds": 12.0,
+  "skill": "cooking",
+  "min_level": 28,
+  "xp": 24,
+  "player_level": 28
+ },
+ "mossback_feed": {
+  "station": "workbench",
+  "inputs": {
+   "seaweed": 2,
+   "moss": 2,
+   "mossback_scale": 1
+  },
+  "outputs": {
+   "mossback_feed": 1
+  },
+  "seconds": 10.0,
+  "skill": "cooking",
+  "min_level": 22,
+  "xp": 20,
+  "player_level": 22
+ },
+ "cinder_hawk_feed": {
+  "station": "workbench",
+  "inputs": {
+   "ember_fish": 2,
+   "hawk_feather": 1,
+   "honey": 1
+  },
+  "outputs": {
+   "cinder_hawk_feed": 1
+  },
+  "seconds": 14.0,
+  "skill": "cooking",
+  "min_level": 40,
+  "xp": 28,
+  "player_level": 40
+ },
+ "glimmer_stew": {
+  "station": "campfire",
+  "inputs": {
+   "glimmer_mushroom": 2,
+   "potato": 1,
+   "fresh_water": 1
+  },
+  "outputs": {
+   "glimmer_stew": 1
+  },
+  "seconds": 9.0,
+  "skill": "cooking",
+  "min_level": 30,
+  "xp": 14,
+  "player_level": 30
+ },
+ "thunderfin_skewer": {
+  "station": "campfire",
+  "inputs": {
+   "thunderfin": 1,
+   "fiber": 1
+  },
+  "outputs": {
+   "thunderfin_skewer": 1
+  },
+  "seconds": 8.0,
+  "skill": "cooking",
+  "min_level": 28,
+  "xp": 18,
+  "player_level": 28
+ },
+ "frost_lotus_tonic": {
+  "station": "gl_cooking_pot",
+  "inputs": {
+   "frost_lotus": 2,
+   "honey": 1,
+   "fresh_water": 1
+  },
+  "outputs": {
+   "frost_lotus_tonic": 1
+  },
+  "seconds": 12.0,
+  "skill": "cooking",
+  "min_level": 32,
+  "xp": 26,
+  "player_level": 32
+ },
+ "glacial_wyrm_feed": {
+  "station": "workbench",
+  "inputs": {
+   "frost_lotus": 2,
+   "deep_fish": 2,
+   "uncommon_meat_feed": 1
+  },
+  "outputs": {
+   "glacial_wyrm_feed": 1
+  },
+  "seconds": 30.0,
+  "skill": "crafting",
+  "min_level": 45,
+  "xp": 60,
+  "player_level": 45
+ },
+ "ornamental_bait": {
+  "station": "none",
+  "inputs": {
+   "fiber": 2,
+   "berry": 1
+  },
+  "outputs": {
+   "ornamental_bait": 3
+  },
+  "seconds": 3.0,
+  "skill": "fishing",
+  "min_level": 15,
+  "xp": 8,
+  "player_level": 15
+ },
+ "aquarium_glass": {
+  "station": "furnace",
+  "inputs": {
+   "sand": 4,
+   "coal": 1
+  },
+  "outputs": {
+   "aquarium_glass": 2
+  },
+  "seconds": 8.0,
+  "skill": "crafting",
+  "min_level": 20,
+  "xp": 12,
+  "player_level": 20
+ },
+ "treasure_compass": {
+  "station": "workbench",
+  "inputs": {
+   "iron_ingot": 2,
+   "aquarium_glass": 1,
+   "fiber": 3
+  },
+  "outputs": {
+   "treasure_compass": 1
+  },
+  "seconds": 12.0,
+  "skill": "crafting",
+  "min_level": 40,
+  "xp": 20,
+  "player_level": 40
+ },
+ "treasure_scroll": {
+  "station": "workbench",
+  "inputs": {
+   "fiber": 8,
+   "resin": 2,
+   "wood": 2
+  },
+  "outputs": {
+   "treasure_scroll": 1
+  },
+  "seconds": 10.0,
+  "skill": "crafting",
+  "min_level": 45,
+  "xp": 15,
+  "player_level": 45
+ },
+ "weathered_map": {
+  "station": "none",
+  "inputs": {
+   "treasure_scroll": 1,
+   "fiber": 3
+  },
+  "outputs": {
+   "weathered_map": 1
+  },
+  "seconds": 6.0,
+  "skill": "crafting",
+  "min_level": 50,
+  "xp": 12,
+  "player_level": 50
+ },
+ "mythril_ingot": {
+  "station": "furnace",
+  "inputs": {
+   "steel_ingot": 2,
+   "gold_ingot": 1,
+   "ember_crystal": 1,
+   "star_shard": 1
+  },
+  "outputs": {
+   "mythril_ingot": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 55,
+  "player_level": 55,
+  "xp": 40
+ },
+ "mythril_sword": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 4,
+   "leather": 1
+  },
+  "outputs": {
+   "mythril_sword": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 60,
+  "player_level": 60,
+  "xp": 60
+ },
+ "mythril_axe": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 3,
+   "stick": 2
+  },
+  "outputs": {
+   "mythril_axe": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 58,
+  "player_level": 58,
+  "xp": 55
+ },
+ "mythril_pickaxe": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 3,
+   "stick": 2
+  },
+  "outputs": {
+   "mythril_pickaxe": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 58,
+  "player_level": 58,
+  "xp": 55
+ },
+ "mythril_helm": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 3
+  },
+  "outputs": {
+   "mythril_helm": 1
+  },
+  "seconds": 9,
+  "skill": "crafting",
+  "min_level": 62,
+  "player_level": 62,
+  "xp": 50
+ },
+ "mythril_plate": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 6
+  },
+  "outputs": {
+   "mythril_plate": 1
+  },
+  "seconds": 12,
+  "skill": "crafting",
+  "min_level": 65,
+  "player_level": 65,
+  "xp": 70
+ },
+ "mythril_greaves": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 4
+  },
+  "outputs": {
+   "mythril_greaves": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 63,
+  "player_level": 63,
+  "xp": 55
+ },
+ "mythril_sabatons": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 3
+  },
+  "outputs": {
+   "mythril_sabatons": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 63,
+  "player_level": 63,
+  "xp": 50
+ },
+ "legend_bow": {
+  "station": "workbench",
+  "inputs": {
+   "mythril_ingot": 2,
+   "rope": 3,
+   "leather": 2
+  },
+  "outputs": {
+   "legend_bow": 1
+  },
+  "seconds": 12,
+  "skill": "crafting",
+  "min_level": 75,
+  "player_level": 75,
+  "xp": 90
+ },
+ "dragon_plate": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 8,
+   "gold_ingot": 4
+  },
+  "outputs": {
+   "dragon_plate": 1
+  },
+  "seconds": 15,
+  "skill": "crafting",
+  "min_level": 90,
+  "player_level": 90,
+  "xp": 120
+ },
+ "iron_plate": {
+  "station": "anvil",
+  "inputs": {
+   "iron_ingot": 5
+  },
+  "outputs": {
+   "iron_plate": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 17,
+  "player_level": 17,
+  "xp": 35
+ },
+ "iron_greaves": {
+  "station": "anvil",
+  "inputs": {
+   "iron_ingot": 4
+  },
+  "outputs": {
+   "iron_greaves": 1
+  },
+  "seconds": 7,
+  "skill": "crafting",
+  "min_level": 17,
+  "player_level": 17,
+  "xp": 30
+ },
+ "iron_sabatons": {
+  "station": "anvil",
+  "inputs": {
+   "iron_ingot": 3
+  },
+  "outputs": {
+   "iron_sabatons": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 17,
+  "player_level": 17,
+  "xp": 25
+ },
+ "steel_knife": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 1,
+   "stick": 1
+  },
+  "outputs": {
+   "steel_knife": 1
+  },
+  "seconds": 4,
+  "skill": "crafting",
+  "min_level": 21,
+  "player_level": 21,
+  "xp": 28
+ },
+ "steel_spear": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 2,
+   "stick": 3
+  },
+  "outputs": {
+   "steel_spear": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 24,
+  "player_level": 24,
+  "xp": 32
+ },
+ "reinforced_shield": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 3,
+   "plank": 4
+  },
+  "outputs": {
+   "reinforced_shield": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 26,
+  "player_level": 26,
+  "xp": 40
+ },
+ "traveler_cloak": {
+  "station": "workbench",
+  "inputs": {
+   "cloth": 6,
+   "leather": 2
+  },
+  "outputs": {
+   "traveler_cloak": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 27,
+  "player_level": 27,
+  "xp": 30
+ },
+ "frost_arrow": {
+  "station": "workbench",
+  "inputs": {
+   "iron_arrow": 10,
+   "frost_lotus_tonic": 1
+  },
+  "outputs": {
+   "frost_arrow": 10
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 29,
+  "player_level": 29,
+  "xp": 25
+ },
+ "survival_pack": {
+  "station": "workbench",
+  "inputs": {
+   "leather": 5,
+   "cloth": 4,
+   "rope": 2
+  },
+  "outputs": {
+   "survival_pack": 1
+  },
+  "seconds": 7,
+  "skill": "crafting",
+  "min_level": 31,
+  "player_level": 31,
+  "xp": 35
+ },
+ "golden_amulet": {
+  "station": "anvil",
+  "inputs": {
+   "gold_ingot": 2
+  },
+  "outputs": {
+   "golden_amulet": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 33,
+  "player_level": 33,
+  "xp": 40
+ },
+ "hunter_trap": {
+  "station": "workbench",
+  "inputs": {
+   "iron_ingot": 2,
+   "rope": 1
+  },
+  "outputs": {
+   "hunter_trap": 2
+  },
+  "seconds": 4,
+  "skill": "crafting",
+  "min_level": 34,
+  "player_level": 34,
+  "xp": 22
+ },
+ "ember_arrow": {
+  "station": "workbench",
+  "inputs": {
+   "iron_arrow": 10,
+   "charcoal": 5
+  },
+  "outputs": {
+   "ember_arrow": 10
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 36,
+  "player_level": 36,
+  "xp": 28
+ },
+ "chain_coif": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 3
+  },
+  "outputs": {
+   "chain_coif": 1
+  },
+  "seconds": 7,
+  "skill": "crafting",
+  "min_level": 37,
+  "player_level": 37,
+  "xp": 35
+ },
+ "ring_of_vigor": {
+  "station": "anvil",
+  "inputs": {
+   "gold_ingot": 1,
+   "iron_ingot": 1
+  },
+  "outputs": {
+   "ring_of_vigor": 1
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 38,
+  "player_level": 38,
+  "xp": 40
+ },
+ "heavy_crossbow": {
+  "station": "workbench",
+  "inputs": {
+   "steel_ingot": 3,
+   "plank": 4,
+   "rope": 2
+  },
+  "outputs": {
+   "heavy_crossbow": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 39,
+  "player_level": 39,
+  "xp": 55
+ },
+ "crystal_lens": {
+  "station": "alchemy_table",
+  "inputs": {
+   "gold_ingot": 1,
+   "aquarium_glass": 1
+  },
+  "outputs": {
+   "crystal_lens": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 42,
+  "player_level": 42,
+  "xp": 45
+ },
+ "silver_saber": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 2,
+   "gold_ingot": 1
+  },
+  "outputs": {
+   "silver_saber": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 44,
+  "player_level": 44,
+  "xp": 50
+ },
+ "ranger_hood": {
+  "station": "workbench",
+  "inputs": {
+   "leather": 4,
+   "cloth": 3
+  },
+  "outputs": {
+   "ranger_hood": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 46,
+  "player_level": 46,
+  "xp": 35
+ },
+ "storm_bolt": {
+  "station": "workbench",
+  "inputs": {
+   "iron_arrow": 5,
+   "copper_ingot": 1
+  },
+  "outputs": {
+   "storm_bolt": 5
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 48,
+  "player_level": 48,
+  "xp": 30
+ },
+ "master_repair_kit": {
+  "station": "workbench",
+  "inputs": {
+   "repair_kit": 2,
+   "steel_ingot": 1
+  },
+  "outputs": {
+   "master_repair_kit": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 52,
+  "player_level": 52,
+  "xp": 40
+ },
+ "adamant_shard": {
+  "station": "furnace",
+  "inputs": {
+   "mythril_ingot": 1,
+   "steel_ingot": 2,
+   "storm_glass": 1
+  },
+  "outputs": {
+   "adamant_shard": 2
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 54,
+  "player_level": 54,
+  "xp": 50
+ },
+ "mythril_sickle": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 2,
+   "stick": 1
+  },
+  "outputs": {
+   "mythril_sickle": 1
+  },
+  "seconds": 7,
+  "skill": "crafting",
+  "min_level": 57,
+  "player_level": 57,
+  "xp": 45
+ },
+ "mythril_spear": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 3,
+   "stick": 3
+  },
+  "outputs": {
+   "mythril_spear": 1
+  },
+  "seconds": 9,
+  "skill": "crafting",
+  "min_level": 61,
+  "player_level": 61,
+  "xp": 55
+ },
+ "mythril_shield": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 4,
+   "plank": 2
+  },
+  "outputs": {
+   "mythril_shield": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 64,
+  "player_level": 64,
+  "xp": 60
+ },
+ "mythril_gauntlets": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 2
+  },
+  "outputs": {
+   "mythril_gauntlets": 1
+  },
+  "seconds": 7,
+  "skill": "crafting",
+  "min_level": 68,
+  "player_level": 68,
+  "xp": 45
+ },
+ "titan_blade": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 6,
+   "adamant_shard": 4,
+   "frostfang_shard": 1
+  },
+  "outputs": {
+   "titan_blade": 1
+  },
+  "seconds": 14,
+  "skill": "crafting",
+  "min_level": 70,
+  "player_level": 70,
+  "xp": 100
+ },
+ "shadow_cloak": {
+  "station": "workbench",
+  "inputs": {
+   "traveler_cloak": 1,
+   "cloth": 8,
+   "gold_ingot": 1
+  },
+  "outputs": {
+   "shadow_cloak": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 72,
+  "player_level": 72,
+  "xp": 80
+ },
+ "storm_greatbow": {
+  "station": "workbench",
+  "inputs": {
+   "legend_bow": 1,
+   "adamant_shard": 3,
+   "rope": 4
+  },
+  "outputs": {
+   "storm_greatbow": 1
+  },
+  "seconds": 14,
+  "skill": "crafting",
+  "min_level": 78,
+  "player_level": 78,
+  "xp": 110
+ },
+ "aegis_plate": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_plate": 1,
+   "adamant_shard": 6
+  },
+  "outputs": {
+   "aegis_plate": 1
+  },
+  "seconds": 16,
+  "skill": "crafting",
+  "min_level": 82,
+  "player_level": 82,
+  "xp": 120
+ },
+ "crown_of_isles": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_helm": 1,
+   "gold_ingot": 4
+  },
+  "outputs": {
+   "crown_of_isles": 1
+  },
+  "seconds": 12,
+  "skill": "crafting",
+  "min_level": 88,
+  "player_level": 88,
+  "xp": 100
+ },
+ "dragon_helm": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 5,
+   "gold_ingot": 2
+  },
+  "outputs": {
+   "dragon_helm": 1
+  },
+  "seconds": 12,
+  "skill": "crafting",
+  "min_level": 92,
+  "player_level": 92,
+  "xp": 110
+ },
+ "dragon_greaves": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 6,
+   "adamant_shard": 2
+  },
+  "outputs": {
+   "dragon_greaves": 1
+  },
+  "seconds": 12,
+  "skill": "crafting",
+  "min_level": 95,
+  "player_level": 95,
+  "xp": 115
+ },
+ "dragon_gauntlets": {
+  "station": "anvil",
+  "inputs": {
+   "mythril_ingot": 4,
+   "adamant_shard": 2
+  },
+  "outputs": {
+   "dragon_gauntlets": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 98,
+  "player_level": 98,
+  "xp": 120
+ },
+ "crown_of_origin": {
+  "station": "anvil",
+  "inputs": {
+   "crown_of_isles": 1,
+   "adamant_shard": 8,
+   "gold_ingot": 6,
+   "origin_core": 1
+  },
+  "outputs": {
+   "crown_of_origin": 1
+  },
+  "seconds": 20,
+  "skill": "crafting",
+  "min_level": 100,
+  "player_level": 100,
+  "xp": 200
+ },
+ "sleeping_bag": {
+  "station": "none",
+  "inputs": {
+   "cloth": 6,
+   "leather": 2
+  },
+  "outputs": {
+   "sleeping_bag": 1
+  },
+  "seconds": 4,
+  "skill": "crafting",
+  "min_level": 3,
+  "player_level": 3,
+  "xp": 15
+ },
+ "home_sign": {
+  "station": "none",
+  "inputs": {
+   "plank": 4,
+   "nails": 2
+  },
+  "outputs": {
+   "home_sign": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 4,
+  "player_level": 4,
+  "xp": 12
+ },
+ "recall_scroll": {
+  "station": "alchemy_table",
+  "inputs": {
+   "cloth": 2,
+   "charcoal": 1
+  },
+  "outputs": {
+   "recall_scroll": 2
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 12,
+  "player_level": 12,
+  "xp": 20
+ },
+ "bed": {
+  "station": "none",
+  "inputs": {
+   "plank": 4,
+   "cloth": 3
+  },
+  "outputs": {
+   "bed": 1
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 5,
+  "player_level": 5,
+  "xp": 18
+ },
+ "collar": {
+  "station": "none",
+  "inputs": {
+   "leather": 1,
+   "iron_ingot": 1
+  },
+  "outputs": {
+   "collar": 2
+  },
+  "seconds": 4,
+  "skill": "crafting",
+  "min_level": 5,
+  "xp": 12
+ },
+ "snare": {
+  "station": "none",
+  "inputs": {
+   "rope": 2,
+   "wood": 1
+  },
+  "outputs": {
+   "snare": 2
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 3,
+  "xp": 8
+ },
+ "wheat_feed": {
+  "station": "none",
+  "inputs": {
+   "wheat": 5
+  },
+  "outputs": {
+   "wheat_feed": 1
+  },
+  "seconds": 2,
+  "skill": "farming",
+  "min_level": 2,
+  "xp": 4
+ },
+ "raft": {
+  "station": "none",
+  "inputs": {
+   "plank": 12,
+   "rope": 4
+  },
+  "outputs": {
+   "raft": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 6,
+  "xp": 25
+ },
+ "floor_wood": {
+  "station": "none",
+  "inputs": {
+   "plank": 4
+  },
+  "outputs": {
+   "floor_wood": 1
+  },
+  "seconds": 2,
+  "skill": "crafting",
+  "min_level": 2,
+  "xp": 4
+ },
+ "wall_wood": {
+  "station": "none",
+  "inputs": {
+   "plank": 3
+  },
+  "outputs": {
+   "wall_wood": 1
+  },
+  "seconds": 2,
+  "skill": "crafting",
+  "min_level": 2,
+  "xp": 4
+ },
+ "door_wood": {
+  "station": "none",
+  "inputs": {
+   "plank": 4,
+   "nails": 2
+  },
+  "outputs": {
+   "door_wood": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 3,
+  "xp": 6
+ },
+ "roof_wood": {
+  "station": "none",
+  "inputs": {
+   "plank": 5
+  },
+  "outputs": {
+   "roof_wood": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 3,
+  "xp": 6
+ },
+ "stairs_wood": {
+  "station": "none",
+  "inputs": {
+   "plank": 6
+  },
+  "outputs": {
+   "stairs_wood": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 3,
+  "xp": 6
+ },
+ "fur_coat": {
+  "station": "none",
+  "inputs": {
+   "hide": 6,
+   "cloth": 2
+  },
+  "outputs": {
+   "fur_coat": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 8,
+  "xp": 20
+ },
+ "production_basket": {
+  "station": "none",
+  "inputs": {
+   "cloth": 4,
+   "plank": 2
+  },
+  "outputs": {
+   "production_basket": 1
+  },
+  "seconds": 4,
+  "skill": "farming",
+  "min_level": 4,
+  "xp": 10
+ },
+ "steel_gear": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 2,
+   "iron_ingot": 1
+  },
+  "outputs": {
+   "steel_gear": 1
+  },
+  "seconds": 8,
+  "skill": "crafting",
+  "min_level": 18,
+  "xp": 54,
+  "player_level": 18
+ },
+ "steam_core": {
+  "station": "anvil",
+  "inputs": {
+   "steel_plate": 1,
+   "steel_gear": 3,
+   "coal": 6
+  },
+  "outputs": {
+   "steam_core": 1
+  },
+  "seconds": 20,
+  "skill": "crafting",
+  "min_level": 24,
+  "xp": 72,
+  "player_level": 24
+ },
+ "sail_cloth": {
+  "station": "workbench",
+  "inputs": {
+   "cloth": 6,
+   "rope": 2
+  },
+  "outputs": {
+   "sail_cloth": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 8,
+  "xp": 24,
+  "player_level": 8
+ },
+ "brass_fitting": {
+  "station": "furnace",
+  "inputs": {
+   "iron_ingot": 2,
+   "coal": 1
+  },
+  "outputs": {
+   "brass_fitting": 2
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 12,
+  "xp": 36,
+  "player_level": 12
+ },
+ "airship_envelope": {
+  "station": "workbench",
+  "inputs": {
+   "sail_cloth": 8,
+   "rope": 10,
+   "leather": 6
+  },
+  "outputs": {
+   "airship_envelope": 1
+  },
+  "seconds": 25,
+  "skill": "crafting",
+  "min_level": 26,
+  "xp": 78,
+  "player_level": 26
+ },
+ "ship_wheel": {
+  "station": "workbench",
+  "inputs": {
+   "plank": 6,
+   "brass_fitting": 2
+  },
+  "outputs": {
+   "ship_wheel": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 12,
+  "xp": 36,
+  "player_level": 12
+ },
+ "fuel_canister": {
+  "station": "workbench",
+  "inputs": {
+   "coal": 4,
+   "plank": 1
+  },
+  "outputs": {
+   "fuel_canister": 2
+  },
+  "seconds": 5,
+  "skill": "crafting",
+  "min_level": 10,
+  "xp": 30,
+  "player_level": 10
+ },
+ "kit_skiff": {
+  "station": "workbench",
+  "inputs": {
+   "plank": 14,
+   "rope": 4,
+   "sail_cloth": 1
+  },
+  "outputs": {
+   "kit_skiff": 1
+  },
+  "seconds": 30,
+  "skill": "crafting",
+  "min_level": 10,
+  "xp": 30,
+  "player_level": 10
+ },
+ "kit_sloop": {
+  "station": "workbench",
+  "inputs": {
+   "plank": 30,
+   "rope": 8,
+   "sail_cloth": 3,
+   "ship_wheel": 1
+  },
+  "outputs": {
+   "kit_sloop": 1
+  },
+  "seconds": 30,
+  "skill": "crafting",
+  "min_level": 16,
+  "xp": 48,
+  "player_level": 16
+ },
+ "kit_galleon": {
+  "station": "anvil",
+  "inputs": {
+   "plank": 80,
+   "steel_plate": 2,
+   "sail_cloth": 8,
+   "ship_wheel": 1,
+   "steel_gear": 4,
+   "rope": 16
+  },
+  "outputs": {
+   "kit_galleon": 1
+  },
+  "seconds": 30,
+  "skill": "crafting",
+  "min_level": 26,
+  "xp": 78,
+  "player_level": 26
+ },
+ "kit_steam_car": {
+  "station": "anvil",
+  "inputs": {
+   "steel_plate": 1,
+   "steel_gear": 6,
+   "steam_core": 1,
+   "plank": 10,
+   "leather": 4
+  },
+  "outputs": {
+   "kit_steam_car": 1
+  },
+  "seconds": 30,
+  "skill": "crafting",
+  "min_level": 24,
+  "xp": 72,
+  "player_level": 24
+ },
+ "kit_airship": {
+  "station": "anvil",
+  "inputs": {
+   "airship_envelope": 1,
+   "steam_core": 1,
+   "steel_gear": 4,
+   "ship_wheel": 1,
+   "plank": 40,
+   "brass_fitting": 6
+  },
+  "outputs": {
+   "kit_airship": 1
+  },
+  "seconds": 30,
+  "skill": "crafting",
+  "min_level": 30,
+  "xp": 90,
+  "player_level": 30
+ },
+ "tempest_cutlass": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 5,
+   "brass_fitting": 2,
+   "sail_cloth": 1
+  },
+  "outputs": {
+   "tempest_cutlass": 1
+  },
+  "seconds": 18,
+  "skill": "crafting",
+  "min_level": 28,
+  "xp": 84,
+  "player_level": 28
+ },
+ "stormcaller_trident": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 6,
+   "brass_fitting": 3,
+   "rope": 2
+  },
+  "outputs": {
+   "stormcaller_trident": 1
+  },
+  "seconds": 18,
+  "skill": "crafting",
+  "min_level": 28,
+  "xp": 84,
+  "player_level": 28
+ },
+ "captains_coat": {
+  "station": "anvil",
+  "inputs": {
+   "steel_plate": 1,
+   "leather": 8,
+   "sail_cloth": 4,
+   "brass_fitting": 4
+  },
+  "outputs": {
+   "captains_coat": 1
+  },
+  "seconds": 24,
+  "skill": "crafting",
+  "min_level": 30,
+  "xp": 90,
+  "player_level": 30
+ },
+ "aeronaut_goggles": {
+  "station": "workbench",
+  "inputs": {
+   "leather": 3,
+   "brass_fitting": 2,
+   "steel_gear": 1
+  },
+  "outputs": {
+   "aeronaut_goggles": 1
+  },
+  "seconds": 12,
+  "skill": "crafting",
+  "min_level": 22,
+  "xp": 66,
+  "player_level": 22
+ },
+ "sea_legs_boots": {
+  "station": "workbench",
+  "inputs": {
+   "leather": 5,
+   "rope": 2,
+   "brass_fitting": 1
+  },
+  "outputs": {
+   "sea_legs_boots": 1
+  },
+  "seconds": 10,
+  "skill": "crafting",
+  "min_level": 16,
+  "xp": 48,
+  "player_level": 16
+ }
 }

@@ -1,0 +1,18 @@
+{
+  "item.sky_ore": "Sky Ore",
+  "node.sky_ore_vein": "Sky Ore Vein",
+  "item.frost_salt": "Frost Salt",
+  "node.frost_salt_deposit": "Frost Salt Deposit",
+  "item.glow_pearl": "Glow Pearl",
+  "node.glow_oyster": "Glow Oyster",
+  "item.ember_crystal": "Ember Crystal",
+  "node.ember_crystal_node": "Ember Crystal Node",
+  "item.star_shard": "Star Shard",
+  "node.star_shard_node": "Star Shard Node",
+  "item.storm_glass": "Storm Glass",
+  "node.storm_glass_cluster": "Storm Glass Cluster",
+  "item.frostfang_shard": "Frostfang Shard",
+  "node.frostfang_ice_node": "Frostfang Ice Node",
+  "item.origin_core": "Origin Core",
+  "node.origin_core_node": "Origin Core Node"
+}

@@ -79,6 +79,8 @@ func _stream_npcs() -> void:
 	var me: Dictionary = client.mirror.players.get(client.player_id, {})
 	var origin: Vector3 = me.get("pos", Vector3.ZERO)
 	var npcs: Dictionary = client.mirror.flags.get("npcs", {})
+	for gone in _npcs.keys():
+		if not npcs.has(gone): _remove_view(_npcs, str(gone))       # temporary NPCs (traveling merchant) leave the list
 	for npc_id in npcs:
 		var d := (Vector3(npcs[npc_id].get("pos", Vector3.ZERO)) - origin).length()
 		if not _npcs.has(str(npc_id)):

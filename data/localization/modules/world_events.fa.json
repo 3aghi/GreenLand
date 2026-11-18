@@ -1,0 +1,18 @@
+{
+  "node.meteor_fragment": "تکهٔ شهاب‌سنگ",
+  "node.event_chest": "صندوق گنج",
+  "shop.wandering_trader": "تاجر سیار",
+  "ui.world_event": "%s",
+  "event.traveling_merchant.start": "یک تاجر سیار نزدیکت چادر زده — مواد کمیاب می‌فروشد!",
+  "event.traveling_merchant.end": "تاجر سیار جمع کرد و رفت.",
+  "event.meteor_shower.start": "تکه‌های شهاب‌سنگ نزدیکت افتاد!",
+  "event.meteor_shower.end": "تکه‌های شهاب‌سنگ خاک شدند.",
+  "event.treasure_flare.start": "شعلهٔ گنج آسمان را روشن کرد — یک صندوق نزدیک است!",
+  "event.treasure_flare.end": "شعلهٔ گنج خاموش شد.",
+  "event.night_raid.start": "حملهٔ شبانه شروع شد! از خودت دفاع کن!",
+  "event.night_raid.end": "مهاجمان عقب‌نشینی کردند.",
+  "event.traveling_merchant": "تاجر سیار",
+  "event.meteor_shower": "بارش شهاب‌سنگ",
+  "event.treasure_flare": "شعلهٔ گنج",
+  "event.night_raid": "حملهٔ شبانه"
+}

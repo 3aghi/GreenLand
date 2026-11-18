@@ -259,6 +259,9 @@ func _on_event(ev: Dictionary) -> void:
 	elif t == Ids.EVT_DISCOVERED:
 		if str(ev.get("player", "")) == client.player_id and str(ev.get("discovery", "")).begins_with("beacon:"):
 			EventBus.toast_requested.emit("ui.beacon_found", [])
+	elif t == "world_event":
+		if str(ev.get("player", "")) == client.player_id:
+			EventBus.toast_requested.emit("ui.world_event", [Localization.tr_key("event.%s.%s" % [str(ev.get("event", "")), str(ev.get("phase", "start"))])])
 	elif t == Ids.EVT_CHAT:
 		chat_label.text = "%s: %s" % [str(ev.get("name", "")), str(ev.get("text", ""))]
 

@@ -1298,6 +1298,110 @@
    "node": "glimmer_mushroom_patch",
    "density": 0.4,
    "respawn_s": 1200
+  },
+  {
+   "id": "hab_supply_sky_ore",
+   "kind": "resource_site",
+   "region": "hawk_cliffs",
+   "pos": [
+    21500,
+    -21700
+   ],
+   "radius": 260,
+   "node": "sky_ore_vein",
+   "density": 0.5,
+   "respawn_s": 900
+  },
+  {
+   "id": "hab_supply_frost_salt",
+   "kind": "resource_site",
+   "region": "bor_glacier_basin",
+   "pos": [
+    46200,
+    -7340
+   ],
+   "radius": 260,
+   "node": "frost_salt_deposit",
+   "density": 0.5,
+   "respawn_s": 900
+  },
+  {
+   "id": "hab_supply_glow_pearl",
+   "kind": "resource_site",
+   "region": "lantern_glade",
+   "pos": [
+    21700,
+    13500
+   ],
+   "radius": 260,
+   "node": "glow_oyster",
+   "density": 0.4,
+   "respawn_s": 1200
+  },
+  {
+   "id": "hab_supply_ember_crystal",
+   "kind": "resource_site",
+   "region": "pyr_ember_range",
+   "pos": [
+    21780,
+    37464
+   ],
+   "radius": 260,
+   "node": "ember_crystal_node",
+   "density": 0.5,
+   "respawn_s": 1500
+  },
+  {
+   "id": "hab_supply_star_shard",
+   "kind": "resource_site",
+   "region": "observatory_ruins",
+   "pos": [
+    -11820,
+    -25860
+   ],
+   "radius": 260,
+   "node": "star_shard_node",
+   "density": 0.4,
+   "respawn_s": 1500
+  },
+  {
+   "id": "hab_supply_storm_glass",
+   "kind": "resource_site",
+   "region": "storm_cliffs",
+   "pos": [
+    40200,
+    57880
+   ],
+   "radius": 260,
+   "node": "storm_glass_cluster",
+   "density": 0.5,
+   "respawn_s": 1500
+  },
+  {
+   "id": "hab_supply_frostfang_shard",
+   "kind": "resource_site",
+   "region": "frostfang_spires",
+   "pos": [
+    61850,
+    18160
+   ],
+   "radius": 260,
+   "node": "frostfang_ice_node",
+   "density": 0.4,
+   "respawn_s": 1800
+  },
+  {
+   "id": "hab_supply_origin_core",
+   "kind": "resource_site",
+   "region": "origin_summit",
+   "pos": [
+    -6220,
+    61910
+   ],
+   "radius": 260,
+   "node": "origin_core_node",
+   "density": 0.3,
+   "respawn_s": 3600
   }
  ],
  "build_plots": [

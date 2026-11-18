@@ -1,0 +1,18 @@
+{
+  "item.sky_ore": "سنگ آسمانی",
+  "node.sky_ore_vein": "رگهٔ سنگ آسمانی",
+  "item.frost_salt": "نمک یخی",
+  "node.frost_salt_deposit": "ذخیرهٔ نمک یخی",
+  "item.glow_pearl": "مروارید درخشان",
+  "node.glow_oyster": "صدف درخشان",
+  "item.ember_crystal": "کریستال آتشین",
+  "node.ember_crystal_node": "رگهٔ کریستال آتشین",
+  "item.star_shard": "تکهٔ ستاره",
+  "node.star_shard_node": "رگهٔ تکهٔ ستاره",
+  "item.storm_glass": "شیشهٔ طوفان",
+  "node.storm_glass_cluster": "خوشهٔ شیشهٔ طوفان",
+  "item.frostfang_shard": "تکهٔ دندان‌یخ",
+  "node.frostfang_ice_node": "رگهٔ یخ دندان‌یخ",
+  "item.origin_core": "هستهٔ مبدأ",
+  "node.origin_core_node": "رگهٔ هستهٔ مبدأ"
+}

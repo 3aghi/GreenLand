@@ -18,6 +18,8 @@ extends RefCounted
 
 static var _mat_cache: Dictionary = {}
 
+const SIGNATURE_COLORS := {"sky_ore_vein": "#9FE3FF", "frost_salt_deposit": "#E8F6FF", "glow_oyster": "#FFE9A8", "ember_crystal_node": "#FF6A2E", "star_shard_node": "#C8A6FF", "storm_glass_cluster": "#5E9BFF", "frostfang_ice_node": "#7FFFE8", "origin_core_node": "#FFD86B"}
+
 static func make(kind: String, id: String) -> Node3D:
 	var n: Node3D = null
 	match kind:
@@ -276,6 +278,12 @@ static func _make_node(id: String) -> Node3D:
 			n.add_child(_sphere(0.85, Color("#62666E"), Vector3(0, 0.48, 0)))
 			for p in [Vector3(0.35, 0.85, 0.25), Vector3(-0.35, 0.72, 0.3), Vector3(0.05, 0.95, -0.3)]:
 				n.add_child(_cyl(0.0, 0.18, 0.5, ore_col, p, 5, true))
+		"sky_ore_vein", "frost_salt_deposit", "glow_oyster", "ember_crystal_node", "star_shard_node", "storm_glass_cluster", "frostfang_ice_node", "origin_core_node":
+			# regional signature materials (docs/team/OWNER_INTERCONNECTED_WORLD.md): same rock base, a distinct glowing crystal colour per island
+			var sig_col := Color(str(SIGNATURE_COLORS.get(id, "#FFFFFF")))
+			n.add_child(_sphere(0.8, Color("#575B63"), Vector3(0, 0.45, 0)))
+			for p in [Vector3(0.35, 0.8, 0.25), Vector3(-0.35, 0.7, 0.3), Vector3(0.05, 0.95, -0.3), Vector3(-0.1, 0.65, 0.45)]:
+				n.add_child(_cyl(0.0, 0.2, 0.7, sig_col, p, 6, true))
 		"gl_herb_patch":
 			for i in 6:
 				var a := float(i) / 6.0 * TAU

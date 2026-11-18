@@ -304,6 +304,7 @@ func _draw_map() -> void:
 	if bool(filters.get("landmarks", true)): _draw_landmarks(area)
 	if zoom >= OVERVIEW_ZOOM and bool(filters.get("resources", true)): _draw_resources(area)
 	_draw_portals(area)
+	_draw_world_events(area)
 	if bool(filters.get("pins", true)): _draw_pins(area)
 	_draw_selected()
 	_draw_player_marker()
@@ -400,6 +401,22 @@ func _draw_portal_icon(pt: Vector2, discovered: bool) -> void:
 	map_area.draw_circle(pt, 7.0, col)
 	map_area.draw_arc(pt, 10.0, 0.0, TAU, 20, Color(1, 1, 1, 0.9 if discovered else 0.4), 2.0, true)
 	map_area.draw_circle(pt, 2.5, Color("#102028"))
+
+## Active random events (traveling merchant, meteors, flares, raids) near the player: gold star / red skull-ish diamond.
+func _draw_world_events(area: Rect2) -> void:
+	var font := ThemeDB.fallback_font
+	var events: Dictionary = client.mirror.flags.get("world_events", {})
+	for eid in events:
+		var ev: Dictionary = events[eid]
+		var pos: Vector3 = ev.get("pos", Vector3.ZERO)
+		var pt := to_screen(Vector2(pos.x, pos.z))
+		if not area.grow(20).has_point(pt): continue
+		var raid := str(ev.get("type", "")) == "night_raid"
+		var col := Color("#FF5050") if raid else Color("#FFE066")
+		map_area.draw_circle(pt, 11.0, Color(col, 0.28))
+		map_area.draw_colored_polygon(PackedVector2Array([pt + Vector2(0, -9), pt + Vector2(3, -3), pt + Vector2(9, 0), pt + Vector2(3, 3), pt + Vector2(0, 9), pt + Vector2(-3, 3), pt + Vector2(-9, 0), pt + Vector2(-3, -3)]), col)
+		var label := Localization.tr_key("event." + str(ev.get("type", "")))
+		map_area.draw_string(font, pt + Vector2(12, 5), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, col)
 
 func _draw_resources(area: Rect2) -> void:
 	for nid in client.mirror.nodes:

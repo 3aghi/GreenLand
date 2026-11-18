@@ -1,0 +1,264 @@
+{
+ "items": {
+  "sky_ore": {
+   "name_key": "item.sky_ore",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/sky_ore",
+   "weight": 1.0
+  },
+  "frost_salt": {
+   "name_key": "item.frost_salt",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/frost_salt",
+   "weight": 1.0
+  },
+  "glow_pearl": {
+   "name_key": "item.glow_pearl",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/glow_pearl",
+   "weight": 1.0
+  },
+  "ember_crystal": {
+   "name_key": "item.ember_crystal",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/ember_crystal",
+   "weight": 1.0
+  },
+  "star_shard": {
+   "name_key": "item.star_shard",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/star_shard",
+   "weight": 1.0
+  },
+  "storm_glass": {
+   "name_key": "item.storm_glass",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/storm_glass",
+   "weight": 1.0
+  },
+  "frostfang_shard": {
+   "name_key": "item.frostfang_shard",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/frostfang_shard",
+   "weight": 1.0
+  },
+  "origin_core": {
+   "name_key": "item.origin_core",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/origin_core",
+   "weight": 1.0
+  }
+ },
+ "resource_nodes": {
+  "sky_ore_vein": {
+   "name_key": "node.sky_ore_vein",
+   "loot_table": "loot_sky_ore_vein",
+   "hits": 5,
+   "respawn_seconds": 900,
+   "tool": "pickaxe",
+   "tool_tier": 1
+  },
+  "frost_salt_deposit": {
+   "name_key": "node.frost_salt_deposit",
+   "loot_table": "loot_frost_salt_deposit",
+   "hits": 5,
+   "respawn_seconds": 900,
+   "tool": "pickaxe",
+   "tool_tier": 1
+  },
+  "glow_oyster": {
+   "name_key": "node.glow_oyster",
+   "loot_table": "loot_glow_oyster",
+   "hits": 2,
+   "respawn_seconds": 1200,
+   "tool": "",
+   "tool_tier": 0
+  },
+  "ember_crystal_node": {
+   "name_key": "node.ember_crystal_node",
+   "loot_table": "loot_ember_crystal_node",
+   "hits": 7,
+   "respawn_seconds": 1500,
+   "tool": "pickaxe",
+   "tool_tier": 2
+  },
+  "star_shard_node": {
+   "name_key": "node.star_shard_node",
+   "loot_table": "loot_star_shard_node",
+   "hits": 7,
+   "respawn_seconds": 1500,
+   "tool": "pickaxe",
+   "tool_tier": 2
+  },
+  "storm_glass_cluster": {
+   "name_key": "node.storm_glass_cluster",
+   "loot_table": "loot_storm_glass_cluster",
+   "hits": 7,
+   "respawn_seconds": 1500,
+   "tool": "pickaxe",
+   "tool_tier": 2
+  },
+  "frostfang_ice_node": {
+   "name_key": "node.frostfang_ice_node",
+   "loot_table": "loot_frostfang_ice_node",
+   "hits": 7,
+   "respawn_seconds": 1800,
+   "tool": "pickaxe",
+   "tool_tier": 2
+  },
+  "origin_core_node": {
+   "name_key": "node.origin_core_node",
+   "loot_table": "loot_origin_core_node",
+   "hits": 9,
+   "respawn_seconds": 3600,
+   "tool": "pickaxe",
+   "tool_tier": 3
+  }
+ },
+ "loot_tables": {
+  "loot_sky_ore_vein": {
+   "entries": [
+    {
+     "item": "sky_ore",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    },
+    {
+     "item": "stone",
+     "min": 1,
+     "max": 2,
+     "chance": 0.4
+    }
+   ]
+  },
+  "loot_frost_salt_deposit": {
+   "entries": [
+    {
+     "item": "frost_salt",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    },
+    {
+     "item": "stone",
+     "min": 1,
+     "max": 2,
+     "chance": 0.4
+    }
+   ]
+  },
+  "loot_glow_oyster": {
+   "entries": [
+    {
+     "item": "glow_pearl",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    },
+    {
+     "item": "stone",
+     "min": 1,
+     "max": 2,
+     "chance": 0.4
+    }
+   ]
+  },
+  "loot_ember_crystal_node": {
+   "entries": [
+    {
+     "item": "ember_crystal",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    },
+    {
+     "item": "stone",
+     "min": 1,
+     "max": 2,
+     "chance": 0.4
+    }
+   ]
+  },
+  "loot_star_shard_node": {
+   "entries": [
+    {
+     "item": "star_shard",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    },
+    {
+     "item": "stone",
+     "min": 1,
+     "max": 2,
+     "chance": 0.4
+    }
+   ]
+  },
+  "loot_storm_glass_cluster": {
+   "entries": [
+    {
+     "item": "storm_glass",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    },
+    {
+     "item": "stone",
+     "min": 1,
+     "max": 2,
+     "chance": 0.4
+    }
+   ]
+  },
+  "loot_frostfang_ice_node": {
+   "entries": [
+    {
+     "item": "frostfang_shard",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    },
+    {
+     "item": "stone",
+     "min": 1,
+     "max": 2,
+     "chance": 0.4
+    }
+   ]
+  },
+  "loot_origin_core_node": {
+   "entries": [
+    {
+     "item": "origin_core",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    },
+    {
+     "item": "stone",
+     "min": 1,
+     "max": 2,
+     "chance": 0.4
+    }
+   ]
+  }
+ }
+}
