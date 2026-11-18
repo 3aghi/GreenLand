@@ -268,3 +268,16 @@ REGRESSION COVERAGE: Added pure checks for frame-rate-independent underwater cam
 FILES: src/client/camera_rig.gd, src/client/sky_view.gd, tests/cases/test_camera_rig_smoothing.gd, docs/team/BOARD.md, this log.
 
 VERIFICATION: Claude must run Godot 4.7.2 import and res://tests/run_tests_scene.tscn. On Android landscape, verify dive, deep dive, surfacing, low/medium/high quality, and camera clearance near seabed. No runtime or APK success is claimed by Quill.
+
+
+## 2026-11-18 — Quill — ambient underwater bubbles and storm weather polish
+
+UNDERWATER PRESENTATION: Extended the existing SkyView underwater integration with a single pooled-by-lifetime CPUParticles3D emitter (one node, one shared sphere mesh/material, no per-frame allocations). It follows the already-bound camera, emits only after the underwater blend crosses its activation threshold, stops when the camera is not bound or surfaces, and scales particle count using the existing low/medium/high VFX budget. Depth-aware fog and ambient attenuation remain in the same WorldEnvironment.
+
+WEATHER PRESENTATION: Extended the existing WeatherView rather than creating a parallel weather system. Rain direction now eases toward randomized local gusts and remains normalized, so wind changes direction without changing particle speed. Storm weather adds a short-range OmniLight flash with shadows disabled, a brief flash envelope, and reduced range/energy on low quality. Clear/rain transitions shut off the lightning immediately; storm entry gets a short initial delay before the normal 8–16 second interval.
+
+REGRESSION COVERAGE: Added pure checks for wind-driven rain direction and normalized speed, plus underwater bubble activation gating when no follow camera is bound or the camera is still at the surface. Earlier camera/depth fog checks remain in test_camera_rig_smoothing.gd.
+
+FILES: src/client/sky_view.gd, src/client/weather_view.gd, tests/cases/test_camera_rig_smoothing.gd, tests/cases/test_quests_weather.gd, docs/team/BOARD.md, this log.
+
+VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and res://tests/run_tests_scene.tscn, then visually inspect underwater bubbles/depth fog and storm wind/lightning on Android landscape at all quality profiles. No pass count, FPS claim or APK/device verification is made.
