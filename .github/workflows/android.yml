@@ -98,3 +98,4 @@ jobs:
           name: GreenLand-Android-debug
           path: build/GreenLand.apk
           if-no-files-found: error
+          retention-days: 3
