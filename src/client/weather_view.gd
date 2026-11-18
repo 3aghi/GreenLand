@@ -121,7 +121,7 @@ func set_weather(value: String) -> void:
 	var previous := _weather
 	_weather = normalise_weather(value)
 	rain.emitting = is_rain_weather(_weather)
-	rain.amount = rain_particle_count(_weather, _quality)
+	rain.amount = maxi(1, rain_particle_count(_weather, _quality)) # CPUParticles3D rejects zero; `emitting` controls clear/fog
 	rain.speed_scale = 1.5 if _weather == "storm" else 1.0
 	if _weather == "storm" and previous != "storm":
 		_lightning_timer = randf_range(3.0, 7.0)
