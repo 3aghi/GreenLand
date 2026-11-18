@@ -235,3 +235,8 @@ REGRESSION COVERAGE ADDED: `test_mobile_controls.gd` now checks joystick vector 
 FILES: `src/client/camera_rig.gd`, `src/ui/virtual_joystick.gd`, `src/ui/round_button.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `tests/cases/test_mobile_controls.gd`, `docs/team/BOARD.md`, this log.
 
 VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then manually background/resume the Android app while joystick and a repeat action are held. No pass count or device verification is claimed.
+
+
+## 2026-11-18 — Quill — latest main CI/release observation
+
+Read-only verification of GitHub Actions run #297 for main commit `1a93a689e2c8712da23a481d55bc345061ca82f7`: `4144 passed / 0 failed`; static checks, resource import, Android debug export and APK verification succeeded. Artifact upload still reports storage quota exhaustion, but the workflow's rolling GitHub Release step succeeded and replaced `GreenLand.apk` at https://github.com/3aghi/GreenLand/releases/tag/latest-debug (asset updated 12:01:47 UTC). This confirms CI/APK delivery only; no real Android device was tested by Quill.
