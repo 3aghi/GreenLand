@@ -205,7 +205,10 @@ func _on_event(ev: Dictionary) -> void:
 			camera_rig.trigger_impact(CameraRig.impact_strength_for_damage(float(ev.get("damage", 0.0))), 0.38)
 	elif event_type == Ids.EVT_RIDER_UNSEATED:
 		if camera_rig != null:
-			camera_rig.trigger_impact(CameraRig.impact_strength_for_fall(float(ev.get("height", 0.0))), 0.52)
+			var fall_height := float(ev.get("height", 0.0))
+			if local_view != null:
+				fall_height += local_view.seat_height
+			camera_rig.trigger_impact(CameraRig.impact_strength_for_fall(fall_height), 0.52)
 	elif event_type == Ids.EVT_PLAYER_DIED:
 		if camera_rig != null:
 			camera_rig.trigger_impact(1.0, 0.72)
