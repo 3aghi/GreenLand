@@ -34,6 +34,9 @@ const BOOM_SAMPLE_SPACING := 0.75
 const BOOM_REFINEMENT_STEPS := 4
 const BOOM_RETRACT_PADDING := 0.2
 const BOOM_RETRACT_SPEED := 24.0
+const BASE_FOV := 62.0
+const SPRINT_FOV := 67.0
+const FOV_BLEND_SPEED := 5.0
 const BOOM_EXTEND_SPEED := 5.0
 const UNDERWATER_TRIGGER_DEPTH := 0.9
 const UNDERWATER_PIVOT_DEPTH := 1.1
@@ -58,6 +61,10 @@ var _pinch_last: float = -1.0
 var _first: bool = true
 var _resolved_distance: float = 7.2
 var _underwater_camera_blend := 0.0
+var _sprinting := false
+var _impact_elapsed := -1.0
+var _impact_duration := 0.0
+var _impact_strength := 0.0
 
 func _ready() -> void:
 	_resolved_distance = distance
@@ -68,10 +75,11 @@ func _ready() -> void:
 	add_child(camera)
 	camera.make_current()
 
-func follow(pos: Vector3, facing_yaw: float, moving: bool) -> void:
+func follow(pos: Vector3, facing_yaw: float, moving: bool, sprinting: bool = false) -> void:
 	_target = pos
 	_facing_yaw = facing_yaw
 	_moving = moving
+	_sprinting = moving and sprinting
 	if _first:
 		_first = false
 		yaw = facing_yaw
@@ -80,6 +88,32 @@ func follow(pos: Vector3, facing_yaw: float, moving: bool) -> void:
 func snap_to_target() -> void:
 	_smoothed = _target
 	_update_camera_transform()
+
+## Adds a short, damped camera impulse without changing player movement or authoritative state.
+func trigger_impact(strength: float, duration: float = 0.42) -> void:
+	var requested := clampf(strength, 0.0, 1.0)
+	if requested <= 0.0:
+		return
+	_impact_strength = maxf(_impact_strength, requested)
+	_impact_duration = maxf(_impact_duration, maxf(duration, 0.05))
+	_impact_elapsed = 0.0
+
+## Sprint camera widens slightly to communicate speed while keeping the default view unchanged.
+static func camera_fov_target(sprinting: bool) -> float:
+	return SPRINT_FOV if sprinting else BASE_FOV
+
+## Deterministic damped impact rotation; kept pure so the response can be regression-tested.
+static func impact_rotation_at(elapsed: float, strength: float) -> Vector2:
+	if elapsed < 0.0 or strength <= 0.0:
+		return Vector2.ZERO
+	var envelope := exp(-7.5 * elapsed) * clampf(strength, 0.0, 1.0)
+	return Vector2(sin(elapsed * 42.0) * 0.024, sin(elapsed * 34.0 + 0.7) * 0.018) * envelope
+
+static func impact_strength_for_damage(damage: float) -> float:
+	return 0.0 if damage <= 0.0 else clampf(0.22 + minf(damage, 24.0) * 0.025, 0.22, 0.82)
+
+static func impact_strength_for_fall(height: float) -> float:
+	return clampf(0.28 + maxf(height, 0.0) * 0.045, 0.28, 0.92)
 
 func move_basis() -> Basis:
 	return Basis(Vector3.UP, yaw)
@@ -115,6 +149,23 @@ func _update_camera_transform(delta: float = 0.0) -> void:
 	cam_pos = _constrain_camera_position(pivot, cam_pos)
 	camera.global_position = cam_pos
 	camera.look_at(pivot, Vector3.UP)
+	_apply_camera_presentation(delta)
+
+## Apply low-cost cinematic FOV and transient impact feedback after the stable look-at transform.
+## The impact is rotational only, so it cannot push the camera through terrain or the water surface.
+func _apply_camera_presentation(delta: float) -> void:
+	var weight := 1.0 if delta <= 0.0 else 1.0 - exp(-FOV_BLEND_SPEED * maxf(delta, 0.0))
+	camera.fov = lerpf(camera.fov, camera_fov_target(_sprinting), weight)
+	if _impact_elapsed < 0.0:
+		return
+	var rotation_offset := impact_rotation_at(_impact_elapsed, _impact_strength)
+	camera.rotate_object_local(Vector3.RIGHT, rotation_offset.x)
+	camera.rotate_object_local(Vector3.FORWARD, rotation_offset.y)
+	_impact_elapsed += maxf(delta, 0.0)
+	if _impact_elapsed >= _impact_duration:
+		_impact_elapsed = -1.0
+		_impact_duration = 0.0
+		_impact_strength = 0.0
 
 ## Keep the camera target below the surface while the avatar is swimming deeply enough
 ## for the existing PlayerView swim threshold. This lets SkyView's underwater blend follow
