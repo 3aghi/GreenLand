@@ -133,6 +133,9 @@ func run(t: TestCtx) -> void:
 	t.check(mid_depth > 0.0 and mid_depth < 1.0, "underwater fog darkening blends progressively with depth")
 	t.check(is_equal_approx(deep_depth, 1.0), "deep water reaches the full depth attenuation")
 	t.check(SkyView.underwater_fog_multiplier(deep_depth) > SkyView.underwater_fog_multiplier(shallow_depth), "deep water receives denser fog than shallow water")
+	t.check(not SkyView.underwater_bubbles_active(1.0, false), "underwater bubbles stay disabled without a bound follow camera")
+	t.check(not SkyView.underwater_bubbles_active(0.1, true), "underwater bubbles stay off during the surface transition")
+	t.check(SkyView.underwater_bubbles_active(0.5, true), "underwater bubbles activate after the camera submerges")
 
 	coarse.follow(Vector3(3.0, 1.0, 7.0), 0.0, false)
 	coarse.snap_to_target()
