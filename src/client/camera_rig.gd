@@ -126,7 +126,7 @@ static func impact_strength_for_damage(damage: float) -> float:
 	return 0.0 if damage <= 0.0 else clampf(0.22 + minf(damage, 24.0) * 0.025, 0.22, 0.82)
 
 static func impact_strength_for_fall(height: float) -> float:
-	return clampf(0.28 + maxf(height, 0.0) * 0.045, 0.28, 0.92)
+	return 0.0 if height <= 0.05 else clampf(0.28 + height * 0.045, 0.28, 0.92)
 
 func move_basis() -> Basis:
 	return Basis(Vector3.UP, yaw)
