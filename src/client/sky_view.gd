@@ -20,6 +20,11 @@ const UNDERWATER_ENTER_DEPTH := -0.25
 const UNDERWATER_FULL_DEPTH := 1.25
 const UNDERWATER_FOG_COLOR := Color(0.035, 0.16, 0.23, 1.0)
 const UNDERWATER_FOG_MULTIPLIER := 2.6
+const UNDERWATER_DEEP_START := 2.5
+const UNDERWATER_DEEP_FULL := 12.0
+const UNDERWATER_DEEP_FOG_MULTIPLIER := 4.8
+const UNDERWATER_DEEP_FOG_COLOR := Color(0.008, 0.045, 0.095, 1.0)
+const UNDERWATER_AMBIENT_COLOR := Color(0.06, 0.18, 0.24, 1.0)
 const UNDERWATER_BLEND_SPEED := 3.5
 
 # [hour, colour] key frames, wrapping at 24.
@@ -43,6 +48,9 @@ var _have_hour: bool = false
 var _quality_stars_enabled := true
 var _quality_fog_density := 0.006
 var _underwater_blend := 0.0
+var _underwater_depth_blend := 0.0
+var _ambient_base_color := Color.WHITE
+var _ambient_base_energy := 0.5
 
 func _ready() -> void:
 	_build()
@@ -162,8 +170,10 @@ func _apply(v: Dictionary) -> void:
 	_sky_mat.sky_horizon_color = v["horizon"] as Color
 	_sky_mat.ground_horizon_color = v["horizon"] as Color
 	_sky_mat.ground_bottom_color = (v["sky_top"] as Color).darkened(0.4)
-	env.ambient_light_color = v["ambient"] as Color
-	env.ambient_light_energy = float(v["ambient_energy"])
+	_ambient_base_color = v["ambient"] as Color
+	_ambient_base_energy = float(v["ambient_energy"])
+	env.ambient_light_color = _ambient_base_color
+	env.ambient_light_energy = _ambient_base_energy
 	env.fog_light_color = v["fog"] as Color
 	var night := float(v["night"])
 	_star_mat.albedo_color = Color(1, 1, 1, night * (1.0 - _underwater_blend))
@@ -174,19 +184,32 @@ func _apply(v: Dictionary) -> void:
 ## Blend the existing world fog into a denser blue underwater atmosphere using the active camera depth.
 ## This reuses SkyView's WorldEnvironment; it creates no second environment or per-frame scene objects.
 func _update_underwater_blend(delta: float) -> void:
-	var depth := -1.0
+	var depth := 0.0
 	if follow_node != null and is_instance_valid(follow_node):
-		depth = Rules.WATER_LEVEL - follow_node.global_position.y
+		depth = maxf(Rules.WATER_LEVEL - follow_node.global_position.y, 0.0)
 	var target := smoothstep(UNDERWATER_ENTER_DEPTH, UNDERWATER_FULL_DEPTH, depth)
+	var deep_target := underwater_depth_factor(depth)
 	var weight := 1.0 - exp(-UNDERWATER_BLEND_SPEED * maxf(delta, 0.0))
 	_underwater_blend = lerpf(_underwater_blend, target, weight)
+	_underwater_depth_blend = lerpf(_underwater_depth_blend, deep_target, weight)
 
 func _apply_underwater_fog() -> void:
 	if env == null:
 		return
 	var daylight_fog := _ramp(FOG_KEYS, _hour)
-	env.fog_light_color = daylight_fog.lerp(UNDERWATER_FOG_COLOR, _underwater_blend)
-	env.fog_density = _quality_fog_density * lerpf(1.0, UNDERWATER_FOG_MULTIPLIER, _underwater_blend)
+	var deep_fog := UNDERWATER_FOG_COLOR.lerp(UNDERWATER_DEEP_FOG_COLOR, _underwater_depth_blend)
+	var fog_multiplier := lerpf(UNDERWATER_FOG_MULTIPLIER, UNDERWATER_DEEP_FOG_MULTIPLIER, _underwater_depth_blend)
+	env.fog_light_color = daylight_fog.lerp(deep_fog, _underwater_blend)
+	env.fog_density = _quality_fog_density * lerpf(1.0, fog_multiplier, _underwater_blend)
+	env.ambient_light_color = _ambient_base_color.lerp(UNDERWATER_AMBIENT_COLOR, _underwater_blend)
+	env.ambient_light_energy = _ambient_base_energy * lerpf(1.0, 0.68, _underwater_blend)
+
+## Pure depth response: shallow water keeps visibility; deeper water gradually gains denser, darker fog.
+static func underwater_depth_factor(depth: float) -> float:
+	return smoothstep(UNDERWATER_DEEP_START, UNDERWATER_DEEP_FULL, maxf(depth, 0.0))
+
+static func underwater_fog_multiplier(depth_factor: float) -> float:
+	return lerpf(UNDERWATER_FOG_MULTIPLIER, UNDERWATER_DEEP_FOG_MULTIPLIER, clampf(depth_factor, 0.0, 1.0))
 
 ## Pure function: lighting values for a game hour (0..24). No Nodes are touched.
 ## Keys: sun_pos (unit vector toward the sun), light_from (unit vector toward the active light:
