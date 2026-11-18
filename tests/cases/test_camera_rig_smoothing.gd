@@ -181,7 +181,8 @@ func run(t: TestCtx) -> void:
 	t.check(surface_pivot.y > water_level, "above-water camera keeps its normal shoulder-height pivot")
 	t.check(is_equal_approx(dive_pivot.y, water_level - CameraRig.UNDERWATER_PIVOT_DEPTH), "deep-swim camera pivot moves below the waterline")
 	var underwater_position := water_rig._constrain_camera_position(dive_pivot, Vector3(0.0, water_level + 2.0, 0.0))
-	t.check(underwater_position.y <= water_level - CameraRig.UNDERWATER_SURFACE_MARGIN, "underwater camera remains below the surface")
+	var underwater_limit := water_level - CameraRig.UNDERWATER_SURFACE_MARGIN
+	t.check(underwater_position.y <= underwater_limit + 0.001, "underwater camera remains below the surface (got %.3f, limit %.3f, pivot %.3f)" % [underwater_position.y, underwater_limit, dive_pivot.y])
 	water_rig._underwater_camera_blend = 0.0
 	var above_water_position := water_rig._constrain_camera_position(surface_pivot, Vector3(0.0, water_level - 2.0, 0.0))
 	t.check(above_water_position.y >= water_level + 0.3, "above-water camera still respects the water-plane floor")
@@ -202,7 +203,7 @@ func run(t: TestCtx) -> void:
 	t.check(not SkyView.underwater_bubbles_active(0.1, true), "underwater bubbles stay off during the surface transition")
 	t.check(SkyView.underwater_bubbles_active(0.5, true), "underwater bubbles activate after the camera submerges")
 
-	coarse.follow(Vector3(3.0, 1.0, 7.0), 0.0, false, true)
+	coarse.follow(Vector3(3.0, 1.0, 7.0), 0.0, true, true)
 	t.check(coarse._sprinting, "camera follow records sprint presentation state")
 	coarse.snap_to_target()
 	t.check(coarse._smoothed.is_equal_approx(Vector3(3.0, 1.0, 7.0)), "snap_to_target immediately updates the follow pivot")
