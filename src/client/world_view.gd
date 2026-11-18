@@ -142,6 +142,8 @@ func _on_event(ev: Dictionary) -> void:
 			var hurt := _creatures.get(str(ev.creature)) as CreatureView
 			if is_instance_valid(hurt):
 				hurt.set_health(float(ev.hp), float(client.mirror.creatures[str(ev.creature)].get("max_hp", 1)))
+				var attacker_view := _players.get(str(ev.get("by", ""))) as PlayerView
+				if is_instance_valid(attacker_view): hurt.face_toward(attacker_view.global_position)   # turn to whoever hit it
 				hurt.hit()
 				hurt.show_damage(float(ev.get("damage", 0)), bool(ev.get("crit", false)))
 		Ids.EVT_MOUNTED, Ids.EVT_DISMOUNTED:
@@ -158,7 +160,10 @@ func _on_event(ev: Dictionary) -> void:
 			if is_instance_valid(startled): startled.hit()          # the bird / dragon flinches as it is hit
 		Ids.EVT_PLAYER_HURT:
 			var attacker := _creatures.get(str(ev.get("cause", ""))) as CreatureView   # cause = the creature that hit (or a player id: no match)
-			if is_instance_valid(attacker): attacker.play_attack()
+			if is_instance_valid(attacker):
+				var victim := _players.get(str(ev.get("player", ""))) as PlayerView
+				if is_instance_valid(victim): attacker.face_toward(victim.global_position, true)   # bite the player, not the air behind it
+				attacker.play_attack()
 		Ids.EVT_CREATURE_DIED:
 			var defeated := _creatures.get(str(ev.creature)) as CreatureView
 			if is_instance_valid(defeated): defeated.die()

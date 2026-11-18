@@ -19,6 +19,7 @@ var health_label: Label3D
 var tamed_label: Label3D
 var _target := Vector3.ZERO
 var _target_yaw := 0.0
+var _turn_hold := 0.0
 var _has_target := false
 
 func setup(id: String, type_id: String) -> void:
@@ -52,6 +53,17 @@ func configure_animation(def: Dictionary) -> void:
 	animation.flying = bool(def.get("can_fly", false))
 	animation.reach = clampf(size * 0.35, 0.12, 1.2)
 	animation.wing_hz = clampf(6.5 - size * 2.2, 1.8, 7.0)      # small birds beat fast, dragons slowly
+
+## Turns the creature to face a world position (an enemy hits / is hit while standing still: it must look at the target,
+## not keep the heading of its last walk).
+func face_toward(world_pos: Vector3, snap := false) -> void:
+	if _dead: return
+	var d := world_pos - global_position
+	d.y = 0.0
+	if d.length_squared() < 0.0001: return
+	_target_yaw = atan2(-d.x, -d.z)
+	_turn_hold = 0.8                      # keep this heading while it fights; _process then eases to it
+	if snap: rotation.y = _target_yaw
 
 ## A creature bites / pounces / slams (WorldView calls this when it hurts a player).
 func play_attack() -> void:
@@ -164,14 +176,17 @@ func _process(delta: float) -> void:
 		animation.update(delta)       # keep falling over; never stand up into a walk cycle
 		return
 	var previous_position := position
+	if _turn_hold > 0.0:
+		_turn_hold -= delta
+		rotation.y = lerp_angle(rotation.y, _target_yaw, 1.0 - exp(-14.0 * delta))
 	if _has_target:
 		var direction := _target - position
 		direction.y = 0.0
-		if direction.length_squared() > 0.0004:
+		if direction.length_squared() > 0.0004 and _turn_hold <= 0.0:
 			_target_yaw = atan2(-direction.x, -direction.z)
 		var weight := 1.0 - exp(-SMOOTH * delta)
 		position = position.lerp(_target, weight)
-		rotation.y = lerp_angle(rotation.y, _target_yaw, weight)
+		if _turn_hold <= 0.0: rotation.y = lerp_angle(rotation.y, _target_yaw, weight)
 		if position.distance_to(_target) <= ARRIVAL_DISTANCE:
 			position = _target
 			_has_target = false

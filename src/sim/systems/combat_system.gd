@@ -95,4 +95,4 @@ static func deal_damage(sim: Simulation, pid: String, target_id: String, damage:
 			sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
 		PetSystem.on_kill(sim, pid, creature.get("pos", Vector3.ZERO))
 	else:
-		sim.emit_event({"type": Ids.EVT_CREATURE_DAMAGED, "creature": target_id, "hp": creature["hp"], "damage": damage, "crit": crit})
+		sim.emit_event({"type": Ids.EVT_CREATURE_DAMAGED, "creature": target_id, "hp": creature["hp"], "damage": damage, "crit": crit, "by": pid})
