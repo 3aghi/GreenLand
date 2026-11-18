@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   android-debug:
     runs-on: ubuntu-latest
@@ -93,9 +96,19 @@ jobs:
       - name: Verify APK output
         run: test -s build/GreenLand.apk
       - name: Upload APK
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: GreenLand-Android-debug
           path: build/GreenLand.apk
           if-no-files-found: error
           retention-days: 3
+      - name: Publish APK to rolling release (works even when artifact quota is full)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-debug
+          name: Latest debug APK
+          body: Auto-built from main (commit ${{ github.sha }}). Install GreenLand.apk on the phone.
+          files: build/GreenLand.apk
+          prerelease: true
