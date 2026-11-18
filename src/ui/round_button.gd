@@ -104,6 +104,11 @@ func _process(delta: float) -> void:
 			_hold_time = 0.0
 			held.emit()
 
+## Android may interrupt a held action without delivering its finger-up event.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _down:
+		_end(false)
+
 func _exit_tree() -> void:
 	if _finger != -999: UiKit.release(_finger, self)
 
