@@ -96,6 +96,11 @@ func run(t: TestCtx) -> void:
 	var ridge_distance := terrain_ridge._terrain_safe_distance(boom_pivot, boom_direction, 7.2)
 	t.check(ridge_distance < 7.2, "camera boom retracts before crossing a terrain ridge")
 	t.check(ridge_distance >= CameraRig.MIN_COLLISION_DISTANCE, "camera boom preserves a safe minimum distance")
+	var ridge_edge_distance := 2.0 / cos(0.48)
+	var refined_limit := ridge_edge_distance - CameraRig.BOOM_RETRACT_PADDING
+	var refinement_error := CameraRig.BOOM_SAMPLE_SPACING / pow(2.0, CameraRig.BOOM_REFINEMENT_STEPS)
+	t.check(ridge_distance <= refined_limit + 0.001, "camera boom never extends beyond the refined ridge clearance")
+	t.check(ridge_distance >= refined_limit - refinement_error - 0.01, "camera boom binary refinement avoids coarse over-retraction")
 
 	# Deep swimming moves the camera pivot below the waterline so SkyView can fade underwater.
 	var water_level := Rules.WATER_LEVEL
