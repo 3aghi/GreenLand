@@ -9,6 +9,12 @@ var client: GameClient
 var rain: CPUParticles3D
 var _weather := "clear"
 var _quality := "medium"
+var _wind := Vector2.ZERO
+var _wind_target := Vector2.ZERO
+var _gust_timer := 0.0
+var _lightning: OmniLight3D
+var _lightning_timer := 10.0
+var _lightning_flash := 0.0
 
 func _ready() -> void:
 	rain = CPUParticles3D.new()
@@ -24,27 +30,76 @@ func _ready() -> void:
 	rain.emission_box_extents = Vector3(24.0, 8.0, 24.0)
 	rain.position.y = 8.0
 	add_child(rain)
+	_lightning = OmniLight3D.new()
+	_lightning.name = "StormLightning"
+	_lightning.light_color = Color(0.72, 0.84, 1.0)
+	_lightning.light_energy = 0.0
+	_lightning.omni_range = 56.0
+	_lightning.shadow_enabled = false
+	_lightning.position = Vector3(0.0, 18.0, 0.0)
+	add_child(_lightning)
 
 func bind(p_client: GameClient) -> void:
 	client = p_client
 	if not client.event_received.is_connected(_on_event): client.event_received.connect(_on_event)
 
-func _process(_delta: float) -> void:
-	if client == null: return
-	var player: Dictionary = client.mirror.players.get(client.player_id, {})
-	if not player.is_empty(): global_position = player.get("pos", global_position)
+func _process(delta: float) -> void:
+	if client != null:
+		var player: Dictionary = client.mirror.players.get(client.player_id, {})
+		if not player.is_empty(): global_position = player.get("pos", global_position)
+	_update_wind(delta)
+	_update_lightning(delta)
+
+## Rain leans with a smoothed local gust; the direction is normalized so particle speed stays stable.
+func _update_wind(delta: float) -> void:
+	var wet := _weather == "rain" or _weather == "storm"
+	if wet:
+		_gust_timer -= maxf(delta, 0.0)
+		if _gust_timer <= 0.0:
+			var strength := 1.0 if _weather == "storm" else 0.45
+			_wind_target = Vector2(randf_range(-0.65, 0.65), randf_range(-0.65, 0.65)) * strength
+			_gust_timer = randf_range(1.8, 4.2) if _weather == "storm" else randf_range(3.5, 7.0)
+	else:
+		_wind_target = Vector2.ZERO
+	var response := 1.0 - exp(-1.4 * maxf(delta, 0.0))
+	_wind = _wind.lerp(_wind_target, response)
+	rain.direction = rain_direction_for_wind(_wind)
+
+## Storm flashes are local, short, shadowless and quality-scaled to avoid a costly global light.
+func _update_lightning(delta: float) -> void:
+	if _weather == "storm":
+		_lightning_timer -= maxf(delta, 0.0)
+		if _lightning_timer <= 0.0:
+			_lightning_flash = 1.0
+			_lightning_timer = randf_range(8.0, 16.0)
+	else:
+		_lightning_flash = maxf(0.0, _lightning_flash - maxf(delta, 0.0) * 8.0)
+	if _lightning != null:
+		_lightning.light_energy = _lightning_flash * (2.6 if _quality == "low" else 4.0)
+		_lightning.visible = _lightning_flash > 0.01
+
+static func rain_direction_for_wind(wind: Vector2) -> Vector3:
+	return Vector3(wind.x, -1.0, wind.y).normalized()
 
 func set_quality(level: String) -> void:
 	_quality = GraphicsQuality.normalise(level)
 	set_weather(_weather)
 
 func set_weather(value: String) -> void:
+	var previous := _weather
 	_weather = value
 	var profile := GraphicsQuality.profile_for(_quality)
 	rain.emitting = value == "rain" or value == "storm"
 	var base_amount := int(profile["rain_amount"])
 	rain.amount = int(round(float(base_amount) * (1.6 if value == "storm" else 1.0)))
 	rain.speed_scale = 1.5 if value == "storm" else 1.0
+	if value == "storm" and previous != "storm":
+		_lightning_timer = randf_range(3.0, 7.0)
+	if value != "storm":
+		_lightning_flash = 0.0
+		if _lightning != null:
+			_lightning.light_energy = 0.0
+			_lightning.visible = false
 
 func _on_event(ev: Dictionary) -> void:
 	if str(ev.get("type", "")) == Ids.EVT_WEATHER: set_weather(str(ev.get("weather", "clear")))
