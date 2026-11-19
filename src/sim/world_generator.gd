@@ -42,7 +42,9 @@ static func generate_chunk(sim: Simulation, chunk: Vector2i, chunk_size: float) 
 			if Vector2(x, z).length() < CLEARING_RADIUS: continue
 			if TerrainSampler.is_water(sim.world.world_seed, x, z): continue
 			if TerrainSampler.slope_at(sim.world.world_seed, x, z) > 0.65: continue
-			var biome := TerrainSampler.biome_at(sim.world.world_seed, x, z)
+			var map_profile: Dictionary = sim.data.get_def("maps", str(mid))
+			var profile_biome := str(map_profile.get("biome", ""))
+			var biome := profile_biome if sim.data.has_def("biomes", profile_biome) else TerrainSampler.biome_at(sim.world.world_seed, x, z)
 			var weights: Dictionary = sim.data.get_def("biomes", biome).get("nodes", {})
 			var total := 0.0
 			for node_id in weights: total += float(weights[node_id])

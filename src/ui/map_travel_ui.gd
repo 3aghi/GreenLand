@@ -9,7 +9,7 @@ var client: GameClient
 var body: VBoxContainer
 
 func _ready() -> void:
-	var parts: Array = PanelKit.scaffold(self, "Travel — 10 Maps", 1)
+	var parts: Array = PanelKit.scaffold(self, "Travel — 13 Maps", 1)
 	var column: VBoxContainer = parts[0]
 	var grid: GridContainer = parts[1]
 	body = VBoxContainer.new()
@@ -34,11 +34,17 @@ func _refresh() -> void:
 		cur, str(Game.data.get_def("maps", str(cur)).get("display_name", ""))
 	]
 	body.add_child(info)
-	for i in range(1, 11):
+	for i in range(1, Game.data.table("maps").size() + 1):
 		var def: Dictionary = Game.data.get_def("maps", str(i))
 		var b := Button.new()
 		var cost := int(def.get("portal_cost", 3))
+		var required_level := int(def.get("recommended_level", 1))
+		var player_level := int(me.get("level", 1))
 		b.text = "Map %d — %s  (%d coins)" % [i, str(def.get("display_name", "")), cost]
+		if required_level > 1: b.text += "  ·  Lv.%d" % required_level
+		if player_level < required_level:
+			b.disabled = true
+			b.text += "  [locked]"
 		if i == cur:
 			b.disabled = true
 			b.text += "  [here]"

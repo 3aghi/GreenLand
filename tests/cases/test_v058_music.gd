@@ -5,7 +5,7 @@ func run(t: TestCtx) -> void:
 	t.check(MusicDirector.track_for(1, false) == "map_1", "map 1 -> map_1")
 	t.check(MusicDirector.track_for(10, false) == "map_10", "map 10 -> map_10")
 	t.check(MusicDirector.track_for(0, false) == "map_1", "map ids below 1 clamp to map_1")
-	t.check(MusicDirector.track_for(99, false) == "map_10", "map ids above 10 clamp to map_10")
+	t.check(MusicDirector.track_for(99, false) == "map_13", "map ids above 13 clamp to map_13")
 	t.check(MusicDirector.track_for(5, true) == "flight", "flying always plays the flight theme")
 
 	var riding := {"mount_id": "c1", "mount_can_fly": true, "pos": Vector3(0, 10.0, 0)}

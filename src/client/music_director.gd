@@ -10,7 +10,7 @@ const FADE_SECONDS := 1.8
 const CHECK_INTERVAL := 0.4
 const FLIGHT_ENTER_HEIGHT := 1.5   # metres above terrain to start the flight theme
 const FLIGHT_EXIT_HEIGHT := 0.6    # hysteresis: stay in the flight theme until we are almost on the ground
-const MAP_COUNT := 10
+const MAP_COUNT := 13
 const MIX_DB := -3.0               # leave headroom for sound effects
 
 var audio: AudioManager

@@ -25,7 +25,10 @@ func tick(sim: Simulation, _dt: float) -> void:
 			var z := ppos.z + sin(angle) * distance
 			if TerrainSampler.is_water(sim.world.world_seed, x, z): continue
 			if TerrainSampler.slope_at(sim.world.world_seed, x, z) > 0.8: continue
-			var biome := TerrainSampler.biome_at(sim.world.world_seed, x, z)
+			var map_id := int(player.get("map_id", 1))
+			var map_profile: Dictionary = sim.data.get_def("maps", str(map_id))
+			var profile_biome := str(map_profile.get("biome", ""))
+			var biome := profile_biome if sim.data.has_def("biomes", profile_biome) else TerrainSampler.biome_at(sim.world.world_seed, x, z)
 			var weights: Dictionary = sim.data.get_def("biomes", biome).get("creatures", {})
 			var creature_id := _choose(sim, weights)
 			if night and sim.rng.randf() < 0.35:

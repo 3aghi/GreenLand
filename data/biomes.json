@@ -32,9 +32,9 @@
       "brown_horse": 1.6,
       "white_horse": 0.3,
       "bull": 0.8,
-      "sheep": 2.0,
+      "sheep": 2,
       "wolf": 0.8,
-      "boar": 1.0,
+      "boar": 1,
       "imp": 0.5,
       "skeleton": 0.4,
       "horse": 0.6
@@ -55,11 +55,11 @@
     "creatures": {
       "woolpuff": 1,
       "chicken": 0.5,
-      "sheep": 2.0,
-      "cow": 1.0,
+      "sheep": 2,
+      "cow": 1,
       "pig": 1.2,
       "wolf": 0.8,
-      "boar": 1.0,
+      "boar": 1,
       "imp": 0.5,
       "skeleton": 0.4,
       "horse": 0.6
@@ -84,12 +84,12 @@
       "night_slime": 0.5,
       "grey_wolf": 0.6,
       "frost_lynx": 0.35,
-      "chicken": 2.0,
+      "chicken": 2,
       "sheep": 1.5,
-      "cow": 1.0,
+      "cow": 1,
       "pig": 1.2,
       "wolf": 0.8,
-      "boar": 1.0,
+      "boar": 1,
       "imp": 0.5,
       "skeleton": 0.4
     }
@@ -99,7 +99,7 @@
     "temperature": 12,
     "color": "#2E7A4A",
     "nodes": {
-      "pine_tree": 2.0,
+      "pine_tree": 2,
       "berry_bush": 0.5,
       "moonbloom_plant": 0.15,
       "boulder": 0.3,
@@ -116,14 +116,14 @@
       "brown_bear": 1.2,
       "rabbit": 2,
       "night_slime": 1,
-      "grey_wolf": 1.0,
+      "grey_wolf": 1,
       "frost_lynx": 0.18,
-      "chicken": 2.0,
+      "chicken": 2,
       "sheep": 1.5,
-      "cow": 1.0,
+      "cow": 1,
       "pig": 1.2,
       "wolf": 1.5,
-      "boar": 1.0,
+      "boar": 1,
       "imp": 0.5,
       "skeleton": 0.4
     }
@@ -133,7 +133,7 @@
     "temperature": 33,
     "color": "#5A4A44",
     "nodes": {
-      "boulder": 1.0,
+      "boulder": 1,
       "iron_vein": 0.8,
       "gold_vein": 0.3,
       "crystal_node": 0.2,
@@ -144,12 +144,12 @@
       "tusk_boar": 1,
       "rock_golem": 1,
       "cinder_hawk": 0.28,
-      "chicken": 2.0,
+      "chicken": 2,
       "sheep": 1.5,
-      "cow": 1.0,
+      "cow": 1,
       "pig": 1.2,
       "wolf": 0.8,
-      "boar": 1.0,
+      "boar": 1,
       "imp": 0.5,
       "skeleton": 0.4
     }
@@ -159,7 +159,7 @@
     "temperature": 20,
     "color": "#2F8FD6",
     "nodes": {
-      "coral_cluster": 1.0,
+      "coral_cluster": 1,
       "mossback_shell": 0.25,
       "seaweed_patch": 0.9,
       "moss_patch": 0.22
@@ -167,12 +167,12 @@
     "creatures": {
       "reef_ray": 4,
       "mossback_turtle": 0.8,
-      "chicken": 2.0,
+      "chicken": 2,
       "sheep": 1.5,
-      "cow": 1.0,
+      "cow": 1,
       "pig": 1.2,
       "wolf": 0.8,
-      "boar": 1.0,
+      "boar": 1,
       "imp": 0.5,
       "skeleton": 0.4
     }
@@ -191,14 +191,67 @@
       "frost_lynx": 1.1,
       "brown_bear": 0.25,
       "shadow_wolf": 0.45,
-      "chicken": 2.0,
+      "glacial_wyrm": 0.08,
+      "chicken": 2,
       "sheep": 1.5,
-      "cow": 1.0,
+      "cow": 1,
       "pig": 1.2,
       "wolf": 0.8,
-      "boar": 1.0,
+      "boar": 1,
       "imp": 0.5,
       "skeleton": 0.4
+    }
+  },
+  "floating_isles": {
+    "name_key": "biome.floating_isles",
+    "temperature": 9,
+    "color": "#9BCBE5",
+    "nodes": {
+      "crystal_node": 0.42,
+      "sunpetal_patch": 0.55,
+      "hawk_nest": 0.18,
+      "beehive": 0.12,
+      "moonbloom_plant": 0.16
+    },
+    "creatures": {
+      "sky_stag": 1.3,
+      "woolpuff": 1.8,
+      "cinder_hawk": 0.16,
+      "grey_wolf": 0.08
+    }
+  },
+  "ember_depths": {
+    "name_key": "biome.ember_depths",
+    "temperature": 42,
+    "color": "#9B4934",
+    "nodes": {
+      "boulder": 0.8,
+      "gold_vein": 0.24,
+      "copper_vein": 0.5,
+      "crystal_node": 0.18
+    },
+    "creatures": {
+      "imp": 1,
+      "rock_golem": 0.55,
+      "skeleton": 0.4,
+      "cinder_hawk": 0.18
+    }
+  },
+  "sunken_reach": {
+    "name_key": "biome.sunken_reach",
+    "temperature": 17,
+    "color": "#1C527A",
+    "nodes": {
+      "coral_cluster": 0.8,
+      "seaweed_patch": 1,
+      "mossback_shell": 0.28,
+      "glimmer_mushroom_patch": 0.16,
+      "reed_patch": 0.22
+    },
+    "creatures": {
+      "reef_ray": 3.2,
+      "mossback_turtle": 1.1,
+      "glacial_wyrm": 0.12
     }
   }
 }
