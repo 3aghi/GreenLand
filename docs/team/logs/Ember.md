@@ -38,3 +38,7 @@ DONE: CreatureMedium (land/surface/aquatic/amphibious/air/all) drives creature A
 CHANGE: wild flying creatures now hover at fly_height instead of terrain height.
 PROBLEMS: new models not yet rendered in a screenshot; kraken uses BossPhasesSystem only if boss flag is honoured (tested spawn, not full fight).
 NEXT: render shot of new models, underwater resources (kelp, pearls), coral/jellyfish (Lyra).
+
+## 2026-11-19 — Ember — seabed resources
+DONE: SeabedNodesSystem (existing underwater nodes never spawned because habitats skip water); new nodes pearl_oyster/kelp_forest/sunken_chest, items pearl/black_pearl/coral_shard/kelp, loot tables, reef_trader buys them, vertical gather reach (Rules.GATHER_REACH_V), procedural node models, tools/shot/sea_lineup, otter model rescaled. Tests green (4511), check_all OK.
+NEXT: Colora map using dive (Cedar), jellyfish/coral models (Lyra), fight test for kraken.

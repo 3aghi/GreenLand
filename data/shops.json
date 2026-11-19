@@ -163,7 +163,11 @@
       "raw_meat": 3,
       "sunpetal": 5,
       "egg": 3,
-      "apple": 3
+      "apple": 3,
+      "pearl": 40,
+      "black_pearl": 160,
+      "coral_shard": 12,
+      "kelp": 3
     },
     "sells": {
       "fishing_rod": 55,

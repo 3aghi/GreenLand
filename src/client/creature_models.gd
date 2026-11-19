@@ -156,8 +156,8 @@ static func _quad_spec(id: String) -> Dictionary:
 				"neck_ang": 0.45, "nl": 0.26, "thigh": 0.85, "hw": 0.12, "hh": 0.125, "hl": 0.3, "sl": 0.2, "ear": "point_tall", "tail": "bushy", "hoof": false, "tail_col": c.darkened(0.2),
 				"ruff": c.lightened(0.1), "eye_glow": Color("#FF3030") if id == "shadow_wolf" else Color(0, 0, 0, 0)}, true)
 		"river_otter":
-			sp.merge({"coat": Color("#7A5A3C"), "belly": Color("#D8C2A0"), "legc": Color("#5A4028"), "bl": 0.5, "bh": 0.17, "bw": 0.13, "legl": 0.16, "legt": 0.045,
-				"neck_ang": 0.45, "nl": 0.12, "hw": 0.1, "hh": 0.09, "hl": 0.2, "sl": 0.1, "ear": "side", "tail": "short", "hoof": false, "tail_col": Color("#6A4C32"), "muzzle": Color("#D8C2A0")}, true)
+			sp.merge({"coat": Color("#7A5A3C"), "belly": Color("#D8C2A0"), "legc": Color("#5A4028"), "bl": 0.95, "bh": 0.3, "bw": 0.22, "legl": 0.28, "legt": 0.07,
+				"neck_ang": 0.45, "nl": 0.2, "hw": 0.18, "hh": 0.16, "hl": 0.32, "sl": 0.16, "ear": "side", "tail": "short", "hoof": false, "tail_col": Color("#6A4C32"), "muzzle": Color("#D8C2A0")}, true)
 		"gl_fox":
 			sp.merge({"coat": Color("#D2762E"), "belly": Color("#F4E6D0"), "legc": Color("#3B2A22"), "bl": 0.4, "bh": 0.2, "bw": 0.14, "legl": 0.3, "legt": 0.04,
 				"neck_ang": 0.5, "nl": 0.16, "hw": 0.09, "hh": 0.09, "hl": 0.2, "sl": 0.15, "ear": "point_tall", "tail": "bushy_big", "hoof": false, "tail_col": Color("#D2762E"),

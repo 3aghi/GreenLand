@@ -313,3 +313,4 @@
 - MAIN APK: main run `44324946397` completed all tests (**4144 passed / 0 failed**), Android export/signature verification and rolling release publication succeeded. This APK is main-only, not PR #19.
 - NON-FAILING CONSOLE ISSUE: `test_item_icons.gd` still emits repeated `Drawing is only allowed inside this node's _draw()` errors from `src/ui/item_icon_shapes.gd`; outside Quill ownership, notify Ember/Atlas. Test runner still reported 0 failed.
 - `tools/bench/streaming_bench.tscn` has not been run; keep its benchmark item in VERIFY. Android device FPS/RSS/touch feel remain unverified.
+- DONE (Ember, 2026-11-19) اقتصاد زیر آب: SeabedNodesSystem (جلبک/مرجان/صدف مروارید/صندوق غرق‌شده روی بستر، اسپاون قطعی بر اساس سلول)، آیتم‌های pearl/black_pearl/coral_shard/kelp، خرید توسط reef_trader. VERIFY: tests/cases/test_seabed_nodes.gd.

@@ -144,6 +144,12 @@
         "min": 1,
         "max": 2,
         "chance": 1.0
+      },
+      {
+        "item": "coral_shard",
+        "min": 1,
+        "max": 2,
+        "chance": 0.7
       }
     ]
   },
@@ -934,6 +940,78 @@
         "min": 1,
         "max": 1,
         "chance": 0.12
+      }
+    ]
+  },
+  "loot_pearl_oyster": {
+    "entries": [
+      {
+        "item": "shell",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "pearl",
+        "min": 1,
+        "max": 1,
+        "chance": 0.65
+      },
+      {
+        "item": "black_pearl",
+        "min": 1,
+        "max": 1,
+        "chance": 0.07
+      }
+    ]
+  },
+  "loot_kelp": {
+    "entries": [
+      {
+        "item": "kelp",
+        "min": 2,
+        "max": 4,
+        "chance": 1.0
+      },
+      {
+        "item": "seaweed",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      }
+    ]
+  },
+  "loot_sunken_chest": {
+    "entries": [
+      {
+        "item": "coin",
+        "min": 25,
+        "max": 80,
+        "chance": 1.0
+      },
+      {
+        "item": "pearl",
+        "min": 1,
+        "max": 3,
+        "chance": 0.8
+      },
+      {
+        "item": "treasure_scroll",
+        "min": 1,
+        "max": 1,
+        "chance": 0.35
+      },
+      {
+        "item": "black_pearl",
+        "min": 1,
+        "max": 1,
+        "chance": 0.2
+      },
+      {
+        "item": "air_bubble_potion",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
       }
     ]
   }

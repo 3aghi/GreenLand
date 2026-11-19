@@ -10,6 +10,38 @@
         "breath": 150
       },
       "weight": 0.3
+    },
+    "pearl": {
+      "name_key": "item.pearl",
+      "category": "material",
+      "rarity": "rare",
+      "stack": 99,
+      "icon": "items/pearl",
+      "weight": 0.1
+    },
+    "black_pearl": {
+      "name_key": "item.black_pearl",
+      "category": "material",
+      "rarity": "epic",
+      "stack": 99,
+      "icon": "items/black_pearl",
+      "weight": 0.1
+    },
+    "coral_shard": {
+      "name_key": "item.coral_shard",
+      "category": "material",
+      "rarity": "uncommon",
+      "stack": 99,
+      "icon": "items/coral_shard",
+      "weight": 0.3
+    },
+    "kelp": {
+      "name_key": "item.kelp",
+      "category": "material",
+      "rarity": "common",
+      "stack": 99,
+      "icon": "items/kelp",
+      "weight": 0.2
     }
   },
   "recipes": {
@@ -229,6 +261,35 @@
       "medium": "aquatic",
       "depth_pref": 0.7,
       "xp": 600
+    }
+  },
+  "resource_nodes": {
+    "pearl_oyster": {
+      "name_key": "node.pearl_oyster",
+      "loot_table": "loot_pearl_oyster",
+      "hits": 3,
+      "respawn_seconds": 420,
+      "tool": "",
+      "tool_tier": 0,
+      "underwater": true
+    },
+    "kelp_forest": {
+      "name_key": "node.kelp_forest",
+      "loot_table": "loot_kelp",
+      "hits": 2,
+      "respawn_seconds": 120,
+      "tool": "",
+      "tool_tier": 0,
+      "underwater": true
+    },
+    "sunken_chest": {
+      "name_key": "node.sunken_chest",
+      "loot_table": "loot_sunken_chest",
+      "hits": 2,
+      "respawn_seconds": 1500,
+      "tool": "",
+      "tool_tier": 0,
+      "underwater": true
     }
   }
 }

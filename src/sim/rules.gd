@@ -8,6 +8,7 @@ class_name Rules
 extends RefCounted
 
 const GATHER_REACH := 4.0
+const GATHER_REACH_V := 3.5     # vertical reach for seabed nodes
 const ATTACK_REACH := 3.2
 const INTERACT_REACH := 3.5
 const STATION_REACH := 5.0

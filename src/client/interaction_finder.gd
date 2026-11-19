@@ -61,7 +61,9 @@ static func pick(mirror: WorldState, pid: String, data: GameData = null, terrain
 		var n: Dictionary = mirror.nodes[nid]
 		if not bool(n.get("alive", true)):
 			continue
-		var s := _score(pos, fwd, n["pos"] as Vector3, Rules.GATHER_REACH)
+		var npos3: Vector3 = n["pos"]
+		if npos3.y < -0.5 and absf(npos3.y - pos.y) > Rules.GATHER_REACH_V: continue      # seabed node out of vertical reach
+		var s := _score(pos, fwd, npos3, Rules.GATHER_REACH)
 		if s < best_score:
 			best_score = s
 			best = _entry("node", str(nid), str(n.get("type", "")), "gather", "resource_nodes", data, pos, n["pos"] as Vector3)

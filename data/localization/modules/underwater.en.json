@@ -11,5 +11,12 @@
   "creature.silver_dolphin": "Silver Dolphin",
   "creature.ink_octopus": "Ink Octopus",
   "creature.tempest_serpent": "Tempest Serpent",
-  "creature.kraken": "Kraken"
+  "creature.kraken": "Kraken",
+  "item.pearl": "Pearl",
+  "item.black_pearl": "Black Pearl",
+  "item.coral_shard": "Coral Shard",
+  "item.kelp": "Kelp",
+  "node.pearl_oyster": "Pearl Oyster",
+  "node.kelp_forest": "Kelp Forest",
+  "node.sunken_chest": "Sunken Chest"
 }

@@ -11,5 +11,12 @@
   "creature.silver_dolphin": "دلفین نقره‌ای",
   "creature.ink_octopus": "اختاپوس مرکبی",
   "creature.tempest_serpent": "مار طوفان",
-  "creature.kraken": "کراکن"
+  "creature.kraken": "کراکن",
+  "item.pearl": "مروارید",
+  "item.black_pearl": "مروارید سیاه",
+  "item.coral_shard": "تکه مرجان",
+  "item.kelp": "جلبک دریایی",
+  "node.pearl_oyster": "صدف مروارید",
+  "node.kelp_forest": "جنگل جلبک",
+  "node.sunken_chest": "صندوق غرق‌شده"
 }

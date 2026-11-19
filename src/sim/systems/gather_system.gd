@@ -43,7 +43,9 @@ func _cmd_gather(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		return Simulation.fail("no_stamina")
 	var node_def := sim.data.get_def("resource_nodes", str(n["type"]))
 	if bool(node_def.get("night_only", false)) and not TimeSystem.is_night(w.hour): return Simulation.fail("night_only")
-	if bool(node_def.get("underwater", false)) and not TerrainSampler.is_water(w.world_seed, ppos.x, ppos.z): return Simulation.fail("need_water")
+	if bool(node_def.get("underwater", false)):
+		if not TerrainSampler.is_water(w.world_seed, ppos.x, ppos.z): return Simulation.fail("need_water")
+		if absf(ppos.y - npos.y) > Rules.GATHER_REACH_V: return Simulation.fail("too_far")      # a diver must be level with the seabed node
 	var required_tool := str(node_def.get("tool", ""))
 	var tool_power := 1
 	if not required_tool.is_empty():

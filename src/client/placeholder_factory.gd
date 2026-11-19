@@ -214,6 +214,22 @@ static func _make_node(id: String) -> Node3D:
 				var branch := _cyl(0.035, 0.045, 0.9, Color("#765038"), Vector3(cos(a) * 0.42, 0.12, sin(a) * 0.42), 4)
 				branch.rotation.z = cos(a) * 0.5; branch.rotation.x = sin(a) * 0.5; n.add_child(branch)
 			n.add_child(_sphere(0.25, Color("#D17A42"), Vector3(0, 0.22, 0)))
+		"kelp_forest":
+			for i in 9:
+				var a := float(i) / 9.0 * TAU
+				var h := 1.8 + float(i % 4) * 0.7
+				var blade := _capsule(0.07, h, Color("#5E7F2A").lerp(Color("#9BB440"), float(i % 3) / 3.0), Vector3(cos(a) * 0.35, h * 0.5, sin(a) * 0.35))
+				blade.rotation.z = cos(a) * 0.14; blade.rotation.x = sin(a) * 0.14; n.add_child(blade)
+		"pearl_oyster":
+			var lower := _sphere(0.5, Color("#B79F86"), Vector3(0, 0.18, 0)); lower.scale = Vector3(1.0, 0.45, 0.85); n.add_child(lower)
+			var upper := _sphere(0.5, Color("#CDB79C"), Vector3(0, 0.4, -0.08)); upper.scale = Vector3(1.0, 0.3, 0.85); upper.rotation.x = -0.35; n.add_child(upper)
+			n.add_child(_sphere(0.17, Color("#FFF6EC"), Vector3(0, 0.32, 0.12), true))
+		"sunken_chest":
+			n.add_child(_box(Vector3(0.95, 0.5, 0.6), Color("#5A4030"), Vector3(0, 0.25, 0)))
+			var lid := _cyl(0.3, 0.3, 0.95, Color("#6E4F3A"), Vector3(0, 0.55, 0), 8); lid.rotation.z = PI * 0.5; n.add_child(lid)
+			n.add_child(_box(Vector3(0.12, 0.62, 0.64), Color("#B79A4A"), Vector3(0.28, 0.3, 0)))
+			n.add_child(_box(Vector3(0.12, 0.62, 0.64), Color("#B79A4A"), Vector3(-0.28, 0.3, 0)))
+			n.add_child(_sphere(0.09, Color("#F2D060"), Vector3(0, 0.5, 0.32), true))
 		"coral_cluster":
 			for i in 5:
 				var a := float(i) / 5.0 * TAU
