@@ -8,11 +8,11 @@
 | 3 | World, exploration and vehicles | 14 | 0 | 0 | 14 |
 | 4 | Local Wi-Fi / hotspot multiplayer | 11 | 0 | 0 | 11 |
 | 5 | Online dedicated server | 8 | 0 | 0 | 8 |
-| 6 | Art, audio and polish | 28 | 1 | 0 | 29 |
+| 6 | Art, audio and polish | 29 | 1 | 0 | 30 |
 | 7 | ? | 17 | 2 | 0 | 19 |
 | 8 | ? | 7 | 0 | 0 | 7 |
 | 9 | ? | 34 | 0 | 0 | 34 |
-| all | | 194 | 3 | 0 | 197 |
+| all | | 195 | 3 | 0 | 198 |
 
 Weighted completion: 99.2%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 

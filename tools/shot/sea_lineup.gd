@@ -20,6 +20,13 @@ func _ready() -> void:
 	add_child(sun)
 	var group := args[1] if args.size() > 1 else "creatures"
 	var x := 0.0
+	if group == "minerals":
+		for id in NodeModels.IDS:
+			var n := AssetCatalog.make_visual("node", id)
+			n.position = Vector3(x, 0, 0)
+			n.rotation.y = deg_to_rad(30)
+			add_child(n)
+			x += 2.4
 	for id in (["river_otter", "tide_turtle", "silver_dolphin", "ink_octopus", "tempest_serpent", "kraken"] if group == "creatures" else []):
 		var m := AssetCatalog.make_visual("creature", id)
 		m.position = Vector3(x, 0, 0)
@@ -35,7 +42,7 @@ func _ready() -> void:
 	var cam := Camera3D.new()
 	add_child(cam)
 	var w := maxf(x, 6.0)
-	cam.position = Vector3(w * 0.5 - 1.0, w * 0.18, w * 0.55)
+	cam.position = Vector3(w * 0.5 - 1.0, w * 0.12, w * 0.3)
 	cam.look_at(Vector3(w * 0.5 - 1.0, 1.0, 0))
 	cam.fov = 55
 

@@ -125,6 +125,9 @@ static func _make_node(id: String) -> Node3D:
 	var plant := PlantModels.make(id)
 	if plant != null:
 		return plant
+	var bespoke := NodeModels.make(id)
+	if bespoke != null:
+		return bespoke
 	var n := Node3D.new()
 	match id:
 		"oak_tree":
