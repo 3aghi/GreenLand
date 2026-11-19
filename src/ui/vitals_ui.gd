@@ -1,7 +1,7 @@
 # STATUS: DONE
 # PHASE: 6
 # DEPENDS: net/game_client.gd, ui/ui_icons.gd
-# SPEC: Top-right cluster: network ping (wifi arcs + ms) and three ring gauges (health, hunger, thirst)
+# SPEC: Top-right cluster: device FPS (always) + network ping (only when online) and three ring gauges (health, hunger, thirst)
 #   with low-value warning colours.
 class_name VitalsUI
 extends Control
@@ -15,6 +15,8 @@ var client: GameClient
 var values := [100.0, 100.0, 100.0, 100.0]
 var max_hp := 100.0
 var ping_ms := -1.0
+var fps := 0
+var online := false          # true only over a real network connection (offline play has no ping)
 var _timer := 0.0
 
 func _ready() -> void:
@@ -32,6 +34,7 @@ func _process(delta: float) -> void:
 		refresh()
 
 func refresh() -> void:
+	fps = int(Engine.get_frames_per_second())
 	if client == null: return
 	var player: Dictionary = client.mirror.players.get(client.player_id, {})
 	if player.is_empty(): return
@@ -39,6 +42,7 @@ func refresh() -> void:
 		values[i] = float(player.get(KEYS[i], 100.0))
 	max_hp = maxf(1.0, float(player.get("max_hp", 100.0)))
 	ping_ms = client.net_stats.ping_ms
+	online = not (client.transport is LoopbackTransport)
 	queue_redraw()
 
 func _draw() -> void:
@@ -46,16 +50,21 @@ func _draw() -> void:
 	var w := size.x
 	var y := 40.0
 	var xs := [w - 228.0, w - 168.0, w - 108.0, w - 48.0]
-	# ping
-	# Placed left of the first gauge (heart is at w-228); the old w-232 made the ping overlap it.
+	# FPS of the player's device (always) and, only when connected over a real network, the ping.
 	var px := w - 228.0 - GAUGE_R - 36.0
-	var pcol := Color(0.45, 1.0, 0.5) if ping_ms >= 0.0 and ping_ms < 120.0 else (Color(1.0, 0.85, 0.3) if ping_ms >= 0.0 and ping_ms < 220.0 else Color(1.0, 0.35, 0.3))
-	for i in 3:
-		draw_arc(Vector2(px, y + 12.0), 8.0 + float(i) * 7.0, -PI * 0.8, -PI * 0.2, 10, pcol, 3.0, true)
-	draw_circle(Vector2(px, y + 12.0), 2.6, pcol)
-	var txt := ("%dms" % int(ping_ms)) if ping_ms >= 0.0 else "--"
-	draw_string_outline(font, Vector2(px - 20.0, y + 36.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 4, Color(0, 0, 0, 0.9))
-	draw_string(font, Vector2(px - 20.0, y + 36.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, pcol)
+	var fcol := Color(0.45, 1.0, 0.5) if fps >= 50 else (Color(1.0, 0.85, 0.3) if fps >= 30 else Color(1.0, 0.35, 0.3))
+	var ftxt := "%d FPS" % fps
+	draw_string_outline(font, Vector2(px - 26.0, y + 8.0), ftxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0, 0, 0, 0.9))
+	draw_string(font, Vector2(px - 26.0, y + 8.0), ftxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, fcol)
+	if online:
+		var py := y + 22.0
+		var pcol := Color(0.45, 1.0, 0.5) if ping_ms >= 0.0 and ping_ms < 120.0 else (Color(1.0, 0.85, 0.3) if ping_ms >= 0.0 and ping_ms < 220.0 else Color(1.0, 0.35, 0.3))
+		for i in 3:
+			draw_arc(Vector2(px - 14.0, py + 10.0), 5.0 + float(i) * 4.0, -PI * 0.8, -PI * 0.2, 10, pcol, 2.0, true)
+		draw_circle(Vector2(px - 14.0, py + 10.0), 1.8, pcol)
+		var txt := ("%dms" % int(ping_ms)) if ping_ms >= 0.0 else "--"
+		draw_string_outline(font, Vector2(px - 2.0, py + 14.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0, 0, 0, 0.9))
+		draw_string(font, Vector2(px - 2.0, py + 14.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, pcol)
 	for i in KEYS.size():
 		var c := Vector2(xs[i], y)
 		var v := clampf(values[i] / (max_hp if i == 0 else 100.0), 0.0, 1.0)

@@ -6,9 +6,9 @@
 #               title bar, round shortcut row (quests, build, map, market, equipment)
 #   left      : crafting hammer, pets paw, emote/chat/social column, account id
 #   bottom-left: joystick (TouchJoystick, separate node)
-#   top-right : ping + health/hunger/thirst rings, pause button
+#   top-right : FPS (+ ping when online) + health/hunger/thirst rings, pause button
 #   right     : ActionButtonsUI cluster
-#   bottom    : chat strip + hotbar (10 slots, swap, backpack); FPS counter bottom-right
+#   bottom    : chat strip + hotbar (10 slots, swap, backpack)
 #   See docs/UI_REFERENCE.md for the measured reference layout.
 class_name HudUI
 extends Control
@@ -93,6 +93,7 @@ func _ready() -> void:
 	fps_label = UiKit.make_label("FPS", 12, Color(1, 1, 1, 0.8), 3)
 	UiKit.place(fps_label, Vector2(1.0, 1.0), Vector2(-40.0, -10.0), Vector2(80.0, 18.0))
 	fps_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	fps_label.visible = false          # the FPS counter now lives in the top-right VitalsUI cluster
 	add_child(fps_label)
 
 func _round(kind: String, radius: float, anchor: Vector2, offset: Vector2, style_teal: bool = true) -> RoundButton:

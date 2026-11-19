@@ -54,7 +54,8 @@
     "respawn_seconds": 180,
     "tool": "",
     "tool_tier": 0,
-    "night_only": true
+    "night_only": true,
+    "water_plant": true
   },
   "reed_patch": {
     "name_key": "node.reed_patch",
@@ -62,7 +63,8 @@
     "hits": 2,
     "respawn_seconds": 60,
     "tool": "sickle",
-    "tool_tier": 0
+    "tool_tier": 0,
+    "water_plant": true
   },
   "clay_bank": {
     "name_key": "node.clay_bank",

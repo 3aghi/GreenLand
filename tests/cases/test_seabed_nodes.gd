@@ -10,6 +10,7 @@ func _shore(seed: int) -> Dictionary:
 	return {}
 
 func run(t: TestCtx) -> void:
+	run_shallow(t)
 	var data := GameData.new()
 	t.check(data.load_all(), "game data loads")
 	var seed := 12345
@@ -96,3 +97,31 @@ func run(t: TestCtx) -> void:
 	for nid in sim.world.nodes:
 		if (sim.world.nodes[nid] as Dictionary).has("uw_cell") and bool((sim.world.nodes[nid] as Dictionary)["alive"]) and int((sim.world.nodes[nid] as Dictionary)["hp"]) == int((sim.world.nodes[nid] as Dictionary)["max_hp"]): left += 1
 	t.check(left < before, "untouched nodes far from every player unload (%d -> %d)" % [before, left])
+
+func run_shallow(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	var seed := 777
+	var n := 0
+	for cx in range(-60, 60):
+		for cz in range(-60, 60):
+			var a := SeabedNodesSystem.roll_shallow(seed, cx, cz)
+			if a.is_empty(): continue
+			n += 1
+			var pos: Vector3 = a["pos"]
+			t.check(TerrainSampler.is_water(seed, pos.x, pos.z), "water plant %s is in the water" % a["type"]) if n < 6 else null
+			if not TerrainSampler.is_water(seed, pos.x, pos.z): t.check(false, "water plant on dry land at %s" % str(pos))
+	t.check(bool(data.get_def("resource_nodes", "reed_patch").get("water_plant", false)) and bool(data.get_def("resource_nodes", "moonbloom_plant").get("water_plant", false)), "reeds and moon lotus are water plants")
+	# the land generator never places them; a stranded one from an old save is removed
+	var sim := Simulation.new(data)
+	sim.add_player("a", "P")
+	var land := Vector3(3, TerrainSampler.height_at(sim.world.world_seed, 3, 3), 3)
+	var bad := sim.spawn_node("moonbloom_plant", land)
+	for i in 60: sim.step()
+	t.check(not sim.world.nodes.has(bad), "a moon lotus stranded on dry land is removed")
+	var on_land := 0
+	for nid in sim.world.nodes:
+		var nn: Dictionary = sim.world.nodes[nid]
+		var np: Vector3 = nn["pos"]
+		if bool(data.get_def("resource_nodes", str(nn["type"])).get("water_plant", false)) and not TerrainSampler.is_water(sim.world.world_seed, np.x, np.z): on_land += 1
+	t.eq(on_land, 0, "no water plant stands on land")
