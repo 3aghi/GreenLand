@@ -43,7 +43,7 @@ func _cmd_reel(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
 		InventoryOps.remove(player["inv"], "ornamental_bait", 1)
 		fish_id = ["glassfin", "moon_koi", "coral_betta"][sim.rng.randi_range(0, 2)]
 	else:
-		if biome == "shore": fish_id = "shore_fish"
+		if biome == "shore": fish_id = "gl_raw_fish" if sim.rng.randf() < 0.25 else "shore_fish"
 		if biome == "coral_reef" and sim.rng.randf() < 0.18: fish_id = "thunderfin"
 		if biome == "sunken_reach" and sim.rng.randf() < 0.26: fish_id = "thunderfin"
 		if biome == "sunken_reach" and fish_id == "reef_fish": fish_id = "deep_fish"

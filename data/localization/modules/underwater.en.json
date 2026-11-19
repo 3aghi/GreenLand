@@ -18,5 +18,7 @@
   "item.kelp": "Kelp",
   "node.pearl_oyster": "Pearl Oyster",
   "node.kelp_forest": "Kelp Forest",
-  "node.sunken_chest": "Sunken Chest"
+  "node.sunken_chest": "Sunken Chest",
+  "recipe.compost_soil": "Compost Soil",
+  "recipe.milk_bottle": "Milk Bottle"
 }

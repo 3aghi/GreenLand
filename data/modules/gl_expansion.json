@@ -773,7 +773,7 @@
     },
     "gl_honey_hive": {
       "name_key": "node.gl_honey_hive",
-      "loot_table": "loot_berry_bush",
+      "loot_table": "loot_gl_honey",
       "hits": 4,
       "respawn_seconds": 240,
       "tool": "axe",
@@ -781,7 +781,7 @@
     },
     "gl_cotton_patch": {
       "name_key": "node.gl_cotton_patch",
-      "loot_table": "loot_wheat_patch",
+      "loot_table": "loot_gl_cotton",
       "hits": 2,
       "respawn_seconds": 180,
       "tool": "sickle",
@@ -797,7 +797,7 @@
     },
     "gl_silver_cluster": {
       "name_key": "node.gl_silver_cluster",
-      "loot_table": "loot_iron_vein",
+      "loot_table": "loot_gl_silver",
       "hits": 7,
       "respawn_seconds": 300,
       "tool": "pickaxe",
@@ -805,7 +805,7 @@
     },
     "gl_obsidian_cluster": {
       "name_key": "node.gl_obsidian_cluster",
-      "loot_table": "loot_crystal_node",
+      "loot_table": "loot_gl_obsidian",
       "hits": 8,
       "respawn_seconds": 360,
       "tool": "pickaxe",
@@ -813,7 +813,7 @@
     },
     "gl_herb_patch": {
       "name_key": "node.gl_herb_patch",
-      "loot_table": "loot_mushroom_patch",
+      "loot_table": "loot_gl_herb",
       "hits": 2,
       "respawn_seconds": 120,
       "tool": "sickle",

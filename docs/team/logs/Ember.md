@@ -42,3 +42,7 @@ NEXT: render shot of new models, underwater resources (kelp, pearls), coral/jell
 ## 2026-11-19 — Ember — seabed resources
 DONE: SeabedNodesSystem (existing underwater nodes never spawned because habitats skip water); new nodes pearl_oyster/kelp_forest/sunken_chest, items pearl/black_pearl/coral_shard/kelp, loot tables, reef_trader buys them, vertical gather reach (Rules.GATHER_REACH_V), procedural node models, tools/shot/sea_lineup, otter model rescaled. Tests green (4511), check_all OK.
 NEXT: Colora map using dive (Cedar), jellyfish/coral models (Lyra), fight test for kraken.
+
+## 2026-11-19 — Ember — progression audit (took Nova's unclaimed P0)
+DONE: tools/progression_audit.py (fixpoint reachability; wired into check_all). Found: fresh_water had no source (health potion etc. uncraftable), soil, milk_bottle, 4 gear items with no recipe, wrong station, gl_* nodes borrowing unrelated loot. Fixed all (inventory_system drink bottles water, data/modules/progression_fixes.json, loot tables). 6873 tests green.
+NEXT: ping/net_stats loopback bug (Orion P0).

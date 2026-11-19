@@ -1,0 +1,69 @@
+{
+  "recipes": {
+    "linen_shirt": {
+      "station": "workbench",
+      "inputs": {
+        "cloth": 4,
+        "rope": 1
+      },
+      "outputs": {
+        "linen_shirt": 1
+      },
+      "seconds": 6,
+      "skill": "crafting",
+      "min_level": 3,
+      "xp": 14,
+      "player_level": 3
+    },
+    "storm_blade": {
+      "station": "anvil",
+      "inputs": {
+        "steel_ingot": 4,
+        "crystal": 2,
+        "feather": 3
+      },
+      "outputs": {
+        "storm_blade": 1
+      },
+      "seconds": 12,
+      "skill": "crafting",
+      "min_level": 26,
+      "xp": 70,
+      "player_level": 26
+    },
+    "dawn_cuirass": {
+      "station": "anvil",
+      "inputs": {
+        "steel_ingot": 6,
+        "gold_ingot": 2,
+        "leather": 4
+      },
+      "outputs": {
+        "dawn_cuirass": 1
+      },
+      "seconds": 14,
+      "skill": "crafting",
+      "min_level": 30,
+      "xp": 85,
+      "player_level": 30
+    },
+    "tidecaller_bow": {
+      "station": "workbench",
+      "inputs": {
+        "black_pearl": 2,
+        "pearl": 6,
+        "coral_shard": 8,
+        "plank": 4,
+        "rope": 4
+      },
+      "outputs": {
+        "tidecaller_bow": 1
+      },
+      "seconds": 16,
+      "skill": "crafting",
+      "min_level": 32,
+      "xp": 110,
+      "player_level": 32
+    }
+  }
+}

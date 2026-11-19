@@ -18,5 +18,7 @@
   "item.kelp": "جلبک دریایی",
   "node.pearl_oyster": "صدف مروارید",
   "node.kelp_forest": "جنگل جلبک",
-  "node.sunken_chest": "صندوق غرق‌شده"
+  "node.sunken_chest": "صندوق غرق‌شده",
+  "recipe.compost_soil": "خاک کمپوست",
+  "recipe.milk_bottle": "بطری شیر"
 }

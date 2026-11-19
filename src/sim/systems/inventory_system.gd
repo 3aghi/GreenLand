@@ -100,6 +100,9 @@ func _cmd_drink_water(sim: Simulation, pid: String, _cmd: Dictionary) -> Diction
 	var probe := pos + forward * 1.5
 	if not TerrainSampler.is_water(sim.world.world_seed, probe.x, probe.z): return Simulation.fail("no_water")
 	player["water"] = clampf(float(player.get("water", 0.0)) + 25.0, 0.0, 100.0)
+	# Drinking at a shore also fills a flask: this is the only source of fresh_water (potion / stew / diving-potion ingredient).
+	InventoryOps.add(player["inv"], "fresh_water", 1)
+	_emit_inventory(sim, pid, player)
 	sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": player["hp"], "food": player["food"], "water": player["water"], "to": pid})
 	return Simulation.ok()
 

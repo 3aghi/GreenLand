@@ -60,6 +60,36 @@
       "min_level": 12,
       "xp": 14,
       "player_level": 12
+    },
+    "compost_soil": {
+      "station": "none",
+      "inputs": {
+        "fiber": 3,
+        "wood": 1
+      },
+      "outputs": {
+        "soil": 2
+      },
+      "seconds": 2.0,
+      "skill": "crafting",
+      "min_level": 1,
+      "xp": 4,
+      "player_level": 1
+    },
+    "milk_bottle": {
+      "station": "campfire",
+      "inputs": {
+        "milk": 1,
+        "fresh_water": 1
+      },
+      "outputs": {
+        "milk_bottle": 2
+      },
+      "seconds": 2.0,
+      "skill": "cooking",
+      "min_level": 1,
+      "xp": 4,
+      "player_level": 1
     }
   },
   "creatures": {

@@ -1276,7 +1276,7 @@
   "player_level": 28
  },
  "frost_lotus_tonic": {
-  "station": "gl_cooking_pot",
+  "station": "cooking_pot",
   "inputs": {
    "frost_lotus": 2,
    "honey": 1,
