@@ -2530,5 +2530,153 @@
   "min_level": 16,
   "xp": 48,
   "player_level": 16
+ },
+ "big_sword": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 8,
+   "steel_gear": 1,
+   "leather": 2
+  },
+  "outputs": {
+   "big_sword": 1
+  },
+  "seconds": 20,
+  "skill": "crafting",
+  "min_level": 27,
+  "xp": 81,
+  "player_level": 27
+ },
+ "reaper_scythe": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 6,
+   "brass_fitting": 2,
+   "plank": 4
+  },
+  "outputs": {
+   "reaper_scythe": 1
+  },
+  "seconds": 18,
+  "skill": "crafting",
+  "min_level": 26,
+  "xp": 78,
+  "player_level": 26
+ },
+ "bowgun": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 4,
+   "steel_gear": 2,
+   "rope": 3,
+   "plank": 4
+  },
+  "outputs": {
+   "bowgun": 1
+  },
+  "seconds": 18,
+  "skill": "crafting",
+  "min_level": 25,
+  "xp": 75,
+  "player_level": 25
+ },
+ "sniper_bow": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 3,
+   "steel_gear": 2,
+   "sail_cloth": 1,
+   "brass_fitting": 2,
+   "plank": 4
+  },
+  "outputs": {
+   "sniper_bow": 1
+  },
+  "seconds": 22,
+  "skill": "crafting",
+  "min_level": 30,
+  "xp": 90,
+  "player_level": 30
+ },
+ "harpoon": {
+  "station": "workbench",
+  "inputs": {
+   "iron_ingot": 4,
+   "rope": 2,
+   "plank": 2
+  },
+  "outputs": {
+   "harpoon": 1
+  },
+  "seconds": 12,
+  "skill": "crafting",
+  "min_level": 15,
+  "xp": 45,
+  "player_level": 15
+ },
+ "explosive_arrow": {
+  "station": "workbench",
+  "inputs": {
+   "arrow": 5,
+   "coal": 2,
+   "cloth": 1
+  },
+  "outputs": {
+   "explosive_arrow": 5
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 20,
+  "xp": 60,
+  "player_level": 20
+ },
+ "sniper_arrow": {
+  "station": "anvil",
+  "inputs": {
+   "iron_arrow": 5,
+   "feather": 2,
+   "steel_ingot": 1
+  },
+  "outputs": {
+   "sniper_arrow": 5
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 24,
+  "xp": 72,
+  "player_level": 24
+ },
+ "tidal_plate": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 6,
+   "shell": 8,
+   "leather": 4,
+   "rope": 2
+  },
+  "outputs": {
+   "tidal_plate": 1
+  },
+  "seconds": 22,
+  "skill": "crafting",
+  "min_level": 27,
+  "xp": 81,
+  "player_level": 27
+ },
+ "tidal_greaves": {
+  "station": "anvil",
+  "inputs": {
+   "steel_ingot": 4,
+   "shell": 5,
+   "leather": 3
+  },
+  "outputs": {
+   "tidal_greaves": 1
+  },
+  "seconds": 18,
+  "skill": "crafting",
+  "min_level": 27,
+  "xp": 81,
+  "player_level": 27
  }
 }

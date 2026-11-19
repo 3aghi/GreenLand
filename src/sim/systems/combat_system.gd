@@ -31,19 +31,43 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	creature["provoked"] = true
 	var weapon_id := str(player.get("equip", {}).get("weapon", ""))
 	var weapon := sim.data.get_def("items", weapon_id)
+	var ammo_def := {}
 	if bool(weapon.get("ranged", false)):
 		var ammo_id := str(weapon.get("ammo", ""))
 		if ammo_id.is_empty() or not InventoryOps.remove(player["inv"], ammo_id, 1): return Simulation.fail("no_ammo")
+		ammo_def = sim.data.get_def("items", ammo_id)
 	var skill_level := int(player.get("skills", {}).get("combat", 1))
 	var damage := maxf(1.0, float(stats.damage) * (1.0 + float(skill_level - 1) * 0.02) * ProgressionSystem.damage_bonus(sim, player))
+	damage += float(ammo_def.get("damage", 0.0))          # special arrows add their own punch
+	var charged := bool(cmd.get("charged", false)) and float(weapon.get("charge_mult", 0.0)) > 1.0
+	if charged: damage *= float(weapon["charge_mult"])    # long-press heavy swing / drawn shot
 	var crit := ProgressionSystem.crit_roll(sim, player)
 	if StatusEffectSystem.has(player, "strength"): damage *= Rules.STRENGTH_MULT
 	if crit: damage *= float(sim.data.get_def("progression", "combat").get("crit_multiplier", 1.75))
 	damage = roundf(damage)
 	ProgressionSystem.wear(sim, pid, "weapon")
-	player["attack_next_tick"] = sim.world.tick + cooldown_ticks
+	player["attack_next_tick"] = sim.world.tick + (cooldown_ticks * 3 / 2 if charged else cooldown_ticks)
 	deal_damage(sim, pid, target_id, damage, crit, true)
+	var splash := maxf(float(weapon.get("aoe", 0.0)), float(ammo_def.get("aoe", 0.0)))
+	if splash > 0.0: _splash(sim, pid, target_id, target_pos, splash, damage * SPLASH_SHARE)
 	return Simulation.ok()
+
+const SPLASH_SHARE := 0.6
+const SPLASH_MAX_VICTIMS := 6
+
+## Sweeping / exploding hits: every other hostile creature near the target takes a share of the damage.
+static func _splash(sim: Simulation, pid: String, primary: String, centre: Vector3, radius: float, damage: float) -> void:
+	var map_id := int(sim.world.players[pid].get("map_id", 1))
+	var victims: Array = []
+	for cid in sim.world.creatures:
+		if str(cid) == primary: continue
+		var c: Dictionary = sim.world.creatures[cid]
+		if not bool(c.get("alive", true)) or bool(c.get("tamed", false)): continue
+		if int(c.get("map_id", 1)) != map_id and int(c.get("map_id", 1)) != 0: continue
+		var cp: Vector3 = c.get("pos", Vector3.ZERO)
+		if Vector2(cp.x - centre.x, cp.z - centre.z).length() <= radius: victims.append(str(cid))
+		if victims.size() >= SPLASH_MAX_VICTIMS: break
+	for cid in victims: deal_damage(sim, pid, cid, roundf(maxf(1.0, damage)), false, false)
 
 ## Shared by melee, abilities and pets. Applies damage to a creature, handles death, loot, xp, kills.
 ## `pid` gets the credit. Pets pass emit_attack=false.

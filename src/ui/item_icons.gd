@@ -95,6 +95,11 @@ const FIXED := {
 	"kit_galleon": ["raft", "#7A5630", "#4A3220", "#C9484E"], "kit_steam_car": ["raft", "#8D98A8", "#4A4F58", "#F2762E"],
 	"kit_airship": ["raft", "#C9484E", "#8A2E34", "#F2C94C"],
 	"tempest_cutlass": ["sword", "#7FD0F5", "#8A5E34", "#C9A24A"], "stormcaller_trident": ["spear", "#4FD1C5", "#8A5E34", "#C9A24A"],
+	"big_sword": ["sword", "#B9C6D3", "#4A3220", "#C9A24A"], "reaper_scythe": ["sickle", "#8D98A8", "#4A3220", "#B24A4A"],
+	"bowgun": ["crossbow", "#7B8290", "#6E4A28", "#F2762E"], "sniper_bow": ["greatbow", "#4FD1C5", "#6E4A28", "#F2F4F8"],
+	"harpoon": ["spear", "#7FD0F5", "#6E4A28", "#C9A24A"], "explosive_arrow": ["arrow", "#C9D0D8", "#6E4A28", "#F2762E"],
+	"sniper_arrow": ["arrow", "#C9D0D8", "#6E4A28", "#4FD1C5"], "tidal_plate": ["chest", "#4FB3C9", "#2E6E8A", "#E8F8FF"],
+	"tidal_greaves": ["legs", "#4FB3C9", "#2E6E8A", "#E8F8FF"],
 	# consumables / misc
 	"bandage": ["bandage", "#F2EEE4", "#C9C1A8", "#C23A3A"], "repair_kit": ["toolbox", "#C9663A", "#8A3E22", "#C9D0D8"],
 	"master_repair_kit": ["toolbox", "#4A7AC9", "#2E4E8A", "#F2D24B"],

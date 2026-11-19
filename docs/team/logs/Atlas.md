@@ -157,3 +157,8 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
 - Hooks (other areas, minimal): MovementSystem (drive branch + deck walking), BuildingSystem/BuildingRules (deck building, no vessel via build menu),
   StorageSystem (vessel hold), InventorySystem (kit use), client player_controller/world_view/structure_view/game_client/interaction_finder.
 - Tests 4400/0. NOT verified on a phone. Ember (mounts) / Cedar (world): vessels use `p.vehicle == "vessel"` + `p.vessel_id`; legacy "boat"/"raft" untouched.
+
+## 2026-11-19 (research-driven weapons)
+- From Utopia: Origin wiki/blog research: big sword (charged smash), scythe (swirl AOE), crossbow/bowgun with explosive arrows (AOE), sniper bow + sniper arrows (charged), harpoon, tidal armor.
+- CombatSystem: weapon/ammo `aoe` splash (60%, max 6 victims), ammo `damage` added, `charge_mult` with cmd.charged (x1.5 cooldown). Client has no charge button yet (TODO).
+- Could not watch YouTube videos (no video access); only text sources were read.

@@ -14,6 +14,7 @@ func _water_spot(seed_value: int) -> Vector3:
 	return Vector3.INF
 
 func run(t: TestCtx) -> void:
+	run_weapons(t)
 	var data := GameData.new()
 	t.check(data.load_all(), "vessels: data loads")
 	for v in ["skiff", "sloop", "galleon", "steam_car", "airship"]:
@@ -109,3 +110,32 @@ func run(t: TestCtx) -> void:
 	t.eq(str(steal.get("error", "")), "not_owner", "another player cannot board your car")
 	# --- vessels cannot be placed from the build menu
 	t.eq(str(sim.submit("cap", {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "vessel_skiff", "pos": pad}).get("error", "")), "use_kit", "vessels are deployed from kits only")
+
+func run_weapons(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	var sim := Simulation.new(data)
+	sim.add_player("hunter", "Hunter")
+	var p: Dictionary = sim.world.players["hunter"]
+	p["inv"] = {"big_sword": 1, "bowgun": 1, "explosive_arrow": 5}
+	var pos: Vector3 = p["pos"]
+	var ids: Array = []
+	for i in 3:
+		var cid := sim.world.new_id("c")
+		sim.world.creatures[cid] = {"id": cid, "type": "brown_bear", "pos": pos + Vector3(1.0 + i * 0.5, 0, 0), "hp": 500.0, "max_hp": 500.0, "alive": true, "map_id": int(p.get("map_id", 1)), "tamed": false}
+		ids.append(cid)
+	sim.submit("hunter", {"type": Ids.CMD_EQUIP, "item_id": "big_sword", "slot": "weapon"})
+	for i in 40: sim.step()
+	var r := sim.submit("hunter", {"type": Ids.CMD_ATTACK, "target_id": ids[0]})
+	t.check(bool(r.get("ok", false)), "big sword hits (%s)" % str(r.get("error", "")))
+	var hit_main := 500.0 - float(sim.world.creatures[ids[0]]["hp"])
+	var hit_side := 500.0 - float(sim.world.creatures[ids[1]]["hp"])
+	t.check(hit_main > 20.0, "primary target takes the swing (%.0f)" % hit_main)
+	t.check(hit_side > 0.0 and hit_side < hit_main, "the sweep also hurts a neighbour for less (%.0f vs %.0f)" % [hit_side, hit_main])
+	sim.submit("hunter", {"type": Ids.CMD_EQUIP, "item_id": "bowgun", "slot": "weapon"})
+	for i in 60: sim.step()
+	var before := float(sim.world.creatures[ids[2]]["hp"])
+	var shot := sim.submit("hunter", {"type": Ids.CMD_ATTACK, "target_id": ids[2]})
+	t.check(bool(shot.get("ok", false)), "bowgun fires an explosive arrow (%s)" % str(shot.get("error", "")))
+	t.eq(int(p["inv"].get("explosive_arrow", 0)), 4, "one explosive arrow is used")
+	t.check(float(sim.world.creatures[ids[2]]["hp"]) < before, "the arrow damages its target")
