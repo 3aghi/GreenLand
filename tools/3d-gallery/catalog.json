@@ -1,0 +1,5232 @@
+{
+  "version": 2,
+  "source": "Generated from verified Git tree paths on branch quill/3d-gallery-viewer-20261119",
+  "models": [
+    {
+      "path": "assets/characters/vrm/kuro.glb",
+      "name": "kuro",
+      "cat": "characters",
+      "size": 13127716
+    },
+    {
+      "path": "assets/characters/vrm/mika.glb",
+      "name": "mika",
+      "cat": "characters",
+      "size": 15097732
+    },
+    {
+      "path": "assets/characters/vrm/rin.glb",
+      "name": "rin",
+      "cat": "characters",
+      "size": 10776032
+    },
+    {
+      "path": "assets/characters/vrm/yuna.glb",
+      "name": "yuna",
+      "cat": "characters",
+      "size": 15438676
+    },
+    {
+      "path": "assets/models/creatures/ancient_golem.glb",
+      "name": "ancient golem",
+      "cat": "animals",
+      "size": 310836
+    },
+    {
+      "path": "assets/models/creatures/blue_tang.glb",
+      "name": "blue tang",
+      "cat": "animals",
+      "size": 148440
+    },
+    {
+      "path": "assets/models/creatures/brown_horse.glb",
+      "name": "brown horse",
+      "cat": "animals",
+      "size": 1108124
+    },
+    {
+      "path": "assets/models/creatures/bull.glb",
+      "name": "bull",
+      "cat": "animals",
+      "size": 1038360
+    },
+    {
+      "path": "assets/models/creatures/butterfly_fish.glb",
+      "name": "butterfly fish",
+      "cat": "animals",
+      "size": 151748
+    },
+    {
+      "path": "assets/models/creatures/chicken.glb",
+      "name": "chicken",
+      "cat": "animals",
+      "size": 172692
+    },
+    {
+      "path": "assets/models/creatures/cinder_hawk.glb",
+      "name": "cinder hawk",
+      "cat": "animals",
+      "size": 170792
+    },
+    {
+      "path": "assets/models/creatures/clownfish.glb",
+      "name": "clownfish",
+      "cat": "animals",
+      "size": 166084
+    },
+    {
+      "path": "assets/models/creatures/cow.glb",
+      "name": "cow",
+      "cat": "animals",
+      "size": 1028584
+    },
+    {
+      "path": "assets/models/creatures/ember_drake.glb",
+      "name": "ember drake",
+      "cat": "animals",
+      "size": 251540
+    },
+    {
+      "path": "assets/models/creatures/frost_lynx.glb",
+      "name": "frost lynx",
+      "cat": "animals",
+      "size": 960228
+    },
+    {
+      "path": "assets/models/creatures/glacial_wyrm.glb",
+      "name": "glacial wyrm",
+      "cat": "animals",
+      "size": 436000
+    },
+    {
+      "path": "assets/models/creatures/grey_wolf.glb",
+      "name": "grey wolf",
+      "cat": "animals",
+      "size": 986712
+    },
+    {
+      "path": "assets/models/creatures/horse.glb",
+      "name": "horse",
+      "cat": "animals",
+      "size": 1108124
+    },
+    {
+      "path": "assets/models/creatures/imp.glb",
+      "name": "imp",
+      "cat": "animals",
+      "size": 321140
+    },
+    {
+      "path": "assets/models/creatures/jellyfish.glb",
+      "name": "jellyfish",
+      "cat": "animals",
+      "size": 35436
+    },
+    {
+      "path": "assets/models/creatures/night_slime.glb",
+      "name": "night slime",
+      "cat": "animals",
+      "size": 74812
+    },
+    {
+      "path": "assets/models/creatures/pig.glb",
+      "name": "pig",
+      "cat": "animals",
+      "size": 300940
+    },
+    {
+      "path": "assets/models/creatures/rabbit.glb",
+      "name": "rabbit",
+      "cat": "animals",
+      "size": 538360
+    },
+    {
+      "path": "assets/models/creatures/reef_ray.glb",
+      "name": "reef ray",
+      "cat": "animals",
+      "size": 156880
+    },
+    {
+      "path": "assets/models/creatures/rock_golem.glb",
+      "name": "rock golem",
+      "cat": "animals",
+      "size": 217332
+    },
+    {
+      "path": "assets/models/creatures/shadow_wolf.glb",
+      "name": "shadow wolf",
+      "cat": "animals",
+      "size": 986712
+    },
+    {
+      "path": "assets/models/creatures/sheep.glb",
+      "name": "sheep",
+      "cat": "animals",
+      "size": 223324
+    },
+    {
+      "path": "assets/models/creatures/skeleton.glb",
+      "name": "skeleton",
+      "cat": "animals",
+      "size": 484864
+    },
+    {
+      "path": "assets/models/creatures/sky_stag.glb",
+      "name": "sky stag",
+      "cat": "animals",
+      "size": 1044172
+    },
+    {
+      "path": "assets/models/creatures/white_horse.glb",
+      "name": "white horse",
+      "cat": "animals",
+      "size": 1109444
+    },
+    {
+      "path": "assets/models/creatures/wolf.glb",
+      "name": "wolf",
+      "cat": "animals",
+      "size": 986712
+    },
+    {
+      "path": "assets/models/creatures/woolpuff.glb",
+      "name": "woolpuff",
+      "cat": "animals",
+      "size": 1053804
+    },
+    {
+      "path": "assets/models/flora/amber_sunflower.glb",
+      "name": "amber sunflower",
+      "cat": "environment",
+      "size": 436400
+    },
+    {
+      "path": "assets/models/flora/amethyst_bud.glb",
+      "name": "amethyst bud",
+      "cat": "environment",
+      "size": 171604
+    },
+    {
+      "path": "assets/models/flora/bed_leaf.glb",
+      "name": "bed leaf",
+      "cat": "environment",
+      "size": 221200
+    },
+    {
+      "path": "assets/models/flora/blue_lily.glb",
+      "name": "blue lily",
+      "cat": "environment",
+      "size": 241088
+    },
+    {
+      "path": "assets/models/flora/broad_leaf.glb",
+      "name": "broad leaf",
+      "cat": "environment",
+      "size": 712124
+    },
+    {
+      "path": "assets/models/flora/brown_mushrooms.glb",
+      "name": "brown mushrooms",
+      "cat": "environment",
+      "size": 243876
+    },
+    {
+      "path": "assets/models/flora/buttercup.glb",
+      "name": "buttercup",
+      "cat": "environment",
+      "size": 1067288
+    },
+    {
+      "path": "assets/models/flora/daisy.glb",
+      "name": "daisy",
+      "cat": "environment",
+      "size": 972288
+    },
+    {
+      "path": "assets/models/flora/ember_bloom.glb",
+      "name": "ember bloom",
+      "cat": "environment",
+      "size": 4350232
+    },
+    {
+      "path": "assets/models/flora/fern.glb",
+      "name": "fern",
+      "cat": "environment",
+      "size": 220056
+    },
+    {
+      "path": "assets/models/flora/frost_bloom.glb",
+      "name": "frost bloom",
+      "cat": "environment",
+      "size": 260132
+    },
+    {
+      "path": "assets/models/flora/glow_mushrooms.glb",
+      "name": "glow mushrooms",
+      "cat": "environment",
+      "size": 230604
+    },
+    {
+      "path": "assets/models/flora/grass_tufts.glb",
+      "name": "grass tufts",
+      "cat": "environment",
+      "size": 226696
+    },
+    {
+      "path": "assets/models/flora/ivy.glb",
+      "name": "ivy",
+      "cat": "environment",
+      "size": 597920
+    },
+    {
+      "path": "assets/models/flora/lupine.glb",
+      "name": "lupine",
+      "cat": "environment",
+      "size": 379116
+    },
+    {
+      "path": "assets/models/flora/magenta_grass.glb",
+      "name": "magenta grass",
+      "cat": "environment",
+      "size": 277700
+    },
+    {
+      "path": "assets/models/flora/moon_lotus.glb",
+      "name": "moon lotus",
+      "cat": "environment",
+      "size": 238052
+    },
+    {
+      "path": "assets/models/flora/pink_mushrooms.glb",
+      "name": "pink mushrooms",
+      "cat": "environment",
+      "size": 154596
+    },
+    {
+      "path": "assets/models/flora/red_lily.glb",
+      "name": "red lily",
+      "cat": "environment",
+      "size": 236492
+    },
+    {
+      "path": "assets/models/flora/rock_round.glb",
+      "name": "rock round",
+      "cat": "environment",
+      "size": 160076
+    },
+    {
+      "path": "assets/models/flora/rock_tall.glb",
+      "name": "rock tall",
+      "cat": "environment",
+      "size": 191768
+    },
+    {
+      "path": "assets/models/flora/rose.glb",
+      "name": "rose",
+      "cat": "environment",
+      "size": 1055436
+    },
+    {
+      "path": "assets/models/flora/spotted_mushroom.glb",
+      "name": "spotted mushroom",
+      "cat": "environment",
+      "size": 253800
+    },
+    {
+      "path": "assets/models/flora/sprout.glb",
+      "name": "sprout",
+      "cat": "environment",
+      "size": 465932
+    },
+    {
+      "path": "assets/models/flora/teal_pine.glb",
+      "name": "teal pine",
+      "cat": "environment",
+      "size": 307552
+    },
+    {
+      "path": "assets/models/flora/teal_succulent.glb",
+      "name": "teal succulent",
+      "cat": "environment",
+      "size": 183992
+    },
+    {
+      "path": "assets/models/flora/teal_tree.glb",
+      "name": "teal tree",
+      "cat": "environment",
+      "size": 651908
+    },
+    {
+      "path": "assets/models/flora/tiny_flowers.glb",
+      "name": "tiny flowers",
+      "cat": "environment",
+      "size": 261380
+    },
+    {
+      "path": "assets/models/heroes/adventurer.glb",
+      "name": "ماجراجو",
+      "cat": "characters",
+      "size": 1585676
+    },
+    {
+      "path": "assets/models/heroes/animated_woman.glb",
+      "name": "زن ماجراجو",
+      "cat": "characters",
+      "size": 1530616
+    },
+    {
+      "path": "assets/models/heroes/medieval.glb",
+      "name": "بانوی شوالیه",
+      "cat": "characters",
+      "size": 1598564
+    },
+    {
+      "path": "assets/models/heroes/punk.glb",
+      "name": "یاغی",
+      "cat": "characters",
+      "size": 1474996
+    },
+    {
+      "path": "assets/models/heroes/sci_fi_character.glb",
+      "name": "خلبان ستاره",
+      "cat": "characters",
+      "size": 1681600
+    },
+    {
+      "path": "assets/models/heroes/soldier.glb",
+      "name": "سرباز",
+      "cat": "characters",
+      "size": 1703996
+    },
+    {
+      "path": "assets/models/heroes/suit.glb",
+      "name": "اشراف‌زاده",
+      "cat": "characters",
+      "size": 1537776
+    },
+    {
+      "path": "assets/models/heroes/witch.glb",
+      "name": "جادوگر",
+      "cat": "characters",
+      "size": 1589544
+    },
+    {
+      "path": "assets/models/heroes/worker.glb",
+      "name": "سازنده",
+      "cat": "characters",
+      "size": 1499720
+    },
+    {
+      "path": "assets/models/landmarks/crops.glb",
+      "name": "crops",
+      "cat": "environment",
+      "size": 1976880
+    },
+    {
+      "path": "assets/models/landmarks/docks.glb",
+      "name": "docks",
+      "cat": "environment",
+      "size": 472544
+    },
+    {
+      "path": "assets/models/landmarks/gold_rocks.glb",
+      "name": "gold rocks",
+      "cat": "environment",
+      "size": 49376
+    },
+    {
+      "path": "assets/models/landmarks/house.glb",
+      "name": "house",
+      "cat": "environment",
+      "size": 57660
+    },
+    {
+      "path": "assets/models/landmarks/houses.glb",
+      "name": "houses",
+      "cat": "environment",
+      "size": 113188
+    },
+    {
+      "path": "assets/models/landmarks/logs.glb",
+      "name": "logs",
+      "cat": "environment",
+      "size": 27728
+    },
+    {
+      "path": "assets/models/landmarks/market_stalls.glb",
+      "name": "market stalls",
+      "cat": "environment",
+      "size": 142592
+    },
+    {
+      "path": "assets/models/landmarks/mine.glb",
+      "name": "mine",
+      "cat": "environment",
+      "size": 141868
+    },
+    {
+      "path": "assets/models/landmarks/mountain_group.glb",
+      "name": "mountain group",
+      "cat": "environment",
+      "size": 58428
+    },
+    {
+      "path": "assets/models/landmarks/port.glb",
+      "name": "port",
+      "cat": "environment",
+      "size": 299940
+    },
+    {
+      "path": "assets/models/landmarks/rocks.glb",
+      "name": "rocks",
+      "cat": "environment",
+      "size": 21088
+    },
+    {
+      "path": "assets/models/landmarks/shack.glb",
+      "name": "shack",
+      "cat": "environment",
+      "size": 44508
+    },
+    {
+      "path": "assets/models/landmarks/small_farm.glb",
+      "name": "small farm",
+      "cat": "environment",
+      "size": 127588
+    },
+    {
+      "path": "assets/models/landmarks/stone_tower.glb",
+      "name": "stone tower",
+      "cat": "environment",
+      "size": 204912
+    },
+    {
+      "path": "assets/models/landmarks/stone_wall.glb",
+      "name": "stone wall",
+      "cat": "environment",
+      "size": 17992
+    },
+    {
+      "path": "assets/models/landmarks/storage_house.glb",
+      "name": "storage house",
+      "cat": "environment",
+      "size": 551388
+    },
+    {
+      "path": "assets/models/landmarks/temple.glb",
+      "name": "temple",
+      "cat": "environment",
+      "size": 26700
+    },
+    {
+      "path": "assets/models/landmarks/town_center.glb",
+      "name": "town center",
+      "cat": "environment",
+      "size": 49516
+    },
+    {
+      "path": "assets/models/landmarks/trees_cut.glb",
+      "name": "trees cut",
+      "cat": "environment",
+      "size": 31152
+    },
+    {
+      "path": "assets/models/landmarks/village_market.glb",
+      "name": "village market",
+      "cat": "environment",
+      "size": 385312
+    },
+    {
+      "path": "assets/models/landmarks/watch_tower.glb",
+      "name": "watch tower",
+      "cat": "environment",
+      "size": 53188
+    },
+    {
+      "path": "assets/models/landmarks/windmill.glb",
+      "name": "windmill",
+      "cat": "environment",
+      "size": 126108
+    },
+    {
+      "path": "assets/models/landmarks/wooden_encampment.glb",
+      "name": "wooden encampment",
+      "cat": "environment",
+      "size": 235640
+    },
+    {
+      "path": "assets/models/landmarks/wooden_fortress_gate.glb",
+      "name": "wooden fortress gate",
+      "cat": "environment",
+      "size": 90984
+    },
+    {
+      "path": "assets/models/lobby/castle.glb",
+      "name": "castle",
+      "cat": "environment",
+      "size": 593072
+    },
+    {
+      "path": "assets/models/lobby/cottage.glb",
+      "name": "cottage",
+      "cat": "environment",
+      "size": 215660
+    },
+    {
+      "path": "assets/models/lobby/crystal.glb",
+      "name": "crystal",
+      "cat": "environment",
+      "size": 17988
+    },
+    {
+      "path": "assets/models/lobby/crystal_big.glb",
+      "name": "crystal big",
+      "cat": "environment",
+      "size": 33576
+    },
+    {
+      "path": "assets/models/lobby/deer.glb",
+      "name": "deer",
+      "cat": "animals",
+      "size": 1007564
+    },
+    {
+      "path": "assets/models/lobby/dock.glb",
+      "name": "dock",
+      "cat": "environment",
+      "size": 85692
+    },
+    {
+      "path": "assets/models/lobby/fox.glb",
+      "name": "fox",
+      "cat": "animals",
+      "size": 960228
+    },
+    {
+      "path": "assets/models/lobby/ship.glb",
+      "name": "ship",
+      "cat": "environment",
+      "size": 927996
+    },
+    {
+      "path": "assets/models/lobby/tree.glb",
+      "name": "tree",
+      "cat": "environment",
+      "size": 36960
+    },
+    {
+      "path": "assets/models/plants/apple_tree.glb",
+      "name": "apple tree",
+      "cat": "environment",
+      "size": 51796
+    },
+    {
+      "path": "assets/models/plants/berry_bush.glb",
+      "name": "berry bush",
+      "cat": "environment",
+      "size": 79592
+    },
+    {
+      "path": "assets/models/plants/boulder.glb",
+      "name": "boulder",
+      "cat": "environment",
+      "size": 9348
+    },
+    {
+      "path": "assets/models/plants/carrot_patch.glb",
+      "name": "carrot patch",
+      "cat": "environment",
+      "size": 49256
+    },
+    {
+      "path": "assets/models/plants/clay_bank.glb",
+      "name": "clay bank",
+      "cat": "environment",
+      "size": 9348
+    },
+    {
+      "path": "assets/models/plants/copper_vein.glb",
+      "name": "copper vein",
+      "cat": "environment",
+      "size": 49376
+    },
+    {
+      "path": "assets/models/plants/coral_cluster.glb",
+      "name": "coral cluster",
+      "cat": "environment",
+      "size": 22976
+    },
+    {
+      "path": "assets/models/plants/corn_patch.glb",
+      "name": "corn patch",
+      "cat": "environment",
+      "size": 21796
+    },
+    {
+      "path": "assets/models/plants/crystal_node.glb",
+      "name": "crystal node",
+      "cat": "environment",
+      "size": 33576
+    },
+    {
+      "path": "assets/models/plants/dragon_grass_patch.glb",
+      "name": "dragon grass patch",
+      "cat": "monsters",
+      "size": 4350232
+    },
+    {
+      "path": "assets/models/plants/frost_lotus_patch.glb",
+      "name": "frost lotus patch",
+      "cat": "environment",
+      "size": 260132
+    },
+    {
+      "path": "assets/models/plants/glimmer_mushroom_patch.glb",
+      "name": "glimmer mushroom patch",
+      "cat": "environment",
+      "size": 154596
+    },
+    {
+      "path": "assets/models/plants/gold_vein.glb",
+      "name": "gold vein",
+      "cat": "environment",
+      "size": 44780
+    },
+    {
+      "path": "assets/models/plants/iron_vein.glb",
+      "name": "iron vein",
+      "cat": "environment",
+      "size": 45560
+    },
+    {
+      "path": "assets/models/plants/moonbloom_plant.glb",
+      "name": "moonbloom plant",
+      "cat": "environment",
+      "size": 238052
+    },
+    {
+      "path": "assets/models/plants/moss_patch.glb",
+      "name": "moss patch",
+      "cat": "environment",
+      "size": 183992
+    },
+    {
+      "path": "assets/models/plants/mushroom_patch.glb",
+      "name": "mushroom patch",
+      "cat": "environment",
+      "size": 243876
+    },
+    {
+      "path": "assets/models/plants/oak_tree.glb",
+      "name": "oak tree",
+      "cat": "environment",
+      "size": 54152
+    },
+    {
+      "path": "assets/models/plants/pine_tree.glb",
+      "name": "pine tree",
+      "cat": "environment",
+      "size": 38404
+    },
+    {
+      "path": "assets/models/plants/potato_patch.glb",
+      "name": "potato patch",
+      "cat": "environment",
+      "size": 11044
+    },
+    {
+      "path": "assets/models/plants/reed_patch.glb",
+      "name": "reed patch",
+      "cat": "environment",
+      "size": 26484
+    },
+    {
+      "path": "assets/models/plants/seaweed_patch.glb",
+      "name": "seaweed patch",
+      "cat": "environment",
+      "size": 26484
+    },
+    {
+      "path": "assets/models/plants/soybean_patch.glb",
+      "name": "soybean patch",
+      "cat": "environment",
+      "size": 41976
+    },
+    {
+      "path": "assets/models/plants/sugar_cane_patch.glb",
+      "name": "sugar cane patch",
+      "cat": "environment",
+      "size": 68144
+    },
+    {
+      "path": "assets/models/plants/sunpetal_patch.glb",
+      "name": "sunpetal patch",
+      "cat": "environment",
+      "size": 436400
+    },
+    {
+      "path": "assets/models/plants/wheat_patch.glb",
+      "name": "wheat patch",
+      "cat": "environment",
+      "size": 11044
+    },
+    {
+      "path": "assets/models/structures/animal_pen.glb",
+      "name": "animal pen",
+      "cat": "animals",
+      "size": 24004
+    },
+    {
+      "path": "assets/models/structures/beacon.glb",
+      "name": "beacon",
+      "cat": "environment",
+      "size": 17988
+    },
+    {
+      "path": "assets/models/structures/boat_dock.glb",
+      "name": "boat dock",
+      "cat": "environment",
+      "size": 17416
+    },
+    {
+      "path": "assets/models/structures/boss_altar.glb",
+      "name": "boss altar",
+      "cat": "environment",
+      "size": 26700
+    },
+    {
+      "path": "assets/models/structures/crop_field.glb",
+      "name": "crop field",
+      "cat": "environment",
+      "size": 17916
+    },
+    {
+      "path": "assets/models/structures/dock.glb",
+      "name": "dock",
+      "cat": "environment",
+      "size": 17416
+    },
+    {
+      "path": "assets/models/structures/dungeon_entrance.glb",
+      "name": "dungeon entrance",
+      "cat": "environment",
+      "size": 141868
+    },
+    {
+      "path": "assets/models/structures/fence.glb",
+      "name": "fence",
+      "cat": "environment",
+      "size": 31332
+    },
+    {
+      "path": "assets/models/structures/floor_wood.glb",
+      "name": "floor wood",
+      "cat": "environment",
+      "size": 28568
+    },
+    {
+      "path": "assets/models/structures/hearth_cornerstone.glb",
+      "name": "hearth cornerstone",
+      "cat": "environment",
+      "size": 33576
+    },
+    {
+      "path": "assets/models/structures/home_sign.glb",
+      "name": "home sign",
+      "cat": "environment",
+      "size": 24828
+    },
+    {
+      "path": "assets/models/structures/hut.glb",
+      "name": "hut",
+      "cat": "environment",
+      "size": 24012
+    },
+    {
+      "path": "assets/models/structures/map_portal.glb",
+      "name": "map portal",
+      "cat": "environment",
+      "size": 147652
+    },
+    {
+      "path": "assets/models/structures/mill.glb",
+      "name": "mill",
+      "cat": "environment",
+      "size": 126108
+    },
+    {
+      "path": "assets/models/structures/portal_shop.glb",
+      "name": "portal shop",
+      "cat": "environment",
+      "size": 987996
+    },
+    {
+      "path": "assets/models/structures/production_basket.glb",
+      "name": "production basket",
+      "cat": "environment",
+      "size": 39524
+    },
+    {
+      "path": "assets/models/structures/stone_wall.glb",
+      "name": "stone wall",
+      "cat": "environment",
+      "size": 17992
+    },
+    {
+      "path": "assets/models/structures/storage_chest.glb",
+      "name": "storage chest",
+      "cat": "environment",
+      "size": 133896
+    },
+    {
+      "path": "assets/models/structures/vessel_galleon.glb",
+      "name": "vessel galleon",
+      "cat": "environment",
+      "size": 927996
+    },
+    {
+      "path": "assets/models/structures/vessel_skiff.glb",
+      "name": "vessel skiff",
+      "cat": "environment",
+      "size": 243460
+    },
+    {
+      "path": "assets/models/structures/vessel_sloop.glb",
+      "name": "vessel sloop",
+      "cat": "environment",
+      "size": 243460
+    },
+    {
+      "path": "assets/models/structures/workbench.glb",
+      "name": "workbench",
+      "cat": "environment",
+      "size": 23140
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/alpaca.glb",
+      "name": "alpaca",
+      "cat": "animals",
+      "size": 1053804
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/bull.glb",
+      "name": "bull",
+      "cat": "animals",
+      "size": 1038360
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/cow.glb",
+      "name": "cow",
+      "cat": "animals",
+      "size": 1028584
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/deer.glb",
+      "name": "deer",
+      "cat": "animals",
+      "size": 1007564
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/donkey.glb",
+      "name": "donkey",
+      "cat": "animals",
+      "size": 1093824
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/fox.glb",
+      "name": "fox",
+      "cat": "animals",
+      "size": 960228
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/horse.glb",
+      "name": "horse",
+      "cat": "animals",
+      "size": 1108124
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/husky.glb",
+      "name": "husky",
+      "cat": "animals",
+      "size": 927536
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/shiba_inu.glb",
+      "name": "shiba inu",
+      "cat": "animals",
+      "size": 851196
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/stag.glb",
+      "name": "stag",
+      "cat": "animals",
+      "size": 1044172
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/white_horse.glb",
+      "name": "white horse",
+      "cat": "animals",
+      "size": 1109444
+    },
+    {
+      "path": "source_assets/model_library/animated_animals/wolf.glb",
+      "name": "wolf",
+      "cat": "animals",
+      "size": 986712
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/anglerfish.glb",
+      "name": "anglerfish",
+      "cat": "animals",
+      "size": 182328
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/armored_catfish.glb",
+      "name": "armored catfish",
+      "cat": "animals",
+      "size": 158376
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/betta.glb",
+      "name": "betta",
+      "cat": "animals",
+      "size": 156632
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/black_lion_fish.glb",
+      "name": "black lion fish",
+      "cat": "animals",
+      "size": 213880
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/blobfish.glb",
+      "name": "blobfish",
+      "cat": "animals",
+      "size": 145016
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/blue_goldfish.glb",
+      "name": "blue goldfish",
+      "cat": "animals",
+      "size": 177432
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/blue_tang.glb",
+      "name": "blue tang",
+      "cat": "animals",
+      "size": 148440
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/boat.glb",
+      "name": "boat",
+      "cat": "animals",
+      "size": 13720
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/butterfly_fish.glb",
+      "name": "butterfly fish",
+      "cat": "animals",
+      "size": 151748
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/cardinal_fish.glb",
+      "name": "cardinal fish",
+      "cat": "animals",
+      "size": 150832
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/clownfish.glb",
+      "name": "clownfish",
+      "cat": "animals",
+      "size": 166084
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/coral_grouper.glb",
+      "name": "coral grouper",
+      "cat": "animals",
+      "size": 170948
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/cowfish.glb",
+      "name": "cowfish",
+      "cat": "animals",
+      "size": 152816
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/dock_long.glb",
+      "name": "dock long",
+      "cat": "animals",
+      "size": 93012
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/dock_long_no_rope.glb",
+      "name": "dock long no rope",
+      "cat": "animals",
+      "size": 80968
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/dock_stairs.glb",
+      "name": "dock stairs",
+      "cat": "animals",
+      "size": 35792
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/dock_wide.glb",
+      "name": "dock wide",
+      "cat": "animals",
+      "size": 93012
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/fishing_rod.glb",
+      "name": "fishing rod",
+      "cat": "animals",
+      "size": 18244
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/fishing_rod_0yar0lg58p.glb",
+      "name": "fishing rod 0yar0lg58p",
+      "cat": "animals",
+      "size": 29596
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/fishing_rod_9aohhrphe7.glb",
+      "name": "fishing rod 9aohhrphe7",
+      "cat": "animals",
+      "size": 49816
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/fishing_rod_aoabqwh68m.glb",
+      "name": "fishing rod aoabqwh68m",
+      "cat": "animals",
+      "size": 64656
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/fishing_rod_ldlwqjn9zg.glb",
+      "name": "fishing rod ldlwqjn9zg",
+      "cat": "animals",
+      "size": 50928
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/flatfish.glb",
+      "name": "flatfish",
+      "cat": "animals",
+      "size": 160064
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/flower_horn.glb",
+      "name": "flower horn",
+      "cat": "animals",
+      "size": 162276
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/goblin_shark.glb",
+      "name": "goblin shark",
+      "cat": "animals",
+      "size": 141216
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/goldfish.glb",
+      "name": "goldfish",
+      "cat": "animals",
+      "size": 177416
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/humphead.glb",
+      "name": "humphead",
+      "cat": "animals",
+      "size": 154540
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/koi.glb",
+      "name": "koi",
+      "cat": "animals",
+      "size": 164800
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/lionfish.glb",
+      "name": "lionfish",
+      "cat": "animals",
+      "size": 207308
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/lure.glb",
+      "name": "lure",
+      "cat": "animals",
+      "size": 52788
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/lure_2dkfirm95d.glb",
+      "name": "lure 2dkfirm95d",
+      "cat": "animals",
+      "size": 50836
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/lure_3pcaourgtu.glb",
+      "name": "lure 3pcaourgtu",
+      "cat": "animals",
+      "size": 50844
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/lure_h6fxsojx9b.glb",
+      "name": "lure h6fxsojx9b",
+      "cat": "animals",
+      "size": 53980
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/lure_jknxyvhxtd.glb",
+      "name": "lure jknxyvhxtd",
+      "cat": "animals",
+      "size": 52800
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/lure_swjbrn0kvz.glb",
+      "name": "lure swjbrn0kvz",
+      "cat": "animals",
+      "size": 54008
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/mandarin_fish.glb",
+      "name": "mandarin fish",
+      "cat": "animals",
+      "size": 181204
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/moorish_idol.glb",
+      "name": "moorish idol",
+      "cat": "animals",
+      "size": 154404
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/parrot_fish.glb",
+      "name": "parrot fish",
+      "cat": "animals",
+      "size": 149812
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/piranha.glb",
+      "name": "piranha",
+      "cat": "animals",
+      "size": 174408
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/puffer.glb",
+      "name": "puffer",
+      "cat": "animals",
+      "size": 238584
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/red_snapper.glb",
+      "name": "red snapper",
+      "cat": "animals",
+      "size": 155068
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/royal_gramma.glb",
+      "name": "royal gramma",
+      "cat": "animals",
+      "size": 148208
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/shark.glb",
+      "name": "shark",
+      "cat": "animals",
+      "size": 142700
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/sunfish.glb",
+      "name": "sunfish",
+      "cat": "animals",
+      "size": 157276
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/swordfish.glb",
+      "name": "swordfish",
+      "cat": "animals",
+      "size": 150640
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/tang.glb",
+      "name": "tang",
+      "cat": "animals",
+      "size": 165600
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/tetra.glb",
+      "name": "tetra",
+      "cat": "animals",
+      "size": 186412
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/tuna.glb",
+      "name": "tuna",
+      "cat": "animals",
+      "size": 190904
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/turbot.glb",
+      "name": "turbot",
+      "cat": "animals",
+      "size": 157336
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/worm.glb",
+      "name": "worm",
+      "cat": "animals",
+      "size": 16628
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/yellow_tang.glb",
+      "name": "yellow tang",
+      "cat": "animals",
+      "size": 146644
+    },
+    {
+      "path": "source_assets/model_library/animated_fish/zebra_clown_fish.glb",
+      "name": "zebra clown fish",
+      "cat": "animals",
+      "size": 164472
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/adventurer.glb",
+      "name": "adventurer",
+      "cat": "other",
+      "size": 218896
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/alien.glb",
+      "name": "alien",
+      "cat": "other",
+      "size": 1193328
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/alien_a5t5a6j6tl.glb",
+      "name": "alien a5t5a6j6tl",
+      "cat": "other",
+      "size": 1683640
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/alien_small_odd.glb",
+      "name": "alien small odd",
+      "cat": "other",
+      "size": 570368
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/astronaut.glb",
+      "name": "astronaut",
+      "cat": "other",
+      "size": 134392
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/astronaut_wvliq38ejz.glb",
+      "name": "astronaut wvliq38ejz",
+      "cat": "other",
+      "size": 186864
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/avatar_dmaerldo.glb",
+      "name": "avatar dmaerldo",
+      "cat": "other",
+      "size": 300856
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/avocado_character.glb",
+      "name": "avocado character",
+      "cat": "characters",
+      "size": 101828
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/baby_odd.glb",
+      "name": "baby odd",
+      "cat": "other",
+      "size": 966564
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/big_t.glb",
+      "name": "big t",
+      "cat": "other",
+      "size": 1238232
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/blank_woman.glb",
+      "name": "blank woman",
+      "cat": "other",
+      "size": 700148
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/block_girl.glb",
+      "name": "block girl",
+      "cat": "other",
+      "size": 2777152
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/buff_guy.glb",
+      "name": "buff guy",
+      "cat": "other",
+      "size": 1066032
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/burn_victim.glb",
+      "name": "burn victim",
+      "cat": "other",
+      "size": 361728
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/butter_character.glb",
+      "name": "butter character",
+      "cat": "characters",
+      "size": 819620
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/cactus_character.glb",
+      "name": "cactus character",
+      "cat": "characters",
+      "size": 893108
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/can_character.glb",
+      "name": "can character",
+      "cat": "characters",
+      "size": 768960
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/candy_bar_character.glb",
+      "name": "candy bar character",
+      "cat": "characters",
+      "size": 757624
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/candy_cane_character.glb",
+      "name": "candy cane character",
+      "cat": "characters",
+      "size": 1001276
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/carrot_character.glb",
+      "name": "carrot character",
+      "cat": "characters",
+      "size": 782104
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/chilli_character.glb",
+      "name": "chilli character",
+      "cat": "characters",
+      "size": 638964
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/christmas_present_character.glb",
+      "name": "christmas present character",
+      "cat": "characters",
+      "size": 1063520
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/christmas_tree_character.glb",
+      "name": "christmas tree character",
+      "cat": "characters",
+      "size": 1039248
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/circle_face_character.glb",
+      "name": "circle face character",
+      "cat": "characters",
+      "size": 834044
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/coffee_character.glb",
+      "name": "coffee character",
+      "cat": "characters",
+      "size": 697796
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/cool_bannana_guy.glb",
+      "name": "cool bannana guy",
+      "cat": "other",
+      "size": 788968
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/eggplant_character.glb",
+      "name": "eggplant character",
+      "cat": "characters",
+      "size": 118396
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/female_character_base.glb",
+      "name": "پایه شخصیت زن",
+      "cat": "characters",
+      "size": 446324
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/fork_character.glb",
+      "name": "fork character",
+      "cat": "characters",
+      "size": 685596
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/frog_man.glb",
+      "name": "frog man",
+      "cat": "other",
+      "size": 915804
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/ghost_character.glb",
+      "name": "ghost character",
+      "cat": "characters",
+      "size": 811932
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/gingerbread.glb",
+      "name": "gingerbread",
+      "cat": "other",
+      "size": 243496
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/gnome.glb",
+      "name": "gnome",
+      "cat": "other",
+      "size": 767668
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/hotdog_character.glb",
+      "name": "hotdog character",
+      "cat": "characters",
+      "size": 975680
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/ice_cream_cone_character.glb",
+      "name": "ice cream cone character",
+      "cat": "characters",
+      "size": 705236
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/jacket.glb",
+      "name": "jacket",
+      "cat": "other",
+      "size": 370168
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/lil_dude.glb",
+      "name": "lil dude",
+      "cat": "other",
+      "size": 145636
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/man.glb",
+      "name": "man",
+      "cat": "other",
+      "size": 174104
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/man_2g9qulymft.glb",
+      "name": "man 2g9qulymft",
+      "cat": "other",
+      "size": 877280
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/man_ctmziz406v.glb",
+      "name": "man ctmziz406v",
+      "cat": "other",
+      "size": 947496
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/man_nblbtjmg0b.glb",
+      "name": "man nblbtjmg0b",
+      "cat": "other",
+      "size": 953340
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/marshmallow_character.glb",
+      "name": "marshmallow character",
+      "cat": "characters",
+      "size": 917704
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/mask_woman.glb",
+      "name": "mask woman",
+      "cat": "other",
+      "size": 328864
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/milk_character.glb",
+      "name": "milk character",
+      "cat": "characters",
+      "size": 770328
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/mushroom_character.glb",
+      "name": "mushroom character",
+      "cat": "characters",
+      "size": 842096
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/o.glb",
+      "name": "o",
+      "cat": "other",
+      "size": 288208
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/old_guy.glb",
+      "name": "old guy",
+      "cat": "other",
+      "size": 647848
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/pickle_character.glb",
+      "name": "pickle character",
+      "cat": "characters",
+      "size": 850036
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/pirate_woman.glb",
+      "name": "زن دزد دریایی",
+      "cat": "other",
+      "size": 550244
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/purple_guy.glb",
+      "name": "purple guy",
+      "cat": "other",
+      "size": 1206580
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/robot.glb",
+      "name": "robot",
+      "cat": "other",
+      "size": 250756
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/santa.glb",
+      "name": "santa",
+      "cat": "other",
+      "size": 1031196
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/shape_guy.glb",
+      "name": "shape guy",
+      "cat": "other",
+      "size": 614016
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/skeleton_boy.glb",
+      "name": "skeleton boy",
+      "cat": "other",
+      "size": 747672
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/skeleton_costume.glb",
+      "name": "skeleton costume",
+      "cat": "other",
+      "size": 164448
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/snowman.glb",
+      "name": "snowman",
+      "cat": "other",
+      "size": 959048
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/tall_dude.glb",
+      "name": "tall dude",
+      "cat": "other",
+      "size": 64516
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/tall_woman.glb",
+      "name": "زن قدبلند",
+      "cat": "other",
+      "size": 103780
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/toothpaste_character.glb",
+      "name": "toothpaste character",
+      "cat": "characters",
+      "size": 741040
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/triangle_character.glb",
+      "name": "triangle character",
+      "cat": "characters",
+      "size": 2848032
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/tribal_man.glb",
+      "name": "tribal man",
+      "cat": "other",
+      "size": 981912
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/vegetal.glb",
+      "name": "vegetal",
+      "cat": "other",
+      "size": 703060
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/watermelon_character.glb",
+      "name": "watermelon character",
+      "cat": "characters",
+      "size": 127340
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/wine_character.glb",
+      "name": "wine character",
+      "cat": "characters",
+      "size": 688224
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/wine_character_y7zjhrdccf.glb",
+      "name": "wine character y7zjhrdccf",
+      "cat": "characters",
+      "size": 746508
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/witch.glb",
+      "name": "witch",
+      "cat": "other",
+      "size": 843856
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/wizard.glb",
+      "name": "wizard",
+      "cat": "other",
+      "size": 984272
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/wizard_gnome.glb",
+      "name": "wizard gnome",
+      "cat": "other",
+      "size": 134700
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/woman.glb",
+      "name": "مدل زن",
+      "cat": "other",
+      "size": 118148
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/woman_mecwbyseve.glb",
+      "name": "مدل زن ۲",
+      "cat": "other",
+      "size": 713588
+    },
+    {
+      "path": "source_assets/model_library/avatars_100_r1/woman_usazvwbh0y.glb",
+      "name": "مدل زن ۳",
+      "cat": "other",
+      "size": 147068
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/beer_mug.glb",
+      "name": "beer mug",
+      "cat": "other",
+      "size": 9072
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/big_spoon.glb",
+      "name": "big spoon",
+      "cat": "other",
+      "size": 22476
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/big_spoon_2.glb",
+      "name": "big spoon 2",
+      "cat": "other",
+      "size": 11556
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/blender.glb",
+      "name": "blender",
+      "cat": "other",
+      "size": 42772
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/boning_knife.glb",
+      "name": "boning knife",
+      "cat": "other",
+      "size": 24536
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/bottle_opener.glb",
+      "name": "bottle opener",
+      "cat": "other",
+      "size": 12004
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/box_grater.glb",
+      "name": "box grater",
+      "cat": "other",
+      "size": 365056
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/bread_knife.glb",
+      "name": "bread knife",
+      "cat": "other",
+      "size": 83600
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/brush.glb",
+      "name": "brush",
+      "cat": "other",
+      "size": 18440
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/bullet_blender.glb",
+      "name": "bullet blender",
+      "cat": "other",
+      "size": 33228
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/butter_knife.glb",
+      "name": "butter knife",
+      "cat": "other",
+      "size": 8572
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/butter_knife_2.glb",
+      "name": "butter knife 2",
+      "cat": "other",
+      "size": 9016
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/can_opener.glb",
+      "name": "can opener",
+      "cat": "other",
+      "size": 37476
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/casserole_pot.glb",
+      "name": "casserole pot",
+      "cat": "other",
+      "size": 18352
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/cast_iron_skillet.glb",
+      "name": "cast iron skillet",
+      "cat": "other",
+      "size": 10436
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/ceramic_pot_large.glb",
+      "name": "ceramic pot large",
+      "cat": "other",
+      "size": 14148
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/champagne_flute.glb",
+      "name": "champagne flute",
+      "cat": "other",
+      "size": 8732
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/charcuterie_board.glb",
+      "name": "charcuterie board",
+      "cat": "other",
+      "size": 14192
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/chef_knife.glb",
+      "name": "chef knife",
+      "cat": "other",
+      "size": 17320
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/chopsticks.glb",
+      "name": "chopsticks",
+      "cat": "other",
+      "size": 17600
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/cleaver.glb",
+      "name": "cleaver",
+      "cat": "other",
+      "size": 30108
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/cloche.glb",
+      "name": "cloche",
+      "cat": "other",
+      "size": 17784
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/cocktail_glass.glb",
+      "name": "cocktail glass",
+      "cat": "other",
+      "size": 8724
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/cognac_glass.glb",
+      "name": "cognac glass",
+      "cat": "other",
+      "size": 9240
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/cooler_box.glb",
+      "name": "cooler box",
+      "cat": "other",
+      "size": 66164
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/cutensils_asian_turn.glb",
+      "name": "cutensils asian turn",
+      "cat": "other",
+      "size": 11744
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/cutting_board.glb",
+      "name": "cutting board",
+      "cat": "other",
+      "size": 10244
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/cutting_board_2.glb",
+      "name": "cutting board 2",
+      "cat": "other",
+      "size": 5068
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/cutting_board_3.glb",
+      "name": "cutting board 3",
+      "cat": "other",
+      "size": 8904
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/dutch_oven.glb",
+      "name": "dutch oven",
+      "cat": "other",
+      "size": 17000
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/electric_oven.glb",
+      "name": "electric oven",
+      "cat": "other",
+      "size": 37960
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/filleting_knife.glb",
+      "name": "filleting knife",
+      "cat": "other",
+      "size": 25828
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/food_processor.glb",
+      "name": "food processor",
+      "cat": "items",
+      "size": 38320
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/food_thermometer.glb",
+      "name": "food thermometer",
+      "cat": "items",
+      "size": 12160
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/footed_pilsner.glb",
+      "name": "footed pilsner",
+      "cat": "other",
+      "size": 5812
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/fork.glb",
+      "name": "fork",
+      "cat": "other",
+      "size": 18528
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/frying_pan.glb",
+      "name": "frying pan",
+      "cat": "other",
+      "size": 16384
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/funnel.glb",
+      "name": "funnel",
+      "cat": "other",
+      "size": 10836
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/glass.glb",
+      "name": "glass",
+      "cat": "other",
+      "size": 5408
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/goblet.glb",
+      "name": "goblet",
+      "cat": "other",
+      "size": 7724
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/grater.glb",
+      "name": "grater",
+      "cat": "other",
+      "size": 361524
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/hurricane_glass.glb",
+      "name": "hurricane glass",
+      "cat": "other",
+      "size": 11540
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/ice_cream_scooper.glb",
+      "name": "ice cream scooper",
+      "cat": "other",
+      "size": 12556
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/immersion_blender.glb",
+      "name": "immersion blender",
+      "cat": "other",
+      "size": 18348
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/induction_stove.glb",
+      "name": "induction stove",
+      "cat": "other",
+      "size": 18000
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/irish_coffee_glass.glb",
+      "name": "irish coffee glass",
+      "cat": "other",
+      "size": 16272
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/juicer.glb",
+      "name": "juicer",
+      "cat": "other",
+      "size": 56084
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/juicer_2.glb",
+      "name": "juicer 2",
+      "cat": "other",
+      "size": 29440
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/kettle.glb",
+      "name": "kettle",
+      "cat": "other",
+      "size": 24584
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/laddle.glb",
+      "name": "laddle",
+      "cat": "other",
+      "size": 13336
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/laddle_2.glb",
+      "name": "laddle 2",
+      "cat": "other",
+      "size": 7920
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/loaf_pan.glb",
+      "name": "loaf pan",
+      "cat": "other",
+      "size": 5068
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/margarita_glass.glb",
+      "name": "margarita glass",
+      "cat": "other",
+      "size": 9568
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/measuring_cup.glb",
+      "name": "measuring cup",
+      "cat": "other",
+      "size": 11596
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/measuring_cup_2.glb",
+      "name": "measuring cup 2",
+      "cat": "other",
+      "size": 11572
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/measuring_spoon.glb",
+      "name": "measuring spoon",
+      "cat": "other",
+      "size": 7408
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/measuring_spoon_2.glb",
+      "name": "measuring spoon 2",
+      "cat": "other",
+      "size": 24192
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/measuring_spoon_3.glb",
+      "name": "measuring spoon 3",
+      "cat": "other",
+      "size": 24952
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/measuring_spoon_4.glb",
+      "name": "measuring spoon 4",
+      "cat": "other",
+      "size": 10196
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/measuring_spoons.glb",
+      "name": "measuring spoons",
+      "cat": "other",
+      "size": 41808
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/measuring_spoons_2.glb",
+      "name": "measuring spoons 2",
+      "cat": "other",
+      "size": 75900
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/measuring_spoons_3.glb",
+      "name": "measuring spoons 3",
+      "cat": "other",
+      "size": 38720
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/measuring_spoons_4.glb",
+      "name": "measuring spoons 4",
+      "cat": "other",
+      "size": 31848
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/meat_mallet.glb",
+      "name": "meat mallet",
+      "cat": "other",
+      "size": 31772
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/melon_baller.glb",
+      "name": "melon baller",
+      "cat": "other",
+      "size": 12200
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/mesh_strainer.glb",
+      "name": "mesh strainer",
+      "cat": "other",
+      "size": 624584
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/microwave.glb",
+      "name": "microwave",
+      "cat": "other",
+      "size": 43976
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/misc_hanger.glb",
+      "name": "misc hanger",
+      "cat": "other",
+      "size": 25292
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/misc_ice_tray.glb",
+      "name": "misc ice tray",
+      "cat": "other",
+      "size": 38748
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/mixing_bowl.glb",
+      "name": "mixing bowl",
+      "cat": "other",
+      "size": 10016
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/mortar_and_pestle.glb",
+      "name": "mortar and pestle",
+      "cat": "other",
+      "size": 8680
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/muffin_tray.glb",
+      "name": "muffin tray",
+      "cat": "other",
+      "size": 46880
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/mug.glb",
+      "name": "mug",
+      "cat": "other",
+      "size": 9220
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/mug_2.glb",
+      "name": "mug 2",
+      "cat": "other",
+      "size": 12840
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/naikiri_knife.glb",
+      "name": "naikiri knife",
+      "cat": "other",
+      "size": 18976
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/oven_mitts.glb",
+      "name": "oven mitts",
+      "cat": "other",
+      "size": 19500
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/pan.glb",
+      "name": "pan",
+      "cat": "other",
+      "size": 11464
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/pan_saute_pan.glb",
+      "name": "pan saute pan",
+      "cat": "other",
+      "size": 19696
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/pan_skillet.glb",
+      "name": "pan skillet",
+      "cat": "other",
+      "size": 20896
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/pan_wok.glb",
+      "name": "pan wok",
+      "cat": "other",
+      "size": 20172
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/paring_knife.glb",
+      "name": "paring knife",
+      "cat": "other",
+      "size": 18204
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/pasta_spoon.glb",
+      "name": "pasta spoon",
+      "cat": "other",
+      "size": 40276
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/peeler.glb",
+      "name": "peeler",
+      "cat": "other",
+      "size": 15540
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/peeling_knife.glb",
+      "name": "peeling knife",
+      "cat": "other",
+      "size": 18888
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/peeling_knife_2.glb",
+      "name": "peeling knife 2",
+      "cat": "other",
+      "size": 20744
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/peeling_knife_3.glb",
+      "name": "peeling knife 3",
+      "cat": "other",
+      "size": 19336
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/pepper_grinder.glb",
+      "name": "pepper grinder",
+      "cat": "other",
+      "size": 54612
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/pizza_cutter.glb",
+      "name": "pizza cutter",
+      "cat": "other",
+      "size": 15408
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/plate_oval.glb",
+      "name": "plate oval",
+      "cat": "other",
+      "size": 11720
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/plate_oval_2.glb",
+      "name": "plate oval 2",
+      "cat": "other",
+      "size": 11688
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/plate_rectangle.glb",
+      "name": "plate rectangle",
+      "cat": "other",
+      "size": 5876
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/pot_holder.glb",
+      "name": "pot holder",
+      "cat": "other",
+      "size": 27724
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/refrigerator.glb",
+      "name": "refrigerator",
+      "cat": "other",
+      "size": 104080
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/rice_cooker.glb",
+      "name": "rice cooker",
+      "cat": "other",
+      "size": 270408
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/rice_paddle.glb",
+      "name": "rice paddle",
+      "cat": "other",
+      "size": 10152
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/rolling_pin.glb",
+      "name": "rolling pin",
+      "cat": "other",
+      "size": 9848
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/rubber_spatula.glb",
+      "name": "rubber spatula",
+      "cat": "other",
+      "size": 11588
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/salmon_knife.glb",
+      "name": "salmon knife",
+      "cat": "other",
+      "size": 16216
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/salt_shaker.glb",
+      "name": "salt shaker",
+      "cat": "other",
+      "size": 18616
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/santoku_knife.glb",
+      "name": "santoku knife",
+      "cat": "other",
+      "size": 19432
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/sauce_pan.glb",
+      "name": "sauce pan",
+      "cat": "other",
+      "size": 20120
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/sauce_pan_2.glb",
+      "name": "sauce pan 2",
+      "cat": "other",
+      "size": 19108
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/scissors.glb",
+      "name": "scissors",
+      "cat": "other",
+      "size": 19180
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/serving_bowl.glb",
+      "name": "serving bowl",
+      "cat": "other",
+      "size": 13392
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/serving_bowl_2.glb",
+      "name": "serving bowl 2",
+      "cat": "other",
+      "size": 12864
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/serving_bowl_3.glb",
+      "name": "serving bowl 3",
+      "cat": "other",
+      "size": 13616
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/shot_glass.glb",
+      "name": "shot glass",
+      "cat": "other",
+      "size": 5824
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/skimmer.glb",
+      "name": "skimmer",
+      "cat": "other",
+      "size": 142644
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/spatula.glb",
+      "name": "spatula",
+      "cat": "other",
+      "size": 24768
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/spatula_2.glb",
+      "name": "spatula 2",
+      "cat": "other",
+      "size": 11188
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/spoon.glb",
+      "name": "spoon",
+      "cat": "other",
+      "size": 12236
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/steak_knife.glb",
+      "name": "steak knife",
+      "cat": "other",
+      "size": 17120
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/stock_pot.glb",
+      "name": "stock pot",
+      "cat": "other",
+      "size": 23444
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/stove.glb",
+      "name": "stove",
+      "cat": "other",
+      "size": 35280
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/stove_oven.glb",
+      "name": "stove oven",
+      "cat": "other",
+      "size": 121572
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/stovetop.glb",
+      "name": "stovetop",
+      "cat": "other",
+      "size": 21740
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/strainer.glb",
+      "name": "strainer",
+      "cat": "other",
+      "size": 350588
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/teacup.glb",
+      "name": "teacup",
+      "cat": "other",
+      "size": 13848
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/toaster.glb",
+      "name": "toaster",
+      "cat": "other",
+      "size": 27592
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/toaster_oven.glb",
+      "name": "toaster oven",
+      "cat": "other",
+      "size": 31688
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/tomato_knife.glb",
+      "name": "tomato knife",
+      "cat": "other",
+      "size": 23772
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/tongs.glb",
+      "name": "tongs",
+      "cat": "other",
+      "size": 19400
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/tongs_2.glb",
+      "name": "tongs 2",
+      "cat": "other",
+      "size": 19464
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/utility_knife.glb",
+      "name": "utility knife",
+      "cat": "other",
+      "size": 23092
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/vodka_glass.glb",
+      "name": "vodka glass",
+      "cat": "other",
+      "size": 5224
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/weizen_glass.glb",
+      "name": "weizen glass",
+      "cat": "other",
+      "size": 6640
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/whisk.glb",
+      "name": "whisk",
+      "cat": "other",
+      "size": 42412
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/wine_glass.glb",
+      "name": "wine glass",
+      "cat": "other",
+      "size": 6988
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/wooden_pad.glb",
+      "name": "wooden pad",
+      "cat": "other",
+      "size": 8376
+    },
+    {
+      "path": "source_assets/model_library/cooking_assets/wooden_spoon.glb",
+      "name": "wooden spoon",
+      "cat": "other",
+      "size": 6420
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/axe_stone.glb",
+      "name": "axe stone",
+      "cat": "other",
+      "size": 16848
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/bamboo.glb",
+      "name": "bamboo",
+      "cat": "other",
+      "size": 26484
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/bamboo_mid.glb",
+      "name": "bamboo mid",
+      "cat": "other",
+      "size": 40304
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/bamboo_xbpj13w3jq.glb",
+      "name": "bamboo xbpj13w3jq",
+      "cat": "other",
+      "size": 68144
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/big_crystal.glb",
+      "name": "big crystal",
+      "cat": "other",
+      "size": 33576
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/blank_block.glb",
+      "name": "blank block",
+      "cat": "other",
+      "size": 9356
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/brick_block.glb",
+      "name": "brick block",
+      "cat": "other",
+      "size": 28088
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/bush.glb",
+      "name": "bush",
+      "cat": "other",
+      "size": 79592
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/button.glb",
+      "name": "button",
+      "cat": "other",
+      "size": 11816
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/cat.glb",
+      "name": "cat",
+      "cat": "animals",
+      "size": 238672
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/cheese_block.glb",
+      "name": "cheese block",
+      "cat": "other",
+      "size": 38536
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/chest_open.glb",
+      "name": "chest open",
+      "cat": "other",
+      "size": 134084
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/chick.glb",
+      "name": "chick",
+      "cat": "other",
+      "size": 157592
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/chicken.glb",
+      "name": "chicken",
+      "cat": "animals",
+      "size": 172692
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/coal_block.glb",
+      "name": "coal block",
+      "cat": "other",
+      "size": 53936
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/crate.glb",
+      "name": "crate",
+      "cat": "other",
+      "size": 23140
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/crystal.glb",
+      "name": "crystal",
+      "cat": "other",
+      "size": 17988
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/crystal_block.glb",
+      "name": "crystal block",
+      "cat": "other",
+      "size": 126092
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/cube_guy_character.glb",
+      "name": "cube guy character",
+      "cat": "characters",
+      "size": 342324
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/cube_woman_character.glb",
+      "name": "cube woman character",
+      "cat": "characters",
+      "size": 561860
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/dead_tree.glb",
+      "name": "dead tree",
+      "cat": "environment",
+      "size": 30972
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/dead_tree_4e3ioactvf.glb",
+      "name": "dead tree 4e3ioactvf",
+      "cat": "environment",
+      "size": 40736
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/dead_tree_9dgxs7grwc.glb",
+      "name": "dead tree 9dgxs7grwc",
+      "cat": "environment",
+      "size": 47636
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/demon.glb",
+      "name": "demon",
+      "cat": "other",
+      "size": 221092
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/diamond_axe.glb",
+      "name": "diamond axe",
+      "cat": "other",
+      "size": 16852
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/diamond_block.glb",
+      "name": "diamond block",
+      "cat": "other",
+      "size": 134800
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/diamond_pickaxe.glb",
+      "name": "diamond pickaxe",
+      "cat": "other",
+      "size": 19908
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/diamond_shovel.glb",
+      "name": "diamond shovel",
+      "cat": "other",
+      "size": 13836
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/dirt_block.glb",
+      "name": "dirt block",
+      "cat": "other",
+      "size": 8152
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/dog.glb",
+      "name": "dog",
+      "cat": "animals",
+      "size": 296880
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/fence_center.glb",
+      "name": "fence center",
+      "cat": "other",
+      "size": 11112
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/fence_corner.glb",
+      "name": "fence corner",
+      "cat": "other",
+      "size": 12212
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/fence_end.glb",
+      "name": "fence end",
+      "cat": "other",
+      "size": 10612
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/fence_t.glb",
+      "name": "fence t",
+      "cat": "other",
+      "size": 15028
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/flowers.glb",
+      "name": "flowers",
+      "cat": "other",
+      "size": 120616
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/flowers_0mxlgkye9p.glb",
+      "name": "flowers 0mxlgkye9p",
+      "cat": "other",
+      "size": 134456
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/giant.glb",
+      "name": "giant",
+      "cat": "other",
+      "size": 245620
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/goblin.glb",
+      "name": "goblin",
+      "cat": "other",
+      "size": 215420
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/gold_axe.glb",
+      "name": "gold axe",
+      "cat": "other",
+      "size": 16848
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/gold_sword.glb",
+      "name": "gold sword",
+      "cat": "other",
+      "size": 11504
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/grass.glb",
+      "name": "grass",
+      "cat": "other",
+      "size": 16444
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/grass_block.glb",
+      "name": "grass block",
+      "cat": "other",
+      "size": 8156
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/grass_small.glb",
+      "name": "grass small",
+      "cat": "other",
+      "size": 11044
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/grey_bricks.glb",
+      "name": "grey bricks",
+      "cat": "other",
+      "size": 50300
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/hedgehog.glb",
+      "name": "hedgehog",
+      "cat": "other",
+      "size": 108300
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/horse.glb",
+      "name": "horse",
+      "cat": "animals",
+      "size": 237360
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/ice_block.glb",
+      "name": "ice block",
+      "cat": "other",
+      "size": 8152
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/key.glb",
+      "name": "key",
+      "cat": "other",
+      "size": 19792
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/lever.glb",
+      "name": "lever",
+      "cat": "other",
+      "size": 23040
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/metal_block.glb",
+      "name": "metal block",
+      "cat": "other",
+      "size": 45560
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/metal_door.glb",
+      "name": "metal door",
+      "cat": "other",
+      "size": 10904
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/minecart.glb",
+      "name": "minecart",
+      "cat": "other",
+      "size": 7328
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/mushroom.glb",
+      "name": "mushroom",
+      "cat": "other",
+      "size": 43616
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/pickaxe_gold.glb",
+      "name": "pickaxe gold",
+      "cat": "other",
+      "size": 19904
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/pickaxe_wood.glb",
+      "name": "pickaxe wood",
+      "cat": "other",
+      "size": 19904
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/pig.glb",
+      "name": "pig",
+      "cat": "animals",
+      "size": 300940
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/plant.glb",
+      "name": "plant",
+      "cat": "environment",
+      "size": 21796
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/plant_n31pjuy6ra.glb",
+      "name": "plant n31pjuy6ra",
+      "cat": "environment",
+      "size": 41976
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/raccoon.glb",
+      "name": "raccoon",
+      "cat": "other",
+      "size": 238560
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/rail_corner.glb",
+      "name": "rail corner",
+      "cat": "other",
+      "size": 13876
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/rail_incline.glb",
+      "name": "rail incline",
+      "cat": "other",
+      "size": 10932
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/rail_straight.glb",
+      "name": "rail straight",
+      "cat": "other",
+      "size": 10832
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/rock.glb",
+      "name": "rock",
+      "cat": "other",
+      "size": 9348
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/rock_xx1jkg77vj.glb",
+      "name": "rock xx1jkg77vj",
+      "cat": "other",
+      "size": 16796
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/sheep.glb",
+      "name": "sheep",
+      "cat": "animals",
+      "size": 223324
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/shovel_gold.glb",
+      "name": "shovel gold",
+      "cat": "other",
+      "size": 13832
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/skeleton.glb",
+      "name": "skeleton",
+      "cat": "other",
+      "size": 484864
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/snow_block.glb",
+      "name": "snow block",
+      "cat": "other",
+      "size": 8152
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/stone_block.glb",
+      "name": "stone block",
+      "cat": "other",
+      "size": 6460
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/stone_pickaxe.glb",
+      "name": "stone pickaxe",
+      "cat": "other",
+      "size": 19904
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/stone_shovel.glb",
+      "name": "stone shovel",
+      "cat": "other",
+      "size": 13832
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/sword_diamond.glb",
+      "name": "sword diamond",
+      "cat": "other",
+      "size": 11508
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/sword_stone.glb",
+      "name": "sword stone",
+      "cat": "other",
+      "size": 11600
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/tree.glb",
+      "name": "tree",
+      "cat": "environment",
+      "size": 54152
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/tree_ahbew2rrgq.glb",
+      "name": "tree ahbew2rrgq",
+      "cat": "environment",
+      "size": 38404
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/tree_s8xdt4fozz.glb",
+      "name": "tree s8xdt4fozz",
+      "cat": "environment",
+      "size": 51796
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/wolf.glb",
+      "name": "wolf",
+      "cat": "animals",
+      "size": 253068
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/wood_axe.glb",
+      "name": "wood axe",
+      "cat": "other",
+      "size": 16848
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/wood_chest.glb",
+      "name": "wood chest",
+      "cat": "other",
+      "size": 133896
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/wood_planks_block.glb",
+      "name": "wood planks block",
+      "cat": "other",
+      "size": 32016
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/wood_shovel.glb",
+      "name": "wood shovel",
+      "cat": "other",
+      "size": 13832
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/wooden_sword.glb",
+      "name": "wooden sword",
+      "cat": "other",
+      "size": 11568
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/yeti.glb",
+      "name": "yeti",
+      "cat": "other",
+      "size": 215504
+    },
+    {
+      "path": "source_assets/model_library/cube_world_kit/zombie.glb",
+      "name": "zombie",
+      "cat": "other",
+      "size": 238624
+    },
+    {
+      "path": "source_assets/model_library/flora_cc_by/dreamweaver_flower.glb",
+      "name": "dreamweaver flower",
+      "cat": "environment",
+      "size": 6388072
+    },
+    {
+      "path": "source_assets/model_library/flora_cc_by/fantasy_collection/scene.gltf",
+      "name": "scene",
+      "cat": "environment",
+      "size": 28131
+    },
+    {
+      "path": "source_assets/model_library/flora_cc_by/free_forest_bits.glb",
+      "name": "free forest bits",
+      "cat": "environment",
+      "size": 388668
+    },
+    {
+      "path": "source_assets/model_library/flora_cc_by/hand_painted_lotus_plant.glb",
+      "name": "hand painted lotus plant",
+      "cat": "environment",
+      "size": 524640
+    },
+    {
+      "path": "source_assets/model_library/flora_cc_by/low_poly_flower_bed.glb",
+      "name": "low poly flower bed",
+      "cat": "environment",
+      "size": 1382036
+    },
+    {
+      "path": "source_assets/model_library/flora_cc_by/nature_asset_pack_handpainted.glb",
+      "name": "nature asset pack handpainted",
+      "cat": "environment",
+      "size": 7334708
+    },
+    {
+      "path": "source_assets/model_library/flora_cc_by/stylized_flower.glb",
+      "name": "stylized flower",
+      "cat": "environment",
+      "size": 530560
+    },
+    {
+      "path": "source_assets/model_library/flora_cc_by/stylized_plant_pack.glb",
+      "name": "stylized plant pack",
+      "cat": "environment",
+      "size": 7016984
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/bench_a.glb",
+      "name": "bench a",
+      "cat": "environment",
+      "size": 53272
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/bench_b.glb",
+      "name": "bench b",
+      "cat": "environment",
+      "size": 33476
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/boots.glb",
+      "name": "boots",
+      "cat": "environment",
+      "size": 46420
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/cobblestones.glb",
+      "name": "cobblestones",
+      "cat": "environment",
+      "size": 47104
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/doormat.glb",
+      "name": "doormat",
+      "cat": "environment",
+      "size": 31032
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/fence_corner.glb",
+      "name": "fence corner",
+      "cat": "environment",
+      "size": 37784
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/fence_open.glb",
+      "name": "fence open",
+      "cat": "environment",
+      "size": 26416
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/fence_open_long.glb",
+      "name": "fence open long",
+      "cat": "environment",
+      "size": 28840
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/fence_open_wide_long.glb",
+      "name": "fence open wide long",
+      "cat": "environment",
+      "size": 26436
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/fence_post.glb",
+      "name": "fence post",
+      "cat": "environment",
+      "size": 24684
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/fence_rails.glb",
+      "name": "fence rails",
+      "cat": "environment",
+      "size": 24000
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/fence_rails_long.glb",
+      "name": "fence rails long",
+      "cat": "environment",
+      "size": 24004
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/fence_straight.glb",
+      "name": "fence straight",
+      "cat": "environment",
+      "size": 28840
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/fence_straight_long.glb",
+      "name": "fence straight long",
+      "cat": "environment",
+      "size": 31332
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/fence_wide_long.glb",
+      "name": "fence wide long",
+      "cat": "environment",
+      "size": 28844
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/floor_base.glb",
+      "name": "floor base",
+      "cat": "environment",
+      "size": 28568
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/foliage_a.glb",
+      "name": "foliage a",
+      "cat": "environment",
+      "size": 32156
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/foliage_b.glb",
+      "name": "foliage b",
+      "cat": "environment",
+      "size": 37096
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/gate_double_left.glb",
+      "name": "gate double left",
+      "cat": "environment",
+      "size": 37132
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/gate_double_right.glb",
+      "name": "gate double right",
+      "cat": "environment",
+      "size": 37136
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/gate_single.glb",
+      "name": "gate single",
+      "cat": "environment",
+      "size": 41188
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/house.glb",
+      "name": "house",
+      "cat": "environment",
+      "size": 215660
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/letter.glb",
+      "name": "letter",
+      "cat": "environment",
+      "size": 27540
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/mailbox.glb",
+      "name": "mailbox",
+      "cat": "environment",
+      "size": 50004
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/package.glb",
+      "name": "package",
+      "cat": "environment",
+      "size": 35112
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/tree.glb",
+      "name": "tree",
+      "cat": "environment",
+      "size": 32812
+    },
+    {
+      "path": "source_assets/model_library/homely_house_set/tree_large.glb",
+      "name": "tree large",
+      "cat": "environment",
+      "size": 36960
+    },
+    {
+      "path": "source_assets/model_library/modular_women/adventurer.glb",
+      "name": "adventurer",
+      "cat": "characters",
+      "size": 1585676
+    },
+    {
+      "path": "source_assets/model_library/modular_women/animated_woman.glb",
+      "name": "animated woman",
+      "cat": "characters",
+      "size": 1530616
+    },
+    {
+      "path": "source_assets/model_library/modular_women/animated_woman_niitlv9nxs.glb",
+      "name": "animated woman niitlv9nxs",
+      "cat": "characters",
+      "size": 1491780
+    },
+    {
+      "path": "source_assets/model_library/modular_women/medieval.glb",
+      "name": "medieval",
+      "cat": "characters",
+      "size": 1598564
+    },
+    {
+      "path": "source_assets/model_library/modular_women/punk.glb",
+      "name": "punk",
+      "cat": "characters",
+      "size": 1474996
+    },
+    {
+      "path": "source_assets/model_library/modular_women/sci_fi_character.glb",
+      "name": "sci fi character",
+      "cat": "characters",
+      "size": 1681600
+    },
+    {
+      "path": "source_assets/model_library/modular_women/soldier.glb",
+      "name": "soldier",
+      "cat": "characters",
+      "size": 1703996
+    },
+    {
+      "path": "source_assets/model_library/modular_women/suit.glb",
+      "name": "suit",
+      "cat": "characters",
+      "size": 1537776
+    },
+    {
+      "path": "source_assets/model_library/modular_women/witch.glb",
+      "name": "witch",
+      "cat": "characters",
+      "size": 1589544
+    },
+    {
+      "path": "source_assets/model_library/modular_women/worker.glb",
+      "name": "worker",
+      "cat": "characters",
+      "size": 1499720
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/anchor.glb",
+      "name": "anchor",
+      "cat": "other",
+      "size": 42536
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/anne.glb",
+      "name": "anne",
+      "cat": "other",
+      "size": 686936
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/axe.glb",
+      "name": "axe",
+      "cat": "other",
+      "size": 49640
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/axe_fkzz6i1zjt.glb",
+      "name": "axe fkzz6i1zjt",
+      "cat": "other",
+      "size": 59920
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/axe_rifle.glb",
+      "name": "axe rifle",
+      "cat": "other",
+      "size": 58128
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/barrel.glb",
+      "name": "barrel",
+      "cat": "other",
+      "size": 39524
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/bird.glb",
+      "name": "bird",
+      "cat": "other",
+      "size": 48544
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/bomb.glb",
+      "name": "bomb",
+      "cat": "other",
+      "size": 29204
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/bucket.glb",
+      "name": "bucket",
+      "cat": "other",
+      "size": 36824
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/bucket_of_fish.glb",
+      "name": "bucket of fish",
+      "cat": "animals",
+      "size": 146356
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/cannon.glb",
+      "name": "cannon",
+      "cat": "other",
+      "size": 98148
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/chest_closed.glb",
+      "name": "chest closed",
+      "cat": "other",
+      "size": 102544
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/chest_gold.glb",
+      "name": "chest gold",
+      "cat": "other",
+      "size": 307684
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/chicken_leg.glb",
+      "name": "chicken leg",
+      "cat": "other",
+      "size": 27152
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/coins.glb",
+      "name": "coins",
+      "cat": "other",
+      "size": 90840
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/cutlass.glb",
+      "name": "cutlass",
+      "cat": "other",
+      "size": 32356
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/dagger.glb",
+      "name": "dagger",
+      "cat": "other",
+      "size": 29528
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/dock.glb",
+      "name": "dock",
+      "cat": "other",
+      "size": 85692
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/dock_broken.glb",
+      "name": "dock broken",
+      "cat": "other",
+      "size": 94324
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/fish_mackerel.glb",
+      "name": "fish mackerel",
+      "cat": "animals",
+      "size": 45428
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/fish_tuna.glb",
+      "name": "fish tuna",
+      "cat": "animals",
+      "size": 52176
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/gem_blue.glb",
+      "name": "gem blue",
+      "cat": "other",
+      "size": 14436
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/gem_green.glb",
+      "name": "gem green",
+      "cat": "other",
+      "size": 15056
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/gem_pink.glb",
+      "name": "gem pink",
+      "cat": "other",
+      "size": 13920
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/gold_bag.glb",
+      "name": "gold bag",
+      "cat": "other",
+      "size": 165212
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/gold_ore.glb",
+      "name": "gold ore",
+      "cat": "other",
+      "size": 45208
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/henry.glb",
+      "name": "henry",
+      "cat": "other",
+      "size": 639280
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/house.glb",
+      "name": "house",
+      "cat": "environment",
+      "size": 322248
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/house_2kytqgs4rh.glb",
+      "name": "house 2kytqgs4rh",
+      "cat": "environment",
+      "size": 695876
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/house_g7esjlfi4v.glb",
+      "name": "house g7esjlfi4v",
+      "cat": "environment",
+      "size": 812052
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/large_bone.glb",
+      "name": "large bone",
+      "cat": "other",
+      "size": 81368
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/lute.glb",
+      "name": "lute",
+      "cat": "other",
+      "size": 41156
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/mako.glb",
+      "name": "mako",
+      "cat": "other",
+      "size": 881864
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/palm_tree.glb",
+      "name": "palm tree",
+      "cat": "environment",
+      "size": 115980
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/palm_tree_a6ckjyfsib.glb",
+      "name": "palm tree a6ckjyfsib",
+      "cat": "environment",
+      "size": 118032
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/palm_tree_p0tgwyxbgr.glb",
+      "name": "palm tree p0tgwyxbgr",
+      "cat": "environment",
+      "size": 111876
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/paper.glb",
+      "name": "paper",
+      "cat": "other",
+      "size": 22908
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/pirate_captain.glb",
+      "name": "pirate captain",
+      "cat": "other",
+      "size": 666612
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/pistol.glb",
+      "name": "pistol",
+      "cat": "other",
+      "size": 59384
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/post.glb",
+      "name": "post",
+      "cat": "other",
+      "size": 24828
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/prop_bottle.glb",
+      "name": "prop bottle",
+      "cat": "other",
+      "size": 25136
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/prop_bottle_urzqb8lopz.glb",
+      "name": "prop bottle urzqb8lopz",
+      "cat": "other",
+      "size": 25136
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/red_x.glb",
+      "name": "red x",
+      "cat": "other",
+      "size": 24556
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rifle.glb",
+      "name": "rifle",
+      "cat": "other",
+      "size": 63964
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rock.glb",
+      "name": "rock",
+      "cat": "other",
+      "size": 28468
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rock_4vhwf8xubn.glb",
+      "name": "rock 4vhwf8xubn",
+      "cat": "other",
+      "size": 27312
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rock_6cyts1cpil.glb",
+      "name": "rock 6cyts1cpil",
+      "cat": "other",
+      "size": 27472
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rock_bvlfuhfaui.glb",
+      "name": "rock bvlfuhfaui",
+      "cat": "other",
+      "size": 78772
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rock_cg6ybeddtz.glb",
+      "name": "rock cg6ybeddtz",
+      "cat": "other",
+      "size": 27848
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rock_kvxsmwoftt.glb",
+      "name": "rock kvxsmwoftt",
+      "cat": "other",
+      "size": 27124
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rocks.glb",
+      "name": "rocks",
+      "cat": "other",
+      "size": 29320
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rocks_38eda0gjwz.glb",
+      "name": "rocks 38eda0gjwz",
+      "cat": "other",
+      "size": 474124
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rocks_e1rgb5i2kf.glb",
+      "name": "rocks e1rgb5i2kf",
+      "cat": "other",
+      "size": 208844
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rocks_fy3szrmvue.glb",
+      "name": "rocks fy3szrmvue",
+      "cat": "other",
+      "size": 559532
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/rocks_ifu6cm2xow.glb",
+      "name": "rocks ifu6cm2xow",
+      "cat": "other",
+      "size": 456892
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/sawmill.glb",
+      "name": "sawmill",
+      "cat": "other",
+      "size": 41860
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/shark.glb",
+      "name": "shark",
+      "cat": "other",
+      "size": 527836
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/sharky.glb",
+      "name": "sharky",
+      "cat": "other",
+      "size": 750300
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/ship.glb",
+      "name": "ship",
+      "cat": "other",
+      "size": 927996
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/shotgun.glb",
+      "name": "shotgun",
+      "cat": "other",
+      "size": 72648
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/skeleton.glb",
+      "name": "skeleton",
+      "cat": "other",
+      "size": 662212
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/skeleton_yq5atpujst.glb",
+      "name": "skeleton yq5atpujst",
+      "cat": "other",
+      "size": 791608
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/skull.glb",
+      "name": "skull",
+      "cat": "other",
+      "size": 36820
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/skull_vgtstnrf2o.glb",
+      "name": "skull vgtstnrf2o",
+      "cat": "other",
+      "size": 93372
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/small_ship.glb",
+      "name": "small ship",
+      "cat": "other",
+      "size": 243460
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/sword.glb",
+      "name": "sword",
+      "cat": "other",
+      "size": 26612
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/sword_ds2bjini5w.glb",
+      "name": "sword ds2bjini5w",
+      "cat": "other",
+      "size": 33644
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/swords.glb",
+      "name": "swords",
+      "cat": "other",
+      "size": 38024
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/tentacle.glb",
+      "name": "tentacle",
+      "cat": "other",
+      "size": 304312
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/wheat_icon.glb",
+      "name": "wheat icon",
+      "cat": "other",
+      "size": 32392
+    },
+    {
+      "path": "source_assets/model_library/pirate_kit/wood.glb",
+      "name": "wood",
+      "cat": "other",
+      "size": 25140
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/armor_golden.glb",
+      "name": "armor golden",
+      "cat": "items",
+      "size": 58064
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/armor_leather.glb",
+      "name": "armor leather",
+      "cat": "items",
+      "size": 17452
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/armor_metal.glb",
+      "name": "armor metal",
+      "cat": "items",
+      "size": 39920
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/arrow.glb",
+      "name": "arrow",
+      "cat": "items",
+      "size": 16836
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/axe_double.glb",
+      "name": "axe double",
+      "cat": "items",
+      "size": 84232
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/axe_small.glb",
+      "name": "axe small",
+      "cat": "items",
+      "size": 54604
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/backpack.glb",
+      "name": "backpack",
+      "cat": "items",
+      "size": 217084
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/bag.glb",
+      "name": "bag",
+      "cat": "items",
+      "size": 70352
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/bone.glb",
+      "name": "bone",
+      "cat": "items",
+      "size": 17192
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/book.glb",
+      "name": "book",
+      "cat": "items",
+      "size": 40448
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/book_h3wh4fxsqx.glb",
+      "name": "book h3wh4fxsqx",
+      "cat": "items",
+      "size": 61620
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/book_lc0w7vi75u.glb",
+      "name": "book lc0w7vi75u",
+      "cat": "items",
+      "size": 21344
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/book_open.glb",
+      "name": "book open",
+      "cat": "items",
+      "size": 29044
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/chalice.glb",
+      "name": "chalice",
+      "cat": "items",
+      "size": 22020
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/chest.glb",
+      "name": "chest",
+      "cat": "items",
+      "size": 95156
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/claymore.glb",
+      "name": "claymore",
+      "cat": "items",
+      "size": 54980
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/coin.glb",
+      "name": "coin",
+      "cat": "items",
+      "size": 22304
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/coin_pouch.glb",
+      "name": "coin pouch",
+      "cat": "items",
+      "size": 24804
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/crown.glb",
+      "name": "crown",
+      "cat": "items",
+      "size": 47620
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/dagger.glb",
+      "name": "dagger",
+      "cat": "items",
+      "size": 42808
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/doublesided_hammer.glb",
+      "name": "doublesided hammer",
+      "cat": "items",
+      "size": 105920
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/fish_bone.glb",
+      "name": "fish bone",
+      "cat": "animals",
+      "size": 33068
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/glove.glb",
+      "name": "glove",
+      "cat": "items",
+      "size": 40796
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/gold_ingots.glb",
+      "name": "gold ingots",
+      "cat": "items",
+      "size": 36696
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/key.glb",
+      "name": "key",
+      "cat": "items",
+      "size": 16980
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/key_bg6e1lfnso.glb",
+      "name": "key bg6e1lfnso",
+      "cat": "items",
+      "size": 38800
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/key_h5nke04hrd.glb",
+      "name": "key h5nke04hrd",
+      "cat": "items",
+      "size": 41732
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/key_mul40qpevv.glb",
+      "name": "key mul40qpevv",
+      "cat": "items",
+      "size": 29200
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/knife.glb",
+      "name": "knife",
+      "cat": "items",
+      "size": 40368
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/mineral.glb",
+      "name": "mineral",
+      "cat": "items",
+      "size": 90384
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/necklace.glb",
+      "name": "necklace",
+      "cat": "items",
+      "size": 59736
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/necklace_jvhs8dcndz.glb",
+      "name": "necklace jvhs8dcndz",
+      "cat": "items",
+      "size": 61920
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/open_book.glb",
+      "name": "open book",
+      "cat": "items",
+      "size": 34976
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/open_book_1a07ai9j2d.glb",
+      "name": "open book 1a07ai9j2d",
+      "cat": "items",
+      "size": 27080
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/open_book_jedmpg0uir.glb",
+      "name": "open book jedmpg0uir",
+      "cat": "items",
+      "size": 25168
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/padlock.glb",
+      "name": "padlock",
+      "cat": "items",
+      "size": 33852
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/parchment.glb",
+      "name": "parchment",
+      "cat": "items",
+      "size": 33000
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/potion_bottle.glb",
+      "name": "potion bottle",
+      "cat": "items",
+      "size": 31340
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/potion_bottle_wjxyta4z96.glb",
+      "name": "potion bottle wjxyta4z96",
+      "cat": "items",
+      "size": 32444
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/scroll.glb",
+      "name": "scroll",
+      "cat": "items",
+      "size": 54328
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/scythe.glb",
+      "name": "scythe",
+      "cat": "items",
+      "size": 75252
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/shield_celtic_golden.glb",
+      "name": "shield celtic golden",
+      "cat": "items",
+      "size": 47584
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/shield_heater.glb",
+      "name": "shield heater",
+      "cat": "items",
+      "size": 63424
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/shield_heater_xohsnojsbg.glb",
+      "name": "shield heater xohsnojsbg",
+      "cat": "items",
+      "size": 97820
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/shield_round.glb",
+      "name": "shield round",
+      "cat": "items",
+      "size": 69492
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/shield_round_lwajrvxcna.glb",
+      "name": "shield round lwajrvxcna",
+      "cat": "items",
+      "size": 60448
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/skull.glb",
+      "name": "skull",
+      "cat": "items",
+      "size": 20408
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/skull_coin.glb",
+      "name": "skull coin",
+      "cat": "items",
+      "size": 31200
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/skull_exzmhoijka.glb",
+      "name": "skull exzmhoijka",
+      "cat": "items",
+      "size": 91552
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/snowflake.glb",
+      "name": "snowflake",
+      "cat": "items",
+      "size": 37396
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/spear.glb",
+      "name": "spear",
+      "cat": "items",
+      "size": 69892
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/star_coin.glb",
+      "name": "star coin",
+      "cat": "items",
+      "size": 25292
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/sword.glb",
+      "name": "sword",
+      "cat": "items",
+      "size": 50036
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/sword_9llmh8et4k.glb",
+      "name": "sword 9llmh8et4k",
+      "cat": "items",
+      "size": 47240
+    },
+    {
+      "path": "source_assets/model_library/rpg_items/wooden_bow.glb",
+      "name": "wooden bow",
+      "cat": "items",
+      "size": 39108
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/archery_building.glb",
+      "name": "archery building",
+      "cat": "environment",
+      "size": 442584
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/archery_second_age_le.glb",
+      "name": "archery second age le",
+      "cat": "other",
+      "size": 381300
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/archery_towers.glb",
+      "name": "archery towers",
+      "cat": "other",
+      "size": 399808
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/archery_towers_ia5qojiait.glb",
+      "name": "archery towers ia5qojiait",
+      "cat": "other",
+      "size": 625020
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/archery_training_grounds.glb",
+      "name": "archery training grounds",
+      "cat": "other",
+      "size": 251348
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/archery_training_grounds_5dwpau7c3k.glb",
+      "name": "archery training grounds 5dwpau7c3k",
+      "cat": "other",
+      "size": 320668
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/barracks.glb",
+      "name": "barracks",
+      "cat": "other",
+      "size": 79112
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/barracks_a1c1l8gjtx.glb",
+      "name": "barracks a1c1l8gjtx",
+      "cat": "other",
+      "size": 137960
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/barracks_dvlksxgxwc.glb",
+      "name": "barracks dvlksxgxwc",
+      "cat": "other",
+      "size": 486740
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/barracks_lnyadhesva.glb",
+      "name": "barracks lnyadhesva",
+      "cat": "other",
+      "size": 226912
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/barracks_pud1kbv4kf.glb",
+      "name": "barracks pud1kbv4kf",
+      "cat": "other",
+      "size": 273848
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/barracks_uxcowrbsxx.glb",
+      "name": "barracks uxcowrbsxx",
+      "cat": "other",
+      "size": 583772
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/business_building.glb",
+      "name": "business building",
+      "cat": "environment",
+      "size": 529520
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/castle.glb",
+      "name": "castle",
+      "cat": "environment",
+      "size": 477160
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/castle_fortress.glb",
+      "name": "castle fortress",
+      "cat": "environment",
+      "size": 593072
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/castle_gate.glb",
+      "name": "castle gate",
+      "cat": "environment",
+      "size": 147652
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/castle_y15ye6kwly.glb",
+      "name": "castle y15ye6kwly",
+      "cat": "environment",
+      "size": 544976
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/crops.glb",
+      "name": "crops",
+      "cat": "other",
+      "size": 1976880
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/dock.glb",
+      "name": "dock",
+      "cat": "other",
+      "size": 17416
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/dock_xvikobh2un.glb",
+      "name": "dock xvikobh2un",
+      "cat": "other",
+      "size": 18520
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/docks.glb",
+      "name": "docks",
+      "cat": "other",
+      "size": 472544
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/farm.glb",
+      "name": "farm",
+      "cat": "other",
+      "size": 143208
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/farm_91wmlb9kko.glb",
+      "name": "farm 91wmlb9kko",
+      "cat": "other",
+      "size": 230864
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/farm_dirt.glb",
+      "name": "farm dirt",
+      "cat": "other",
+      "size": 17916
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/farm_o4wptlsfin.glb",
+      "name": "farm o4wptlsfin",
+      "cat": "other",
+      "size": 124140
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/fortress.glb",
+      "name": "fortress",
+      "cat": "other",
+      "size": 42912
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/gold_rocks.glb",
+      "name": "gold rocks",
+      "cat": "other",
+      "size": 49376
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/house.glb",
+      "name": "house",
+      "cat": "environment",
+      "size": 57660
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/house_k6tp5nfud2.glb",
+      "name": "house k6tp5nfud2",
+      "cat": "environment",
+      "size": 180832
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/house_nihggju7dw.glb",
+      "name": "house nihggju7dw",
+      "cat": "environment",
+      "size": 76900
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/house_ojjirwv6bo.glb",
+      "name": "house ojjirwv6bo",
+      "cat": "environment",
+      "size": 108228
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/house_rswoyslblu.glb",
+      "name": "house rswoyslblu",
+      "cat": "environment",
+      "size": 157096
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/house_vz1clbwmsx.glb",
+      "name": "house vz1clbwmsx",
+      "cat": "environment",
+      "size": 152984
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/house_yladpcju8u.glb",
+      "name": "house yladpcju8u",
+      "cat": "environment",
+      "size": 49332
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/houses.glb",
+      "name": "houses",
+      "cat": "environment",
+      "size": 113188
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/houses_gejac1uvvu.glb",
+      "name": "houses gejac1uvvu",
+      "cat": "environment",
+      "size": 262976
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/houses_vcodg5hfyi.glb",
+      "name": "houses vcodg5hfyi",
+      "cat": "environment",
+      "size": 163984
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/hut.glb",
+      "name": "hut",
+      "cat": "other",
+      "size": 24012
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/hut_4mjwbyd6vw.glb",
+      "name": "hut 4mjwbyd6vw",
+      "cat": "other",
+      "size": 36276
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/hut_wxi3kau5ey.glb",
+      "name": "hut wxi3kau5ey",
+      "cat": "other",
+      "size": 95376
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/huts.glb",
+      "name": "huts",
+      "cat": "other",
+      "size": 92724
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/logs.glb",
+      "name": "logs",
+      "cat": "other",
+      "size": 27728
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/market_stalls.glb",
+      "name": "market stalls",
+      "cat": "other",
+      "size": 142592
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/market_stalls_4zahrv2tlg.glb",
+      "name": "market stalls 4zahrv2tlg",
+      "cat": "other",
+      "size": 344572
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/market_stalls_compact.glb",
+      "name": "market stalls compact",
+      "cat": "other",
+      "size": 987996
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/market_stalls_old8vu6lpl.glb",
+      "name": "market stalls old8vu6lpl",
+      "cat": "other",
+      "size": 585880
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/market_stalls_puzz5f91oe.glb",
+      "name": "market stalls puzz5f91oe",
+      "cat": "other",
+      "size": 249412
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/mine.glb",
+      "name": "mine",
+      "cat": "other",
+      "size": 141868
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/mountain.glb",
+      "name": "mountain",
+      "cat": "other",
+      "size": 17360
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/mountain_group.glb",
+      "name": "mountain group",
+      "cat": "other",
+      "size": 58428
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/mountain_xy4ej3zg3i.glb",
+      "name": "mountain xy4ej3zg3i",
+      "cat": "other",
+      "size": 47128
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/mountains.glb",
+      "name": "mountains",
+      "cat": "other",
+      "size": 154432
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/pine_trees.glb",
+      "name": "pine trees",
+      "cat": "environment",
+      "size": 99604
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/port.glb",
+      "name": "port",
+      "cat": "other",
+      "size": 299940
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/port_4se6lmhgpf.glb",
+      "name": "port 4se6lmhgpf",
+      "cat": "other",
+      "size": 410920
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/resource_gold.glb",
+      "name": "resource gold",
+      "cat": "other",
+      "size": 51048
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/rock.glb",
+      "name": "rock",
+      "cat": "other",
+      "size": 9116
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/rock_jmfmh7ztl9.glb",
+      "name": "rock jmfmh7ztl9",
+      "cat": "other",
+      "size": 28332
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/rock_rtlrqyjfms.glb",
+      "name": "rock rtlrqyjfms",
+      "cat": "other",
+      "size": 30648
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/rocks.glb",
+      "name": "rocks",
+      "cat": "other",
+      "size": 21088
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/shack.glb",
+      "name": "shack",
+      "cat": "other",
+      "size": 44508
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/shack_huzljcbud2.glb",
+      "name": "shack huzljcbud2",
+      "cat": "other",
+      "size": 58580
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/shipping_port.glb",
+      "name": "shipping port",
+      "cat": "other",
+      "size": 219296
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/shipping_port_rdx8w8uqip.glb",
+      "name": "shipping port rdx8w8uqip",
+      "cat": "other",
+      "size": 218584
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/small_farm.glb",
+      "name": "small farm",
+      "cat": "other",
+      "size": 127588
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/small_watch_tower.glb",
+      "name": "small watch tower",
+      "cat": "other",
+      "size": 38744
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/stone_tower.glb",
+      "name": "stone tower",
+      "cat": "other",
+      "size": 204912
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/stone_tower_djlad6p90f.glb",
+      "name": "stone tower djlad6p90f",
+      "cat": "other",
+      "size": 217660
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/stone_wall.glb",
+      "name": "stone wall",
+      "cat": "other",
+      "size": 17992
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/stone_wall_towers.glb",
+      "name": "stone wall towers",
+      "cat": "other",
+      "size": 125480
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/storage_house.glb",
+      "name": "storage house",
+      "cat": "environment",
+      "size": 551388
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/storage_hut.glb",
+      "name": "storage hut",
+      "cat": "other",
+      "size": 200212
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/storage_shed.glb",
+      "name": "storage shed",
+      "cat": "other",
+      "size": 357992
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/storage_shed_fktsddpqaa.glb",
+      "name": "storage shed fktsddpqaa",
+      "cat": "other",
+      "size": 514028
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/temple.glb",
+      "name": "temple",
+      "cat": "other",
+      "size": 26700
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/temple_ce2mn7lh6a.glb",
+      "name": "temple ce2mn7lh6a",
+      "cat": "other",
+      "size": 292004
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/temple_first_age_leve.glb",
+      "name": "temple first age leve",
+      "cat": "other",
+      "size": 634232
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/temple_nr264crtsr.glb",
+      "name": "temple nr264crtsr",
+      "cat": "other",
+      "size": 277956
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/temple_v36ujierxs.glb",
+      "name": "temple v36ujierxs",
+      "cat": "other",
+      "size": 125628
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/tower_house.glb",
+      "name": "tower house",
+      "cat": "environment",
+      "size": 230536
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/town_center.glb",
+      "name": "town center",
+      "cat": "other",
+      "size": 49516
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/town_center_76gtksh4km.glb",
+      "name": "town center 76gtksh4km",
+      "cat": "other",
+      "size": 240408
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/town_center_coerw5nfde.glb",
+      "name": "town center coerw5nfde",
+      "cat": "other",
+      "size": 159508
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/town_center_cuqufjeifh.glb",
+      "name": "town center cuqufjeifh",
+      "cat": "other",
+      "size": 175228
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/town_center_second_age.glb",
+      "name": "town center second age",
+      "cat": "other",
+      "size": 398512
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/trees.glb",
+      "name": "trees",
+      "cat": "environment",
+      "size": 92392
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/trees_cut.glb",
+      "name": "trees cut",
+      "cat": "environment",
+      "size": 31152
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/trees_cut_zhm3d5kkrh.glb",
+      "name": "trees cut zhm3d5kkrh",
+      "cat": "environment",
+      "size": 25196
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/village_market.glb",
+      "name": "village market",
+      "cat": "other",
+      "size": 385312
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wall_towers.glb",
+      "name": "wall towers",
+      "cat": "other",
+      "size": 83412
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wall_towers_door_seco.glb",
+      "name": "wall towers door seco",
+      "cat": "other",
+      "size": 133888
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/watch_tower.glb",
+      "name": "watch tower",
+      "cat": "other",
+      "size": 53188
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/watch_tower_cmxuj2gt7d.glb",
+      "name": "watch tower cmxuj2gt7d",
+      "cat": "other",
+      "size": 189788
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/watch_tower_vjzzw37vsk.glb",
+      "name": "watch tower vjzzw37vsk",
+      "cat": "other",
+      "size": 96872
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/windmill.glb",
+      "name": "windmill",
+      "cat": "other",
+      "size": 126108
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/windmill_jphoi9xdlg.glb",
+      "name": "windmill jphoi9xdlg",
+      "cat": "other",
+      "size": 136688
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wodden_temple.glb",
+      "name": "wodden temple",
+      "cat": "other",
+      "size": 340820
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wonder_first_age_leve.glb",
+      "name": "wonder first age leve",
+      "cat": "other",
+      "size": 633096
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wooden_encampment.glb",
+      "name": "wooden encampment",
+      "cat": "other",
+      "size": 235640
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wooden_fortress.glb",
+      "name": "wooden fortress",
+      "cat": "other",
+      "size": 476648
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wooden_fortress_gate.glb",
+      "name": "wooden fortress gate",
+      "cat": "other",
+      "size": 90984
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wooden_house_tower.glb",
+      "name": "wooden house tower",
+      "cat": "environment",
+      "size": 119996
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wooden_monument.glb",
+      "name": "wooden monument",
+      "cat": "other",
+      "size": 245640
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wooden_wall.glb",
+      "name": "wooden wall",
+      "cat": "other",
+      "size": 18624
+    },
+    {
+      "path": "source_assets/model_library/ultimate_fantasy_rts/wooden_wall_l0txlurnes.glb",
+      "name": "wooden wall l0txlurnes",
+      "cat": "other",
+      "size": 61744
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/apple_green.glb",
+      "name": "apple green",
+      "cat": "items",
+      "size": 35740
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/avocado.glb",
+      "name": "avocado",
+      "cat": "items",
+      "size": 17612
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/bacon.glb",
+      "name": "bacon",
+      "cat": "items",
+      "size": 35412
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/banana.glb",
+      "name": "banana",
+      "cat": "items",
+      "size": 20484
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/bottle.glb",
+      "name": "bottle",
+      "cat": "items",
+      "size": 15376
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/bottle_pc8dm9ja4v.glb",
+      "name": "bottle pc8dm9ja4v",
+      "cat": "items",
+      "size": 16328
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/bread.glb",
+      "name": "bread",
+      "cat": "items",
+      "size": 29316
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/bread_slice.glb",
+      "name": "bread slice",
+      "cat": "items",
+      "size": 29136
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/broccoli.glb",
+      "name": "broccoli",
+      "cat": "items",
+      "size": 20688
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/burger.glb",
+      "name": "burger",
+      "cat": "items",
+      "size": 57116
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/carrot.glb",
+      "name": "carrot",
+      "cat": "items",
+      "size": 49256
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/cheeseburger.glb",
+      "name": "cheeseburger",
+      "cat": "items",
+      "size": 38416
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/chicken_leg.glb",
+      "name": "chicken leg",
+      "cat": "items",
+      "size": 18296
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/chocolate_bar.glb",
+      "name": "chocolate bar",
+      "cat": "items",
+      "size": 24056
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/chopsticks.glb",
+      "name": "chopsticks",
+      "cat": "items",
+      "size": 25184
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/cooking_pot.glb",
+      "name": "cooking pot",
+      "cat": "items",
+      "size": 15016
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/cooking_pot_lmedeomg9l.glb",
+      "name": "cooking pot lmedeomg9l",
+      "cat": "items",
+      "size": 14972
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/corndog.glb",
+      "name": "corndog",
+      "cat": "items",
+      "size": 17884
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/croissant.glb",
+      "name": "croissant",
+      "cat": "items",
+      "size": 8248
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/cupcake.glb",
+      "name": "cupcake",
+      "cat": "items",
+      "size": 27188
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/donut.glb",
+      "name": "donut",
+      "cat": "items",
+      "size": 59172
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/double_cheeseburger.glb",
+      "name": "double cheeseburger",
+      "cat": "items",
+      "size": 53364
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/egg.glb",
+      "name": "egg",
+      "cat": "items",
+      "size": 22040
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/egg_fried.glb",
+      "name": "egg fried",
+      "cat": "items",
+      "size": 7840
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/eggplant.glb",
+      "name": "eggplant",
+      "cat": "environment",
+      "size": 22616
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/fries.glb",
+      "name": "fries",
+      "cat": "items",
+      "size": 21272
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/frying_pan.glb",
+      "name": "frying pan",
+      "cat": "items",
+      "size": 14064
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/hotdog.glb",
+      "name": "hotdog",
+      "cat": "items",
+      "size": 58392
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/ice_cream.glb",
+      "name": "ice cream",
+      "cat": "items",
+      "size": 74968
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/ketchup_bottle.glb",
+      "name": "ketchup bottle",
+      "cat": "items",
+      "size": 14060
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/lettuce.glb",
+      "name": "lettuce",
+      "cat": "items",
+      "size": 33396
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/mushroom_sliced.glb",
+      "name": "mushroom sliced",
+      "cat": "items",
+      "size": 7424
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/pancakes_stack.glb",
+      "name": "pancakes stack",
+      "cat": "items",
+      "size": 52496
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/pepper_green.glb",
+      "name": "pepper green",
+      "cat": "items",
+      "size": 46584
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/pizza.glb",
+      "name": "pizza",
+      "cat": "items",
+      "size": 61164
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/pizza_slice.glb",
+      "name": "pizza slice",
+      "cat": "items",
+      "size": 23420
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/plate_square.glb",
+      "name": "plate square",
+      "cat": "items",
+      "size": 11856
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/popsicle.glb",
+      "name": "popsicle",
+      "cat": "items",
+      "size": 11076
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/popsicle_chocolate.glb",
+      "name": "popsicle chocolate",
+      "cat": "items",
+      "size": 7052
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/pumpkin.glb",
+      "name": "pumpkin",
+      "cat": "items",
+      "size": 37424
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/soda.glb",
+      "name": "soda",
+      "cat": "items",
+      "size": 27684
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/spoon.glb",
+      "name": "spoon",
+      "cat": "items",
+      "size": 10372
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/steak.glb",
+      "name": "steak",
+      "cat": "items",
+      "size": 25312
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/sushi.glb",
+      "name": "sushi",
+      "cat": "items",
+      "size": 12208
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/sushi_nigiri.glb",
+      "name": "sushi nigiri",
+      "cat": "items",
+      "size": 13236
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/tentacle.glb",
+      "name": "tentacle",
+      "cat": "items",
+      "size": 35084
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/tomato.glb",
+      "name": "tomato",
+      "cat": "items",
+      "size": 27128
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/tomato_slice.glb",
+      "name": "tomato slice",
+      "cat": "items",
+      "size": 35964
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/turnip.glb",
+      "name": "turnip",
+      "cat": "items",
+      "size": 56388
+    },
+    {
+      "path": "source_assets/model_library/ultimate_food/waffle.glb",
+      "name": "waffle",
+      "cat": "items",
+      "size": 59472
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/alien.glb",
+      "name": "alien",
+      "cat": "monsters",
+      "size": 125076
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/alien_rrlisqbp7r.glb",
+      "name": "alien rrlisqbp7r",
+      "cat": "monsters",
+      "size": 480976
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/alpaking.glb",
+      "name": "alpaking",
+      "cat": "monsters",
+      "size": 147164
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/alpaking_evolved.glb",
+      "name": "alpaking evolved",
+      "cat": "monsters",
+      "size": 248012
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/armabee.glb",
+      "name": "armabee",
+      "cat": "monsters",
+      "size": 143736
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/armabee_evolved.glb",
+      "name": "armabee evolved",
+      "cat": "monsters",
+      "size": 183812
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/birb.glb",
+      "name": "birb",
+      "cat": "monsters",
+      "size": 170792
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/blue_demon.glb",
+      "name": "blue demon",
+      "cat": "monsters",
+      "size": 439488
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/bunny.glb",
+      "name": "bunny",
+      "cat": "monsters",
+      "size": 538360
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/cactoro.glb",
+      "name": "cactoro",
+      "cat": "monsters",
+      "size": 140668
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/cactoro_ign9lhdama.glb",
+      "name": "cactoro ign9lhdama",
+      "cat": "monsters",
+      "size": 471704
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/cat.glb",
+      "name": "cat",
+      "cat": "animals",
+      "size": 111948
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/chicken.glb",
+      "name": "chicken",
+      "cat": "animals",
+      "size": 140112
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/demon.glb",
+      "name": "demon",
+      "cat": "monsters",
+      "size": 321140
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/demon_lnfizikv4o.glb",
+      "name": "demon lnfizikv4o",
+      "cat": "monsters",
+      "size": 485516
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/dino.glb",
+      "name": "dino",
+      "cat": "monsters",
+      "size": 404176
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/dragon.glb",
+      "name": "dragon",
+      "cat": "monsters",
+      "size": 251540
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/dragon_evolved.glb",
+      "name": "dragon evolved",
+      "cat": "monsters",
+      "size": 436000
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/fish.glb",
+      "name": "fish",
+      "cat": "animals",
+      "size": 156880
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/fish_ypeyhcimab.glb",
+      "name": "fish ypeyhcimab",
+      "cat": "animals",
+      "size": 461616
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/frog.glb",
+      "name": "frog",
+      "cat": "monsters",
+      "size": 379892
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/ghost.glb",
+      "name": "ghost",
+      "cat": "monsters",
+      "size": 203360
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/ghost_skull.glb",
+      "name": "ghost skull",
+      "cat": "monsters",
+      "size": 232384
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/glub.glb",
+      "name": "glub",
+      "cat": "monsters",
+      "size": 148332
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/glub_evolved.glb",
+      "name": "glub evolved",
+      "cat": "monsters",
+      "size": 211496
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/goleling.glb",
+      "name": "goleling",
+      "cat": "monsters",
+      "size": 217332
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/goleling_evolved.glb",
+      "name": "goleling evolved",
+      "cat": "monsters",
+      "size": 310836
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/green_blob.glb",
+      "name": "green blob",
+      "cat": "monsters",
+      "size": 74812
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/green_spiky_blob.glb",
+      "name": "green spiky blob",
+      "cat": "monsters",
+      "size": 185820
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/hywirl.glb",
+      "name": "hywirl",
+      "cat": "monsters",
+      "size": 200868
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/monkroose.glb",
+      "name": "monkroose",
+      "cat": "monsters",
+      "size": 421164
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/mushnub.glb",
+      "name": "mushnub",
+      "cat": "monsters",
+      "size": 67900
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/mushnub_evolved.glb",
+      "name": "mushnub evolved",
+      "cat": "monsters",
+      "size": 149516
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/mushroom_king.glb",
+      "name": "mushroom king",
+      "cat": "monsters",
+      "size": 444228
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/ninja.glb",
+      "name": "ninja",
+      "cat": "monsters",
+      "size": 117740
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/ninja_xgymedpftu.glb",
+      "name": "ninja xgymedpftu",
+      "cat": "monsters",
+      "size": 457204
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/orc.glb",
+      "name": "orc",
+      "cat": "monsters",
+      "size": 512984
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/orc_enemy.glb",
+      "name": "orc enemy",
+      "cat": "monsters",
+      "size": 146420
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/pigeon.glb",
+      "name": "pigeon",
+      "cat": "monsters",
+      "size": 110548
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/pink_blob.glb",
+      "name": "pink blob",
+      "cat": "monsters",
+      "size": 62652
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/squidle.glb",
+      "name": "squidle",
+      "cat": "monsters",
+      "size": 308816
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/tribal.glb",
+      "name": "tribal",
+      "cat": "monsters",
+      "size": 330208
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/wizard.glb",
+      "name": "wizard",
+      "cat": "monsters",
+      "size": 89464
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/yeti.glb",
+      "name": "yeti",
+      "cat": "monsters",
+      "size": 111224
+    },
+    {
+      "path": "source_assets/model_library/ultimate_monsters/yeti_cerhrn8hhe.glb",
+      "name": "yeti cerhrn8hhe",
+      "cat": "monsters",
+      "size": 423024
+    },
+    {
+      "path": "source_assets/model_library/wizard_tower/wizard_tower.glb",
+      "name": "wizard tower",
+      "cat": "other",
+      "size": 2916692
+    }
+  ]
+}
