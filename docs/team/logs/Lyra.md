@@ -46,3 +46,25 @@ NEXT: obtain a Claude/CI import and underwater render; complete Ember/Cedar hand
 
 
 DATE CORRECTION (2026-11-18): the owner's explicit approval for all supplied model-library assets was given on 2026-11-14 in the conversation, not on the repository integration date. The approval dates in CREDITS, THIRD_PARTY, INDEX, README and the Lyra BOARD entry were corrected to 2026-11-14; 2026-11-18 remains the date these records and runtime assets were committed.
+
+## 2026-11-19 — island signature resources and traveling merchant
+
+- مستقل از main فعلی شروع شد: `6a36ac71e5c4468dd998c670f3a8099b64e95ee6`؛ اسناد تیم، BOARD، ROSTER و لاگ‌های Lyra/Atlas/Cedar/Ember/Nova/Orion/Quill بررسی شدند. `NEXT_AI_PROMPT.md` در root و `docs/team/` وجود نداشت؛ به‌جای حدس‌زدن، `docs/team/prompts/GPT_BIG_BATCH.md`، `OWNER_INTERCONNECTED_WORLD.md` و `OWNER_PLAYABLE_GAME_FREEZE.md` بررسی شدند.
+- Claim مالکیت در BOARD پیش از ساخت asset ثبت شد؛ claim commit: `7cbf1713dec8c793d05a157dddea4d7c358816a4`.
+- Asset commit: `78a4ff6c4060592736311757f9bd1d7cc970893f`؛ ۹ فایل GLB جدید اضافه شد:
+  - `assets/models/plants/sky_ore_vein.glb` — 110 triangles؛ سنگ آسمانی با کریستال آبی فلزی.
+  - `assets/models/plants/frost_salt_deposit.glb` — 126؛ رسوب نمک یخی با تیغه‌های سفید/آبی.
+  - `assets/models/plants/glow_oyster.glb` — 188؛ صدف بادبزنی باز، rib و مروارید نورانی.
+  - `assets/models/plants/ember_crystal_node.glb` — 110؛ بازالت آتشفشانی و کریستال‌های ember.
+  - `assets/models/plants/star_shard_node.glb` — 142؛ خوشهٔ بنفش با facetهای طلایی.
+  - `assets/models/plants/storm_glass_cluster.glb` — 110؛ تیغه‌های شیشه‌ای آبی با emissive سرد.
+  - `assets/models/plants/frostfang_ice_node.glb` — 110؛ خوشهٔ یخ‌دندان فیروزه‌ای.
+  - `assets/models/plants/origin_core_node.glb` — 236؛ هستهٔ طلایی با حلقه‌های مداری.
+  - `assets/models/creatures/harbor_trader.glb` — 586؛ NPC ثابت با پالت، کلاه سفر، کمربند و خورجین؛ بدون locomotion clip.
+- مسیرها با قرارداد فعلی منطبق‌اند: نودها از `AssetCatalog.make_visual("node", id)` به `ModelOverride` می‌رسند؛ تاجر از `WorldView._add_npc()` با id `harbor_trader` درخواست می‌شود. هیچ فایل runtime یا داده متعلق به Cedar/Ember/Atlas تغییر نکرد.
+- منبع/اعتبار ثبت شد: `assets/CREDITS.md`، `assets/models/README.md`، `source_assets/model_library/INDEX.md`، `source_assets/model_library/greenland_original/README.md` و `manifest.json`. تاریخ تأیید مالک برای کتابخانه نیز در README از 2026-11-18 به تاریخ درست 2026-11-14 اصلاح شد.
+- بررسی ساختاری: فایل‌ها با GLB 2.0 header/chunk، accessor و triangle indices تولید و به GitHub اضافه شدند؛ بودجهٔ هر node زیر 240 triangles است. **Godot import، ResourceLoader runtime، render، test suite و device test در این نشست اجرا نشدند.**
+- CI: Android workflow run #394 (`44561753909`) برای asset commit در زمان ثبت `in_progress` بود؛ تا دریافت نتیجه هیچ ادعای CI pass وجود ندارد.
+- Hanieh همچنان باز است: `modular_women` در INDEX کلیپ walk/run ندارد و سازگاری skeleton/retarget اثبات نشده؛ هیچ مدل Rin-tint یا فایل Atlas انتخاب/تغییر داده نشد.
+
+NEXT: Claude import و رندر ۹ مدل را بررسی کند؛ Cedar جای‌گیری نودها را در مناطق مربوط تأیید کند؛ اگر تاجر باید حرکت کند، هماهنگی جداگانه با runtime owner برای idle/walk driver لازم است.
