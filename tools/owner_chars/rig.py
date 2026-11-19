@@ -188,11 +188,17 @@ def add_secondary(P, Wv, J, L, kind):
             # the legs): hand most of the leg weight to the pelvis, which the depth term then gives to the skirt bones.
             hx = L["hip_x"] * H
             dist = np.minimum(np.hypot(x - hx, z), np.hypot(x + hx, z))
-            outside = np.clip((dist - 0.12) / 0.10, 0, 1) * np.clip((top - y) / 0.05, 0, 1)
+            long_skirt = L.get("skirt_hem_y", 0.3) < 0.25
+            # Long gowns need a wider cloth-to-leg clearance zone: move nearby cloth weights toward
+            # the pelvis/skirt panels while retaining the narrow inner leg cylinder itself.
+            clearance = 0.075 if long_skirt else 0.12
+            transition = 0.085 if long_skirt else 0.10
+            transfer = 0.97 if long_skirt else 0.85
+            outside = np.clip((dist - clearance) / transition, 0, 1) * np.clip((top - y) / 0.05, 0, 1)
             for b in ("leg", "shin", "foot"):
                 for sd in ("l", "r"):
                     ib = BONE_INDEX[b + "_" + sd]
-                    mv = Wv[:, ib] * outside * 0.85
+                    mv = Wv[:, ib] * outside * transfer
                     Wv[:, ib] -= mv
                     Wv[:, ip] += mv
         # sectors around the vertical axis through the hip: front (-Z), back (+Z), left (-X), right (+X)
