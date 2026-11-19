@@ -43,3 +43,19 @@ func run(t: TestCtx) -> void:
 	sys.scan(sim, "c", me)
 	t.check(me["codex"]["milestones"].has("biomes:100"), "completing a category pays the 100% milestone")
 	t.check(InventoryOps.count(me["inv"], "coin") > coins, "milestone reward is paid")
+	# starting kit is not a discovery; later arrivals are
+	sim.add_player("d", "Kit")
+	sim.step()
+	var kit: Dictionary = sim.world.players["d"]
+	var mats: Array = cat["materials"]
+	var a := str(mats[0])
+	var b := str(mats[1])
+	kit["inv"] = {a: 4}
+	sys.scan(sim, "d", kit)
+	t.check(not kit["codex"]["seen"].has("materials:" + a), "starting-kit item is not an instant discovery")
+	kit["inv"][b] = 1
+	sys.scan(sim, "d", kit)
+	t.check(kit["codex"]["seen"].has("materials:" + b), "an item that arrives later is discovered")
+	kit["gathered"] = {a: 1}
+	sys.scan(sim, "d", kit)
+	t.check(kit["codex"]["seen"].has("materials:" + a), "starting-kit item counts once gathered")

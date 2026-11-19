@@ -308,6 +308,7 @@ func _draw_map() -> void:
 	if zoom >= OVERVIEW_ZOOM and bool(filters.get("resources", true)): _draw_resources(area)
 	_draw_portals(area)
 	_draw_world_events(area)
+	_draw_death_bags(area)
 	if bool(filters.get("pins", true)): _draw_pins(area)
 	_draw_selected()
 	_draw_player_marker()
@@ -406,6 +407,22 @@ func _draw_portal_icon(pt: Vector2, discovered: bool) -> void:
 	map_area.draw_circle(pt, 2.5, Color("#102028"))
 
 ## Active random events (traveling merchant, meteors, flares, raids) near the player: gold star / red skull-ish diamond.
+func _draw_death_bags(area: Rect2) -> void:
+	var font := ThemeDB.fallback_font
+	var bags: Dictionary = client.mirror.flags.get("death_bags", {})
+	for bid in bags:
+		var bag: Dictionary = bags[bid]
+		if str(bag.get("owner", "")) != str(client.player_id): continue
+		var pos: Vector3 = bag.get("pos", Vector3.ZERO)
+		var pt := to_screen(Vector2(pos.x, pos.z))
+		if not area.grow(20).has_point(pt): continue
+		var col := Color("#FF8A4C")
+		map_area.draw_circle(pt, 10.0, Color(col, 0.30))
+		map_area.draw_rect(Rect2(pt - Vector2(5, 5), Vector2(10, 10)), col)
+		map_area.draw_line(pt + Vector2(-4, -4), pt + Vector2(4, 4), Color("#1B1B1B"), 2.0)
+		map_area.draw_line(pt + Vector2(4, -4), pt + Vector2(-4, 4), Color("#1B1B1B"), 2.0)
+		map_area.draw_string(font, pt + Vector2(12, 5), Localization.tr_key("map.death_bag"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, col)
+
 func _draw_world_events(area: Rect2) -> void:
 	var font := ThemeDB.fallback_font
 	var events: Dictionary = client.mirror.flags.get("world_events", {})

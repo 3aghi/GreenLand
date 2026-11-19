@@ -45,7 +45,17 @@ func scan(sim: Simulation, pid: String, player: Dictionary) -> int:
 	for c in kills: if int(kills[c]) > 0: _mark(seen, "creatures:" + str(c), fresh)
 	for c in tamed: if int(tamed[c]) > 0: _mark(seen, "creatures:" + str(c), fresh)
 	var inv: Dictionary = player.get("inv", {})
-	for item in inv: if int(inv[item]) > 0: _mark(seen, "materials:" + str(item), fresh)
+	# Items the player already carried at the first scan (starting kit) are not discoveries;
+	# they count once gathered/harvested, or when a different item arrives (loot, shop, craft).
+	if not codex.has("baseline"):
+		var base: Dictionary = {}
+		for item in inv: if int(inv[item]) > 0 and not seen.has("materials:" + str(item)): base[str(item)] = true
+		codex["baseline"] = base
+		player["codex"] = codex
+	var baseline: Dictionary = codex["baseline"]
+	for item in inv:
+		if int(inv[item]) <= 0 or baseline.has(str(item)): continue
+		_mark(seen, "materials:" + str(item), fresh)
 	for item in player.get("gathered", {}): _mark(seen, "materials:" + str(item), fresh)
 	for item in player.get("harvested", {}): _mark(seen, "materials:" + str(item), fresh)
 	for key in player.get("discoveries", {}):

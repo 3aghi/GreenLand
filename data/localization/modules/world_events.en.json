@@ -14,5 +14,6 @@
   "event.traveling_merchant": "Traveling Merchant",
   "event.meteor_shower": "Meteor Shower",
   "event.treasure_flare": "Treasure Flare",
-  "event.night_raid": "Night Raid"
+  "event.night_raid": "Night Raid",
+  "map.death_bag": "Your lost bag"
 }

@@ -66,3 +66,11 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - مواد یکتا + رسپی‌ها (data/modules/world_supply.json، recipes.json)، `tools/supply_chain.py` (تحلیل منبع هر آیتم).
 - `world_events_system.gd` (+ world_events.json، تاجر سیار wandering_trader)، `codex_system.gd` + `codex_ui.gd`، objective جدید `codex` در quest_system، ۱۰ quest داستانی.
 - تست‌ها: test_world_supply_chain, test_world_events, test_codex, test_island_stories (کل 4625 سبز). تعادل روی گوشی تأیید نشده.
+
+## 2026-11-19 (evening, after Quill PR integration by Atlas)
+- Read Atlas's integration log: #14/#15 merged, #6/#1/#7 rejected, #5 needs an owner decision (13-map regional model conflicts with the interconnected-world directive). Main at this point: 6732 tests pass.
+- Codex: starting-kit items are no longer instant discoveries (baseline stored in `codex.baseline`); they count once gathered/harvested. Test added in test_codex.gd.
+- Map: re-added the death-bag marker on the new world map (own bags only, from mirror flag `death_bags`), localization `map.death_bag`.
+- Also built tools/model_viewer (viewer for 3D models; old PR #28 viewer could not load models from the private repo).
+- Tests 6735 pass, validate_data 0 errors, check_all OK. NOT verified on a phone.
+- Open for next Claude: idea 5 (weather/season), 6 (defensible base), 7 (sound), leaderboard, floating islands (docs/NEW_LANDS_DESIGN.md), #5 decision, fish/jellyfish habitat at Pearl Atoll (aquatic fauna + seabed nodes are on main now).
