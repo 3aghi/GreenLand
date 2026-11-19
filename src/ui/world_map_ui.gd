@@ -31,7 +31,7 @@ var info_panel: PanelContainer
 var info_label: Label
 var info_travel: Button
 var info_pin: Button
-var filters := {"resources": true, "landmarks": true, "pins": true}
+var filters := {"resources": true, "landmarks": true, "pins": true, "missions": true}
 
 var view_center := Vector2.ZERO       # world metres at the centre of the map area
 var zoom := 1.0
@@ -96,6 +96,7 @@ func _ready() -> void:
 	_add_filter(header, "resources", "منابع")
 	_add_filter(header, "landmarks", "مکان‌ها")
 	_add_filter(header, "pins", "پین‌ها")
+	_add_filter(header, "missions", "مأموریت‌ها")
 	map_area = MapCanvas.new()
 	(map_area as MapCanvas).map_owner = self
 	map_area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -211,7 +212,7 @@ func _center_player() -> void:
 	map_area.queue_redraw()
 
 func _on_event(ev: Dictionary) -> void:
-	if str(ev.get("type", "")) in [Ids.EVT_DISCOVERED, Ids.EVT_NODE_DEPLETED, Ids.EVT_NODE_RESPAWNED, Ids.EVT_PLAYER_MOVED, Ids.EVT_PLAYER_STATE]:
+	if str(ev.get("type", "")) in [Ids.EVT_DISCOVERED, Ids.EVT_NODE_DEPLETED, Ids.EVT_NODE_RESPAWNED, Ids.EVT_PLAYER_MOVED, Ids.EVT_PLAYER_STATE, "gl_contract_accepted", "gl_contract_progress", "gl_contract_claimed", "gl_contract_abandoned"]:
 		_refresh_state()
 
 func _scale() -> float:
@@ -309,6 +310,7 @@ func _draw_map() -> void:
 	_draw_portals(area)
 	_draw_world_events(area)
 	_draw_death_bags(area)
+	if bool(filters.get("missions", true)): _draw_contract_sites(area)
 	if bool(filters.get("pins", true)): _draw_pins(area)
 	_draw_selected()
 	_draw_player_marker()
@@ -422,6 +424,24 @@ func _draw_death_bags(area: Rect2) -> void:
 		map_area.draw_line(pt + Vector2(-4, -4), pt + Vector2(4, 4), Color("#1B1B1B"), 2.0)
 		map_area.draw_line(pt + Vector2(4, -4), pt + Vector2(-4, 4), Color("#1B1B1B"), 2.0)
 		map_area.draw_string(font, pt + Vector2(12, 5), Localization.tr_key("map.death_bag"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, col)
+
+## Active regional contracts: a violet ring + name at the exact site where the mission is finished.
+func _draw_contract_sites(area: Rect2) -> void:
+	var me: Dictionary = client.mirror.players.get(client.player_id, {})
+	var active: Dictionary = me.get("gl_contracts_active", {})
+	var font := ThemeDB.fallback_font
+	for cid in active:
+		var contract: Dictionary = active[cid]
+		if int(contract.get("map_id", me.get("map_id", 1))) != int(me.get("map_id", 1)): continue
+		var site: Dictionary = contract.get("site", {})
+		if site.is_empty(): continue
+		var pt := to_screen(Vector2(float(site.get("x", 0.0)), float(site.get("z", 0.0))))
+		if not area.grow(20).has_point(pt): continue
+		var col := Color("#C58AFF")
+		map_area.draw_circle(pt, 12.0, Color(col, 0.28))
+		map_area.draw_arc(pt, 9.0, 0, TAU, 24, Color("#F2D9FF"), 2.0)
+		map_area.draw_circle(pt, 4.0, col)
+		map_area.draw_string(font, pt + Vector2(14, 5), Localization.tr_key(str(site.get("name_key", cid))), HORIZONTAL_ALIGNMENT_LEFT, 190, 13, Color("#F4E7FF"))
 
 func _draw_world_events(area: Rect2) -> void:
 	var font := ThemeDB.fallback_font

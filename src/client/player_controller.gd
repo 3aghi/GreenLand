@@ -25,6 +25,9 @@ var _last_sent_position := Vector3.ZERO
 var facing_yaw := 0.0
 var _send_timer := 0.0
 var _moving := false
+var air_alt_target := 8.0   # airship height above ground (air_up / air_down buttons); the host clamps it to AIR_MIN..AIR_MAX
+var air_alt_now := 8.0
+const AIR_CLIMB_SPEED := 6.0
 var dive_target_y := DiveSystem.SURFACE_Y   # where a diver is heading vertically (set by the dive_up / dive_down buttons)
 
 func _event_bus() -> Node:
@@ -83,6 +86,7 @@ func _process(delta: float) -> void:
 		_step(direction * speed * delta)
 		facing_yaw = atan2(-direction.x, -direction.z)
 	_update_dive_vertical(delta)
+	_update_air_vertical(delta)
 	# Walk/run animation follows the avatar's real displacement (PlayerView._update_locomotion).
 	var jump_offset := 0.0
 	if jump_clock >= 0.0: jump_offset = sin(PI * jump_clock / JUMP_TIME) * JUMP_HEIGHT
@@ -103,7 +107,7 @@ func _process(delta: float) -> void:
 	if _send_timer >= SEND_INTERVAL:
 		_send_timer = 0.0
 		var delta_pos := predicted_position - _last_sent_position
-		var seq := client.send_command({"type": Ids.CMD_MOVE, "pos": predicted_position, "yaw": facing_yaw})
+		var seq := client.send_command({"type": Ids.CMD_MOVE, "pos": predicted_position, "yaw": facing_yaw, "fly_y": predicted_position.y})
 		prediction.record(seq, delta_pos)
 		_last_sent_position = predicted_position
 
@@ -126,6 +130,19 @@ func _update_boat_hull() -> void:
 		_boat_hull = PlaceholderFactory.make("structure", "boat_hull")
 		local_view.add_child(_boat_hull)
 	if _boat_hull != null and is_instance_valid(_boat_hull): _boat_hull.visible = sailing
+
+## While flying an airship the height above ground eases toward air_alt_target and follows the terrain.
+func _update_air_vertical(delta: float) -> void:
+	var drive := _driven_vessel()
+	if drive.is_empty() or str(VesselDeck.def_of(Game.data, drive).get("medium", "sea")) != "air":
+		air_alt_target = 8.0
+		air_alt_now = 8.0
+		return
+	var before := air_alt_now
+	air_alt_now = move_toward(air_alt_now, air_alt_target, AIR_CLIMB_SPEED * delta)
+	if is_equal_approx(before, air_alt_now): return
+	var g := maxf(TerrainSampler.height_at(client.mirror.world_seed, predicted_position.x, predicted_position.z), Rules.BOAT_WATER_Y)
+	predicted_position.y = g + air_alt_now
 
 func _is_diving() -> bool:
 	return bool(client.mirror.players.get(client.player_id, {}).get("diving", false))
@@ -165,7 +182,7 @@ func _step(move: Vector3) -> void:
 				predicted_position = Vector3(vnext.x, TerrainSampler.height_at(world_seed, vnext.x, vnext.z), vnext.z)
 			_:
 				var ground := maxf(TerrainSampler.height_at(world_seed, vnext.x, vnext.z), Rules.BOAT_WATER_Y)
-				predicted_position = Vector3(vnext.x, ground + 8.0, vnext.z)
+				predicted_position = Vector3(vnext.x, ground + air_alt_now, vnext.z)
 		return
 	if _is_sailing():
 		# Boats ride the water surface; steering into the shore steps out (the server confirms).
@@ -217,6 +234,8 @@ func _on_hud_action(action_id: String) -> void:
 			if jump_clock < 0.0:
 				jump_clock = 0.0
 				if local_view != null and not local_view.mounted: local_view.set_action("jump")
+		"air_up": air_alt_target = minf(air_alt_target + 6.0, VesselSystem.AIR_MAX)
+		"air_down": air_alt_target = maxf(air_alt_target - 6.0, VesselSystem.AIR_MIN)
 		"sprint_toggle":
 			sprint_on = not sprint_on
 			var bus := _event_bus()

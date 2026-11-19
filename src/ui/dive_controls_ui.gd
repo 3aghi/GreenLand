@@ -13,6 +13,7 @@ var dive_button: RoundButton
 var up_button: RoundButton
 var down_button: RoundButton
 var _timer := 0.0
+var _air := false   # flying an airship: the vertical buttons change altitude instead of dive depth
 
 ## Which buttons to show for a player: {dive, vertical, diving}.
 static func layout_state(player: Dictionary, water_near: bool) -> Dictionary:
@@ -26,9 +27,9 @@ func _ready() -> void:
 	dive_button = _make("drop", 30.0, Vector2(-46.0, 196.0))
 	dive_button.pressed.connect(_on_dive)
 	up_button = _make("swim_up", 24.0, Vector2(-46.0, 260.0))
-	up_button.pressed.connect(func(): EventBus.hud_action.emit("dive_up"))
+	up_button.pressed.connect(func(): EventBus.hud_action.emit("air_up" if _air else "dive_up"))
 	down_button = _make("swim_down", 24.0, Vector2(-46.0, 316.0))
-	down_button.pressed.connect(func(): EventBus.hud_action.emit("dive_down"))
+	down_button.pressed.connect(func(): EventBus.hud_action.emit("air_down" if _air else "dive_down"))
 	dive_button.visible = false
 	up_button.visible = false
 	down_button.visible = false
@@ -64,6 +65,9 @@ func _process(delta: float) -> void:
 	var pos: Vector3 = me.get("pos", Vector3.ZERO)
 	var near := DiveSystem.water_nearby(client.mirror.world_seed, pos.x, pos.z)
 	var st := layout_state(me, near)
+	var vessel: Dictionary = client.mirror.structures.get(str(me.get("vessel_id", "")), {})
+	_air = not vessel.is_empty() and str(VesselDeck.def_of(Game.data, vessel).get("medium", "sea")) == "air"
+	if _air: st["vertical"] = true
 	dive_button.visible = bool(st["dive"])
 	up_button.visible = bool(st["vertical"])
 	down_button.visible = bool(st["vertical"])

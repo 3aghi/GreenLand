@@ -299,13 +299,85 @@ def t_wings():
     return t
 
 
+# =============================================================================================
+# 11. Lumera Sky Isles — D lydian, 120 BPM. Bright flute and bells drifting over cloud islands.
+# =============================================================================================
+def t_sky():
+    t = Track("sky", 120, 4, {
+        "lead": fm("flute", .52, .10, (.75, .40, .22), 4), "bell": fm("bell", .26, -.40, (1.5, .4, .20)),
+        "pad": fm("glass_pad", .30), "bass": fm("bass_soft", .46), "spark": psg("twinkle", .12, .5, (.75, .4, .3)),
+        "drums": dr(.34)}, ("D", "lydian"))
+    A = ("F#5=1 A5=1 D6=2 | C#6=1 B5=1 A5=2 | G#5=1 B5=1 E6=2 | D6=1 C#6=1 B5=2 |"
+         " F#5=1 A5=1 D6=1 F#6=1 | E6=2 C#6=2 | B5=1 A5=1 G#5=1 B5=1 | A5=4")
+    B = ("A5=2 F#5=2 | B5=2 D6=2 | C#6=1 E6=1 G#6=2 | F#6=2 D6=2 |"
+         " E6=1.5 D6=.5 C#6=1 B5=1 | A5=1 B5=1 C#6=2 | D6=1 F#6=1 A6=2 | A6=4")
+    PA, PB = "D | A | E | Bm | Bm | A | E | D", "Bm | A | E | F#m | Bm | A | E | D"
+    groove = dict(K="x.......x.......", S="....x.......x...", h="x.x.x.x.x.x.x.x.")
+    bs, bl = bass("R..r..f.", .5, 2, .8), arp("0.2.4.2.", .5, 5)
+    t.section(4, "D | A | E | Bm", pad=pad(3, .5), bell=bl, bass=bass("R-------", .5, 2, .8))
+    t.section(8, PA, lead=mel(A), bell=bl, pad=pad(3, .45), bass=bs, spark=arp("......4.", .5, 6), drums=drums(**groove))
+    t.section(8, PB, lead=mel(B), bell=bl, pad=pad(3, .45), bass=bs, spark=arp("..4...5.", .5, 6), drums=drums(**groove))
+    t.section(8, PA, lead=mel(A), bell=bl, pad=pad(3, .45), bass=bs, spark=mel(A, .45, .8, 12), drums=drums(**groove))
+    t.section(8, PB, lead=mel(B), bell=bl, pad=pad(3, .45), bass=bs, spark=mel(B, .45, .8, 12), drums=drums(**groove))
+    return t
+
+
+# =============================================================================================
+# 12. Tarnus Ember Deep — D minor, 144 BPM. Brass and grinding bass in the volcano.
+# =============================================================================================
+def t_deep():
+    t = Track("deep", 144, 4, {
+        "lead": fm("brass", .46, .12, (.75, .30, .14), 4), "harpsi": fm("harpsi", .30, -.35, None, 3),
+        "gtr": fm("guitar", .30, .3), "bass": fm("bass_grit", .54), "pad": fm("organ", .20),
+        "spark": psg("lead", .10, .4), "drums": dr(.60)}, ("D", "minor"))
+    A = ("D5=.5 F5=.5 A5=1 D6=2 | C6=1 Bb5=1 A5=2 | G5=.5 Bb5=.5 D6=1 C6=1 Bb5=1 | A5=2 G5=1 F5=1 |"
+         " D5=.5 F5=.5 A5=1 D6=1 F6=1 | E6=1 D6=1 C6=2 | Bb5=1 C6=1 D6=1 E6=1 | D6=3 A5=1")
+    B = ("F6=1 E6=1 D6=2 | Bb5=1 D6=1 F6=2 | E6=1 G6=1 C6=2 | A5=1 C6=1 E6=2 |"
+         " D6=.5 F6=.5 A6=1 G6=1 F6=1 | E6=2 D6=1 C6=1 | Bb5=1 D6=1 G6=1 F6=1 | D6=4")
+    PA, PB = "Dm | Bb | Gm | C | Dm | Bb | Gm | Dm", "Dm | Bb | C | Am | Dm | Bb | Gm | Dm"
+    groove = dict(K="x.....x.x.x.....", S="....x.......x...", h="x.x.x.x.x.x.x.x.")
+    fill = dict(K="x.....x.x.x.....", S="....x...x.xxxxxx", T="..........xx....", h="x.x.x.x.x.x.....")
+    bs, hs = bass("RrRoRrRo", .5), arp("0242 1242 0242 1242", .25, 4)
+    t.section(4, "Dm | Bb | Gm | C", harpsi=arp("0242 1242 0242 1242", .25, 4), pad=pad(3, .5), bass=bass("R-------", .5),
+              drums=drums(K="x...x...x...x...", h="x.x.x.x.x.x.x.x."))
+    t.section(8, PA, lead=mel(A), harpsi=hs, bass=bs, pad=pad(3, .4), gtr=stab("x.......", 1, 3, .5, .9), drums=[crash(.8), drums(fill=fill, **groove)])
+    t.section(8, PB, lead=mel(B), harpsi=hs, bass=bs, pad=pad(3, .4), gtr=stab("x.......", 1, 3, .5, .9), drums=drums(fill=fill, **groove))
+    t.section(8, PA, lead=mel(A), spark=mel(A, .45, .8, 12), harpsi=hs, bass=bs, pad=pad(3, .4), drums=[crash(.8), drums(fill=fill, **groove)])
+    t.section(8, PB, lead=mel(B), spark=mel(B, .45, .8, 12), harpsi=hs, bass=bs, pad=pad(3, .4), gtr=stab("x.......", 1, 3, .5, .9), drums=drums(fill=fill, **groove))
+    return t
+
+
+# =============================================================================================
+# 13. Colora Sunken Reach — E minor, 72 BPM. Slow choir and bells in deep water.
+# =============================================================================================
+def t_deepsea():
+    t = Track("deepsea", 72, 4, {
+        "lead": fm("bell", .50, .10, (.75, .42, .24), 4), "harp": fm("pluck", .26, -.35, None, 3),
+        "voice": fm("voice", .30, -.10), "pad": fm("glass_pad", .30), "bass": fm("bass_soft", .46),
+        "bub": nz("bubble", .10, .3), "drums": dr(.22)}, ("E", "minor"))
+    A = ("B4=1 E5=1 G5=2 | F#5=1 E5=1 D5=2 | C5=1 E5=1 G5=2 | B4=2 A4=1 B4=1 |"
+         " E5=1 G5=1 B5=2 | A5=1 G5=1 F#5=2 | E5=1 D5=1 C5=1 D5=1 | E5=4")
+    B = ("G5=2 B5=2 | A5=1 F#5=1 D5=2 | E5=1 G5=1 C6=2 | B5=2 G5=2 |"
+         " A5=1 C6=1 E6=2 | D6=1 B5=1 F#5=2 | G5=1 A5=1 B5=1 C6=1 | B5=4")
+    PA, PB = "Em | Em | C | G | Em | D | C | Em", "Em | D | C | G | Am | Bm | C | Em"
+    soft = dict(R="....x.......x...", h="g.g.g.g.g.g.g.g.")
+    bs, hp = bass("R..r..f.", .5, 2, .8), arp("0.2.4.2.", .5, 4)
+    t.section(4, "Em | Em | C | G", pad=pad(3, .5), harp=hp, bub=noise_hits([(0, .1, .6), (5, .1, .5), (9, .1, .6)]))
+    t.section(8, PA, lead=mel(A), harp=hp, pad=pad(3, .45), bass=bs, drums=drums(**soft))
+    t.section(8, PB, lead=mel(B), harp=hp, pad=pad(3, .4), voice=pad(4, .5, (0, 1, 2)), bass=bs, drums=drums(**soft))
+    t.section(8, PA, lead=mel(A), harp=hp, pad=pad(3, .45), voice=pad(4, .4, (0, 1, 2)), bass=bs, bub=noise_hits([(2, .1, .6), (14, .1, .5)]), drums=drums(**soft))
+    t.section(8, PB, lead=mel(B), harp=hp, pad=pad(3, .4), voice=pad(4, .5, (0, 1, 2)), bass=bs, drums=drums(**soft))
+    return t
+
+
 TRACKS = {
     "map_1": t_emerald, "map_2": t_coral, "map_3": t_pine, "map_4": t_ember, "map_5": t_mist,
     "map_6": t_reefs, "map_7": t_iron, "map_8": t_frost, "map_9": t_storm, "map_10": t_origin,
+    "map_11": t_sky, "map_12": t_deep, "map_13": t_deepsea,
     "flight": t_wings,
 }
 TITLES = {
     "map_1": "Emerald Reach", "map_2": "Coral Shore", "map_3": "Pine Highlands", "map_4": "Ember Isles",
     "map_5": "Mistwood Vale", "map_6": "Sunken Reefs", "map_7": "Iron Ridges", "map_8": "Frost Lotus Marsh",
-    "map_9": "Storm Capes", "map_10": "Origin Peak", "flight": "Wings Over the World",
+    "map_9": "Storm Capes", "map_10": "Origin Peak", "map_11": "Lumera Sky Isles", "map_12": "Tarnus Ember Deep", "map_13": "Colora Sunken Reach", "flight": "Wings Over the World",
 }

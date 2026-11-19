@@ -11,9 +11,9 @@
     "map_8": "res://assets/audio/music/map_8.ogg",
     "map_9": "res://assets/audio/music/map_9.ogg",
     "map_10": "res://assets/audio/music/map_10.ogg",
-    "map_11": "res://assets/audio/music/map_9.ogg",
-    "map_12": "res://assets/audio/music/map_6.ogg",
-    "map_13": "res://assets/audio/music/map_3.ogg",
+    "map_11": "res://assets/audio/music/map_11.ogg",
+    "map_12": "res://assets/audio/music/map_12.ogg",
+    "map_13": "res://assets/audio/music/map_13.ogg",
     "flight": "res://assets/audio/music/flight.ogg"
   }
 }

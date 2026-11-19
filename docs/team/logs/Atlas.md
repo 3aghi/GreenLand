@@ -171,3 +171,6 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
 
 ## PR #5 integrated (Atlas)
 Applied by hand onto current main (13 maps, regional contracts, 1031 new loc keys). Changes vs the PR: ember_depths biome no longer scatters dragon grass/drakes (ecology rule); coral_reef thunderfin chance kept at 0.18 (sunken_reach 0.26); maps 11-13 reuse existing music loops (map_9/6/3, placeholders until real tracks); MusicDirector.MAP_COUNT=13; tests set xp+level. world_map_ui.gd kept main's version, so the PR's contract-site markers on the map are NOT included. Not verified on a phone.
+
+## Owner asks 2026-11-20 (Atlas)
+Done: airship altitude buttons (dive_controls_ui reused: up/down while flying; PlayerController air_alt_target, sends fly_y; host clamps 3-40 m), charge attack (hold sword button 0.9 s with a charge_mult weapon, ring shows progress, sends charged:true), regional contract markers on the world map (filter "missions"), three new original tracks map_11..13 (tools/music/tracks.py). Tests 6998 green; NOT tried on a phone.

@@ -21,6 +21,9 @@ var camera_button: RoundButton
 var skill_a: RoundButton
 var skill_b: RoundButton
 var _target: Dictionary = {}
+const CHARGE_S := 0.9          # hold the attack button this long with a chargeable weapon for the heavy / drawn attack
+var _charge_from_ms := -1      # tick (ms) when the current hold began, -1 = not charging
+var _charged_pending := false  # the release that follows sends a charged attack
 ## Ability ids bound to skill buttons A and B (changed in the Skills panel; session only - TODO persist in SettingsStore).
 static var slots: Array = ["power_strike", "dash"]
 var _ready_at_ms: Dictionary = {}   # ability_id -> Time ticks (ms) when usable again (local estimate)
@@ -56,6 +59,8 @@ func _build() -> void:
 	attack_button.hold_interval = 0.6
 	attack_button.pressed.connect(_on_main_action)
 	attack_button.held.connect(_on_main_action)
+	attack_button.press_started.connect(_on_attack_down)
+	attack_button.press_ended.connect(_on_attack_up)
 	interact_button = _make("burst", 50.0, Vector2(-130.0, -268.0))
 	interact_button.pressed.connect(_on_interact)
 	pets_button = _make("beasts", 52.0, Vector2(-330.0, -252.0))
@@ -95,6 +100,10 @@ func _refresh_skill_icons() -> void:
 		b.queue_redraw()
 
 func _process(_delta: float) -> void:
+	if _charge_from_ms >= 0 and attack_button != null:
+		attack_button.progress = clampf(float(Time.get_ticks_msec() - _charge_from_ms) / 1000.0 / CHARGE_S, 0.0, 1.0)
+		attack_button.progress_color = Color(1.0, 0.8, 0.3, 0.95) if attack_button.progress >= 1.0 else Color(0.6, 0.9, 1.0, 0.8)
+		attack_button.queue_redraw()
 	if skill_a == null or Game.data == null: return
 	var now := Time.get_ticks_msec()
 	for i in 2:
@@ -149,12 +158,34 @@ func _on_target_changed(target: Dictionary) -> void:
 	attack_button.queue_redraw()
 	interact_button.queue_redraw()
 
+## Weapons with charge_mult (greatswords, scythes, bows) charge while the button is held instead of auto-repeating.
+func _equipped_charge_mult() -> float:
+	var me: Dictionary = client.mirror.players.get(client.player_id, {}) if client != null else {}
+	return float(Game.data.get_def("items", str(me.get("equip", {}).get("weapon", ""))).get("charge_mult", 0.0))
+
+func _on_attack_down() -> void:
+	var chargeable := _equipped_charge_mult() > 1.0
+	attack_button.hold_interval = 0.0 if chargeable else 0.6
+	_charge_from_ms = Time.get_ticks_msec() if chargeable else -1
+	_charged_pending = false
+
+func _on_attack_up() -> void:
+	_charged_pending = _charge_from_ms >= 0 and float(Time.get_ticks_msec() - _charge_from_ms) / 1000.0 >= CHARGE_S
+	_charge_from_ms = -1
+	attack_button.progress = -1.0
+	attack_button.queue_redraw()
+
 func _on_main_action() -> void:
+	var charged := _charged_pending
+	_charged_pending = false
 	if client == null or not client.connected: return
 	var action := str(_target.get("action", ""))
 	if action in ["attack", "attack_player"]: EventBus.hud_action.emit("swing")
 	match action:
-		"attack": client.send_command({"type": Ids.CMD_ATTACK, "target_id": str(_target.get("id", ""))})
+		"attack":
+			var cmd := {"type": Ids.CMD_ATTACK, "target_id": str(_target.get("id", ""))}
+			if charged: cmd["charged"] = true
+			client.send_command(cmd)
 		"attack_player": client.send_command({"type": Ids.CMD_ATTACK_PLAYER, "target_player": str(_target.get("id", ""))})
 		_:
 			EventBus.hud_action.emit("swing")
