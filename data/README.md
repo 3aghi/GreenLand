@@ -15,6 +15,7 @@ Every file is a JSON object keyed by an id. Ids are lowercase ASCII with undersc
 | `loot_tables.json` | drop tables | `entries` (`item`, `min`, `max`, `chance`) |
 | `quests.json` | quests | `name_key`, `desc_key`, `objectives`, `rewards` |
 | `shops.json` | NPC shops | `name_key`, `buys`, `sells` (item id -> coins) |
+| `realms.json` | realm/shard directory; all entries share one `canonical_world_id` | `canonical_world_id`, `capacity`, `enabled` |
 | `localization/en.json`, `fa.json` | every player-visible string | key -> text |
 
 ## Rules

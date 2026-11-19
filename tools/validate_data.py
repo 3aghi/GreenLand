@@ -13,7 +13,7 @@ DATA = ROOT / "data"
 # Keep in sync with GameData.TABLES in src/core/game_data.gd
 TABLES = ["items", "recipes", "resource_nodes", "creatures", "buildings",
           "biomes", "rarity", "skills", "loot_tables", "quests", "shops", "progression",
-          "crops", "abilities"]
+          "crops", "abilities", "realms"]
 errors = []
 
 
@@ -73,7 +73,7 @@ def main():
 
     # name_key / desc_key coverage
     # recipes and loot_tables have no player-visible name of their own
-    NAMELESS = {"recipes", "loot_tables", "progression", "crops", "world_event_config", "codex_config", "daily_config"}
+    NAMELESS = {"recipes", "loot_tables", "progression", "crops", "world_event_config", "codex_config", "daily_config", "realms"}
     for table, entries in t.items():
         for eid, e in entries.items():
             if not isinstance(e, dict):
@@ -90,6 +90,18 @@ def main():
     # keys present in only one language
     for k in set(loc["en"]) ^ set(loc["fa"]):
         err(f"localization key '{k}' exists in only one of en.json / fa.json")
+
+    # Every selectable realm is a shard of the same canonical geography.
+    canonical_worlds = {r.get("canonical_world_id") for r in t["realms"].values()}
+    if "" in canonical_worlds or None in canonical_worlds:
+        err("realms: every realm must declare canonical_world_id")
+    if len(canonical_worlds) > 1:
+        err("realms: all selectable realms must share one canonical_world_id")
+    for rid, realm in t["realms"].items():
+        if int(realm.get("capacity", 0)) < 1:
+            err(f"realms.{rid}: capacity must be positive")
+        if not isinstance(realm.get("enabled", True), bool):
+            err(f"realms.{rid}: enabled must be boolean")
 
     items, rarity = t["items"], t["rarity"]
     for iid, it in items.items():

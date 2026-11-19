@@ -17,7 +17,11 @@ const BODY_TEMP_MIN := 0.0
 const BODY_TEMP_MAX := 100.0
 const COLD_DAMAGE_PER_S := 0.65
 const HEAT_DAMAGE_PER_S := 0.45
+const DEATH_BAGS_KEY := "death_bags"
 const CAMPFIRE_WARMTH_RADIUS := 8.0
+
+func setup(sim: Simulation) -> void:
+	sim.register_command(Ids.CMD_RECOVER_DEATH_BAG, _cmd_recover_death_bag)
 
 func tick(sim: Simulation, dt: float) -> void:
 	var announce := sim.world.tick % VITALS_EVERY_TICKS == 0
@@ -78,18 +82,73 @@ func tick(sim: Simulation, dt: float) -> void:
 
 func _die(sim: Simulation, p: Dictionary) -> void:
 	var death: Dictionary = sim.data.get_def("progression", "death")
+	var death_pos: Vector3 = p.get("pos", Vector3.ZERO)
+	var death_map := int(p.get("map_id", 1))
 	var coins := int(p["inv"].get("coin", 0))
 	var lost := int(float(coins) * float(death.get("coin_loss_fraction", 0.1)))
 	if lost > 0: InventoryOps.remove(p["inv"], "coin", lost)
+	var dropped := _take_death_inventory(p["inv"], death)
+	var bag_id := ""
+	if not dropped.is_empty():
+		bag_id = sim.world.new_id("bag")
+		var bags: Dictionary = sim.world.flags.get(DEATH_BAGS_KEY, {})
+		bags[bag_id] = {
+			"id": bag_id, "owner": str(p.get("id", "")), "pos": death_pos,
+			"map_id": death_map, "inv": dropped, "created_tick": sim.world.tick,
+			"created_day": sim.world.day, "created_hour": sim.world.hour
+		}
+		sim.world.flags[DEATH_BAGS_KEY] = bags
+		# Generic mirror_flags keeps the map marker synchronized and survives snapshots.
+		sim.emit_event({"type": "world_state_changed", "mirror_flags": {DEATH_BAGS_KEY: bags.duplicate(true)}})
 	p["hp"] = float(p.get("max_hp", Rules.PLAYER_MAX_HP)) * float(death.get("respawn_hp_fraction", 0.6))
 	p["food"] = 50.0
 	p["water"] = 50.0
 	p["body_temp"] = 50.0
 	p["wetness"] = 0.0
 	p["pos"] = _respawn_point(sim, p)
-	sim.emit_event({"type": Ids.EVT_PLAYER_DIED, "player": p["id"], "coins_lost": lost})
+	sim.emit_event({"type": Ids.EVT_PLAYER_DIED, "player": p["id"], "coins_lost": lost, "death_bag_id": bag_id, "death_pos": death_pos})
 	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": p["id"], "inv": p["inv"].duplicate(true), "hotbar": p.get("hotbar", []).duplicate(true), "to": p["id"]})
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": p["id"], "pos": p["pos"], "yaw": p["yaw"], "to": p["id"]})
+
+## Moves the configured fraction of each non-protected stack into the persistent world bag.
+## Coins retain the existing separate coin-loss rule and are never also dropped.
+func _take_death_inventory(inv: Dictionary, death: Dictionary) -> Dictionary:
+	var fraction := clampf(float(death.get("drop_inventory_fraction", 1.0)), 0.0, 1.0)
+	var protected: Array = death.get("protected_items", [])
+	var dropped: Dictionary = {}
+	if fraction <= 0.0: return dropped
+	for raw_id in inv.keys():
+		var item_id := str(raw_id)
+		if item_id == "coin" or item_id in protected: continue
+		var count := int(inv.get(item_id, 0))
+		var amount := mini(count, int(floor(float(count) * fraction)))
+		if amount <= 0: continue
+		dropped[item_id] = amount
+		InventoryOps.remove(inv, item_id, amount)
+	return dropped
+
+func _cmd_recover_death_bag(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var bag_id := str(cmd.get("bag_id", ""))
+	if bag_id.is_empty(): return Simulation.fail("missing_bag_id")
+	var bags: Dictionary = sim.world.flags.get(DEATH_BAGS_KEY, {})
+	if not bags.has(bag_id): return Simulation.fail("already_recovered")
+	var bag: Dictionary = bags[bag_id]
+	if str(bag.get("owner", "")) != pid: return Simulation.fail("not_owner")
+	var player: Dictionary = sim.world.players[pid]
+	if int(bag.get("map_id", 1)) != int(player.get("map_id", 1)): return Simulation.fail("wrong_map")
+	var player_pos: Vector3 = player.get("pos", Vector3.ZERO)
+	var bag_pos: Vector3 = bag.get("pos", Vector3.ZERO)
+	if Vector2(player_pos.x - bag_pos.x, player_pos.z - bag_pos.z).length() > Rules.INTERACT_REACH + 1.0:
+		return Simulation.fail("too_far")
+	# Single simulation command: inventory transfer and marker deletion commit together.
+	var contents: Dictionary = bag.get("inv", {}).duplicate(true)
+	for item_id in contents: InventoryOps.add(player["inv"], str(item_id), int(contents[item_id]))
+	bags.erase(bag_id)
+	sim.world.flags[DEATH_BAGS_KEY] = bags
+	sim.emit_event({"type": "world_state_changed", "mirror_flags": {DEATH_BAGS_KEY: bags.duplicate(true)}})
+	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "Death bag recovered", "to": pid})
+	return Simulation.ok({"recovered": contents, "bag_id": bag_id})
 
 ## Respawn priority: bound sleeping bag/bed/sign → any owned respawn structure → world spawn.
 func _respawn_point(sim: Simulation, p: Dictionary) -> Vector3:

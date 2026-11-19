@@ -1,3 +1,20 @@
 # Orion log
 
-(هنوز گزارشی نیست. فرمت: docs/team/README.md)
+## 2026-11-16 — Offline-first realm persistence foundation
+READ FIRST: Read team README, ROSTER, BOARD, NEXT_AI_PROMPT, Orion brief, owner one-world directive and all seven agent logs. Claimed the Orion GPT slot.
+DONE: Added realm-scoped snapshot persistence, account-global portable character profile storage, account-global one-home claim enforcement, durable idempotent sync outbox, journaled/idempotent offline character transfer, and complete home aggregate relocation with structure/storage/production/permission preservation plus one-stone consumption after validation and commit. Integrated recovery into Game startup and realm snapshots/profile sync into Game.save_current while retaining the legacy SaveSystem slot for backward compatibility. Added explicit lobby realm namespace selection, separate from in-world region navigation.
+FILES: src/net/realm_persistence.gd, src/core/game.gd, tests/cases/test_realm_persistence.gd, docs/team/ROSTER.md, docs/team/BOARD.md, docs/team/logs/Orion.md.
+TESTS: Added coverage for snapshot round-trip, portable player progression, global one-home rule, outbox idempotency, cross-realm character transfer, transfer retry and path traversal rejection. NOT RUN in this GPT session; Godot runtime unavailable. Claude/CI verification remains required.
+LIMITATIONS: This is the offline persistence/transaction foundation. It does not yet replace the legacy map selector, move full home aggregates with a relocation stone, or provide online server authority. Those integrations require coordinated changes with Cedar/Atlas and a backend.
+NEXT: Cedar + Atlas: integrate realm selection into the existing flow and retire ten different map seeds. Orion: extend the journal transaction to full home aggregate relocation and future authoritative sync acknowledgements.
+
+
+## Owner clarification 2026-11-16 — map-driven parallel worlds
+Read and added `docs/architecture/MAP_PARALLEL_WORLDS_AND_MARKERS.md`. Corrected the earlier lobby-picker interpretation: parallel-world list is opened from a button inside WorldMapUI, with combined bag/home/respawn icons. Audited current source gaps: MapSystem still generates ten seeds/maps; WorldMapUI lacks these markers/button; SurvivalSystem drops no bag; BuildingSystem supports one respawn_id and no 24h expiry. Utopia references confirm sleeping bags/bed map/respawn and 24h wilderness timer; exact home decay policy stays configurable and requires further verification. No runtime tests executed.
+
+## 2026-11-16 — P0 persistent death bag and map recovery
+DONE: Added configurable death inventory policy (`drop_inventory_fraction`, `protected_items`) while preserving the existing separate 10% coin loss. SurvivalSystem now creates a persistent world-state death bag at the exact death position, records owner/map/tick metadata and publishes marker state through the snapshot/event mirror. Added owner-only, same-map, range-checked `recover_death_bag` command; inventory transfer and marker deletion occur in one simulation command, and repeated pickup is rejected. WorldMapUI reads the authoritative marker and supports tap-to-recover without treating map pan as a click.
+FILES: `src/core/ids.gd`, `src/sim/systems/survival_system.gd`, `src/ui/world_map_ui.gd`, `data/progression.json`, `tests/cases/test_death_bag.gd`.
+TESTS: Added regression coverage for death drop, coin-loss compatibility, exact death position, snapshot round-trip, ownership enforcement and idempotent pickup. NOT RUN: this GPT environment has no Godot runtime; CI/Claude verification required. Do not count the new checks as passed yet.
+LIMITATIONS: The current simulation still uses legacy `map_id`; this first slice is not yet isolated by parallel realm. Death bags currently have no expiry timer. Multiple respawn anchors, 24h wilderness expiry/home exemption, home decay notices, and the in-map Parallel Worlds list remain open.
+NEXT: Add multiple persistent respawn anchors and 24h wilderness expiry with home exemption; then connect per-realm status icons and the Parallel Worlds button after the canonical realm/world migration is coordinated with Cedar/Atlas.

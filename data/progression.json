@@ -25,6 +25,8 @@
   },
   "death": {
     "coin_loss_fraction": 0.1,
+    "drop_inventory_fraction": 1.0,
+    "protected_items": [],
     "respawn_hp_fraction": 0.6
   },
   "repair": {

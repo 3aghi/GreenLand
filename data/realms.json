@@ -1,0 +1,62 @@
+{
+  "realm_01": {
+    "canonical_world_id": "greenland_main",
+    "display_name": "Emerald Realm",
+    "capacity": 100,
+    "enabled": true
+  },
+  "realm_02": {
+    "canonical_world_id": "greenland_main",
+    "display_name": "Coral Realm",
+    "capacity": 100,
+    "enabled": true
+  },
+  "realm_03": {
+    "canonical_world_id": "greenland_main",
+    "display_name": "Pine Realm",
+    "capacity": 100,
+    "enabled": true
+  },
+  "realm_04": {
+    "canonical_world_id": "greenland_main",
+    "display_name": "Ember Realm",
+    "capacity": 100,
+    "enabled": true
+  },
+  "realm_05": {
+    "canonical_world_id": "greenland_main",
+    "display_name": "Mist Realm",
+    "capacity": 100,
+    "enabled": true
+  },
+  "realm_06": {
+    "canonical_world_id": "greenland_main",
+    "display_name": "Reef Realm",
+    "capacity": 100,
+    "enabled": true
+  },
+  "realm_07": {
+    "canonical_world_id": "greenland_main",
+    "display_name": "Iron Realm",
+    "capacity": 100,
+    "enabled": true
+  },
+  "realm_08": {
+    "canonical_world_id": "greenland_main",
+    "display_name": "Lotus Realm",
+    "capacity": 100,
+    "enabled": true
+  },
+  "realm_09": {
+    "canonical_world_id": "greenland_main",
+    "display_name": "Storm Realm",
+    "capacity": 100,
+    "enabled": true
+  },
+  "realm_10": {
+    "canonical_world_id": "greenland_main",
+    "display_name": "Origin Realm",
+    "capacity": 100,
+    "enabled": true
+  }
+}
