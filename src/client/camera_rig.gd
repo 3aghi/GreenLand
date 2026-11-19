@@ -31,7 +31,7 @@ const RECENTRE_SPEED := 2.0
 const FOLLOW_SMOOTH := 10.0
 const GROUND_MARGIN := 0.6
 const BOOM_TERRAIN_CLEARANCE := 0.45
-const BOOM_SAMPLE_SPACING := 0.75
+const BOOM_SAMPLE_SPACING := 1.25
 const BOOM_CACHE_PIVOT_EPSILON := 0.002
 const BOOM_CACHE_DIRECTION_DOT := 0.9999995
 const BOOM_CACHE_DISTANCE_EPSILON := 0.002
@@ -270,7 +270,8 @@ func _constrain_camera_position(pivot: Vector3, desired_position: Vector3) -> Ve
 	return result
 
 ## Finds the first terrain ridge along the camera boom and retracts before it.
-## Sampling is bounded so the cost stays predictable on mobile devices.
+## The canonical terrain relief is smooth at metre scale, so a 1.25 m broad phase plus
+## four local refinement steps keeps mobile query count lower without dropping ridge refinement.
 func _terrain_safe_distance(pivot: Vector3, direction: Vector3, desired_distance: float) -> float:
 	if not terrain_height.is_valid() or desired_distance <= MIN_COLLISION_DISTANCE:
 		_terrain_cache_valid = false
