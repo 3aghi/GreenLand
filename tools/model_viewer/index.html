@@ -1,0 +1,138 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>مدل‌بین سرزمین سبز</title>
+<style>
+/* layout: viewer on top, list below on phones; side by side on wide screens. Dark-first, single look. */
+:root{--bg:#0f1512;--panel:#17201b;--line:#2a3a31;--fg:#e8efe9;--muted:#93a69a;--accent:#9bd36b;--warn:#e7b25b;--bad:#e8806f;color-scheme:dark;
+--f-head:'Vazirmatn',Tahoma,system-ui,sans-serif;--f-mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#0f1512}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-head);padding-block:0;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));direction:rtl}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--accent)}button.on{border-color:var(--accent);color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,.item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;min-width:0}
+#app{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:12px;height:100%;padding-block:10px}
+@media(max-width:800px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:55% 45%}}
+.left,.right{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+#stage{position:relative;flex:1;min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#25362c,#0e1511 70%)}
+#cv{width:100%;height:100%;display:block;touch-action:none}
+#status{position:absolute;inset:auto 8px 8px 8px;font-size:12px;color:var(--muted);pointer-events:none;text-align:center}
+#status.err{color:var(--bad)}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.info{font-size:12px;color:var(--muted);font-family:var(--f-mono);direction:ltr;text-align:left;overflow-wrap:anywhere}
+.info b{color:var(--fg);font-weight:600}
+#list{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.cat{position:sticky;top:0;background:var(--line);padding:4px 10px;font-size:12px;color:var(--muted);z-index:1}
+.item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.item.sel{background:#223428}.item .n{flex:1;min-width:0;overflow-wrap:anywhere;font-family:var(--f-mono);direction:ltr;text-align:left;font-size:13px}
+.item .s{color:var(--muted);font-size:11px;font-family:var(--f-mono)}
+.star{background:none;border:0;min-height:32px;padding:2px 6px;font-size:18px;color:var(--muted)}.star.on{color:var(--warn)}
+.chip.miss{color:var(--warn);font-size:11px}
+#picked{font-size:12px;color:var(--muted)}
+</style>
+<div id="app">
+ <section class="left">
+  <div id="stage"><canvas id="cv"></canvas><div id="status">در حال بارگذاری فهرست…</div></div>
+  <div class="info" id="info">—</div>
+  <div class="bar">
+   <button id="prev" title="قبلی">◀ قبلی</button><button id="next" title="بعدی">بعدی ▶</button>
+   <select id="anim" aria-label="انیمیشن"><option value="">بدون انیمیشن</option></select>
+   <button id="play">⏸</button><button id="wire">سیم‌کشی</button><button id="grid" class="on">شبکه</button><button id="rot" class="on">چرخش خودکار</button>
+  </div>
+ </section>
+ <section class="right">
+  <div class="bar"><input id="q" type="search" placeholder="جستجو (نام یا مسیر)" style="flex:1" aria-label="جستجو"><select id="grp" aria-label="گروه"><option value="">همه</option></select></div>
+  <div class="bar"><select id="cat" aria-label="دسته" style="flex:1"><option value="">همه دسته‌ها</option></select><button id="favonly">فقط ستاره‌دارها</button></div>
+  <div id="list" role="listbox" aria-label="مدل‌ها"></div>
+  <div class="bar"><span id="picked">انتخاب‌شده: ۰</span><button id="copy">کپی فهرست انتخاب‌شده</button><button id="clear">پاک کردن</button></div>
+  <div class="info" id="copied"></div>
+ </section>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+const $=id=>document.getElementById(id);
+const status=(t,err)=>{const s=$('status');s.textContent=t;s.className=err?'err':'';};
+let models=[],base='',suffix='',enc='',view=[],cur=-1,favs=new Set(),favOnly=false,mixer=null,actions=[],clock=new THREE.Clock(),root=null,wire=false;
+try{favs=new Set(JSON.parse(localStorage.getItem('gl_favs')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('gl_favs',JSON.stringify([...favs]))}catch(e){}};
+// three.js
+const cv=$('cv'),renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.01,2000);
+scene.add(new THREE.HemisphereLight(0xffffff,0x334433,1.6));
+const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(3,6,4);scene.add(dl);
+const gridH=new THREE.GridHelper(10,20,0x4a6a55,0x2a3a31);scene.add(gridH);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.5;
+const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+const draco=new DRACOLoader();draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/');loader.setDRACOLoader(draco);
+function resize(){const r=$('stage').getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe($('stage'));resize();
+renderer.setAnimationLoop(()=>{const d=clock.getDelta();if(mixer)mixer.update(d);ctl.update();renderer.render(scene,cam);});
+const url=m=>base+m.path.split('/').map(encodeURIComponent).join('/')+suffix;
+const fmt=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
+function clearRoot(){if(!root)return;scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{for(const k in m)if(m[k]&&m[k].isTexture)m[k].dispose();m.dispose();});}});root=null;mixer=null;actions=[];}
+let token=0;
+async function show(i){
+  if(i<0||i>=view.length)return;cur=i;const m=view[i],my=++token;renderList(false);
+  clearRoot();$('anim').innerHTML='<option value="">بدون انیمیشن</option>';status('در حال بارگذاری '+m.name+' …');
+  const onOk=g=>{
+    if(my!==token)return;
+    root=g.scene;scene.add(root);
+    let tris=0,meshes=0;root.traverse(o=>{if(o.isMesh){meshes++;const gm=o.geometry;tris+=(gm.index?gm.index.count:gm.attributes.position.count)/3;
+      (Array.isArray(o.material)?o.material:[o.material]).forEach(mt=>{mt.wireframe=wire;});}});
+    actions=[];if(g.animations.length){mixer=new THREE.AnimationMixer(root);
+      g.animations.forEach((a,k)=>{actions.push(mixer.clipAction(a));const o=document.createElement('option');o.value=k;o.textContent=a.name||('clip '+k);$('anim').appendChild(o);});
+      let k0=g.animations.findIndex(a=>/idle/i.test(a.name));if(k0<0)k0=0;$('anim').value=String(k0);playAnim(k0);mixer.update(0);}
+    root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update();});
+    const box=new THREE.Box3().setFromObject(root,true),size=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
+    root.position.sub(new THREE.Vector3(c.x,box.min.y,c.z));
+    const R=Math.max(size.x,size.y,size.z,0.001);
+    gridH.scale.setScalar(R/5);cam.near=R/100;cam.far=R*100;cam.updateProjectionMatrix();
+    cam.position.set(R*1.4,R*0.9,R*1.8);ctl.target.set(0,size.y/2,0);ctl.update();
+    $('info').innerHTML='<b>'+m.path+'</b><br>'+fmt(m.size)+' · '+Math.round(tris).toLocaleString('en')+' tri · '+meshes+' mesh · '+g.animations.length+' anim · '+size.x.toFixed(2)+'×'+size.y.toFixed(2)+'×'+size.z.toFixed(2)+' m';
+    status('');
+  };
+  const onErr=e=>{if(my!==token)return;status('بارگذاری نشد: '+m.path+' (فایل روی این میزبان نیست؟)',true);$('info').textContent=m.path;};
+  if(enc==='b64'){fetch(url(m)).then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{const bin=atob(t.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);loader.parse(u.buffer,'',onOk,onErr);}).catch(onErr);}
+  else loader.load(url(m),onOk,undefined,onErr);
+}
+function playAnim(k){actions.forEach(a=>a.stop());if(k===''||!actions[k])return;actions[k].play();$('play').textContent='⏸';}
+$('anim').onchange=e=>playAnim(e.target.value);
+$('play').onclick=()=>{if(!mixer)return;mixer.timeScale=mixer.timeScale?0:1;$('play').textContent=mixer.timeScale?'⏸':'▶';};
+$('wire').onclick=e=>{wire=!wire;e.currentTarget.classList.toggle('on',wire);root&&root.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.wireframe=wire);});};
+$('grid').onclick=e=>{gridH.visible=!gridH.visible;e.currentTarget.classList.toggle('on',gridH.visible);};
+$('rot').onclick=e=>{ctl.autoRotate=!ctl.autoRotate;e.currentTarget.classList.toggle('on',ctl.autoRotate);};
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+// list
+function filter(){const q=$('q').value.trim().toLowerCase(),g=$('grp').value,c=$('cat').value;
+  view=models.filter(m=>(!g||m.group===g)&&(!c||m.cat===c)&&(!favOnly||favs.has(m.path))&&(!q||m.path.toLowerCase().includes(q)));renderList(true);}
+function renderList(reset){const L=$('list');if(reset)L.scrollTop=0;L.textContent='';let last='';const frag=document.createDocumentFragment();
+  view.slice(0,1500).forEach((m,i)=>{const key=m.group+' / '+m.cat;if(key!==last){last=key;const h=document.createElement('div');h.className='cat';h.textContent=key;frag.appendChild(h);}
+    const d=document.createElement('div');d.className='item'+(i===cur?' sel':'');d.tabIndex=0;d.setAttribute('role','option');
+    const s=document.createElement('button');s.className='star'+(favs.has(m.path)?' on':'');s.textContent=favs.has(m.path)?'★':'☆';s.title='انتخاب برای کپی';
+    s.onclick=ev=>{ev.stopPropagation();favs.has(m.path)?favs.delete(m.path):favs.add(m.path);saveFavs();updPicked();s.classList.toggle('on');s.textContent=favs.has(m.path)?'★':'☆';};
+    const n=document.createElement('span');n.className='n';n.textContent=m.name;const z=document.createElement('span');z.className='s';z.textContent=fmt(m.size);
+    d.append(s,n,z);d.onclick=()=>show(i);d.onkeydown=e=>{if(e.key==='Enter')show(i);};frag.appendChild(d);});
+  if(!view.length){const e=document.createElement('div');e.className='cat';e.textContent='موردی پیدا نشد';frag.appendChild(e);}
+  L.appendChild(frag);if(!reset){const sel=L.querySelector('.sel');sel&&sel.scrollIntoView({block:'nearest'});}}
+function updPicked(){$('picked').textContent='انتخاب‌شده: '+favs.size.toLocaleString('fa');}
+['q','grp','cat'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>{if(id==='grp')fillCats();filter();}));
+$('favonly').onclick=e=>{favOnly=!favOnly;e.currentTarget.classList.toggle('on',favOnly);filter();};
+$('clear').onclick=()=>{favs.clear();saveFavs();updPicked();filter();$('copied').textContent='';};
+$('copy').onclick=async()=>{const t=[...favs].join('\n');if(!t){$('copied').textContent='هنوز چیزی ستاره نخورده';return;}
+  try{await navigator.clipboard.writeText(t);$('copied').textContent=favs.size+' مسیر کپی شد';}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='width:100%;height:120px';$('copied').textContent='';$('copied').appendChild(ta);ta.select();}};
+function fillCats(){const g=$('grp').value,cs=[...new Set(models.filter(m=>!g||m.group===g).map(m=>m.cat))].sort();$('cat').innerHTML='<option value="">همه دسته‌ها</option>'+cs.map(c=>'<option>'+c+'</option>').join('');}
+(async()=>{try{const r=await fetch('manifest.json');if(!r.ok)throw new Error('manifest '+r.status);const j=await r.json();base=j.base||'';suffix=j.suffix||'';enc=j.encoding||'';models=j.models;
+  $('grp').innerHTML='<option value="">همه</option>'+[...new Set(models.map(m=>m.group))].map(g=>'<option>'+g+'</option>').join('');fillCats();updPicked();filter();
+  status(models.length+' مدل. یکی را بزنید.');if(view.length)show(0);}
+ catch(e){status('فهرست مدل‌ها (manifest.json) بارگذاری نشد: '+e.message,true);}})();
+</script>
