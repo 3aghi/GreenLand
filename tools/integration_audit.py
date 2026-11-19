@@ -55,9 +55,14 @@ for b in biomes.values(): spawn |= set(b.get('creatures', {}))
 for h in world.get('habitats', []): spawn |= {h.get('creature', '')}
 spawn_text = raw_text
 out['creatures_never_spawn'] = sorted(c for c in creatures if c not in spawn and spawn_text.count(f'"{c}"') <= 1 and not in_code(c))
+procedural = ''
+for f in ('creature_models.gd', 'placeholder_factory.gd', 'model_override.gd'):
+    procedural += open(f'{ROOT}/src/client/{f}').read()
 def has_model(c):
     d = creatures[c]
     cand = [d.get('model', ''), f'assets/models/creatures/{c}.glb']
+    base = c.replace('_maiden', '')
+    if f'"{c}"' in procedural or f'"{base}"' in procedural: return True
     return any(m and os.path.exists(f'{ROOT}/{m.replace("res://", "")}') for m in cand)
 out['creatures_without_model_file'] = sorted(c for c in creatures if not has_model(c) and not in_code(f'{c}_model'))
 placed = set()

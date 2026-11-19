@@ -80,3 +80,5 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Connected: seeds sold by village_merchant / harbor_trader / reef_trader (cocoa at the reef), sunpetal seed drops from sunpetal patches. New test `test_crop_seed_sources.gd` (every crop seed obtainable).
 - Audit still lists: 47 creatures with no dedicated .glb (variants/placeholders, to confirm with Ember/Lyra), 7 unused gl_ materials (gl_crystal_shard, gl_fertilizer, gl_fiber_bundle, gl_leather, gl_obsidian, gl_rice, gl_rope_ladder) -> need a recipe/use.
 - Tests 6935 pass, validate 0 errors, check_all OK. Not verified on a phone.
+- (later) Gave the 7 unused gl_ materials real uses: greenhouse (+fertilizer, rope ladder), pet house (+leather, fiber bundle), trophy stand (+obsidian, crystal shard), taming kibble (+rice). Audit now clean: 0 unused, 0 unsourced (except test item example_berry_jam), all creatures have a model (procedural or override). Tests 6935 pass.
+- Next real gap: no scripted full playthrough (new player -> first night -> tools -> base -> travel -> boss); progression_audit.py exists, but not an end-to-end bot.

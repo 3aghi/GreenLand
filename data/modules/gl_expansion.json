@@ -451,7 +451,8 @@
       "inputs": {
         "gl_corn": 2,
         "egg": 1,
-        "gl_herb": 1
+        "gl_herb": 1,
+        "gl_rice": 1
       },
       "outputs": {
         "gl_taming_kibble": 2
@@ -845,7 +846,9 @@
       "cost": {
         "plank": 30,
         "sand": 12,
-        "rope": 8
+        "rope": 8,
+        "gl_fertilizer": 4,
+        "gl_rope_ladder": 2
       },
       "category": "farm",
       "size": 4.0,
@@ -864,7 +867,9 @@
       "name_key": "building.gl_pet_house",
       "cost": {
         "plank": 12,
-        "fiber": 6
+        "fiber": 3,
+        "gl_fiber_bundle": 3,
+        "gl_leather": 2
       },
       "category": "utility",
       "size": 2.0
@@ -873,7 +878,9 @@
       "name_key": "building.gl_trophy_stand",
       "cost": {
         "plank": 8,
-        "gl_cloth": 2
+        "gl_cloth": 2,
+        "gl_obsidian": 2,
+        "gl_crystal_shard": 1
       },
       "category": "decoration",
       "size": 1.0
