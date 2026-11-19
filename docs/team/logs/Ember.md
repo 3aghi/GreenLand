@@ -47,3 +47,8 @@ NEXT: Colora map using dive (Cedar), jellyfish/coral models (Lyra), fight test f
 DONE: tools/progression_audit.py (fixpoint reachability; wired into check_all). Found: fresh_water had no source (health potion etc. uncraftable), soil, milk_bottle, 4 gear items with no recipe, wrong station, gl_* nodes borrowing unrelated loot. Fixed all (inventory_system drink bottles water, data/modules/progression_fixes.json, loot tables). 6873 tests green.
 NEXT: ping/net_stats loopback bug (Orion P0).
 DONE (2026-11-19): loopback ping bug (Orion P0): NetPump answers local pings in the same frame; test_loopback_ping. 6878 tests green.
+
+## 2026-11-19 (late) — Ember — owner requests
+DONE: FPS in top-right HUD, ping only online; water plants (reed_patch, moonbloom_plant) only in shallows + stranded ones removed; NodeModels (17 dedicated node models); tools/bench/sim_systems_bench.gd.
+PERF: sim total 0.66 ms/tick (SurvivalSystem 0.22 biggest), headless frame 6.9 ms avg; start scene 645 draw calls / 199k primitives. One landmark GLB ("RootNode") has 292 meshes — candidate to merge (needs a device check). No on-device FPS data yet.
+NEXT: item-in-hand / equipment 3D models review, merge landmark meshes, phone FPS measurement.
