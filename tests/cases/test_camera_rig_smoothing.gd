@@ -84,11 +84,15 @@ func run(t: TestCtx) -> void:
 	t.check(is_equal_approx(focus_rig._pinch_last, -1.0), "application focus loss resets pinch baseline")
 
 	var terrain_clear := CameraRig.new()
-	terrain_clear.terrain_height = func(_x: float, _z: float) -> float: return 0.0
+	var clear_sample_calls := [0]
+	terrain_clear.terrain_height = func(_x: float, _z: float) -> float:
+		clear_sample_calls[0] += 1
+		return 0.0
 	var boom_pivot := Vector3(0.0, CameraRig.PIVOT_HEIGHT, 0.0)
 	var boom_direction := Vector3(0.0, sin(0.48), cos(0.48))
 	var clear_distance := terrain_clear._terrain_safe_distance(boom_pivot, boom_direction, 7.2)
 	t.check(is_equal_approx(clear_distance, 7.2), "camera boom keeps requested distance over flat terrain")
+	t.check(clear_sample_calls[0] <= 6, "clear camera boom uses at most six terrain samples at 7.2 m")
 
 	var terrain_ridge := CameraRig.new()
 	terrain_ridge.terrain_height = func(_x: float, z: float) -> float:
