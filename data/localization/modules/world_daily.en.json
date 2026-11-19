@@ -1,0 +1,17 @@
+{
+  "daily.hunt": "Hunter's Round",
+  "daily.hunt.desc": "Defeat %d x %s",
+  "daily.hunt_any": "Cull the Wild",
+  "daily.hunt_any.desc": "Defeat %d creatures",
+  "daily.gather_wood": "Gather Supplies",
+  "daily.gather_wood.desc": "Gather %d x %s",
+  "daily.mine": "Mining Shift",
+  "daily.mine.desc": "Mine %d x %s",
+  "daily.craft": "Workshop Day",
+  "daily.craft.desc": "Craft %d items",
+  "daily.explore": "Explorer's Notes",
+  "daily.explore.desc": "Discover %d new Codex entries",
+  "ui.daily_assigned": "New daily quests are ready!",
+  "ui.daily_done": "Daily quest complete!",
+  "ui.daily_streak": "Daily streak: %d days — bonus reward!"
+}

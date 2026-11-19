@@ -5,7 +5,7 @@
 class_name CodexUI
 extends Control
 
-const TITLES := {"creatures": "موجودات", "materials": "مواد", "biomes": "بیوم‌ها", "places": "مکان‌ها", "dungeons": "دانجن‌ها"}
+const TITLES := {"daily": "روزانه", "creatures": "موجودات", "materials": "مواد", "biomes": "بیوم‌ها", "places": "مکان‌ها", "dungeons": "دانجن‌ها"}
 
 var client: GameClient
 var _tab := "creatures"
@@ -24,7 +24,7 @@ func _ready() -> void:
 	outer.add_child(title)
 	var tabs := HBoxContainer.new()
 	outer.add_child(tabs)
-	for cat in CodexSystem.CATEGORIES:
+	for cat in ["daily"] + CodexSystem.CATEGORIES:
 		var b := Button.new()
 		b.text = str(TITLES[cat])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -60,6 +60,9 @@ func _select(cat: String) -> void:
 	_tab = cat
 	for c in _list.get_children(): c.queue_free()
 	var me: Dictionary = client.mirror.players.get(client.player_id, {}) if client != null else {}
+	if cat == "daily":
+		_show_daily(me)
+		return
 	var seen: Dictionary = (me.get("codex", {}) as Dictionary).get("seen", {})
 	var ids: Array = _catalog.get(cat, [])
 	var have := 0
@@ -71,3 +74,21 @@ func _select(cat: String) -> void:
 		row.text = ("✓  " + entry_name(cat, str(id))) if known else "؟  ???"
 		row.modulate = Color(1, 1, 1, 1.0 if known else 0.45)
 		_list.add_child(row)
+
+func _show_daily(me: Dictionary) -> void:
+	var daily: Dictionary = me.get("daily", {})
+	_progress.text = "ماموریت‌های امروز  ·  رکورد پیاپی: %d روز" % int(daily.get("streak", 0))
+	var counters := {"kill": "kills", "gather": "gathered", "craft": "crafted"}
+	for q in daily.get("quests", []):
+		var row := Label.new()
+		var target := "" if str(q["target"]) == "" else (entry_name("materials", str(q["target"])) if str(q["kind"]) == "gather" else entry_name("creatures", str(q["target"])))
+		var text := Localization.tr_key("daily." + str(q["template"]) + ".desc")
+		row.text = ("✓  " if bool(q["done"]) else "○  ") + (text % [int(q["count"]), target] if "%s" in text else text % int(q["count"]))
+		row.modulate = Color(1, 1, 1, 0.55 if bool(q["done"]) else 1.0)
+		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_list.add_child(row)
+	var hint := Label.new()
+	hint.text = "هر روز ۳ ماموریت جدید می‌آید. سه روز پیاپی نقشه، هفت روز مواد کمیاب، چهارده روز ماده‌های خاص و ۲۸ روز جایزهٔ بزرگ."
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.modulate = Color(1, 1, 1, 0.6)
+	_list.add_child(hint)

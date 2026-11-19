@@ -1,0 +1,216 @@
+{
+ "daily_config": {
+  "main": {
+   "enabled": true,
+   "quests_per_day": 3,
+   "quest_reward": {
+    "coin": 10,
+    "coin_per_level": 1,
+    "xp": 20,
+    "xp_per_level": 3
+   },
+   "all_done_reward": {
+    "coin": 30,
+    "coin_per_level": 3,
+    "xp": 60,
+    "xp_per_level": 8
+   },
+   "streak_rewards": [
+    {
+     "streak": 3,
+     "reward": {
+      "items": {
+       "weathered_map": 1,
+       "health_potion": 3
+      }
+     }
+    },
+    {
+     "streak": 7,
+     "reward": {
+      "items": {
+       "sky_ore": 2,
+       "frost_salt": 2,
+       "glow_pearl": 2
+      },
+      "coin": 200
+     }
+    },
+    {
+     "streak": 14,
+     "reward": {
+      "items": {
+       "gold_ingot": 3,
+       "ember_crystal": 2,
+       "star_shard": 2
+      },
+      "coin": 500
+     }
+    },
+    {
+     "streak": 28,
+     "reward": {
+      "items": {
+       "mythril_ingot": 2,
+       "storm_glass": 2,
+       "frostfang_shard": 2
+      },
+      "coin": 1500
+     }
+    }
+   ]
+  }
+ },
+ "daily_templates": {
+  "hunt": {
+   "kind": "kill",
+   "tiers": [
+    {
+     "max_level": 14,
+     "targets": [
+      "grey_wolf",
+      "boar",
+      "wolf"
+     ],
+     "count": [
+      5,
+      8
+     ]
+    },
+    {
+     "max_level": 34,
+     "targets": [
+      "skeleton",
+      "night_slime",
+      "imp",
+      "brown_bear"
+     ],
+     "count": [
+      6,
+      10
+     ]
+    },
+    {
+     "max_level": 100,
+     "targets": [
+      "rock_golem",
+      "frost_lynx",
+      "shadow_wolf"
+     ],
+     "count": [
+      6,
+      10
+     ]
+    }
+   ],
+   "name_key": "daily.hunt"
+  },
+  "hunt_any": {
+   "kind": "kill",
+   "tiers": [
+    {
+     "max_level": 100,
+     "targets": [
+      ""
+     ],
+     "count": [
+      8,
+      14
+     ]
+    }
+   ],
+   "name_key": "daily.hunt_any"
+  },
+  "gather_wood": {
+   "kind": "gather",
+   "tiers": [
+    {
+     "max_level": 100,
+     "targets": [
+      "wood",
+      "stone",
+      "fiber"
+     ],
+     "count": [
+      20,
+      35
+     ]
+    }
+   ],
+   "name_key": "daily.gather_wood"
+  },
+  "mine": {
+   "kind": "gather",
+   "tiers": [
+    {
+     "max_level": 14,
+     "targets": [
+      "copper_ore",
+      "coal"
+     ],
+     "count": [
+      8,
+      14
+     ]
+    },
+    {
+     "max_level": 34,
+     "targets": [
+      "iron_ore",
+      "coal",
+      "gold_ore"
+     ],
+     "count": [
+      10,
+      16
+     ]
+    },
+    {
+     "max_level": 100,
+     "targets": [
+      "iron_ore",
+      "gold_ore",
+      "crystal"
+     ],
+     "count": [
+      12,
+      20
+     ]
+    }
+   ],
+   "name_key": "daily.mine"
+  },
+  "craft": {
+   "kind": "craft",
+   "tiers": [
+    {
+     "max_level": 100,
+     "targets": [
+      ""
+     ],
+     "count": [
+      3,
+      6
+     ]
+    }
+   ],
+   "name_key": "daily.craft"
+  },
+  "explore": {
+   "kind": "discover",
+   "tiers": [
+    {
+     "max_level": 100,
+     "targets": [
+      ""
+     ],
+     "count": [
+      2,
+      4
+     ]
+    }
+   ],
+   "name_key": "daily.explore"
+  }
+ }
+}

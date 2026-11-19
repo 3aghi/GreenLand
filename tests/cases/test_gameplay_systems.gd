@@ -59,9 +59,10 @@ func run(t: TestCtx) -> void:
 	var no_know := sim.submit("a", {"type": Ids.CMD_BEACON_TRAVEL, "structure_id": other_id})
 	t.eq(str(no_know.get("error", "")), "beacon_unknown", "undiscovered beacon cannot be used")
 	p["beacons"].append(other_id)
+	var coins_before_travel := int(p["inv"].get("coin", 0))
 	var travel := sim.submit("a", {"type": Ids.CMD_BEACON_TRAVEL, "structure_id": other_id})
 	t.check(bool(travel.get("ok", false)), "travel to discovered beacon works: %s" % str(travel))
-	t.check(int(p["inv"].get("coin", 0)) < 50, "travel costs coins")
+	t.check(int(p["inv"].get("coin", 0)) < coins_before_travel, "travel costs coins")
 	# --- pvp
 	sim.add_player("b", "Bob")
 	var q: Dictionary = sim.world.players["b"]

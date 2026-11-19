@@ -73,7 +73,7 @@ def main():
 
     # name_key / desc_key coverage
     # recipes and loot_tables have no player-visible name of their own
-    NAMELESS = {"recipes", "loot_tables", "progression", "crops", "world_event_config", "codex_config"}
+    NAMELESS = {"recipes", "loot_tables", "progression", "crops", "world_event_config", "codex_config", "daily_config"}
     for table, entries in t.items():
         for eid, e in entries.items():
             if not isinstance(e, dict):

@@ -1,0 +1,17 @@
+{
+  "daily.hunt": "شکار روزانه",
+  "daily.hunt.desc": "%d تا %s را شکست بده",
+  "daily.hunt_any": "پاک‌سازی طبیعت",
+  "daily.hunt_any.desc": "%d موجود را شکست بده",
+  "daily.gather_wood": "جمع‌آوری مواد",
+  "daily.gather_wood.desc": "%d تا %s جمع کن",
+  "daily.mine": "شیفت معدن",
+  "daily.mine.desc": "%d تا %s استخراج کن",
+  "daily.craft": "روز کارگاه",
+  "daily.craft.desc": "%d آیتم بساز",
+  "daily.explore": "یادداشت کاوشگر",
+  "daily.explore.desc": "%d مورد جدید در دفترچه کشف کن",
+  "ui.daily_assigned": "ماموریت‌های روزانهٔ جدید آماده است!",
+  "ui.daily_done": "ماموریت روزانه کامل شد!",
+  "ui.daily_streak": "رکورد روزانه: %d روز — جایزهٔ ویژه!"
+}

@@ -262,6 +262,12 @@ func _on_event(ev: Dictionary) -> void:
 	elif t == "world_event":
 		if str(ev.get("player", "")) == client.player_id:
 			EventBus.toast_requested.emit("ui.world_event", [Localization.tr_key("event.%s.%s" % [str(ev.get("event", "")), str(ev.get("phase", "start"))])])
+	elif t == "daily_assigned" and str(ev.get("player", "")) == client.player_id:
+		EventBus.toast_requested.emit("ui.daily_assigned", [])
+	elif t == "daily_done" and str(ev.get("player", "")) == client.player_id:
+		EventBus.toast_requested.emit("ui.daily_done", [])
+	elif t == "daily_streak" and str(ev.get("player", "")) == client.player_id:
+		EventBus.toast_requested.emit("ui.daily_streak", [int(ev.get("streak", 0))])
 	elif t == "codex_entry" and str(ev.get("player", "")) == client.player_id:
 		EventBus.toast_requested.emit("ui.codex_entry", [])
 	elif t == "codex_milestone" and str(ev.get("player", "")) == client.player_id:
