@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "source": "Curated paths documented in docs/THIRD_PARTY.md and src/ui/lobby_heroes.gd; the viewer avoids cross-origin GitHub API calls.",
+  "models": [
+    {
+      "path": "assets/models/heroes/adventurer.glb",
+      "name": "ماجراجو",
+      "cat": "characters"
+    },
+    {
+      "path": "assets/models/heroes/witch.glb",
+      "name": "جادوگر",
+      "cat": "characters"
+    },
+    {
+      "path": "assets/models/heroes/medieval.glb",
+      "name": "بانوی شوالیه",
+      "cat": "characters"
+    },
+    {
+      "path": "assets/models/heroes/punk.glb",
+      "name": "یاغی",
+      "cat": "characters"
+    },
+    {
+      "path": "assets/models/heroes/sci_fi_character.glb",
+      "name": "خلبان ستاره",
+      "cat": "characters"
+    },
+    {
+      "path": "assets/models/heroes/soldier.glb",
+      "name": "سرباز",
+      "cat": "characters"
+    },
+    {
+      "path": "assets/models/heroes/suit.glb",
+      "name": "اشراف‌زاده",
+      "cat": "characters"
+    },
+    {
+      "path": "assets/models/heroes/worker.glb",
+      "name": "سازنده",
+      "cat": "characters"
+    },
+    {
+      "path": "assets/models/heroes/animated_woman.glb",
+      "name": "زن ماجراجو",
+      "cat": "characters"
+    },
+    {
+      "path": "assets/models/lobby/crystal.glb",
+      "name": "کریستال",
+      "cat": "environment"
+    },
+    {
+      "path": "assets/models/lobby/crystal_big.glb",
+      "name": "کریستال بزرگ",
+      "cat": "environment"
+    },
+    {
+      "path": "assets/models/lobby/ship.glb",
+      "name": "کشتی",
+      "cat": "environment"
+    },
+    {
+      "path": "assets/models/lobby/dock.glb",
+      "name": "اسکله",
+      "cat": "environment"
+    },
+    {
+      "path": "assets/models/lobby/cottage.glb",
+      "name": "کلبه",
+      "cat": "environment"
+    },
+    {
+      "path": "assets/models/lobby/tree.glb",
+      "name": "درخت",
+      "cat": "environment"
+    },
+    {
+      "path": "assets/models/lobby/castle.glb",
+      "name": "قلعه",
+      "cat": "environment"
+    },
+    {
+      "path": "assets/models/lobby/fox.glb",
+      "name": "روباه",
+      "cat": "environment"
+    },
+    {
+      "path": "assets/models/lobby/deer.glb",
+      "name": "گوزن",
+      "cat": "environment"
+    }
+  ]
+}
