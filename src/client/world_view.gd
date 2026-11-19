@@ -7,6 +7,7 @@ class_name WorldView
 extends Node3D
 
 var client: GameClient
+var graphics_quality := "medium"   # last quality AppFlow applied (kept for future per-view LOD tuning)
 var players_root: Node3D
 var nodes_root: Node3D
 var creatures_root: Node3D
@@ -276,3 +277,7 @@ func _on_hud_action_for_held(action_id: String) -> void:
 	var view := _players.get(client.player_id) as PlayerView
 	if not is_instance_valid(view): return
 	view.show_held("tool" if _last_target_action == "gather" else "weapon", Game.data)
+
+## Called by AppFlow when the graphics quality changes. Per-view LOD distances are fixed for now; the level is only recorded.
+func set_graphics_quality(level: String) -> void:
+	graphics_quality = level
