@@ -68,3 +68,19 @@ DATE CORRECTION (2026-11-18): the owner's explicit approval for all supplied mod
 - Hanieh همچنان باز است: `modular_women` در INDEX کلیپ walk/run ندارد و سازگاری skeleton/retarget اثبات نشده؛ هیچ مدل Rin-tint یا فایل Atlas انتخاب/تغییر داده نشد.
 
 NEXT: Claude import و رندر ۹ مدل را بررسی کند؛ Cedar جای‌گیری نودها را در مناطق مربوط تأیید کند؛ اگر تاجر باید حرکت کند، هماهنگی جداگانه با runtime owner برای idle/walk driver لازم است.
+
+
+## 2026-11-19 — dungeon door and exit art
+
+- مستقل از main فعلی شروع شد: `a8d9dcb91301329c0aec3d77098bc8bc36eab47f`؛ اسناد تیم، OWNER directives، BOARD، ROSTER، brief اختصاصی Lyra، NEXT_AI_PROMPT و لاگ هر هفت عضو بررسی شدند. دستور تیم برای GPTها روشن است: فقط سورس/دارایی؛ هیچ import، Godot، test، render یا build اجرا نمی‌شود.
+- Claim در BOARD پیش از asset ثبت شد: `c562686a1f55dab0001660bf8cc8e1683e8ef16a`.
+- Asset commit: `ac86c6c66f3661f158e35e3a7bfd7529022ddfa2`.
+- `assets/models/structures/dungeon_door.glb` به‌عنوان override برای ID موجود `dungeon_door` اضافه شد؛ از `source_assets/model_library/cube_world_kit/metal_door.glb` بدون تغییر کپی شد (72 triangles).
+- `assets/models/structures/dungeon_exit.glb` به‌عنوان override برای ID موجود `dungeon_exit` اضافه شد؛ از مدل `ultimate_fantasy_rts/castle_gate.glb` با 2,064 triangles استفاده می‌کند. همان blob از قبل در `map_portal.glb` هست، بنابراین دادهٔ باینری تکراری ذخیره نشد.
+- `data/buildings.json` را فقط خواندم: اندازه‌های تعریف‌شده برای در و خروجی به‌ترتیب 2.5 و 2 متر هستند. `assets/models/README.md` قرارداد drop-in/fit خودکار `ModelOverride` را تأیید می‌کند. هیچ فایل داده، simulation، scene، collision یا متعلق به Cedar/Atlas/Ember/Quill تغییر نکرد.
+- منبع/اعتبار در `assets/CREDITS.md`، `docs/THIRD_PARTY.md`، `source_assets/model_library/INDEX.md` و `assets/models/README.md` ثبت شد؛ تأیید مالک 2026-11-14 مبناست و هیچ‌کدام از packها به‌اشتباه CC0 نامیده نشدند.
+- عمداً `.rot` اضافه نشد چون جهت مدل‌ها در Godot دیده نشده؛ `.import` هم ساخته نشد تا UID/path ساختگی تولید نشود و Godot آن را در import واقعی بسازد.
+- **تأیید موتور/تست:** انجام نشد و در این نقش مجاز نیست؛ VERIFY در BOARD به Claude واگذار شد. هیچ ادعای import، render، تست یا collision pass وجود ندارد.
+- Hanieh مستقل همچنان باز است: گزینه‌های `modular_women` که در INDEX ثبت شده‌اند walk/run ندارند و rig آن‌ها با VRM/J_Bip retarget فعلی تأیید نشده است؛ هیچ مدل Rin-tint یا فایل Atlas تغییر نکرد.
+
+NEXT: Claude دو مدل را در Godot/model viewer import و از نظر جهت، اندازه، pivot، زمین و clearance بازبینی کند. سپس Hanieh را فقط با مدل مستقل دارای اسکلت و locomotion سازگار ادامه بده؛ اگر candidate مناسب نیست، انتخاب را عقب بینداز و Rin را recolor نکن.
