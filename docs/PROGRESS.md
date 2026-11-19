@@ -5,14 +5,14 @@
 | 0 | Foundation (done) | 21 | 0 | 0 | 21 |
 | 1 | Playable offline vertical slice (placeholder art) | 37 | 0 | 0 | 37 |
 | 2 | Survival depth and content | 17 | 0 | 0 | 17 |
-| 3 | World, exploration and vehicles | 13 | 0 | 0 | 13 |
+| 3 | World, exploration and vehicles | 14 | 0 | 0 | 14 |
 | 4 | Local Wi-Fi / hotspot multiplayer | 10 | 0 | 0 | 10 |
 | 5 | Online dedicated server | 8 | 0 | 0 | 8 |
 | 6 | Art, audio and polish | 28 | 1 | 0 | 29 |
 | 7 | ? | 17 | 2 | 0 | 19 |
 | 8 | ? | 7 | 0 | 0 | 7 |
 | 9 | ? | 34 | 0 | 0 | 34 |
-| all | | 192 | 3 | 0 | 195 |
+| all | | 193 | 3 | 0 | 196 |
 
 Weighted completion: 99.2%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 
