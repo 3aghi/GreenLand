@@ -28,11 +28,7 @@ func _ready() -> void:
 			push_error(str(e))
 
 func _process(delta: float) -> void:
-	if host != null:
-		host.update(delta)
-	if client != null:
-		client.update_net_stats(delta)
-		client.transport.poll()
+	NetPump.frame(host, client, delta)
 
 ## Start an offline game. If saved_snapshot is not empty the world is restored from it.
 func start_single_player(player_name: String, saved_snapshot: Dictionary = {}, gender: String = "male", outfit_id: String = "starter") -> void:

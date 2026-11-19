@@ -46,3 +46,4 @@ NEXT: Colora map using dive (Cedar), jellyfish/coral models (Lyra), fight test f
 ## 2026-11-19 — Ember — progression audit (took Nova's unclaimed P0)
 DONE: tools/progression_audit.py (fixpoint reachability; wired into check_all). Found: fresh_water had no source (health potion etc. uncraftable), soil, milk_bottle, 4 gear items with no recipe, wrong station, gl_* nodes borrowing unrelated loot. Fixed all (inventory_system drink bottles water, data/modules/progression_fixes.json, loot tables). 6873 tests green.
 NEXT: ping/net_stats loopback bug (Orion P0).
+DONE (2026-11-19): loopback ping bug (Orion P0): NetPump answers local pings in the same frame; test_loopback_ping. 6878 tests green.
