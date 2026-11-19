@@ -1798,5 +1798,21 @@
   "contract.site.m13_contract_26": "خور چوب‌های شناور",
   "ui.contract_board_near_portal": "کنار دروازهٔ همین نقشه بایست و دوباره تابلو را بخوان.",
   "ui.contract_level_required": "نیازمند سطح %s",
-  "ui.abandon_contract": "رها کردن"
+  "ui.abandon_contract": "رها کردن",
+  "item.rose": "گل سرخ",
+  "node.rose_patch": "بوتهٔ گل سرخ",
+  "item.daisy": "بابونه",
+  "node.daisy_patch": "بوتهٔ بابونه",
+  "item.buttercup": "آلاله زرد",
+  "node.buttercup_patch": "بوتهٔ آلاله زرد",
+  "item.lupine": "لوپین ارغوانی",
+  "node.lupine_patch": "بوتهٔ لوپین ارغوانی",
+  "item.amethyst_bud": "غنچهٔ آمتیست",
+  "node.amethyst_bud_patch": "بوتهٔ غنچهٔ آمتیست",
+  "item.red_lily": "سوسن سرخ",
+  "node.red_lily_patch": "بوتهٔ سوسن سرخ",
+  "item.blue_lily": "سوسن آبی",
+  "node.blue_lily_patch": "بوتهٔ سوسن آبی",
+  "item.spotted_mushroom": "قارچ خال‌دار",
+  "node.spotted_mushroom_patch": "بوتهٔ قارچ خال‌دار"
 }

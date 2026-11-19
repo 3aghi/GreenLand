@@ -1094,5 +1094,85 @@
         "chance": 0.5
       }
     ]
+  },
+  "loot_rose": {
+    "entries": [
+      {
+        "item": "rose",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_daisy": {
+    "entries": [
+      {
+        "item": "daisy",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_buttercup": {
+    "entries": [
+      {
+        "item": "buttercup",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_lupine": {
+    "entries": [
+      {
+        "item": "lupine",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_amethyst_bud": {
+    "entries": [
+      {
+        "item": "amethyst_bud",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_red_lily": {
+    "entries": [
+      {
+        "item": "red_lily",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_blue_lily": {
+    "entries": [
+      {
+        "item": "blue_lily",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
+  },
+  "loot_spotted_mushroom": {
+    "entries": [
+      {
+        "item": "spotted_mushroom",
+        "min": 1,
+        "max": 2,
+        "chance": 1.0
+      }
+    ]
   }
 }

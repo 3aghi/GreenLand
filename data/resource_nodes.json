@@ -238,5 +238,69 @@
     "respawn_seconds": 160,
     "tool": "",
     "tool_tier": 0
+  },
+  "rose_patch": {
+    "name_key": "node.rose_patch",
+    "loot_table": "loot_rose",
+    "hits": 1,
+    "respawn_seconds": 60,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "daisy_patch": {
+    "name_key": "node.daisy_patch",
+    "loot_table": "loot_daisy",
+    "hits": 1,
+    "respawn_seconds": 40,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "buttercup_patch": {
+    "name_key": "node.buttercup_patch",
+    "loot_table": "loot_buttercup",
+    "hits": 1,
+    "respawn_seconds": 40,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "lupine_patch": {
+    "name_key": "node.lupine_patch",
+    "loot_table": "loot_lupine",
+    "hits": 1,
+    "respawn_seconds": 60,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "amethyst_bud_patch": {
+    "name_key": "node.amethyst_bud_patch",
+    "loot_table": "loot_amethyst_bud",
+    "hits": 1,
+    "respawn_seconds": 150,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "red_lily_patch": {
+    "name_key": "node.red_lily_patch",
+    "loot_table": "loot_red_lily",
+    "hits": 1,
+    "respawn_seconds": 80,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "blue_lily_patch": {
+    "name_key": "node.blue_lily_patch",
+    "loot_table": "loot_blue_lily",
+    "hits": 1,
+    "respawn_seconds": 80,
+    "tool": "",
+    "tool_tier": 0
+  },
+  "spotted_mushroom_patch": {
+    "name_key": "node.spotted_mushroom_patch",
+    "loot_table": "loot_spotted_mushroom",
+    "hits": 1,
+    "respawn_seconds": 50,
+    "tool": "",
+    "tool_tier": 0
   }
 }

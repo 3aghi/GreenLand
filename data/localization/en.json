@@ -1798,5 +1798,21 @@
   "contract.site.m13_contract_26": "Driftwood Cove",
   "ui.contract_board_near_portal": "Stand beside this map's portal, then read the board.",
   "ui.contract_level_required": "Requires level %s",
-  "ui.abandon_contract": "Abandon"
+  "ui.abandon_contract": "Abandon",
+  "item.rose": "Rose",
+  "node.rose_patch": "Rose patch",
+  "item.daisy": "Daisy",
+  "node.daisy_patch": "Daisy patch",
+  "item.buttercup": "Buttercup",
+  "node.buttercup_patch": "Buttercup patch",
+  "item.lupine": "Violet Lupine",
+  "node.lupine_patch": "Violet Lupine patch",
+  "item.amethyst_bud": "Amethyst Bud",
+  "node.amethyst_bud_patch": "Amethyst Bud patch",
+  "item.red_lily": "Crimson Lily",
+  "node.red_lily_patch": "Crimson Lily patch",
+  "item.blue_lily": "Azure Lily",
+  "node.blue_lily_patch": "Azure Lily patch",
+  "item.spotted_mushroom": "Spotted Cap",
+  "node.spotted_mushroom_patch": "Spotted Cap patch"
 }

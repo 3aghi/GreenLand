@@ -18,7 +18,7 @@ func run(t: TestCtx) -> void:
 		var link := str(p.get("plant_node", ""))
 		if link != "":
 			t.check(node_ids.has(link), "%s links to a real resource node (%s)" % [id, link])
-			t.check(ModelOverride.find("node", link) != "", "resource node %s has a model override file" % link)
+			t.check(ModelOverride.find("node", link) != "" or FloraKit.node_model(link) != null, "resource node %s has a model (override file or flora cluster)" % link)
 	t.check(FloraKit.ids("rare").size() == 3, "exactly three dragon-class rare plants")
 	t.check(FloraKit.ids("gather").size() >= 10 and FloraKit.ids("decor").size() >= 8, "enough gatherable and decor plants")
 	for rare in ["ember_bloom", "frost_bloom", "moon_lotus"]:

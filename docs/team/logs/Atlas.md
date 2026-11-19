@@ -174,3 +174,4 @@ Applied by hand onto current main (13 maps, regional contracts, 1031 new loc key
 
 ## Owner asks 2026-11-20 (Atlas)
 Done: airship altitude buttons (dive_controls_ui reused: up/down while flying; PlayerController air_alt_target, sends fly_y; host clamps 3-40 m), charge attack (hold sword button 0.9 s with a charge_mult weapon, ring shows progress, sends charged:true), regional contract markers on the world map (filter "missions"), three new original tracks map_11..13 (tools/music/tracks.py). Tests 6998 green; NOT tried on a phone.
+Also (Nova's idle P1): 8 gatherable flowers/mushrooms (rose, daisy, buttercup, lupine, amethyst_bud, red_lily, blue_lily, spotted_mushroom): items, *_patch nodes, loot, en/fa names, biome spawn weights (rare ones in floating_isles/rocky_hills), icons, FloraKit.node_model cluster. 7070 tests green, validate_data/check_all/progression_audit OK.

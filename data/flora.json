@@ -38,7 +38,7 @@
    "fa": "گل سرخ",
    "height": 0.55,
    "model": "res://assets/models/flora/rose.glb",
-   "plant_node": "",
+   "plant_node": "rose_patch",
    "note": ""
   },
   {
@@ -48,7 +48,7 @@
    "fa": "بابونه",
    "height": 0.45,
    "model": "res://assets/models/flora/daisy.glb",
-   "plant_node": "",
+   "plant_node": "daisy_patch",
    "note": ""
   },
   {
@@ -58,7 +58,7 @@
    "fa": "آلاله زرد",
    "height": 0.42,
    "model": "res://assets/models/flora/buttercup.glb",
-   "plant_node": "",
+   "plant_node": "buttercup_patch",
    "note": ""
   },
   {
@@ -78,7 +78,7 @@
    "fa": "لوپین ارغوانی",
    "height": 0.9,
    "model": "res://assets/models/flora/lupine.glb",
-   "plant_node": "",
+   "plant_node": "lupine_patch",
    "note": ""
   },
   {
@@ -88,7 +88,7 @@
    "fa": "غنچهٔ آمتیست",
    "height": 0.6,
    "model": "res://assets/models/flora/amethyst_bud.glb",
-   "plant_node": "",
+   "plant_node": "amethyst_bud_patch",
    "note": ""
   },
   {
@@ -118,7 +118,7 @@
    "fa": "قارچ خال‌دار",
    "height": 0.45,
    "model": "res://assets/models/flora/spotted_mushroom.glb",
-   "plant_node": "",
+   "plant_node": "spotted_mushroom_patch",
    "note": ""
   },
   {
@@ -138,7 +138,7 @@
    "fa": "سوسن سرخ",
    "height": 0.45,
    "model": "res://assets/models/flora/red_lily.glb",
-   "plant_node": "",
+   "plant_node": "red_lily_patch",
    "note": ""
   },
   {
@@ -148,7 +148,7 @@
    "fa": "سوسن آبی",
    "height": 0.42,
    "model": "res://assets/models/flora/blue_lily.glb",
-   "plant_node": "",
+   "plant_node": "blue_lily_patch",
    "note": ""
   },
   {

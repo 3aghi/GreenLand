@@ -18,7 +18,11 @@
       "soybean_patch": 0.25,
       "potato_patch": 0.2,
       "beehive": 0.06,
-      "sugar_cane_patch": 0.1
+      "sugar_cane_patch": 0.1,
+      "rose_patch": 0.25,
+      "daisy_patch": 0.45,
+      "buttercup_patch": 0.4,
+      "spotted_mushroom_patch": 0.3
     },
     "creatures": {
       "woolpuff": 6,
@@ -50,7 +54,8 @@
       "clay_bank": 0.3,
       "sugar_cane_patch": 0.2,
       "seaweed_patch": 0.25,
-      "moss_patch": 0.12
+      "moss_patch": 0.12,
+      "daisy_patch": 0.45
     },
     "creatures": {
       "woolpuff": 1,
@@ -75,7 +80,9 @@
       "pine_tree": 0.3,
       "copper_vein": 0.5,
       "gold_vein": 0.12,
-      "crystal_node": 0.08
+      "crystal_node": 0.08,
+      "buttercup_patch": 0.4,
+      "amethyst_bud_patch": 0.12
     },
     "creatures": {
       "tusk_boar": 2,
@@ -108,7 +115,10 @@
       "copper_vein": 0.1,
       "beehive": 0.08,
       "potato_patch": 0.1,
-      "glimmer_mushroom_patch": 0.25
+      "glimmer_mushroom_patch": 0.25,
+      "rose_patch": 0.25,
+      "lupine_patch": 0.3,
+      "spotted_mushroom_patch": 0.3
     },
     "creatures": {
       "tusk_boar": 3,
@@ -138,7 +148,8 @@
       "gold_vein": 0.3,
       "crystal_node": 0.2,
       "copper_vein": 0.4,
-      "hawk_nest": 0.12
+      "hawk_nest": 0.12,
+      "red_lily_patch": 0.25
     },
     "creatures": {
       "tusk_boar": 1,
@@ -162,7 +173,8 @@
       "coral_cluster": 1,
       "mossback_shell": 0.25,
       "seaweed_patch": 0.9,
-      "moss_patch": 0.22
+      "moss_patch": 0.22,
+      "blue_lily_patch": 0.3
     },
     "creatures": {
       "reef_ray": 4,
@@ -211,7 +223,9 @@
       "sunpetal_patch": 0.55,
       "hawk_nest": 0.18,
       "beehive": 0.12,
-      "moonbloom_plant": 0.16
+      "moonbloom_plant": 0.16,
+      "lupine_patch": 0.3,
+      "amethyst_bud_patch": 0.12
     },
     "creatures": {
       "sky_stag": 1.3,
@@ -228,7 +242,8 @@
       "boulder": 0.8,
       "gold_vein": 0.24,
       "copper_vein": 0.5,
-      "crystal_node": 0.18
+      "crystal_node": 0.18,
+      "red_lily_patch": 0.25
     },
     "creatures": {
       "imp": 1,
@@ -246,7 +261,8 @@
       "seaweed_patch": 1,
       "mossback_shell": 0.28,
       "glimmer_mushroom_patch": 0.16,
-      "reed_patch": 0.22
+      "reed_patch": 0.22,
+      "blue_lily_patch": 0.3
     },
     "creatures": {
       "reef_ray": 3.2,

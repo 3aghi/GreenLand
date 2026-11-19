@@ -33,6 +33,22 @@ static func entry(id: String) -> Dictionary:
 			return p
 	return {}
 
+## Resource-node model for gatherable flowers whose flora.json entry names `plant_node` = node id (not a hand-built PlantModels node):
+## a small cluster of 3 plants. Returns null when no catalogue entry points at this node.
+static func node_model(node_id: String) -> Node3D:
+	if node_id in PlantModels.IDS: return null
+	for p in all():
+		if str(p.get("plant_node", "")) != node_id: continue
+		var root := Node3D.new()
+		for off in [Vector3(0, 0, 0), Vector3(0.28, 0, 0.12), Vector3(-0.2, 0, 0.25)]:
+			var one := build(str(p["id"]))
+			if one == null: continue
+			one.position = off
+			one.rotation.y = off.x * 7.0
+			root.add_child(one)
+		return root if root.get_child_count() > 0 else null
+	return null
+
 ## Builds one plant. `height` <= 0 uses the catalogue height. Returns null for an unknown id or a missing file.
 static func build(id: String, height: float = -1.0) -> Node3D:
 	var e := entry(id)

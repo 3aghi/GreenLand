@@ -125,6 +125,9 @@ static func _make_node(id: String) -> Node3D:
 	var plant := PlantModels.make(id)
 	if plant != null:
 		return plant
+	var flower := FloraKit.node_model(id)
+	if flower != null:
+		return flower
 	var bespoke := NodeModels.make(id)
 	if bespoke != null:
 		return bespoke

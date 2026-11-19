@@ -2435,5 +2435,69 @@
     "armor": 8,
     "warmth": 0,
     "durability": 300
+  },
+  "rose": {
+    "name_key": "item.rose",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/rose",
+    "weight": 0.2
+  },
+  "daisy": {
+    "name_key": "item.daisy",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/daisy",
+    "weight": 0.2
+  },
+  "buttercup": {
+    "name_key": "item.buttercup",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/buttercup",
+    "weight": 0.2
+  },
+  "lupine": {
+    "name_key": "item.lupine",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/lupine",
+    "weight": 0.2
+  },
+  "amethyst_bud": {
+    "name_key": "item.amethyst_bud",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 99,
+    "icon": "items/amethyst_bud",
+    "weight": 0.2
+  },
+  "red_lily": {
+    "name_key": "item.red_lily",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/red_lily",
+    "weight": 0.2
+  },
+  "blue_lily": {
+    "name_key": "item.blue_lily",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/blue_lily",
+    "weight": 0.2
+  },
+  "spotted_mushroom": {
+    "name_key": "item.spotted_mushroom",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/spotted_mushroom",
+    "weight": 0.2
   }
 }
