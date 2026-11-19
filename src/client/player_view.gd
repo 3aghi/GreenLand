@@ -66,6 +66,7 @@ func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id
 	_idle_scene_delay = _idle_rng.randf_range(6.0, 10.0)
 	_create_name_tag()
 	_create_equipment_points()
+	WorldLod.attach(self, "player", p_id, 2.2)
 
 func set_display_name(value: String) -> void:
 	display_name = value
@@ -389,7 +390,7 @@ func _create_name_tag() -> void:
 	name_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	name_tag.font_size = 30
 	name_tag.outline_size = 6
-	add_child(name_tag)
+	WorldLod.add_near_child(self, name_tag)
 
 func _create_equipment_points() -> void:
 	for slot in ["head", "back", "hand_r", "hand_l"]:
@@ -400,5 +401,5 @@ func _create_equipment_points() -> void:
 			"back": socket.position = Vector3(0, 1.2, 0.25)
 			"hand_r": socket.position = Vector3(0.48, 1.25, 0)
 			"hand_l": socket.position = Vector3(-0.48, 1.25, 0)
-		add_child(socket)
+		WorldLod.add_near_child(self, socket)
 		equipment_points[slot] = socket

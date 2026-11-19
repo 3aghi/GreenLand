@@ -26,6 +26,9 @@ static func profile_for(level: String) -> Dictionary:
 				"grass_per_chunk": 120,
 				"decor_per_chunk": 6,
 				"flowers_per_chunk": 4,
+				"lod_near": 20.0,
+				"lod_far": 30.0,
+				"lod_cull": 88.0,
 			}
 		"high":
 			return {
@@ -40,6 +43,9 @@ static func profile_for(level: String) -> Dictionary:
 				"grass_per_chunk": 360,
 				"decor_per_chunk": 28,
 				"flowers_per_chunk": 14,
+				"lod_near": 36.0,
+				"lod_far": 52.0,
+				"lod_cull": 168.0,
 			}
 		_:
 			return {
@@ -54,4 +60,7 @@ static func profile_for(level: String) -> Dictionary:
 				"grass_per_chunk": 240,
 				"decor_per_chunk": 14,
 				"flowers_per_chunk": 8,
+				"lod_near": 28.0,
+				"lod_far": 40.0,
+				"lod_cull": 128.0,
 			}

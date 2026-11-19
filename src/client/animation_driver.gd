@@ -45,6 +45,7 @@ var combo := 0                    # counts started attacks: picks the next sword
 var speed: float = 0.0
 
 var _rest: Dictionary = {}
+var _rest_position: Dictionary = {}
 var _phase: float = 0.0
 var _clock: float = 0.0
 var _state_time: float = 0.0
@@ -56,6 +57,8 @@ var _travel_speed := 0.0
 # Cross-fade: pose of the previous frame, blended into the new state's pose for BLEND_TIME.
 var _from_pose: Dictionary = {}
 var _last_pose: Dictionary = {}
+var _from_position: Dictionary = {}
+var _last_position: Dictionary = {}
 var _blend := 1.0
 # Humanoid rig support (see NOTES).
 var _humanoid := false
@@ -134,6 +137,7 @@ static func swing_for_stride(stride: float) -> float:
 
 func _begin_blend() -> void:
 	_from_pose = _last_pose.duplicate()
+	_from_position = _last_position.duplicate()
 	_blend = 0.0
 
 ## Length of a one-shot; humanoid rigs use the longer, hand-keyed durations.
@@ -224,9 +228,13 @@ func _apply_blend(dt: float) -> void:
 			var n := parts[k] as Node3D
 			if n == null or not _from_pose.has(k): continue
 			n.rotation = (_from_pose[k] as Vector3).lerp(n.rotation, w)
+			if _from_position.has(k):
+				n.position = (_from_position[k] as Vector3).lerp(n.position, w)
 	for k in _rest:
 		var n2 := parts[k] as Node3D
-		if n2 != null: _last_pose[k] = n2.rotation
+		if n2 != null:
+			_last_pose[k] = n2.rotation
+			_last_position[k] = n2.position
 
 func _reset_pose() -> void:
 	for k in _rest:
@@ -271,9 +279,16 @@ func _pose_locomotion(dt: float, amplitude: float, base_freq: float) -> void:
 	var c := cos(_phase)
 	var bounce := absf(s) * amplitude * 0.10
 	var run_boost := 1.35 if amplitude > 0.85 else 1.0
-	# legs
+	# Alternating foot clearance is driven by the same distance phase as the leg swing.
+	# The opposite foot stays lower during stance, reducing the "ice skating" look.
+	var lift_l := pow(maxf(0.0, c), 1.5) * minf(0.18, amplitude * 0.16)
+	var lift_r := pow(maxf(0.0, -c), 1.5) * minf(0.18, amplitude * 0.16)
 	_add("leg_l", Vector3(s * amplitude, 0, s * 0.05))
 	_add("leg_r", Vector3(-s * amplitude, 0, -s * 0.05))
+	_add_position("leg_l", Vector3(0, lift_l, 0))
+	_add_position("leg_r", Vector3(0, lift_r, 0))
+	_add_position("body", Vector3(0, bounce * 0.42, 0))
+	_add_position("hips", Vector3(0, -bounce * 0.16, 0))
 	_add("leg_br", Vector3(s * amplitude * 0.95, 0, 0))
 	_add("leg_bl", Vector3(-s * amplitude * 0.95, 0, 0))
 	# arms counter-swing

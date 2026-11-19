@@ -224,6 +224,7 @@ func _add_creature(cid: String, data: Dictionary) -> void:
 	view.position = data.get("pos", Vector3.ZERO)
 	view.visible = bool(data.get("alive", true)) and (data.get("expedition", {}) as Dictionary).is_empty()
 	_creatures[cid] = view
+	WorldLod.attach(view, "creature", str(data.get("type", "")), 2.2)
 
 func _add_structure(sid: String, data: Dictionary) -> void:
 	if not _visible_on_map(data): return
@@ -251,15 +252,19 @@ func get_player_view(pid: String) -> PlayerView:
 
 func _add_npc(npc_id: String, data: Dictionary) -> void:
 	if _npcs.has(npc_id): return
+	var root := Node3D.new()
+	root.name = "NPC_" + npc_id
+	root.position = data.get("pos", Vector3.ZERO)
 	var visual := AssetCatalog.make_visual("creature", "harbor_trader")
-	visual.position = data.get("pos", Vector3.ZERO)
+	root.add_child(visual)
 	var tag := Label3D.new()
 	tag.text = Localization.tr_key("shop." + str(data.get("shop_id", "harbor_trader")))
 	tag.position = Vector3(0, 2.0, 0)
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	visual.add_child(tag)
-	npcs_root.add_child(visual)
-	_npcs[npc_id] = visual
+	root.add_child(tag)
+	npcs_root.add_child(root)
+	WorldLod.attach(root, "npc", "harbor_trader", 2.2)
+	_npcs[npc_id] = root
 
 var _last_target_action := ""
 

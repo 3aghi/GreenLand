@@ -68,6 +68,11 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color)
 		"bottle": _bottle(ci, c, r, col)
 		"grain": _grain(ci, c, r, col)
 		"dragon": _dragon(ci, c, r, col)
+		"portal": _portal(ci, c, r, col)
+		"quest": _quest(ci, c, r, col)
+		"compass": _compass(ci, c, r, col)
+		"campfire": _campfire(ci, c, r, col)
+		"mountain": _mountain(ci, c, r, col)
 		_: ci.draw_circle(c, r * 0.4, col)
 
 ## Picks the most specific glyph for an item (falls back to its category icon).
@@ -75,6 +80,11 @@ static func item_icon(item_id: String, category: String = "material") -> String:
 	var id := item_id.to_lower()
 	# Specific silhouettes keep inventory items distinguishable even while the 3D art is placeholder quality.
 	if id.contains("dragon") or id.contains("drake") or id.contains("wyrm"): return "dragon"
+	if id.contains("portal") or id.contains("teleport"): return "portal"
+	if id.contains("quest") or id.contains("contract"): return "quest"
+	if id.contains("campfire") or id.contains("bonfire"): return "campfire"
+	if id.contains("mountain") or id.contains("summit"): return "mountain"
+	if id.contains("compass"): return "compass"
 	if id.contains("fish") or id.contains("fin") or id.contains("seafood") or id.contains("koi") or id.contains("betta"): return "fish"
 	if id.contains("mushroom") or id.contains("fungus") or id.contains("truffle"): return "mushroom"
 	if id.contains("ore") or id.contains("ingot") or id.contains("coal") or id.contains("charcoal"): return "ore"
@@ -106,6 +116,10 @@ static func item_icon(item_id: String, category: String = "material") -> String:
 
 static func category_icon(category: String) -> String:
 	match category:
+		"quest", "contract": return "quest"
+		"navigation": return "compass"
+		"building", "structure": return "house"
+		"pet", "creature": return "paw"
 		"tool": return "pickaxe"
 		"weapon": return "sword"
 		"armor": return "armor"

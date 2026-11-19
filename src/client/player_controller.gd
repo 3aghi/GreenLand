@@ -27,6 +27,11 @@ var _send_timer := 0.0
 var _moving := false
 var dive_target_y := DiveSystem.SURFACE_Y   # where a diver is heading vertically (set by the dive_up / dive_down buttons)
 
+func _event_bus() -> Node:
+	# Resolve the autoload at runtime so headless script tests can compile this controller
+	# without depending on the editor's autoload class registry.
+	return get_node_or_null("/root/EventBus")
+
 func bind(p_client: GameClient, p_camera: CameraRig, p_joystick: TouchJoystick, p_view: PlayerView) -> void:
 	client = p_client
 	camera_rig = p_camera
@@ -214,7 +219,9 @@ func _on_hud_action(action_id: String) -> void:
 				if local_view != null and not local_view.mounted: local_view.set_action("jump")
 		"sprint_toggle":
 			sprint_on = not sprint_on
-			EventBus.toast_requested.emit("ui.sprint_on" if sprint_on else "ui.sprint_off", [])
+			var bus := _event_bus()
+			if bus != null:
+				bus.emit_signal("toast_requested", "ui.sprint_on" if sprint_on else "ui.sprint_off", [])
 			sprint_changed.emit(sprint_on)
 		"camera_cycle":
 			if camera_rig != null: camera_rig.cycle_distance()

@@ -151,7 +151,7 @@ func _build_top_left() -> void:
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiKit.place(title_label, Vector2(0.0, 0.0), Vector2(262.0, 45.0), Vector2(140.0, 22.0))
 	add_child(title_label)
-	var shortcuts := [["list", "quests", 28.0], ["house", "build", 22.0], ["flower", "map", 22.0], ["scales", "market", 22.0], ["armor", "equipment", 22.0]]
+	var shortcuts := [["quest", "quests", 28.0], ["house", "build", 22.0], ["map", "map", 22.0], ["scales", "market", 22.0], ["armor", "equipment", 22.0]]
 	var x := 296.0
 	for entry in shortcuts:
 		var rad := float(entry[2])
@@ -166,7 +166,7 @@ func _build_left_dock() -> void:
 	hammer.pressed.connect(_request.bind("crafting"))
 	var paw := _round("paw", 26.0, Vector2(0.0, 0.0), Vector2(44.0, 322.0), false)
 	paw.pressed.connect(_request.bind("pets"))
-	var activities := _round("map", 22.0, Vector2(0.0, 0.0), Vector2(44.0, 386.0), false)
+	var activities := _round("quest", 22.0, Vector2(0.0, 0.0), Vector2(44.0, 386.0), false)
 	activities.pressed.connect(_request.bind("activities"))
 	var balloon := _round("balloon", 22.0, Vector2(0.0, 1.0), Vector2(44.0, -190.0), true)
 	balloon.pressed.connect(func(): emote_wheel.open(OwnerHeroes.selected_id()))

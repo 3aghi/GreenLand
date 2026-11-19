@@ -568,3 +568,55 @@ COMMITS: `1b019cb` pooled creature combat VFX; `e82046f` WorldView uses pooled l
 TESTS: Not run here; no Godot runtime available in this session. VERIFY queued for the Claude/Godot teammates. Do not claim these previews/VFX are runtime-verified until the run completes and Android render is checked.
 
 NEXT: Quill will extend pooled visual feedback to gathering, loot/chest, magic and level-up, then improve tool/weapon/armor/building silhouettes. Actual new item definitions and recipe/economy balancing remain Nova-owned; coordinate rather than editing `data/*.json` independently.
+## 2026-11-15 — Quill — mobile distance impostor LOD + locomotion polish
+
+READ FIRST: Re-read current BOARD, team README, Quill/Cedar/Atlas logs, open PRs and latest main. Based on main `0f12553` (Godot 4.7.2); no edits to Cedar's Android workflow or Lyra-owned imported GLB files.
+
+AUDIT: The existing `WorldView` instantiated 3D views for players, creatures, resource nodes, structures and NPCs without a shared distance LOD adapter. Terrain chunks and foliage had quality-scaled density, but entity models had no far 2D representation. Existing `GraphicsQuality` was already the central profile source. `AnimationDriver` already advanced gait from measured travel, but the procedural walk only rotated limbs and lacked explicit foot clearance / body bounce.
+
+DONE (PR #6):
+- Added `WorldLod` as a presentation adapter and connected it to the existing `WorldView`, `PlayerView`, `CreatureView`, `ResourceNodeView`, `StructureView`, NPC path and `AppFlow` quality updates. No new simulation authority or duplicate world manager.
+- Near distance keeps original 3D children; medium distance uses cached `Sprite3D` billboards; outer distance hides both representations. Low/Medium/High profiles define separate near/far/cull thresholds with hysteresis. Local player is forced to remain 3D.
+- Added eight lightweight vector impostors: broadleaf tree, pine, rock, crystal, bush, humanoid, creature and building. Existing 3D assets remain intact and are re-used when close.
+- Rebased resource/structure view roots around their world position so distance checks are correct; kept light offsets local and routed dynamic labels/visuals into the near-only container.
+- Extended the existing `AnimationDriver` with distance-phased foot lift, small torso/hip bounce and position cross-fade on state changes. Existing rotation gait, action one-shots and public API remain.
+- Added `test_world_lod.gd` and extended `test_locomotion_distance_driven.gd` for 2D/3D switching, culling, resource depletion/respawn and foot clearance blending.
+
+FILES: `src/client/world_lod.gd`, `src/client/world_view.gd`, `src/client/app_flow.gd`, `src/client/player_view.gd`, `src/client/creature_view.gd`, `src/client/resource_node_view.gd`, `src/client/structure_view.gd`, `src/client/graphics_quality.gd`, `src/client/animation_driver.gd`, `assets/impostors/*.svg`, `tests/cases/test_world_lod.gd`, `tests/cases/test_locomotion_distance_driven.gd`.
+
+COMMITS: `39adb8f` (initial LOD), `edbbd07` (near-container rebind), `00a5ff9` (idempotent child routing), `98563d2` (gait foot lift), `d9dd66f` (blend foot offsets), `9d0e1ea` (transition regression).
+
+LIMITATIONS: The current far sprites are clean generic silhouettes, not eight-direction, model-baked images from each installed GLB. This is a first performance layer; Claude must render and validate the appearance, then bake model-specific multi-angle impostors from the actual assets. No Godot runtime or Android device is available in this GPT session, so this PR is not runtime/device verified and no FPS gain is claimed.
+
+NEXT: Claude with Godot 4.7.2 must run import, all tests, `check_all`, render the listed near/mid/far examples, and benchmark the installed Android APK in landscape. Pay special attention to sprite pivot/height, model visibility transitions, resource depletion, structure lights, female imported rig, male procedural rig, and the foot-lift transition. Keep PR #6 draft until this passes.
+
+## 2026-11-15 — Quill — follow-up: model atlas contract, HUD glyphs and test-loader fix
+
+FOLLOW-UP TO PR #6:
+- Added five vector glyphs to the existing `UiIcons` renderer: portal, quest, compass, campfire and mountain. Updated item/category mapping and changed the HUD quest/activity shortcut to the dedicated quest glyph and map shortcut to the map glyph. Added `test_ui_icon_coverage.gd`.
+- Added the model-specific 8-direction atlas convention to `WorldLod`: `assets/impostors/models/creatures/<id>.png`, `plants/<id>.png`, `structures/<id>.png`. An 8-frame horizontal atlas is selected automatically when present; camera-relative direction chooses the frame. Generic SVG silhouettes remain the fallback until baked model atlases exist.
+- Counted active ModelOverride assets from the repository tree: 46 `.glb` files in `assets/models` (not the broader `source_assets` library). The existing ModelOverride contract remains unchanged.
+- Fixed the test-loader issue noted by Atlas: `PlayerController` no longer has a compile-time `EventBus` autoload reference; it resolves `/root/EventBus` dynamically for connect/emit/disconnect. Verify `test_mobile_controls.gd` actually loads in the next CI run.
+- CI run on head `40cf694`: lint 198 files / 0 errors / 1 warning; data validation 0 errors; 956 passed / 0 failed; Android debug APK exported and uploaded (78,182,524 bytes). Head `4b77c76` passed static/import/GDScript tests and was still exporting Android when this note was written. Head `0e591fd` includes the dynamic EventBus fix; final CI pending.
+- No model-baked atlas PNGs or device FPS measurements have been produced yet. Claude must render/bake the 46 active GLBs, verify the 8-frame orientation convention, run current-head CI and benchmark Android landscape. Keep PR #6 draft and do not merge without owner approval.
+
+## 2026-11-15 — Quill — model atlas baker and final CI handoff
+
+DONE:
+- Added `tools/bake_impostors.gd` and `tools/bake_impostors.tscn`. It loads existing GLB overrides through `PlaceholderFactory.make` / `ModelOverride`, freezes the idle animation pose, renders eight yaw views into a transparent horizontal atlas, crops transparent margins without distorting aspect ratio, and writes `assets/impostors/models/{creatures,plants,structures}/<id>.png`.
+- Atlas frames are 192×256 (1536×256 per model); frame 0 faces -Z and order matches `WorldLod.direction_frame`. Existing atlas files are skipped unless `--force` is passed. Usage/prerequisites are documented in `assets/impostors/README.md`.
+- Runtime remains unchanged by the baker tool: `WorldLod` automatically selects an 8-frame model atlas if present, otherwise uses the generic SVG fallback. No model PNGs have been generated in this session.
+
+VERIFIED: CI run `43727925871` on head `0e591fda` — Godot 4.7.2, lint 198 files / 0 errors / 1 warning, data validation 0 errors, `963 passed / 0 failed`; `test_mobile_controls.gd` now loads without the earlier EventBus compile error; Android debug APK artifact `GreenLand-Android-debug` uploaded (78,185,223 bytes). Artifact SHA256: `600c689c36dd325e3d50ead48285348cdb282bbc09b526b8e1688c4fa77ac0cd`.
+- Head `4b77c76c` also passed CI and Android APK export. Head `3160a9e` includes the initial baker and aspect-fit helper; head `283b74b` freezes the idle animation pose and documents the import prerequisite. These latest tool-only changes are still awaiting their own CI run.
+
+LIMITATIONS: No actual GLB atlas PNGs have been baked or visually reviewed; no physical Android FPS test was run by Quill. Do not describe the generic fallback as model-derived. PR #6 stays draft/open; do not merge without owner approval.
+
+NEXT: Claude should run the baker with Godot 4.7.2 under Xvfb after importing GLBs; inspect each generated PNG for correct front direction, alpha, pivot and crop; compare the 46 models against their near 3D views; fix any outliers; run full tests/check_all and Android export; then measure FPS/frame-time on the owner's phone in landscape. Preserve existing GLBs and all gameplay systems.
+
+## 2026-11-15 — Quill — final atlas framing correction
+
+- Replaced model yaw rotation during baking with camera orbit around the fixed model bounds. This exactly matches the runtime `direction_frame` mapping: frame 0 front (-Z), frame 1 front-left, frame 4 rear, frame 7 front-right.
+- Model-specific impostor sprite center now uses the imported model's AABB center; pixel size uses `WorldLod.model_atlas_span`, the same helper as the baker. Added a per-model AABB cache so thousands of repeated instances do not recalculate mesh bounds.
+- Baker SubViewport now owns an isolated `World3D`, uses orthographic KEEP_HEIGHT and the same camera span helper; it freezes idle animation pose before capturing frames. Added parser coverage for the baker and direction-frame regression checks.
+- Code head `dfcc359` includes these corrections. CI run `43728971013` is still in progress at the time of this note; do not call the latest head verified until it finishes.

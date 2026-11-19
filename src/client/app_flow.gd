@@ -228,6 +228,8 @@ func _apply_graphics_quality(level: String) -> void:
 		vfx_manager.set_quality(quality)
 	if is_instance_valid(streamer):
 		streamer.set_quality(quality)
+	if is_instance_valid(world_view):
+		world_view.set_graphics_quality(quality)
 	_applied_graphics_quality = quality
 
 ## True while a full panel (inventory, market, pause, ...) is open, so the joystick and HUD buttons ignore touches.
