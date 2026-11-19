@@ -1,9 +1,9 @@
 # STATUS: DONE
 # PHASE: 1
 # DEPENDS: net/game_client.gd
-# SPEC: DirectionalLight3D + WorldEnvironment driven by mirror.hour: sun arc, sky and fog colour
-#   ramps, stars and moon at night, ambient light, smooth interpolation between EVT_TIME
-#   updates.
+# SPEC: DirectionalLight3D + one WorldEnvironment driven by mirror.hour and canonical weather:
+#   sun arc, sky/fog ramps, stars and moon, rain/storm/fog atmosphere, camera-depth underwater fog,
+#   ambient attenuation and quality-scaled bubbles. Weather and time changes are eased at runtime.
 # API:
 #   var client: GameClient              # set by the world view; reads client.mirror.hour
 #   var follow_node: Node3D             # stars and moon stay centred on this node (the camera)
@@ -16,6 +16,17 @@ extends Node3D
 
 const STAR_COUNT := 140
 const SKY_RADIUS := 300.0
+const UNDERWATER_ENTER_DEPTH := -0.25
+const UNDERWATER_FULL_DEPTH := 1.25
+const UNDERWATER_FOG_COLOR := Color(0.035, 0.16, 0.23, 1.0)
+const UNDERWATER_FOG_MULTIPLIER := 2.6
+const UNDERWATER_DEEP_START := 2.5
+const UNDERWATER_DEEP_FULL := 12.0
+const UNDERWATER_DEEP_FOG_MULTIPLIER := 4.8
+const UNDERWATER_DEEP_FOG_COLOR := Color(0.008, 0.045, 0.095, 1.0)
+const UNDERWATER_AMBIENT_COLOR := Color(0.06, 0.18, 0.24, 1.0)
+const UNDERWATER_BLEND_SPEED := 3.5
+const WEATHER_BLEND_SPEED := 1.8
 
 # [hour, colour] key frames, wrapping at 24.
 const TOP_KEYS := [[0.0, "#0A0E2A"], [5.0, "#0F1838"], [6.5, "#4A6FA8"], [9.0, "#3D8FE0"], [17.0, "#3D8FE0"], [18.5, "#5A4A8A"], [20.0, "#0F1838"]]
@@ -33,9 +44,28 @@ var _sky_mat: ProceduralSkyMaterial = null
 var _stars: MultiMeshInstance3D = null
 var _star_mat: StandardMaterial3D = null
 var _moon: MeshInstance3D = null
+var _underwater_bubbles: CPUParticles3D = null
 var _hour: float = 8.0
 var _have_hour: bool = false
 var _quality_stars_enabled := true
+var _quality_fog_density := 0.006
+var _underwater_blend := 0.0
+var _underwater_depth_blend := 0.0
+var _ambient_base_color := Color.WHITE
+var _ambient_base_energy := 0.5
+var _weather := "clear"
+var _weather_fog_multiplier := 1.0
+var _weather_fog_target_multiplier := 1.0
+var _weather_fog_color := Color.WHITE
+var _weather_fog_target_color := Color.WHITE
+var _weather_fog_color_strength := 0.0
+var _weather_fog_color_target_strength := 0.0
+var _weather_ambient_tint := Color.WHITE
+var _weather_ambient_target_tint := Color.WHITE
+var _weather_ambient_tint_strength := 0.0
+var _weather_ambient_tint_target_strength := 0.0
+var _weather_ambient_energy_multiplier := 1.0
+var _weather_ambient_energy_target_multiplier := 1.0
 
 func _ready() -> void:
 	_build()
@@ -44,6 +74,8 @@ func _ready() -> void:
 func bind(p_client: GameClient, p_follow: Node3D = null) -> void:
 	client = p_client
 	follow_node = p_follow
+	if client != null:
+		set_weather(str(client.mirror.flags.get("weather", "clear")))
 
 ## Applies presentation-only settings; lighting time-of-day remains unchanged.
 func set_quality(level: String) -> void:
@@ -51,9 +83,12 @@ func set_quality(level: String) -> void:
 	sun.shadow_enabled = bool(profile["sun_shadows"])
 	sun.directional_shadow_max_distance = float(profile["shadow_distance"])
 	sun.shadow_blur = float(profile["shadow_blur"])
-	env.fog_density = float(profile["fog_density"])
+	_quality_fog_density = float(profile["fog_density"])
 	_quality_stars_enabled = bool(profile["stars"])
-	_stars.visible = _quality_stars_enabled and float(compute(_hour)["night"]) > 0.02
+	_stars.visible = _quality_stars_enabled and float(compute(_hour)["night"]) > 0.02 and _underwater_blend < 0.98
+	if _underwater_bubbles != null:
+		_underwater_bubbles.amount = maxi(4, int(profile["vfx_particle_amount"]))
+	_apply_underwater_fog()
 
 func _build() -> void:
 	sun = DirectionalLight3D.new()
@@ -74,7 +109,8 @@ func _build() -> void:
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.fog_enabled = true
-	env.fog_density = 0.006
+	_quality_fog_density = 0.006
+	env.fog_density = _quality_fog_density
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.adjustment_enabled = true
 	env.adjustment_saturation = 1.08
@@ -124,8 +160,44 @@ func _build() -> void:
 	_moon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_moon)
 
+	_build_underwater_bubbles()
+
+func _build_underwater_bubbles() -> void:
+	var bubble_mesh := SphereMesh.new()
+	bubble_mesh.radius = 0.045
+	bubble_mesh.height = 0.09
+	bubble_mesh.radial_segments = 6
+	bubble_mesh.rings = 4
+	var bubble_material := StandardMaterial3D.new()
+	bubble_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	bubble_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	bubble_material.albedo_color = Color(0.65, 0.85, 1.0, 0.32)
+	bubble_material.roughness = 0.15
+	bubble_mesh.material = bubble_material
+	_underwater_bubbles = CPUParticles3D.new()
+	_underwater_bubbles.name = "UnderwaterBubbles"
+	_underwater_bubbles.mesh = bubble_mesh
+	_underwater_bubbles.amount = 10
+	_underwater_bubbles.lifetime = 3.0
+	_underwater_bubbles.one_shot = false
+	_underwater_bubbles.emitting = false
+	_underwater_bubbles.visible = false
+	_underwater_bubbles.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	_underwater_bubbles.emission_sphere_radius = 2.8
+	_underwater_bubbles.direction = Vector3.UP
+	_underwater_bubbles.spread = 22.0
+	_underwater_bubbles.initial_velocity_min = 0.12
+	_underwater_bubbles.initial_velocity_max = 0.42
+	_underwater_bubbles.gravity = Vector3(0.0, 0.22, 0.0)
+	_underwater_bubbles.randomness = 0.7
+	_underwater_bubbles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_underwater_bubbles)
+
 func _process(delta: float) -> void:
 	if client != null:
+		var weather_now := str(client.mirror.flags.get("weather", "clear"))
+		if weather_now != _weather:
+			set_weather(weather_now)
 		var target := client.mirror.hour
 		if not _have_hour:
 			_hour = target
@@ -133,11 +205,21 @@ func _process(delta: float) -> void:
 		_hour += delta * 24.0 / TimeSystem.DAY_LENGTH_SECONDS
 		var diff := wrapf(target - _hour, -12.0, 12.0)
 		_hour = wrapf(_hour + diff * clampf(delta * 2.0, 0.0, 1.0), 0.0, 24.0)
+	_update_underwater_blend(delta)
+	_update_weather_blend(delta)
 	_apply(compute(_hour))
-	if follow_node != null:
+	_apply_underwater_fog()
+	var has_follow := follow_node != null and is_instance_valid(follow_node)
+	if has_follow:
 		var p := follow_node.global_position
 		_stars.global_position = p
 		_moon.global_position = p + _last_moon_dir * SKY_RADIUS
+		_underwater_bubbles.global_position = p
+		_underwater_bubbles.emitting = underwater_bubbles_active(_underwater_blend, true)
+		_underwater_bubbles.visible = _underwater_blend > 0.02
+	else:
+		_underwater_bubbles.emitting = false
+		_underwater_bubbles.visible = false
 
 var _last_moon_dir: Vector3 = Vector3.UP
 
@@ -152,14 +234,91 @@ func _apply(v: Dictionary) -> void:
 	_sky_mat.sky_horizon_color = v["horizon"] as Color
 	_sky_mat.ground_horizon_color = v["horizon"] as Color
 	_sky_mat.ground_bottom_color = (v["sky_top"] as Color).darkened(0.4)
-	env.ambient_light_color = v["ambient"] as Color
-	env.ambient_light_energy = float(v["ambient_energy"])
+	_ambient_base_color = v["ambient"] as Color
+	_ambient_base_energy = float(v["ambient_energy"])
+	env.ambient_light_color = _ambient_base_color
+	env.ambient_light_energy = _ambient_base_energy
 	env.fog_light_color = v["fog"] as Color
 	var night := float(v["night"])
-	_star_mat.albedo_color = Color(1, 1, 1, night)
-	_stars.visible = _quality_stars_enabled and night > 0.02
+	_star_mat.albedo_color = Color(1, 1, 1, night * (1.0 - _underwater_blend))
+	_stars.visible = _quality_stars_enabled and night > 0.02 and _underwater_blend < 0.98
 	_last_moon_dir = -(v["sun_pos"] as Vector3)
-	_moon.visible = _last_moon_dir.y > -0.05 and night > 0.02
+	_moon.visible = _last_moon_dir.y > -0.05 and night > 0.02 and _underwater_blend < 0.5
+
+## Blend the existing world fog into a denser blue underwater atmosphere using the active camera depth.
+## This reuses SkyView's WorldEnvironment; it creates no second environment or per-frame scene objects.
+func _update_underwater_blend(delta: float) -> void:
+	var target := 0.0
+	var deep_target := 0.0
+	if follow_node != null and is_instance_valid(follow_node):
+		var depth := maxf(Rules.WATER_LEVEL - follow_node.global_position.y, 0.0)
+		target = smoothstep(UNDERWATER_ENTER_DEPTH, UNDERWATER_FULL_DEPTH, depth)
+		deep_target = underwater_depth_factor(depth)
+	var weight := 1.0 - exp(-UNDERWATER_BLEND_SPEED * maxf(delta, 0.0))
+	_underwater_blend = lerpf(_underwater_blend, target, weight)
+	_underwater_depth_blend = lerpf(_underwater_depth_blend, deep_target, weight)
+
+func _apply_underwater_fog() -> void:
+	if env == null:
+		return
+	var daylight_fog := _ramp(FOG_KEYS, _hour)
+	var weather_fog := daylight_fog.lerp(_weather_fog_color, _weather_fog_color_strength)
+	var deep_fog := UNDERWATER_FOG_COLOR.lerp(UNDERWATER_DEEP_FOG_COLOR, _underwater_depth_blend)
+	var underwater_multiplier := lerpf(1.0, underwater_fog_multiplier(_underwater_depth_blend), _underwater_blend)
+	env.fog_light_color = weather_fog.lerp(deep_fog, _underwater_blend)
+	env.fog_density = _quality_fog_density * _weather_fog_multiplier * underwater_multiplier
+	var weather_ambient := _ambient_base_color.lerp(_weather_ambient_tint, _weather_ambient_tint_strength)
+	env.ambient_light_color = weather_ambient.lerp(UNDERWATER_AMBIENT_COLOR, _underwater_blend)
+	env.ambient_light_energy = _ambient_base_energy * _weather_ambient_energy_multiplier * lerpf(1.0, 0.68, _underwater_blend)
+
+## Weather presentation follows the authoritative mirror flag; it never changes the simulation's weather.
+func set_weather(value: String) -> void:
+	var next_weather := normalise_weather(value)
+	if next_weather == _weather:
+		return
+	_weather = next_weather
+	var profile := weather_fog_profile(_weather)
+	_weather_fog_target_multiplier = float(profile["fog_multiplier"])
+	_weather_fog_target_color = profile["fog_color"] as Color
+	_weather_fog_color_target_strength = float(profile["fog_color_strength"])
+	_weather_ambient_target_tint = profile["ambient_tint"] as Color
+	_weather_ambient_tint_target_strength = float(profile["ambient_tint_strength"])
+	_weather_ambient_energy_target_multiplier = float(profile["ambient_energy_multiplier"])
+
+func _update_weather_blend(delta: float) -> void:
+	var weight := 1.0 - exp(-WEATHER_BLEND_SPEED * maxf(delta, 0.0))
+	_weather_fog_multiplier = lerpf(_weather_fog_multiplier, _weather_fog_target_multiplier, weight)
+	_weather_fog_color = _weather_fog_color.lerp(_weather_fog_target_color, weight)
+	_weather_fog_color_strength = lerpf(_weather_fog_color_strength, _weather_fog_color_target_strength, weight)
+	_weather_ambient_tint = _weather_ambient_tint.lerp(_weather_ambient_target_tint, weight)
+	_weather_ambient_tint_strength = lerpf(_weather_ambient_tint_strength, _weather_ambient_tint_target_strength, weight)
+	_weather_ambient_energy_multiplier = lerpf(_weather_ambient_energy_multiplier, _weather_ambient_energy_target_multiplier, weight)
+
+static func normalise_weather(value: String) -> String:
+	var weather := value.strip_edges().to_lower()
+	return weather if ["clear", "rain", "storm", "fog"].has(weather) else "clear"
+
+## Pure weather atmosphere profile shared by tests and runtime. No WorldEnvironment is created here.
+static func weather_fog_profile(weather: String) -> Dictionary:
+	match normalise_weather(weather):
+		"rain":
+			return {"fog_multiplier": 1.2, "fog_color": Color(0.42, 0.56, 0.7), "fog_color_strength": 0.28, "ambient_tint": Color(0.68, 0.76, 0.86), "ambient_tint_strength": 0.18, "ambient_energy_multiplier": 0.94}
+		"storm":
+			return {"fog_multiplier": 1.55, "fog_color": Color(0.28, 0.35, 0.5), "fog_color_strength": 0.4, "ambient_tint": Color(0.48, 0.56, 0.7), "ambient_tint_strength": 0.32, "ambient_energy_multiplier": 0.78}
+		"fog":
+			return {"fog_multiplier": 2.25, "fog_color": Color(0.66, 0.7, 0.72), "fog_color_strength": 0.48, "ambient_tint": Color(0.82, 0.84, 0.86), "ambient_tint_strength": 0.24, "ambient_energy_multiplier": 0.9}
+		_:
+			return {"fog_multiplier": 1.0, "fog_color": Color.WHITE, "fog_color_strength": 0.0, "ambient_tint": Color.WHITE, "ambient_tint_strength": 0.0, "ambient_energy_multiplier": 1.0}
+
+## Pure depth response: shallow water keeps visibility; deeper water gradually gains denser, darker fog.
+static func underwater_depth_factor(depth: float) -> float:
+	return smoothstep(UNDERWATER_DEEP_START, UNDERWATER_DEEP_FULL, maxf(depth, 0.0))
+
+static func underwater_fog_multiplier(depth_factor: float) -> float:
+	return lerpf(UNDERWATER_FOG_MULTIPLIER, UNDERWATER_DEEP_FOG_MULTIPLIER, clampf(depth_factor, 0.0, 1.0))
+
+static func underwater_bubbles_active(blend: float, has_follow: bool) -> bool:
+	return has_follow and blend > 0.1
 
 ## Pure function: lighting values for a game hour (0..24). No Nodes are touched.
 ## Keys: sun_pos (unit vector toward the sun), light_from (unit vector toward the active light:

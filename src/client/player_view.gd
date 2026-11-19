@@ -23,6 +23,16 @@ const TELEPORT_SPEED := 30.0       # a jump this fast is a teleport/respawn, not
 var _prev_pos := Vector3.ZERO
 var _has_prev := false
 var _move_speed := 0.0
+# Additive ambient gestures layered after AnimationDriver; never replace its locomotion/action states.
+var _anim_parts: Dictionary = {}
+var _idle_rng := RandomNumberGenerator.new()
+var _idle_scene := ""
+var _idle_scene_time := 0.0
+var _idle_scene_duration := 0.0
+var _idle_scene_delay := 0.0
+var _idle_scene_direction := 1.0
+const IDLE_SCENE_MIN_DELAY := 10.0
+const IDLE_SCENE_MAX_DELAY := 17.0
 const SWIM_DEPTH := 0.9               # water deeper than this (m) at the feet = swimming
 const SWIM_FLOAT := 0.55
 var _locomoting := false
@@ -47,7 +57,13 @@ func setup(p_id: String, p_name: String = "", gender: String = "male", outfit_id
 		avatar.queue_free()
 	avatar = PlaceholderFactory.make_player(p_id, gender, outfit_id)
 	add_child(avatar)
-	animation.bind(PlaceholderFactory.parts_of(avatar))
+	_anim_parts = PlaceholderFactory.parts_of(avatar)
+	animation.bind(_anim_parts)
+	_idle_rng.randomize()
+	_idle_scene = ""
+	_idle_scene_time = 0.0
+	_idle_scene_duration = 0.0
+	_idle_scene_delay = _idle_rng.randf_range(6.0, 10.0)
 	_create_name_tag()
 	_create_equipment_points()
 
@@ -297,6 +313,73 @@ func _process(delta: float) -> void:
 	_update_locomotion(delta)
 	_update_fall(delta)
 	animation.update(delta)
+	_update_idle_scenario(delta)
+
+## Small ambient gestures make a stationary avatar feel present without taking control away from
+## AnimationDriver. They are additive overlays, applied after its pose is evaluated and naturally cleared
+## by the driver's next _reset_pose() when movement, an emote, or an action begins.
+func _update_idle_scenario(delta: float) -> void:
+	var can_play := is_instance_valid(avatar) and not mounted and not sitting and not swimming \
+		and _fall_h <= 0.0 and not _locomoting and _move_speed <= MOVE_STOP_SPEED \
+		and animation.state == "idle" and not animation.is_busy()
+	if not can_play:
+		_idle_scene = ""
+		_idle_scene_time = 0.0
+		_idle_scene_delay = maxf(_idle_scene_delay, 2.0)
+		return
+
+	if _idle_scene.is_empty():
+		_idle_scene_delay -= maxf(delta, 0.0)
+		if _idle_scene_delay <= 0.0:
+			_start_idle_scene()
+		return
+
+	_idle_scene_time += maxf(delta, 0.0)
+	var t := clampf(_idle_scene_time / maxf(_idle_scene_duration, 0.001), 0.0, 1.0)
+	var envelope := _idle_scene_envelope(t)
+	match _idle_scene:
+		"glance":
+			_apply_idle_overlay("head", Vector3(-0.025 * envelope, 0.34 * _idle_scene_direction * envelope, 0.015 * envelope))
+			_apply_idle_overlay("body", Vector3(0.0, -0.045 * _idle_scene_direction * envelope, 0.0))
+		"shoulder_stretch":
+			var stretch := sin(PI * t)
+			_apply_idle_overlay("arm_l", Vector3(-0.04 * stretch, 0.0, -0.28 * stretch))
+			_apply_idle_overlay("arm_r", Vector3(-0.04 * stretch, 0.0, 0.28 * stretch))
+			_apply_idle_overlay("fore_l", Vector3(0.12 * stretch, 0.0, 0.0))
+			_apply_idle_overlay("fore_r", Vector3(0.12 * stretch, 0.0, 0.0))
+			_apply_idle_overlay("head", Vector3(-0.025 * stretch, 0.0, 0.0))
+		"look_down":
+			_apply_idle_overlay("head", Vector3(0.2 * envelope, 0.025 * _idle_scene_direction * envelope, 0.0))
+			_apply_idle_overlay("body", Vector3(-0.02 * envelope, 0.0, 0.0))
+
+	if _idle_scene_time >= _idle_scene_duration:
+		_idle_scene = ""
+		_idle_scene_time = 0.0
+		_idle_scene_duration = 0.0
+		_idle_scene_delay = _idle_rng.randf_range(IDLE_SCENE_MIN_DELAY, IDLE_SCENE_MAX_DELAY)
+
+func _start_idle_scene() -> void:
+	var scenes: Array[String] = ["glance", "shoulder_stretch", "look_down"]
+	_idle_scene = scenes[_idle_rng.randi_range(0, scenes.size() - 1)]
+	_idle_scene_direction = -1.0 if _idle_rng.randi_range(0, 1) == 0 else 1.0
+	_idle_scene_time = 0.0
+	match _idle_scene:
+		"glance":
+			_idle_scene_duration = _idle_rng.randf_range(1.35, 1.8)
+		"shoulder_stretch":
+			_idle_scene_duration = _idle_rng.randf_range(1.8, 2.25)
+		"look_down":
+			_idle_scene_duration = _idle_rng.randf_range(1.1, 1.45)
+
+func _idle_scene_envelope(t: float) -> float:
+	var enter := smoothstep(0.0, 0.2, t)
+	var leave := 1.0 - smoothstep(0.72, 1.0, t)
+	return enter * leave
+
+func _apply_idle_overlay(part: String, offset: Vector3) -> void:
+	var pivot := _anim_parts.get(part) as Node3D
+	if pivot != null and is_instance_valid(pivot):
+		pivot.rotation += offset
 
 func _create_name_tag() -> void:
 	name_tag = Label3D.new()

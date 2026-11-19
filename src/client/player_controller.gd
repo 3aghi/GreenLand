@@ -36,6 +36,8 @@ func bind(p_client: GameClient, p_camera: CameraRig, p_joystick: TouchJoystick, 
 		predicted_position = local_view.global_position
 		_last_sent_position = predicted_position
 		facing_yaw = local_view.rotation.y
+		if not local_view.landed.is_connected(_on_local_landed):
+			local_view.landed.connect(_on_local_landed)
 	if not EventBus.hud_action.is_connected(_on_hud_action):
 		EventBus.hud_action.connect(_on_hud_action)
 	if client != null and not client.event_received.is_connected(_on_event):
@@ -82,7 +84,16 @@ func _process(delta: float) -> void:
 	local_view.global_position = predicted_position + Vector3(0.0, jump_offset, 0.0)
 	_update_boat_hull()
 	local_view.rotation.y = facing_yaw
-	if camera_rig != null: camera_rig.follow(predicted_position, facing_yaw, _moving)
+	if camera_rig != null:
+		var camera_sprinting := _moving and not _is_sailing() and (sprint_on or (joystick != null and joystick.sprint_latched))
+		var camera_mode := CameraRig.select_camera_mode(
+			_is_sailing(),
+			local_view.is_falling(),
+			local_view.swimming,
+			local_view.mounted,
+			camera_sprinting
+		)
+		camera_rig.follow(predicted_position, facing_yaw, _moving, camera_sprinting, camera_mode)
 	_send_timer += delta
 	if _send_timer >= SEND_INTERVAL:
 		_send_timer = 0.0
@@ -258,7 +269,20 @@ func _fishing_press() -> String:
 
 func _on_event(ev: Dictionary) -> void:
 	if str(ev.get("player", "")) != client.player_id: return
-	if str(ev.get("type", "")) == Ids.EVT_PLAYER_MOVED and ev.has("ack_seq"):
+	var event_type := str(ev.get("type", ""))
+	if event_type == Ids.EVT_PLAYER_HURT:
+		if camera_rig != null:
+			camera_rig.trigger_impact(CameraRig.impact_strength_for_damage(float(ev.get("damage", 0.0))), 0.38)
+	elif event_type == Ids.EVT_RIDER_UNSEATED:
+		if camera_rig != null:
+			var fall_height := float(ev.get("height", 0.0))
+			if local_view != null:
+				fall_height += local_view.seat_height
+			camera_rig.trigger_impact(CameraRig.impact_strength_for_fall(fall_height), 0.52)
+	elif event_type == Ids.EVT_PLAYER_DIED:
+		if camera_rig != null:
+			camera_rig.trigger_impact(1.0, 0.72)
+	elif event_type == Ids.EVT_PLAYER_MOVED and ev.has("ack_seq"):
 		predicted_position = prediction.reconcile(ev.get("pos", predicted_position), int(ev.ack_seq))
 		_last_sent_position = predicted_position
 		if local_view != null: local_view.global_position = predicted_position
@@ -272,6 +296,10 @@ func _on_event(ev: Dictionary) -> void:
 			local_view.rotation.y = facing_yaw
 		if camera_rig != null: camera_rig.snap_to_target()
 
+func _on_local_landed(hard: bool) -> void:
+	if camera_rig != null:
+		camera_rig.trigger_impact(0.68 if hard else 0.3, 0.46 if hard else 0.3)
+
 func _on_rejected(seq: int, _error: String) -> void:
 	if not prediction.has_sequence(seq): return
 	prediction.reset()
@@ -281,6 +309,8 @@ func _on_rejected(seq: int, _error: String) -> void:
 	if local_view != null: local_view.global_position = predicted_position
 
 func _exit_tree() -> void:
+	if local_view != null and is_instance_valid(local_view) and local_view.landed.is_connected(_on_local_landed):
+		local_view.landed.disconnect(_on_local_landed)
 	if EventBus.hud_action.is_connected(_on_hud_action): EventBus.hud_action.disconnect(_on_hud_action)
 	if client != null and client.event_received.is_connected(_on_event): client.event_received.disconnect(_on_event)
 	if client != null and client.rejected.is_connected(_on_rejected): client.rejected.disconnect(_on_rejected)
