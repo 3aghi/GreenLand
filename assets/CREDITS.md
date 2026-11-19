@@ -23,6 +23,22 @@ Supplied by the project owner (downloaded from Sketchfab). Licence: Creative Com
 - `models/creatures/jellyfish.glb` — original low-poly GreenLand jellyfish generated for the project by Lyra (ChatGPT), 1,568 triangles, with a looping `Idle` pulse animation; no third-party mesh or texture source.
 - `models/creatures/{clownfish,blue_tang,butterfly_fish}.glb` — copied unchanged from the owner-supplied `source_assets/model_library/animated_fish/` bundle: clownfish (1,530 triangles), blue tang (1,342), butterfly fish (1,374). The source index records the `Swimming_Normal`, `Swimming_Fast` and `Swimming_Impulse` clips; runtime swim-state mapping is still required before those clips are guaranteed to play.
 
+## Island signature resources and traveling merchant (2026-11-19)
+
+Original low-poly GLB meshes authored for GreenLand by Lyra (ChatGPT). Geometry and embedded PBR materials were created specifically for the project; no third-party mesh, texture, or sample was used. All are mobile-budget assets and are loaded through the existing `ModelOverride` drop-in paths.
+
+- `models/plants/sky_ore_vein.glb` — 110 triangles; dark ore bed with blue metallic sky-ore crystals.
+- `models/plants/frost_salt_deposit.glb` — 126 triangles; pale salt bed with faceted frost crystals.
+- `models/plants/glow_oyster.glb` — 188 triangles; open fan-shell, raised ribs and luminous pearl.
+- `models/plants/ember_crystal_node.glb` — 110 triangles; volcanic basalt with emissive ember crystals.
+- `models/plants/star_shard_node.glb` — 142 triangles; violet shard cluster with small gold star facets.
+- `models/plants/storm_glass_cluster.glb` — 110 triangles; blue glass-like shards with cool emissive accents.
+- `models/plants/frostfang_ice_node.glb` — 110 triangles; pale cyan ice-fang cluster.
+- `models/plants/origin_core_node.glb` — 236 triangles; gold-lit core, orbital rings and surrounding crystal points.
+- `models/creatures/harbor_trader.glb` — 586 triangles; static teal-coated merchant with travel hat, belt and satchel; no locomotion clip is embedded.
+
+The eight node IDs already exist in `data/modules/world_supply.json`; `AssetCatalog.make_visual("node", id)` routes them through `PlaceholderFactory` and `ModelOverride`. The NPC path matches `WorldView._add_npc()` (`AssetCatalog.make_visual("creature", "harbor_trader")`). Godot import and visual review are still pending; see the Lyra log and BOARD verification queue.
+
 ## Music (assets/audio/music)
 All 11 tracks are original compositions by Atlas (Claude) for this project, synthesized by `tools/music` (no samples,
 no third-party material). Style inspired by 16-bit console FM/PSG sound; no melodies copied from any game.

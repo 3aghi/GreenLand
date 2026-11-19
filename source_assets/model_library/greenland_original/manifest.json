@@ -1,0 +1,69 @@
+{
+  "author": "Lyra (ChatGPT)",
+  "project": "GreenLand",
+  "date": "2026-11-19",
+  "source": "Original procedural mesh geometry and embedded PBR materials; no third-party source assets.",
+  "coordinate_system": "+Y up; front -Z",
+  "runtime_loader": "ModelOverride",
+  "verification": {
+    "glb_container": "generated and structurally checked before upload",
+    "godot_import": false,
+    "in_game_render": false
+  },
+  "assets": [
+    {
+      "id": "sky_ore_vein",
+      "path": "assets/models/plants/sky_ore_vein.glb",
+      "triangles": 110,
+      "role": "Aurelia sky ore"
+    },
+    {
+      "id": "frost_salt_deposit",
+      "path": "assets/models/plants/frost_salt_deposit.glb",
+      "triangles": 126,
+      "role": "Borealis frost salt"
+    },
+    {
+      "id": "glow_oyster",
+      "path": "assets/models/plants/glow_oyster.glb",
+      "triangles": 188,
+      "role": "Pearl Atoll glow pearl"
+    },
+    {
+      "id": "ember_crystal_node",
+      "path": "assets/models/plants/ember_crystal_node.glb",
+      "triangles": 110,
+      "role": "Pyrrhos ember crystal"
+    },
+    {
+      "id": "star_shard_node",
+      "path": "assets/models/plants/star_shard_node.glb",
+      "triangles": 142,
+      "role": "Sunken Observatory star shard"
+    },
+    {
+      "id": "storm_glass_cluster",
+      "path": "assets/models/plants/storm_glass_cluster.glb",
+      "triangles": 110,
+      "role": "Stormcape storm glass"
+    },
+    {
+      "id": "frostfang_ice_node",
+      "path": "assets/models/plants/frostfang_ice_node.glb",
+      "triangles": 110,
+      "role": "Frostfang Reach ice shard"
+    },
+    {
+      "id": "origin_core_node",
+      "path": "assets/models/plants/origin_core_node.glb",
+      "triangles": 236,
+      "role": "Origin Peak core"
+    },
+    {
+      "id": "harbor_trader",
+      "path": "assets/models/creatures/harbor_trader.glb",
+      "triangles": 586,
+      "role": "Static event merchant NPC"
+    }
+  ]
+}

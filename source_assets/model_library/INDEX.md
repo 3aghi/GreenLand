@@ -809,3 +809,21 @@ If you have the texture files, put them in `source_assets/model_library/owner_ch
 
 ## vroid_samples (anime humanoids, VRM rig, textured faces)
 4 playable heroes: kuro (male), mika, yuna, rin (female). See `vroid_samples/README.md` for licences. Used by `src/client/owner_heroes.gd`.
+
+
+## GreenLand original signature models (Lyra, 2026-11-19)
+
+The following project-authored low-poly models are runtime overrides, not third-party pack entries. Source/role/triangle counts are recorded in `source_assets/model_library/greenland_original/README.md` and `manifest.json`; attribution is also in `assets/CREDITS.md`.
+
+| Runtime model | Triangles | Role |
+|---|---:|---|
+| `assets/models/plants/sky_ore_vein.glb` | 110 | Aurelia sky ore |
+| `assets/models/plants/frost_salt_deposit.glb` | 126 | Borealis frost salt |
+| `assets/models/plants/glow_oyster.glb` | 188 | Pearl Atoll glow pearl |
+| `assets/models/plants/ember_crystal_node.glb` | 110 | Pyrrhos ember crystal |
+| `assets/models/plants/star_shard_node.glb` | 142 | Sunken Observatory star shard |
+| `assets/models/plants/storm_glass_cluster.glb` | 110 | Stormcape storm glass |
+| `assets/models/plants/frostfang_ice_node.glb` | 110 | Frostfang Reach ice shard |
+| `assets/models/plants/origin_core_node.glb` | 236 | Origin Peak core |
+| `assets/models/creatures/harbor_trader.glb` | 586 | Static event merchant NPC |
+

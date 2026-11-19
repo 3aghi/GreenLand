@@ -16,6 +16,14 @@ Rules the loader applies automatically:
 - Keep each model under ~5 MB / 20k triangles for phones. Owner-supplied model-library assets are approved for GreenLand use (2026-11-14); retain known source/author details and do not infer a public licence when the supplied archive omits one. Record credits in `assets/CREDITS.md`.
 
 
+## Island signature node and merchant overrides (2026-11-19)
+
+The eight island-material node IDs in `data/modules/world_supply.json` now have dedicated drop-in GLBs in `assets/models/plants/`: `sky_ore_vein`, `frost_salt_deposit`, `glow_oyster`, `ember_crystal_node`, `star_shard_node`, `storm_glass_cluster`, `frostfang_ice_node` and `origin_core_node`. Their silhouettes/material palettes are intentionally distinct by regional resource; each stays below 240 triangles.
+
+The traveling merchant NPC is `assets/models/creatures/harbor_trader.glb`, matching the existing `WorldView._add_npc()` request. It is a static 586-triangle model because the event NPC is placed at its camp and the current view code does not bind a locomotion driver. All files use +Y up / front -Z and are automatically fitted/grounded by `ModelOverride`.
+
+These are original GreenLand meshes, not copied library models. Import and in-game visual verification remain pending; do not mark them runtime-verified until Godot import and a render are inspected.
+
 ## Aquatic model notes
 
 - Reef fish copied from `source_assets/model_library/animated_fish/` use `Swimming_Normal`, `Swimming_Fast` and `Swimming_Impulse` animation clips. The current generic model override aliases idle/walk/run/gallop, so a swim-state/clip mapping must be added by the runtime owner before these clips are relied on in gameplay.
