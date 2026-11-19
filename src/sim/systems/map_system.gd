@@ -1,13 +1,13 @@
 # STATUS: DONE
 # PHASE: 8
 # DEPENDS: data/maps.json, beacon_system.gd, world_generator.gd
-# SPEC: Ten parallel maps (1–10). Resources are generated per map_id with different seeds.
+# SPEC: Thirteen parallel maps (1–13). Resources use each map's seed and optional regional biome profile.
 #   Players travel between maps only via portal (CMD_MAP_TRAVEL). Gathering/combat targets
 #   must share the player's map_id.
 class_name MapSystem
 extends SimSystem
 
-const MAP_COUNT := 10
+const MAP_COUNT := 13
 
 func setup(sim: Simulation) -> void:
 	sim.register_command(Ids.CMD_MAP_TRAVEL, _cmd_travel)
@@ -66,6 +66,9 @@ func _cmd_travel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if not near:
 		return Simulation.fail("not_at_portal")
 	var def := sim.data.get_def("maps", str(dest))
+	var required_level := int(def.get("recommended_level", 1))
+	if int(player.get("level", 1)) < required_level:
+		return Simulation.fail("map_level_too_low")
 	var cost := int(def.get("portal_cost", 3))
 	if cost > 0 and not InventoryOps.remove(player["inv"], "coin", cost):
 		return Simulation.fail("missing_coins")
@@ -73,6 +76,10 @@ func _cmd_travel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var visited: Dictionary = player.get("visited_maps", {})
 	visited[str(dest)] = true
 	player["visited_maps"] = visited
+	var visits: Dictionary = player.get("map_visits", {})
+	var previous_visits := int(visits.get(str(dest), 1 if visited.has(str(dest)) and not visits.has(str(dest)) else 0))
+	visits[str(dest)] = previous_visits + 1
+	player["map_visits"] = visits
 	# Land near that map's portal on the hub ring
 	var ang := float(dest) / float(MAP_COUNT) * TAU
 	var x := cos(ang) * 22.0 + 2.0
@@ -82,7 +89,7 @@ func _cmd_travel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	sim.world.flags["gen_map_id"] = dest
 	WorldGenerator.ensure_around(sim, player["pos"], 2)
 	sim.world.flags["gen_map_id"] = dest
-	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"map_id": dest}, "to": pid})
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"map_id": dest, "visited_maps": visited.duplicate(true), "map_visits": visits.duplicate(true)}, "to": pid})
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
 	if cost > 0:
 		sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})

@@ -68,5 +68,38 @@
     "seed_offset": 79190,
     "portal_cost": 5,
     "display_name": "Origin Peak"
+  },
+  "11": {
+    "id": 11,
+    "name_key": "map.11",
+    "seed_offset": 87109,
+    "portal_cost": 6,
+    "display_name": "Lumera Sky Isles",
+    "region": "sky",
+    "biome": "floating_isles",
+    "recommended_level": 12,
+    "contract_board": "sky_anchor"
+  },
+  "12": {
+    "id": 12,
+    "name_key": "map.12",
+    "seed_offset": 95028,
+    "portal_cost": 7,
+    "display_name": "Tarnus Ember Deep",
+    "region": "volcanic",
+    "biome": "ember_depths",
+    "recommended_level": 18,
+    "contract_board": "ember_archive"
+  },
+  "13": {
+    "id": 13,
+    "name_key": "map.13",
+    "seed_offset": 102947,
+    "portal_cost": 7,
+    "display_name": "Colora Sunken Reach",
+    "region": "underwater",
+    "biome": "sunken_reach",
+    "recommended_level": 16,
+    "contract_board": "tide_sanctum"
   }
 }

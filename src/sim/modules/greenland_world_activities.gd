@@ -16,9 +16,14 @@ func setup(sim: Simulation) -> void:
 	sim.register_command("gl_expedition_claim", _expedition_claim)
 	sim.register_command("gl_aquarium_stock", _aquarium_stock)
 	sim.register_command("gl_aquarium_collect", _aquarium_collect)
+	sim.register_command("gl_contract_board", _contract_board)
+	sim.register_command("gl_contract_accept", _contract_accept)
+	sim.register_command("gl_contract_claim", _contract_claim)
+	sim.register_command("gl_contract_abandon", _contract_abandon)
 
 func tick(sim: Simulation, _dt: float) -> void:
 	if sim.world.tick % 20 != 0: return
+	_tick_contracts(sim)
 	for pid in sim.world.players:
 		var p: Dictionary = sim.world.players[pid]
 		var exp: Dictionary = p.get("gl_expedition", {})
@@ -174,3 +179,276 @@ func _aquarium_collect(sim: Simulation, pid: String, cmd: Dictionary) -> Diction
 	sim.emit_event({"type": Ids.EVT_STRUCTURE_UPDATED, "structure": st.duplicate(true)})
 	_emit_inv(sim, pid, sim.world.players[pid], {item: 1})
 	return Simulation.ok()
+
+
+# ---------------------------------------------------------------------------
+# Regional contract board — extends this existing world-activities system.
+# Contracts are host-authoritative, stored in the player's world snapshot and
+# rotated on the existing accelerated world clock. No second quest manager.
+# ---------------------------------------------------------------------------
+const CONTRACT_DEFAULT_GAME_HOURS := 4
+const CONTRACT_DEFAULT_ACTIVE_LIMIT := 3
+const CONTRACT_DEFAULT_OFFERS := 4
+const CONTRACT_BOARD_REACH := Rules.INTERACT_REACH + 4.0
+
+func _contract_catalog(sim: Simulation) -> Dictionary:
+	var root: Dictionary = sim.data.table("world_contracts")
+	return root.get("contracts", {}) as Dictionary
+
+func _contract_cycle_ticks(sim: Simulation) -> int:
+	var rotation: Dictionary = sim.data.table("world_contracts").get("rotation", {})
+	var game_hours := maxf(1.0, float(rotation.get("game_hours", CONTRACT_DEFAULT_GAME_HOURS)))
+	return maxi(1, roundi(game_hours * float(Simulation.TICK_RATE) * TimeSystem.DAY_LENGTH_SECONDS / 24.0))
+
+func _contract_active_limit(sim: Simulation) -> int:
+	var rotation: Dictionary = sim.data.table("world_contracts").get("rotation", {})
+	return maxi(1, int(rotation.get("active_limit", CONTRACT_DEFAULT_ACTIVE_LIMIT)))
+
+func _contract_offers_per_map(sim: Simulation) -> int:
+	var rotation: Dictionary = sim.data.table("world_contracts").get("rotation", {})
+	return maxi(1, int(rotation.get("offers_per_map", CONTRACT_DEFAULT_OFFERS)))
+
+func _contract_cycle(sim: Simulation) -> int:
+	return int(floor(float(sim.world.tick) / float(_contract_cycle_ticks(sim))))
+
+func _near_contract_board(sim: Simulation, pid: String) -> bool:
+	var player: Dictionary = sim.world.players.get(pid, {})
+	if player.is_empty(): return false
+	var pos: Vector3 = player.get("pos", Vector3.ZERO)
+	var map_id := int(player.get("map_id", 1))
+	for sid in sim.world.structures:
+		var structure: Dictionary = sim.world.structures[sid]
+		if str(structure.get("building_id", "")) not in ["map_portal", "beacon", "contract_board"]:
+			continue
+		var board_map := int(structure.get("map_id", 1))
+		if board_map != 0 and board_map != map_id: continue
+		var board_pos: Vector3 = structure.get("pos", Vector3.ZERO)
+		if Vector2(pos.x - board_pos.x, pos.z - board_pos.z).length() <= CONTRACT_BOARD_REACH:
+			return true
+	return false
+
+func _contract_offer_ids(sim: Simulation, map_id: int) -> Array[String]:
+	var catalog := _contract_catalog(sim)
+	var ids: Array[String] = []
+	for raw_id in catalog:
+		var definition: Dictionary = catalog[raw_id]
+		if int(definition.get("map_id", -1)) == map_id:
+			ids.append(str(raw_id))
+	ids.sort()
+	var offers: Array[String] = []
+	if ids.is_empty(): return offers
+	var cycle := _contract_cycle(sim)
+	var start := posmod(map_id * 17 + cycle * 7, ids.size())
+	var count := mini(_contract_offers_per_map(sim), ids.size())
+	for offset in count:
+		offers.append(ids[(start + offset) % ids.size()])
+	return offers
+
+func _contract_board(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
+	if not _near_contract_board(sim, pid):
+		return Simulation.fail("contract_board_too_far")
+	var player: Dictionary = sim.world.players[pid]
+	var map_id := int(player.get("map_id", 1))
+	var cycle := _contract_cycle(sim)
+	var offers := _contract_offer_ids(sim, map_id)
+	var active: Dictionary = player.get("gl_contracts_active", {})
+	var payload: Array = []
+	var catalog := _contract_catalog(sim)
+	for contract_id in offers:
+		var definition: Dictionary = catalog.get(contract_id, {})
+		payload.append({
+			"id": contract_id,
+			"name_key": str(definition.get("name_key", "")),
+			"desc_key": str(definition.get("desc_key", "")),
+			"tier": int(definition.get("tier", 1)),
+			"min_level": int(definition.get("min_level", 1)),
+			"objectives": definition.get("objectives", []).duplicate(true),
+			"site": definition.get("site", {}).duplicate(true),
+			"rewards": definition.get("rewards", {}).duplicate(true),
+			"active": active.has(contract_id),
+			"claimed_this_cycle": (player.get("gl_contract_history", {}) as Dictionary).has(contract_id) and (not bool(definition.get("repeatable", true)) or int(player.get("gl_contract_history", {}).get(contract_id, -1)) == cycle)
+		})
+	sim.emit_event({
+		"type": "gl_contract_board",
+		"player": pid,
+		"map_id": map_id,
+		"cycle": cycle,
+		"refresh_ticks": (cycle + 1) * _contract_cycle_ticks(sim) - sim.world.tick,
+		"active": active.duplicate(true),
+		"offers": payload,
+		"to": pid
+	})
+	return Simulation.ok()
+
+func _contract_metric(player: Dictionary, objective: Dictionary) -> int:
+	var kind := str(objective.get("type", ""))
+	var key := str(objective.get("item", objective.get("recipe", objective.get("creature", objective.get("building", "")))))
+	match kind:
+		"gather": return int(player.get("gathered", {}).get(key, 0))
+		"harvest": return int(player.get("harvested", {}).get(key, 0))
+		"craft": return int(player.get("crafted", {}).get(key, 0))
+		"kill": return int(player.get("kills", {}).get(key, 0))
+		"tame": return int(player.get("tamed", {}).get(key, 0))
+		"build": return int(player.get("built", {}).get(key, 0))
+		"map":
+			var map_key := str(int(objective.get("map_id", 1)))
+			var visits: Dictionary = player.get("map_visits", {})
+			if visits.has(map_key): return int(visits.get(map_key, 0))
+			return 1 if bool(player.get("visited_maps", {}).get(map_key, false)) else 0
+		"dungeon_clear":
+			var cleared: Dictionary = player.get("dungeons_cleared", {})
+			var total := 0
+			for dungeon_id in cleared:
+				if bool(cleared[dungeon_id]): total += 1
+			return total
+	return 0
+
+func _contract_progress(player: Dictionary, objective: Dictionary, baseline: int) -> int:
+	var current := _contract_metric(player, objective)
+	return maxi(0, current - baseline)
+
+func _contract_snapshot(player: Dictionary, definition: Dictionary) -> Array:
+	var snapshot: Array = []
+	for objective in definition.get("objectives", []):
+		snapshot.append({
+			"baseline": _contract_metric(player, objective),
+			"progress": 0,
+			"required": int(objective.get("count", 1))
+		})
+	return snapshot
+
+func _contract_is_complete(state: Dictionary) -> bool:
+	var progress: Array = state.get("progress", [])
+	if progress.is_empty(): return false
+	for objective_state in progress:
+		if int(objective_state.get("progress", 0)) < int(objective_state.get("required", 1)):
+			return false
+	return true
+
+func _near_contract_site(sim: Simulation, pid: String, state: Dictionary) -> bool:
+	var site: Dictionary = state.get("site", {})
+	if site.is_empty(): return false
+	var player: Dictionary = sim.world.players.get(pid, {})
+	if int(player.get("map_id", 1)) != int(state.get("map_id", player.get("map_id", 1))): return false
+	var pos: Vector3 = player.get("pos", Vector3.ZERO)
+	var target := Vector2(float(site.get("x", 0.0)), float(site.get("z", 0.0)))
+	return Vector2(pos.x, pos.z).distance_to(target) <= float(site.get("radius", 10.0))
+
+func _contract_accept(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	if not _near_contract_board(sim, pid):
+		return Simulation.fail("contract_board_too_far")
+	var player: Dictionary = sim.world.players[pid]
+	var contract_id := str(cmd.get("contract_id", ""))
+	var map_id := int(player.get("map_id", 1))
+	if not _contract_offer_ids(sim, map_id).has(contract_id):
+		return Simulation.fail("contract_not_offered")
+	var catalog := _contract_catalog(sim)
+	if not catalog.has(contract_id): return Simulation.fail("contract_missing")
+	var active: Dictionary = player.get("gl_contracts_active", {})
+	if active.has(contract_id): return Simulation.fail("contract_already_active")
+	if active.size() >= _contract_active_limit(sim): return Simulation.fail("contract_slots_full")
+	var cycle := _contract_cycle(sim)
+	var history: Dictionary = player.get("gl_contract_history", {})
+	if history.has(contract_id) and (not bool(catalog[contract_id].get("repeatable", true)) or int(history.get(contract_id, -1)) == cycle):
+		return Simulation.fail("contract_already_claimed")
+	var definition: Dictionary = catalog[contract_id]
+	if int(player.get("level", 1)) < int(definition.get("min_level", 1)):
+		return Simulation.fail("contract_level_too_low")
+	var state := {
+		"contract_id": contract_id,
+		"map_id": map_id,
+		"accepted_tick": sim.world.tick,
+		"accepted_cycle": cycle,
+		"progress": _contract_snapshot(player, definition),
+		"site": definition.get("site", {}).duplicate(true),
+		"at_site": false,
+		"complete": false
+	}
+	active[contract_id] = state
+	player["gl_contracts_active"] = active
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"gl_contracts_active": active.duplicate(true)}, "to": pid})
+	sim.emit_event({"type": "gl_contract_accepted", "player": pid, "contract_id": contract_id, "state": state.duplicate(true), "to": pid})
+	return Simulation.ok()
+
+func _contract_claim(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	var contract_id := str(cmd.get("contract_id", ""))
+	var active: Dictionary = player.get("gl_contracts_active", {})
+	if not active.has(contract_id): return Simulation.fail("contract_not_active")
+	var state: Dictionary = active[contract_id]
+	if not _near_contract_site(sim, pid, state): return Simulation.fail("contract_not_at_site")
+	if not bool(state.get("complete", false)): return Simulation.fail("contract_not_complete")
+	var definition: Dictionary = _contract_catalog(sim).get(contract_id, {})
+	if definition.is_empty(): return Simulation.fail("contract_missing")
+	var rewards: Dictionary = definition.get("rewards", {})
+	var items: Dictionary = rewards.get("items", {})
+	var gained: Dictionary = {}
+	for item_id in items:
+		var amount := maxi(0, int(items[item_id]))
+		if amount <= 0: continue
+		InventoryOps.add(player["inv"], str(item_id), amount)
+		gained[str(item_id)] = amount
+	var xp := maxi(0, int(rewards.get("xp", 0)))
+	player["xp"] = int(player.get("xp", 0)) + xp
+	SkillSystem.add_xp(player, "survival", xp)
+	var history: Dictionary = player.get("gl_contract_history", {})
+	history[contract_id] = _contract_cycle(sim) if bool(definition.get("repeatable", true)) else -1
+	player["gl_contract_history"] = history
+	active.erase(contract_id)
+	player["gl_contracts_active"] = active
+	if not gained.is_empty(): _emit_inv(sim, pid, player, gained)
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"gl_contracts_active": active.duplicate(true), "gl_contract_history": history.duplicate(true)}, "to": pid})
+	sim.emit_event({"type": "gl_contract_claimed", "player": pid, "contract_id": contract_id, "rewards": rewards.duplicate(true), "to": pid})
+	return Simulation.ok()
+
+func _contract_abandon(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	var contract_id := str(cmd.get("contract_id", ""))
+	var active: Dictionary = player.get("gl_contracts_active", {})
+	if not active.has(contract_id): return Simulation.fail("contract_not_active")
+	active.erase(contract_id)
+	player["gl_contracts_active"] = active
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"gl_contracts_active": active.duplicate(true)}, "to": pid})
+	sim.emit_event({"type": "gl_contract_abandoned", "player": pid, "contract_id": contract_id, "to": pid})
+	return Simulation.ok()
+
+func _tick_contracts(sim: Simulation) -> void:
+	var catalog := _contract_catalog(sim)
+	if catalog.is_empty(): return
+	for pid in sim.world.players:
+		var player: Dictionary = sim.world.players[pid]
+		var active: Dictionary = player.get("gl_contracts_active", {})
+		if active.is_empty(): continue
+		var changed := false
+		for contract_id in active.keys():
+			var state: Dictionary = active[contract_id]
+			var definition: Dictionary = catalog.get(str(contract_id), {})
+			var objectives: Array = definition.get("objectives", [])
+			var progress: Array = state.get("progress", [])
+			var objectives_complete := not objectives.is_empty() and objectives.size() == progress.size()
+			for index in mini(objectives.size(), progress.size()):
+				var objective: Dictionary = objectives[index]
+				var objective_state: Dictionary = progress[index]
+				var value := _contract_progress(player, objective, int(objective_state.get("baseline", 0)))
+				var required := int(objective_state.get("required", objective.get("count", 1)))
+				var next_progress := mini(required, value)
+				if next_progress != int(objective_state.get("progress", 0)):
+					objective_state["progress"] = next_progress
+					progress[index] = objective_state
+					changed = true
+				if next_progress < required:
+					objectives_complete = false
+			var at_site := _near_contract_site(sim, str(pid), state)
+			if bool(state.get("at_site", false)) != at_site:
+				state["at_site"] = at_site
+				changed = true
+			var complete := objectives_complete and at_site
+			if bool(state.get("complete", false)) != complete:
+				state["complete"] = complete
+				changed = true
+			state["progress"] = progress
+			active[contract_id] = state
+		if changed:
+			player["gl_contracts_active"] = active
+			sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": str(pid), "fields": {"gl_contracts_active": active.duplicate(true)}, "to": str(pid)})
+			sim.emit_event({"type": "gl_contract_progress", "player": str(pid), "active": active.duplicate(true), "to": str(pid)})
