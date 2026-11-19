@@ -1,0 +1,63 @@
+name: Import Kenney CC0 model library
+
+on:
+  push:
+    branches:
+      - quill/kenney-cc0-model-library
+    paths:
+      - ".github/workflows/import-kenney-cc0.yml"
+      - "tools/assets/import_kenney_library.py"
+      - "docs/team/BOARD.md"
+      - "assets/CREDITS.md"
+      - "docs/THIRD_PARTY.md"
+      - "source_assets/model_library/INDEX.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kenney-cc0-library-import
+  cancel-in-progress: false
+
+jobs:
+  import-model-library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout GreenLand branch
+        uses: actions/checkout@v4
+        with:
+          ref: quill/kenney-cc0-model-library
+          fetch-depth: 1
+
+      - name: Checkout pinned Kenney CC0 GLB conversion
+        uses: actions/checkout@v4
+        with:
+          repository: Hidencod/tge-assets
+          ref: 3ddcc695adbba9fb918cf31b7c139b3f95b76910
+          path: .cache/kenney-tge-assets
+          fetch-depth: 1
+
+      - name: Validate license and import all GLB models
+        env:
+          KENNEY_SOURCE_COMMIT: 3ddcc695adbba9fb918cf31b7c139b3f95b76910
+        run: |
+          python3 tools/assets/import_kenney_library.py \
+            --source .cache/kenney-tge-assets \
+            --destination source_assets/model_library/kenney_cc0 \
+            --expected 1883
+
+      - name: Commit imported model library
+        run: |
+          git add source_assets/model_library/kenney_cc0
+          if git diff --cached --quiet; then
+            echo "No new model files to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "assets(kenney): import 1883 CC0 GLB models"
+          git fetch origin quill/kenney-cc0-model-library
+          git rebase origin/quill/kenney-cc0-model-library
+          git push origin HEAD:quill/kenney-cc0-model-library
