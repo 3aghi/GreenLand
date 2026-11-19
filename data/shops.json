@@ -54,7 +54,9 @@
       "sail_cloth": 14,
       "ship_wheel": 60,
       "fuel_canister": 30,
-      "kit_skiff": 420
+      "kit_skiff": 420,
+      "gl_cotton_seed": 5,
+      "gl_rice_seed": 5
     }
   },
   "portal_vendor": {
@@ -105,7 +107,13 @@
       "health_potion": 30,
       "fishing_rod": 55,
       "weathered_map": 60,
-      "treasure_compass": 180
+      "treasure_compass": 180,
+      "gl_blueberry_seed": 3,
+      "gl_strawberry_seed": 3,
+      "gl_corn_seed": 4,
+      "gl_tomato_seed": 4,
+      "gl_pumpkin_seed": 5,
+      "pumpkin_seed": 5
     }
   },
   "forge_merchant": {
@@ -177,7 +185,8 @@
       "torch": 4,
       "bandage": 8,
       "weathered_map": 60,
-      "treasure_compass": 180
+      "treasure_compass": 180,
+      "gl_cocoa_seed": 8
     }
   },
   "miner_vendor": {

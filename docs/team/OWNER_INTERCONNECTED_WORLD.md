@@ -17,3 +17,6 @@
 4. تجارت (تاجر/بازار/کشتی) می‌تواند کمبود را جبران کند ولی گران‌تر از رفتن خود بازیکن.
 5. گیم‌پلی اصلی (جمع‌آوری، ساخت، بقا) خراب نشود؛ مرحلهٔ شروع بدون سفر قابل‌بازی بماند.
 6. کار این دستور: Cedar (نقشهٔ مواد/تست)، Ember (drop هیولاها و باس‌ها)، Atlas (UI راهنمای «این ماده از کجاست؟» در رسپی)، Quill/Nova (ماده/رسپی‌های محتوایی)، Lyra (مدل مواد جدید).
+
+## Directive 2026-11-20: stop adding new systems, connect and complete what exists
+Owner: the game should gradually become a runnable product. Next steps are finishing what is already built: executable tests for everything, an own animation set per character, finishing creature AI, and connecting the existing systems to each other. Run `python3 tools/integration_audit.py` to list content that exists but is not connected (unobtainable items, creatures without model files, unused materials). New ideas from `IDEAS_ROADMAP.md` wait until the audit lists are empty.

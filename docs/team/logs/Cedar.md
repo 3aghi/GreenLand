@@ -74,3 +74,9 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Also built tools/model_viewer (viewer for 3D models; old PR #28 viewer could not load models from the private repo).
 - Tests 6735 pass, validate_data 0 errors, check_all OK. NOT verified on a phone.
 - Open for next Claude: idea 5 (weather/season), 6 (defensible base), 7 (sound), leaderboard, floating islands (docs/NEW_LANDS_DESIGN.md), #5 decision, fish/jellyfish habitat at Pearl Atoll (aquatic fauna + seabed nodes are on main now).
+
+## 2026-11-20 integration pass
+- New `tools/integration_audit.py` (report of unconnected content). Found: crop seeds that nothing gave (8 gl_* seeds, pumpkin_seed, sunpetal_seed).
+- Connected: seeds sold by village_merchant / harbor_trader / reef_trader (cocoa at the reef), sunpetal seed drops from sunpetal patches. New test `test_crop_seed_sources.gd` (every crop seed obtainable).
+- Audit still lists: 47 creatures with no dedicated .glb (variants/placeholders, to confirm with Ember/Lyra), 7 unused gl_ materials (gl_crystal_shard, gl_fertilizer, gl_fiber_bundle, gl_leather, gl_obsidian, gl_rice, gl_rope_ladder) -> need a recipe/use.
+- Tests 6935 pass, validate 0 errors, check_all OK. Not verified on a phone.
