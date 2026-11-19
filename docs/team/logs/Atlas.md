@@ -162,3 +162,9 @@ NEXT (Atlas): remaining HUD audit (safe areas, chat/keyboard), lobby hero select
 - From Utopia: Origin wiki/blog research: big sword (charged smash), scythe (swirl AOE), crossbow/bowgun with explosive arrows (AOE), sniper bow + sniper arrows (charged), harpoon, tidal armor.
 - CombatSystem: weapon/ammo `aoe` splash (60%, max 6 victims), ammo `damage` added, `charge_mult` with cmd.charged (x1.5 cooldown). Client has no charge button yet (TODO).
 - Could not watch YouTube videos (no video access); only text sources were read.
+
+## 2026-11-19 (Quill PR integration, task 1)
+- MERGED: #15 death bags (+ #14 realm persistence, which it stacks on; both fully in main, 6509 tests pass). Dropped from #15: death-bag markers on the map (main's world_map_ui was rewritten; re-add as a TODO on the new map). realms added to NAMELESS in tools/validate_data.py; STATUS header added to net/realm_persistence.gd.
+- REJECTED (reasons): #6 impostor LOD (swaps 3D for 2D billboards beyond 28-40 m = visible quality loss, owner said no quality reduction, overlaps Cedar's draw-call work, 61 files incl. generated assets); #1 lobby backdrop (the committed .jpg is truncated/corrupt, 5 KB, not decodable); #7 owner heroes (superseded by the VRM heroes); #4 animation/icons expansion (5 k lines, superseded by HumanoidMoves/EmoteWheel); #2 creature combat feedback (main already has the death linger, pooled VFX numbers and item previews; only the duplicate damage-number call was removed from WorldView).
+- NOT merged, needs owner/Cedar decision: #5 living-world contracts (16.5 k lines, 13-map regional model that conflicts with OWNER_INTERCONNECTED_WORLD; touches maps.json, biomes.json, world_generator).
+- #28 (old viewer) stays rejected. #19/#18/#12/#13/#16/#17/#22/#25 were already integrated earlier.

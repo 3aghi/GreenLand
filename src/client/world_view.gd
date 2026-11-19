@@ -149,8 +149,7 @@ func _on_event(ev: Dictionary) -> void:
 				hurt.set_health(float(ev.hp), float(client.mirror.creatures[str(ev.creature)].get("max_hp", 1)))
 				var attacker_view := _players.get(str(ev.get("by", ""))) as PlayerView
 				if is_instance_valid(attacker_view): hurt.face_toward(attacker_view.global_position)   # turn to whoever hit it
-				hurt.hit()
-				hurt.show_damage(float(ev.get("damage", 0)), bool(ev.get("crit", false)))
+				hurt.hit()   # damage numbers come from VfxManager (pooled); no second label here
 		Ids.EVT_MOUNTED, Ids.EVT_DISMOUNTED:
 			var rider := _players.get(str(ev.player)) as PlayerView
 			if is_instance_valid(rider):
