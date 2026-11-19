@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+## Quill code: compiles, not yet wired into the game.
 # STATUS: QUILL EXPANSION
 # SPEC: Reusable pooled footstep and landing particles for player and creature views.
 # Surface selection is presentation-only and is supplied by the world/terrain layer.

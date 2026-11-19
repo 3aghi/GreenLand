@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+## Quill code: compiles, not yet wired into the game.
 # STATUS: QUILL EXPANSION
 # SPEC: Optional modular avatar appearance layers for hair, ears, jewellery, cape and travel gear.
 # Empty appearance dictionaries leave the existing CharacterBuilder output unchanged.

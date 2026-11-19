@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+## Quill code: compiles, not yet wired into the game.
 # STATUS: QUILL EXPANSION
 # SPEC: Central action timing and semantic phase profiles for procedural and imported animations.
 # The library contains no gameplay authority; it only standardises visual timing and events.

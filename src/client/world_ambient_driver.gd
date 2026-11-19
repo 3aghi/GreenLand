@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+## Quill code: compiles, not yet wired into the game.
 # STATUS: QUILL EXPANSION
 # SPEC: Low-cost ambient wildlife and floating motes for the open-world presentation layer.
 # All entities are local visual pools; no creature AI, collision, loot or simulation authority is added.

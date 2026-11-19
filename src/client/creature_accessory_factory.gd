@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+## Quill code: compiles, not yet wired into the game.
 # STATUS: QUILL EXPANSION
 # SPEC: Original low-poly creature accessories layered onto the existing species-specific rigs.
 # Adds readable saddles, antlers, horns, tusks, shells, crests, manes, dorsal spines and rune accents.

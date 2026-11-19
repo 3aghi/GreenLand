@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+## Quill code: compiles, not yet wired into the game.
 # STATUS: QUILL EXPANSION
 # SPEC: Lightweight spring-driven secondary motion for character hair, capes, tails, ears,
 # wings, fins, scarves, quivers and loose straps. Additive only: never owns gameplay movement.

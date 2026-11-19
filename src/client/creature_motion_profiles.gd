@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+## Quill code: compiles, not yet wired into the game.
 # STATUS: QUILL EXPANSION
 # SPEC: Data-driven motion tuning for the current creature catalogue.
 # Profiles alter only presentation cadence and spring response, never creature stats or server movement.

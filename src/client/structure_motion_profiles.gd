@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+## Quill code: compiles, not yet wired into the game.
 # STATUS: QUILL EXPANSION
 # SPEC: Shared presentation profiles for the current building catalogue.
 # This file only describes visual motion; building recipes, ownership and state stay authoritative elsewhere.

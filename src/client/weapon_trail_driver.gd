@@ -1,3 +1,5 @@
+# STATUS: PARTIAL
+## Quill code: compiles, not yet wired into the game.
 # STATUS: QUILL EXPANSION
 # SPEC: Small pooled ribbon trail driven by the existing player animation phase signal.
 # No damage, hit detection or weapon timing is handled here.

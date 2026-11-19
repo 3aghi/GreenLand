@@ -11,7 +11,7 @@
 | 6 | Art, audio and polish | 29 | 1 | 0 | 30 |
 | 7 | ? | 18 | 2 | 0 | 20 |
 | 8 | ? | 7 | 0 | 0 | 7 |
-| 9 | ? | 34 | 0 | 0 | 34 |
+| 9 | ? | 34 | 0 | 0 | 43 |
 | all | | 196 | 3 | 0 | 199 |
 
 Weighted completion: 99.2%  (DONE=1, PARTIAL=0.5, EMPTY=0)
@@ -22,3 +22,13 @@ Weighted completion: 99.2%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 ### Phase 7
 - [PARTIAL] src/sim/modules/greenland_world_activities.gd
 - [PARTIAL] src/sim/systems/clan_system.gd
+### Phase 9
+- [QUILL EXPANSION] src/client/animation_action_profiles.gd
+- [QUILL EXPANSION] src/client/avatar_customization_factory.gd
+- [QUILL EXPANSION] src/client/creature_accessory_factory.gd
+- [QUILL EXPANSION] src/client/creature_motion_profiles.gd
+- [QUILL EXPANSION] src/client/footstep_vfx_driver.gd
+- [QUILL EXPANSION] src/client/secondary_motion_rig.gd
+- [QUILL EXPANSION] src/client/structure_motion_profiles.gd
+- [QUILL EXPANSION] src/client/weapon_trail_driver.gd
+- [QUILL EXPANSION] src/client/world_ambient_driver.gd
