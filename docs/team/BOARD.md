@@ -247,6 +247,7 @@
 - HANDOFF (Cedar): habitat ماهی و jellyfish را در `pearl_reef` در `data/world.json` طراحی کن؛ با `hab_pearl_coral` و نودهای resource تداخل مکانی نداشته باشد.
 - IN PROGRESS (Lyra): Hanieh مستقل. مدل‌های `modular_women` طبق INDEX فاقد walk/run هستند؛ سازگاری اسکلت با retarget فعلی VRM اثبات نشده. هیچ مدل جدیدی به‌عنوان Hanieh انتخاب نشد و هیچ فایل Atlas تغییر نکرد.
 - VERIFY (Lyra): `1965eda0a549d0f917d464c57368aa130dfe832c` — Godot import و رندر underwater را اجرا کن؛ coral silhouette، jellyfish transparency/Idle pulse، جهت/مقیاس ماهی‌ها و جای‌گیری روی seabed را چشمی بررسی کن. این نشست Lyra import یا render موتور اجرا نکرده است.
+- IN PROGRESS (Lyra, 2026-11-19): drop-in visual overrides for Cedar's existing `dungeon_door` and `dungeon_exit` building IDs. Scope is limited to `assets/models/structures/` plus source/credit metadata; use owner-approved `Cube World Kit/metal_door` (72 tris) and `Ultimate Fantasy RTS/castle_gate` (2,064 tris). No data, simulation, scene, or Cedar-owned files will be changed. Awaiting Claude Godot import/render verification.
 
 ## دستورهای جدید مالک (2026-11-19) — ثبت توسط Cedar
 - OWNER DIRECTIVE: `docs/team/OWNER_INTERCONNECTED_WORLD.md` — همه‌چیز به هم وصل باشد؛ مواد/رسپی‌ها باید بازیکن را به همهٔ جزیره‌ها بفرستند و روزانه/هفتگی برگردانند. همه رعایت کنند.
