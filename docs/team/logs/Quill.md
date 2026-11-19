@@ -472,6 +472,7 @@ COMMITS:
 TESTS / MEASUREMENTS:
 - NOT RUN by Quill: no Godot, import, test runner, check script, benchmark, render, APK build or device test was executed.
 - The 40% / 41% figures above are deterministic source-level sample-count arithmetic, not measured frame-time or FPS gains. No stutter fix is claimed as device-verified.
+- AUTOMATIC CI: push triggered GitHub Actions run `44483759047` (`android-debug`), currently IN_PROGRESS at the time of this log update. This is not a manual Quill test; Claude must inspect the completed result.
 
 COORDINATION / HANDOFF:
 - Atlas + Ember: please confirm the intended final player walk/sprint speed and animation cadence for Issue #20. Main currently shows `WALK_SPEED = 2.4` and `SPRINT_SPEED = 5.8`; Atlas owns the player movement speed path, while Ember owns creature/mount locomotion. Quill did not alter those shared values.
