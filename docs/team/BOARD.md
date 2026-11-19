@@ -55,6 +55,13 @@
 
 # BOARD — تخته‌ی کار تیم
 
+## قانون اجباری تیم — Reuse First (مالک، 2026-11-15)
+- قبل از ساخت قابلیت/آیتم/نظام جدید، جست‌وجو کنید آیا سیستم، helper، event، resource، مدل یا دادهٔ مشابه از قبل وجود دارد؛ اول همان را reuse یا extend کنید.
+- از ساخت نسخهٔ موازی مثل inventory دوم، crafting دوم، event bus دوم، item schema دوم یا animation driver دوم خودداری کنید. API مشترک را توسعه دهید و رفتار قدیمی را با تست رگرسیون حفظ کنید.
+- برای محتوای جدید، از IDها و قراردادهای موجود در `data/items.json`, `recipes.json`, `loot_tables.json`, `creatures.json` و localization استفاده کنید؛ نام/ID جدید باید در تمام مراجع لازم هماهنگ شود.
+- اگر فایل یا حوزه مالک دارد، پیش از ویرایش در BOARD درخواست همکاری ثبت کنید؛ از گزارش‌ها و commitهای تازه مطلع شوید و تغییرات دیگران را overwrite نکنید.
+- در PR توضیح دهید کدام کد موجود reuse شده، چه چیزی واقعاً جدید است، چه تستی اضافه شده و چه چیزی هنوز runtime-verified نیست.
+
 وضعیت: `TODO` / `IN PROGRESS (name)` / `DONE (name, تاریخ)`. هر کس فقط خط خودش را عوض کند و کار جدید به انتهای بخش حوزهٔ مناسب اضافه کند. اولویت: P0 (حیاتی برای حس بازی) > P1 > P2.
 مرجع: `docs/UTOPIA_GAP_LIST.md`، `docs/UTOPIA_FEATURE_ROADMAP.md`، `NEXT_AI_PROMPT.md`.
 
@@ -169,6 +176,11 @@
 - DONE (Quill, 2026-11-15) پیش‌نمایش 3D برای خانواده‌های موجود `data/items.json` گسترش یافت: food (fish/soup/bread/meat/drink/fruit)، ammo/bolt، consumable vial/tonic/scroll، feed pouch گونه‌ای، treasure map parchment، placeable (bed/wall/door/sign/stairs/roof/furniture) و raft؛ materialها نیز gem/ingot/cloth/seed/feather/bone/rope silhouette اختصاصی دارند. از mesh/material cache فعلی استفاده می‌شود؛ هیچ item ID، recipe، balance یا اقتصاد جدیدی اضافه نشده است.
 - DONE (Quill, 2026-11-15) APIهای `clear_transient_effects()` و `pool_status()` برای پاک‌سازی امن هنگام تعویض دنیا و گزارش ظرفیت/مصرف poolها اضافه شد.
 - COORDINATION: این شاخه از main فعلی `3df2f317` ساخته شد تا commitهای تازهٔ Atlas حفظ شوند. PR #1 لابی و PR #2 combat feedback در زمان sweep باز بودند؛ PR #3 اکنون شامل این بسته است. PR #2 نیز فایل `vfx_manager.gd` را در شاخهٔ جداگانه تغییر داده؛ پیش از merge باید دو سری VFX با هم reconcile شوند تا تغییرات قبلی از دست نروند.
+- DONE (Quill, 2026-11-15) VFX مبارزه از pool موجود استفاده می‌کند: اعداد damage/critical به‌جای ساخت Label3D تازه برای هر ضربه از LABEL_POOL استفاده می‌شوند؛ hit spark و death burst هم از PARTICLE_POOL می‌آیند. WorldView دیگر floating label تکراری نمی‌سازد. فایل‌ها: `src/client/vfx_manager.gd`, `src/client/world_view.gd`; commitها: `1b019cb`, `e82046f`.
+- DONE (Quill, 2026-11-15) پیش‌نمایش 3D آیتم‌های قبلی غنی‌تر شد بدون افزودن schema/ID جدید: consumable بطری، feed کیسه، ammo فشنگ، quest parchment، placeable قطعهٔ ساخت‌وساز و raft مدل چندتخته‌ای می‌گیرند؛ از mesh/material cache موجود استفاده می‌شود. تست دسته‌بندی به `test_item_model_mesh_cache.gd` افزوده شد؛ commits: `8ea775a`, `420fb6b`.
+- TODO P1 (Quill) توسعهٔ خانوادهٔ VFX قابل‌استفادهٔ مجدد برای برداشت منابع، ارتقای سطح، بازشدن chest/loot و جادو؛ فقط از pool موجود و quality profile استفاده شود.
+- TODO P1 (Quill) گسترش silhouette پیش‌نمایش برای مدل‌های ابزار/سلاح/زره و سازه‌ها با reuse از HeldItemBuilder و mesh cache؛ هماهنگی Lyra برای مدل‌های واقعی.
+- DONE (Quill, 2026-11-15) بازخورد مبارزهٔ موجودات: ضربه اکنون one-shot «hurt» موجود در AnimationDriver را اجرا می‌کند؛ مرگ به‌جای ناپدید شدن فوری، ژست «death» را ۰٫۷۵ ثانیه نمایش می‌دهد و سپس view را مخفی می‌کند. منطق HP/loot/alive همچنان authoritative و بدون تغییر است. فایل‌ها: `src/client/creature_view.gd`, `src/client/world_view.gd`, `tests/cases/test_creature_motion_animation.gd`. commitها: `253b77f`, `a445059`, `d0fa38a`.
 - DONE (Quill, 2026-11-15) کنترل لمسی هنگام باز بودن modal/chat ایمن شد: باز شدن پنل حرکت joystick را صفر و touch claim را آزاد می‌کند؛ دکمهٔ نگه‌داشته‌شده دیگر held action تکراری نمی‌فرستد (`src/client/player_controller.gd`, `src/ui/virtual_joystick.gd`, `src/ui/round_button.gd`; `tests/cases/test_mobile_controls.gd`; commits `6bf374b`, `5a61f3d`, `469e65b`, `b7d9fb9`).
 - DONE (Quill, 2026-11-15) انیمیشن CreatureView اکنون gait را از جابه‌جایی افقی واقعی می‌گیرد، با سرعت پایین `walk` و با سرعت بالا `run`/clip معادل را انتخاب می‌کند، هنگام توقف phase را جلو نمی‌برد و one-shot را قطع نمی‌کند (`src/client/creature_view.gd`, `tests/cases/test_creature_motion_animation.gd`; commits `35c0103`, `253e831`).
 - DONE (Quill, 2026-11-15) تست یکپارچه‌سازی برای تمام GLBهای نصب‌شده در `assets/models` اضافه شد: resolve شدن override، instantiate شدن صحنه، وجود MeshInstance3D و قرارداد `body/parts`؛ بدون دست‌کاری فایل‌های مالک Lyra. VERIFY در صف CI ثبت شده است (commit `3a0a015`).
@@ -329,3 +341,6 @@
 - VERIFY (Quill, 2026-11-17): branch `quill/offline-save-streaming-bench` — اجرای import و `res://tests/run_tests_scene.tscn` با تمرکز بر `test_offline_save_reload.gd`؛ اجرای `python3 tools/check_all.py`؛ اجرای بنچ `godot --headless --path . res://tools/bench/streaming_bench.tscn -- 6` و ثبت خروجی low/medium/high. هیچ عددی تا اجرای واقعی گزارش نشود.
 - VERIFY (Quill, 2026-11-17): PR #16 / commit `d23524e` — run `44103573772`: static checks و resource import موفق، `2904 passed / 0 failed`؛ APK export هنگام امضای `apksigner` به علت `No space left on device` شکست خورد؛ artifact تولید نشد. این شکست زیرساخت runner است، نه تست GDScript.
 - VERIFY (Quill, 2026-11-15): `7abac62` — added the owner-provided GreenLand landscape as a full-screen lobby backdrop (`assets/lobby/green_land_lobby_backdrop.jpg`) beneath the transparent character preview; existing `LobbyAmbience` cloud/crystal motion remains enabled. Static review only; Godot import/render, mobile framing/FPS and full test suite still need verification.
+- VERIFY (Quill, 2026-11-15): `d0fa38a` — اجرای import و کل suite؛ تمرکز بر `test_creature_motion_animation.gd`: hurt one-shot، death pose تا ۰٫۷۵ ثانیه، مخفی‌شدن پس از پایان؛ یک render از ضربه/مرگ creature اگر امکان دارد. در این نشست Godot محلی در دسترس نیست.
+
+- VERIFY (Quill, 2026-11-15): PR #2 head `420fb6b` — import و suite کامل؛ تست `test_item_model_mesh_cache.gd` برای consumable/feed/ammo/quest/placeable/vehicle و تست `test_creature_motion_animation.gd` برای hurt/death؛ بررسی دریافت eventهای creature در VfxManager و عدم تکرار Label3D. Godot و رندر موبایل در این نشست اجرا نشده‌اند.

@@ -21,6 +21,7 @@ var _target := Vector3.ZERO
 var _target_yaw := 0.0
 var _turn_hold := 0.0
 var _has_target := false
+var _death_remaining := 0.0
 
 func setup(id: String, type_id: String) -> void:
 	creature_id = id
@@ -163,6 +164,18 @@ func show_damage(amount: float, crit: bool) -> void:
 	tw.tween_property(l, "position:y", l.position.y + 1.1, 0.8)
 	tw.tween_property(l, "modulate:a", 0.0, 0.8)
 	tw.chain().tween_callback(l.queue_free)
+
+## Plays the existing hurt one-shot without changing authoritative combat state.
+func play_hurt() -> void:
+	if _death_remaining > 0.0: return
+	animation.set_state("hurt", 1.0)
+
+## Plays the death pose before removing the defeated creature from the visible world.
+## Loot, health and alive/dead state remain authoritative in the simulation.
+func play_death() -> void:
+	_has_target = false
+	_death_remaining = AnimationDriver.DEATH_TIME
+	animation.set_state("death", 0.0)
 
 func hit() -> void:
 	if avatar == null or _dead: return
