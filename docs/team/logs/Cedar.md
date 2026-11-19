@@ -82,3 +82,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Tests 6935 pass, validate 0 errors, check_all OK. Not verified on a phone.
 - (later) Gave the 7 unused gl_ materials real uses: greenhouse (+fertilizer, rope ladder), pet house (+leather, fiber bundle), trophy stand (+obsidian, crystal shard), taming kibble (+rice). Audit now clean: 0 unused, 0 unsourced (except test item example_berry_jam), all creatures have a model (procedural or override). Tests 6935 pass.
 - Next real gap: no scripted full playthrough (new player -> first night -> tools -> base -> travel -> boss); progression_audit.py exists, but not an end-to-end bot.
+
+## 2026-11-20 (night): all branches to main + first-session bot
+- Merged every open branch (see docs/team/BRANCH_STATUS.md). #5 could not come in (conflicts everywhere with the single connected world).
+- test_first_session_bot.gd: bare-handed bot gets plank, rope, stone axe/pickaxe (buys the first pickaxe by selling wood to a vendor, as designed), iron ingot/pickaxe, copper ingot, bandage. Findings: (1) crafting level 10 for iron ingots took ~900 crafts with XP_PER_LEVEL=100 -> changed to 25 (one constant in skill_system.gd, owner may retune); (2) first tool is only reachable by selling wood and buying a pickaxe (stone needs a pickaxe, pickaxe needs stone) — tutorial must say this; (3) with a non-axe tool equipped you cannot hit a tree by hand (need_tool) — client should auto-switch.
+- Open for owner's playtest notes. No new features.

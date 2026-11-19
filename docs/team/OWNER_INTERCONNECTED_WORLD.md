@@ -20,3 +20,9 @@
 
 ## Directive 2026-11-20: stop adding new systems, connect and complete what exists
 Owner: the game should gradually become a runnable product. Next steps are finishing what is already built: executable tests for everything, an own animation set per character, finishing creature AI, and connecting the existing systems to each other. Run `python3 tools/integration_audit.py` to list content that exists but is not connected (unobtainable items, creatures without model files, unused materials). New ideas from `IDEAS_ROADMAP.md` wait until the audit lists are empty.
+
+## Directive 2026-11-20 (b): finish the game, everything on main, no new features
+1. No new features from anyone. Owner will play to the end, note bugs/bad feel, then request missing features himself.
+2. All code in every branch that is not on main must be brought to main. GPT chats (Quill, Nova, Orion, Lyra) may ask a Claude model in their log/report (`docs/team/logs/<name>.md`, section "For Claude: merge") to bring their branch to main; Claude models read these every session and do it.
+3. Claude merge rule used so far: files touched by both sides keep main's version, files only the branch touched come in, then compile + all tests. A branch that rewrites shared files must be ported by hand (list in `docs/team/BRANCH_STATUS.md`).
+4. After merging: bug-fixing and an automatic playthrough bot (new player to the end) to find places where a player gets stuck.
