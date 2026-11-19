@@ -49,13 +49,14 @@ func obtain(item: String, count: int, depth: int = 0) -> String:
 		var r: Dictionary = _sim.data.get_def("recipes", rec_id)
 		var per := int(r["outputs"][item])
 		var crafts := int(ceil(float(count - _count(item)) / float(per)))
-		for inp in r.get("inputs", {}):
-			var err := obtain(str(inp), int(r["inputs"][inp]) * crafts, depth + 1)
-			if err != "": return err
+		# Station first: building it may consume the very materials this recipe needs (e.g. an anvil eats iron ingots).
 		var station := str(r.get("station", "none"))
 		if station != "none" and station != "":
 			var err2 := _ensure_station(station, depth + 1)
 			if err2 != "": return err2
+		for inp in r.get("inputs", {}):
+			var err := obtain(str(inp), int(r["inputs"][inp]) * crafts, depth + 1)
+			if err != "": return err
 		for i in crafts:
 			var res := _sim.submit(_pid, {"type": Ids.CMD_CRAFT, "recipe_id": rec_id, "count": 1})
 			if not bool(res.get("ok", false)) and str(res.get("error", "")) == "skill_too_low":
