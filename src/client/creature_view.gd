@@ -186,6 +186,12 @@ func hit() -> void:
 	tween.tween_property(avatar, "scale", Vector3.ONE, 0.18)
 
 func _process(delta: float) -> void:
+	if _death_remaining > 0.0:
+		_death_remaining = maxf(0.0, _death_remaining - delta)
+		animation.update(delta)
+		if _death_remaining <= 0.0:
+			visible = false
+		return
 	if _dead:
 		animation.update(delta)       # keep falling over; never stand up into a walk cycle
 		return

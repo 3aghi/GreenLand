@@ -335,15 +335,6 @@ func _clear_touch_gesture() -> void:
 	_touches.clear()
 	_pinch_last = -1.0
 
-## Android may interrupt a gesture without delivering the matching finger-up event.
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-		_clear_touch_gesture()
-
-func _clear_touch_gesture() -> void:
-	_touches.clear()
-	_pinch_last = -1.0
-
 func _unhandled_input(event: InputEvent) -> void:
 	if UiKit.blocked:
 		_clear_touch_gesture()
