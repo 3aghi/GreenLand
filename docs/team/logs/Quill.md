@@ -192,3 +192,290 @@ FILES: `tests/cases/test_offline_save_reload.gd`, `tools/bench/streaming_bench.g
 COMMITS (original unstacked work, now carried on this branch): offline test `9f5665700e61e092d7f4fce7d577f32528919fa0`; benchmark `9a8cba4b54afd3284cd783729e163dabb76c544e`; scene/autoload correction `c284eea406fbbf27ac8b304132e42912b1d0dd2b`; benchmark await correction `0188dca1a71ec05111edeac9c9f2e9a50ab817ed`; benchmark scene `ce1d4fb4e5350878c19868603db17f0cb31dcc62`.
 
 NEXT: Ask a Claude/Godot runner to execute import, `tests/run_tests_scene.tscn`, `python3 tools/check_all.py`, and the streaming benchmark. Record exact output, then run the same route on Android landscape for actual RSS/GPU/frame pacing. Coordinate with Cedar before implementing any camera physics collision; no collision layer or collider assumptions should be invented.
+
+
+## 2026-11-17 — Quill — camera touch cancellation when HUD becomes modal
+
+OWNER DIRECTIVE: GPT agents only author code; Claude agents own every install, import, test, benchmark, render, build and device verification. Quill will not run Godot, test runners, check scripts, imports, benchmarks, renders or APK builds. If waiting on Claude, Quill continues with another unclaimed task inside its own ownership.
+
+CLAIM: Camera touch lifecycle guard, independent of Atlas HUD layout and Cedar world/physics implementation.
+
+AUDIT: CameraRig stores unhandled screen touches for orbit/pinch. If a modal/chat panel becomes active while a camera gesture is still held, the camera's touch dictionary can retain stale finger positions because modal input may consume the later release event. That stale entry can affect the next gesture after the panel closes.
+
+CODE CHANGE: Clear the camera's active touch map and pinch baseline while UiKit.blocked is true, and also on NOTIFICATION_APPLICATION_FOCUS_OUT (Android/app focus interruption). This prevents a modal or OS interruption from resuming or contaminating the next camera drag/pinch. No HUD layout, touch-button ownership, player movement, world, physics or other member-owned files are changed.
+
+FILES: src/client/camera_rig.gd, docs/team/README.md, docs/team/ROSTER.md, docs/team/BOARD.md, this log.
+
+VERIFICATION: Not run by Quill by owner instruction. Awaiting Claude to perform Godot import and the relevant camera/mobile-controls regression checks. No pass count or runtime success is claimed.
+
+NEXT: Continue with unclaimed Quill-owned runtime camera/touch work while Claude handles execution and verification.
+
+
+## 2026-11-18 — Quill — harden camera touch lifecycle on modal and focus loss
+
+OWNER DIRECTIVE: GPT agents author code and inspect source only. Claude agents own Godot execution, import, tests, benchmark, render, APK build and all device verification. No runtime command was run in this session.
+
+AUDIT: Reviewed the current main after Cedar's world-map/performance work and Atlas's landmark collision bake. The camera still had no guard against a touch gesture being interrupted by a modal or Android focus loss. A modal can consume finger-up; Android can also suspend the app without delivering the matching release. The earlier stacked PR implementation also needed its `_process` body kept separate from the new cleanup helper; the current PR head now has the complete follow/smoothing body in `_process` and a dedicated `_clear_touch_gesture()` helper.
+
+DONE IN PR #19: `CameraRig._process` clears stale fingers while `UiKit.blocked`; `_unhandled_input` refuses new camera input while blocked; `NOTIFICATION_APPLICATION_FOCUS_OUT` clears both the finger map and pinch baseline. Added regression assertions for modal clearing, blocked touch-start rejection, and app-focus-loss cleanup in `tests/cases/test_camera_rig_smoothing.gd`. Updated the camera contract note: current baked landmark circles are 2D walk footprints and do not provide the vertical 3D geometry needed for honest wall/ceiling camera collision, so that feature remains unimplemented rather than guessed.
+
+FILES: `src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `docs/team/BOARD.md`, this log.
+
+VERIFICATION: Not run by Quill per owner policy. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then verify modal open/close and Android focus-loss/recovery. No pass count is claimed for this PR.
+
+CI CONTEXT (separate from this PR): main commit `db0ac09`, Android run #290, reported `4001 passed / 0 failed`; static checks, import, APK export and APK verification passed. Artifact upload still hit the quota, but the workflow successfully published the rolling release at https://github.com/3aghi/GreenLand/releases/tag/latest-debug. The APK has not been verified on a physical device by Quill.
+
+
+## 2026-11-18 — Quill — cancel all held mobile controls on Android focus loss
+
+FOLLOW-UP: Extended the camera guard to the other Quill-owned raw-touch controls. `TouchJoystick` now resets movement, sprint latch and its UiKit finger claim on `NOTIFICATION_APPLICATION_FOCUS_OUT`. `RoundButton` now ends a held/repeating action with `_end(false)` on focus loss, releasing its finger claim without firing a click. This closes the case where Android backgrounds/suspends the app before a finger-up event and the game resumes with movement or a held attack still active.
+
+REGRESSION COVERAGE ADDED: `test_mobile_controls.gd` now checks joystick vector reset, sprint-latch reset, joystick claim release, held-button cancellation, button claim release and no synthetic click on focus loss. `test_camera_rig_smoothing.gd` checks modal and focus-loss camera gesture cleanup.
+
+FILES: `src/client/camera_rig.gd`, `src/ui/virtual_joystick.gd`, `src/ui/round_button.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `tests/cases/test_mobile_controls.gd`, `docs/team/BOARD.md`, this log.
+
+VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then manually background/resume the Android app while joystick and a repeat action are held. No pass count or device verification is claimed.
+
+
+## 2026-11-18 — Quill — latest main CI/release observation
+
+Read-only verification of GitHub Actions run #297 for main commit `1a93a689e2c8712da23a481d55bc345061ca82f7`: `4144 passed / 0 failed`; static checks, resource import, Android debug export and APK verification succeeded. Artifact upload still reports storage quota exhaustion, but the workflow's rolling GitHub Release step succeeded and replaced `GreenLand.apk` at https://github.com/3aghi/GreenLand/releases/tag/latest-debug (asset updated 12:01:47 UTC). This confirms CI/APK delivery only; no real Android device was tested by Quill.
+
+
+## 2026-11-18 — Quill — underwater camera follow and atmosphere integration
+
+OWNER DIRECTIVE: Continue substantive runtime work on the Quill branch, preserve existing features, avoid parallel systems, and leave execution/build/device verification to Claude.
+
+SOURCE FINDING: AppFlow._setup_game_scene binds the existing SkyView to camera_rig.camera. However, CameraRig._update_camera_transform previously treated Rules.WATER_LEVEL + 0.3 as an unconditional camera floor. That forced the camera above the water even when the avatar was swimming deeply enough to enter the existing swim state, preventing the already-added SkyView underwater blend from observing a submerged camera.
+
+IMPLEMENTED: The existing CameraRig now moves its follow pivot below the surface once the player position crosses the existing 0.9 m swim-depth threshold, keeps the camera below the water surface while submerged, and continues to respect the existing terrain-height callback plus ground margin for seabed clearance. Above-water behavior retains its former water-plane floor. No swim simulation, WaterView, SkyView, world, HUD, or other member-owned implementation was changed; no second camera or environment was created.
+
+REGRESSION COVERAGE ADDED: tests/cases/test_camera_rig_smoothing.gd now checks normal above-water pivot, underwater pivot, underwater surface clamp, unchanged above-water floor, and seabed clearance through the same terrain callback used by AppFlow.
+
+FILES: src/client/camera_rig.gd, tests/cases/test_camera_rig_smoothing.gd, docs/team/BOARD.md, this log.
+
+VERIFICATION: Not run by Quill per owner policy. Claude must run Godot 4.7.2 import and res://tests/run_tests_scene.tscn, then verify dive/surface transitions on Android landscape. No pass count or device verification is claimed.
+
+
+## 2026-11-18 — Quill — depth-aware underwater atmosphere and eased transitions
+
+FOLLOW-UP: Made the camera's underwater pivot transition exponential and frame-rate independent instead of snapping at the swim threshold. The camera switches its water-surface constraint only once the smoothed pivot is actually below the surface margin, avoiding an intermediate frame where the camera could be forced below its own look target.
+
+SKY INTEGRATION: The existing SkyView now derives a second depth factor from the bound camera's actual depth. Shallow water retains the original underwater fog profile; deeper water progressively blends toward darker blue fog, up to a denser depth multiplier, while ambient light color and energy attenuate smoothly. The existing graphics-quality fog density remains the base multiplier. When no follow camera is bound, underwater blend targets remain zero rather than introducing a small unintended tint.
+
+REGRESSION COVERAGE: Added pure checks for frame-rate-independent underwater camera blend, above-water vs submerged pivot/floor behavior, seabed clearance, and shallow-to-deep fog response. Tests were authored only; not executed by Quill.
+
+FILES: src/client/camera_rig.gd, src/client/sky_view.gd, tests/cases/test_camera_rig_smoothing.gd, docs/team/BOARD.md, this log.
+
+VERIFICATION: Claude must run Godot 4.7.2 import and res://tests/run_tests_scene.tscn. On Android landscape, verify dive, deep dive, surfacing, low/medium/high quality, and camera clearance near seabed. No runtime or APK success is claimed by Quill.
+
+
+## 2026-11-18 — Quill — ambient underwater bubbles and storm weather polish
+
+UNDERWATER PRESENTATION: Extended the existing SkyView underwater integration with a single pooled-by-lifetime CPUParticles3D emitter (one node, one shared sphere mesh/material, no per-frame allocations). It follows the already-bound camera, emits only after the underwater blend crosses its activation threshold, stops when the camera is not bound or surfaces, and scales particle count using the existing low/medium/high VFX budget. Depth-aware fog and ambient attenuation remain in the same WorldEnvironment.
+
+WEATHER PRESENTATION: Extended the existing WeatherView rather than creating a parallel weather system. Rain direction now eases toward randomized local gusts and remains normalized, so wind changes direction without changing particle speed. Storm weather adds a short-range OmniLight flash with shadows disabled, a brief flash envelope, and reduced range/energy on low quality. Clear/rain transitions shut off the lightning immediately; storm entry gets a short initial delay before the normal 8–16 second interval.
+
+REGRESSION COVERAGE: Added pure checks for wind-driven rain direction and normalized speed, plus underwater bubble activation gating when no follow camera is bound or the camera is still at the surface. Earlier camera/depth fog checks remain in test_camera_rig_smoothing.gd.
+
+FILES: src/client/sky_view.gd, src/client/weather_view.gd, tests/cases/test_camera_rig_smoothing.gd, tests/cases/test_quests_weather.gd, docs/team/BOARD.md, this log.
+
+VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and res://tests/run_tests_scene.tscn, then visually inspect underwater bubbles/depth fog and storm wind/lightning on Android landscape at all quality profiles. No pass count, FPS claim or APK/device verification is made.
+
+
+## 2026-11-18 — Quill — precise terrain boom refinement
+
+CAMERA POLISH: The terrain-aware camera boom previously sampled at up to 0.75 m intervals and retracted to the last coarse safe sample. On a narrow ridge this could pull the camera farther inward than necessary. When a blocked sample is found, CameraRig now performs four bounded binary-refinement queries between the last safe and first blocked distances, then applies the existing safety padding. Clear paths retain the original bounded sample count; refinement runs only when an obstruction is detected. This does not claim wall/ceiling collision, which still requires real 3D collision geometry.
+
+REGRESSION COVERAGE: The ridge fixture now checks both that the camera stays on the safe side of the terrain edge and that its retraction is within the four-step refinement error bound, in addition to the existing flat-ground and minimum-distance checks.
+
+FILES: src/client/camera_rig.gd, tests/cases/test_camera_rig_smoothing.gd, docs/team/BOARD.md, this log.
+
+VERIFICATION: Not run by Quill. Claude must run import and the full scene test suite, then inspect camera behavior along narrow ridges on Android landscape. No performance or runtime result is claimed.
+
+
+## 2026-11-18 — Quill — cinematic camera and player impact feedback
+
+OWNER DIRECTIVE: Continue growing the Quill runtime branch with real, mergeable features. GPT authors source and tests only; Claude owns all Godot execution, imports, test runs, benchmarks, renders, Android builds and device verification.
+
+SOURCE FINDINGS:
+- `Ids.EVT_PLAYER_HURT` carries the authoritative local-player damage amount; `Ids.EVT_PLAYER_DIED` is already emitted for death; `Ids.EVT_RIDER_UNSEATED` carries fall height/damage. These events already flow through the existing GameClient event signal.
+- `PlayerView.landed(hard)` already reports the completion and severity of the existing mount knock-off fall animation. No new fall simulation or animation system is needed.
+- The existing camera is called from PlayerController each frame, so sprint state and local-player feedback can be wired without changing AppFlow, WorldView, HUD or another member's files.
+
+IMPLEMENTED IN PR #19:
+1. CameraRig accepts an optional sprint flag in its existing follow method and eases the lens from the unchanged 62° default to 67° during actual sprint movement. The optional parameter preserves existing three-argument callers.
+2. CameraRig exposes a damped, deterministic, rotational-only impact API. It is applied after the stable look-at transform and does not translate the camera, so terrain/water clearance remains owned by the existing camera constraints.
+3. PlayerController forwards existing local-player hurt/death/rider-unseated events and the existing PlayerView.landed signal into the camera impulse. Damage and fall height scale the response; death and hard landing receive stronger feedback. Signal connect/disconnect is paired in bind/_exit_tree.
+4. Added pure regression assertions for sprint FOV, zero/non-zero damage response, fall-height ordering and the transient impact rotation helper.
+
+FILES: `src/client/camera_rig.gd`, `src/client/player_controller.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `docs/team/BOARD.md`, this log.
+
+VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then verify sprint FOV and the hit/death/knock-off/landing camera feedback on Android landscape. No test pass count, performance result, APK success or physical-device verification is claimed.
+
+NEXT: Continue with a low-risk mobile runtime optimization inside CameraRig/SkyView/WeatherView only after source review; do not edit Cedar's streamer/world or Lyra's assets. Wall/ceiling camera collision still requires a separate agreed collider/mask contract with Cedar.
+
+
+## 2026-11-18 — Quill — stationary terrain-boom cache for mobile
+
+SOURCE FINDING: CameraRig's terrain-aware boom can perform a bounded multi-sample height scan on every process frame, even when the camera is stationary and its boom geometry has not changed. The separate final seabed/floor clearance query is still needed each frame and was deliberately left intact.
+
+IMPLEMENTED IN PR #19:
+- Cache the previous terrain-boom safe distance only when the terrain callback hash, pivot position, normalized boom direction, desired distance and underwater blend all remain within very tight tolerances.
+- The cache is invalidated when the sampler is absent, the requested distance is below the collision threshold, the camera snaps to a new target, or any tracked query input changes.
+- A changed underwater blend forces a new scan, so diving/surfacing cannot silently reuse an above-water boom result. Camera movement, orbit, zoom and a changed terrain callback also invalidate through the key.
+- The cache skips only the repeated boom sample/refinement scan for an effectively stationary camera; it does not skip the final terrain/seabed floor check and makes no blanket FPS claim.
+
+REGRESSION COVERAGE ADDED: `tests/cases/test_camera_rig_smoothing.gd` counts calls through a stable terrain callback, checks that the second identical query reuses the cached distance, and checks that an underwater blend change forces new samples.
+
+FILES: `src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `docs/team/BOARD.md`, this log.
+
+VERIFICATION: Not run by Quill. Claude must run Godot 4.7.2 import and `res://tests/run_tests_scene.tscn`, then inspect stationary/moving camera behavior on Android landscape, especially narrow ridges and dive/surface transitions. No test pass count, measured FPS, APK result or device verification is claimed.
+
+
+FOLLOW-UP DETAIL: Rider knock-off camera feedback now uses the same effective fall height as the existing PlayerView animation (`event.height + seat_height`). A zero-height dismount produces no fall impulse, avoiding false camera shake when the avatar is not actually dropping.
+
+
+## 2026-11-18 — Quill — adaptive camera framing and weather presentation completion
+
+OWNER CONTEXT: This work stays within Quill's runtime camera/effects/mobile scope and is intended to make the existing playable loop clearer. It does not replace the owner's P0 playable-game freeze. No other agent-owned files were edited.
+
+### Camera mode profiles
+- Added six presentation profiles selected from existing local player state: foot, sprint, mounted, swimming, sailing and falling.
+- Profiles ease three values together: FOV, boom distance offset and pivot height. Foot retains the original 62° / zero-offset / 1.6 m baseline. Sprint widens to 67°; mounted and sailing pull the view back and raise the framing; swimming lowers/shortens it; falling widens the lens and gives a little more distance.
+- PlayerController chooses mode from existing _is_sailing(), PlayerView.is_falling(), .swimming, .mounted and sprint input. No movement speed, physics, host authority, mount state or boat behavior changed.
+- The follow API remains backward-compatible: the new mode string is optional; older callers retain foot/sprint framing based on the existing optional sprint flag.
+- Camera profiles are pure data and the transition is exponential/frame-rate independent. The user-selected base zoom is not overwritten; profile distance is only a bounded offset before the existing terrain-safe boom check.
+
+### Weather atmosphere and visible effects
+- SkyView now reads client.mirror.flags.weather (the existing canonical GameClient mirror field) and applies eased fog/ambient profiles for clear, rain, storm and fog.
+- Weather fog layers multiplicatively with the existing graphics-quality base density and underwater depth multiplier. Fog color and ambient tint/energy are blended into the one existing WorldEnvironment; no second environment, weather simulation, or per-frame node allocation was introduced.
+- WeatherView now gives its existing CPU rain particles a small unshaded BoxMesh streak and shared material. The previous particle emitter had no explicit mesh, so the existing rain state had no defined streak geometry. Rain counts are centralized against the existing GraphicsQuality profiles; clear/fog produce zero rain particles and storm uses the existing 1.6× intensity budget.
+- Storm lightning now has a deterministic primary/secondary pulse envelope and moves its existing local shadowless OmniLight to a randomized point in the nearby overhead volume. Low quality still reduces range/energy; no new asset or global shadow light was added.
+
+### Regression coverage authored (not run)
+- test_camera_rig_smoothing.gd: mode priority, mounted/swimming/sailing/falling profile ordering and eased mode transition, in addition to earlier camera smoothing/terrain/underwater/impact/cache coverage.
+- test_quests_weather.gd: clear/rain/storm/fog atmosphere ordering and normalization, quality-scaled rain counts, rain mesh/material existence, actual rain/fog state behavior, and primary/secondary lightning envelope.
+- Tests were authored only. Quill did not run Godot, import, the test runner, benchmark, render, Android build or device verification.
+
+FILES: src/client/camera_rig.gd, src/client/player_controller.gd, src/client/sky_view.gd, src/client/weather_view.gd, tests/cases/test_camera_rig_smoothing.gd, tests/cases/test_quests_weather.gd, docs/team/BOARD.md, this log.
+
+CLAUDE VERIFY HANDOFF:
+1. Godot 4.7.2 import and res://tests/run_tests_scene.tscn.
+2. Camera mode transitions on foot, sprint, mount, swim, boat and knock-off fall; check user zoom remains stable and camera does not clip ridge/seabed.
+3. Inspect rain streak visibility and density at low/medium/high; fog/rain/storm transitions; underwater + weather combined fog; storm's double flash and randomized local lighting.
+4. Capture actual low-end Android frame-time and memory before/after. Do not infer FPS from code or test counts.
+5. Keep any fixes in Quill-owned files; coordinate if world collision or HUD integration becomes necessary.
+
+LIMITATIONS: Camera wall/ceiling collision still needs an agreed physics collider/mask contract from Cedar; this stage deliberately did not guess a collision mask. Weather has no thunder audio because no approved existing thunder asset/audio event was found in the Quill scope. No weather simulation or new weather type was added.
+
+
+## 2026-11-18 — Quill — joystick sprint hysteresis and modal self-cancellation
+
+SOURCE FINDING: The joystick sprint latch used a single 0.97 rim threshold. Small thumb movement around that boundary could repeatedly toggle sprint on/off. Modal cancellation was also performed by PlayerController polling; the joystick itself had no independent modal guard if the controller was temporarily not processing.
+
+IMPLEMENTED:
+- Named the existing 0.14 radial movement deadzone and added separate sprint enter/exit thresholds: 0.97 to engage and 0.90 to disengage. Once sprint is latched, small rim movement inside the band no longer flickers the state.
+- Added a lightweight joystick _process guard that calls the existing cancel_touch/_reset path whenever UiKit.blocked is true and a finger is still claimed. It releases the same UiKit ownership token and clears movement/sprint values; it does not create another input manager.
+- Existing Android focus-loss cleanup remains unchanged.
+
+REGRESSION COVERAGE: tests/cases/test_mobile_controls.gd now checks sprint latch at the rim, retention inside the hysteresis band, release below the exit threshold, and modal self-cancellation even without PlayerController polling. Existing modal/focus tests for RoundButton and TouchJoystick remain.
+
+FILES: src/ui/virtual_joystick.gd, tests/cases/test_mobile_controls.gd, docs/team/BOARD.md, this log.
+
+VERIFICATION: Not run by Quill. Claude must run the full scene tests and test on Android landscape with multiple thumb sizes/screen ratios, holding movement near the sprint rim while rotating the camera and pressing another action button. Verify no stuck touch after modal/focus changes. No device verification is claimed.
+
+
+## 2026-11-18 — Quill — reconcile unfinished tests and model coverage
+
+PROJECT REVIEW:
+- Re-read the team execution rules, ownership roster, owner playable-game freeze, Quill brief, current board and Quill log against the current PR #19 head.
+- Found three Quill-owned code/test tasks still labelled IN PROGRESS/TODO even though their implementation files were present. Updated BOARD to CODED — VERIFY rather than falsely marking them DONE.
+- Confirmed camera wall/ceiling collision is blocked on real world/structure colliders and a collision-layer/mask contract from Cedar. Quill will not guess a mask or edit Cedar-owned world files.
+- Confirmed Android frame-time/RSS/GPU and touch feel require Claude/device verification; source inspection cannot complete those checks.
+
+NEW REGRESSION TEST:
+- Added `tests/cases/test_content_model_coverage.gd`.
+- It walks every current `resource_nodes`, `creatures`, `buildings` and `items` ID from the loaded GameData tables, instantiates one view at a time, verifies visible mesh geometry, and checks creature root/body animation-part contracts and Node3D part types.
+- The scene runner auto-discovers this file because it loads every `test_*.gd` file in `tests/cases`.
+- This validates runtime construction/visible geometry and required creature part contracts; it does not claim visual quality or prove imported models are artistically correct. Existing `test_model_override_assets.gd` remains the imported-GLB-specific gate.
+
+PREVIOUS QUILL TASKS RECONCILED:
+- Offline save/reload integration test is implemented in `tests/cases/test_offline_save_reload.gd`; it exercises an actual temporary disk slot and starts a fresh offline session from the loaded snapshot.
+- Streaming benchmark is implemented in `tools/bench/streaming_bench.gd` + `.tscn`; it records low/medium/high desktop/headless frame-wait percentiles, engine static-memory telemetry and streamer queue/node maxima. It is not Android RSS/GPU profiling.
+- BOARD now records all three as CODED — VERIFY with explicit Claude commands/focus.
+
+VERIFICATION:
+- No Godot, test runner, import, check script, benchmark, render, Android build or device test was run by Quill.
+- No tests, FPS values, visual passes or APK/device result are claimed.
+- Claude must run the full scene-based test suite, inspect the offline save/reload flow, execute the streaming benchmark and report exact output before any item is marked VERIFIED.
+
+NEW TEAM MEMBER:
+- Current `docs/team/ROSTER.md` still contains seven named members and no additional row/name/scope. I did not invent an identity or take ownership of another member's files. Once the new GPT member records its name and file scope in ROSTER/BOARD, Quill will coordinate against that entry.
+
+FILES: `tests/cases/test_content_model_coverage.gd`, `docs/team/BOARD.md`, this log.
+STATUS: Code authored; waiting for Claude verification.
+
+
+## 2026-11-18 — Quill — correction after checking latest main
+
+- Follow-up inspection of the actual current `main` found that the newly active GPT member is **Lyra**: main `docs/team/ROSTER.md` shows the existing Lyra row claimed on 2026-11-18, and `docs/team/logs/Lyra.md` explicitly identifies a separate ChatGPT session working as Lyra. This is not an eighth roster row; it is the existing Lyra role now active. Quill will respect Lyra's art/catalog/credits ownership and coordinate only through BOARD.
+- The ROSTER snapshot on Quill's stacked PR branch is older and still shows Lyra unclaimed; use current `main` as the source of truth for team activity, while preserving the required PR stack.
+- Current `main` is `1dec050f337d26fb4479845c51174232c90c060a`. PR stack remains #16 (base `main`, base SHA `c30be19...`) → #18 → #19. Comparing PR #19 head with current main reports diverged history (97 commits ahead / 32 behind from the common merge base). Quill did not rebase or retarget the stack; Atlas/maintainer must reconcile the stack in order before merge to avoid overwriting concurrent main work.
+
+
+## 2026-11-18 — Quill — CI failure diagnosis and source fixes
+
+- Inspected failed PR #19 workflow run `44329998243` and its job log. Static data/GDScript checks and resource import succeeded; the scene-based test suite failed with `4341 passed, 1 failed` because `test_camera_rig_smoothing.gd:157` used `:=` on an untyped Array element, so Godot 4.7.2 could not infer `calls_after_first`.
+- Fixed the camera regression test by explicitly typing `calls_after_first: int`.
+- The same run exposed WeatherView lifecycle errors: clear/fog assigned `CPUParticles3D.amount = 0` (invalid in Godot) and the test manually called `_ready()` on a node outside the SceneTree before enabling particles. Fixed the runtime budget to keep `amount >= 1` while `emitting` remains false for clear/fog, and changed the test to add WeatherView to the active SceneTree so `_ready()`/emission follow the real lifecycle; the test also asserts fog leaves emission off with a valid amount.
+- New commits: `c3cb197f8494e6344df9722dea7f63d6fd42915f`, `9fe87e2809313d36c86c601a18b944d01be30d82`, `d890b7f9eaa8e532f314b5509963532b7c23ae35`.
+- CI runs triggered for intermediate commits `44331113692` and `44331153687` were still initializing at the time of this log; the latest final-head run must be checked after the push queue settles. No pass is claimed.
+- The same run also printed non-failing drawing-context errors from `ItemIconShapes` via `test_item_icons.gd`; those files are outside Quill ownership (Ember icon area), so no edits were made. Report them separately to Ember/Claude if they persist.
+- No local Godot/test/import/benchmark/build/device command was run by Quill; this diagnosis is from GitHub Actions logs only.
+
+
+## 2026-11-18 — Quill — CI verification and APK disk blocker
+
+- PR #19 run `44332361892` on head `feeb2d52c3183a1a54ab730be0e57ad51be3be6f`: static checks PASS, resource import PASS, scene-based test suite **4395 passed / 0 failed**. This includes the new `test_content_model_coverage.gd`, offline save/reload, camera, touch and weather test cases. The camera test parse error and two assertions seen in earlier run `44331113692` were corrected; latest suite passed.
+- Weather fixture now stays detached and only exercises clear/fog emission-off behavior while the runner is inside its root `_ready()` phase; storm particle count and pulse remain covered by pure helpers. The source keeps CPUParticles3D amount at least 1 while `emitting=false` for clear/fog. Latest suite no longer reports the previous zero-amount / busy-parent / nil mesh weather errors.
+- PR #19 Android export FAILED after tests at `apksigner`: `java.io.IOException: No space left on device`. Comparison confirms current main `.github/workflows/android.yml` SHA `40e0646bf37fb21d1f25177fb21897a4fa1e9dc3` has the `Free disk space (runner was running out of space)` step; the PR stack copy SHA `72111afbe8126341430217143b26821cfc5ab637` lacks it. This workflow is Cedar-owned; Quill did not modify it. Requested Atlas/Cedar carry the disk cleanup change into the stack in order.
+- Main run `44324946397` on main `1dec050f337d26fb4479845c51174232c90c060a`: **4144 passed / 0 failed**, resource import, Android debug export, APK verification and rolling release publication all succeeded. Artifact storage quota blocked Actions artifact upload, but the `latest-debug` release asset was successfully replaced. Main APK is not PR #19.
+- `test_item_icons.gd` still emits repeated non-failing draw-context errors from `src/ui/item_icon_shapes.gd` during CI; left untouched because it is outside Quill ownership (Ember icon scope). The runner reports zero failed tests despite the console errors.
+- Streaming benchmark remains unexecuted; no benchmark numbers or Android device performance claims. No local Godot/test/import/build/device command was run by Quill.
+
+
+## 2026-11-19 — Quill — source-level camera drag cost reduction (Issue #20)
+
+READ / STACK AUDIT:
+- Refreshed current main: `d121f6a74dd8f8f6ebc2dd61ef3b80e61e03ca73`; re-read team README, ROSTER, BOARD, owner playable freeze, one-world directive, Quill brief and the latest seven member logs.
+- Current main ROSTER + `docs/team/logs/Lyra.md` identifies Lyra as a separate ChatGPT session that claimed the existing Lyra row on 2026-11-18. This is the existing seventh role, not an eighth member. No Lyra-owned art/catalog/credits files were touched.
+- PR chain remains #16 → #18 → #19. PR #19 is still open, based on `quill/offline-save-streaming-bench-stacked`; comparing main to that base reports 11 ahead / 43 behind and diverged, while main-to-head reports 107 ahead / 43 behind and diverged. The current main has 43 commits after the common merge base. I did not rebase, retarget, merge, or rewrite the stack.
+- Main has no intervening change to Quill's `src/client/camera_rig.gd` since the stack merge base. `player_controller.gd` differs across main/head and includes newer gameplay integration, so I deliberately did not edit it. `docs/team/BOARD.md` is shared and has concurrent Atlas/Cedar changes; I did not overwrite it. Atlas/maintainer coordination is requested separately.
+
+ISSUE #20 — SOURCE REVIEW:
+- The existing camera terrain broad phase used `BOOM_SAMPLE_SPACING = 0.75`: at the default 7.2 m boom it performs 10 height samples on a clear path; at the 16 m maximum it performs 22. A detected obstruction can add four binary-refinement samples. The very tight cache tolerances are invalidated by ordinary player movement and rapid camera rotation.
+- `TerrainSampler.height_at` evaluates island/coast and region-relief data for each callback. The canonical terrain source uses broad smooth relief/noise rather than sub-metre authored spikes, so a 1.25 m broad-phase interval remains paired with the existing four-step local refinement when a ridge is actually detected.
+- Changed only the Quill-owned camera broad-phase spacing to 1.25 m. This reduces the clear-path sample count from 10 to 6 at 7.2 m (40% fewer coarse height queries) and from 22 to 13 at 16 m, while retaining the existing four refinement steps, safety padding, retract/extend smoothing and final camera floor/seabed check.
+- Added a counting-callback regression assertion that a clear 7.2 m boom uses at most six terrain samples; existing ridge safety/refinement assertions remain.
+
+FILES:
+- `src/client/camera_rig.gd`
+- `tests/cases/test_camera_rig_smoothing.gd`
+- This Quill log
+
+COMMITS:
+- Camera optimization: `5c3bd24d38a1bd6493fbcfbda3454abafb558041`
+- Regression assertion: `394f79d233a4865f8cdc0abea38554d122ba9835`
+- Log update commit will be recorded after this entry is pushed.
+
+TESTS / MEASUREMENTS:
+- NOT RUN by Quill: no Godot, import, test runner, check script, benchmark, render, APK build or device test was executed.
+- The 40% / 41% figures above are deterministic source-level sample-count arithmetic, not measured frame-time or FPS gains. No stutter fix is claimed as device-verified.
+- AUTOMATIC CI: push triggered GitHub Actions run `44483759047` (`android-debug`), currently IN_PROGRESS at the time of this log update. This is not a manual Quill test; Claude must inspect the completed result.
+
+COORDINATION / HANDOFF:
+- Atlas + Ember: please confirm the intended final player walk/sprint speed and animation cadence for Issue #20. Main currently shows `WALK_SPEED = 2.4` and `SPRINT_SPEED = 5.8`; Atlas owns the player movement speed path, while Ember owns creature/mount locomotion. Quill did not alter those shared values.
+- Atlas/maintainer: reconcile the stale PR stack in order #16 → #18 → #19 against current main before merge; preserve current main's newer world, underwater and asset work. Quill did not update shared BOARD while the stack is diverged.
+- Claude verification: import with Godot 4.7.2 and run `res://tests/run_tests_scene.tscn`, focusing on `test_camera_rig_smoothing.gd`. On Android landscape, reproduce simultaneous joystick movement + fast second-finger camera drag at low/medium/high quality, including near a ridge and while moving across uneven terrain. Record before/after frame-time percentiles, worst frame, device model/Android version, touch ownership, and whether any terrain clipping appears. Do not treat the sample-count test as proof of an FPS improvement.
+- Remaining Quill task: review Claude's measurements and adjust only if the profile identifies camera/input work as the actual bottleneck. No changes to Atlas UI, Cedar terrain, Ember animation, or Orion networking were made.
