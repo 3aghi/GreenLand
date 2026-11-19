@@ -28,3 +28,10 @@ These are original GreenLand meshes, not copied library models. Import and in-ga
 
 - Reef fish copied from `source_assets/model_library/animated_fish/` use `Swimming_Normal`, `Swimming_Fast` and `Swimming_Impulse` animation clips. The current generic model override aliases idle/walk/run/gallop, so a swim-state/clip mapping must be added by the runtime owner before these clips are relied on in gameplay.
 - Owner-supplied library models are approved for GreenLand use by the project owner (2026-11-18); keep the source and attribution records in `assets/CREDITS.md` and `docs/THIRD_PARTY.md`.
+
+
+## Dungeon door and exit overrides (2026-11-19)
+
+- `dungeon_door.glb`: copied unchanged from the owner-supplied `source_assets/model_library/cube_world_kit/metal_door.glb` (72 triangles). It supplies a compact metal door visual for Cedar's existing `dungeon_door` building ID; `ModelOverride` fits it to the existing placeholder size.
+- `dungeon_exit.glb`: reuses the owner-supplied Ultimate Fantasy RTS `castle_gate` mesh (2,064 triangles; the same GLB blob already used by `map_portal.glb`) as the gate-style exit visual for Cedar's existing `dungeon_exit` ID.
+- No simulation, building data, scene, collision, or runtime code was changed. No rotation sidecars were added because facing has not been visually confirmed. Godot import and in-game appearance remain pending Claude verification.

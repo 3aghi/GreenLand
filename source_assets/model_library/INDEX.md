@@ -827,3 +827,10 @@ The following project-authored low-poly models are runtime overrides, not third-
 | `assets/models/plants/origin_core_node.glb` | 236 | Origin Peak core |
 | `assets/models/creatures/harbor_trader.glb` | 586 | Static event merchant NPC |
 
+
+
+## Runtime selection — dungeon door and exit (Lyra, 2026-11-19)
+
+- `cube_world_kit/metal_door.glb` (72 triangles) is installed unchanged as `assets/models/structures/dungeon_door.glb` for Cedar's existing `dungeon_door` building ID.
+- `ultimate_fantasy_rts/castle_gate.glb` (2,064 triangles) is installed as `assets/models/structures/dungeon_exit.glb` by reusing the same blob as the already-installed `assets/models/structures/map_portal.glb`; no second copy of the binary data is stored.
+- Both source packs are owner-approved for GreenLand use (2026-11-14). Their public licences are not inferred when absent from the supplied archive. Facing/scale appearance still needs Godot model-viewer verification.

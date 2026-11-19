@@ -44,3 +44,9 @@ All 11 tracks are original compositions by Atlas (Claude) for this project, synt
 no third-party material). Style inspired by 16-bit console FM/PSG sound; no melodies copied from any game.
 
 - `characters/vrm/*.glb` (2026-11-18) — VRoid Project sample avatars (AvatarSample_A/B/C, VRoid Hub licence: free use incl. commercial, modification and redistribution allowed, credit not required) and pixiv's `VRM1_Constraint_Twist_Sample` (VRM 1.0 licence https://vrm.dev/licenses/1.0/); see `source_assets/model_library/vroid_samples/README.md`. `models/landmarks/*.glb` come from the owner-supplied "Ultimate Fantasy RTS" library (owner-approved for GreenLand use on 2026-11-14; exact public licence not asserted where absent from the supplied archive).
+
+
+## Dungeon structures
+
+- `models/structures/dungeon_door.glb` — Cube World Kit `metal_door`, 72 triangles, copied unchanged from the owner-supplied `source_assets/model_library/cube_world_kit/metal_door.glb`. Project-use approval: owner-confirmed 2026-11-14; no public licence is asserted where the supplied archive contains none.
+- `models/structures/dungeon_exit.glb` — Ultimate Fantasy RTS `castle_gate`, 2,064 triangles, reuses the same source GLB blob already installed as `models/structures/map_portal.glb`. Project-use approval: owner-confirmed 2026-11-14; no public licence is asserted where the supplied archive contains none.
