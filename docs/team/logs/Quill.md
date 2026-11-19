@@ -443,3 +443,38 @@ STATUS: Code authored; waiting for Claude verification.
 - Main run `44324946397` on main `1dec050f337d26fb4479845c51174232c90c060a`: **4144 passed / 0 failed**, resource import, Android debug export, APK verification and rolling release publication all succeeded. Artifact storage quota blocked Actions artifact upload, but the `latest-debug` release asset was successfully replaced. Main APK is not PR #19.
 - `test_item_icons.gd` still emits repeated non-failing draw-context errors from `src/ui/item_icon_shapes.gd` during CI; left untouched because it is outside Quill ownership (Ember icon scope). The runner reports zero failed tests despite the console errors.
 - Streaming benchmark remains unexecuted; no benchmark numbers or Android device performance claims. No local Godot/test/import/build/device command was run by Quill.
+
+
+## 2026-11-19 — Quill — source-level camera drag cost reduction (Issue #20)
+
+READ / STACK AUDIT:
+- Refreshed current main: `d121f6a74dd8f8f6ebc2dd61ef3b80e61e03ca73`; re-read team README, ROSTER, BOARD, owner playable freeze, one-world directive, Quill brief and the latest seven member logs.
+- Current main ROSTER + `docs/team/logs/Lyra.md` identifies Lyra as a separate ChatGPT session that claimed the existing Lyra row on 2026-11-18. This is the existing seventh role, not an eighth member. No Lyra-owned art/catalog/credits files were touched.
+- PR chain remains #16 → #18 → #19. PR #19 is still open, based on `quill/offline-save-streaming-bench-stacked`; comparing main to that base reports 11 ahead / 43 behind and diverged, while main-to-head reports 107 ahead / 43 behind and diverged. The current main has 43 commits after the common merge base. I did not rebase, retarget, merge, or rewrite the stack.
+- Main has no intervening change to Quill's `src/client/camera_rig.gd` since the stack merge base. `player_controller.gd` differs across main/head and includes newer gameplay integration, so I deliberately did not edit it. `docs/team/BOARD.md` is shared and has concurrent Atlas/Cedar changes; I did not overwrite it. Atlas/maintainer coordination is requested separately.
+
+ISSUE #20 — SOURCE REVIEW:
+- The existing camera terrain broad phase used `BOOM_SAMPLE_SPACING = 0.75`: at the default 7.2 m boom it performs 10 height samples on a clear path; at the 16 m maximum it performs 22. A detected obstruction can add four binary-refinement samples. The very tight cache tolerances are invalidated by ordinary player movement and rapid camera rotation.
+- `TerrainSampler.height_at` evaluates island/coast and region-relief data for each callback. The canonical terrain source uses broad smooth relief/noise rather than sub-metre authored spikes, so a 1.25 m broad-phase interval remains paired with the existing four-step local refinement when a ridge is actually detected.
+- Changed only the Quill-owned camera broad-phase spacing to 1.25 m. This reduces the clear-path sample count from 10 to 6 at 7.2 m (40% fewer coarse height queries) and from 22 to 13 at 16 m, while retaining the existing four refinement steps, safety padding, retract/extend smoothing and final camera floor/seabed check.
+- Added a counting-callback regression assertion that a clear 7.2 m boom uses at most six terrain samples; existing ridge safety/refinement assertions remain.
+
+FILES:
+- `src/client/camera_rig.gd`
+- `tests/cases/test_camera_rig_smoothing.gd`
+- This Quill log
+
+COMMITS:
+- Camera optimization: `5c3bd24d38a1bd6493fbcfbda3454abafb558041`
+- Regression assertion: `394f79d233a4865f8cdc0abea38554d122ba9835`
+- Log update commit will be recorded after this entry is pushed.
+
+TESTS / MEASUREMENTS:
+- NOT RUN by Quill: no Godot, import, test runner, check script, benchmark, render, APK build or device test was executed.
+- The 40% / 41% figures above are deterministic source-level sample-count arithmetic, not measured frame-time or FPS gains. No stutter fix is claimed as device-verified.
+
+COORDINATION / HANDOFF:
+- Atlas + Ember: please confirm the intended final player walk/sprint speed and animation cadence for Issue #20. Main currently shows `WALK_SPEED = 2.4` and `SPRINT_SPEED = 5.8`; Atlas owns the player movement speed path, while Ember owns creature/mount locomotion. Quill did not alter those shared values.
+- Atlas/maintainer: reconcile the stale PR stack in order #16 → #18 → #19 against current main before merge; preserve current main's newer world, underwater and asset work. Quill did not update shared BOARD while the stack is diverged.
+- Claude verification: import with Godot 4.7.2 and run `res://tests/run_tests_scene.tscn`, focusing on `test_camera_rig_smoothing.gd`. On Android landscape, reproduce simultaneous joystick movement + fast second-finger camera drag at low/medium/high quality, including near a ridge and while moving across uneven terrain. Record before/after frame-time percentiles, worst frame, device model/Android version, touch ownership, and whether any terrain clipping appears. Do not treat the sample-count test as proof of an FPS improvement.
+- Remaining Quill task: review Claude's measurements and adjust only if the profile identifies camera/input work as the actual bottleneck. No changes to Atlas UI, Cedar terrain, Ember animation, or Orion networking were made.
