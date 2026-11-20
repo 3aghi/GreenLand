@@ -139,11 +139,28 @@ func submit(player_id: String, cmd: Dictionary) -> Dictionary:
 	var type := str(cmd.get("type", ""))
 	if not _handlers.has(type):
 		return fail("unknown_command")
+	var bad := _bad_args(cmd)
+	if bad != "":
+		return fail("bad_args")
 	var handler: Callable = _handlers[type]
 	var result = handler.call(self, player_id, cmd)
 	if typeof(result) != TYPE_DICTIONARY:
 		return fail("handler_error")
 	return result
+
+## Argument type guard: handlers use int()/bool()/str() on these keys and crash on null/arrays/dicts.
+const _NUMBER_KEYS := ["count", "amount", "level", "yaw", "seq", "x", "z", "map_id"]
+const _STRING_KEYS := ["item_id", "recipe_id", "building_id", "node_id", "structure_id", "creature_id", "shop_id", "beacon_id", "dungeon_id", "ability_id", "text", "id", "bag_id", "target_id"]
+func _bad_args(cmd: Dictionary) -> String:
+	for k in cmd:
+		var key := str(k)
+		var v: Variant = cmd[k]
+		if key in _NUMBER_KEYS and not (v is int or v is float or v is String and str(v).is_valid_float()): return key
+		if key in _NUMBER_KEYS and v is float and not is_finite(v): return key
+		if key in _STRING_KEYS and not (v is String or v is StringName): return key
+		if key == "pos" and not (v is Vector3 and is_finite(v.x) and is_finite(v.y) and is_finite(v.z)): return key
+		if key == "enabled" and not (v is bool or v is int): return key
+	return ""
 
 func spawn_point() -> Vector3:
 	return Vector3(0.0, TerrainSampler.height_at(world.world_seed, 0.0, 0.0), 0.0)
