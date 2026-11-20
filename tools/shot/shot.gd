@@ -19,6 +19,7 @@ func _ready() -> void:
 	_panel = args[6] if args.size() > 6 else ""
 	SettingsStore.set_value("character", "gender", gender)
 	SettingsStore.set_value("character", "outfit", outfit)
+	if OS.get_environment("GL_HERO") != "": SettingsStore.set_value("character", "hero", OS.get_environment("GL_HERO"))
 	_flow = AppFlow.new()
 	add_child(_flow)
 	await get_tree().process_frame

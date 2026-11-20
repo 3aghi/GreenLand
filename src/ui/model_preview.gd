@@ -55,8 +55,8 @@ func show_player(player: Dictionary, data: GameData = null) -> void:
 	var outfit := str(player.get("outfit", "starter"))
 	var avatar := PlaceholderFactory.make_player("preview", gender, outfit)
 	if data != null and bool(player.get("show_armor", false)): WornArmor.apply(PlaceholderFactory.parts_of(avatar), player.get("equip", {}), data)
-	_look_height = 0.92
-	_camera_distance = 4.7
+	_look_height = 0.9
+	_camera_distance = 2.3
 	_set_model(avatar, 0.95)
 
 func show_creature(creature_type: String) -> void:

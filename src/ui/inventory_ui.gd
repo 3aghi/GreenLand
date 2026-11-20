@@ -178,7 +178,7 @@ func _refresh_equipment() -> void:
 		var slot := str(slot_value)
 		var is_armor := slot in ["head", "chest", "legs", "feet"]
 		if gear_mode == "clothes" and is_armor: continue
-		if gear_mode == "armor" and not is_armor: continue
+		# Weapon and tool stay visible in both views; the head/chest/legs/feet slots belong to the armour view.
 		var item_id := str(equip.get(slot, ""))
 		var tile: ItemTile
 		if item_id.is_empty():

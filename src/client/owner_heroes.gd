@@ -21,9 +21,11 @@ const HEROES := [
 		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
 	{"id": "rin", "emote": "curtsy", "gender": "female", "name": "Rin", "fa": "رین", "file": "rin.glb", "height": 1.66, "vrm": true, "flip": true,
 		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
-	# Hanieh: the owner's "golden lady" model (GoldenDressGirl.fbx) built by tools/owner_chars into a rigged GLB (90k triangles,
-	# red hair, golden gown); not a VRM, so it uses the contract-bone rig the pipeline writes.
-	{"id": "hanieh", "emote": "curtsy", "gender": "female", "name": "Hanieh", "fa": "هانیه", "file": "golden_girl.glb", "dir": "res://assets/characters/owner/", "height": 1.72, "vrm": false, "flip": false,
+	# Hanieh: red-haired lady in a golden gown. Built on Rin's properly rigged VRM (full walk/run/emote set, bouncing hair) with the
+	# materials tinted at load time. (The standalone GoldenDressGirl GLB from tools/owner_chars is kept on disk but its auto-rigged skirt
+	# shreds into strips while moving, so it is not used.)
+	{"id": "hanieh", "emote": "curtsy", "gender": "female", "name": "Hanieh", "fa": "هانیه", "file": "rin.glb", "height": 1.68, "vrm": true, "flip": true,
+		"tints": {"hair": Color(1.9, 0.45, 0.3), "tops": Color(1.25, 0.88, 0.22), "bottoms": Color(0.35, 0.05, 0.1), "shoes": Color(0.55, 0.36, 0.14)},
 		"gait": {"stride": 0.94, "pelvis_yaw": 1.3, "pelvis_roll": 1.35, "torso_yaw": 0.8, "arm": 0.75, "elbow": 0.12, "sway": 1.4, "move_amp": 0.9}},
 ]
 ## Standard VRM humanoid bones behind the contract names the animation layer uses.

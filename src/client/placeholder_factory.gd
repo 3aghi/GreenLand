@@ -911,14 +911,22 @@ static func _make_structure(id: String) -> Node3D:
 			var env := _sphere(1.0, Color("#C9484E"), Vector3(0, 4.6, 0))
 			env.scale = Vector3(1.8, 1.5, 4.2)
 			n.add_child(env)
-			n.add_child(_box(Vector3(1.5, 0.7, 3.2), wood, Vector3(0, 1.4, 0)))
-			n.add_child(_box(Vector3(2.4, 0.08, 3.6), dark_wood, Vector3(0, 0.95, 0)))
+			var gondola: PackedScene = load("res://assets/models/structures/vessel_skiff.glb") as PackedScene if ResourceLoader.exists("res://assets/models/structures/vessel_skiff.glb") else null
+			if gondola != null:
+				# A real boat hull as the gondola (library pirate kit), hung under the envelope.
+				var hull := gondola.instantiate() as Node3D
+				hull.scale = Vector3.ONE * 0.62
+				hull.position = Vector3(0, 0.95, 0)
+				n.add_child(hull)
+			else:
+				n.add_child(_box(Vector3(1.5, 0.7, 3.2), wood, Vector3(0, 1.4, 0)))
+			n.add_child(_box(Vector3(2.4, 0.08, 3.6), dark_wood, Vector3(0, 1.75, 0)))   # rigging ring the ropes tie to
 			n.add_child(_box(Vector3(0.1, 1.6, 1.4), Color("#8A2E34"), Vector3(0, 4.8, 4.3)))
 			n.add_child(_box(Vector3(2.6, 0.1, 1.0), Color("#8A2E34"), Vector3(0, 4.6, 4.2)))
 			n.add_child(_cyl(0.15, 0.15, 0.9, Color("#33363D"), Vector3(0, 1.5, 1.9), 8))
 			for sx in [-0.6, 0.6]:
 				for sz in [-1.2, 1.2]:
-					n.add_child(_cyl(0.05, 0.05, 2.0, dark_wood, Vector3(sx, 2.2, sz), 5))   # rigging up to the envelope
+					n.add_child(_cyl(0.05, 0.05, 2.0, dark_wood, Vector3(sx, 2.8, sz), 5))   # rigging up to the envelope
 		"boat_dock":
 			for k in 6:
 				n.add_child(_box(Vector3(1.6, 0.14, 0.5), wood, Vector3(0, 0.45, float(k) * 0.55 - 1.4)))

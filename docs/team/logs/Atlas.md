@@ -178,3 +178,7 @@ Also (Nova's idle P1): 8 gatherable flowers/mushrooms (rose, daisy, buttercup, l
 
 ## Release-candidate sweep (Atlas, 2026-11-20)
 Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-free build for his Telegram channel). Found by running the real game under xvfb (tools/shot/shot.tscn): AppFlow called WorldView.set_graphics_quality which no longer existed after a partial Quill LOD merge -> 31 script errors per run; fixed. Localization used-vs-defined scan clean (2006 keys en=fa), integration_audit clean (only example_berry_jam unsourced), progression_audit 310/310. Tip: scan `godot --path . res://tools/shot/shot.tscn -- out.png` output for "SCRIPT ERROR" before each release.
+
+## 2026-11-20 pm — release prep (Atlas)
+- Hanieh: the standalone golden_girl.glb (static FBX, auto-rigged) shreds its skirt while moving and shows no arms (seen in game via GL_HERO=hanieh shot.gd). Hanieh is back on Rin's VRM with gold top tint and red hair; golden_girl.glb stays on disk. A proper fix needs a skeleton in the source art or Blender (not available here). shot.gd now takes GL_HERO.
+- Bag: preview camera closer, weapon and tool slots shown in both gear views. Vessels: Kenney truck (CC0) as steam car, airship gondola uses the skiff hull. docs/RELEASE_NOTES_FA.md for the Telegram channel. 7190 tests green.
