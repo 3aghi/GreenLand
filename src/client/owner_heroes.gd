@@ -253,15 +253,17 @@ static func attach_idle(character: Node3D) -> void:
 	ticker.driver.set_state("idle", 0.0)
 
 ## Lobby: tapping the stage plays the hero's next showcase animation (wave, cheer, dance, own emote, sword, bow, jump ...), then idle.
-const PREVIEW_MOVES := ["wave", "cheer", "dance", "@own", "slash", "bow", "jump", "idle"]
+const PREVIEW_MOVES_MALE := ["wave", "cheer", "@own", "slash", "punch", "bow", "jump", "idle"]
+const PREVIEW_MOVES_FEMALE := ["wave", "cheer", "dance", "@own", "bow", "jump", "idle"]
 
 static func preview_next(character: Node3D) -> String:
 	if character == null: return ""
 	var ticker := character.get_node_or_null("IdleTicker") as OwnerIdle
 	if ticker == null: return ""
-	var i := (int(character.get_meta("preview_i", -1)) + 1) % PREVIEW_MOVES.size()
+	var moves: Array = PREVIEW_MOVES_MALE if gender_of(str(character.get_meta("hero", ""))) == "male" else PREVIEW_MOVES_FEMALE
+	var i := (int(character.get_meta("preview_i", -1)) + 1) % moves.size()
 	character.set_meta("preview_i", i)
-	var st := str(PREVIEW_MOVES[i])
+	var st := str(moves[i])
 	if st == "@own": st = str(get_def(str(character.get_meta("hero", ""))).get("emote", "cheer"))
 	ticker.driver.set_state(st, 0.0)
 	return st

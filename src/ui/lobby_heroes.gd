@@ -28,6 +28,64 @@ const HEROES := [
 	{"id": "animated_woman", "name": "Wanderer", "fa": "سرگردان", "path": "res://assets/models/heroes/animated_woman.glb"},
 ]
 
+## Gender of the ready-made (non-owner) heroes; owner heroes read theirs from OwnerHeroes; "custom" shows for both.
+const MODEL_GENDER := {"adventurer": "male", "soldier": "male", "suit": "male", "worker": "male",
+	"witch": "female", "medieval": "female", "punk": "female", "sci_fi_character": "female", "animated_woman": "female"}
+
+static func gender_of(index: int) -> String:
+	var e := entry(index)
+	var id := str(e["id"])
+	if id == CUSTOM: return "both"
+	if bool(e.get("owner", false)): return OwnerHeroes.gender_of(id)
+	return str(MODEL_GENDER.get(id, "female"))
+
+static func matches(index: int, gender: String) -> bool:
+	var g := gender_of(index)
+	return g == "both" or g == gender
+
+## Indices of the heroes shown for a gender (the lobby male/female switch).
+static func indices_for(gender: String) -> Array:
+	var out := []
+	for i in HEROES.size():
+		if matches(i, gender): out.append(i)
+	return out
+
+## Next hero index within the gender's list (direction +1/-1, wraps).
+static func step_in(index: int, direction: int, gender: String) -> int:
+	var list := indices_for(gender)
+	var pos := list.find(wrap_index(index))
+	if pos < 0: return list[0]
+	return int(list[posmod(pos + direction, list.size())])
+
+static func dots_for(index: int, gender: String) -> String:
+	var parts: Array[String] = []
+	for i in indices_for(gender):
+		parts.append("●" if i == wrap_index(index) else "○")
+	return " ".join(parts)
+
+## Showcase clips of the ready-made rigs (tap on stage), per gender, then back to idle.
+const MODEL_MOVES_MALE := ["Wave", "Sword_Slash", "Punch_Right", "Interact", "Roll"]
+const MODEL_MOVES_FEMALE := ["Wave", "Interact", "Kick_Right", "Idle_Sword", "Roll"]
+
+static func play_next_move(model: Node, gender: String) -> String:
+	var players := model.find_children("*", "AnimationPlayer", true, false)
+	if players.is_empty(): return ""
+	var ap := players[0] as AnimationPlayer
+	var moves: Array = MODEL_MOVES_MALE if gender == "male" else MODEL_MOVES_FEMALE
+	var i := (int(model.get_meta("move_i", -1)) + 1) % moves.size()
+	model.set_meta("move_i", i)
+	for clip in ap.get_animation_list():
+		if str(clip).ends_with("|" + str(moves[i])) or str(clip) == str(moves[i]):
+			ap.get_animation(clip).loop_mode = Animation.LOOP_NONE
+			ap.play(clip)
+			if not ap.animation_finished.is_connected(_back_to_idle.bind(model)):
+				ap.animation_finished.connect(_back_to_idle.bind(model), CONNECT_ONE_SHOT)
+			return str(moves[i])
+	return ""
+
+static func _back_to_idle(_name: StringName, model: Node) -> void:
+	if is_instance_valid(model): play_idle(model)
+
 static func count() -> int:
 	return HEROES.size()
 

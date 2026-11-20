@@ -35,6 +35,8 @@ func _ready() -> void:
 	var saved_hero := str(SettingsStore.get_value("character", "hero", ""))
 	if saved_hero == "": saved_hero = OwnerHeroes.default_id(str(SettingsStore.get_value("character", "gender", "male")))
 	hero_index = LobbyHeroes.index_of(saved_hero)
+	if not LobbyHeroes.matches(hero_index, _gender()):
+		hero_index = LobbyHeroes.index_of(OwnerHeroes.default_id(_gender()))
 	_build_backdrop()
 	_build_character_preview()
 	_build_title()
@@ -181,8 +183,12 @@ func _build_hero_switcher() -> void:
 	next.pressed.connect(_step_hero.bind(1))
 	row.add_child(next)
 
+func _gender() -> String:
+	if gender_select != null: return "female" if gender_select.selected == 1 else "male"
+	return "female" if str(SettingsStore.get_value("character", "gender", "male")) == "female" else "male"
+
 func _step_hero(direction: int) -> void:
-	hero_index = LobbyHeroes.wrap_index(hero_index + direction)
+	hero_index = LobbyHeroes.step_in(hero_index, direction, _gender())
 	SettingsStore.set_value("character", "hero", str(LobbyHeroes.entry(hero_index)["id"]))
 	_refresh_preview()
 
@@ -209,9 +215,14 @@ func _on_stage_input(event: InputEvent) -> void:
 
 func _tap_preview() -> void:
 	var holder := preview_character
+	var played := false
 	for c in holder.get_children():
 		if c is Node3D and (c as Node3D).has_meta("hero"):
 			OwnerHeroes.preview_next(c as Node3D)
+			played = true
+	if not played and not LobbyHeroes.is_custom(hero_index):
+		for c in holder.get_children():
+			LobbyHeroes.play_next_move(c, _gender())
 
 func _build_side_actions() -> void:
 	var panel := _panel(Vector2(22, 244), Vector2(280, 0), Vector2(0, 0))
@@ -303,8 +314,7 @@ func _refresh_preview() -> void:
 	if hero_name_label != null:
 		hero_name_label.text = str(entry["name"])
 		hero_sub_label.text = str(entry["fa"])
-		hero_dots_label.text = LobbyHeroes.dots(hero_index)
-	if gender_select != null: gender_select.disabled = not custom
+		hero_dots_label.text = LobbyHeroes.dots_for(hero_index, _gender())
 	if outfit_select != null: outfit_select.disabled = not custom
 	var node: Node3D = null
 	if LobbyHeroes.is_owner(hero_index):
@@ -329,7 +339,11 @@ func _refresh_preview() -> void:
 	lobby_ambience.show_hero(node)
 
 func _on_gender_selected(index: int) -> void:
-	SettingsStore.set_value("character", "gender", "female" if index == 1 else "male")
+	var g := "female" if index == 1 else "male"
+	SettingsStore.set_value("character", "gender", g)
+	if not LobbyHeroes.matches(hero_index, g):   # switching gender shows that gender's characters
+		hero_index = LobbyHeroes.index_of(OwnerHeroes.default_id(g))
+		SettingsStore.set_value("character", "hero", str(LobbyHeroes.entry(hero_index)["id"]))
 	_refresh_preview()
 
 func _on_outfit_selected(index: int) -> void:
