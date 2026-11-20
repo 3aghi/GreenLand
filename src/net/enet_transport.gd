@@ -13,6 +13,8 @@ var _known_peers: Dictionary = {}
 var _client_connected := false
 var _connect_started_ms := 0
 var _closed := false
+var _joined_ids: Array = []
+var _left_ids: Array = []
 
 func start_host(port: int, max_clients: int = MAX_CLIENTS) -> int:
 	close()
@@ -21,6 +23,9 @@ func start_host(port: int, max_clients: int = MAX_CLIENTS) -> int:
 	if err != OK:
 		_peer = null
 		return err
+	# ENetMultiplayerPeer has no get_peers(); peers are reported through its own signals.
+	_peer.peer_connected.connect(func(id: int) -> void: _joined_ids.append(id))
+	_peer.peer_disconnected.connect(func(id: int) -> void: _left_ids.append(id))
 	_host = true
 	_closed = false
 	return OK
@@ -64,15 +69,14 @@ func poll() -> void:
 
 func _update_peer_signals() -> void:
 	if _host:
-		var current: Array = Array(_peer.get_peers())
-		for peer_id in current:
-			if not _known_peers.has(peer_id):
-				_known_peers[peer_id] = true
-				peer_connected.emit(int(peer_id))
-		for peer_id in _known_peers.keys():
-			if not current.has(peer_id):
-				_known_peers.erase(peer_id)
-				peer_disconnected.emit(int(peer_id))
+		while not _joined_ids.is_empty():
+			var joined := int(_joined_ids.pop_front())
+			_known_peers[joined] = true
+			peer_connected.emit(joined)
+		while not _left_ids.is_empty():
+			var left := int(_left_ids.pop_front())
+			_known_peers.erase(left)
+			peer_disconnected.emit(left)
 	else:
 		var status := _peer.get_connection_status()
 		if status == MultiplayerPeer.CONNECTION_CONNECTED and not _client_connected:
@@ -90,6 +94,8 @@ func close() -> void:
 		_peer.close()
 	_peer = null
 	_known_peers.clear()
+	_joined_ids.clear()
+	_left_ids.clear()
 	_client_connected = false
 	_connect_started_ms = 0
 	_closed = true
@@ -99,4 +105,4 @@ func is_host() -> bool:
 
 func peers() -> Array:
 	if _peer == null or not _host: return [Protocol.SERVER_PEER_ID] if _client_connected else []
-	return Array(_peer.get_peers())
+	return _known_peers.keys()
