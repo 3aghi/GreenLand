@@ -84,3 +84,15 @@ NEXT: Claude import و رندر ۹ مدل را بررسی کند؛ Cedar جای�
 - Hanieh مستقل همچنان باز است: گزینه‌های `modular_women` که در INDEX ثبت شده‌اند walk/run ندارند و rig آن‌ها با VRM/J_Bip retarget فعلی تأیید نشده است؛ هیچ مدل Rin-tint یا فایل Atlas تغییر نکرد.
 
 NEXT: Claude دو مدل را در Godot/model viewer import و از نظر جهت، اندازه، pivot، زمین و clearance بازبینی کند. سپس Hanieh را فقط با مدل مستقل دارای اسکلت و locomotion سازگار ادامه بده؛ اگر candidate مناسب نیست، انتخاب را عقب بینداز و Rin را recolor نکن.
+
+
+## 2026-11-20 — original gameplay SFX starter pack
+
+- Audited the current `main`, owner release-freeze directive, team README, ROSTER, BOARD, NEXT_AI_PROMPT, Lyra brief, and the latest log from all seven members before selecting work.
+- Added four original, deterministic procedural WAV effects: `ui_click.wav` (0.075 s), `footstep_grass.wav` (0.145 s), `hit_soft.wav` (0.13 s), and `gather_pickup.wav` (0.24 s). Each is mono 22.05 kHz / 16-bit PCM; no third-party samples or recordings were used.
+- Registered the four event keys in `assets/audio/catalog.json`; `AudioManager.play_sfx()` already resolves event IDs through this catalog, so no runtime script or Quill-owned file was edited.
+- Added provenance and format notes to `assets/CREDITS.md` and the Lyra task/Claude verification handoff to `docs/team/BOARD.md`.
+- Repository code search found no `play_sfx()` call sites outside the method definition. The assets are catalogued but not yet triggered by gameplay; event wiring belongs with the runtime owner (Quill/Atlas).
+- No Godot import, playback, render, tests, or build were run by Lyra, in accordance with the owner’s GPT execution rule. Awaiting Claude import/audio review.
+
+NEXT: Quill to connect the existing UI, footstep, hit, and gather events to `AudioManager.play_sfx()`; Claude to import and audition all four clips and check mobile playback.

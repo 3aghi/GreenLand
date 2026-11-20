@@ -50,3 +50,13 @@ no third-party material). Style inspired by 16-bit console FM/PSG sound; no melo
 
 - `models/structures/dungeon_door.glb` — Cube World Kit `metal_door`, 72 triangles, copied unchanged from the owner-supplied `source_assets/model_library/cube_world_kit/metal_door.glb`. Project-use approval: owner-confirmed 2026-11-14; no public licence is asserted where the supplied archive contains none.
 - `models/structures/dungeon_exit.glb` — Ultimate Fantasy RTS `castle_gate`, 2,064 triangles, reuses the same source GLB blob already installed as `models/structures/map_portal.glb`. Project-use approval: owner-confirmed 2026-11-14; no public licence is asserted where the supplied archive contains none.
+
+
+## Original sound effects (assets/audio/sfx)
+
+Four original, procedurally synthesized sound effects authored by Lyra (ChatGPT) for GreenLand on 2026-11-20. Generated directly as 22.05 kHz, mono, 16-bit PCM WAV; no third-party samples or recordings are used.
+
+- `ui_click.wav` — short, soft two-tone interface click.
+- `footstep_grass.wav` — restrained low-impact grassy footstep.
+- `hit_soft.wav` — brief, non-graphic low-frequency contact cue.
+- `gather_pickup.wav` — two-note resource collection chime.

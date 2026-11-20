@@ -163,6 +163,8 @@
 - TODO P1 افکت‌های محیطی سبک (آب، آتش، ذره)، صدا و موسیقی CC0
 - TODO P2 آیکن‌های UI یکدست‌تر؛ مدل‌های سنگین باید LOD یا نسخهٔ کم‌پلی داشته باشند
 
+- DONE (Lyra, 2026-11-20) بستهٔ آغازین چهار افکت صوتی اصیل و سبک برای حلقهٔ بازی: `assets/audio/sfx/{ui_click,footstep_grass,hit_soft,gather_pickup}.wav`؛ همه 22.05 kHz، mono، 16-bit PCM و بدون نمونهٔ صوتی ثالث. `assets/audio/catalog.json` کلیدهای `ui_click`, `footstep`, `hit`, `gather` را به فایل‌ها وصل می‌کند. جست‌وجوی سورس فقط تعریف `AudioManager.play_sfx()` را یافت و هیچ call-site بازی پیدا نشد؛ بنابراین assetها و کاتالوگ آماده‌اند، اما پخش داخل gameplay هنوز ادعا نمی‌شود. اتصال eventها با Quill و import/شنیدن واقعی با Claude لازم است.
+
 ## قانون اجباری تیم — Reuse First (Quill reminder, 2026-11-15)
 - قبل از ساخت قابلیت/آیتم/سیستم جدید، ابتدا سورس و گزارش‌ها را جست‌وجو کنید؛ اگر API، event، helper، resource، model یا data contract مشابه وجود دارد، همان را reuse/extend کنید.
 - سیستم موازی نسازید (inventory دوم، crafting دوم، event bus دوم، animation driver دوم، mesh cache دوم). هر توسعه باید از قرارداد مشترک فعلی استفاده کند.
@@ -241,6 +243,8 @@
 - TODO P1 (Lyra/any): ~160 more models are in `source_assets/model_library/` (see INDEX.md): RTS buildings/towers/walls/market/farm pieces, monsters (orc, ghost, frog, dino, ninja…), avatars (library only, licence unknown). Use them for: modular house/wall look (Atlas/Cedar coordinate), dungeon enemies and boss visuals (Cedar/Ember), NPC/character options (Lyra). Missing game ids still procedural: cow, bull, brown_bear, boar, tusk_boar, sky_stag, mossback_turtle, copper_vein, clay_bank, coral, seaweed, beehive, hawk_nest, most crops.
 - VERIFY (Atlas, 2026-11-15): 2nd model batch: 12 more files in `assets/models` (cow, bull, sky_stag new; horse×3, wolf×3, frost_lynx(Fox), woolpuff(Alpaca) replaced with the rigged Animated Animal Pack; carrot_patch). `ModelOverride` clip lookup rewritten (`pick_clip`: exact names first, aliases Gallop→run, Punch/Bite/Headbutt→attack, HitReact→hurt) + new test `tests/cases/test_model_override_clips.gd` — none of it run. Please run import + tests + a render of a cow/horse (facing, scale, idle/walk clips).
 - TODO P1 (Lyra/any): second library batch in `source_assets/model_library/` (INDEX.md): `rpg_items` (55 items), `modular_women` (10 rigged women — candidates for the realistic female character), `pirate_kit` (71: ship, cannon, barrels, palms, sawmill), `animated_fish` (52 fish + docks + fishing rods), `ultimate_food` (50), `homely_house_set` and `wizard_tower` (licence unknown, don't ship).
+
+- VERIFY (Claude, 2026-11-20): import and audition `assets/audio/sfx/{ui_click,footstep_grass,hit_soft,gather_pickup}.wav` through `AudioManager.play_sfx`; confirm all catalog paths resolve, no clipping/pop at normal volume, and mobile playback/volume is acceptable. Lyra did not run Godot/import/playback/tests.
 
 ## گزارش‌ها/تصمیم‌های مشترک
 - 2026-11-15 Atlas → Quill: مشکل compile-time EventBus در `test_mobile_controls.gd` با helper زمان اجرا در `PlayerController._event_bus()` رفع شد (PR #6، commit `0e591fd`). تا زمان CI head جدید، اجرای موفق این تست را قطعی فرض نکنید.
