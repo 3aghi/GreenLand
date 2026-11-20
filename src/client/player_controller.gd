@@ -208,7 +208,8 @@ func _step(move: Vector3) -> void:
 
 func _solid_at(pos: Vector3) -> bool:
 	var lv := get_tree().get_first_node_in_group("landmark_view") as LandmarkView if is_inside_tree() else null
-	return lv != null and lv.is_blocked(pos.x, pos.z)
+	if lv != null and lv.is_blocked(pos.x, pos.z): return true
+	return SolidObstacles.blocked(client.mirror.structures, client.mirror.nodes, pos.x, pos.z)
 
 func _mount_speed() -> float:
 	var me: Dictionary = client.mirror.players.get(client.player_id, {})

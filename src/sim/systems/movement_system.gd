@@ -94,8 +94,11 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	move_speed *= Encumbrance.speed_mult(sim.data, p)
 	# Buildings and walls are solid on the host too (a client may not walk through them); someone already
 	# standing inside one (old save, spawn) may still walk out.
-	if not flying and not drive_air and mount_id.is_empty() and LandmarkColliders.blocked(target_pos.x, target_pos.z) \
-			and not LandmarkColliders.blocked(float((p["pos"] as Vector3).x), float((p["pos"] as Vector3).z)):
+	var map_id := int(p.get("map_id", 1))
+	var cur_xz: Vector3 = p["pos"]
+	if not flying and not drive_air and mount_id.is_empty() \
+			and (LandmarkColliders.blocked(target_pos.x, target_pos.z) or SolidObstacles.blocked(sim.world.structures, sim.world.nodes, target_pos.x, target_pos.z, map_id)) \
+			and not (LandmarkColliders.blocked(cur_xz.x, cur_xz.z) or SolidObstacles.blocked(sim.world.structures, sim.world.nodes, cur_xz.x, cur_xz.z, map_id)):
 		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": p["pos"], "yaw": p["yaw"], "to": pid})
 		return Simulation.fail("blocked")
 	var allowed := move_speed * float(ticks) * Simulation.TICK_DT + Rules.MOVE_SLACK
