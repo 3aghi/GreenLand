@@ -116,7 +116,7 @@ func set_target(pos: Vector3) -> void:
 	direction.y = 0.0
 	_has_target = direction.length_squared() > ARRIVAL_DISTANCE * ARRIVAL_DISTANCE or absf(pos.y - position.y) > 0.15     # swimmers / flyers also move vertically
 	if _has_target:
-		_target_yaw = atan2(-direction.x, -direction.z)
+		if _turn_hold <= 0.0: _target_yaw = atan2(-direction.x, -direction.z)    # a fight look-at keeps priority (see _process)
 	elif not animation.is_busy():
 		animation.set_state("idle", 0.0)
 
@@ -196,6 +196,14 @@ func _process(delta: float) -> void:
 		animation.update(delta)       # keep falling over; never stand up into a walk cycle
 		return
 	var previous_position := position
+	if _turn_hold > 0.0 and _has_target and not animation.is_busy():
+		# Owner bug: a creature that was just hit kept facing the player (turn hold) while it ran away, so it
+		# backed off facing me. When it is travelling more than ~100 degrees away from its facing, it turns to run.
+		var run_dir := _target - position
+		run_dir.y = 0.0
+		if run_dir.length_squared() > 0.01:
+			var forward := Vector3(-sin(rotation.y), 0.0, -cos(rotation.y))
+			if forward.dot(run_dir.normalized()) < -0.17: _turn_hold = 0.0
 	if _turn_hold > 0.0:
 		_turn_hold -= delta
 		rotation.y = lerp_angle(rotation.y, _target_yaw, 1.0 - exp(-14.0 * delta))

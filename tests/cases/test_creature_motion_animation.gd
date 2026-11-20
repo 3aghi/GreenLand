@@ -54,3 +54,18 @@ func run(t: TestCtx) -> void:
 
 	view.free()
 	slow.free()
+
+	# Owner bug: a creature that was just hit turns to face the player and used to keep facing it while fleeing.
+	var flee := CreatureView.new()
+	flee.face_toward(Vector3(0, 0, 5), true)        # the player stands behind it (+Z): it looks at the player
+	flee.set_target(Vector3(0, 0, -6))              # and then runs away (-Z)
+	for i in 10:
+		flee._process(0.05)
+	t.check(absf(wrapf(flee.rotation.y, -PI, PI)) < 0.8, "a fleeing creature turns to run instead of backing away (yaw=%s)" % str(flee.rotation.y))
+	# but a creature that is attacking keeps looking at its target while it shuffles
+	var fighter := CreatureView.new()
+	fighter.face_toward(Vector3(0, 0, 5), true)
+	fighter.animation.set_state("attack", 1.0)
+	fighter.set_target(Vector3(0, 0, -0.5))
+	fighter._process(0.016)
+	t.check(absf(absf(wrapf(fighter.rotation.y, -PI, PI)) - PI) < 0.3, "an attacking creature keeps facing its target (yaw=%s)" % str(fighter.rotation.y))
