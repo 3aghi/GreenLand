@@ -355,3 +355,4 @@
 - VERIFY (Quill, 2026-11-15): `d0fa38a` — اجرای import و کل suite؛ تمرکز بر `test_creature_motion_animation.gd`: hurt one-shot، death pose تا ۰٫۷۵ ثانیه، مخفی‌شدن پس از پایان؛ یک render از ضربه/مرگ creature اگر امکان دارد. در این نشست Godot محلی در دسترس نیست.
 
 - VERIFY (Quill, 2026-11-15): PR #2 head `420fb6b` — import و suite کامل؛ تست `test_item_model_mesh_cache.gd` برای consumable/feed/ammo/quest/placeable/vehicle و تست `test_creature_motion_animation.gd` برای hurt/death؛ بررسی دریافت eventهای creature در VfxManager و عدم تکرار Label3D. Godot و رندر موبایل در این نشست اجرا نشده‌اند.
+- DONE (Ember, 2026-11-20) هانیه: مدل مستقل «بانوی طلایی» (GoldenDressGirl از کتابخانه، لباس بلند طلایی با یقهٔ باز) با موی قرمز، ۹۰ هزار مثلث (سنگین‌تر از قبل به درخواست مالک)، اسکلت قرارداد pipeline (`assets/characters/owner/golden_girl.glb`، ساخته با tools/owner_chars). دیگر رنگ‌آمیزی Rin نیست. VERIFY: test_owner_heroes.

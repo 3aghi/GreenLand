@@ -52,3 +52,7 @@ DONE (2026-11-19): loopback ping bug (Orion P0): NetPump answers local pings in 
 DONE: FPS in top-right HUD, ping only online; water plants (reed_patch, moonbloom_plant) only in shallows + stranded ones removed; NodeModels (17 dedicated node models); tools/bench/sim_systems_bench.gd.
 PERF: sim total 0.66 ms/tick (SurvivalSystem 0.22 biggest), headless frame 6.9 ms avg; start scene 645 draw calls / 199k primitives. One landmark GLB ("RootNode") has 292 meshes — candidate to merge (needs a device check). No on-device FPS data yet.
 NEXT: item-in-hand / equipment 3D models review, merge landmark meshes, phone FPS measurement.
+
+## 2026-11-20 — Ember — Hanieh hero
+DONE: built GoldenDressGirl via tools/owner_chars (90k tris, red hair palette in landmarks.py) -> assets/characters/owner/golden_girl.glb; OwnerHeroes entry per-hero "dir" and non-VRM rig; test updated. 6919 tests green.
+PROBLEMS: face has no texture detail (flat skin); sleeves puffy. Weapon/tool/clothing model review still TODO.

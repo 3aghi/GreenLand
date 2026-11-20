@@ -17,7 +17,7 @@ CHARACTERS = {
                   palette=dict(cloth="#8566c9", skin="#f2cdb6", hair="#f0ecfa", boots="#5a3f4f", trim="#8566c9")),
     "GoldenDressGirl": dict(COMMON, height=1.72, gender="female", uid="golden_girl", fa="بانوی طلایی", en="Golden Lady",
                             skirt_hem_y=0.12, skin_leg_top=0.52, arm_down_deg=20, material=dict(metallic=0.25, roughness=0.5),
-                            palette=dict(cloth="#d3a63a", skin="#f0c8ae", hair="#4a3224", boots="#6b4a1e", trim="#f2dc8a")),
+                            palette=dict(cloth="#d3a63a", skin="#f0c8ae", hair="#b3261e", boots="#6b4a1e", trim="#f2dc8a")),
     "WhiteWeddingDressGirl": dict(COMMON, height=1.70, gender="female", uid="white_bride", fa="عروس سفید", en="White Bride",
                                   skirt_hem_y=0.15, arm_down_deg=24,
                                   palette=dict(cloth="#f2eee6", skin="#f3cfb8", hair="#c7a06a", boots="#d9d2c8", trim="#e8d9c0")),

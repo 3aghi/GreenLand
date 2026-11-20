@@ -18,9 +18,10 @@ func run(t) -> void:
 		if c == null: continue
 		var skel := c.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 		var missing := []
-		for b in OwnerHeroes.VRM_MAP.values():
+		var needed: Array = OwnerHeroes.VRM_MAP.values() if bool(OwnerHeroes.get_def(id).get("vrm", false)) else ["pelvis", "spine", "chest", "neck", "head", "arm_l", "fore_l", "hand_l", "arm_r", "fore_r", "hand_r", "leg_l", "shin_l", "foot_l", "leg_r", "shin_r", "foot_r"]
+		for b in needed:
 			if skel.find_bone(str(b)) < 0: missing.append(b)
-		t.check(missing.is_empty(), "%s: all VRM humanoid bones exist %s" % [id, missing])
+		t.check(missing.is_empty(), "%s: all humanoid bones exist %s" % [id, missing])
 		var mi := c.find_children("*", "MeshInstance3D", true, false)
 		var tris := 0
 		for m in mi:
