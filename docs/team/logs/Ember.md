@@ -56,3 +56,8 @@ NEXT: item-in-hand / equipment 3D models review, merge landmark meshes, phone FP
 ## 2026-11-20 — Ember — Hanieh hero
 DONE: built GoldenDressGirl via tools/owner_chars (90k tris, red hair palette in landmarks.py) -> assets/characters/owner/golden_girl.glb; OwnerHeroes entry per-hero "dir" and non-VRM rig; test updated. 6919 tests green.
 PROBLEMS: face has no texture detail (flat skin); sleeves puffy. Weapon/tool/clothing model review still TODO.
+
+## 2026-11-20 — Ember — weapon/tool/armour visuals
+DONE: held models for torch/compass/cutlass/scythe/trident/harpoon; WornArmor (all 46 armour items now visible on the avatar; imported heroes whose body/head proxies sit at the origin use anchors under the root). 7175 tests green.
+PROBLEMS: worn pieces are static (do not bounce with chest/hips secondary motion); shield/cloak not yet checked in motion; rendered only on idle poses.
+NEXT: check worn armour while walking/running on a phone; fit for imported heroes (Hanieh).

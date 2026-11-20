@@ -20,6 +20,22 @@ func _ready() -> void:
 	add_child(sun)
 	var group := args[1] if args.size() > 1 else "creatures"
 	var x := 0.0
+	if group == "armor":
+		var d2 := GameData.new(); d2.load_all()
+		var sets := [
+			{"head": "leather_cap", "chest": "leather_tunic", "legs": "leather_pants", "feet": "leather_boots", "back": "survival_pack"},
+			{"head": "iron_helmet", "chest": "iron_plate", "legs": "iron_greaves", "feet": "iron_sabatons", "offhand": "reinforced_shield", "neck": "golden_amulet"},
+			{"head": "mythril_helm", "chest": "mythril_plate", "legs": "mythril_greaves", "feet": "mythril_sabatons", "hands": "mythril_gauntlets", "offhand": "mythril_shield"},
+			{"head": "dragon_helm", "chest": "dragon_plate", "legs": "dragon_greaves", "hands": "dragon_gauntlets", "back": "shadow_cloak"},
+			{"head": "crown_of_isles", "chest": "captains_coat", "feet": "sea_legs_boots", "back": "traveler_cloak"},
+		]
+		for i in sets.size():
+			var av := PlaceholderFactory.make_player("a%d" % i, "female" if i % 2 == 0 else "male", "starter")
+			add_child(av)
+			av.position = Vector3(x, 0, 0)
+			av.rotation.y = deg_to_rad(155 if i != 3 else 20)
+			WornArmor.apply(PlaceholderFactory.parts_of(av), sets[i], d2)
+			x += 1.6
 	if group == "weapons":
 		var d := GameData.new(); d.load_all()
 		for id in ["torch", "treasure_compass", "tempest_cutlass", "reaper_scythe", "stormcaller_trident", "harpoon", "steel_sword", "legend_bow"]:
@@ -51,8 +67,8 @@ func _ready() -> void:
 	var cam := Camera3D.new()
 	add_child(cam)
 	var w := maxf(x, 6.0)
-	cam.position = Vector3(w * 0.5 - 1.0, w * 0.12, w * 0.3)
-	cam.look_at(Vector3(w * 0.5 - 1.0, 1.0, 0))
+	cam.position = Vector3(w * 0.5 - 1.0, w * 0.12 if group != "armor" else 1.4, w * 0.3 if group != "armor" else 6.5)
+	cam.look_at(Vector3(w * 0.5 - 1.0, 0.9 if group == "armor" else 1.0, 0))
 	cam.fov = 55
 
 func _process(_d: float) -> void:

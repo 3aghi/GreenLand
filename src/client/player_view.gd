@@ -260,6 +260,7 @@ var _held_timer := 0.0
 func set_equipment(equip: Dictionary, data: GameData) -> void:
 	_equip = equip.duplicate()
 	_refresh_held(data)
+	if is_instance_valid(avatar) and data != null: WornArmor.apply(PlaceholderFactory.parts_of(avatar), _equip, data)       # helmets, plates, boots, cloaks, shields
 
 ## Switch which equipped item is shown in hand: "weapon" or "tool". Reverts to the weapon after 4 s.
 func show_held(slot: String, data: GameData) -> void:
