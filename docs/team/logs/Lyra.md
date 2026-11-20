@@ -96,3 +96,11 @@ NEXT: Claude دو مدل را در Godot/model viewer import و از نظر جه
 - No Godot import, playback, render, tests, or build were run by Lyra, in accordance with the owner’s GPT execution rule. Awaiting Claude import/audio review.
 
 NEXT: Quill to connect the existing UI, footstep, hit, and gather events to `AudioManager.play_sfx()`; Claude to import and audition all four clips and check mobile playback.
+
+
+## 2026-11-20 — Hanieh runtime status correction
+
+- Re-read current `main` after the release-prep commits. `src/client/owner_heroes.gd` still maps `hanieh` to `rin.glb` with material tints; this is a live runtime selection, not merely a stale historical note.
+- The independent `assets/characters/owner/golden_girl.glb` file exists (9,358,020 bytes), but Atlas's latest 2026-11-20 release-prep log reports skirt deformation and missing arms during locomotion, so it was removed from the active hero selection and Rin was restored.
+- This does not satisfy the owner's explicit requirement that Hanieh be an independent model. Lyra did not edit `src/client/owner_heroes.gd` or the Atlas/Ember-owned character pipeline. The blocker and exact handoff are recorded in the Lyra section of BOARD.
+- Next: Atlas + Ember need to repair the independent model's skeleton/weights or supply a separate rigged candidate; Lyra can then review the art asset and credits without replacing Hanieh with Rin.

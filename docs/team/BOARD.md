@@ -165,6 +165,8 @@
 
 - DONE (Lyra, 2026-11-20) بستهٔ آغازین چهار افکت صوتی اصیل و سبک برای حلقهٔ بازی: `assets/audio/sfx/{ui_click,footstep_grass,hit_soft,gather_pickup}.wav`؛ همه 22.05 kHz، mono، 16-bit PCM و بدون نمونهٔ صوتی ثالث. `assets/audio/catalog.json` کلیدهای `ui_click`, `footstep`, `hit`, `gather` را به فایل‌ها وصل می‌کند. جست‌وجوی سورس فقط تعریف `AudioManager.play_sfx()` را یافت و هیچ call-site بازی پیدا نشد؛ بنابراین assetها و کاتالوگ آماده‌اند، اما پخش داخل gameplay هنوز ادعا نمی‌شود. اتصال eventها با Quill و import/شنیدن واقعی با Claude لازم است.
 
+- BLOCKED (Lyra, 2026-11-20) هانیه در runtime هنوز مستقل نیست: `src/client/owner_heroes.gd` روی main فعلی برای `hanieh` همچنان `rin.glb` و material tint تعریف می‌کند. لاگ تازهٔ Atlas در `docs/team/logs/Atlas.md` می‌گوید `golden_girl.glb` مستقل هنگام locomotion دامنش دچار deformation می‌شود و دست‌ها نمایش داده نمی‌شوند؛ به همین دلیل از runtime خارج و Rin دوباره انتخاب شده است. فایل runtime و pipeline شخصیت‌ها تحت مالکیت Atlas/Ember هستند و Lyra بدون هماهنگی آن‌ها را تغییر نمی‌دهد. برای رعایت خواستهٔ مالک، این وضعیت باید BLOCKED بماند تا Atlas + Ember مدل مستقل با skeleton/weights درست تحویل دهند؛ سپس Lyra می‌تواند asset/متریال/اعتبار را بازبینی کند.
+
 ## قانون اجباری تیم — Reuse First (Quill reminder, 2026-11-15)
 - قبل از ساخت قابلیت/آیتم/سیستم جدید، ابتدا سورس و گزارش‌ها را جست‌وجو کنید؛ اگر API، event، helper، resource، model یا data contract مشابه وجود دارد، همان را reuse/extend کنید.
 - سیستم موازی نسازید (inventory دوم، crafting دوم، event bus دوم، animation driver دوم، mesh cache دوم). هر توسعه باید از قرارداد مشترک فعلی استفاده کند.
