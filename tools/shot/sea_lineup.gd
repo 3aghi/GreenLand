@@ -20,6 +20,15 @@ func _ready() -> void:
 	add_child(sun)
 	var group := args[1] if args.size() > 1 else "creatures"
 	var x := 0.0
+	if group == "weapons":
+		var d := GameData.new(); d.load_all()
+		for id in ["torch", "treasure_compass", "tempest_cutlass", "reaper_scythe", "stormcaller_trident", "harpoon", "steel_sword", "legend_bow"]:
+			var w := WeaponModels.make(id, d.get_def("items", id))
+			if w == null: print("NO MODEL ", id); continue
+			w.position = Vector3(x, 0.0, 0)
+			w.rotation.z = deg_to_rad(8)
+			add_child(w)
+			x += 1.1
 	if group == "minerals":
 		for id in NodeModels.IDS:
 			var n := AssetCatalog.make_visual("node", id)

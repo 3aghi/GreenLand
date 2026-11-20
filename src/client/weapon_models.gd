@@ -153,7 +153,7 @@ static func _tier(id: String) -> Dictionary:
 		t["metal"] = Color("#8FEFE6"); t["dark"] = Color("#3E9C98"); t["rough"] = 0.18; t["glow"] = 0.5; t["glow_col"] = Color("#43E6D6"); t["trim"] = Color("#E8F8F6")
 	elif id.begins_with("titan"):
 		t["metal"] = Color("#E8C04A"); t["dark"] = Color("#3B3F4A"); t["rough"] = 0.2; t["glow"] = 0.35; t["glow_col"] = Color("#FFB347"); t["trim"] = Color("#2B2E36")
-	elif id.begins_with("storm") or id.begins_with("tidecaller") or id.begins_with("legend"):
+	elif id.begins_with("storm") or id.begins_with("tidecaller") or id.begins_with("legend") or id.begins_with("tempest"):
 		t["metal"] = Color("#9EC4FF"); t["dark"] = Color("#3B5C9C"); t["rough"] = 0.18; t["glow"] = 0.7; t["glow_col"] = Color("#6FB4FF"); t["trim"] = Color("#E8F2FF")
 		if id.begins_with("tidecaller"): t["metal"] = Color("#7FE0D0"); t["dark"] = Color("#2E8F86"); t["glow_col"] = Color("#43E6D6"); t["wood"] = Color("#3A8C86")
 		if id.begins_with("legend"): t["metal"] = Color("#FFE08A"); t["dark"] = Color("#C28A2E"); t["glow_col"] = Color("#FFC95A"); t["wood"] = Color("#C28A2E")
@@ -163,7 +163,12 @@ static func has_model(item_id: String, def: Dictionary) -> bool:
 	return _kind(item_id, def) != ""
 
 static func _kind(id: String, def: Dictionary) -> String:
-	if id == "torch": return ""
+	if id == "torch": return "torch"
+	if id == "treasure_compass": return "compass"
+	if id == "tempest_cutlass": return "cutlass"
+	if id == "reaper_scythe": return "scythe"
+	if id == "stormcaller_trident": return "trident"
+	if id == "harpoon": return "harpoon"
 	if "crossbow" in id: return "crossbow"
 	if bool(def.get("ranged", false)) or id.ends_with("bow"): return "bow"
 	if id == "steel_knife": return "knife"
@@ -199,6 +204,12 @@ static func make(item_id: String, def: Dictionary) -> Node3D:
 		"bow": _bow(root, item_id, t)
 		"crossbow": _crossbow(root, item_id, t)
 		"rod": _rod(root, t)
+		"torch": _torch(root)
+		"compass": _compass(root)
+		"cutlass": _cutlass(root, t)
+		"scythe": _scythe(root)
+		"trident": _trident(root, t)
+		"harpoon": _harpoon(root, t)
 	return root
 
 # ---------------------------------------------------------------------------
@@ -356,6 +367,70 @@ static func _pickaxe(root: Node3D, id: String, t: Dictionary) -> void:
 			_cyl(root, 0.006 + 0.03 * (1.0 - tt), 0.012 + 0.032 * (1.0 - tt) * 1.0, d.length() * 1.05, metal, mid, Vector3(ang, 0, 0), 6)
 			prev = nxt
 		_cyl(root, 0.0, 0.016, 0.05, metal, Vector3(0, y - 0.19, float(s) * 0.55), Vector3(float(s) * -(PI * 0.5) + float(s) * 0.0 + (-0.5 * float(s)), 0, 0), 5)
+
+static func _torch(root: Node3D) -> void:
+	var wood := _m(Color("#6B4426"), 0.0, 0.9)
+	_cyl(root, 0.025, 0.032, 0.5, wood, Vector3(0, 0.12, 0), Vector3.ZERO, 8)
+	_cyl(root, 0.045, 0.03, 0.12, _m(Color("#2B2420"), 0.0, 0.95), Vector3(0, 0.4, 0), Vector3.ZERO, 8)             # charred head wrapped in pitch rags
+	_ell(root, Vector3(0.06, 0.11, 0.06), _m(Color("#FF8A2A"), 0.0, 0.5, 2.2, Color("#FF7A1E")), Vector3(0, 0.55, 0))
+	_ell(root, Vector3(0.035, 0.09, 0.035), _m(Color("#FFE27A"), 0.0, 0.5, 3.0, Color("#FFD34A")), Vector3(0, 0.55, 0))
+
+static func _compass(root: Node3D) -> void:
+	var brass := _m(Color("#C99A3C"), 0.8, 0.28)
+	_cyl(root, 0.012, 0.012, 0.1, brass, Vector3(0, 0.05, 0), Vector3.ZERO, 6)
+	_cyl(root, 0.1, 0.1, 0.03, brass, Vector3(0, 0.17, 0), Vector3(PI * 0.5, 0, 0), 20)
+	_cyl(root, 0.085, 0.085, 0.034, _m(Color("#1D3B3A"), 0.3, 0.2), Vector3(0, 0.17, 0), Vector3(PI * 0.5, 0, 0), 20)
+	_box(root, Vector3(0.012, 0.15, 0.012), _m(Color("#FF4A3A"), 0.0, 0.4, 1.0), Vector3(0, 0.17, 0.02), Vector3(0, 0, 0.5))
+	_ell(root, Vector3(0.02, 0.02, 0.02), _m(Color("#FFF2B0"), 0.0, 0.3, 1.5), Vector3(0, 0.17, 0.02))
+
+static func _cutlass(root: Node3D, t: Dictionary) -> void:
+	_saber(root, t)
+	var glow := _m(t["trim"] as Color, 0.0, 0.3, 1.4, t["glow_col"] as Color)
+	for i in 3:
+		_ell(root, Vector3(0.012, 0.03, 0.006), glow, Vector3(0.0, 0.34 + float(i) * 0.22, 0.0))
+
+static func _scythe(root: Node3D) -> void:
+	var wood := _m(Color("#3E2B22"), 0.0, 0.8)
+	var dark := _m(Color("#2A2D36"), 0.7, 0.3)
+	var steel := _m(Color("#B8C0D0"), 0.6, 0.22, 0.5, Color("#9A6CFF"))
+	_cyl(root, 0.022, 0.026, 1.7, wood, Vector3(0, 0.55, 0), Vector3.ZERO, 10)
+	_cyl(root, 0.034, 0.034, 0.06, dark, Vector3(0, 1.38, 0), Vector3.ZERO, 8)
+	_cyl(root, 0.03, 0.03, 0.04, dark, Vector3(0, 0.1, 0), Vector3.ZERO, 8)
+	var outer := PackedVector2Array(); var inner := PackedVector2Array()
+	for i in 13:
+		var a := -0.1 + float(i) / 12.0 * 1.9
+		var r := 0.62 - float(i) * 0.018
+		outer.append(Vector2(-sin(a) * r, cos(a) * r * 0.55)); inner.append(Vector2(-sin(a) * (r - 0.07 * (1.0 - float(i) / 14.0)), cos(a) * (r - 0.07) * 0.55))
+	var pts := PackedVector2Array()
+	for q in outer: pts.append(q)
+	for i in range(inner.size() - 1, -1, -1): pts.append(inner[i])
+	var big := PackedVector2Array()
+	for q in pts: big.append(q * 1.7)
+	_slab_node(root, big, 0.016, steel, Vector3(0, 1.36, 0), Vector3.ZERO, 0.4)
+
+static func _trident(root: Node3D, t: Dictionary) -> void:
+	var wood := _m(t["wood"] as Color, 0.0, 0.8)
+	var metal := _m(t["metal"] as Color, 0.55, 0.2, float(t["glow"]) * 0.5, t["glow_col"] as Color)
+	var dark := _m(t["dark"] as Color, 0.8, 0.3)
+	_cyl(root, 0.02, 0.024, 1.6, wood, Vector3(0, 0.5, 0), Vector3.ZERO, 10)
+	_cyl(root, 0.034, 0.03, 0.12, dark, Vector3(0, 1.3, 0), Vector3.ZERO, 8)
+	_cyl(root, 0.012, 0.012, 0.3, metal, Vector3(0, 1.45, 0), Vector3.ZERO, 6)
+	for sx in [-1.0, 1.0]:
+		_cyl(root, 0.01, 0.01, 0.2, metal, Vector3(0, 1.36, float(sx) * 0.1), Vector3(float(sx) * -0.0, 0, 0), 6)
+		_cyl(root, 0.012, 0.012, 0.3, metal, Vector3(0, 1.52, float(sx) * 0.12), Vector3.ZERO, 6)
+		_cyl(root, 0.0, 0.016, 0.1, metal, Vector3(0, 1.72, float(sx) * 0.12), Vector3.ZERO, 6)
+	_cyl(root, 0.0, 0.02, 0.14, metal, Vector3(0, 1.67, 0), Vector3.ZERO, 6)
+	_box(root, Vector3(0.02, 0.025, 0.26), metal, Vector3(0, 1.36, 0))
+
+static func _harpoon(root: Node3D, t: Dictionary) -> void:
+	var wood := _m(Color("#7A5232"), 0.0, 0.8)
+	var metal := _m(Color("#B9C2CF"), 0.6, 0.25)
+	_cyl(root, 0.02, 0.024, 1.4, wood, Vector3(0, 0.4, 0), Vector3.ZERO, 10)
+	_cyl(root, 0.03, 0.026, 0.12, _m(Color("#555B66"), 0.8, 0.3), Vector3(0, 1.1, 0), Vector3.ZERO, 8)
+	_cyl(root, 0.0, 0.022, 0.32, metal, Vector3(0, 1.32, 0), Vector3.ZERO, 6)
+	for sx in [-1.0, 1.0]:                                                                  # backswept barbs
+		_cyl(root, 0.0, 0.012, 0.14, metal, Vector3(0, 1.2, float(sx) * 0.035), Vector3(float(sx) * -0.55, 0, 0), 5)
+	_cyl(root, 0.004, 0.004, 0.9, _m(Color("#D8CBA8"), 0.0, 0.9), Vector3(0.03, 0.2, 0.0), Vector3.ZERO, 4)    # line
 
 static func _sickle(root: Node3D, id: String, t: Dictionary) -> void:
 	var wood := _m(t["wood"] as Color, 0.0, 0.8)
