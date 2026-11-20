@@ -11,7 +11,7 @@ extends RefCounted
 const ROOT := "user://realms/"
 const FORMAT := 1
 const PORTABLE_FIELDS := [
-	"id", "name", "gender", "outfit", "inv", "equip", "hotbar",
+	"id", "name", "gender", "outfit", "inv", "equip", "show_armor", "hotbar",
 	"level", "xp", "skills", "quests", "quest_flags", "pets",
 	"pet_collection", "mounts", "abilities", "runes", "spellbook"
 ]

@@ -48,6 +48,7 @@ All commands are declared in `src/core/ids.gd`, registered by simulation systems
 | `CMD_STORAGE_PUT` / `CMD_STORAGE_TAKE` | `structure_id`, `item`, `count` | `StorageSystem` |
 | `CMD_EQUIP` | `item_id`, `slot` | `EquipmentSystem` |
 | `CMD_UNEQUIP` | `slot` | `EquipmentSystem` |
+| `CMD_SHOW_ARMOR` | `value` (bool) | `EquipmentSystem` (armour is hidden under clothes by default) |
 | `CMD_ATTACK` | `target_id` | `CombatSystem` |
 | `CMD_TAME_FEED` | `creature_id`, `item_id` | `TamingSystem` (stun/favourite-food progress; full progress becomes capture-ready) |
 | `CMD_PET_COMMAND` | `creature_id`, `command` (`follow` / `stay`) | `TamingSystem` |
@@ -77,6 +78,7 @@ Events with a `to` field are private to that player. Other gameplay events are p
 | `EVT_PLAYER_TELEPORT` | private | authoritative position correction |
 | `EVT_PLAYER_DIED` | spatial public | UI-only event; vitals carry HP |
 | `EVT_VITALS`, `EVT_INVENTORY`, `EVT_EQUIPMENT`, `EVT_STATUS_EFFECT` | private | player state updated |
+| `EVT_LOOK` | public (position-filtered by `player`) | what other players see: `equip` + `show_armor` |
 | `EVT_NODE_SPAWNED`, `EVT_NODE_DAMAGED`, `EVT_NODE_DEPLETED`, `EVT_NODE_RESPAWNED` | spatial public | resource node state updated |
 | `EVT_STRUCTURE_PLACED`, `EVT_STRUCTURE_REMOVED` | spatial public | structure state updated |
 | `EVT_STORAGE` | private | chest inventory updated |

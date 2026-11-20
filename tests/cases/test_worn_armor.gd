@@ -18,7 +18,7 @@ func run(t: TestCtx) -> void:
 		t.eq(_worn_count(parts), 0, "%s: nothing worn at first" % g)
 		WornArmor.apply(parts, full, data)
 		var n1 := _worn_count(parts)
-		t.check(n1 > 12, "%s: a full set adds many pieces (%d)" % [g, n1])
+		t.check(n1 > 8, "%s: a full set adds many pieces (%d)" % [g, n1])
 		WornArmor.apply(parts, full, data)
 		t.eq(_worn_count(parts), n1, "%s: re-applying does not stack pieces" % g)
 		WornArmor.apply(parts, {"head": "leather_cap"}, data)
@@ -41,3 +41,37 @@ func run(t: TestCtx) -> void:
 		built += 1
 	t.check(built >= 40, "all armour pieces covered (%d)" % built)
 	av2.free()
+	_run_visibility(t, data)
+
+## Armour is hidden by default; the backpack toggle (CMD_SHOW_ARMOR) is host state, goes out as a public EVT_LOOK, and PlayerView honours it.
+func _run_visibility(t: TestCtx, data: GameData) -> void:
+	var sim := Simulation.new(data)
+	sim.add_player("vain", "Vain")
+	var player: Dictionary = sim.world.players["vain"]
+	t.eq(bool(player.get("show_armor", true)), false, "armour is hidden by default")
+	player["inv"]["iron_plate"] = 1
+	sim.submit("vain", {"type": Ids.CMD_EQUIP, "item_id": "iron_plate", "slot": "chest"})
+	var looks: Array = []
+	for ev in sim.drain_events():
+		if str(ev.get("type", "")) == Ids.EVT_LOOK: looks.append(ev)
+	t.check(not looks.is_empty(), "equipping emits a public look event (other players see equipment)")
+	t.check(not looks.is_empty() and not looks[0].has("to") and not bool(looks[0]["show_armor"]), "look event is public and says armour hidden")
+	var r := sim.submit("vain", {"type": Ids.CMD_SHOW_ARMOR, "value": true})
+	t.check(bool(r.get("ok", false)) and bool(player["show_armor"]), "show-armour command sets the flag")
+	var seen := false
+	for ev in sim.drain_events():
+		if str(ev.get("type", "")) == Ids.EVT_LOOK and bool(ev.get("show_armor", false)) and str(ev["equip"].get("chest", "")) == "iron_plate": seen = true
+	t.check(seen, "toggle broadcasts EVT_LOOK with the equipment")
+	var pv := PlayerView.new()
+	pv.setup("vain", "Vain", "male", "starter")
+	pv.set_equipment({"chest": "iron_plate", "offhand": "reinforced_shield"}, data)
+	var parts := PlaceholderFactory.parts_of(pv.avatar)
+	t.eq(_worn_count(parts), 0, "PlayerView draws no armour while hidden")
+	pv.set_show_armor(true, data)
+	t.check(_worn_count(parts) > 0, "PlayerView draws armour once shown")
+	var lib_found := false
+	for c in (parts["root"] as Node).find_children("Worn_chest_m", "MeshInstance3D", true, false): lib_found = true
+	t.check(lib_found, "chest piece uses the library 3D model")
+	pv.set_show_armor(false, data)
+	t.eq(_worn_count(parts), 0, "hiding removes the armour again")
+	pv.free()

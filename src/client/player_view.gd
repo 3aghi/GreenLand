@@ -251,6 +251,9 @@ static func action_anim(kind: String, gather: bool) -> String:
 	return "attack"
 
 var _equip: Dictionary = {}
+var _show_armor := false
+var _sway_nodes: Array = []
+var _sway_t := 0.0
 var _held_slot := "weapon"
 var _held_item := ""
 var _held_node: Node3D = null
@@ -260,7 +263,33 @@ var _held_timer := 0.0
 func set_equipment(equip: Dictionary, data: GameData) -> void:
 	_equip = equip.duplicate()
 	_refresh_held(data)
-	if is_instance_valid(avatar) and data != null: WornArmor.apply(PlaceholderFactory.parts_of(avatar), _equip, data)       # helmets, plates, boots, cloaks, shields
+	_refresh_worn(data)
+
+## Armour is worn under the clothes by default; the backpack button (CMD_SHOW_ARMOR) makes it visible to everyone.
+func set_show_armor(on: bool, data: GameData) -> void:
+	if on == _show_armor: return
+	_show_armor = on
+	_refresh_worn(data)
+
+func _refresh_worn(data: GameData) -> void:
+	if not is_instance_valid(avatar) or data == null: return
+	var parts := PlaceholderFactory.parts_of(avatar)
+	if _show_armor: WornArmor.apply(parts, _equip, data)        # helmets, plates, boots, cloaks, shields
+	else: WornArmor.clear(parts)
+	_sway_nodes.clear()
+	if _show_armor and is_instance_valid(avatar):
+		for n in avatar.find_children("Worn_*", "MeshInstance3D", true, false):
+			if n.has_meta("sway"): _sway_nodes.append(n)
+
+## Cloaks stream backwards while running and flutter slightly.
+func _update_sway(delta: float) -> void:
+	if _sway_nodes.is_empty(): return
+	_sway_t += delta * (2.0 + _move_speed * 1.5)
+	var lean := clampf(_move_speed * 0.07, 0.0, 0.55)
+	for n in _sway_nodes:
+		if not is_instance_valid(n): continue
+		var mi := n as Node3D
+		mi.rotation.x = float(mi.get_meta("sway")) - lean - sin(_sway_t) * 0.03 * minf(_move_speed, 3.0)
 
 ## Switch which equipped item is shown in hand: "weapon" or "tool". Reverts to the weapon after 4 s.
 func show_held(slot: String, data: GameData) -> void:
@@ -313,6 +342,7 @@ func _process(delta: float) -> void:
 		global_position = global_position.lerp(_target_position, weight)
 		rotation.y = lerp_angle(rotation.y, _target_yaw, weight)
 	_update_locomotion(delta)
+	_update_sway(delta)
 	_update_fall(delta)
 	animation.update(delta)
 	_update_idle_scenario(delta)

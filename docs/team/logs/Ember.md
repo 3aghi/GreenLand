@@ -61,3 +61,8 @@ PROBLEMS: face has no texture detail (flat skin); sleeves puffy. Weapon/tool/clo
 DONE: held models for torch/compass/cutlass/scythe/trident/harpoon; WornArmor (all 46 armour items now visible on the avatar; imported heroes whose body/head proxies sit at the origin use anchors under the root). 7175 tests green.
 PROBLEMS: worn pieces are static (do not bounce with chest/hips secondary motion); shield/cloak not yet checked in motion; rendered only on idle poses.
 NEXT: check worn armour while walking/running on a phone; fit for imported heroes (Hanieh).
+
+## 2026-11-20 — Ember — hidden armour toggle + library armour models
+DONE: armour is hidden by default (worn "under the clothes"); backpack checkbox "Show Armor" sends CMD_SHOW_ARMOR -> host flag `show_armor` (saved with the realm) -> public EVT_LOOK (equip + flag) so nearby players see it too (before, remote players never received equipment at all). WornArmor now uses real library meshes (assets/models/armor: armor_metal/leather/golden chest pieces tinted per tier, 3 shields, crown), normalised at runtime to the rig's shoulder width; procedural pieces remain for helmets/legs/boots/gloves/cloaks/pack. Cloaks stream back with speed (PlayerView._update_sway). Preview in the backpack shows armour only when enabled. 7184 tests green.
+PROBLEMS: library boots/gloves have unclear orientation (kept procedural); no library helmets/greaves exist; hair sway not done; durability-break does not broadcast EVT_LOOK to others; cloak sway not verified on a phone.
+NEXT: helmets/greaves/boots models (Lyra/Nova?), hair sway, phone check.

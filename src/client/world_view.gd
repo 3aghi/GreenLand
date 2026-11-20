@@ -120,6 +120,11 @@ func _on_event(ev: Dictionary) -> void:
 		Ids.EVT_EQUIPMENT:
 			var eq_view := _players.get(str(ev.player)) as PlayerView
 			if is_instance_valid(eq_view): eq_view.set_equipment(ev.get("equip", {}), Game.data)
+		Ids.EVT_LOOK:
+			var look_view := _players.get(str(ev.player)) as PlayerView
+			if is_instance_valid(look_view):
+				look_view.set_show_armor(bool(ev.get("show_armor", false)), Game.data)
+				look_view.set_equipment(ev.get("equip", {}), Game.data)
 		Ids.EVT_PLAYER_STATE:
 			var st_view := _players.get(str(ev.player)) as PlayerView
 			if is_instance_valid(st_view):
@@ -188,6 +193,7 @@ func _add_player(pid: String, data: Dictionary) -> void:
 	view.position = data.get("pos", Vector3.ZERO)
 	view.rotation.y = float(data.get("yaw", 0.0))
 	_players[pid] = view
+	view.set_show_armor(bool(data.get("show_armor", false)), Game.data)
 	view.set_equipment(data.get("equip", {}), Game.data)
 	view.set_name_style(bool(data.get("in_safe_zone", false)), bool(data.get("pvp", false)))
 	view.set_diving(bool(data.get("diving", false)))

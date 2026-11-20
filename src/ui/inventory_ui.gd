@@ -18,7 +18,7 @@ var item_preview: ModelPreview
 var category := "all"
 var selected := ""
 var gear_mode := "armor"
-var show_armor := true
+var show_armor := false          # mirrors the host flag: draw worn armour on the 3D character (hidden under clothes by default)
 var _player: Dictionary = {}
 
 const EQUIPMENT_SLOTS := ["head", "chest", "legs", "feet", "weapon", "tool"]
@@ -112,7 +112,7 @@ func _ready() -> void:
 	right.add_child(outfit_label)
 	armor_toggle = CheckBox.new()
 	armor_toggle.text = Localization.tr_key("bag.show_armor")
-	armor_toggle.button_pressed = true
+	armor_toggle.button_pressed = false
 	armor_toggle.toggled.connect(_toggle_armor)
 	right.add_child(armor_toggle)
 	var equipment_title := Label.new()
@@ -164,7 +164,9 @@ func refresh() -> void:
 		var empty := Label.new()
 		empty.text = Localization.tr_key("bag.empty")
 		grid.add_child(empty)
-	if preview != null: preview.show_player(_player)
+	show_armor = bool(_player.get("show_armor", false))
+	if armor_toggle != null: armor_toggle.set_pressed_no_signal(show_armor)
+	if preview != null: preview.show_player(_player, data)
 	_refresh_equipment()
 	_refresh_actions()
 
@@ -175,7 +177,6 @@ func _refresh_equipment() -> void:
 	for slot_value in slots:
 		var slot := str(slot_value)
 		var is_armor := slot in ["head", "chest", "legs", "feet"]
-		if is_armor and not show_armor: continue
 		if gear_mode == "clothes" and is_armor: continue
 		if gear_mode == "armor" and not is_armor: continue
 		var item_id := str(equip.get(slot, ""))
@@ -225,7 +226,8 @@ func _set_gear_mode(value: String) -> void:
 
 func _toggle_armor(value: bool) -> void:
 	show_armor = value
-	_refresh_equipment()
+	if client != null and client.connected: client.send_command({"type": Ids.CMD_SHOW_ARMOR, "value": value})
+	if preview != null: preview.show_player(_player, data)
 
 func _select_item(item_id: String) -> void:
 	selected = item_id

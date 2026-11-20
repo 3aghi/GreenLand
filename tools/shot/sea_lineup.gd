@@ -33,7 +33,7 @@ func _ready() -> void:
 			var av := PlaceholderFactory.make_player("a%d" % i, "female" if i % 2 == 0 else "male", "starter")
 			add_child(av)
 			av.position = Vector3(x, 0, 0)
-			av.rotation.y = deg_to_rad(155 if i != 3 else 20)
+			av.rotation.y = deg_to_rad(float(args[2]) if args.size() > 2 else (155 if i != 3 else 20))
 			WornArmor.apply(PlaceholderFactory.parts_of(av), sets[i], d2)
 			x += 1.6
 	if group == "weapons":
@@ -67,7 +67,7 @@ func _ready() -> void:
 	var cam := Camera3D.new()
 	add_child(cam)
 	var w := maxf(x, 6.0)
-	cam.position = Vector3(w * 0.5 - 1.0, w * 0.12 if group != "armor" else 1.4, w * 0.3 if group != "armor" else 6.5)
+	cam.position = Vector3(w * 0.5 - 1.0, w * 0.12 if group != "armor" else 1.4, w * 0.3 if group != "armor" else 4.2)
 	cam.look_at(Vector3(w * 0.5 - 1.0, 0.9 if group == "armor" else 1.0, 0))
 	cam.fov = 55
 

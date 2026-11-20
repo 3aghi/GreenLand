@@ -182,6 +182,11 @@ func _apply_event(ev: Dictionary) -> void:
 				equipped["equip"] = ev["equip"]
 				if ev.has("dur"): equipped["dur"] = ev["dur"]
 				if ev.has("affixes"): equipped["affixes"] = ev["affixes"]
+		Ids.EVT_LOOK:
+			var looked := _player(str(ev["player"]))
+			if not looked.is_empty():
+				looked["equip"] = ev["equip"]
+				looked["show_armor"] = bool(ev.get("show_armor", false))
 		Ids.EVT_XP:
 			var leveled := _player(str(ev["player"]))
 			if not leveled.is_empty():

@@ -50,10 +50,11 @@ func _ready() -> void:
 	_camera.look_at(Vector3(0.0, _look_height, 0.0), Vector3.UP)
 	_camera.current = true
 
-func show_player(player: Dictionary) -> void:
+func show_player(player: Dictionary, data: GameData = null) -> void:
 	var gender := str(player.get("gender", "male"))
 	var outfit := str(player.get("outfit", "starter"))
 	var avatar := PlaceholderFactory.make_player("preview", gender, outfit)
+	if data != null and bool(player.get("show_armor", false)): WornArmor.apply(PlaceholderFactory.parts_of(avatar), player.get("equip", {}), data)
 	_look_height = 0.92
 	_camera_distance = 4.7
 	_set_model(avatar, 0.95)

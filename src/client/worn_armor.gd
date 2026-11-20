@@ -55,6 +55,10 @@ static func _fit(parts: Dictionary) -> Dictionary:
 		h.position = Vector3(0, arm.position.y + 0.16, 0)
 		root.add_child(h)
 		out["head"] = h
+	if out.get("body") is Node3D:
+		var bn := out["body"] as Node3D
+		out["_sw"] = absf(arm.position.x)
+		out["_sy"] = arm.position.y if arm.get_parent() == bn else arm.position.y - bn.position.y
 	return out
 
 static func clear(parts: Dictionary) -> void:
@@ -165,6 +169,102 @@ static func _p(parts: Dictionary, name: String) -> Node3D:
 static func _seg(child: Node3D, fallback: float) -> float:
 	return absf(child.position.y) if child != null and absf(child.position.y) > 0.05 else fallback
 
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Library models (assets/models/armor/*.glb, from the rpg_items library). They are normalised at runtime: the model is centred and
+# stretched to `size` (metres, in the avatar's axes) so one set of numbers fits every rig. Falls back to the procedural pieces when missing.
+# ---------------------------------------------------------------------------------------------------------------------
+
+const LIB_DIR := "res://assets/models/armor/"
+static var _scenes: Dictionary = {}
+
+static func has_lib(name: String) -> bool:
+	return ResourceLoader.exists(LIB_DIR + name + ".glb")
+
+static func _lib_scene(name: String) -> PackedScene:
+	if not _scenes.has(name): _scenes[name] = load(LIB_DIR + name + ".glb")
+	return _scenes[name] as PackedScene
+
+## Union of all mesh AABBs of `root`, in root space.
+static func _bounds(root: Node3D) -> AABB:
+	var bb := AABB()
+	var first := true
+	for mi in root.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		var xf := Transform3D.IDENTITY
+		var n: Node = m
+		while n != null and n != root:
+			xf = (n as Node3D).transform * xf
+			n = n.get_parent()
+		var a := xf * m.get_aabb()
+		bb = a if first else bb.merge(a)
+		first = false
+	return bb
+
+## Instantiate a library model under `parent`, centred at `pos`, stretched to `size`, rotated by `rot`. `tint` multiplies the albedo
+## (white = native colours). side: -1 / +1 keeps only the left / right half (the boots file holds a pair).
+static func _lib(parent: Node3D, name: String, size: Vector3, pos: Vector3, rot: Vector3, tag: String, tint: Color = Color.WHITE, side: int = 0, replace: bool = false) -> Node3D:
+	if not has_lib(name): return null
+	var root := _lib_scene(name).instantiate() as Node3D
+	if root == null: return null
+	root.name = "Worn_" + tag
+	for mi in root.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		m.name = "Worn_" + tag + "_m"
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if side != 0: m.mesh = _half(m.mesh, side)
+		if tint != Color.WHITE:
+			for si in m.mesh.get_surface_count():
+				var bm := m.mesh.surface_get_material(si) as BaseMaterial3D
+				if bm == null: continue
+				var d := bm.duplicate() as BaseMaterial3D
+				d.albedo_color = tint if replace else bm.albedo_color * tint
+				if replace: d.vertex_color_use_as_albedo = false
+				m.set_surface_override_material(si, d)
+	var bb := _bounds(root)
+	var sc := Vector3(
+		size.x / bb.size.x if size.x > 0.0 else 1.0,
+		size.y / bb.size.y if size.y > 0.0 else 1.0,
+		size.z / bb.size.z if size.z > 0.0 else 1.0)
+	var uniform := maxf(sc.x if size.x > 0.0 else 0.0, maxf(sc.y if size.y > 0.0 else 0.0, sc.z if size.z > 0.0 else 0.0))
+	if size.x <= 0.0: sc.x = uniform
+	if size.y <= 0.0: sc.y = uniform
+	if size.z <= 0.0: sc.z = uniform
+	var basis := Basis.from_euler(rot) * Basis.from_scale(sc)
+	root.transform = Transform3D(basis, pos - basis * bb.get_center())
+	parent.add_child(root)
+	return root
+
+## Keep only the triangles whose centre lies on one side of x = 0.
+static func _half(mesh: Mesh, side: int) -> Mesh:
+	var out := ArrayMesh.new()
+	for si in mesh.get_surface_count():
+		var arr := mesh.surface_get_arrays(si)
+		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		if idx.is_empty():
+			idx.resize(v.size())
+			for i in v.size(): idx[i] = i
+		var keep := PackedInt32Array()
+		for t in range(0, idx.size() - 2, 3):
+			var cx := (v[idx[t]].x + v[idx[t + 1]].x + v[idx[t + 2]].x) / 3.0
+			if (cx < 0.0) == (side < 0): keep.append_array(PackedInt32Array([idx[t], idx[t + 1], idx[t + 2]]))
+		if keep.is_empty(): continue
+		arr[Mesh.ARRAY_INDEX] = keep
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		out.surface_set_material(out.get_surface_count() - 1, mesh.surface_get_material(si))
+	return out
+
+## Which library chest piece and tint suit this item.
+static func _chest_lib(id: String, st: Dictionary) -> Array:
+	if id.begins_with("dragon") or id.begins_with("aegis") or id.begins_with("dawn") or id.begins_with("golden"):
+		return ["armor_golden", Color(1, 1, 1).lerp(st["main"], 0.55) if id.begins_with("dragon") else Color.WHITE]
+	if not bool(st["metal"]) or id.begins_with("reinforced"):
+		return ["armor_leather", Color(1.5, 1.5, 1.5).lerp(st["main"] * 1.6, 0.45)]
+	var tint := Color.WHITE
+	if id.begins_with("copper") or id.begins_with("mythril") or id.begins_with("tidal"): tint = Color(1, 1, 1).lerp(st["main"], 0.7)
+	return ["armor_metal", tint]
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Pieces
 # ---------------------------------------------------------------------------------------------------------------------
@@ -176,7 +276,9 @@ static func _head(parts: Dictionary, id: String, st: Dictionary) -> void:
 	var dark := _m(st, "dark")
 	var trim := _m(st, "trim")
 	var tag := "head"
-	if id.ends_with("crown") or id.begins_with("crown"):
+	if (id.ends_with("crown") or id.begins_with("crown")) and has_lib("crown"):
+		_lib(h, "crown", Vector3(0.3, 0, 0), Vector3(0, 0.27, 0), Vector3.ZERO, tag)
+	elif id.ends_with("crown") or id.begins_with("crown"):
 		_cyl(h, 0.135, 0.14, 0.07, trim, Vector3(0, 0.2, 0), Vector3.ZERO, tag, 16)
 		for i in 7:
 			var a := float(i) / 7.0 * TAU
@@ -209,6 +311,14 @@ static func _chest(parts: Dictionary, id: String, st: Dictionary) -> void:
 	if "cloak" in id:
 		_cloak(body, st, tag)
 		return
+	var lib := _chest_lib(id, st)
+	if has_lib(str(lib[0])):
+		var w := float(parts.get("_sw", 0.25)) * 2.0 + 0.14
+		var sy := float(parts.get("_sy", 0.5))
+		_lib(body, str(lib[0]), Vector3(w, sy * 0.85, w * 0.8), Vector3(0, sy * 0.62, -0.03), Vector3(0, PI, 0), tag, lib[1])
+		if "coat" in id:
+			_cyl(body, 0.2, 0.26, 0.36, main, Vector3(0, -0.07, 0.0), Vector3.ZERO, tag, 16)
+		return
 	var plate := "plate" in id or "cuirass" in id
 	if plate:
 		_ell(body, Vector3(0.19, 0.25, 0.125), main, Vector3(0, 0.36, -0.005), Vector3.ZERO, tag)             # cuirass
@@ -240,6 +350,7 @@ static func _cloak(body: Node3D, st: Dictionary, tag: String) -> void:
 	slab.mesh = _tapered_slab(0.3, 0.46, 0.78)
 	slab.position = Vector3(0, 0.62, 0.13)
 	slab.rotation = Vector3(0.05, 0, 0)
+	slab.set_meta("sway", 0.05)        # base pitch; PlayerView streams it backwards with speed
 
 static func _tapered_slab(w_top: float, w_bot: float, h: float) -> ArrayMesh:
 	var v := PackedVector3Array([Vector3(-w_top * 0.5, 0, 0), Vector3(w_top * 0.5, 0, 0), Vector3(w_bot * 0.5, -h, 0), Vector3(-w_bot * 0.5, -h, 0)])
@@ -316,6 +427,10 @@ static func _shield(parts: Dictionary, id: String, st: Dictionary) -> void:
 	var trim := _m(st, "trim")
 	var hand := _p(parts, "hand_l")
 	var fl := _seg(hand, 0.28)
+	var lname := "shield_celtic_golden" if (id.begins_with("aegis") or id.begins_with("dragon")) else ("shield_heater" if id.begins_with("mythril") else "shield_round")
+	if has_lib(lname):
+		_lib(fore, lname, Vector3(0.36 if lname == "shield_celtic_golden" else 0.5, 0, 0), Vector3(-0.09, -fl * 0.6, -0.04), Vector3(0, -PI * 0.5, 0), "shield")
+		return
 	var big := id.begins_with("aegis") or id.begins_with("mythril") or id.begins_with("dragon")
 	var r := 0.3 if big else 0.26
 	_cyl(fore, r, r, 0.035, main, Vector3(-0.06, -fl * 0.6, -0.04), Vector3(0, 0, PI * 0.5), "shield", 20)

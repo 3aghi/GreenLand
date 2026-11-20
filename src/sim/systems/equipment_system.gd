@@ -2,13 +2,14 @@
 # PHASE: 2
 # DEPENDS: sim/systems/inventory_system.gd
 # SPEC: Authoritative equipment slots and aggregated combat/defence/warmth statistics.
-# API: setup(sim); static func stats_of(sim, pid) -> Dictionary
+# API: setup(sim); static func stats_of(sim, pid) -> Dictionary; CMD_SHOW_ARMOR {value} toggles the visible armour (EVT_LOOK, public)
 class_name EquipmentSystem
 extends SimSystem
 
 func setup(sim: Simulation) -> void:
 	sim.register_command(Ids.CMD_EQUIP, _cmd_equip)
 	sim.register_command(Ids.CMD_UNEQUIP, _cmd_unequip)
+	sim.register_command(Ids.CMD_SHOW_ARMOR, _cmd_show_armor)
 
 func _cmd_equip(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var item_id := str(cmd.get("item_id", ""))
@@ -37,6 +38,15 @@ func _cmd_unequip(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	_emit(sim, pid, player)
 	return Simulation.ok()
 
+func _cmd_show_armor(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	player["show_armor"] = bool(cmd.get("value", false))
+	_emit_look(sim, pid, player)
+	return Simulation.ok()
+
+static func _emit_look(sim: Simulation, pid: String, player: Dictionary) -> void:
+	sim.emit_event({"type": Ids.EVT_LOOK, "player": pid, "equip": player.get("equip", {}).duplicate(true), "show_armor": bool(player.get("show_armor", false))})
+
 static func stats_of(sim: Simulation, pid: String) -> Dictionary:
 	var player: Dictionary = sim.world.players.get(pid, {})
 	var result := {"damage": 2.0, "armor": 0.0, "warmth": 0.0, "reach": 2.0, "speed": 1.0}
@@ -60,5 +70,6 @@ static func stats_of(sim: Simulation, pid: String) -> Dictionary:
 	return result
 
 func _emit(sim: Simulation, pid: String, player: Dictionary) -> void:
+	_emit_look(sim, pid, player)
 	sim.emit_event({"type": Ids.EVT_EQUIPMENT, "player": pid, "equip": player["equip"].duplicate(true), "dur": player.get("dur", {}).duplicate(true), "stats": stats_of(sim, pid), "to": pid})
 	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
