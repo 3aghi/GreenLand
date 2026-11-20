@@ -7,8 +7,8 @@ class_name BuildMenuUI
 extends Control
 
 signal building_selected(building_id: String)
-const CAT_ICON := {"utility": "hammer", "shelter": "house", "production": "flower", "piece": "list", "travel": "wing"}
-const CATEGORIES := ["utility", "shelter", "production", "piece", "travel"]
+const CAT_ICON := {"utility": "hammer", "shelter": "house", "production": "flower", "piece": "list", "travel": "wing", "house": "house", "farm": "flower", "special": "wing", "decoration": "flower", "vessel": "wing"}
+const CATEGORIES := ["utility", "shelter", "production", "piece", "travel", "house", "farm", "special", "decoration", "vessel"]
 var data: GameData
 var selected_category := "utility"
 var selected := ""
@@ -23,8 +23,12 @@ func _ready() -> void:
 	list = parts[1]
 	tabs = HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 4)
-	column.add_child(tabs)
-	column.move_child(tabs, 1)
+	var tab_scroll := ScrollContainer.new()
+	tab_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tab_scroll.custom_minimum_size = Vector2(0, 70)
+	tab_scroll.add_child(tabs)
+	column.add_child(tab_scroll)
+	column.move_child(tab_scroll, 1)
 	for category in CATEGORIES:
 		var tab := ItemTile.make(str(CAT_ICON[category]), Localization.tr_key("building.category." + category), Color(1, 0.9, 0.5), Color(0.5, 0.7, 0.9))
 		tab.custom_minimum_size = Vector2(86, 62)

@@ -11,10 +11,10 @@
 | 6 | Art, audio and polish | 29 | 1 | 0 | 30 |
 | 7 | ? | 19 | 2 | 0 | 21 |
 | 8 | ? | 7 | 0 | 0 | 7 |
-| 9 | ? | 34 | 0 | 0 | 43 |
-| all | | 197 | 3 | 0 | 200 |
+| 9 | ? | 35 | 0 | 0 | 44 |
+| all | | 198 | 3 | 0 | 201 |
 
-Weighted completion: 99.2%  (DONE=1, PARTIAL=0.5, EMPTY=0)
+Weighted completion: 99.3%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 
 ## Files not DONE
 ### Phase 6

@@ -8,6 +8,7 @@ class_name ItemTile
 extends Control
 
 signal pressed
+const TAP_SLOP := 14.0
 
 var kind := ""
 var caption := ""
@@ -45,13 +46,33 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
+var _press_pos := Vector2.ZERO
+var _press_open := false
+var _last_emit_ms := -1000
+
 func _gui_input(event: InputEvent) -> void:
-	var tap := false
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT: tap = true
-	elif event is InputEventScreenTouch and event.pressed: tap = true
-	if tap:
-		pressed.emit()
-		accept_event()
+	# Tap = press and release close together. The press is NOT consumed, so a drag bubbles up to the
+	# parent ScrollContainer and scrolls the list (touch drag scrolling).
+	var is_press := false
+	var is_release := false
+	var pos := Vector2.ZERO
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		is_press = event.pressed
+		is_release = not event.pressed
+		pos = event.position
+	elif event is InputEventScreenTouch:
+		is_press = event.pressed
+		is_release = not event.pressed
+		pos = event.position
+	if is_press:
+		_press_pos = pos
+		_press_open = true
+	elif is_release and _press_open:
+		_press_open = false
+		if pos.distance_to(_press_pos) <= TAP_SLOP and Time.get_ticks_msec() - _last_emit_ms > 120:
+			_last_emit_ms = Time.get_ticks_msec()
+			pressed.emit()
+			accept_event()
 
 func _draw() -> void:
 	var r := Rect2(Vector2(2, 2), size - Vector2(4, 4))
