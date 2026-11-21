@@ -122,6 +122,16 @@ const FIXED := {
 	"crystal_lens": ["lens", "#7FD0F5", "#C9A24A", "#FFFFFF"], "collar": ["collar", "#A9743F", "#6E4A28", "#F2C94C"],
 	"survival_pack": ["pack", "#6B8A4A", "#43582E", "#C9A24A"], "golden_amulet": ["amulet", "#F2C94C", "#B8963A", "#C23A5E"],
 	"ring_of_vigor": ["ring", "#F2C94C", "#B8963A", "#E8484E"],
+	"floor_stone": ["floor", "#9A9DA3", "#5E6168", "#CFD2D8"],
+	"wall_stone": ["wall", "#9A9DA3", "#5E6168", "#CFD2D8"],
+	"door_stone": ["door", "#9A9DA3", "#5E6168", "#CFD2D8"],
+	"roof_stone": ["roof", "#9A9DA3", "#5E6168", "#CFD2D8"],
+	"stairs_stone": ["stairs", "#9A9DA3", "#5E6168", "#CFD2D8"],
+	"floor_royal": ["floor", "#E8D9A8", "#B8963A", "#7FD0F5"],
+	"wall_royal": ["wall", "#E8D9A8", "#B8963A", "#7FD0F5"],
+	"door_royal": ["door", "#E8D9A8", "#B8963A", "#7FD0F5"],
+	"roof_royal": ["roof", "#E8D9A8", "#B8963A", "#7FD0F5"],
+	"stairs_royal": ["stairs", "#E8D9A8", "#B8963A", "#7FD0F5"],
 }
 
 ## Extra exact ids for the data-module items (ids start with gl_ / example_; the prefix is stripped before the FIXED lookup first).

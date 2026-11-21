@@ -13,11 +13,11 @@ const STEPS: Array[String] = [
 	"forager", "farmer", "first_harvest", "tame_first", "night_survivor",
 	# --- Road to Legend: stages 2-8 (levels 5 -> 100). Each step is either "reach level N" or one landmark craft/kill.
 	"road_lv5", "road_lv8", "road_copper_plate", "road_kit_skiff",
-	"road_lv12", "road_saddle", "road_iron_sword", "road_lv16",
+	"road_lv12", "road_saddle", "road_iron_sword", "road_lv16", "road_wall_stone",
 	"road_kit_sloop", "road_lv17", "road_iron_plate", "road_lv22",
 	"road_steel_plate", "road_lv24", "road_kit_steam_car", "road_lv26",
 	"road_kit_galleon", "road_lv30", "road_kit_airship", "map_explorer",
-	"dungeon_clear", "golem_breaker", "road_lv55",
+	"dungeon_clear", "golem_breaker", "road_lv42", "road_wall_royal", "road_lv55",
 	"road_mythril_ingot", "road_lv60", "road_mythril_sword", "road_lv65", "road_mythril_plate",
 	"road_kill_glacial_wyrm", "road_kill_ember_drake", "road_lv70", "road_titan_blade",
 	"road_lv82", "road_aegis_plate", "road_lv90", "road_dragon_plate",

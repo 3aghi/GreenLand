@@ -2499,5 +2499,85 @@
     "stack": 99,
     "icon": "items/spotted_mushroom",
     "weight": 0.2
+  },
+  "floor_stone": {
+    "name_key": "item.floor_stone",
+    "category": "placeable",
+    "rarity": "uncommon",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "floor_stone"
+  },
+  "wall_stone": {
+    "name_key": "item.wall_stone",
+    "category": "placeable",
+    "rarity": "uncommon",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "wall_stone"
+  },
+  "door_stone": {
+    "name_key": "item.door_stone",
+    "category": "placeable",
+    "rarity": "uncommon",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "door_stone"
+  },
+  "roof_stone": {
+    "name_key": "item.roof_stone",
+    "category": "placeable",
+    "rarity": "uncommon",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "roof_stone"
+  },
+  "stairs_stone": {
+    "name_key": "item.stairs_stone",
+    "category": "placeable",
+    "rarity": "uncommon",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "stairs_stone"
+  },
+  "floor_royal": {
+    "name_key": "item.floor_royal",
+    "category": "placeable",
+    "rarity": "rare",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "floor_royal"
+  },
+  "wall_royal": {
+    "name_key": "item.wall_royal",
+    "category": "placeable",
+    "rarity": "rare",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "wall_royal"
+  },
+  "door_royal": {
+    "name_key": "item.door_royal",
+    "category": "placeable",
+    "rarity": "rare",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "door_royal"
+  },
+  "roof_royal": {
+    "name_key": "item.roof_royal",
+    "category": "placeable",
+    "rarity": "rare",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "roof_royal"
+  },
+  "stairs_royal": {
+    "name_key": "item.stairs_royal",
+    "category": "placeable",
+    "rarity": "rare",
+    "stack": 50,
+    "weight": 1.0,
+    "place_building": "stairs_royal"
   }
 }

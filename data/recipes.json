@@ -2678,5 +2678,150 @@
   "min_level": 27,
   "xp": 81,
   "player_level": 27
+ },
+ "floor_stone": {
+  "station": "workbench",
+  "inputs": {
+   "stone": 6,
+   "plank": 1
+  },
+  "outputs": {
+   "floor_stone": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 14,
+  "xp": 8
+ },
+ "wall_stone": {
+  "station": "workbench",
+  "inputs": {
+   "stone": 6,
+   "plank": 1
+  },
+  "outputs": {
+   "wall_stone": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 14,
+  "xp": 8
+ },
+ "door_stone": {
+  "station": "workbench",
+  "inputs": {
+   "stone": 6,
+   "plank": 1
+  },
+  "outputs": {
+   "door_stone": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 14,
+  "xp": 8
+ },
+ "roof_stone": {
+  "station": "workbench",
+  "inputs": {
+   "stone": 6,
+   "plank": 1
+  },
+  "outputs": {
+   "roof_stone": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 14,
+  "xp": 8
+ },
+ "stairs_stone": {
+  "station": "workbench",
+  "inputs": {
+   "stone": 6,
+   "plank": 1
+  },
+  "outputs": {
+   "stairs_stone": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 14,
+  "xp": 8
+ },
+ "floor_royal": {
+  "station": "anvil",
+  "inputs": {
+   "crystal": 2,
+   "gold_ingot": 1,
+   "stone": 4
+  },
+  "outputs": {
+   "floor_royal": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 42,
+  "xp": 20
+ },
+ "wall_royal": {
+  "station": "anvil",
+  "inputs": {
+   "crystal": 2,
+   "gold_ingot": 1,
+   "stone": 4
+  },
+  "outputs": {
+   "wall_royal": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 42,
+  "xp": 20
+ },
+ "door_royal": {
+  "station": "anvil",
+  "inputs": {
+   "crystal": 2,
+   "gold_ingot": 1,
+   "stone": 4
+  },
+  "outputs": {
+   "door_royal": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 42,
+  "xp": 20
+ },
+ "roof_royal": {
+  "station": "anvil",
+  "inputs": {
+   "crystal": 2,
+   "gold_ingot": 1,
+   "stone": 4
+  },
+  "outputs": {
+   "roof_royal": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 42,
+  "xp": 20
+ },
+ "stairs_royal": {
+  "station": "anvil",
+  "inputs": {
+   "crystal": 2,
+   "gold_ingot": 1,
+   "stone": 4
+  },
+  "outputs": {
+   "stairs_royal": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 42,
+  "xp": 20
  }
 }

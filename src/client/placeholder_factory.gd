@@ -725,6 +725,12 @@ static func _make_structure(id: String) -> Node3D:
 	var wood := Color("#9A6B3F")
 	var dark_wood := Color("#6F4A2A")
 	var stone := Color("#8A8D93")
+	# House tiers: floor/wall/door/roof/stairs _stone / _royal reuse the wooden shapes with a richer palette.
+	for tier in ["stone", "royal"]:
+		if id.ends_with("_" + tier) and id.begins_with(id.get_slice("_", 0)) and id.get_slice("_", 0) in ["floor", "wall", "door", "roof", "stairs"]:
+			wood = Color("#B9BCC2") if tier == "stone" else Color("#E8D9A8")
+			dark_wood = Color("#6A6D74") if tier == "stone" else Color("#B8963A")
+			id = id.get_slice("_", 0) + "_wood"
 	match id:
 		"campfire":
 			# stone ring

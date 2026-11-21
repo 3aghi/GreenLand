@@ -1263,5 +1263,61 @@
     },
     "min_level": 1,
     "stage": 7
+  },
+  "road_wall_stone": {
+    "name_key": "quest.road_wall_stone",
+    "desc_key": "quest.road_wall_stone.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "wall_stone",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 172,
+      "items": {
+        "coin": 48
+      }
+    },
+    "min_level": 14,
+    "stage": 3
+  },
+  "road_lv42": {
+    "name_key": "quest.road_lv42",
+    "desc_key": "quest.road_lv42.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 42
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 22
+      }
+    },
+    "min_level": 1,
+    "stage": 5
+  },
+  "road_wall_royal": {
+    "name_key": "quest.road_wall_royal",
+    "desc_key": "quest.road_wall_royal.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "wall_royal",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 396,
+      "items": {
+        "coin": 104
+      }
+    },
+    "min_level": 42,
+    "stage": 5
   }
 }

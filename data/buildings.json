@@ -474,5 +474,110 @@
       "tank": 30,
       "cannons": 3
     }
+  },
+  "floor_stone": {
+    "name_key": "building.floor_stone",
+    "cost": {
+      "stone": 6,
+      "plank": 1
+    },
+    "category": "house",
+    "size": 2.0,
+    "modular": true
+  },
+  "wall_stone": {
+    "name_key": "building.wall_stone",
+    "cost": {
+      "stone": 6,
+      "plank": 1
+    },
+    "category": "house",
+    "size": 2.0,
+    "modular": true
+  },
+  "door_stone": {
+    "name_key": "building.door_stone",
+    "cost": {
+      "stone": 6,
+      "plank": 1
+    },
+    "category": "house",
+    "size": 1.5,
+    "modular": true
+  },
+  "roof_stone": {
+    "name_key": "building.roof_stone",
+    "cost": {
+      "stone": 6,
+      "plank": 1
+    },
+    "category": "house",
+    "size": 2.2,
+    "modular": true
+  },
+  "stairs_stone": {
+    "name_key": "building.stairs_stone",
+    "cost": {
+      "stone": 6,
+      "plank": 1
+    },
+    "category": "house",
+    "size": 2.0,
+    "modular": true
+  },
+  "floor_royal": {
+    "name_key": "building.floor_royal",
+    "cost": {
+      "crystal": 2,
+      "gold_ingot": 1,
+      "stone": 4
+    },
+    "category": "house",
+    "size": 2.0,
+    "modular": true
+  },
+  "wall_royal": {
+    "name_key": "building.wall_royal",
+    "cost": {
+      "crystal": 2,
+      "gold_ingot": 1,
+      "stone": 4
+    },
+    "category": "house",
+    "size": 2.0,
+    "modular": true
+  },
+  "door_royal": {
+    "name_key": "building.door_royal",
+    "cost": {
+      "crystal": 2,
+      "gold_ingot": 1,
+      "stone": 4
+    },
+    "category": "house",
+    "size": 1.5,
+    "modular": true
+  },
+  "roof_royal": {
+    "name_key": "building.roof_royal",
+    "cost": {
+      "crystal": 2,
+      "gold_ingot": 1,
+      "stone": 4
+    },
+    "category": "house",
+    "size": 2.2,
+    "modular": true
+  },
+  "stairs_royal": {
+    "name_key": "building.stairs_royal",
+    "cost": {
+      "crystal": 2,
+      "gold_ingot": 1,
+      "stone": 4
+    },
+    "category": "house",
+    "size": 2.0,
+    "modular": true
   }
 }
