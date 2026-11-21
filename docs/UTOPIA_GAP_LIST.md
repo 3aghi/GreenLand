@@ -53,6 +53,15 @@ These five pillars are the requested player-facing scope for comparison with Uto
    - Research details: fishing bots and special bait, ornamental fish/aquariums, shared cooking cauldrons, instruments/music sharing, crop and animal production, display/collection systems.
    - GreenLand comparison: fishing, cooking, farming, animal products and aquarium/activities code exist; verify their UI, production timers, collection, persistence and multiplayer interactions.
 
+### More systems found in the older update trail
+
+- **2021 — Noons / Dragon Tree floating islands:** five elemental sky islands; runes are gathered while exploring/mining, leveled and fused at a craftable Runic Magic Bench (level gate); rune combinations depend on element, quantity and level. Rune Ghost guardians protect island treasures, while Rune Dragon is a world boss that can also be tamed as a mount or battle pet. Player walkthroughs describe a separate four-player underground ruin with stage hazards, unknown creatures, bosses, automatic matchmaking and a merchant who exchanges gathered items for supplies / rune rewards.
+- **2021 — underwater world:** Sea World / Sleeping Sea opens through an Ancient Sleeping Altar (Beacon). The creature roster includes tameable defensive turtles and marine dragons with control/healing roles. Undersea bosses can drop a Dreaming Egg that hatches into a special mount or combat pet.
+- **2022 — Silent Sea expansion:** underwater traversal and diving, unique deep-sea fish and creatures, hidden chests, deep-sea bosses and new weapon transformations. Combat pets can fight both above and below water; underwater materials are used in weapon/armor transformation recipes.
+- **2022 — Moon Palace and Kun Peng spacecraft:** a world landmark tree transports players to the Moon Palace. A tribe dock launches a spacecraft into Xianjia Cave; players can install turrets, fight other ships and steal loot brought back from the cave. This is a repeatable group expedition / vehicle-combat loop, not just a travel animation.
+- **2023 — Sand Temple and assembly progression:** a desert plant clue is required to reveal the secret entrance; traps and enemies guard the trial. Elaine VII is a boss that can become an ally after its trial; Anubis Avatar requires collecting separate part plans and materials before assembly/awakening. A weekend rotating commission adds a time-windowed world activity.
+- **2024–2025 — longer-term content structure:** Valhalla / Sanctum of Brave Soul, Hearth Boss Freya, named high-tier weapon/armor series, pet-star progression, then Huaxu Galaxy, Shenlong Rift, Adventurer's Guild stages and a Starter's Camp. These point to a visible endgame ladder and a stronger onboarding path, not just isolated map drops.
+
 ### Treasure-map hunting — special mechanic requested by the owner
 
 Keep this as a distinct exploration/reward loop, not merely a generic chest:
