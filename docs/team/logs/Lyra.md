@@ -104,3 +104,35 @@ NEXT: Quill to connect the existing UI, footstep, hit, and gather events to `Aud
 - The independent `assets/characters/owner/golden_girl.glb` file exists (9,358,020 bytes), but Atlas's latest 2026-11-20 release-prep log reports skirt deformation and missing arms during locomotion, so it was removed from the active hero selection and Rin was restored.
 - This does not satisfy the owner's explicit requirement that Hanieh be an independent model. Lyra did not edit `src/client/owner_heroes.gd` or the Atlas/Ember-owned character pipeline. The blocker and exact handoff are recorded in the Lyra section of BOARD.
 - Next: Atlas + Ember need to repair the independent model's skeleton/weights or supply a separate rigged candidate; Lyra can then review the art asset and credits without replacing Hanieh with Rin.
+## 2026-11-21 — reef-fish generic clip aliases and Hanieh candidate audit
+
+READ FIRST: re-read the current main, team README, ROSTER, BOARD, NEXT_AI_PROMPT, Lyra brief, OWNER_ONE_WORLD_COMPLETE_GAME, all seven member logs, model override contract, model-library INDEX and asset credits before selecting this task.
+
+AUDIT:
+- The existing `ModelOverride.pick_clip()` resolves generic `idle`, `walk`, `run`, `attack` and `death` states by clip-name suffix/substring; `AnimationDriver` calls `ModelOverride.play_for_state()` for imported models.
+- The three installed reef-fish GLBs exposed `Fish_Armature|Swimming_Normal`, `|Swimming_Fast`, `|Swimming_Impulse`, `|Attack`, `|Death` and `|Out_Of_Water`, but no generic `idle`/`walk`/`run` names. Therefore the existing generic loader could not select the two swimming locomotion clips by its standard states.
+- The `modular_women` library entries catalogued in `source_assets/model_library/INDEX.md` expose `Idle`, `Idle_Gun`, `Gun_Shoot`, `HitRecieve`, `HitRecieve_2` and `Death`, with no walk/run clips; compatibility with the active VRM `J_Bip_*` retarget contract is not established. The separate `golden_girl.glb` is independent of Rin, but Atlas's 2026-11-20 log reports skirt deformation and missing arms during locomotion. No library candidate currently meets the Hanieh acceptance criteria.
+
+DONE:
+- Added non-destructive animation aliases to the runtime copies of `clownfish.glb`, `blue_tang.glb` and `butterfly_fish.glb`: `Fish_Armature|Idle` and `|Walk` reuse `Swimming_Normal`; `|Run` reuses `Swimming_Fast`. Original source animation entries (`Attack`, `Death`, `Out_Of_Water`, `Swimming_Fast`, `Swimming_Impulse`, `Swimming_Normal`) remain unchanged.
+- Re-fetched all three GLBs from main and compared them with the parent versions: GLB v2 headers/chunks parse, each alias is present, every original animation object is unchanged, and each BIN chunk is byte-identical to its parent. This is structural file verification only, not Godot import or runtime verification.
+- Updated `assets/models/README.md`, `assets/CREDITS.md`, `docs/THIRD_PARTY.md` and `source_assets/model_library/INDEX.md` to document the aliases, preserve owner-library approval, and state that species/habitat registration remains pending. Corrected the model README approval date to 2026-11-14.
+- Updated only Lyra's BOARD entries and handoffs. No `owner_heroes.gd`, `tools/owner_chars`, creature data, world data or other-owner runtime files were changed.
+
+FILES: `assets/models/creatures/{clownfish,blue_tang,butterfly_fish}.glb`, `assets/models/README.md`, `assets/CREDITS.md`, `docs/THIRD_PARTY.md`, `source_assets/model_library/INDEX.md`, `docs/team/BOARD.md`, this log.
+
+COMMITS:
+- Claim: `bcdee02bbea831eb4020d684e977f50b0dd5dae2`.
+- Fish asset + metadata: `226ead4bdc0afe87b6d861ed7625a1746e5da4a9`.
+- BOARD completion and Hanieh audit: `61735b55e90c7b6fe7808c500ae7083632da1585`.
+- Owner-approval date correction: `ee59ea1de3a5b5de8a0a0d18dd6820089b962b54`.
+
+LIMITATIONS:
+- `clownfish`, `blue_tang` and `butterfly_fish` are still absent from creature data, so these prepared models are not yet spawned in the world. Ember owns species registration and Cedar owns authored habitats.
+- `Swimming_Impulse` and `Out_Of_Water` remain preserved but are not bound to a dedicated aquatic runtime state.
+- No Godot import, test runner, render, benchmark or APK build was executed by Lyra, per the owner's GPT/Claude execution rule. All runtime verification remains with Claude.
+
+NEXT:
+- Claude: import the three fish GLBs and verify AnimationPlayer alias names, loop playback, facing and scale in Godot 4.7.2; render an underwater lineup.
+- Ember/Cedar: register the fish species and place non-overlapping habitats only after the art import is accepted.
+- Hanieh: Atlas/Ember need to repair the independent GoldenDressGirl skinning/face or supply another independent model with compatible bones and locomotion; do not substitute Rin or tint another hero.
