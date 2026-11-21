@@ -368,3 +368,6 @@ DONE (Ember, 2026-11-20): armour hidden by default + backpack toggle synced to o
 ## Hanieh model brief (owner request, Cedar 2026-11-21) — for Lyra / model area
 - Reference: `docs/team/refs/hanieh_key_art.png`. Hanieh must look like the key art: red hair, curvy figure with a large attractive bust, open neckline (adult, tasteful). Currently she is a tinted copy of Rin (`owner_heroes.gd`); needs her own model/textures.
 - Cedar cannot author 3D models; the lobby, gender filter and animation system already accept a new `hanieh` entry (female).
+
+## Lyra — reef-fish animation clip compatibility (2026-11-21)
+- IN PROGRESS (Lyra): make the three already-installed owner-library reef-fish GLBs compatible with the existing `ModelOverride` state names without changing runtime code. Preserve every source clip; add asset-level `Idle` and `Walk` aliases to `Swimming_Normal`, and a `Run` alias to `Swimming_Fast` for clownfish, blue tang and butterfly fish. `Attack` and `Death` already match the generic loader. Species registration and authored underwater habitats remain Ember/Cedar dependencies; this claim covers only Lyra-owned model assets and their credits.
