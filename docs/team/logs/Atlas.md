@@ -206,3 +206,5 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - docs/team/UTOPIA_ORIGIN_RESEARCH.md written first (store changelog 2022-2025 + guides; YouTube/Fandom not reachable from sandbox).
 - Road to Legend: guide banner now runs 8 stages (Camp → Legend), levels 1-100, using 31 new road_* quests + existing ones (level objective type added to QuestSystem; validator accepts it). Each step = "reach level N" or one landmark craft/kill (copper plate, boat, saddle, iron/steel/mythril/aegis/dragon armour, sloop, steam car, galleon, airship, wyrms/drakes, ancient golem, Crown of Origin). Rewards: xp + coins + repair kits. Tests 7560/0.
 - Next: house tiers (stone/royal), permanent elixirs, weekly commission, advanced kitchen.
+- House tiers: floor/wall/door/roof/stairs in stone (lv14) and royal (lv42, crystal+gold) — buildings, items, recipes, icons, model palette, wall collision; road goals added.
+- Permanent elixirs: elixir_vigor (+10 max HP) / elixir_might (+4% damage), cap 10 each, brewed at the alchemy table (lv30/36), stored in player["elixirs"], survives level recalculation. Road step added.

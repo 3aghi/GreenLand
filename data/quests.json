@@ -1319,5 +1319,25 @@
     },
     "min_level": 42,
     "stage": 5
+  },
+  "road_elixir_vigor": {
+    "name_key": "quest.road_elixir_vigor",
+    "desc_key": "quest.road_elixir_vigor.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "elixir_vigor",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 300,
+      "items": {
+        "coin": 80,
+        "elixir_vigor": 1
+      }
+    },
+    "min_level": 30,
+    "stage": 4
   }
 }

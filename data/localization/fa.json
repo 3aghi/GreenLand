@@ -2003,5 +2003,14 @@
   "tutorial.hint.road_lv42": "با جمع‌آوری، ساخت و شکار به سطح ۴۲ برس.",
   "quest.road_wall_royal": "خانه‌ی سلطنتی",
   "quest.road_wall_royal.desc": "یک دیوار سلطنتی (کریستال + طلا) بساز؛ بهترین قطعات خانه.",
-  "tutorial.hint.road_wall_royal": "یک دیوار سلطنتی (کریستال + طلا) بساز؛ بهترین قطعات خانه."
+  "tutorial.hint.road_wall_royal": "یک دیوار سلطنتی (کریستال + طلا) بساز؛ بهترین قطعات خانه.",
+  "item.elixir_vigor": "اکسیر نیرو",
+  "item.elixir_vigor.desc": "برای همیشه ۱۰ سلامت بیشینه. تا ۱۰ اکسیر.",
+  "item.elixir_might": "اکسیر قدرت",
+  "item.elixir_might.desc": "برای همیشه ۴٪ آسیب بیشتر. تا ۱۰ اکسیر.",
+  "toast.elixir": "اکسیر جذب شد: %s %d/%d",
+  "error.elixir_max": "بیش از این نمی‌توانی از این اکسیر جذب کنی.",
+  "quest.road_elixir_vigor": "اکسیر نیرو",
+  "quest.road_elixir_vigor.desc": "روی میز کیمیا یک اکسیر نیرو بساز (کریستال، معجون سلامت، طلا) و بنوش؛ اثرش دائمی است.",
+  "tutorial.hint.road_elixir_vigor": "روی میز کیمیا یک اکسیر نیرو بساز (کریستال، معجون سلامت، طلا) و بنوش؛ اثرش دائمی است."
 }

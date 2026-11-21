@@ -81,7 +81,7 @@ func _update_level(sim: Simulation, pid: String, p: Dictionary) -> void:
 	var old_level := int(p.get("level", 1))
 	if new_level == old_level and p.has("max_hp"): return
 	p["level"] = new_level
-	p["max_hp"] = Rules.max_hp(new_level)
+	p["max_hp"] = Rules.max_hp(new_level) + elixir_hp(p)
 	if new_level > old_level:
 		p["hp"] = p["max_hp"]
 		sim.emit_event({"type": Ids.EVT_LEVEL_UP, "player": pid, "level": new_level, "to": pid})
@@ -95,7 +95,17 @@ func _update_level(sim: Simulation, pid: String, p: Dictionary) -> void:
 
 static func damage_bonus(sim: Simulation, player: Dictionary) -> float:
 	var levels: Dictionary = sim.data.get_def("progression", "levels")
-	return 1.0 + float(levels.get("damage_per_level", 0.03)) * float(int(player.get("level", 1)) - 1)
+	return (1.0 + float(levels.get("damage_per_level", 0.03)) * float(int(player.get("level", 1)) - 1)) * (1.0 + ELIXIR_MIGHT_PCT * float(elixir_count(player, "might")))
+
+## Permanent attribute elixirs (Utopia "internal elixir" idea): each absorbed bottle is a lasting bonus, capped per stat.
+const ELIXIR_VIGOR_HP := 10.0
+const ELIXIR_MIGHT_PCT := 0.04
+
+static func elixir_count(player: Dictionary, stat: String) -> int:
+	return int((player.get("elixirs", {}) as Dictionary).get(stat, 0))
+
+static func elixir_hp(player: Dictionary) -> float:
+	return ELIXIR_VIGOR_HP * float(elixir_count(player, "vigor"))
 
 static func crit_roll(sim: Simulation, player: Dictionary) -> bool:
 	var combat: Dictionary = sim.data.get_def("progression", "combat")

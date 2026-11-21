@@ -26,6 +26,21 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": "raft"}, "to": pid})
 		sim.emit_event({"type": "toast", "player": pid, "text": "Boarded raft — move on water", "to": pid})
 		return Simulation.ok()
+	if str(def.get("use", "")) == "elixir":
+		var stat := str(def.get("elixir_stat", ""))
+		var cap := int(def.get("elixir_cap", 10))
+		var absorbed: Dictionary = player.get("elixirs", {})
+		if int(absorbed.get(stat, 0)) >= cap: return Simulation.fail("elixir_max")
+		InventoryOps.remove(player["inv"], item_id, 1)
+		absorbed[stat] = int(absorbed.get(stat, 0)) + 1
+		player["elixirs"] = absorbed
+		if stat == "vigor":
+			player["max_hp"] = float(player.get("max_hp", Rules.PLAYER_MAX_HP)) + ProgressionSystem.ELIXIR_VIGOR_HP
+			player["hp"] = float(player.get("hp", 1.0)) + ProgressionSystem.ELIXIR_VIGOR_HP
+		_emit_inventory(sim, pid, player)
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"max_hp": player.get("max_hp", Rules.PLAYER_MAX_HP), "hp": player.get("hp", 1.0)}, "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "Elixir absorbed: %s %d/%d" % [stat, int(absorbed[stat]), cap], "to": pid})
+		return Simulation.ok({"stat": stat, "count": int(absorbed[stat])})
 	if str(def.get("use", "")) == "dig_treasure":
 		InventoryOps.remove(player["inv"], item_id, 1)
 		var loot_roll := sim.rng.randf()

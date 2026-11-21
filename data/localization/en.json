@@ -2003,5 +2003,14 @@
   "tutorial.hint.road_lv42": "Gain XP by gathering, crafting and hunting until you are level 42.",
   "quest.road_wall_royal": "Royal Home",
   "quest.road_wall_royal.desc": "Craft a royal wall (crystal + gold) — the finest house pieces in the land.",
-  "tutorial.hint.road_wall_royal": "Craft a royal wall (crystal + gold) — the finest house pieces in the land."
+  "tutorial.hint.road_wall_royal": "Craft a royal wall (crystal + gold) — the finest house pieces in the land.",
+  "item.elixir_vigor": "Elixir of Vigor",
+  "item.elixir_vigor.desc": "Permanently +10 max health. Up to 10 elixirs.",
+  "item.elixir_might": "Elixir of Might",
+  "item.elixir_might.desc": "Permanently +4% damage. Up to 10 elixirs.",
+  "toast.elixir": "Elixir absorbed: %s %d/%d",
+  "error.elixir_max": "You cannot absorb more of this elixir.",
+  "quest.road_elixir_vigor": "Elixir of Vigor",
+  "quest.road_elixir_vigor.desc": "Brew an Elixir of Vigor at the alchemy table (crystal, health potions, gold) and drink it — the bonus is permanent.",
+  "tutorial.hint.road_elixir_vigor": "Brew an Elixir of Vigor at the alchemy table (crystal, health potions, gold) and drink it — the bonus is permanent."
 }

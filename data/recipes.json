@@ -2823,5 +2823,35 @@
   "skill": "crafting",
   "min_level": 42,
   "xp": 20
+ },
+ "elixir_vigor": {
+  "station": "alchemy_table",
+  "inputs": {
+   "crystal": 2,
+   "health_potion": 2,
+   "gold_ingot": 1
+  },
+  "outputs": {
+   "elixir_vigor": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 30,
+  "xp": 60
+ },
+ "elixir_might": {
+  "station": "alchemy_table",
+  "inputs": {
+   "crystal": 2,
+   "strength_potion": 2,
+   "gold_ingot": 1
+  },
+  "outputs": {
+   "elixir_might": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 36,
+  "xp": 60
  }
 }

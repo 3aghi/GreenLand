@@ -2579,5 +2579,25 @@
     "stack": 50,
     "weight": 1.0,
     "place_building": "stairs_royal"
+  },
+  "elixir_vigor": {
+    "name_key": "item.elixir_vigor",
+    "category": "consumable",
+    "rarity": "epic",
+    "stack": 20,
+    "weight": 0.3,
+    "use": "elixir",
+    "elixir_stat": "vigor",
+    "elixir_cap": 10
+  },
+  "elixir_might": {
+    "name_key": "item.elixir_might",
+    "category": "consumable",
+    "rarity": "epic",
+    "stack": 20,
+    "weight": 0.3,
+    "use": "elixir",
+    "elixir_stat": "might",
+    "elixir_cap": 10
   }
 }
