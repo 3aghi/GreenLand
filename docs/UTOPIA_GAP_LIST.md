@@ -73,6 +73,9 @@ The following player videos/guides were located. Their metadata/descriptions pro
 - Himawari Origins — [Rune Magic Level 6 (Combination & Review)](https://www.youtube.com/watch?v=CaPj4MiT_6U) (2022-03): player demonstration of rune-magic progression and seven level-6 spells.
 - JGuideMaster / Beia Master — [More About the New Dungeon! New Rune Magics](https://beiamaster.blogspot.com/2021/04/more-about-new-dungeon-new-rune-magics.html) (2021-04): four-player level-20+ dungeon, automatic team matching, staged hazards/creatures/bosses, a merchant and rune-stone rewards.
 
+- Tunder Wolf Gaming — [Sand Temple guide (six sealed chests)](https://www.youtube.com/watch?v=LAB6zpA_GC0) (2023-09): player walkthrough of the Sand Temple reward route; [tame Ammit and Maahes](https://www.youtube.com/watch?v=MTjFS9WXpus) (2024-01): creature locations and feed preparation. The channel also has player guides for the Temple of Heroes and Anubis Avatar.
+- Ali.cAlisthenics — [player channel](https://www.youtube.com/@alinazaramir05): indexed uploads include solo Sand Temple completion, Elaine VII battle-pet material farming, Bone Dragon taming, Old Days Shelter / Mecha Core farming and Time Realm floors. These are promising later-era gameplay leads; individual videos should be inspected before extracting exact mechanics.
+
 ### Cross-check references
 - App Store version history: [Utopia: Origin](https://apps.apple.com/us/app/utopia-origin/id1433399529) — use to verify version/date and named systems, not as the sole source for how players actually use them.
 - Player-created video and guide links above are the primary discovery leads. Official pages and patch notes are secondary validation.
