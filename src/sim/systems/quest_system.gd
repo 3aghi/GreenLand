@@ -24,11 +24,13 @@ func tick(sim: Simulation, _dt: float) -> void:
 				var required := int(objective.get("count", 1))
 				total_progress += mini(progress, required)
 				if progress < required: complete = false
+			var changed := not quests.has(quest_id) or int(state.get("progress", -1)) != total_progress or bool(state.get("completed", false)) != complete
 			state["progress"] = total_progress
 			state["completed"] = complete
 			quests[quest_id] = state
 			if complete: _grant_reward(sim, str(pid), player, def.get("rewards", {}))
 			player["quests"] = quests
+			if not changed: continue   # unchanged quests used to be re-broadcast every tick (~100 events/s per player)
 			sim.emit_event({"type": Ids.EVT_QUEST_UPDATED, "player": str(pid), "quest_id": str(quest_id), "state": state.duplicate(true), "to": str(pid)})
 
 func _objective_progress(sim: Simulation, player: Dictionary, objective: Dictionary) -> int:
