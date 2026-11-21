@@ -82,8 +82,8 @@ func _cmd_travel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	player["map_visits"] = visits
 	# Land near that map's portal on the hub ring
 	var ang := float(dest) / float(MAP_COUNT) * TAU
-	var x := cos(ang) * 22.0 + 2.0
-	var z := sin(ang) * 22.0
+	var x := cos(ang) * 27.0
+	var z := sin(ang) * 27.0  # just outside the portal ring so the camera isn't behind a hub wall
 	player["pos"] = Vector3(x, TerrainSampler.height_at(sim.world.world_seed, x, z), z)
 	player["last_move_tick"] = sim.world.tick
 	sim.world.flags["gen_map_id"] = dest

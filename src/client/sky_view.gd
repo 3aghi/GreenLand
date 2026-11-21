@@ -193,7 +193,28 @@ func _build_underwater_bubbles() -> void:
 	_underwater_bubbles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_underwater_bubbles)
 
+## Per-map atmosphere: each map tints sky, fog and light so a portal trip actually looks like somewhere else.
+## id -> [tint colour, strength 0..1]; maps without an entry (1) keep the plain day cycle.
+const MAP_TINT := {
+	2: [Color(0.45, 0.9, 1.0), 0.25], 3: [Color(0.55, 0.8, 0.6), 0.22], 4: [Color(1.0, 0.55, 0.3), 0.30],
+	5: [Color(0.75, 0.8, 0.85), 0.32], 6: [Color(0.3, 0.7, 0.9), 0.30], 7: [Color(0.7, 0.7, 0.78), 0.25],
+	8: [Color(0.7, 0.85, 1.0), 0.35], 9: [Color(0.5, 0.5, 0.68), 0.35], 10: [Color(1.0, 0.9, 0.6), 0.22],
+	11: [Color(0.82, 0.75, 1.0), 0.28], 12: [Color(1.0, 0.33, 0.15), 0.42], 13: [Color(0.2, 0.5, 0.7), 0.38]}
+var _map_tint := Color.WHITE
+var _map_tint_strength := 0.0
+
+func _update_map_tint(delta: float) -> void:
+	var mid := int(client.mirror.players.get(client.player_id, {}).get("map_id", 1)) if client != null else 1
+	var want: Array = MAP_TINT.get(mid, [Color.WHITE, 0.0])
+	var k := clampf(delta * 1.5, 0.0, 1.0)
+	_map_tint = _map_tint.lerp(want[0] as Color, k)
+	_map_tint_strength = lerpf(_map_tint_strength, float(want[1]), k)
+
+func _tinted(c: Color) -> Color:
+	return c.lerp(c * _map_tint, _map_tint_strength * 1.6).lerp(_map_tint, _map_tint_strength * 0.35)
+
 func _process(delta: float) -> void:
+	_update_map_tint(delta)
 	if client != null:
 		var weather_now := str(client.mirror.flags.get("weather", "clear"))
 		if weather_now != _weather:
@@ -229,16 +250,16 @@ func _apply(v: Dictionary) -> void:
 	var light_from := v["light_from"] as Vector3
 	sun.global_transform = Transform3D(Basis.looking_at(-light_from, Vector3.UP), Vector3.ZERO)
 	sun.light_energy = float(v["sun_energy"])
-	sun.light_color = v["sun_color"] as Color
-	_sky_mat.sky_top_color = v["sky_top"] as Color
-	_sky_mat.sky_horizon_color = v["horizon"] as Color
-	_sky_mat.ground_horizon_color = v["horizon"] as Color
-	_sky_mat.ground_bottom_color = (v["sky_top"] as Color).darkened(0.4)
-	_ambient_base_color = v["ambient"] as Color
+	sun.light_color = _tinted(v["sun_color"] as Color)
+	_sky_mat.sky_top_color = _tinted(v["sky_top"] as Color)
+	_sky_mat.sky_horizon_color = _tinted(v["horizon"] as Color)
+	_sky_mat.ground_horizon_color = _tinted(v["horizon"] as Color)
+	_sky_mat.ground_bottom_color = _tinted(v["sky_top"] as Color).darkened(0.4)
+	_ambient_base_color = _tinted(v["ambient"] as Color)
 	_ambient_base_energy = float(v["ambient_energy"])
 	env.ambient_light_color = _ambient_base_color
 	env.ambient_light_energy = _ambient_base_energy
-	env.fog_light_color = v["fog"] as Color
+	env.fog_light_color = _tinted(v["fog"] as Color)
 	var night := float(v["night"])
 	_star_mat.albedo_color = Color(1, 1, 1, night * (1.0 - _underwater_blend))
 	_stars.visible = _quality_stars_enabled and night > 0.02 and _underwater_blend < 0.98

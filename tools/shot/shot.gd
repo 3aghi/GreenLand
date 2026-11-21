@@ -29,6 +29,7 @@ var _panel := ""
 var _opened := false
 
 var _teleported := false
+var _travelled := false
 
 func _process(delta: float) -> void:
 	_t += delta
@@ -41,6 +42,15 @@ func _process(delta: float) -> void:
 		var pl: Dictionary = Game.host.sim.world.players[spid]
 		pl["pos"] = Vector3(wx, TerrainSampler.height_at(Game.host.sim.world.world_seed, wx, wz), wz)
 		Game.host.sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": spid, "pos": pl["pos"], "yaw": 0.0, "to": spid})
+	# GL_MAP=n: travel to map n through the real travel command (level/coins/beacon faked so the gates pass).
+	if not _travelled and _t > 1.2 and OS.get_environment("GL_MAP") != "" and Game.host != null:
+		_travelled = true
+		var tpid := Game.client.player_id
+		var tpl: Dictionary = Game.host.sim.world.players[tpid]
+		tpl["level"] = 60
+		InventoryOps.add(tpl["inv"], "coin", 500)
+		Game.host.sim.world.structures["__shot_beacon"] = {"id": "__shot_beacon", "building_id": "beacon", "pos": tpl["pos"], "map_id": int(tpl.get("map_id", 1))}
+		print("TRAVEL ", Game.host.sim.submit(tpid, {"type": Ids.CMD_MAP_TRAVEL, "map_id": int(OS.get_environment("GL_MAP"))}))
 	if _panel != "" and not _opened and _t > 2.0:
 		_opened = true
 		EventBus.ui_panel_requested.emit(_panel)

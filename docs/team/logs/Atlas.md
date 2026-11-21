@@ -182,3 +182,8 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 ## 2026-11-20 pm — release prep (Atlas)
 - Hanieh: the standalone golden_girl.glb (static FBX, auto-rigged) shreds its skirt while moving and shows no arms (seen in game via GL_HERO=hanieh shot.gd). Hanieh is back on Rin's VRM with gold top tint and red hair; golden_girl.glb stays on disk. A proper fix needs a skeleton in the source art or Blender (not available here). shot.gd now takes GL_HERO.
 - Bag: preview camera closer, weapon and tool slots shown in both gear views. Vessels: Kenney truck (CC0) as steam car, airship gondola uses the skiff hull. docs/RELEASE_NOTES_FA.md for the Telegram channel. 7190 tests green.
+
+## 2026-11-21 — per-map atmosphere
+- sky_view.gd: MAP_TINT table tints sky/fog/ambient/sun per map (blended smoothly on travel); map 12 reads red, 8 icy, 13 deep teal.
+- map_system.gd: travel landing moved to radius 27 (outside hub portal ring/wall).
+- shot.gd: GL_MAP harness. Tests 7190/0, check_all OK. Not verified on a real phone.
