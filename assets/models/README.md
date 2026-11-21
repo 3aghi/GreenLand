@@ -27,7 +27,7 @@ These are original GreenLand meshes, not copied library models. Import and in-ga
 ## Aquatic model notes
 
 - Reef fish copied from `source_assets/model_library/animated_fish/` retain all original clips and add non-destructive generic-state aliases in the runtime GLBs: `Fish_Armature|Idle` and `|Walk` reuse `Swimming_Normal`; `|Run` reuses `Swimming_Fast`. The original `Attack` and `Death` clips already match `ModelOverride`; `Swimming_Impulse` and `Out_Of_Water` remain intact for a future aquatic-specific driver. This makes the installed fish assets compatible with the existing generic `idle`/`walk`/`run` clip lookup without editing runtime code. It does not register fish species or habitats; those remain Ember/Cedar work.
-- Owner-supplied library models are approved for GreenLand use by the project owner (2026-11-18); keep the source and attribution records in `assets/CREDITS.md` and `docs/THIRD_PARTY.md`.
+- Owner-supplied library models are approved for GreenLand use by the project owner (2026-11-14); keep the source and attribution records in `assets/CREDITS.md` and `docs/THIRD_PARTY.md`.
 
 
 ## Dungeon door and exit overrides (2026-11-19)
