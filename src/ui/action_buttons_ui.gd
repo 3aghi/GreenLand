@@ -179,6 +179,12 @@ func _on_main_action() -> void:
 	var charged := _charged_pending
 	_charged_pending = false
 	if client == null or not client.connected: return
+	var me_v: Dictionary = client.mirror.players.get(client.player_id, {})
+	if str(me_v.get("vehicle", "")) == "vessel":
+		var vst: Dictionary = client.mirror.structures.get(str(me_v.get("vessel_id", "")), {})
+		if int(Game.data.get_def("buildings", str(vst.get("building_id", ""))).get("vessel", {}).get("cannons", 0)) > 0:
+			client.send_command({"type": Ids.CMD_VESSEL_FIRE})
+			return
 	var action := str(_target.get("action", ""))
 	if action in ["attack", "attack_player"]: EventBus.hud_action.emit("swing")
 	match action:

@@ -1839,5 +1839,8 @@
   "worldmap.unpin": "Remove pin",
   "worldmap.cost": "Travel cost ≈ %d coins",
   "error.vessel_full": "This vehicle is full.",
-  "error.in_use": "Someone else is driving."
+  "error.in_use": "Someone else is driving.",
+  "error.no_target": "No enemy in range ahead.",
+  "error.no_cannons": "Your vessel has no cannons.",
+  "error.no_ammo": "Out of ammo."
 }

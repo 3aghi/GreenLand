@@ -1839,5 +1839,8 @@
   "worldmap.unpin": "حذف پین",
   "worldmap.cost": "هزینهٔ سفر ≈ %d سکه",
   "error.vessel_full": "ظرفیت این وسیله پر است.",
-  "error.in_use": "کس دیگری در حال رانندگی است."
+  "error.in_use": "کس دیگری در حال رانندگی است.",
+  "error.no_target": "دشمنی جلوی کشتی در برد نیست.",
+  "error.no_cannons": "این وسیله توپ ندارد.",
+  "error.no_ammo": "مهمات تمام شده."
 }

@@ -415,7 +415,8 @@
       "radius": 2.6,
       "kit": "kit_sloop",
       "model": "small_ship",
-      "hp": 440
+      "hp": 440,
+      "cannons": 2
     }
   },
   "vessel_galleon": {
@@ -431,7 +432,8 @@
       "radius": 5.0,
       "kit": "kit_galleon",
       "model": "ship",
-      "hp": 680
+      "hp": 680,
+      "cannons": 6
     }
   },
   "vessel_steam_car": {
@@ -469,7 +471,8 @@
       "hp": 560,
       "fuel_item": "fuel_canister",
       "fuel_per_100m": 0.5,
-      "tank": 30
+      "tank": 30,
+      "cannons": 3
     }
   }
 }

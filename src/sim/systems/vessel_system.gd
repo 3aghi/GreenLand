@@ -18,6 +18,7 @@ const AIR_MAX := 40.0
 func setup(sim: Simulation) -> void:
 	sim.register_command(Ids.CMD_VESSEL_DEPLOY, _cmd_deploy)
 	sim.register_command(Ids.CMD_VESSEL_PICKUP, _cmd_pickup)
+	sim.register_command(Ids.CMD_VESSEL_FIRE, _cmd_fire)
 
 # ---------------------------------------------------------------- deploy / pickup
 func _cmd_deploy(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
@@ -112,6 +113,46 @@ static func interact(sim: Simulation, pid: String, structure: Dictionary) -> Dic
 	return Simulation.ok({"boarded": sid})
 
 const MAX_PASSENGERS := 3
+const CANNON_RANGE := 45.0
+const CANNON_COOLDOWN_TICKS := 60
+const CANNON_DAMAGE := 38.0
+const CANNON_SPLASH := 4.0
+const CANNON_AMMO := "stone"
+
+## The helmsman fires every deck cannon at the nearest hostile creature in a 120-degree arc ahead.
+## Costs one CANNON_AMMO per cannon from the pilot's bag; hits the target and splashes neighbours.
+func _cmd_fire(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	var v := driven(sim, player)
+	if v.is_empty(): return Simulation.fail("not_aboard")
+	var cannons := int(VesselDeck.def_of(sim.data, v).get("cannons", 0))
+	if cannons <= 0: return Simulation.fail("no_cannons")
+	if sim.world.tick < int(v.get("cannon_next_tick", 0)): return Simulation.fail("cooldown")
+	var vp: Vector3 = v["pos"]
+	var fwd := Vector2(sin(float(v.get("yaw", 0.0))), cos(float(v.get("yaw", 0.0))))
+	var map_id := int(player.get("map_id", 1))
+	var best := ""
+	var best_d := CANNON_RANGE
+	for cid in sim.world.creatures:
+		var c: Dictionary = sim.world.creatures[cid]
+		if not bool(c.get("alive", true)) or bool(c.get("tamed", false)): continue
+		if int(c.get("map_id", 1)) != map_id and int(c.get("map_id", 1)) != 0: continue
+		var cp: Vector3 = c.get("pos", Vector3.ZERO)
+		var off := Vector2(cp.x - vp.x, cp.z - vp.z)
+		var d := off.length()
+		if d > best_d or d < 0.5: continue
+		if fwd.dot(off / d) < 0.5: continue
+		best = str(cid)
+		best_d = d
+	if best.is_empty(): return Simulation.fail("no_target")
+	var fired := mini(cannons, InventoryOps.count(player["inv"], CANNON_AMMO))
+	if fired <= 0: return Simulation.fail("no_ammo")
+	InventoryOps.remove(player["inv"], CANNON_AMMO, fired)
+	v["cannon_next_tick"] = sim.world.tick + CANNON_COOLDOWN_TICKS
+	var dmg := roundf(CANNON_DAMAGE * float(fired))
+	CombatSystem.deal_damage(sim, pid, best, dmg, false, true)
+	CombatSystem._splash(sim, pid, best, (sim.world.creatures[best] as Dictionary).get("pos", vp), CANNON_SPLASH, dmg * CombatSystem.SPLASH_SHARE)
+	return Simulation.ok({"fired": fired, "target": best})
 
 ## Join a moving vessel's driver as a passenger (carried by after_move like deck crew).
 static func board_passenger(sim: Simulation, pid: String, structure: Dictionary, vd: Dictionary) -> Dictionary:

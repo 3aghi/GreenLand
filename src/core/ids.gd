@@ -22,6 +22,7 @@ const CMD_REMOVE_STRUCTURE := "remove_structure"
 const CMD_STORAGE_PUT := "storage_put"
 const CMD_STORAGE_TAKE := "storage_take"
 const CMD_VESSEL_DEPLOY := "vessel_deploy"    # {item}: set a vessel kit down in front of the player
+const CMD_VESSEL_FIRE := "vessel_fire"      # {target_id?}: the helmsman fires the deck cannons at the nearest hostile ahead
 const CMD_VESSEL_PICKUP := "vessel_pickup"    # {structure_id}: owner takes an empty vessel back as a kit
 const CMD_ATTACK := "attack"
 const CMD_EQUIP := "equip"

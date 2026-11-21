@@ -65,6 +65,20 @@ func run(t: TestCtx) -> void:
 	t.eq(str(boat.get("driver", "")), "cap", "the passenger does not take the helm")
 	t.check(bool(sim.submit("pal", {"type": Ids.CMD_INTERACT, "structure_id": sid}).get("ok", false)), "the passenger can step off again")
 	t.eq(str(pal.get("vehicle", "x")), "", "stepped off clears passenger state")
+	# the sloop's cannons hit a hostile ahead and spend stones
+	var yaw0 := float(boat.get("yaw", 0.0))
+	var cpos: Vector3 = (boat["pos"] as Vector3) + Vector3(sin(yaw0), 0, cos(yaw0)) * 15.0
+	var cnid := sim.world.new_id("c")
+	sim.world.creatures[cnid] = {"id": cnid, "type": "brown_bear", "pos": cpos, "hp": 500.0, "max_hp": 500.0, "alive": true, "map_id": int(p.get("map_id", 1)), "tamed": false}
+	p["inv"]["stone"] = 0
+	t.eq(str(sim.submit("cap", {"type": Ids.CMD_VESSEL_FIRE}).get("error", "")), "no_ammo", "cannons need stones")
+	p["inv"]["stone"] = 5
+	var fr := sim.submit("cap", {"type": Ids.CMD_VESSEL_FIRE})
+	t.check(bool(fr.get("ok", false)), "cannons fire at a hostile ahead (%s)" % str(fr.get("error", "")))
+	t.check(float(sim.world.creatures[cnid]["hp"]) < 500.0, "the cannonball hurts the target")
+	t.eq(int(p["inv"].get("stone", 0)), 3, "one stone per cannon")
+	t.eq(str(sim.submit("cap", {"type": Ids.CMD_VESSEL_FIRE}).get("error", "")), "cooldown", "cannons reload")
+	sim.world.creatures.erase(cnid)
 	var start: Vector3 = boat["pos"]
 	for i in 30: sim.step()
 	var dest := start + Vector3(4, 0, 0)

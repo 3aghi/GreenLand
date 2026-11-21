@@ -79,7 +79,9 @@ func _cmd_drop_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary
 func _cmd_move_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var player: Dictionary = sim.world.players[pid]
 	var item_id := str(cmd.get("item_id", ""))
-	var slot := int(cmd.get("slot", -1))
+	var raw_slot: Variant = cmd.get("slot", -1)
+	if typeof(raw_slot) != TYPE_INT and typeof(raw_slot) != TYPE_FLOAT: return Simulation.fail("bad_slot")
+	var slot := int(raw_slot)
 	if not item_id.is_empty() and not sim.data.has_def("items", item_id): return Simulation.fail("unknown_item")
 	if slot < 0 or slot >= 10: return Simulation.fail("bad_slot")
 	if not item_id.is_empty() and InventoryOps.count(player["inv"], item_id) < 1: return Simulation.fail("missing_item")

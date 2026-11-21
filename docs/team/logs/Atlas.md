@@ -197,3 +197,7 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - VesselSystem: a second player can interact with a driven vessel to ride as passenger (max 3, carried by after_move, steps off on re-interact; land-car passengers ejected when the driver leaves). Errors vessel_full / in_use localized. Tests 7319/0.
 - All remote branches were already merged into main (compare ahead=0); nothing further to merge.
 - Still open: ship cannons/hull damage, passenger client visuals unverified on device.
+
+## 2026-11-22 — ship cannons
+- New CMD_VESSEL_FIRE: helmsman of sloop(2)/galleon(6)/airship(3 cannons) fires at nearest hostile within 45 m in a 120° arc; 1 stone per cannon, 38 dmg each + splash, 1 s cooldown. Attack button fires them while driving such a vessel. No hull damage / enemy ships yet; no cannon VFX yet.
+- inventory_system move_item: non-numeric slot now returns bad_slot (removed a fuzz-test script error). Tests 7324/0.
