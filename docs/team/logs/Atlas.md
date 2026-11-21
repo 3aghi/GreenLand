@@ -187,3 +187,8 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - sky_view.gd: MAP_TINT table tints sky/fog/ambient/sun per map (blended smoothly on travel); map 12 reads red, 8 icy, 13 deep teal.
 - map_system.gd: travel landing moved to radius 27 (outside hub portal ring/wall).
 - shot.gd: GL_MAP harness. Tests 7190/0, check_all OK. Not verified on a real phone.
+
+## 2026-11-21 — sweep + map UI localization
+- Swept 5 heroes x 5 maps and 13 panels via shot harness: 0 script errors (stale class cache after pull needed `godot --editor --quit`).
+- "Guide 1/10" on every map was the harness's fresh character, not a bug (progress is per player).
+- World map UI strings moved to data/localization (worldmap.*), en/fa parity 2029. Tests 7314/0.

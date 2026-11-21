@@ -87,16 +87,16 @@ func _ready() -> void:
 	header.add_theme_constant_override("separation", 6)
 	outer.add_child(header)
 	var title := Label.new()
-	title.text = "نقشه  /  MAP"
+	title.text = Localization.tr_key("worldmap.title")
 	title.add_theme_font_size_override("font_size", 20)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
 	coord_label = Label.new()
 	header.add_child(coord_label)
-	_add_filter(header, "resources", "منابع")
-	_add_filter(header, "landmarks", "مکان‌ها")
-	_add_filter(header, "pins", "پین‌ها")
-	_add_filter(header, "missions", "مأموریت‌ها")
+	_add_filter(header, "resources", Localization.tr_key("worldmap.f_res"))
+	_add_filter(header, "landmarks", Localization.tr_key("worldmap.f_land"))
+	_add_filter(header, "pins", Localization.tr_key("worldmap.f_pin"))
+	_add_filter(header, "missions", Localization.tr_key("worldmap.f_mis"))
 	map_area = MapCanvas.new()
 	(map_area as MapCanvas).map_owner = self
 	map_area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -107,23 +107,23 @@ func _ready() -> void:
 	outer.add_child(map_area)
 	_build_info_panel()
 	var hint := Label.new()
-	hint.text = "انگشت: حرکت · دو انگشت: زوم · لمس مکان: جزئیات · نگه‌داشتن: پین"
+	hint.text = Localization.tr_key("worldmap.hint")
 	hint.add_theme_font_size_override("font_size", 12)
 	hint.modulate = Color(1, 1, 1, 0.6)
 	outer.add_child(hint)
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 6)
 	outer.add_child(footer)
-	_footer_button(footer, "مرکز روی من", _center_player)
-	_footer_button(footer, "کل جهان", func(): _set_zoom(0.0024))
-	_footer_button(footer, "جزیره", func(): _set_zoom(0.012))
-	_footer_button(footer, "محلی", func(): _set_zoom(0.6))
+	_footer_button(footer, Localization.tr_key("worldmap.center"), _center_player)
+	_footer_button(footer, Localization.tr_key("worldmap.world"), func(): _set_zoom(0.0024))
+	_footer_button(footer, Localization.tr_key("worldmap.island"), func(): _set_zoom(0.012))
+	_footer_button(footer, Localization.tr_key("worldmap.local"), func(): _set_zoom(0.6))
 	_footer_button(footer, "+", func(): _set_zoom(zoom * 1.6))
 	_footer_button(footer, "−", func(): _set_zoom(zoom / 1.6))
-	_footer_button(footer, "دفترچه", func():
+	_footer_button(footer, Localization.tr_key("worldmap.journal"), func():
 		EventBus.ui_panel_requested.emit("codex")
 		queue_free())
-	_footer_button(footer, "بستن", queue_free)
+	_footer_button(footer, Localization.tr_key("worldmap.close"), queue_free)
 	set_process(true)
 
 func _footer_button(parent: Control, text: String, cb: Callable) -> void:
@@ -165,7 +165,7 @@ func _build_info_panel() -> void:
 	info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(info_label)
 	info_travel = Button.new()
-	info_travel.text = "سفر"
+	info_travel.text = Localization.tr_key("worldmap.travel")
 	info_travel.pressed.connect(_travel_selected)
 	row.add_child(info_travel)
 	info_pin = Button.new()
@@ -392,7 +392,7 @@ func _draw_portals(area: Rect2) -> void:
 		var pl := to_screen(wp)
 		if not area.grow(20).has_point(pl): continue
 		_draw_portal_icon(pl, ok)
-		if zoom >= 0.012: map_area.draw_string(font, pl + Vector2(11, 5), "پورتال" if ok else "پورتال (کشف‌نشده)", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.7, 0.95, 1.0) if ok else Color(0.7, 0.7, 0.75))
+		if zoom >= 0.012: map_area.draw_string(font, pl + Vector2(11, 5), Localization.tr_key("worldmap.portal") if ok else Localization.tr_key("worldmap.portal_unk"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.7, 0.95, 1.0) if ok else Color(0.7, 0.7, 0.75))
 	for f in found:
 		var pf := to_screen(f["pos"])
 		if area.grow(20).has_point(pf) and not _near_landmark_beacon(f["pos"]): _draw_portal_icon(pf, true)
@@ -600,12 +600,12 @@ func hit_test(screen: Vector2) -> Dictionary:
 		var d := to_screen(f["pos"]).distance_to(screen)
 		if d < best_d:
 			best_d = d
-			best = {"kind": "portal", "pos": f["pos"], "id": f["id"], "label": "پورتال"}
+			best = {"kind": "portal", "pos": f["pos"], "id": f["id"], "label": Localization.tr_key("worldmap.portal")}
 	for site in portal_sites():
 		var d1 := to_screen(site).distance_to(screen)
 		if d1 < best_d:
 			best_d = d1
-			best = {"kind": "beacon_unknown", "pos": site, "id": "", "label": "پورتال (کشف‌نشده)"}
+			best = {"kind": "beacon_unknown", "pos": site, "id": "", "label": Localization.tr_key("worldmap.portal_unk")}
 	for l in WorldDef.shared().landmarks():
 		if str(l["kind"]) == "beacon" or not bool(filters.get("landmarks", true)): continue
 		var wp := Vector2(float(l["pos"][0]), float(l["pos"][1]))
@@ -617,12 +617,12 @@ func hit_test(screen: Vector2) -> Dictionary:
 		var d4 := to_screen(f["pos"]).distance_to(screen)
 		if d4 < 26.0 and d4 <= best_d + 0.01:
 			best_d = d4
-			best = {"kind": "portal", "pos": f["pos"], "id": f["id"], "label": "پورتال"}
+			best = {"kind": "portal", "pos": f["pos"], "id": f["id"], "label": Localization.tr_key("worldmap.portal")}
 	for p in MapMemory.pins(_mem_key):
 		var d3 := (to_screen(p) + Vector2(0, -12)).distance_to(screen)
 		if d3 < best_d and bool(filters.get("pins", true)):
 			best_d = d3
-			best = {"kind": "pin", "pos": p, "id": "", "label": "پین"}
+			best = {"kind": "pin", "pos": p, "id": "", "label": Localization.tr_key("worldmap.pin")}
 	return best
 
 func _on_tap(pos: Vector2) -> void:
@@ -638,7 +638,7 @@ func _on_long_press(pos: Vector2) -> void:
 		var wp := to_world(pos)
 		if MapMemory.add_pin(_mem_key, wp):
 			MapMemory.flush()
-			_select({"kind": "pin", "pos": wp, "id": "", "label": "پین"})
+			_select({"kind": "pin", "pos": wp, "id": "", "label": Localization.tr_key("worldmap.pin")})
 	map_area.queue_redraw()
 
 func _select(sel: Dictionary) -> void:
@@ -650,11 +650,11 @@ func _select(sel: Dictionary) -> void:
 	var pp := Vector2(_player_pos.x, _player_pos.z)
 	var text := "%s  ·  %s" % [str(sel["label"]), _dist_text(pp.distance_to(sel["pos"]))]
 	var is_portal := str(sel["kind"]) == "portal"
-	if is_portal: text += "  ·  هزینهٔ سفر ≈ %d سکه" % travel_cost(pp.distance_to(sel["pos"]))
+	if is_portal: text += "  ·  " + Localization.tr_key("worldmap.cost") % travel_cost(pp.distance_to(sel["pos"]))
 	info_label.text = text
 	info_travel.visible = is_portal
 	var is_pin := str(sel["kind"]) == "pin"
-	info_pin.text = "حذف پین" if is_pin else "پین"
+	info_pin.text = Localization.tr_key("worldmap.unpin") if is_pin else Localization.tr_key("worldmap.pin")
 	map_area.queue_redraw()
 
 func travel_cost(dist: float) -> int:
