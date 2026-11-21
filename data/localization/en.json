@@ -1837,5 +1837,7 @@
   "worldmap.portal_unk": "Portal (undiscovered)",
   "worldmap.pin": "Pin",
   "worldmap.unpin": "Remove pin",
-  "worldmap.cost": "Travel cost ≈ %d coins"
+  "worldmap.cost": "Travel cost ≈ %d coins",
+  "error.vessel_full": "This vehicle is full.",
+  "error.in_use": "Someone else is driving."
 }

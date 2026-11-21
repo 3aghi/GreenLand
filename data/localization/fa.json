@@ -1837,5 +1837,7 @@
   "worldmap.portal_unk": "پورتال (کشف‌نشده)",
   "worldmap.pin": "پین",
   "worldmap.unpin": "حذف پین",
-  "worldmap.cost": "هزینهٔ سفر ≈ %d سکه"
+  "worldmap.cost": "هزینهٔ سفر ≈ %d سکه",
+  "error.vessel_full": "ظرفیت این وسیله پر است.",
+  "error.in_use": "کس دیگری در حال رانندگی است."
 }

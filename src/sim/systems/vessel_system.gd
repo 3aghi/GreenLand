@@ -92,12 +92,14 @@ static func interact(sim: Simulation, pid: String, structure: Dictionary) -> Dic
 	var sid := str(structure.get("id", ""))
 	if str(player.get("vessel_id", "")) == sid: return leave(sim, pid)
 	if not str(player.get("vessel_id", "")).is_empty(): return Simulation.fail("already_aboard")
+	if str(player.get("on_vessel", "")) == sid and str(player.get("vehicle", "")) == "passenger": return leave_passenger(sim, pid, structure)
 	if not str(player.get("mount_id", "")).is_empty(): return Simulation.fail("already_mounted")
-	var owner := str(structure.get("owner", ""))
-	if not owner.is_empty() and owner != pid: return Simulation.fail("not_owner")
-	if not str(structure.get("driver", "")).is_empty(): return Simulation.fail("in_use")
 	var vd := VesselDeck.def_of(sim.data, structure)
 	if _flat(player["pos"], structure["pos"]) > Rules.INTERACT_REACH + float(vd.get("radius", 2.0)): return Simulation.fail("too_far")
+	if not str(structure.get("driver", "")).is_empty():
+		return board_passenger(sim, pid, structure, vd)
+	var owner := str(structure.get("owner", ""))
+	if not owner.is_empty() and owner != pid: return Simulation.fail("not_owner")
 	structure["driver"] = pid
 	player["vessel_id"] = sid
 	player["on_vessel"] = sid
@@ -109,6 +111,49 @@ static func interact(sim: Simulation, pid: String, structure: Dictionary) -> Dic
 	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": "vessel", "vessel_id": sid}, "to": pid})
 	return Simulation.ok({"boarded": sid})
 
+const MAX_PASSENGERS := 3
+
+## Join a moving vessel's driver as a passenger (carried by after_move like deck crew).
+static func board_passenger(sim: Simulation, pid: String, structure: Dictionary, vd: Dictionary) -> Dictionary:
+	if not owner_allows_passengers(structure, pid, sim): return Simulation.fail("in_use")
+	var sid := str(structure["id"])
+	var seated := 0
+	for other in sim.world.players:
+		if str(sim.world.players[other].get("on_vessel", "")) == sid and str(sim.world.players[other].get("vehicle", "")) == "passenger": seated += 1
+	if seated >= MAX_PASSENGERS: return Simulation.fail("vessel_full")
+	var player: Dictionary = sim.world.players[pid]
+	var r := float(vd.get("radius", 2.0)) * 0.4
+	var local := Vector3(-r, 0.0, (float(seated) - 1.0) * r * 0.8)
+	player["on_vessel"] = sid
+	player["vehicle"] = "passenger"
+	player["vessel_local"] = local
+	var wp := VesselDeck.to_world(structure, local)
+	wp.y = VesselDeck.deck_y(structure)
+	player["pos"] = wp
+	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": wp, "yaw": player["yaw"], "to": pid})
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": "passenger", "on_vessel": sid}, "to": pid})
+	return Simulation.ok({"passenger": sid})
+
+static func owner_allows_passengers(_structure: Dictionary, _pid: String, _sim: Simulation) -> bool:
+	return true
+
+static func leave_passenger(sim: Simulation, pid: String, structure: Dictionary) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	var vd := VesselDeck.def_of(sim.data, structure)
+	var local := Vector3(-float(vd.get("radius", 2.0)) * 0.9, 0.0, 0.0)
+	var wp := VesselDeck.to_world(structure, local)
+	if str(vd.get("medium", "")) == "land":
+		wp = Vector3(wp.x, TerrainSampler.height_at(sim.world.world_seed, wp.x, wp.z), wp.z)
+		player["on_vessel"] = ""
+	else:
+		wp.y = VesselDeck.deck_y(structure)
+		player["vessel_local"] = local
+	player["vehicle"] = ""
+	player["pos"] = wp
+	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": wp, "yaw": player["yaw"], "to": pid})
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": "", "on_vessel": str(player.get("on_vessel", ""))}, "to": pid})
+	return Simulation.ok()
+
 static func leave(sim: Simulation, pid: String) -> Dictionary:
 	var player: Dictionary = sim.world.players[pid]
 	var sid := str(player.get("vessel_id", ""))
@@ -117,6 +162,10 @@ static func leave(sim: Simulation, pid: String) -> Dictionary:
 		var st: Dictionary = sim.world.structures[sid]
 		st["driver"] = ""
 		var vd := VesselDeck.def_of(sim.data, st)
+		if str(vd.get("medium", "")) == "land":
+			for other in sim.world.players:
+				var op: Dictionary = sim.world.players[other]
+				if str(op.get("on_vessel", "")) == sid and str(op.get("vehicle", "")) == "passenger": leave_passenger(sim, str(other), st)
 		# Step off to the side of the helm so the player stands on the deck (or the ground for the car).
 		var local := Vector3(float(vd.get("radius", 2.0)) * 0.5, 0.0, 0.0)
 		var wp := VesselDeck.to_world(st, local)

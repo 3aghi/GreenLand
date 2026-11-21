@@ -55,6 +55,16 @@ func run(t: TestCtx) -> void:
 	var bi := sim.submit("cap", {"type": Ids.CMD_INTERACT, "structure_id": sid})
 	t.check(bool(bi.get("ok", false)), "the owner boards the sloop")
 	t.eq(str(p["vessel_id"]), sid, "player records the vessel")
+	# a second player rides along as a passenger
+	sim.add_player("pal", "Pal")
+	var pal: Dictionary = sim.world.players["pal"]
+	pal["pos"] = (boat["pos"] as Vector3) + Vector3(1, 0, 0)
+	var pb := sim.submit("pal", {"type": Ids.CMD_INTERACT, "structure_id": sid})
+	t.check(bool(pb.get("ok", false)), "a second player boards as a passenger")
+	t.eq(str(pal.get("vehicle", "")), "passenger", "passenger state is recorded")
+	t.eq(str(boat.get("driver", "")), "cap", "the passenger does not take the helm")
+	t.check(bool(sim.submit("pal", {"type": Ids.CMD_INTERACT, "structure_id": sid}).get("ok", false)), "the passenger can step off again")
+	t.eq(str(pal.get("vehicle", "x")), "", "stepped off clears passenger state")
 	var start: Vector3 = boat["pos"]
 	for i in 30: sim.step()
 	var dest := start + Vector3(4, 0, 0)

@@ -192,3 +192,8 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - Swept 5 heroes x 5 maps and 13 panels via shot harness: 0 script errors (stale class cache after pull needed `godot --editor --quit`).
 - "Guide 1/10" on every map was the harness's fresh character, not a bug (progress is per player).
 - World map UI strings moved to data/localization (worldmap.*), en/fa parity 2029. Tests 7314/0.
+
+## 2026-11-21 — vehicle passengers
+- VesselSystem: a second player can interact with a driven vessel to ride as passenger (max 3, carried by after_move, steps off on re-interact; land-car passengers ejected when the driver leaves). Errors vessel_full / in_use localized. Tests 7319/0.
+- All remote branches were already merged into main (compare ahead=0); nothing further to merge.
+- Still open: ship cannons/hull damage, passenger client visuals unverified on device.
