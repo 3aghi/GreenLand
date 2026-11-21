@@ -255,7 +255,8 @@
         "steel_ingot": 2,
         "coin": 50
       }
-    }
+    },
+    "stage": 4
   },
   "steel_forged": {
     "name_key": "quest.steel_forged",
@@ -465,7 +466,8 @@
         "coin": 20
       }
     },
-    "min_level": 5
+    "min_level": 5,
+    "stage": 4
   },
   "dungeon_clear": {
     "name_key": "quest.dungeon_clear",
@@ -482,7 +484,8 @@
         "iron_ingot": 3
       }
     },
-    "min_level": 8
+    "min_level": 8,
+    "stage": 4
   },
   "build_home": {
     "name_key": "quest.build_home",
@@ -505,5 +508,760 @@
       }
     },
     "min_level": 2
+  },
+  "road_lv5": {
+    "name_key": "quest.road_lv5",
+    "desc_key": "quest.road_lv5.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 5
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 12
+      }
+    },
+    "min_level": 1,
+    "stage": 2
+  },
+  "road_lv8": {
+    "name_key": "quest.road_lv8",
+    "desc_key": "quest.road_lv8.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 8
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 14
+      }
+    },
+    "min_level": 1,
+    "stage": 2
+  },
+  "road_copper_plate": {
+    "name_key": "quest.road_copper_plate",
+    "desc_key": "quest.road_copper_plate.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "copper_plate",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 124,
+      "items": {
+        "coin": 70
+      }
+    },
+    "min_level": 8,
+    "stage": 2
+  },
+  "road_kit_skiff": {
+    "name_key": "quest.road_kit_skiff",
+    "desc_key": "quest.road_kit_skiff.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "kit_skiff",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 140,
+      "items": {
+        "coin": 70
+      }
+    },
+    "min_level": 10,
+    "stage": 2
+  },
+  "road_lv12": {
+    "name_key": "quest.road_lv12",
+    "desc_key": "quest.road_lv12.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 12
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 16
+      }
+    },
+    "min_level": 1,
+    "stage": 2
+  },
+  "road_saddle": {
+    "name_key": "quest.road_saddle",
+    "desc_key": "quest.road_saddle.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "saddle",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 156,
+      "items": {
+        "coin": 70
+      }
+    },
+    "min_level": 12,
+    "stage": 2
+  },
+  "road_iron_sword": {
+    "name_key": "quest.road_iron_sword",
+    "desc_key": "quest.road_iron_sword.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "iron_sword",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 156,
+      "items": {
+        "coin": 70
+      }
+    },
+    "min_level": 12,
+    "stage": 3
+  },
+  "road_lv16": {
+    "name_key": "quest.road_lv16",
+    "desc_key": "quest.road_lv16.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 16
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 18
+      }
+    },
+    "min_level": 1,
+    "stage": 3
+  },
+  "road_kit_sloop": {
+    "name_key": "quest.road_kit_sloop",
+    "desc_key": "quest.road_kit_sloop.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "kit_sloop",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 188,
+      "items": {
+        "coin": 70
+      }
+    },
+    "min_level": 16,
+    "stage": 3
+  },
+  "road_lv17": {
+    "name_key": "quest.road_lv17",
+    "desc_key": "quest.road_lv17.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 17
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 18
+      }
+    },
+    "min_level": 1,
+    "stage": 3
+  },
+  "road_iron_plate": {
+    "name_key": "quest.road_iron_plate",
+    "desc_key": "quest.road_iron_plate.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "iron_plate",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 196,
+      "items": {
+        "coin": 70
+      }
+    },
+    "min_level": 17,
+    "stage": 3
+  },
+  "road_lv22": {
+    "name_key": "quest.road_lv22",
+    "desc_key": "quest.road_lv22.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 22
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 21
+      }
+    },
+    "min_level": 1,
+    "stage": 3
+  },
+  "road_steel_plate": {
+    "name_key": "quest.road_steel_plate",
+    "desc_key": "quest.road_steel_plate.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "steel_plate",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 236,
+      "items": {
+        "coin": 70,
+        "repair_kit": 2
+      }
+    },
+    "min_level": 22,
+    "stage": 3
+  },
+  "road_lv24": {
+    "name_key": "quest.road_lv24",
+    "desc_key": "quest.road_lv24.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 24
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 22
+      }
+    },
+    "min_level": 1,
+    "stage": 4
+  },
+  "road_kit_steam_car": {
+    "name_key": "quest.road_kit_steam_car",
+    "desc_key": "quest.road_kit_steam_car.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "kit_steam_car",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 252,
+      "items": {
+        "coin": 70,
+        "repair_kit": 2
+      }
+    },
+    "min_level": 24,
+    "stage": 4
+  },
+  "road_lv26": {
+    "name_key": "quest.road_lv26",
+    "desc_key": "quest.road_lv26.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 26
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 23
+      }
+    },
+    "min_level": 1,
+    "stage": 4
+  },
+  "road_kit_galleon": {
+    "name_key": "quest.road_kit_galleon",
+    "desc_key": "quest.road_kit_galleon.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "kit_galleon",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 268,
+      "items": {
+        "coin": 70,
+        "repair_kit": 2
+      }
+    },
+    "min_level": 26,
+    "stage": 4
+  },
+  "road_lv30": {
+    "name_key": "quest.road_lv30",
+    "desc_key": "quest.road_lv30.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 30
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 25
+      }
+    },
+    "min_level": 1,
+    "stage": 4
+  },
+  "road_kit_airship": {
+    "name_key": "quest.road_kit_airship",
+    "desc_key": "quest.road_kit_airship.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "kit_airship",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 300,
+      "items": {
+        "coin": 70,
+        "repair_kit": 2
+      }
+    },
+    "min_level": 30,
+    "stage": 4
+  },
+  "road_lv55": {
+    "name_key": "quest.road_lv55",
+    "desc_key": "quest.road_lv55.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 55
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 37
+      }
+    },
+    "min_level": 1,
+    "stage": 5
+  },
+  "road_mythril_ingot": {
+    "name_key": "quest.road_mythril_ingot",
+    "desc_key": "quest.road_mythril_ingot.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "mythril_ingot",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 500,
+      "items": {
+        "coin": 70,
+        "master_repair_kit": 1
+      }
+    },
+    "min_level": 55,
+    "stage": 5
+  },
+  "road_mythril_sword": {
+    "name_key": "quest.road_mythril_sword",
+    "desc_key": "quest.road_mythril_sword.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "mythril_sword",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 540,
+      "items": {
+        "coin": 70,
+        "master_repair_kit": 1
+      }
+    },
+    "min_level": 60,
+    "stage": 5
+  },
+  "road_lv65": {
+    "name_key": "quest.road_lv65",
+    "desc_key": "quest.road_lv65.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 65
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 42
+      }
+    },
+    "min_level": 1,
+    "stage": 5
+  },
+  "road_mythril_plate": {
+    "name_key": "quest.road_mythril_plate",
+    "desc_key": "quest.road_mythril_plate.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "mythril_plate",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 580,
+      "items": {
+        "coin": 70,
+        "master_repair_kit": 1
+      }
+    },
+    "min_level": 65,
+    "stage": 5
+  },
+  "road_kill_glacial_wyrm": {
+    "name_key": "quest.road_kill_glacial_wyrm",
+    "desc_key": "quest.road_kill_glacial_wyrm.desc",
+    "objectives": [
+      {
+        "type": "kill",
+        "creature": "glacial_wyrm",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 380,
+      "items": {
+        "coin": 160
+      }
+    },
+    "min_level": 40,
+    "stage": 5
+  },
+  "road_kill_ember_drake": {
+    "name_key": "quest.road_kill_ember_drake",
+    "desc_key": "quest.road_kill_ember_drake.desc",
+    "objectives": [
+      {
+        "type": "kill",
+        "creature": "ember_drake",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 340,
+      "items": {
+        "coin": 160
+      }
+    },
+    "min_level": 35,
+    "stage": 5
+  },
+  "road_lv70": {
+    "name_key": "quest.road_lv70",
+    "desc_key": "quest.road_lv70.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 70
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 45
+      }
+    },
+    "min_level": 1,
+    "stage": 6
+  },
+  "road_titan_blade": {
+    "name_key": "quest.road_titan_blade",
+    "desc_key": "quest.road_titan_blade.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "titan_blade",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 620,
+      "items": {
+        "coin": 70,
+        "master_repair_kit": 1
+      }
+    },
+    "min_level": 70,
+    "stage": 6
+  },
+  "road_lv82": {
+    "name_key": "quest.road_lv82",
+    "desc_key": "quest.road_lv82.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 82
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 51
+      }
+    },
+    "min_level": 1,
+    "stage": 6
+  },
+  "road_aegis_plate": {
+    "name_key": "quest.road_aegis_plate",
+    "desc_key": "quest.road_aegis_plate.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "aegis_plate",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 716,
+      "items": {
+        "coin": 70,
+        "master_repair_kit": 1
+      }
+    },
+    "min_level": 82,
+    "stage": 6
+  },
+  "road_lv90": {
+    "name_key": "quest.road_lv90",
+    "desc_key": "quest.road_lv90.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 90
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 55
+      }
+    },
+    "min_level": 1,
+    "stage": 7
+  },
+  "road_dragon_plate": {
+    "name_key": "quest.road_dragon_plate",
+    "desc_key": "quest.road_dragon_plate.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "dragon_plate",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 780,
+      "items": {
+        "coin": 70,
+        "master_repair_kit": 1
+      }
+    },
+    "min_level": 90,
+    "stage": 7
+  },
+  "road_dragon_helm": {
+    "name_key": "quest.road_dragon_helm",
+    "desc_key": "quest.road_dragon_helm.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "dragon_helm",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 796,
+      "items": {
+        "coin": 70,
+        "master_repair_kit": 1
+      }
+    },
+    "min_level": 92,
+    "stage": 7
+  },
+  "road_kill_ancient_golem": {
+    "name_key": "quest.road_kill_ancient_golem",
+    "desc_key": "quest.road_kill_ancient_golem.desc",
+    "objectives": [
+      {
+        "type": "kill",
+        "creature": "ancient_golem",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 510
+      }
+    },
+    "min_level": 1,
+    "stage": 7
+  },
+  "road_lv98": {
+    "name_key": "quest.road_lv98",
+    "desc_key": "quest.road_lv98.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 98
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 59
+      }
+    },
+    "min_level": 1,
+    "stage": 7
+  },
+  "road_dragon_gauntlets": {
+    "name_key": "quest.road_dragon_gauntlets",
+    "desc_key": "quest.road_dragon_gauntlets.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "dragon_gauntlets",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 844,
+      "items": {
+        "coin": 70,
+        "master_repair_kit": 1
+      }
+    },
+    "min_level": 98,
+    "stage": 7
+  },
+  "road_lv100": {
+    "name_key": "quest.road_lv100",
+    "desc_key": "quest.road_lv100.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 100
+      }
+    ],
+    "rewards": {
+      "xp": 68,
+      "items": {
+        "coin": 60
+      }
+    },
+    "min_level": 1,
+    "stage": 8
+  },
+  "road_crown_of_origin": {
+    "name_key": "quest.road_crown_of_origin",
+    "desc_key": "quest.road_crown_of_origin.desc",
+    "objectives": [
+      {
+        "type": "craft",
+        "recipe": "crown_of_origin",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "xp": 860,
+      "items": {
+        "coin": 70,
+        "master_repair_kit": 1
+      }
+    },
+    "min_level": 100,
+    "stage": 8
+  },
+  "road_lv60": {
+    "name_key": "quest.road_lv60",
+    "desc_key": "quest.road_lv60.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 60
+      }
+    ],
+    "rewards": {
+      "xp": 540,
+      "items": {
+        "coin": 40
+      }
+    },
+    "min_level": 1,
+    "stage": 5
+  },
+  "road_lv92": {
+    "name_key": "quest.road_lv92",
+    "desc_key": "quest.road_lv92.desc",
+    "objectives": [
+      {
+        "type": "level",
+        "count": 92
+      }
+    ],
+    "rewards": {
+      "xp": 796,
+      "items": {
+        "coin": 56
+      }
+    },
+    "min_level": 1,
+    "stage": 7
   }
 }

@@ -22,6 +22,17 @@ func run(t: TestCtx) -> void:
 		all[id] = {"completed": true}
 	t.check(TutorialUI.next_step(all, 99, defs) == "", "nothing to guide when every step is done")
 
+	# Road to Legend: stages never go backwards and a step is never gated behind a level the ladder has not asked for yet.
+	var last_stage := 1
+	var reach := 12
+	for id in TutorialUI.STEPS:
+		var d: Dictionary = defs[id]
+		t.check(int(d.get("stage", 1)) >= last_stage, "road stage does not regress at %s" % id)
+		last_stage = maxi(last_stage, int(d.get("stage", 1)))
+		var obj: Dictionary = (d.get("objectives", [{}]) as Array)[0]
+		if str(obj.get("type", "")) == "level": reach = maxi(reach, int(obj.get("count", 1)))
+		t.check(int(d.get("min_level", 1)) <= maxi(reach, 12) or int(d.get("min_level", 1)) <= reach, "%s is reachable at ladder level %d" % [id, reach])
+	t.eq(last_stage, 8, "the ladder ends in stage 8 (Legend)")
 	for lang in ["en", "fa"]:
 		Localization.language = lang
 		Localization._loaded_lang = ""

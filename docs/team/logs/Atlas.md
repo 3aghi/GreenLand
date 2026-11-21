@@ -201,3 +201,8 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 ## 2026-11-22 — ship cannons
 - New CMD_VESSEL_FIRE: helmsman of sloop(2)/galleon(6)/airship(3 cannons) fires at nearest hostile within 45 m in a 120° arc; 1 stone per cannon, 38 dmg each + splash, 1 s cooldown. Attack button fires them while driving such a vessel. No hull damage / enemy ships yet; no cannon VFX yet.
 - inventory_system move_item: non-numeric slot now returns bad_slot (removed a fuzz-test script error). Tests 7324/0.
+
+## 2026-11-22 — Utopia research + Road to Legend
+- docs/team/UTOPIA_ORIGIN_RESEARCH.md written first (store changelog 2022-2025 + guides; YouTube/Fandom not reachable from sandbox).
+- Road to Legend: guide banner now runs 8 stages (Camp → Legend), levels 1-100, using 31 new road_* quests + existing ones (level objective type added to QuestSystem; validator accepts it). Each step = "reach level N" or one landmark craft/kill (copper plate, boat, saddle, iron/steel/mythril/aegis/dragon armour, sloop, steam car, galleon, airship, wyrms/drakes, ancient golem, Crown of Origin). Rewards: xp + coins + repair kits. Tests 7560/0.
+- Next: house tiers (stone/royal), permanent elixirs, weekly commission, advanced kitchen.

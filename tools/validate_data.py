@@ -213,6 +213,7 @@ def main():
                     if cid not in t["creatures"]: err(f"quests.{qid}: objective references unknown creature {cid}")
                 continue
             if kind == "tame" and "creature" not in o: continue
+            if kind == "level": continue
             if kind == "codex":
                 cat, _, cid = str(o.get("key", "")).partition(":")
                 pool = {"materials": items, "creatures": t["creatures"], "biomes": t["biomes"]}.get(cat)

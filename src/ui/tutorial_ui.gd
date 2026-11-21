@@ -11,6 +11,18 @@ extends Control
 const STEPS: Array[String] = [
 	"first_wood", "first_tool", "first_fire", "first_hunt", "build_home",
 	"forager", "farmer", "first_harvest", "tame_first", "night_survivor",
+	# --- Road to Legend: stages 2-8 (levels 5 -> 100). Each step is either "reach level N" or one landmark craft/kill.
+	"road_lv5", "road_lv8", "road_copper_plate", "road_kit_skiff",
+	"road_lv12", "road_saddle", "road_iron_sword", "road_lv16",
+	"road_kit_sloop", "road_lv17", "road_iron_plate", "road_lv22",
+	"road_steel_plate", "road_lv24", "road_kit_steam_car", "road_lv26",
+	"road_kit_galleon", "road_lv30", "road_kit_airship", "map_explorer",
+	"dungeon_clear", "golem_breaker", "road_lv55",
+	"road_mythril_ingot", "road_lv60", "road_mythril_sword", "road_lv65", "road_mythril_plate",
+	"road_kill_glacial_wyrm", "road_kill_ember_drake", "road_lv70", "road_titan_blade",
+	"road_lv82", "road_aegis_plate", "road_lv90", "road_dragon_plate",
+	"road_lv92", "road_dragon_helm", "road_kill_ancient_golem", "road_lv98", "road_dragon_gauntlets",
+	"road_lv100", "road_crown_of_origin",
 ]
 
 var client: GameClient
@@ -97,8 +109,8 @@ func refresh() -> void:
 	var objective: Dictionary = (def.get("objectives", [{}]) as Array)[0]
 	var required := maxi(1, int(objective.get("count", 1)))
 	var progress := mini(int((states.get(current_step, {}) as Dictionary).get("progress", 0)), required)
-	var idx := STEPS.find(current_step) + 1
-	_title.text = "%s %d/%d — %s" % [Localization.tr_key("tutorial.title"), idx, STEPS.size(), Localization.tr_key(str(def.get("name_key", current_step)))]
+	var stage := int(def.get("stage", 1))
+	_title.text = "%s %d/8 · %s — %s" % [Localization.tr_key("road.title"), stage, Localization.tr_key("road.stage.%d" % stage), Localization.tr_key(str(def.get("name_key", current_step)))]
 	_hint.text = Localization.tr_key("tutorial.hint." + current_step)
 	_bar.max_value = required
 	_bar.value = progress

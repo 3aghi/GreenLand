@@ -51,6 +51,7 @@ func _objective_progress(sim: Simulation, player: Dictionary, objective: Diction
 				for creature_type in objective["types"]: kill_total += int(kills.get(str(creature_type), 0))
 				return kill_total
 			return int(kills.get(str(objective.get("creature", "")), 0))
+		"level": return int(player.get("level", 1))
 		"map": return 1 if bool(player.get("visited_maps", {}).get(str(int(objective.get("map_id", 1))), false)) else 0
 		"codex":
 			# a Codex entry "category:id" has been discovered (place visited, material held, dungeon cleared ...)
