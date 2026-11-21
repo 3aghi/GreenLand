@@ -2012,5 +2012,8 @@
   "error.elixir_max": "You cannot absorb more of this elixir.",
   "quest.road_elixir_vigor": "Elixir of Vigor",
   "quest.road_elixir_vigor.desc": "Brew an Elixir of Vigor at the alchemy table (crystal, health potions, gold) and drink it — the bonus is permanent.",
-  "tutorial.hint.road_elixir_vigor": "Brew an Elixir of Vigor at the alchemy table (crystal, health potions, gold) and drink it — the bonus is permanent."
+  "tutorial.hint.road_elixir_vigor": "Brew an Elixir of Vigor at the alchemy table (crystal, health potions, gold) and drink it — the bonus is permanent.",
+  "item.map_fragment": "Map Fragment",
+  "ui.target.likes": "Likes",
+  "ui.target.stun_first": "Stun it with a club first, then feed it."
 }

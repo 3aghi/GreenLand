@@ -556,6 +556,12 @@
         "min": 1,
         "max": 1,
         "chance": 0.1
+      },
+      {
+        "item": "map_fragment",
+        "min": 1,
+        "max": 2,
+        "chance": 0.3
       }
     ]
   },
@@ -762,6 +768,12 @@
         "min": 1,
         "max": 1,
         "chance": 0.04
+      },
+      {
+        "item": "map_fragment",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
       }
     ]
   },
@@ -830,6 +842,12 @@
         "min": 1,
         "max": 3,
         "chance": 0.8
+      },
+      {
+        "item": "map_fragment",
+        "min": 1,
+        "max": 2,
+        "chance": 0.25
       }
     ]
   },
@@ -946,6 +964,12 @@
         "min": 1,
         "max": 1,
         "chance": 0.12
+      },
+      {
+        "item": "map_fragment",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
       }
     ]
   },
@@ -1172,6 +1196,62 @@
         "min": 1,
         "max": 2,
         "chance": 1.0
+      }
+    ]
+  },
+  "loot_brown_alpha_wolf": {
+    "entries": [
+      {
+        "item": "hide",
+        "min": 2,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "fang",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "map_fragment",
+        "min": 1,
+        "max": 1,
+        "chance": 0.25
+      }
+    ]
+  },
+  "loot_black_alpha_wolf": {
+    "entries": [
+      {
+        "item": "hide",
+        "min": 2,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 2,
+        "chance": 1.0
+      },
+      {
+        "item": "fang",
+        "min": 1,
+        "max": 1,
+        "chance": 1.0
+      },
+      {
+        "item": "map_fragment",
+        "min": 1,
+        "max": 1,
+        "chance": 0.25
       }
     ]
   }

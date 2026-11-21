@@ -2853,5 +2853,20 @@
   "skill": "crafting",
   "min_level": 36,
   "xp": 60
+ },
+ "weathered_map_assemble": {
+  "station": "none",
+  "inputs": {
+   "map_fragment": 3,
+   "fiber": 2
+  },
+  "outputs": {
+   "weathered_map": 1
+  },
+  "seconds": 5.0,
+  "skill": "crafting",
+  "min_level": 15,
+  "xp": 15,
+  "player_level": 15
  }
 }

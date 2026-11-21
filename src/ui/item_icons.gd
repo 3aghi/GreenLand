@@ -54,7 +54,7 @@ const FIXED := {
 	"glimmer_mushroom": ["mushroom", "#4FD1C5", "#2E8F9A", "#D6FFF8"], "mossback_scale": ["scale", "#5E9E5A", "#3C6E3E", "#9AD28A"],
 	"hawk_feather": ["feather", "#B9774A", "#7A4A2A", "#E8B27A"], "seaweed": ["seaweed", "#3E8F5A", "#276E44", "#6FC48A"], "kelp": ["seaweed", "#6B7F2E", "#46571C", "#B2C56A"],
 	"pearl": ["core", "#F4EFE6", "#C9BFB0", "#FFFFFF"], "black_pearl": ["core", "#3A3F4D", "#1B1E27", "#8A93B0"], "coral_shard": ["shard", "#F06A8C", "#B03A5C", "#FFB6C6"],
-	"moss": ["moss", "#5E9E4A", "#3E6E32", "#8FCB6A"], "weathered_map": ["map", "#D9C28A", "#A58A52", "#C4564A"],
+	"moss": ["moss", "#5E9E4A", "#3E6E32", "#8FCB6A"], "weathered_map": ["map", "#D9C28A", "#A58A52", "#C4564A"], "map_fragment": ["map", "#C9B07A", "#8A6F3E", "#8A3A2E"],
 	"treasure_scroll": ["scroll", "#EBDDB0", "#B9A56A", "#C9A24A"], "ornamental_bait": ["bait", "#F28A5E", "#C45A3A", "#FFD9B0"],
 	"rabbit_fur": ["pelt", "#E0D6C6", "#B3A692", "#FFFFFF"], "aquarium_glass": ["glass", "#BFE9F5", "#7FBCD2", "#FFFFFF"],
 	"expedition_token": ["token", "#C9A24A", "#8A6A22", "#F2D98A"], "adamant_shard": ["shard", "#9B6BD6", "#5E3E94", "#D9B8FF"],

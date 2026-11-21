@@ -21,6 +21,7 @@ var camera_button: RoundButton
 var skill_a: RoundButton
 var skill_b: RoundButton
 var _target: Dictionary = {}
+var _hint: Label   # creature inspector: name + favourite foods of tameable animals
 const CHARGE_S := 0.9          # hold the attack button this long with a chargeable weapon for the heavy / drawn attack
 var _charge_from_ms := -1      # tick (ms) when the current hold began, -1 = not charging
 var _charged_pending := false  # the release that follows sends a charged attack
@@ -54,6 +55,16 @@ func _make(kind: String, radius: float, anchor_offset: Vector2, action_style: bo
 	return b
 
 func _build() -> void:
+	_hint = Label.new()
+	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.add_theme_font_size_override("font_size", 18)
+	_hint.add_theme_color_override("font_color", Color(1, 0.95, 0.75))
+	_hint.add_theme_constant_override("outline_size", 6)
+	_hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	UiKit.place(_hint, Vector2(1.0, 1.0), Vector2(-470.0, -300.0), Vector2(440.0, 64.0))
+	add_child(_hint)
 	attack_button = _make("sword", 74.0, Vector2(-150.0, -128.0))
 	attack_button.icon_scale = 0.62
 	attack_button.hold_interval = 0.6
@@ -143,8 +154,24 @@ func set_sprint_active(active: bool) -> void:
 		sprint_button.selected = active
 		sprint_button.queue_redraw()
 
+## Pure helper (unit-tested): the inspector line for a creature target, or "" when there is nothing useful to say.
+static func creature_hint(data: GameData, creature_type: String, tamed: bool, stunned: bool) -> String:
+	var def := data.get_def("creatures", creature_type)
+	if def.is_empty() or not bool(def.get("tameable", false)) or tamed: return ""
+	var foods: Array = []
+	for f in (def.get("taming", {}) as Dictionary).get("foods", []):
+		foods.append(Localization.tr_key(str(data.get_def("items", str(f)).get("name_key", f))))
+	var line := "%s — %s: %s" % [Localization.tr_key(str(def.get("name_key", creature_type))), Localization.tr_key("ui.target.likes"), ", ".join(foods)]
+	if bool((def.get("taming", {}) as Dictionary).get("requires_stun", false)) and not stunned: line += "\n" + Localization.tr_key("ui.target.stun_first")
+	return line
+
 func _on_target_changed(target: Dictionary) -> void:
 	_target = target.duplicate(true)
+	if _hint != null:
+		_hint.text = ""
+		if str(target.get("kind", "")) == "creature" and client != null and Game.data != null:
+			var cr: Dictionary = client.mirror.creatures.get(str(target.get("id", "")), {})
+			_hint.text = creature_hint(Game.data, str(target.get("type", "")), bool(cr.get("tamed", false)), bool(cr.get("stunned", false)))
 	if attack_button == null: return
 	# Combat stays on the sword button; gathering uses the contextual hand button.
 	attack_button.kind = "sword"

@@ -557,7 +557,8 @@
       "golem_core": 1,
       "stone": 20,
       "crystal": 3,
-      "coin": 40
+      "coin": 40,
+      "map_fragment": 3
     }
   },
   "black_wolf": {
@@ -600,11 +601,7 @@
       "required_feed_count": 4,
       "requires_stun": true
     },
-    "loot": {
-      "hide": 2,
-      "raw_meat": 2,
-      "fang": 1
-    }
+    "loot_table": "loot_black_alpha_wolf"
   },
   "brown_wolf": {
     "name_key": "creature.brown_wolf",
@@ -646,11 +643,7 @@
       "required_feed_count": 4,
       "requires_stun": true
     },
-    "loot": {
-      "hide": 2,
-      "raw_meat": 2,
-      "fang": 1
-    }
+    "loot_table": "loot_brown_alpha_wolf"
   },
   "wolf_maiden": {
     "name_key": "creature.wolf_maiden",

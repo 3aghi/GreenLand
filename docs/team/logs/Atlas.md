@@ -208,3 +208,8 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - Next: house tiers (stone/royal), permanent elixirs, weekly commission, advanced kitchen.
 - House tiers: floor/wall/door/roof/stairs in stone (lv14) and royal (lv42, crystal+gold) — buildings, items, recipes, icons, model palette, wall collision; road goals added.
 - Permanent elixirs: elixir_vigor (+10 max HP) / elixir_might (+4% damage), cap 10 each, brewed at the alchemy table (lv30/36), stored in player["elixirs"], survives level recalculation. Road step added.
+
+## 2026-11-22 — from PR #29 research (quill/utopia-player-research)
+- Map fragments (owner's proposal, UTOPIA_GAP_LIST): `map_fragment` drops from rock golem, mossback turtle, glacial wyrm, ember drake, alpha wolves (chance) and Ancient Golem (3 guaranteed); 3 fragments + 2 fibre assemble a weathered map (lv15) which feeds the existing treasure decode/dig loop. Alpha wolves moved to loot tables (same old drops + fragment).
+- Creature inspector: targeting a wild tameable animal shows its favourite foods and "stun it first" (ActionButtonsUI.creature_hint, en/fa).
+- Not done from that research: rune table gates, blueprints/house designs exchange, pet-merge recipe depth, sand temple/ spaceship loops, instruments, hidden dungeon merchant. Note: PR #29 says "no new implementation during freeze" — owner's later instruction (2026-11-22) overrides: build the most complete version. Tests 7718/0.
