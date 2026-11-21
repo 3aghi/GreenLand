@@ -21,7 +21,7 @@ Supplied by the project owner (downloaded from Sketchfab). Licence: Creative Com
 
 - `models/plants/coral_cluster.glb` — original GreenLand branching-coral model generated for the project by Lyra (ChatGPT), 1,024 triangles. It replaces the former generic Pirate Kit `rocks.glb` runtime copy; the original source model remains in `source_assets/model_library/pirate_kit/`. The legacy `coral_cluster_Atlas_Pirate.png` file is retained but is not referenced by this replacement GLB.
 - `models/creatures/jellyfish.glb` — original low-poly GreenLand jellyfish generated for the project by Lyra (ChatGPT), 1,568 triangles, with a looping `Idle` pulse animation; no third-party mesh or texture source.
-- `models/creatures/{clownfish,blue_tang,butterfly_fish}.glb` — copied unchanged from the owner-supplied `source_assets/model_library/animated_fish/` bundle: clownfish (1,530 triangles), blue tang (1,342), butterfly fish (1,374). The source index records the `Swimming_Normal`, `Swimming_Fast` and `Swimming_Impulse` clips; runtime swim-state mapping is still required before those clips are guaranteed to play.
+- `models/creatures/{clownfish,blue_tang,butterfly_fish}.glb` — based on the owner-supplied `source_assets/model_library/animated_fish/` bundle: clownfish (1,530 triangles), blue tang (1,342), butterfly fish (1,374). Original clips are preserved; runtime copies add `Fish_Armature|Idle` and `|Walk` aliases for `Swimming_Normal`, plus `|Run` for `Swimming_Fast`, matching the existing `ModelOverride` state lookup. `Attack`, `Death`, `Swimming_Impulse` and `Out_Of_Water` remain intact. This asset adaptation does not register species/habitats or add a dedicated aquatic driver.
 
 ## Island signature resources and traveling merchant (2026-11-19)
 
