@@ -64,7 +64,7 @@ func refresh() -> void:
 	for building_id in data.table("buildings"):
 		var def := data.get_def("buildings", str(building_id))
 		if str(def.get("category", "")) != selected_category: continue
-		var tile := ItemTile.make(str(CAT_ICON.get(selected_category, "hammer")), Localization.tr_key(str(def.get("name_key", building_id))),
+		var tile := ItemTile.make("building:" + str(building_id), Localization.tr_key(str(def.get("name_key", building_id))),
 			PlaceholderFactory.color_for(str(building_id), 0.35, 1.0).lightened(0.25), Color(0.75, 0.6, 0.35))
 		tile.fill = Color(0.18, 0.12, 0.06, 0.92)
 		tile.set_selected(str(building_id) == selected)

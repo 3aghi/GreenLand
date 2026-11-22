@@ -15,6 +15,9 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color)
 		var parts := kind.split(":", true, 2)
 		ItemIcons.draw(ci, parts[2], parts[1], c, r * 1.15, col.a)
 		return
+	if kind.begins_with("building:"):                   # "building:<id>" -> dedicated per-building icon (BuildingIcons)
+		BuildingIcons.draw(ci, kind.substr(9), c, r * 1.15, col.a)
+		return
 	match kind:
 		"sword": _sword(ci, c, r, col)
 		"wing": _wing(ci, c, r, col)

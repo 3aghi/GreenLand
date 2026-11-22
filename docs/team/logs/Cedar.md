@@ -104,3 +104,9 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## 2026-11-22 — soak + waterskin
 - tools/soak/year_soak.gd (bot lives ~260 in-game days) → fixed quest_updated event flood. Report: docs/team/SOAK_REPORT.md.
 - Owner request: carry water. Waterskin (6 sips, starter kit, full at start) and large_waterskin (14, workbench). Using it at a lake/river/sea shore fills it; away from water it drinks one sip (+25 thirst). Drinking at a shore (the interact "drink") also tops the skin up. State `player["canteen"]`; test_waterskin. Icon is the bandage placeholder (needs art); no HUD sip counter yet (toast only). Not verified on a phone.
+
+## 2026-11-22 — icons for everything
+- Items: all 325 had no "generic" fallback except waterskin/large_waterskin; added the `waterskin` shape and made 8 colliding items distinct. `test_item_icon_unique` enforces it (no generic shape, no two base items identical).
+- Buildings: the build menu used ONE icon per category. New `src/ui/building_icons.gd` (44 building painters + tier-coloured wall/floor/door/roof/stairs/window families), used by the build menu via kind `building:<id>`. `test_building_icons`.
+- NOT seen on a screen: the sandbox has no GPU/display, so icons were checked only for compile/coverage, not visually. Please look at the build menu on the phone.
+- Still category-level icons (not per-entity): creatures in pets/codex, skills, quests. Say if those should get their own too.
