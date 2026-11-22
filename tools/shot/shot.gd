@@ -62,6 +62,10 @@ func _process(delta: float) -> void:
 		_flow.camera_rig.distance = 3.4
 		_flow.camera_rig.pitch = 0.25
 		_flow.camera_rig.yaw = 0.4
+	if _cam == "front" and _flow.camera_rig != null:   # look at the hero's face
+		_flow.camera_rig.distance = 3.0
+		_flow.camera_rig.pitch = 0.15
+		_flow.camera_rig.yaw = PI + 0.35
 	if _t >= _secs:
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(_out)

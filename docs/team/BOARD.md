@@ -395,3 +395,5 @@ DONE (Ember, 2026-11-20): armour hidden by default + backpack toggle synced to o
 VERIFY / NEXT:
 - Once the original pack archives can be transferred, add only a small deduplicated selection to the source library, preserve the original FBX/Blend and CC0 evidence, and record hashes/credits. The source packs are not yet installed.
 - Claude/Atlas/Ember: independently verify candidate skeletons, skin weights, locomotion and visual quality before any hero selection. Hanieh must not remain Rin with tints; do not alter Atlas-owned `owner_heroes.gd` without explicit BOARD coordination.
+
+- DONE (Cedar 2026-11-22): Hanieh now uses the owner's `female_character.glb`, auto-rigged (tools/autorig). See TEAM_RIGGING_TASK.md update. Needs the owner's eye on a phone.

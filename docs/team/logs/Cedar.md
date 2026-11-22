@@ -114,3 +114,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## 2026-11-22 — reef fish (Lyra handoff)
 - Registered clownfish, blue_tang, butterfly_fish (creatures, loot=reef_fish, names en/fa, coral_reef spawn weights, aquatic motion profiles). GLB animation aliases (Idle/Walk/Run) confirmed present by reading the GLB JSON; model resolves by id via ModelOverride. test_reef_fish.
 - NOT done / unverified: no render (sandbox has no GPU) so facing, scale and underwater placement are unchecked; `Swimming_Impulse`/`Out_Of_Water` clips still unbound. Hanieh model: still waiting for Lyra/Ember (BOARD).
+
+## 2026-11-22 (evening) — Hanieh from the owner's model + auto-rigger
+- tools/autorig/autorig.gd + pose_check; `hanieh.glb` (red hair texture recolour, horns trimmed, VRM-named skeleton); owner_heroes hanieh entry; test_hanieh_rig; shot.gd `front` camera. Verified by real screenshots through xvfb (idle front, walk, run). NOT seen on a phone.
+- Other Claudes added meanwhile (not mine): Wanted bounty contracts, pen feeding/production, Alfa Romeo car, model library + rigging task.
