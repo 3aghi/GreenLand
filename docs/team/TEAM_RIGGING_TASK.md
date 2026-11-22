@@ -26,3 +26,8 @@ The owner supplied several 3D characters (see `source_assets/model_library/INDEX
 - `female_character.glb` → `assets/characters/vrm/hanieh.glb`: red hair recoloured in the texture, horns trimmed, hero id `hanieh` (no more Rin recolour). Verified in the real game scene with `GL_HERO=hanieh ... shot.tscn` (idle/walk/run screenshots).
 - Not done: `woman-base-character` (305k tris) and `stylized_female_character` (517k tris) can be rigged with the same tool but are too heavy for phones without LOD (owner forbids reducing triangles); `fantasy_low_poly` still does not render; `just_a_girl` is a seated statue; Miyu is a franchise character.
 - Visual caveats: the orange jacket flares like a bell when the arms hang down (the driver lowers the T-pose arms); no hair/jacket secondary motion; skin reads lilac under the game light.
+
+## Update (Atlas)
+Aria (woman-base-character) and Selene (stylized_female_character) were rigged with an earlier auto-rig pass and added as playable heroes
+(`heavy: true`: 306k / 517k tris, may be slow on phones; Selene's outfit is adult-only). Oni was dropped: same source model as Hanieh.
+Still wanted from the team: proper hand/finger bones and per-character animation for all owner models.

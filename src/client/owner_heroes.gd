@@ -13,6 +13,10 @@ const PREFIX := "hero_"
 const DIR := "res://assets/characters/vrm/"
 
 const HEROES := [
+	{"id": "selene", "heavy": true, "emote": "curtsy", "gender": "female", "name": "Selene", "fa": "سلنه", "file": "selene.glb", "height": 1.72, "vrm": true, "flip": true,
+		"gait": {"stride": 1.0, "pelvis_yaw": 1.0, "pelvis_roll": 1.0, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.0, "move_amp": 1.0}},
+	{"id": "aria", "heavy": true, "emote": "curtsy", "gender": "female", "name": "Aria", "fa": "آریا", "file": "aria.glb", "height": 1.7, "vrm": true, "flip": true,
+		"gait": {"stride": 1.0, "pelvis_yaw": 1.0, "pelvis_roll": 1.0, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.0, "move_amp": 1.0}},
 	{"id": "kuro", "emote": "flex", "gender": "male", "name": "Kuro", "fa": "کورو", "file": "kuro.glb", "height": 1.78, "vrm": true, "flip": false,
 		"gait": {"stride": 1.06, "pelvis_yaw": 0.8, "pelvis_roll": 0.75, "torso_yaw": 1.0, "arm": 1.05, "elbow": 0.0, "lean": 0.015, "sway": 0.9, "move_amp": 1.0}},
 	{"id": "yuna", "emote": "curtsy", "gender": "female", "name": "Yuna", "fa": "یونا", "file": "yuna.glb", "height": 1.66, "vrm": true, "flip": false,

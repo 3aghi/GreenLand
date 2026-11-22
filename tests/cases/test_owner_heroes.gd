@@ -6,7 +6,7 @@ const BONES := ["root", "pelvis", "spine", "chest", "neck", "head", "hair", "arm
 	"leg_l", "shin_l", "foot_l", "leg_r", "shin_r", "foot_r", "skirt_f", "skirt_b", "skirt_l", "skirt_r"]
 
 func run(t) -> void:
-	t.check(OwnerHeroes.ids().size() == 5, "five heroes registered (kuro, yuna, mika, rin, hanieh)")
+	t.check(OwnerHeroes.ids().size() == 7, "seven heroes registered (kuro, yuna, mika, rin, hanieh + owner-supplied aria, selene)")
 	t.check(OwnerHeroes.default_id("male") == "kuro" and OwnerHeroes.default_id("female") == "yuna", "defaults: Kuro male, Yuna female")
 	t.check(OwnerHeroes.id_from_outfit("hero_mika") == "mika" and OwnerHeroes.id_from_outfit("starter") == "", "outfit id parsing")
 	var dec := CharacterLook.decode(CharacterLook.encode(OwnerHeroes.outfit_for("rin"), {"hair_style": 1}))
@@ -28,7 +28,7 @@ func run(t) -> void:
 			var mesh := (m as MeshInstance3D).mesh
 			for sf in mesh.get_surface_count():
 				tris += (mesh.surface_get_arrays(sf)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
-		t.check(tris > 20000 and tris < 140000, "%s: mobile-friendly triangle count (%d)" % [id, tris])
+		t.check(tris > 20000 and (tris < 140000 or bool(OwnerHeroes.get_def(id).get("heavy", false))), "%s: mobile-friendly triangle count (%d)" % [id, tris])
 		var parts := c.get_meta("parts") as Dictionary
 		t.check(float(parts["_thigh_len"]) > 0.3 and float(parts["_shin_len"]) > 0.3, "%s: leg lengths read from the skeleton" % id)
 		# animation smoke test

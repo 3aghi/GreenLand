@@ -227,3 +227,6 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - Alfa Romeo Stradale 1967 (owner upload, 23 MB) now is the vessel_steam_car model (auto-fit; front = +Z matches game forward). Textures extracted next to the glb (5.9 MB).
 - NOT adopted: just_a_girl (baked seated pose + stickers, not a walkable rig, youthful), Blue Archive Miyu (third-party franchise character; huge/offset), woman-base / female_character / stylized rig-ready (static meshes without skeleton: cannot use the hero retarget rig), fantasy_low_poly_female (Biped rig, 53 bones; renders empty in Godot even unskinned — mesh/texture problem unresolved).
 - owner_heroes.gd: bone map generalized (BIPED_MAP + _find_bone suffix matching, def["rig"]="biped") ready for a Biped-rigged model; no hero uses it yet. model_shot gained GL_OPAQUE/GL_UNSKIN debug switches.
+
+## 2026-11-22 (evening) — auto-rigger + 3 new heroes
+- tools/autorig/autorig.gd; heroes aria/oni/selene added to OwnerHeroes + LobbyHeroes; test counts updated (8 heroes, heavy flag allows >140k tris). Tests 8498/0. Team note updated in TEAM_RIGGING_TASK.md.

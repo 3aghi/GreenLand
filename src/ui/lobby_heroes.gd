@@ -17,6 +17,8 @@ const HEROES := [
 	{"id": "mika", "name": "Mika", "fa": "میکا", "path": "", "owner": true},
 	{"id": "rin", "name": "Rin", "fa": "رین", "path": "", "owner": true},
 	{"id": "hanieh", "name": "Hanieh", "fa": "هانیه", "path": "", "owner": true},
+	{"id": "aria", "name": "Aria", "fa": "آریا", "path": "", "owner": true},
+	{"id": "selene", "name": "Selene", "fa": "سلنه", "path": "", "owner": true},
 	{"id": "adventurer", "name": "Adventurer", "fa": "ماجراجو", "path": "res://assets/models/heroes/adventurer.glb"},
 	{"id": "witch", "name": "Moon Witch", "fa": "جادوگر ماه", "path": "res://assets/models/heroes/witch.glb"},
 	{"id": "medieval", "name": "Knight Lady", "fa": "بانوی شوالیه", "path": "res://assets/models/heroes/medieval.glb"},
