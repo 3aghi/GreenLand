@@ -110,3 +110,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Buildings: the build menu used ONE icon per category. New `src/ui/building_icons.gd` (44 building painters + tier-coloured wall/floor/door/roof/stairs/window families), used by the build menu via kind `building:<id>`. `test_building_icons`.
 - NOT seen on a screen: the sandbox has no GPU/display, so icons were checked only for compile/coverage, not visually. Please look at the build menu on the phone.
 - Still category-level icons (not per-entity): creatures in pets/codex, skills, quests. Say if those should get their own too.
+
+## 2026-11-22 — reef fish (Lyra handoff)
+- Registered clownfish, blue_tang, butterfly_fish (creatures, loot=reef_fish, names en/fa, coral_reef spawn weights, aquatic motion profiles). GLB animation aliases (Idle/Walk/Run) confirmed present by reading the GLB JSON; model resolves by id via ModelOverride. test_reef_fish.
+- NOT done / unverified: no render (sandbox has no GPU) so facing, scale and underwater placement are unchecked; `Swimming_Impulse`/`Out_Of_Water` clips still unbound. Hanieh model: still waiting for Lyra/Ember (BOARD).

@@ -75,6 +75,57 @@
     "rideable": true,
     "size": 1.6
   },
+  "clownfish": {
+    "name_key": "creature.clownfish",
+    "behavior": "passive",
+    "hp": 6,
+    "speed": 2.6,
+    "damage": 0,
+    "loot_table": "loot_clownfish",
+    "tameable": false,
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    },
+    "night_only": false,
+    "underwater": true,
+    "size": 0.45
+  },
+  "blue_tang": {
+    "name_key": "creature.blue_tang",
+    "behavior": "passive",
+    "hp": 6,
+    "speed": 2.8,
+    "damage": 0,
+    "loot_table": "loot_blue_tang",
+    "tameable": false,
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    },
+    "night_only": false,
+    "underwater": true,
+    "size": 0.6
+  },
+  "butterfly_fish": {
+    "name_key": "creature.butterfly_fish",
+    "behavior": "passive",
+    "hp": 6,
+    "speed": 2.7,
+    "damage": 0,
+    "loot_table": "loot_butterfly_fish",
+    "tameable": false,
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    },
+    "night_only": false,
+    "underwater": true,
+    "size": 0.55
+  },
   "reef_ray": {
     "name_key": "creature.reef_ray",
     "behavior": "passive",

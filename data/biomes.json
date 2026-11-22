@@ -177,6 +177,9 @@
       "blue_lily_patch": 0.3
     },
     "creatures": {
+      "clownfish": 3.0,
+      "blue_tang": 2.6,
+      "butterfly_fish": 2.2,
       "reef_ray": 4,
       "mossback_turtle": 0.8,
       "chicken": 2,
