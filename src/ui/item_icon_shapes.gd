@@ -12,7 +12,7 @@ const LW := 0.09          # outline width in unit space
 
 ## Every shape name paint() understands.
 const SHAPES := ["generic", "log", "planks", "stick", "pebbles", "mound", "shard", "fibers", "drop", "ore", "coalpile", "ingot", "shell", "pelt",
-	"bone", "wool", "flower", "rope", "saddle", "runestone", "crystal", "leather", "feather", "egg", "bottle", "slime", "core", "cloth", "nails",
+	"bone", "wool", "flower", "rope", "saddle", "runestone", "crystal", "leather", "feather", "egg", "bottle", "waterskin", "slime", "core", "cloth", "nails",
 	"sack", "grass", "lotus", "mushroom", "scale", "seaweed", "moss", "map", "scroll", "bait", "glass", "token", "fang", "seeds", "feedsack",
 	"berries", "steak", "jar", "fish", "wheat", "carrot", "apple", "bread", "friedegg", "bowl", "pie", "pumpkin", "potato", "bakedpotato", "corn",
 	"pod", "cane", "honeypot", "crepe", "bun", "toast", "skewer", "truffle", "burnt", "bandage", "toolbox", "potion", "coin", "raft", "sleepingbag",
@@ -84,6 +84,7 @@ static func _dispatch(ci: CanvasItem, shape: String, a: Color, b: Color, c: Colo
 		"feather": _feather(ci, a, b, c, al)
 		"egg": _egg(ci, a, b, c, al)
 		"bottle": _bottle(ci, a, b, c, al)
+		"waterskin": _waterskin(ci, a, b, c, al)
 		"slime": _slime(ci, a, b, c, al)
 		"core": _core(ci, a, b, c, al)
 		"cloth": _cloth(ci, a, b, c, al)
@@ -289,6 +290,15 @@ static func _bottle(ci, a, b, c, al) -> void:
 	_poly(ci, [Vector2(-0.2, -0.55), Vector2(0.2, -0.55), Vector2(0.55, -0.1), Vector2(0.55, 0.75), Vector2(-0.55, 0.75), Vector2(-0.55, -0.1)], b.lightened(0.5), al)
 	_poly(ci, [Vector2(-0.5, 0.05), Vector2(0.5, 0.05), Vector2(0.5, 0.7), Vector2(-0.5, 0.7)], a, al, false)
 	_ln(ci, Vector2(-0.35, -0.05), Vector2(-0.35, 0.5), Color(1, 1, 1, 0.7), 0.07, al)
+
+## Leather water-skin: round pouch, wooden stopper, carrying strap and a water level mark.
+static func _waterskin(ci, a, b, c, al) -> void:
+	_rect(ci, Rect2(-0.12, -0.92, 0.24, 0.26), Color("#8A5E34"), al)
+	_poly(ci, [Vector2(-0.14, -0.66), Vector2(0.14, -0.66), Vector2(0.7, -0.05), Vector2(0.62, 0.62), Vector2(0.3, 0.88), Vector2(-0.3, 0.88), Vector2(-0.62, 0.62), Vector2(-0.7, -0.05)], a, al)
+	_poly(ci, [Vector2(-0.6, 0.18), Vector2(0.6, 0.18), Vector2(0.56, 0.6), Vector2(0.28, 0.82), Vector2(-0.28, 0.82), Vector2(-0.56, 0.6)], Color("#4A9BD9"), al, false)
+	_ln(ci, Vector2(-0.45, -0.1), Vector2(0.45, -0.1), b, 0.07, al)
+	_ln(ci, Vector2(-0.12, -0.7), Vector2(-0.62, -0.2), c, 0.07, al)
+	_ln(ci, Vector2(-0.35, 0.3), Vector2(-0.35, 0.55), Color(1, 1, 1, 0.7), 0.07, al)
 
 static func _slime(ci, a, b, c, al) -> void:
 	_poly(ci, [Vector2(-0.85, 0.6), Vector2(-0.7, 0.0), Vector2(-0.3, -0.5), Vector2(0.3, -0.5), Vector2(0.7, 0.0), Vector2(0.85, 0.6)], a, al)

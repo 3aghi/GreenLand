@@ -24,6 +24,10 @@ const TIERS := [
 const FIXED := {
 	# materials
 	"wood": ["log", "#A9743F", "#6E4A28", "#D9B27A"], "plank": ["planks", "#C4905A", "#8A5E34", "#E3BE8B"],
+	"waterskin": ["waterskin", "#A9743F", "#6E4A28", "#D9B27A"], "large_waterskin": ["waterskin", "#8A5A32", "#4A3220", "#E3BE8B"],
+	"crown_of_isles": ["crown", "#3E9BD6", "#1F5E8A", "#F2C94C"],
+	"crown_of_origin": ["crown", "#F2C94C", "#B8862A", "#FFF1C2"], "captains_coat": ["cloak", "#2E4A7A", "#1B2E4F", "#F2C94C"],
+	"aeronaut_goggles": ["lens", "#C9A24A", "#6B4A2F", "#9FE3FF"], "hunter_bow": ["bow", "#4F7A4A", "#2E4A2C", "#C9B866"],
 	"stick": ["stick", "#8A5E34", "#5E3E22", ""], "stone": ["pebbles", "#9A9A92", "#686861", "#C7C7BE"],
 	"soil": ["mound", "#6B4A2F", "#4A3220", "#4F8A3A"], "sand": ["mound", "#E3CE8F", "#BFA864", "#F4E8B8"],
 	"clay": ["mound", "#B9674A", "#8A4A34", "#D9876A"], "flint": ["shard", "#5C6068", "#35383E", "#9AA0AA"],
@@ -91,11 +95,11 @@ const FIXED := {
 	"thunderfin_skewer": ["skewer", "#F2D24B", "#8A5E34", "#C9783A"], "truffle": ["truffle", "#4A3A2E", "#2A201A", "#9A8A74"],
 	"burnt_food": ["burnt", "#2A2A2E", "#17171A", "#6A6A72"],
 	# vessels and their parts
-	"steel_gear": ["ingot", "#8D98A8", "", ""], "brass_fitting": ["ingot", "#C9A24A", "", ""], "gl_silver_ingot": ["ingot", "#DDE3EA", "", ""],
+	"steel_gear": ["core", "#B9C6D3", "#5C6068", "#EEF2F6"], "brass_fitting": ["ingot", "#C9A24A", "", ""], "gl_silver_ingot": ["ingot", "#DDE3EA", "", ""],
 	"steam_core": ["lens", "#F2762E", "#4A4F58", "#FFD27A"], "sail_cloth": ["cloth", "#F2EEE4", "#C9C1A8", "#4F7AC9"],
 	"airship_envelope": ["cloth", "#C9484E", "#8A2E34", "#F2C94C"], "ship_wheel": ["compass", "#A9743F", "#6E4A28", "#C9A24A"],
-	"fuel_canister": ["toolbox", "#C23A3A", "#7A2020", "#F2D24B"], "air_bubble_potion": ["potion", "#7FD0F5", "#3E8FC2", "#E8F8FF"],
-	"kit_skiff": ["raft", "#B98A52", "#7A5630", "#CBB27A"], "kit_sloop": ["raft", "#C9A05A", "#7A5630", "#F2EEE4"],
+	"fuel_canister": ["toolbox", "#C23A3A", "#7A2020", "#F2D24B"], "air_bubble_potion": ["potion", "#A8F0E0", "#2FA58C", "#F0FFFB"],
+	"kit_skiff": ["raft", "#D8B77A", "#8A6A3A", "#F2EEE4"], "kit_sloop": ["raft", "#C9A05A", "#7A5630", "#F2EEE4"],
 	"kit_galleon": ["raft", "#7A5630", "#4A3220", "#C9484E"], "kit_steam_car": ["raft", "#8D98A8", "#4A4F58", "#F2762E"],
 	"kit_airship": ["raft", "#C9484E", "#8A2E34", "#F2C94C"],
 	"tempest_cutlass": ["sword", "#7FD0F5", "#8A5E34", "#C9A24A"], "stormcaller_trident": ["spear", "#4FD1C5", "#8A5E34", "#C9A24A"],
