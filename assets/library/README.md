@@ -47,3 +47,15 @@ This folder is the curated acquisition catalogue for GreenLand. It prioritizes a
 ## Mobile quality gate
 
 An asset is not "integrated" merely because it exists in this folder. It is accepted only after the owning team verifies import, materials, scale, orientation, rig/animation compatibility, collision, LODs, memory use and appearance in the actual Android build.
+
+
+## Character acquisition shortlist — 2026-11-22
+
+These are **verified source candidates, not downloaded or installed assets**. The source archive currently contains a different pack, Ultimate Modular Women; do not confuse it with these two animation-focused packs.
+
+| Pack | Contents | Formats | Licence | Source |
+|---|---|---|---|---|
+| Quaternius Animated Women Pack | 4 textured human models; low-poly and smooth variants; Idle, Walk, Run, punch, sword attack, death, jump, sit, roll and more | FBX, OBJ, Blend | CC0-1.0; free for personal and commercial projects | https://quaternius.com/packs/animatedwomen.html ; creator post: https://www.patreon.com/quaternius/posts/free-animated-25029311 |
+| Quaternius Animated Men Pack | 4 textured human models; low-poly and smooth variants; same broad locomotion/action set | FBX, OBJ, Blend | CC0-1.0; free for personal and commercial projects | https://quaternius.com/packs/animatedmen.html ; creator post: https://www.patreon.com/quaternius/posts/free-animated-24703403 |
+
+Acquisition gate: compare model names and file hashes against the current source archive, retain the original source files and licence evidence, then add only a small curated set of clearly adult, non-sexualized fantasy/adventure designs. These packs are FBX/OBJ/Blend rather than GLB, so they remain source candidates until an authorized conversion/import workflow is available. Do not copy them into runtime paths or select Hanieh before rig/skin/locomotion compatibility is verified.
