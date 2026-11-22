@@ -16,5 +16,5 @@ func run(t: TestCtx) -> void:
 	for rid in data.table("recipes"):
 		if data.get_def("recipes", rid).get("outputs", {}).has("enchant_stone"): makes_stone = true
 	t.check(makes_stone, "enchant_stone can be crafted")
-	for id in ["fang_necklace", "fur_gloves", "truffle_feast", "koi_banquet", "floral_tonic"]:
+	for id in ["lantern", "iron_fishing_rod", "hearty_stew", "trail_rations", "ring_of_the_wolf", "frost_ring", "swift_draught", "fang_necklace", "fur_gloves", "truffle_feast", "koi_banquet", "floral_tonic"]:
 		t.check(data.has_def("items", id) and data.has_def("recipes", id), "%s item and recipe exist" % id)

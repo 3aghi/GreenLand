@@ -2906,5 +2906,11 @@
   "koi_banquet": {"station": "cooking_pot", "inputs": {"glassfin": 1, "moon_koi": 1, "coral_betta": 1}, "outputs": {"koi_banquet": 1}, "seconds": 12, "skill": "cooking", "min_level": 20, "xp": 80, "player_level": 20},
   "floral_tonic": {"station": "alchemy_table", "inputs": {"rose": 2, "daisy": 2, "buttercup": 1, "fresh_water": 1}, "outputs": {"floral_tonic": 1}, "seconds": 8, "skill": "crafting", "min_level": 8, "xp": 22, "player_level": 8},
   "enchant_stone_flowers": {"station": "alchemy_table", "inputs": {"crystal": 1, "amethyst_bud": 2, "red_lily": 1, "blue_lily": 1}, "outputs": {"enchant_stone": 1}, "seconds": 12, "skill": "crafting", "min_level": 12, "xp": 40, "player_level": 12},
-  "enchant_stone_fangs": {"station": "alchemy_table", "inputs": {"crystal": 2, "fang": 2, "lupine": 2, "spotted_mushroom": 1}, "outputs": {"enchant_stone": 1}, "seconds": 12, "skill": "crafting", "min_level": 14, "xp": 40, "player_level": 14}
+  "enchant_stone_fangs": {"station": "alchemy_table", "inputs": {"crystal": 2, "fang": 2, "lupine": 2, "spotted_mushroom": 1}, "outputs": {"enchant_stone": 1}, "seconds": 12, "skill": "crafting", "min_level": 14, "xp": 40, "player_level": 14},
+ "lantern": {"station": "workbench", "inputs": {"iron_ingot": 1, "crystal": 1, "resin": 2}, "outputs": {"lantern": 1}, "seconds": 10, "skill": "crafting", "min_level": 10, "xp": 30, "player_level": 10},
+ "iron_fishing_rod": {"station": "anvil", "inputs": {"iron_ingot": 2, "rope": 2, "plank": 1}, "outputs": {"iron_fishing_rod": 1}, "seconds": 12, "skill": "crafting", "min_level": 12, "xp": 35, "player_level": 12},
+ "trail_rations": {"station": "cooking_pot", "inputs": {"bread": 2, "cooked_meat": 2, "honey": 1}, "outputs": {"trail_rations": 1}, "seconds": 12, "skill": "cooking", "min_level": 14, "xp": 40, "player_level": 14},
+ "ring_of_the_wolf": {"station": "anvil", "inputs": {"steel_ingot": 1, "fang": 2, "gold_ingot": 1}, "outputs": {"ring_of_the_wolf": 1}, "seconds": 14, "skill": "crafting", "min_level": 24, "xp": 60, "player_level": 24},
+ "frost_ring": {"station": "anvil", "inputs": {"gold_ingot": 1, "frost_salt": 2, "frostfang_shard": 1}, "outputs": {"frost_ring": 1}, "seconds": 14, "skill": "crafting", "min_level": 22, "xp": 55, "player_level": 22},
+ "swift_draught": {"station": "alchemy_table", "inputs": {"sunpetal": 3, "feather": 3, "honey": 1, "fresh_water": 1}, "outputs": {"swift_draught": 1}, "seconds": 10, "skill": "crafting", "min_level": 18, "xp": 45, "player_level": 18}
 }

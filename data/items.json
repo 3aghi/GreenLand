@@ -2686,5 +2686,72 @@
     "heal": 70,
     "water": 10,
     "icon": "items/health_potion"
+  },
+  "lantern": {
+    "name_key": "item.lantern",
+    "stack": 1,
+    "weight": 0.8,
+    "category": "tool",
+    "rarity": "uncommon",
+    "light_radius": 14,
+    "durability": 400,
+    "icon": "items/torch"
+  },
+  "iron_fishing_rod": {
+    "name_key": "item.iron_fishing_rod",
+    "stack": 1,
+    "weight": 0.9,
+    "category": "tool",
+    "rarity": "uncommon",
+    "tool": "fishing_rod",
+    "tier": 2,
+    "slot": "tool",
+    "durability": 320,
+    "icon": "items/fishing_rod"
+  },
+  "trail_rations": {
+    "name_key": "item.trail_rations",
+    "stack": 50,
+    "weight": 0.3,
+    "category": "food",
+    "rarity": "rare",
+    "food": 60,
+    "heal": 20,
+    "effects": {
+      "well_fed": 900
+    },
+    "icon": "items/bread"
+  },
+  "ring_of_the_wolf": {
+    "name_key": "item.ring_of_the_wolf",
+    "stack": 1,
+    "weight": 0.2,
+    "category": "armor",
+    "rarity": "rare",
+    "slot": "ring",
+    "armor": 3,
+    "icon": "ring"
+  },
+  "frost_ring": {
+    "name_key": "item.frost_ring",
+    "stack": 1,
+    "weight": 0.2,
+    "category": "armor",
+    "rarity": "rare",
+    "slot": "ring",
+    "armor": 1,
+    "warmth": 8,
+    "icon": "ring"
+  },
+  "swift_draught": {
+    "name_key": "item.swift_draught",
+    "stack": 30,
+    "weight": 0.3,
+    "category": "consumable",
+    "rarity": "rare",
+    "effects": {
+      "swift": 300
+    },
+    "icon": "items/swift_potion"
   }
 }

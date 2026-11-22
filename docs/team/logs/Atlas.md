@@ -235,3 +235,6 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - Audit: enchant_stone had NO source (enchanting impossible). Added 2 alchemy recipes (flowers+crystal, fangs+lupine+mushroom).
 - Flowers, fur, fangs, truffle, ornamental fish had no use: added fang_necklace, fur_gloves, truffle_feast, koi_banquet, floral_tonic + harbor_trader buys for all of them.
 - tests/cases/test_item_uses.gd guards it. Tests 8560/0, check_all OK.
+
+## 2026-11-22 — Six more useful items
+- lantern (light 14), iron_fishing_rod (tier 2), trail_rations, ring_of_the_wolf, frost_ring (warmth), swift_draught. Data + icons + held models + en/fa. Tests 8605/0.

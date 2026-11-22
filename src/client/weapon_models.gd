@@ -163,7 +163,7 @@ static func has_model(item_id: String, def: Dictionary) -> bool:
 	return _kind(item_id, def) != ""
 
 static func _kind(id: String, def: Dictionary) -> String:
-	if id == "torch": return "torch"
+	if id == "torch" or id == "lantern": return "torch"
 	if id == "treasure_compass": return "compass"
 	if id == "tempest_cutlass": return "cutlass"
 	if id == "reaper_scythe": return "scythe"
@@ -181,7 +181,7 @@ static func _kind(id: String, def: Dictionary) -> String:
 	if id.ends_with("club"): return "club"
 	if id == "titan_blade": return "greatsword"
 	if id.ends_with("sword") or id == "storm_blade": return "sword"
-	if id == "fishing_rod": return "rod"
+	if id == "fishing_rod" or id == "iron_fishing_rod": return "rod"
 	return ""
 
 static func make(item_id: String, def: Dictionary) -> Node3D:
