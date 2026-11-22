@@ -967,5 +967,60 @@
       "role": "none"
     },
     "loot_table": "loot_woolpuff"
+  },
+  "lava_hound": {
+    "name_key": "creature.lava_hound",
+    "hp": 120,
+    "damage": 24,
+    "speed": 5.8,
+    "behavior": "hostile",
+    "tameable": true,
+    "default_role": "mount",
+    "rideable": true,
+    "xp": 120,
+    "size": 1.5,
+    "taming": {
+      "foods": [
+        "meat_feed",
+        "raw_meat"
+      ],
+      "difficulty": 6,
+      "required_feed_count": 6,
+      "requires_stun": true,
+      "capture_tool": "saddle",
+      "role": "mount"
+    },
+    "loot": {
+      "hide": 3,
+      "raw_meat": 2,
+      "ember_crystal": 1,
+      "fang": 2
+    }
+  },
+  "giant_scorpion": {
+    "name_key": "creature.giant_scorpion",
+    "hp": 150,
+    "damage": 26,
+    "speed": 3.6,
+    "behavior": "hostile",
+    "tameable": true,
+    "default_role": "companion",
+    "xp": 130,
+    "size": 1.7,
+    "taming": {
+      "foods": [
+        "meat_feed",
+        "raw_meat"
+      ],
+      "difficulty": 6,
+      "required_feed_count": 6,
+      "requires_stun": true
+    },
+    "loot": {
+      "bone": 3,
+      "raw_meat": 1,
+      "gold_coin": 1,
+      "fang": 1
+    }
   }
 }

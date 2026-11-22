@@ -60,6 +60,8 @@ const PROFILES := {
 	"ancient_golem": {"archetype": "golem", "gait": "walk", "gait_multiplier": 0.52, "stride_scale": 1.25, "body_bob": 0.32, "head_bob": 0.3, "tail_sway": 0.0, "secondary_strength": 0.5},
 	"imp": {"archetype": "biped", "gait": "run", "gait_multiplier": 1.2, "stride_scale": 0.86, "body_bob": 1.2, "head_bob": 1.1, "wing_rate": 1.7, "secondary_strength": 1.2},
 	"skeleton": {"archetype": "biped", "gait": "run", "gait_multiplier": 1.0, "stride_scale": 0.95, "body_bob": 0.85, "head_bob": 0.8, "tail_sway": 0.0, "secondary_strength": 0.6},
+	"giant_scorpion": {"archetype": "quadruped", "gait": "gallop", "gait_multiplier": 0.9, "stride_scale": 0.95, "body_bob": 0.7, "head_bob": 0.5, "tail_sway": 1.6, "secondary_strength": 1.35},
+	"lava_hound": {"archetype": "quadruped", "gait": "gallop", "gait_multiplier": 1.2, "stride_scale": 1.1, "body_bob": 0.95, "head_bob": 0.85, "tail_sway": 1.15},
 	"gl_scorpion": {"archetype": "quadruped", "gait": "gallop", "gait_multiplier": 0.92, "stride_scale": 0.92, "body_bob": 0.7, "head_bob": 0.5, "tail_sway": 1.6, "secondary_strength": 1.35},
 	"ember_drake": {"archetype": "dragon", "gait": "gallop", "gait_multiplier": 1.08, "stride_scale": 1.1, "body_bob": 0.95, "head_bob": 0.85, "tail_sway": 1.45, "wing_rate": 1.5, "travel_mode": "glide", "secondary_strength": 1.25},
 	"glacial_wyrm": {"archetype": "dragon", "gait": "gallop", "gait_multiplier": 1.0, "stride_scale": 1.15, "body_bob": 0.9, "head_bob": 0.8, "tail_sway": 1.55, "wing_rate": 1.3, "travel_mode": "glide", "secondary_strength": 1.3},

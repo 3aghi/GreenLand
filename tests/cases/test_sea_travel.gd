@@ -23,7 +23,7 @@ func run(t: TestCtx) -> void:
 		var sea: Vector3 = d["sea_pos"]
 		t.check(TerrainSampler.is_water(seed_value, sea.x, sea.z), "dock %s has open water beside it" % str(d["id"]))
 		islands[str(d["island"])] = true
-	t.eq(islands.size(), 10, "every island has a dock")
+	t.eq(islands.size(), 13, "every island has a dock")
 	# Seeding is idempotent.
 	var before := sim.world.structures.size()
 	sim.step()

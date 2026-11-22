@@ -252,7 +252,9 @@
       "imp": 1,
       "rock_golem": 0.55,
       "skeleton": 0.4,
-      "cinder_hawk": 0.18
+      "cinder_hawk": 0.18,
+      "lava_hound": 0.7,
+      "giant_scorpion": 0.6
     }
   },
   "sunken_reach": {

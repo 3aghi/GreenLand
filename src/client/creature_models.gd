@@ -107,7 +107,7 @@ const _KIND := {
 	"gl_goat": "quad", "brown_bear": "quad", "frost_lynx": "quad",
 	"chicken": "bird", "gl_owl": "bird", "gl_swan": "bird", "cinder_hawk": "bird",
 	"night_slime": "slime", "rock_golem": "golem", "gl_crystal_golem": "golem", "ancient_golem": "golem",
-	"imp": "imp", "skeleton": "skeleton", "gl_scorpion": "scorpion", "gl_turtle": "turtle", "mossback_turtle": "turtle",
+	"imp": "imp", "skeleton": "skeleton", "gl_scorpion": "scorpion", "giant_scorpion": "scorpion", "lava_hound": "quad", "gl_turtle": "turtle", "mossback_turtle": "turtle",
 	"ember_drake": "dragon", "glacial_wyrm": "dragon",
 	"river_otter": "quad", "tide_turtle": "turtle", "silver_dolphin": "aquatic", "ink_octopus": "aquatic", "tempest_serpent": "aquatic", "kraken": "aquatic",
 	"ice_revenant": "skeleton", "crystal_sentry": "golem", "frost_warden": "golem", "crystal_colossus": "golem", "star_keeper": "skeleton", "origin_sentinel": "golem",
@@ -149,9 +149,10 @@ static func _quad_spec(id: String) -> Dictionary:
 			sp.merge({"coat": Color("#6A4A33"), "dark": Color("#3E2A1D"), "legc": Color("#3E2A1D"), "bl": 0.62, "bh": 0.36, "bw": 0.3, "legl": 0.36, "legt": 0.07,
 				"neck_ang": 0.2, "nl": 0.18, "hw": 0.19, "hh": 0.2, "hl": 0.34, "sl": 0.2, "ear": "point_small", "tail": "short", "tusks": true, "bristles": Color("#2E1F16"), "hump": 0.5}, true)
 			if id == "gl_forest_boar": sp["coat"] = Color("#7A5638")
-		"shadow_wolf", "grey_wolf", "wolf":
+		"shadow_wolf", "grey_wolf", "wolf", "lava_hound":
 			var c := Color("#8C929C")
 			if id == "shadow_wolf": c = Color("#34373F")
+			if id == "lava_hound": c = Color("#7A2E1C")
 			sp.merge({"coat": c, "belly": c.lightened(0.28), "legc": c.darkened(0.15), "bl": 0.62, "bh": 0.28, "bw": 0.2, "legl": 0.5, "legt": 0.055,
 				"neck_ang": 0.45, "nl": 0.26, "thigh": 0.85, "hw": 0.12, "hh": 0.125, "hl": 0.3, "sl": 0.2, "ear": "point_tall", "tail": "bushy", "hoof": false, "tail_col": c.darkened(0.2),
 				"ruff": c.lightened(0.1), "eye_glow": Color("#FF3030") if id == "shadow_wolf" else Color(0, 0, 0, 0)}, true)

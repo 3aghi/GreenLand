@@ -242,3 +242,6 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 ## 2026-11-22 — HUD de-duplication + the game now has sound
 - HUD: removed 3 duplicate chat buttons (mail/chat_group/speaker) and the duplicate pets paw; new glyphs pause/jump/star; activities uses compass. Tests +13.
 - Found that play_sfx was never called anywhere: the game had NO sound effects. Added tools/sfx/make_sfx.py (procedural CC0 WAVs), SfxDirector (events+UI taps, pooled, distance falloff, rate-limited), catalog entries, EVT_CANNON_FIRED (+VFX smoke/impact). Tests 8638/0.
+
+## 2026-11-23 — islands audit + 3 Utopia-analogue islands
+- docs/team/ISLANDS_AUDIT.md (planned vs done vs Utopia). Added Lumera Sky Isle, Tarnus Caldera, Colora Sunken Reach to the canonical world (regions, landmarks, habitats, story quests en/fa), tameable lava_hound + giant_scorpion (data, models, motion), look colour "cloud". test_utopia_islands, test_sea_travel 13 docks. Tests 8892/0. Not seen on a screen.

@@ -18,5 +18,11 @@
   "quest.story_stormcape": "Stormcape: Where Lightning Lives",
   "quest.story_stormcape.desc": "Lightning strikes the same cliffs every night and leaves glass behind. Reach the thunder mine and gather storm glass.",
   "quest.story_origin_peak": "Origin Peak: The First Flame",
-  "quest.story_origin_peak.desc": "At the top of the world the first flame still burns, guarded by a Sentinel that never slept. Clear the keep and take the Origin Core."
+  "quest.story_origin_peak.desc": "At the top of the world the first flame still burns, guarded by a Sentinel that never slept. Clear the keep and take the Origin Core.",
+  "quest.story_lumera_sky": "Lumera: Above the Clouds",
+  "quest.story_lumera_sky.desc": "Calm winds and glowing stones float above the sea. Find the ring of glowstones, gather an amethyst bud and a crystal of the sky.",
+  "quest.story_tarnus_caldera": "Tarnus: Fire Abyss",
+  "quest.story_tarnus_caldera.desc": "Lava hounds prowl the caldera and scorpions guard the ore. Find the forge, smelt gold and bring back ember crystal.",
+  "quest.story_colora_reach": "Colora: The Ghost Ship",
+  "quest.story_colora_reach.desc": "A drowned reef hides a ghost ship under the shallows. Dock at the reef and explore the wreck for sea glass."
 }

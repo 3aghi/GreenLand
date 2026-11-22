@@ -264,6 +264,90 @@
      "gold_coin": 15
     }
    }
+  },
+  "story_lumera_sky": {
+   "name_key": "quest.story_lumera_sky",
+   "desc_key": "quest.story_lumera_sky.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_lumera_glowstones",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:amethyst_bud",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:crystal",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 900,
+    "items": {
+     "crystal": 3,
+     "gold_coin": 6
+    }
+   }
+  },
+  "story_tarnus_caldera": {
+   "name_key": "quest.story_tarnus_caldera",
+   "desc_key": "quest.story_tarnus_caldera.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_tarnus_forge",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:gold_ingot",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:ember_crystal",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 1500,
+    "items": {
+     "ember_crystal": 3,
+     "gold_coin": 10
+    }
+   }
+  },
+  "story_colora_reach": {
+   "name_key": "quest.story_colora_reach",
+   "desc_key": "quest.story_colora_reach.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_colora_dock",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "places:lm_colora_ghost_ship",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:shell",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 1100,
+    "items": {
+     "shell": 6,
+     "gold_coin": 8
+    }
+   }
   }
  }
 }

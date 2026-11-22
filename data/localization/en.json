@@ -2072,5 +2072,7 @@
   "item.trail_rations": "Trail Rations",
   "item.ring_of_the_wolf": "Ring of the Wolf",
   "item.frost_ring": "Frostward Ring",
-  "item.swift_draught": "Long Swift Draught"
+  "item.swift_draught": "Long Swift Draught",
+  "creature.lava_hound": "Lava Hound",
+  "creature.giant_scorpion": "Giant Scorpion"
 }

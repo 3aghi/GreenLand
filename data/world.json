@@ -159,6 +159,45 @@
    "radius": 2400,
    "primary": false,
    "identity": "Top-tier island: final boss dungeon and rare rune stones. Levels 55-60."
+  },
+  {
+   "id": "lumera_sky",
+   "name_key": "island.lumera_sky",
+   "display_name": "Lumera Sky Isle",
+   "theme": "cloud-high calm isle",
+   "center": [
+    -32000,
+    -24000
+   ],
+   "radius": 2000,
+   "primary": false,
+   "identity": "Calm cloud-high isle: glow crystals, sky stags and wind. Levels 30-38. (Utopia: Origin sky island analogue.)"
+  },
+  {
+   "id": "tarnus_caldera",
+   "name_key": "island.tarnus_caldera",
+   "display_name": "Tarnus Caldera",
+   "theme": "volcano fire abyss",
+   "center": [
+    10000,
+    68000
+   ],
+   "radius": 2600,
+   "primary": false,
+   "identity": "Volcanic caldera: lava hounds, giant scorpions, gold and ember ore. Levels 48-56. (Utopia: Origin volcano / fire-abyss analogue.)"
+  },
+  {
+   "id": "colora_reach",
+   "name_key": "island.colora_reach",
+   "display_name": "Colora Sunken Reach",
+   "theme": "drowned reef and ghost wreck",
+   "center": [
+    -40000,
+    30000
+   ],
+   "radius": 2200,
+   "primary": false,
+   "identity": "Shallow drowned reef with a ghost-ship wreck, pearls and sea glass. Levels 36-44. (Utopia: Origin Sleeping Sea / ghost ship analogue.)"
   }
  ],
  "regions": [
@@ -749,6 +788,48 @@
    "level_min": 48,
    "level_max": 58,
    "look": "mirage"
+  },
+  {
+   "id": "lumera_sky_main",
+   "island": "lumera_sky",
+   "biome": "floating_isles",
+   "theme": "cloud-high calm isle",
+   "center": [
+    -32000,
+    -24000
+   ],
+   "radius": 1500,
+   "level_min": 30,
+   "level_max": 38,
+   "look": "cloud"
+  },
+  {
+   "id": "tarnus_caldera_main",
+   "island": "tarnus_caldera",
+   "biome": "ember_depths",
+   "theme": "volcano fire abyss",
+   "center": [
+    10000,
+    68000
+   ],
+   "radius": 2100,
+   "level_min": 48,
+   "level_max": 56,
+   "look": "lava_rock"
+  },
+  {
+   "id": "colora_reach_main",
+   "island": "colora_reach",
+   "biome": "sunken_reach",
+   "theme": "drowned reef and ghost wreck",
+   "center": [
+    -40000,
+    30000
+   ],
+   "radius": 1700,
+   "level_min": 36,
+   "level_max": 44,
+   "look": "reef_sand"
   }
  ],
  "spines": {
@@ -1085,6 +1166,66 @@
    ],
    "level": 58,
    "dungeon_id": "origin_peak_keep"
+  },
+  {
+   "id": "lm_lumera_beacon",
+   "kind": "beacon",
+   "region": "lumera_sky_main",
+   "pos": [
+    -32000,
+    -24000
+   ],
+   "level": 30
+  },
+  {
+   "id": "lm_lumera_glowstones",
+   "kind": "resource_site",
+   "region": "lumera_sky_main",
+   "pos": [
+    -31200,
+    -23400
+   ],
+   "level": 32
+  },
+  {
+   "id": "lm_tarnus_landing",
+   "kind": "beacon",
+   "region": "tarnus_caldera_main",
+   "pos": [
+    10000,
+    68000
+   ],
+   "level": 48
+  },
+  {
+   "id": "lm_tarnus_forge",
+   "kind": "mine",
+   "region": "tarnus_caldera_main",
+   "pos": [
+    10900,
+    68900
+   ],
+   "level": 52
+  },
+  {
+   "id": "lm_colora_dock",
+   "kind": "settlement",
+   "region": "colora_reach_main",
+   "pos": [
+    -40000,
+    30000
+   ],
+   "level": 36
+  },
+  {
+   "id": "lm_colora_ghost_ship",
+   "kind": "ruin",
+   "region": "colora_reach_main",
+   "pos": [
+    -39200,
+    30800
+   ],
+   "level": 40
   }
  ],
  "habitats": [
@@ -1402,6 +1543,45 @@
    "node": "origin_core_node",
    "density": 0.3,
    "respawn_s": 3600
+  },
+  {
+   "id": "hab_lumera_glow",
+   "kind": "resource_site",
+   "region": "lumera_sky_main",
+   "pos": [
+    -31200,
+    -23400
+   ],
+   "radius": 200,
+   "node": "crystal_node",
+   "density": 0.6,
+   "respawn_s": 1500
+  },
+  {
+   "id": "hab_tarnus_ore",
+   "kind": "resource_site",
+   "region": "tarnus_caldera_main",
+   "pos": [
+    10900,
+    68900
+   ],
+   "radius": 200,
+   "node": "crystal_node",
+   "density": 0.5,
+   "respawn_s": 1800
+  },
+  {
+   "id": "hab_colora_reef",
+   "kind": "resource_site",
+   "region": "colora_reach_main",
+   "pos": [
+    -39200,
+    30800
+   ],
+   "radius": 200,
+   "node": "crystal_node",
+   "density": 0.4,
+   "respawn_s": 1800
   }
  ],
  "build_plots": [
