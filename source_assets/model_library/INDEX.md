@@ -834,3 +834,15 @@ The following project-authored low-poly models are runtime overrides, not third-
 - `cube_world_kit/metal_door.glb` (72 triangles) is installed unchanged as `assets/models/structures/dungeon_door.glb` for Cedar's existing `dungeon_door` building ID.
 - `ultimate_fantasy_rts/castle_gate.glb` (2,064 triangles) is installed as `assets/models/structures/dungeon_exit.glb` by reusing the same blob as the already-installed `assets/models/structures/map_portal.glb`; no second copy of the binary data is stored.
 - Both source packs are owner-approved for GreenLand use (2026-11-14). Their public licences are not inferred when absent from the supplied archive. Facing/scale appearance still needs Godot model-viewer verification.
+
+## owner_uploads_20261122 (owner-supplied GLB, 2026-11-22 — owner-approved; public licence not asserted)
+
+| file | MB | meshes | triangles | bones | notes |
+|---|---|---|---|---|---|
+| alfa_romeo_stradale_1967 | 23.0 | 104 | 414574 | 0 | **in the game** as `vessel_steam_car` (assets/models/structures). Front = +Z. |
+| woman-base-character | 13.3 | 1 | 305702 | 0 | adult base body, grey sports top/shorts, PBR. **Static, A-pose, no skeleton → needs a rig.** |
+| female_character | 13.7 | 2 | 25575 | 0 | stylized horned character, orange jacket. **Static T-pose, no skeleton → needs a rig.** |
+| stylized_female_character__rig-_ready_3d_model | 28.6 | 47 | 516980 | 0 | detailed fantasy outfit, T-pose, named "rig-ready" but ships NO skeleton → needs a rig. Very heavy for phones. |
+| fantasy_low_poly_female_character | 0.9 | 1 | 4124 | 53 (3ds Max Biped "Bip001 …", Z-up, wings/tail bones) | has skeleton, but the mesh renders empty in Godot (even unskinned) — unresolved, see docs/team/TEAM_RIGGING_TASK.md |
+| just_a_girl | 6.1 | 9 | 77725 | 0 | baked seated pose with props; not a walk-cycle character |
+| blue_archivekasumizawa_miyu | 12.0 | 34 | 87264 | 180 | rigged, but a third-party franchise character (Blue Archive); not adopted |
