@@ -1,4 +1,35 @@
 {
+ "waterskin": {
+  "station": "none",
+  "inputs": {
+   "leather": 2,
+   "fiber": 2
+  },
+  "outputs": {
+   "waterskin": 1
+  },
+  "seconds": 3,
+  "skill": "crafting",
+  "min_level": 1,
+  "xp": 6,
+  "player_level": 1
+ },
+ "large_waterskin": {
+  "station": "workbench",
+  "inputs": {
+   "leather": 4,
+   "fiber": 4,
+   "waterskin": 1
+  },
+  "outputs": {
+   "large_waterskin": 1
+  },
+  "seconds": 6,
+  "skill": "crafting",
+  "min_level": 4,
+  "xp": 14,
+  "player_level": 4
+ },
  "plank": {
   "station": "none",
   "inputs": {

@@ -1,6 +1,6 @@
 {
   "starter": {
-    "kit": {"bread": 3, "bandage": 2, "torch": 2, "apple": 4, "wooden_club": 1},
+    "kit": {"waterskin": 1, "bread": 3, "bandage": 2, "torch": 2, "apple": 4, "wooden_club": 1},
     "equip": {},
     "hotbar_categories": [
       "tool",

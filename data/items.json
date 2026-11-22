@@ -1,4 +1,24 @@
 {
+  "waterskin": {
+    "name_key": "item.waterskin",
+    "category": "consumable",
+    "rarity": "common",
+    "stack": 1,
+    "icon": "items/bandage",
+    "use": "canteen",
+    "canteen_cap": 6,
+    "weight": 0.5
+  },
+  "large_waterskin": {
+    "name_key": "item.large_waterskin",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/bandage",
+    "use": "canteen",
+    "canteen_cap": 14,
+    "weight": 0.9
+  },
   "wood": {
     "name_key": "item.wood",
     "category": "material",

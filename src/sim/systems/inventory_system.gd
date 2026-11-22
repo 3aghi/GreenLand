@@ -12,6 +12,8 @@ func setup(sim: Simulation) -> void:
 	sim.register_command(Ids.CMD_DROP_ITEM, _cmd_drop_item)
 	sim.register_command(Ids.CMD_MOVE_ITEM, _cmd_move_item)
 
+const CANTEEN_SIP := 25.0
+
 func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var player: Dictionary = sim.world.players[pid]
 	var item_id := str(cmd.get("item_id", ""))
@@ -26,6 +28,7 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": "raft"}, "to": pid})
 		sim.emit_event({"type": "toast", "player": pid, "text": "Boarded raft — move on water", "to": pid})
 		return Simulation.ok()
+	if str(def.get("use", "")) == "canteen": return _use_canteen(sim, pid, player, def)
 	if str(def.get("use", "")) == "elixir":
 		var stat := str(def.get("elixir_stat", ""))
 		var cap := int(def.get("elixir_cap", 10))
@@ -110,6 +113,40 @@ func _cmd_move_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary
 func _emit_inventory(sim: Simulation, pid: String, player: Dictionary) -> void:
 	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
 
+## Biggest water-carrier (waterskin, flask ...) the player owns: its capacity in sips, 0 when none.
+static func canteen_cap(sim: Simulation, player: Dictionary) -> int:
+	var best := 0
+	for item_id in player["inv"]:
+		if int(player["inv"][item_id]) < 1: continue
+		var d := sim.data.get_def("items", str(item_id))
+		if str(d.get("use", "")) == "canteen": best = maxi(best, int(d.get("canteen_cap", 0)))
+	return best
+
+static func _facing_water(sim: Simulation, player: Dictionary) -> bool:
+	var pos: Vector3 = player.get("pos", Vector3.ZERO)
+	var forward := Basis(Vector3.UP, float(player.get("yaw", 0.0))) * Vector3(0.0, 0.0, -1.0)
+	var probe := pos + forward * 1.5
+	return TerrainSampler.is_water(sim.world.world_seed, probe.x, probe.z)
+
+## Using the waterskin: at a lake / river / sea shore it is filled up, anywhere else it is drunk from (one sip).
+func _use_canteen(sim: Simulation, pid: String, player: Dictionary, _def: Dictionary) -> Dictionary:
+	var cap := canteen_cap(sim, player)
+	var charges := clampi(int(player.get("canteen", 0)), 0, cap)
+	if _facing_water(sim, player):
+		if charges >= cap: return Simulation.fail("canteen_full")
+		player["canteen"] = cap
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"canteen": cap, "canteen_cap": cap}, "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "Waterskin filled (%d/%d)" % [cap, cap], "to": pid})
+		return Simulation.ok({"filled": cap})
+	if charges <= 0: return Simulation.fail("canteen_empty")
+	if float(player.get("water", 0.0)) >= 99.0: return Simulation.fail("not_thirsty")
+	player["canteen"] = charges - 1
+	player["water"] = clampf(float(player.get("water", 0.0)) + CANTEEN_SIP, 0.0, 100.0)
+	sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": player["hp"], "food": player["food"], "water": player["water"], "to": pid})
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"canteen": charges - 1, "canteen_cap": cap}, "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "Drank from waterskin (%d/%d)" % [charges - 1, cap], "to": pid})
+	return Simulation.ok({"left": charges - 1})
+
 func _cmd_drink_water(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
 	var player: Dictionary = sim.world.players[pid]
 	var pos: Vector3 = player.get("pos", Vector3.ZERO)
@@ -119,6 +156,11 @@ func _cmd_drink_water(sim: Simulation, pid: String, _cmd: Dictionary) -> Diction
 	player["water"] = clampf(float(player.get("water", 0.0)) + 25.0, 0.0, 100.0)
 	# Drinking at a shore also fills a flask: this is the only source of fresh_water (potion / stew / diving-potion ingredient).
 	InventoryOps.add(player["inv"], "fresh_water", 1)
+	# Every time you take water from a lake / river / sea the waterskin you carry is topped up too.
+	var cap := canteen_cap(sim, player)
+	if cap > 0 and int(player.get("canteen", 0)) < cap:
+		player["canteen"] = cap
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"canteen": cap, "canteen_cap": cap}, "to": pid})
 	_emit_inventory(sim, pid, player)
 	sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": player["hp"], "food": player["food"], "water": player["water"], "to": pid})
 	return Simulation.ok()

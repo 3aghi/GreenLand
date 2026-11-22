@@ -100,3 +100,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Lobby: gender switch filters heroes (male list/female list, custom for both); per-gender showcase animations; ready-made rigs animate on tap. Gender of the Quaternius rigs (MODEL_GENDER) is my guess from names — verify visually.
 - App icon: icon.png (key art) + Android launcher/adaptive icons in export_presets.cfg. Not verified on a phone until the next CI APK.
 - Hanieh model: brief for Lyra in BOARD.md + docs/team/refs/hanieh_key_art.png.
+
+## 2026-11-22 — soak + waterskin
+- tools/soak/year_soak.gd (bot lives ~260 in-game days) → fixed quest_updated event flood. Report: docs/team/SOAK_REPORT.md.
+- Owner request: carry water. Waterskin (6 sips, starter kit, full at start) and large_waterskin (14, workbench). Using it at a lake/river/sea shore fills it; away from water it drinks one sip (+25 thirst). Drinking at a shore (the interact "drink") also tops the skin up. State `player["canteen"]`; test_waterskin. Icon is the bandage placeholder (needs art); no HUD sip counter yet (toast only). Not verified on a phone.

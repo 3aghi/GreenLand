@@ -37,6 +37,7 @@ static func init_new_player(sim: Simulation, p: Dictionary) -> void:
 	var starter: Dictionary = sim.data.get_def("progression", "starter")
 	var kit: Dictionary = starter.get("kit", {})
 	for item_id in kit: InventoryOps.add(p["inv"], str(item_id), int(kit[item_id]))
+	p["canteen"] = InventorySystem.canteen_cap(sim, p)   # the starter waterskin begins full
 	var equip_def: Dictionary = starter.get("equip", {})
 	var equip: Dictionary = {}
 	for slot in equip_def:
