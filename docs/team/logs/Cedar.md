@@ -118,3 +118,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## 2026-11-22 (evening) — Hanieh from the owner's model + auto-rigger
 - tools/autorig/autorig.gd + pose_check; `hanieh.glb` (red hair texture recolour, horns trimmed, VRM-named skeleton); owner_heroes hanieh entry; test_hanieh_rig; shot.gd `front` camera. Verified by real screenshots through xvfb (idle front, walk, run). NOT seen on a phone.
 - Other Claudes added meanwhile (not mine): Wanted bounty contracts, pen feeding/production, Alfa Romeo car, model library + rigging task.
+
+## 2026-11-22 (بعد از compaction)
+- لابی (فیلتر جنسیت) و کیف/ساخت‌وساز با اسکرین‌شات xvfb بررسی شد؛ مشکلی دیده نشد.
+- HUD: شمارنده‌ی آب‌مشک (n/cap) زیر حلقه‌ی تشنگی (`vitals_ui.gd`). روی گوشی تست نشده.

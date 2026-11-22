@@ -18,6 +18,8 @@ var ping_ms := -1.0
 var fps := 0
 var online := false          # true only over a real network connection (offline play has no ping)
 var _timer := 0.0
+var canteen := -1            # waterskin charges (-1 = no skin carried / unknown)
+var canteen_cap := 0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -41,6 +43,8 @@ func refresh() -> void:
 	for i in KEYS.size():
 		values[i] = float(player.get(KEYS[i], 100.0))
 	max_hp = maxf(1.0, float(player.get("max_hp", 100.0)))
+	canteen = int(player.get("canteen", -1))
+	canteen_cap = int(player.get("canteen_cap", 0))
 	ping_ms = client.net_stats.ping_ms
 	online = not (client.transport is LoopbackTransport)
 	queue_redraw()
@@ -74,3 +78,8 @@ func _draw() -> void:
 		draw_arc(c, GAUGE_R - 2.0, 0.0, TAU, 32, Color(1, 1, 1, 0.14), 4.0, true)
 		draw_arc(c, GAUGE_R - 2.0, -PI * 0.5, -PI * 0.5 + TAU * v, 32, col, 4.5, true)
 		UiIcons.draw(self, ICONS[i], c, GAUGE_R * 0.5, col.lightened(0.1))
+		if i == 2 and canteen >= 0 and (canteen_cap > 0 or canteen > 0):
+			var ctxt := ("%d/%d" % [canteen, canteen_cap]) if canteen_cap > 0 else str(canteen)
+			var cpos := Vector2(c.x - 14.0, c.y + GAUGE_R + 14.0)
+			draw_string_outline(font, cpos, ctxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0, 0, 0, 0.9))
+			draw_string(font, cpos, ctxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.6, 0.85, 1.0) if canteen > 0 else Color(1.0, 0.5, 0.4))
