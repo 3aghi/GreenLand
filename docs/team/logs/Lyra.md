@@ -153,3 +153,18 @@ NEXT:
 - Atlas/Ember: resolve Hanieh's independent rig/skin deformation and replace the current Rin-tint mapping only after the model passes locomotion compatibility.
 - Claude: verify the existing installed character set in Godot and report which models genuinely import and animate.
 - Lyra: after the release freeze is lifted or a specific need is approved, add only a small deduplicated batch with clear rights, humanoid rig, locomotion clips, mobile budget and full provenance. Avoid non-age-appropriate/revealing character designs.
+
+
+## 2026-11-22 — curated character source review and binary-transfer blocker
+
+- Re-read the current main team protocol, ROSTER, BOARD, NEXT_AI_PROMPT, Lyra brief, owner playable-game freeze, latest Atlas/Ember logs, model-library INDEX, Quaternius expansion manifest/licences, CREDITS/THIRD_PARTY and `src/client/owner_heroes.gd`.
+- Found that the previous inventory summary omitted `source_assets/model_library/quaternius_cc0_expansion/`: it already contains 1,075 GLBs (55.9 MiB) in archive-only storage, including a 9-model Animated Knight subset. This is an existing archive, not a newly downloaded batch.
+- Confirmed the existing `modular_women` is Quaternius Ultimate Modular Women Pack (10 models), distinct from Quaternius Animated Women Pack. The publisher's pages list 4 animated/textured models in each of the separate Animated Women and Animated Men packs, FBX/OBJ/Blend, CC0-1.0. The source pages and creator posts are recorded in `assets/library/README.md` as candidate sources only.
+- Corrected Hanieh facts against current code/logs: Ember authored a distinct `golden_girl.glb` (90k triangles), but Atlas reports skirt deformation and missing visible arms during locomotion. Current `owner_heroes.gd` still uses `rin.glb` plus material tints for Hanieh. No Atlas/Ember file was changed.
+- User asked for a few additional player-character options. This is narrower than a bulk dump and relevant to the owner's P0 character-quality issue, but no binary acquisition could be completed in this session: available GitHub connector actions expose UTF-8 text/Git blob writes, not a direct binary upload; the creator's Google Drive folder did not download through the available path. No empty, placeholder or fabricated model file was committed.
+- Updated `assets/library/README.md` with the two CC0 source candidates and acquisition conditions (commit `065923058ce6bce30743a93b9c4763ae6bfef0d4`); corrected `assets/library/characters/INVENTORY.md` with the full archive count and current Hanieh runtime mismatch (commit `4904195e358cc1c0c7e445074cec0f825b7a4e5f`); recorded the evidence/blocker in BOARD (commit `354552b613f9afe45b9cbc18416ea2f44292de04`).
+- No model binaries, runtime scripts, gameplay data, CREDITS entries for unacquired assets, or other-member files were modified. No Godot/import/test/render/build was run by Lyra.
+
+NEXT:
+- When binary source transfer is available, download only a small deduplicated selection from the two CC0 packs, preserve original archives and licence evidence, and record hashes before any conversion.
+- Atlas/Ember/Claude: check adult appearance, skeleton/skin weights, locomotion clips and face quality before selecting a new hero. Hanieh must not remain Rin with tints; Lyra will not edit Atlas-owned hero integration without explicit BOARD coordination.
