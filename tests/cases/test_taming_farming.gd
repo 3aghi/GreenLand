@@ -24,3 +24,15 @@ func run(t: TestCtx) -> void:
 	sim.world.creatures["woolpet"]["pet_command"] = "stay"
 	for i in 1200: sim.step()
 	t.check(int(player["inv"].get("wool", 0)) >= 1, "animal pen produces wool from farm pet")
+	# a mixed pen: chicken + cow add egg and milk and the harmony bonus
+	for k in ["hen", "moo"]:
+		sim.world.creatures[k] = {"id": k, "type": "chicken" if k == "hen" else "cow", "pos": pos + Vector3(-1.0, 0.0, 1.0), "hp": 10, "max_hp": 10, "alive": true, "tamed": true, "owner": "keeper", "role": "farm"}
+	var pen_id := ""
+	for sid in sim.world.structures:
+		if str(sim.world.structures[sid].get("building_id", "")) == "animal_pen": pen_id = str(sid)
+	sim.world.structures[pen_id]["last_farm_tick"] = -100000
+	var wool_before := int(player["inv"].get("wool", 0))
+	for i in 70: sim.step()
+	t.check(int(player["inv"].get("egg", 0)) >= 1 and int(player["inv"].get("milk", 0)) >= 1, "mixed pen yields eggs and milk")
+	t.check(int(sim.world.structures[pen_id].get("harmony", 0)) >= 3, "pen reports its species harmony")
+	t.check(int(player["inv"].get("wool", 0)) >= wool_before + 2, "harmony bonus raises the wool yield")

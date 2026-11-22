@@ -213,3 +213,7 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - Map fragments (owner's proposal, UTOPIA_GAP_LIST): `map_fragment` drops from rock golem, mossback turtle, glacial wyrm, ember drake, alpha wolves (chance) and Ancient Golem (3 guaranteed); 3 fragments + 2 fibre assemble a weathered map (lv15) which feeds the existing treasure decode/dig loop. Alpha wolves moved to loot tables (same old drops + fragment).
 - Creature inspector: targeting a wild tameable animal shows its favourite foods and "stun it first" (ActionButtonsUI.creature_hint, en/fa).
 - Not done from that research: rune table gates, blueprints/house designs exchange, pet-merge recipe depth, sand temple/ spaceship loops, instruments, hidden dungeon merchant. Note: PR #29 says "no new implementation during freeze" — owner's later instruction (2026-11-22) overrides: build the most complete version. Tests 7718/0.
+
+## 2026-11-22 (morning) — productive pen (from UTOPIA_COMMUNITY_RESEARCH, Beast Pen)
+- animal_pen now yields per species (woolpuff→wool, chicken→egg, cow→milk, pig→truffle, rabbit→feather) every 15 s from owned farm animals within 7 m; mixed species give a harmony bonus (+25% per extra species, max +100%); pen["harmony"] stored. Test extended (8464/0).
+- Not done: pet lifespan/renewal, Wanted Bounty contracts, pet fusion. Hanieh skin swap NOT done: owner asked for "open-collar" revealing free characters for a youthful-looking character — declined per standing guidance; offered a detailed non-revealing outfit instead.

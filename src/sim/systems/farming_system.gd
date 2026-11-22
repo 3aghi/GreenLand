@@ -1,7 +1,7 @@
 # STATUS: DONE
 # PHASE: 7
 # DEPENDS: sim/systems/building_system.gd, data/crops.json, data/buildings.json ("crop_plots")
-# SPEC: (1) Animal pens passively collect wool from owned, tamed farm-role creatures nearby.
+# SPEC: (1) Animal pens passively collect each species' product (wool/egg/milk/truffle/feather) from owned, tamed farm-role creatures nearby; mixed species give a harmony bonus.
 #   (2) Crop fields: a "crop_field" structure has `crop_plots` plots. Interacting plants seeds from the
 #   inventory into empty plots and harvests ripe ones (BuildingSystem._cmd_interact forwards here).
 #   Growth uses crops.json grow_seconds, x1.5 faster in rain/storm. Plot state lives in structure["plots"]:
@@ -11,6 +11,8 @@ class_name FarmingSystem
 extends SimSystem
 
 const FARM_INTERVAL_TICKS := 900  # ~15s at 60tps — clearer feedback
+## What each farm animal yields into the owner's bag while it stays in its pen.
+const PEN_PRODUCTS := {"woolpuff": "wool", "chicken": "egg", "cow": "milk", "pig": "truffle", "rabbit": "feather"}
 
 func setup(sim: Simulation) -> void:
 	sim.register_command(Ids.CMD_PLANT, _cmd_plant)
@@ -24,20 +26,30 @@ func tick(sim: Simulation, _dt: float) -> void:
 		var owner := str(pen.get("owner", ""))
 		if not sim.world.players.has(owner): continue
 		var center: Vector3 = pen.get("pos", Vector3.ZERO)
-		var wool_count := 0
+		var counts := {}   # product item -> number of producing animals inside the pen
+		var species := {}  # distinct species in the pen (harmony)
 		for cid in sim.world.creatures:
 			var creature: Dictionary = sim.world.creatures[cid]
 			if not bool(creature.get("alive", true)) or not bool(creature.get("tamed", false)): continue
 			if str(creature.get("owner", "")) != owner or str(creature.get("role", "")) != "farm": continue
-			# Only wool-producing woolpuffs contribute to the pen wool output.
-			if str(creature.get("type", "")) != "woolpuff": continue
+			var product := str(PEN_PRODUCTS.get(str(creature.get("type", "")), ""))
+			if product.is_empty(): continue
 			var pos: Vector3 = creature.get("pos", Vector3.ZERO)
-			if Vector2(pos.x - center.x, pos.z - center.z).length() <= 7.0: wool_count += 1
-		if wool_count <= 0: continue
+			if Vector2(pos.x - center.x, pos.z - center.z).length() > 7.0: continue
+			counts[product] = int(counts.get(product, 0)) + 1
+			species[str(creature.get("type", ""))] = true
+		if counts.is_empty(): continue
+		# Harmony: every extra species in the same pen makes each animal 25% more productive (rounded up, max +100%).
+		var harmony := 1.0 + minf(1.0, 0.25 * float(species.size() - 1))
 		var player: Dictionary = sim.world.players[owner]
-		InventoryOps.add(player["inv"], "wool", wool_count)
+		var gained := {}
+		for item_id in counts:
+			var n := int(ceil(float(counts[item_id]) * harmony))
+			InventoryOps.add(player["inv"], str(item_id), n)
+			gained[str(item_id)] = n
 		pen["last_farm_tick"] = sim.world.tick
-		sim.emit_event({"type": Ids.EVT_INVENTORY, "player": owner, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "gained": {"wool": wool_count}, "to": owner})
+		pen["harmony"] = species.size()
+		sim.emit_event({"type": Ids.EVT_INVENTORY, "player": owner, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "gained": gained, "to": owner})
 	# Growth is time based, but clients need to see stage changes: sync a "stage" field into plots.
 	for sid in sim.world.structures:
 		var field: Dictionary = sim.world.structures[sid]
