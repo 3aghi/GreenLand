@@ -40,7 +40,7 @@ func run(t: TestCtx) -> void:
 		if str(event.get("type", "")) == "gl_contract_board":
 			board = event
 	t.check(board.has("offers"), "board event contains current offers")
-	t.eq((board.get("offers", []) as Array).size(), 4, "board exposes four rotating offers")
+	t.eq((board.get("offers", []) as Array).size(), 5, "board exposes four rotating offers plus the standing Wanted bounty")
 	if (board.get("offers", []) as Array).is_empty():
 		return
 	var offer: Dictionary = board["offers"][0]

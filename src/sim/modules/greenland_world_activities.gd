@@ -230,18 +230,22 @@ func _near_contract_board(sim: Simulation, pid: String) -> bool:
 func _contract_offer_ids(sim: Simulation, map_id: int) -> Array[String]:
 	var catalog := _contract_catalog(sim)
 	var ids: Array[String] = []
+	var bounties: Array[String] = []   # "Wanted" bounties are always posted in addition to the rotating offers
 	for raw_id in catalog:
 		var definition: Dictionary = catalog[raw_id]
 		if int(definition.get("map_id", -1)) == map_id:
-			ids.append(str(raw_id))
+			if (definition.get("tags", []) as Array).has("bounty"): bounties.append(str(raw_id))
+			else: ids.append(str(raw_id))
 	ids.sort()
+	bounties.sort()
 	var offers: Array[String] = []
-	if ids.is_empty(): return offers
+	if ids.is_empty(): return bounties
 	var cycle := _contract_cycle(sim)
 	var start := posmod(map_id * 17 + cycle * 7, ids.size())
 	var count := mini(_contract_offers_per_map(sim), ids.size())
 	for offset in count:
 		offers.append(ids[(start + offset) % ids.size()])
+	offers.append_array(bounties)
 	return offers
 
 func _contract_board(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:

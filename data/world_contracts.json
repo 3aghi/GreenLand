@@ -13681,6 +13681,461 @@
         "name_key": "contract.site.m13_contract_26"
       },
       "min_level": 12
+    },
+    "m1_bounty_01": {
+      "name_key": "contract.m1_bounty_01.name",
+      "desc_key": "contract.m1_bounty_01.desc",
+      "map_id": 1,
+      "region": "meadow",
+      "tier": 1,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "brown_alpha_wolf",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 320,
+        "items": {
+          "coin": 165,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "meadow"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": -58.2,
+        "z": 53.4,
+        "radius": 14,
+        "name_key": "contract.site.m1_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m2_bounty_01": {
+      "name_key": "contract.m2_bounty_01.name",
+      "desc_key": "contract.m2_bounty_01.desc",
+      "map_id": 2,
+      "region": "shore",
+      "tier": 1,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "black_alpha_wolf",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 390,
+        "items": {
+          "coin": 210,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "shore"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": 7.5,
+        "z": -87.7,
+        "radius": 14,
+        "name_key": "contract.site.m2_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m3_bounty_01": {
+      "name_key": "contract.m3_bounty_01.name",
+      "desc_key": "contract.m3_bounty_01.desc",
+      "map_id": 3,
+      "region": "pine_forest",
+      "tier": 2,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "mossback_turtle",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 460,
+        "items": {
+          "coin": 255,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "pine_forest"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": 59.2,
+        "z": 76.8,
+        "radius": 14,
+        "name_key": "contract.site.m3_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m4_bounty_01": {
+      "name_key": "contract.m4_bounty_01.name",
+      "desc_key": "contract.m4_bounty_01.desc",
+      "map_id": 4,
+      "region": "ember_isle",
+      "tier": 2,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "rock_golem",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 530,
+        "items": {
+          "coin": 300,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "ember_isle"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": -104.4,
+        "z": -18.1,
+        "radius": 14,
+        "name_key": "contract.site.m4_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m5_bounty_01": {
+      "name_key": "contract.m5_bounty_01.name",
+      "desc_key": "contract.m5_bounty_01.desc",
+      "map_id": 5,
+      "region": "pine_forest",
+      "tier": 2,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "ember_drake",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 600,
+        "items": {
+          "coin": 345,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "pine_forest"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": 96.7,
+        "z": -62.2,
+        "radius": 14,
+        "name_key": "contract.site.m5_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m6_bounty_01": {
+      "name_key": "contract.m6_bounty_01.name",
+      "desc_key": "contract.m6_bounty_01.desc",
+      "map_id": 6,
+      "region": "coral_reef",
+      "tier": 3,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "glacial_wyrm",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 670,
+        "items": {
+          "coin": 390,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "coral_reef"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": -31.5,
+        "z": 119.9,
+        "radius": 14,
+        "name_key": "contract.site.m6_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m7_bounty_01": {
+      "name_key": "contract.m7_bounty_01.name",
+      "desc_key": "contract.m7_bounty_01.desc",
+      "map_id": 7,
+      "region": "rocky_hills",
+      "tier": 3,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "rock_golem",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 740,
+        "items": {
+          "coin": 435,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "rocky_hills"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": -62.1,
+        "z": -117.6,
+        "radius": 14,
+        "name_key": "contract.site.m7_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m8_bounty_01": {
+      "name_key": "contract.m8_bounty_01.name",
+      "desc_key": "contract.m8_bounty_01.desc",
+      "map_id": 8,
+      "region": "shore",
+      "tier": 3,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "ember_drake",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 810,
+        "items": {
+          "coin": 480,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "shore"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": 133.8,
+        "z": 47.7,
+        "radius": 14,
+        "name_key": "contract.site.m8_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m9_bounty_01": {
+      "name_key": "contract.m9_bounty_01.name",
+      "desc_key": "contract.m9_bounty_01.desc",
+      "map_id": 9,
+      "region": "rocky_hills",
+      "tier": 4,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "glacial_wyrm",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 880,
+        "items": {
+          "coin": 525,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "rocky_hills"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": -139.1,
+        "z": 58.8,
+        "radius": 14,
+        "name_key": "contract.site.m9_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m10_bounty_01": {
+      "name_key": "contract.m10_bounty_01.name",
+      "desc_key": "contract.m10_bounty_01.desc",
+      "map_id": 10,
+      "region": "rocky_hills",
+      "tier": 4,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "ancient_golem",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 950,
+        "items": {
+          "coin": 570,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "rocky_hills"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": 66.4,
+        "z": -145.6,
+        "radius": 14,
+        "name_key": "contract.site.m10_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m11_bounty_01": {
+      "name_key": "contract.m11_bounty_01.name",
+      "desc_key": "contract.m11_bounty_01.desc",
+      "map_id": 11,
+      "region": "floating_isles",
+      "tier": 4,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "ember_drake",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 1020,
+        "items": {
+          "coin": 615,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "floating_isles"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": 52.3,
+        "z": 160.7,
+        "radius": 14,
+        "name_key": "contract.site.m11_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m12_bounty_01": {
+      "name_key": "contract.m12_bounty_01.name",
+      "desc_key": "contract.m12_bounty_01.desc",
+      "map_id": 12,
+      "region": "ember_depths",
+      "tier": 5,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "glacial_wyrm",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 1090,
+        "items": {
+          "coin": 660,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "ember_depths"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": -155.0,
+        "z": -87.5,
+        "radius": 14,
+        "name_key": "contract.site.m12_bounty_01"
+      },
+      "min_level": 1
+    },
+    "m13_bounty_01": {
+      "name_key": "contract.m13_bounty_01.name",
+      "desc_key": "contract.m13_bounty_01.desc",
+      "map_id": 13,
+      "region": "sunken_reach",
+      "tier": 5,
+      "cycle_hours": 6,
+      "objectives": [
+        {
+          "type": "kill",
+          "creature": "ancient_golem",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "xp": 1160,
+        "items": {
+          "coin": 705,
+          "map_fragment": 2
+        }
+      },
+      "tags": [
+        "bounty",
+        "kill",
+        "sunken_reach"
+      ],
+      "repeatable": true,
+      "site": {
+        "x": 182.1,
+        "z": -42.4,
+        "radius": 14,
+        "name_key": "contract.site.m13_bounty_01"
+      },
+      "min_level": 1
     }
   }
 }
