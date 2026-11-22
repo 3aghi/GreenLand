@@ -238,3 +238,7 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 
 ## 2026-11-22 — Six more useful items
 - lantern (light 14), iron_fishing_rod (tier 2), trail_rations, ring_of_the_wolf, frost_ring (warmth), swift_draught. Data + icons + held models + en/fa. Tests 8605/0.
+
+## 2026-11-22 — HUD de-duplication + the game now has sound
+- HUD: removed 3 duplicate chat buttons (mail/chat_group/speaker) and the duplicate pets paw; new glyphs pause/jump/star; activities uses compass. Tests +13.
+- Found that play_sfx was never called anywhere: the game had NO sound effects. Added tools/sfx/make_sfx.py (procedural CC0 WAVs), SfxDirector (events+UI taps, pooled, distance falloff, rate-limited), catalog entries, EVT_CANNON_FIRED (+VFX smoke/impact). Tests 8638/0.

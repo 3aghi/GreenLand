@@ -9,6 +9,7 @@ signal toast_requested(text_key: String, args: Array)
 signal item_gained(item_id: String, count: int)
 signal target_changed(target: Dictionary)
 signal ui_panel_requested(panel_id: String)
+signal sfx_requested(sfx_id: String)   # UI-level sound cue (SfxDirector plays it)
 signal ui_panel_closed(panel_id: String)
 ## HUD -> gameplay client actions that are not simulation commands: "jump", "sprint_toggle", "camera_cycle".
 signal hud_action(action_id: String)

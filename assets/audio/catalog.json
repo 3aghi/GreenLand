@@ -3,7 +3,18 @@
     "ui_click": "res://assets/audio/sfx/ui_click.wav",
     "footstep": "res://assets/audio/sfx/footstep_grass.wav",
     "hit": "res://assets/audio/sfx/hit_soft.wav",
-    "gather": "res://assets/audio/sfx/gather_pickup.wav"
+    "gather": "res://assets/audio/sfx/gather_pickup.wav",
+    "cannon": "res://assets/audio/sfx/cannon.wav",
+    "chop": "res://assets/audio/sfx/chop.wav",
+    "break": "res://assets/audio/sfx/break.wav",
+    "death": "res://assets/audio/sfx/death.wav",
+    "craft": "res://assets/audio/sfx/craft.wav",
+    "level_up": "res://assets/audio/sfx/level_up.wav",
+    "hurt": "res://assets/audio/sfx/hurt.wav",
+    "build": "res://assets/audio/sfx/build.wav",
+    "quest": "res://assets/audio/sfx/quest.wav",
+    "slam": "res://assets/audio/sfx/slam.wav",
+    "splash": "res://assets/audio/sfx/splash.wav"
   },
   "music": {
     "map_1": "res://assets/audio/music/map_1.ogg",

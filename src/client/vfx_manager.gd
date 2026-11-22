@@ -204,6 +204,14 @@ func _on_event(ev: Dictionary) -> void:
 			if damage > 0:
 				floating_text(creature_pos + Vector3(0, 1.8, 0), str(damage) + ("!" if critical else ""), Color("#FFD45C") if critical else Color("#FFFFFF"))
 			impact(creature_pos + Vector3(0, 1.0, 0), critical)
+		Ids.EVT_CANNON_FIRED:
+			var muzzle: Vector3 = ev.get("from", _player_position())
+			var target_at: Vector3 = ev.get("to", muzzle)
+			for i in clampi(int(ev.get("fired", 1)), 1, 6):
+				dust(muzzle + Vector3(randf_range(-0.6, 0.6), 0.2, randf_range(-0.6, 0.6)))
+			spark(muzzle)
+			death_burst(target_at + Vector3(0, 0.6, 0))
+			impact(target_at + Vector3(0, 1.0, 0), true)
 		Ids.EVT_CREATURE_DIED:
 			var fallen_pos := _creature_position(str(ev.get("creature", "")))
 			death_burst(fallen_pos)

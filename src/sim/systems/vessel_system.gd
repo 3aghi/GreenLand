@@ -152,6 +152,8 @@ func _cmd_fire(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
 	var dmg := roundf(CANNON_DAMAGE * float(fired))
 	CombatSystem.deal_damage(sim, pid, best, dmg, false, true)
 	CombatSystem._splash(sim, pid, best, (sim.world.creatures[best] as Dictionary).get("pos", vp), CANNON_SPLASH, dmg * CombatSystem.SPLASH_SHARE)
+	var hit_pos: Vector3 = (sim.world.creatures[best] as Dictionary).get("pos", vp)
+	sim.emit_event({"type": Ids.EVT_CANNON_FIRED, "player": pid, "from": vp + Vector3(fwd.x * 2.0, 1.5, fwd.y * 2.0), "to": hit_pos, "fired": fired})
 	return Simulation.ok({"fired": fired, "target": best})
 
 ## Join a moving vessel's driver as a passenger (carried by after_move like deck crew).

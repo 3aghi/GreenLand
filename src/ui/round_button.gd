@@ -92,7 +92,9 @@ func _end(emit_pressed: bool) -> void:
 	_down = false
 	queue_redraw()
 	press_ended.emit()
-	if emit_pressed: pressed.emit()
+	if emit_pressed:
+		if hold_interval <= 0.0: EventBus.sfx_requested.emit("ui_click")
+		pressed.emit()
 
 func _process(delta: float) -> void:
 	if _down and UiKit.blocked:
