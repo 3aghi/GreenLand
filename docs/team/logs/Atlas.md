@@ -230,3 +230,8 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 
 ## 2026-11-22 (evening) — auto-rigger + 3 new heroes
 - tools/autorig/autorig.gd; heroes aria/oni/selene added to OwnerHeroes + LobbyHeroes; test counts updated (8 heroes, heavy flag allows >140k tris). Tests 8498/0. Team note updated in TEAM_RIGGING_TASK.md.
+
+## 2026-11-22 — No dead-end items
+- Audit: enchant_stone had NO source (enchanting impossible). Added 2 alchemy recipes (flowers+crystal, fangs+lupine+mushroom).
+- Flowers, fur, fangs, truffle, ornamental fish had no use: added fang_necklace, fur_gloves, truffle_feast, koi_banquet, floral_tonic + harbor_trader buys for all of them.
+- tests/cases/test_item_uses.gd guards it. Tests 8560/0, check_all OK.

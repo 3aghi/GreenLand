@@ -2061,5 +2061,10 @@
   "contract.site.m12_bounty_01": "لانهٔ سرمای ژرف",
   "contract.m13_bounty_01.name": "تحت تعقیب: بازماندهٔ تایتان",
   "contract.m13_bounty_01.desc": "برای بازماندهٔ تایتان، جانور مرگبار این منطقه، جایزه گذاشته شده. در محل مشخص‌شده شکارش کن و برای دریافت جایزه (سکه، تجربه و تکه‌نقشه) به تابلو برگرد.",
-  "contract.site.m13_bounty_01": "لانهٔ بازماندهٔ تایتان"
+  "contract.site.m13_bounty_01": "لانهٔ بازماندهٔ تایتان",
+  "item.fang_necklace": "گردنبند نیش",
+  "item.fur_gloves": "دستکش پوست خرگوش",
+  "item.truffle_feast": "ضیافت ترافل",
+  "item.koi_banquet": "ضیافت گردآورنده",
+  "item.floral_tonic": "تونیک گل"
 }

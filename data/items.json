@@ -2627,5 +2627,64 @@
     "stack": 30,
     "icon": "items/map",
     "weight": 0.05
+  },
+  "fang_necklace": {
+    "name_key": "item.fang_necklace",
+    "stack": 1,
+    "weight": 0.4,
+    "category": "armor",
+    "rarity": "rare",
+    "slot": "neck",
+    "armor": 3,
+    "icon": "gem"
+  },
+  "fur_gloves": {
+    "name_key": "item.fur_gloves",
+    "stack": 1,
+    "weight": 0.6,
+    "category": "armor",
+    "rarity": "uncommon",
+    "slot": "hands",
+    "armor": 2,
+    "warmth": 4,
+    "durability": 140,
+    "icon": "items/leather_cap"
+  },
+  "truffle_feast": {
+    "name_key": "item.truffle_feast",
+    "stack": 20,
+    "weight": 0.3,
+    "category": "food",
+    "rarity": "rare",
+    "food": 60,
+    "heal": 25,
+    "effects": {
+      "well_fed": 420
+    },
+    "icon": "items/cooked_meat"
+  },
+  "koi_banquet": {
+    "name_key": "item.koi_banquet",
+    "stack": 20,
+    "weight": 0.3,
+    "category": "food",
+    "rarity": "epic",
+    "food": 70,
+    "water": 20,
+    "heal": 40,
+    "effects": {
+      "well_fed": 600
+    },
+    "icon": "items/cooked_meat"
+  },
+  "floral_tonic": {
+    "name_key": "item.floral_tonic",
+    "stack": 30,
+    "weight": 0.3,
+    "category": "consumable",
+    "rarity": "uncommon",
+    "heal": 70,
+    "water": 10,
+    "icon": "items/health_potion"
   }
 }

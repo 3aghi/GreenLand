@@ -2061,5 +2061,10 @@
   "contract.site.m12_bounty_01": "Deepfrost's Lair",
   "contract.m13_bounty_01.name": "Wanted: Titan Remnant",
   "contract.m13_bounty_01.desc": "A bounty is posted on Titan Remnant, a deadly beast prowling the marked area. Hunt it down and return to the board for the reward (coins, XP and map fragments).",
-  "contract.site.m13_bounty_01": "Titan Remnant's Lair"
+  "contract.site.m13_bounty_01": "Titan Remnant's Lair",
+  "item.fang_necklace": "Fang Necklace",
+  "item.fur_gloves": "Rabbit-Fur Gloves",
+  "item.truffle_feast": "Truffle Feast",
+  "item.koi_banquet": "Collector's Banquet",
+  "item.floral_tonic": "Floral Tonic"
 }

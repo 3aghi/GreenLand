@@ -124,6 +124,7 @@ const FIXED := {
 	"fishing_rod": ["rod", "#8A5E34", "#4A3220", "#C9D0D8"], "treasure_compass": ["compass", "#C9A24A", "#8A6A22", "#C23A3A"],
 	"hunter_trap": ["trap", "#8D98A8", "#5C6470", "#C9A24A"], "snare": ["snare", "#CBB27A", "#8E7440", "#8A5E34"],
 	"crystal_lens": ["lens", "#7FD0F5", "#C9A24A", "#FFFFFF"], "collar": ["collar", "#A9743F", "#6E4A28", "#F2C94C"],
+	"fur_gloves": ["pelt", "#C9B79A", "#8A7A5E", "#F2E8D6"], "truffle_feast": ["bowl", "#6B4A2F", "#3E2A1A", "#E8C98A"], "koi_banquet": ["bowl", "#3E8FC2", "#1F5A86", "#F2B22E"], "floral_tonic": ["potion", "#D95C9E", "#8E2E66", "#FFE0F0"],
 	"survival_pack": ["pack", "#6B8A4A", "#43582E", "#C9A24A"], "golden_amulet": ["amulet", "#F2C94C", "#B8963A", "#C23A5E"],
 	"ring_of_vigor": ["ring", "#F2C94C", "#B8963A", "#E8484E"],
 	"elixir_vigor": ["potion", "#E8484E", "#5A2A2A", "#FFF0C8"],
