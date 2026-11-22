@@ -12,6 +12,7 @@ extends SimSystem
 
 const FARM_INTERVAL_TICKS := 900  # ~15s at 60tps — clearer feedback
 ## What each farm animal yields into the owner's bag while it stays in its pen.
+const HUNGRY_BELOW := 20.0
 const PEN_PRODUCTS := {"woolpuff": "wool", "chicken": "egg", "cow": "milk", "pig": "truffle", "rabbit": "feather"}
 
 func setup(sim: Simulation) -> void:
@@ -32,6 +33,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 			var creature: Dictionary = sim.world.creatures[cid]
 			if not bool(creature.get("alive", true)) or not bool(creature.get("tamed", false)): continue
 			if str(creature.get("owner", "")) != owner or str(creature.get("role", "")) != "farm": continue
+			if float(creature.get("pet_hunger", 100.0)) < HUNGRY_BELOW: continue   # hungry animals stop producing until fed
 			var product := str(PEN_PRODUCTS.get(str(creature.get("type", "")), ""))
 			if product.is_empty(): continue
 			var pos: Vector3 = creature.get("pos", Vector3.ZERO)

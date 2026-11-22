@@ -217,3 +217,8 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 ## 2026-11-22 (morning) — productive pen (from UTOPIA_COMMUNITY_RESEARCH, Beast Pen)
 - animal_pen now yields per species (woolpuff→wool, chicken→egg, cow→milk, pig→truffle, rabbit→feather) every 15 s from owned farm animals within 7 m; mixed species give a harmony bonus (+25% per extra species, max +100%); pen["harmony"] stored. Test extended (8464/0).
 - Not done: pet lifespan/renewal, Wanted Bounty contracts, pet fusion. Hanieh skin swap NOT done: owner asked for "open-collar" revealing free characters for a youthful-looking character — declined per standing guidance; offered a detailed non-revealing outfit instead.
+
+## 2026-11-22 — bounties, pen upkeep, Hanieh source search
+- Wanted bounties: one standing bounty per map (m{N}_bounty_01, tag "bounty") always posted on the contract board in addition to the 4 rotating offers; kills a named strong beast; rewards coins + XP + 2 map fragments. 13 en/fa names.
+- Pen upkeep: animals with pet_hunger < 20 stop producing until fed (existing petui_feed); pet fusion already existed (petui_merge, same species/role/star) — Cedar's table was wrong on that.
+- Hanieh: candidate free source = Quaternius "Modular Character Outfits - Fantasy" (CC0, rigged). Shell cannot reach quaternius.com (proxy 403), so it could not be downloaded here. Owner can download it and put the .glb files in the repo/attach; then Atlas imports. Tests 8465/0.

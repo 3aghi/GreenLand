@@ -36,3 +36,10 @@ func run(t: TestCtx) -> void:
 	t.check(int(player["inv"].get("egg", 0)) >= 1 and int(player["inv"].get("milk", 0)) >= 1, "mixed pen yields eggs and milk")
 	t.check(int(sim.world.structures[pen_id].get("harmony", 0)) >= 3, "pen reports its species harmony")
 	t.check(int(player["inv"].get("wool", 0)) >= wool_before + 2, "harmony bonus raises the wool yield")
+	# a starving animal stops producing until it is fed
+	sim.world.creatures["hen"]["pet_hunger"] = 5.0
+	sim.world.creatures["moo"]["pet_hunger"] = 100.0
+	var eggs_before := int(player["inv"].get("egg", 0))
+	sim.world.structures[pen_id]["last_farm_tick"] = -100000
+	for i in 70: sim.step()
+	t.eq(int(player["inv"].get("egg", 0)), eggs_before, "a hungry hen lays nothing")
