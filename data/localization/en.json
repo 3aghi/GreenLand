@@ -561,6 +561,8 @@
   "ui.no_maps": "No treasure maps",
   "ui.no_pets": "No tamed companions",
   "ui.gathered_item": "Gathered: {0} × {1}",
+  "ui.low_water": "Thirsty! Drink from your waterskin, or fill it at a river, lake or sea.",
+  "ui.low_food": "Hungry! Eat something or go hunting.",
   "ui.treasure_found": "Treasure found!",
   "ui.expedition_started": "Companion dispatched",
   "ui.expedition_ready": "Expedition is ready to claim",

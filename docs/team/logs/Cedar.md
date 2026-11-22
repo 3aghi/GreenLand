@@ -122,3 +122,4 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## 2026-11-22 (بعد از compaction)
 - لابی (فیلتر جنسیت) و کیف/ساخت‌وساز با اسکرین‌شات xvfb بررسی شد؛ مشکلی دیده نشد.
 - HUD: شمارنده‌ی آب‌مشک (n/cap) زیر حلقه‌ی تشنگی (`vitals_ui.gd`). روی گوشی تست نشده.
+- HUD: هشدار یک‌باره‌ی تشنگی (<25) و گرسنگی (<20) با toast (`ui.low_water/low_food`, en+fa)؛ با بالا رفتن مقدار دوباره فعال می‌شود. تست روی گوشی نشده.

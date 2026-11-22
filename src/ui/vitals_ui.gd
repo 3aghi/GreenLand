@@ -18,6 +18,8 @@ var ping_ms := -1.0
 var fps := 0
 var online := false          # true only over a real network connection (offline play has no ping)
 var _timer := 0.0
+var _warned_water := false
+var _warned_food := false
 var canteen := -1            # waterskin charges (-1 = no skin carried / unknown)
 var canteen_cap := 0
 
@@ -45,9 +47,23 @@ func refresh() -> void:
 	max_hp = maxf(1.0, float(player.get("max_hp", 100.0)))
 	canteen = int(player.get("canteen", -1))
 	canteen_cap = int(player.get("canteen_cap", 0))
+	_low_warnings()
 	ping_ms = client.net_stats.ping_ms
 	online = not (client.transport is LoopbackTransport)
 	queue_redraw()
+
+# One-shot toast when thirst/hunger gets low; re-arms once the value recovers.
+func _low_warnings() -> void:
+	var water: float = values[2]
+	var food: float = values[1]
+	if water < 25.0 and not _warned_water:
+		_warned_water = true
+		EventBus.toast_requested.emit("ui.low_water", [])
+	elif water > 45.0: _warned_water = false
+	if food < 20.0 and not _warned_food:
+		_warned_food = true
+		EventBus.toast_requested.emit("ui.low_food", [])
+	elif food > 40.0: _warned_food = false
 
 func _draw() -> void:
 	var font := get_theme_default_font()
