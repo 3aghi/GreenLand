@@ -22,7 +22,11 @@
   "quest.story_lumera_sky": "Lumera: Above the Clouds",
   "quest.story_lumera_sky.desc": "Calm winds and glowing stones float above the sea. Find the ring of glowstones, gather an amethyst bud and a crystal of the sky.",
   "quest.story_tarnus_caldera": "Tarnus: Fire Abyss",
-  "quest.story_tarnus_caldera.desc": "Lava hounds prowl the caldera and scorpions guard the ore. Find the forge, smelt gold and bring back ember crystal.",
+  "quest.story_tarnus_caldera.desc": "Lava hounds prowl the caldera and scorpions guard the ore. Find the forge, face the Chimera in its den and bring back ember crystal.",
   "quest.story_colora_reach": "Colora: The Ghost Ship",
-  "quest.story_colora_reach.desc": "A drowned reef hides a ghost ship under the shallows. Dock at the reef and explore the wreck for sea glass."
+  "quest.story_colora_reach.desc": "A drowned reef hides a ghost ship under the shallows. Dock at the reef and explore the wreck for sea glass.",
+  "quest.story_dragon_tree_isle": "Dragon Tree: The Elder Grove",
+  "quest.story_dragon_tree_isle.desc": "An ancient tree older than the sea still shelters a grove. Find the great tree, the nature rune mine and bring back an amethyst bud.",
+  "quest.story_valhalla_heights": "Valhalla: The Hearth Hall",
+  "quest.story_valhalla_heights.desc": "Snow drifts hide a great hall where a valkyrie keeps the hearth. Reach the hall and bring back frost salt."
 }

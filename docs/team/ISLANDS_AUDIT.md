@@ -21,11 +21,11 @@ One canonical world (`data/world.json`), 3 big islands (Aurelia, Borealis, Pyrrh
 | Sleeping Sea tropical chain, shallows, ghost ship | Pearl Atoll, Lantern Shoals, **Colora Sunken Reach (ghost-ship wreck)** |
 | Sky island (Noons Sky Island), floating isles | Hawk Spire (sky cliffs), **Lumera Sky Isle** (not truly floating: a calm high isle) |
 | Lalu volcano / new volcanic map: fire abyss, lava hound, giant scorpion (both tameable mounts) | Pyrrhos ember range + **Tarnus Caldera**, **lava_hound** and **giant_scorpion** (tameable) |
-| Chimera boss of the fire abyss | NOT done (needs a model + boss script) |
-| Dragon Tree Island, elemental mines | not done (runes exist on Stormcape/Origin Peak) |
+| Chimera boss of the fire abyss | **Chimera** boss (3-phase slam + curse that halves armour) in Tarnus den, juvenile chimeras, chimera hide -> Chimera Mantle. Model is a procedural placeholder |
+| Dragon Tree Island, elemental mines | **Dragon Tree Isle** (grove, honey, nature-rune mine) |
 | Beacon portals, fog until explored | beacons + dimmed unexplored map: done |
 | Archipelagos = servers | realms |
-| Valhalla map | not done |
+| Valhalla map (hearth boss) | **Valhalla Heights** + Hearth Valkyrie boss, Valkyrie Helm. Valkyrie uses the skeleton placeholder model |
 
 ## Next candidates
-Chimera boss for Tarnus, Dragon Tree isle, a truly floating Lumera (needs terrain support), island-specific sky/ambience, phone perf measurement.
+A truly floating Lumera, real models for Chimera/Valkyrie (Lyra), boss-specific VFX (needs terrain support), island-specific sky/ambience, phone perf measurement.

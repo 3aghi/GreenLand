@@ -110,7 +110,8 @@ func _nearest_player(sim: Simulation, creature: Dictionary) -> String:
 func _attack_player(sim: Simulation, creature_id: String, creature: Dictionary, def: Dictionary, pid: String, player: Dictionary) -> void:
 	if sim.world.tick < int(creature.get("next_attack_tick", 0)): return
 	var stats := EquipmentSystem.stats_of(sim, pid)
-	var damage := maxf(1.0, float(def.get("damage", 1)) - float(stats.armor) - float(player.get("petui_defense_bonus", 0.0)))
+	var damage := maxf(1.0, float(def.get("damage", 1)) - StatusEffectSystem.armor_after_curse(player, float(stats.armor)) - float(player.get("petui_defense_bonus", 0.0)))
+	if float(def.get("curse_s", 0.0)) > 0.0: StatusEffectSystem.apply(sim, pid, "cursed", float(def["curse_s"]))
 	player["hp"] = maxf(0.0, float(player.get("hp", 0.0)) - damage)
 	var chest: String = str(player.get("equip", {}).get("chest", ""))
 	if not chest.is_empty(): ProgressionSystem.wear(sim, pid, "chest", 1.0)

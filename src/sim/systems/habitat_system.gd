@@ -109,7 +109,7 @@ func _spawn_creature(sim: Simulation, h: Dictionary, mid: int, k: int) -> void:
 	var hp := int(def.get("hp", 10))
 	var leash := float(h.get("roam_radius", float(h["radius"]) * 1.6))
 	var creature := {"id": id, "type": str(h["creature"]), "pos": Vector3(p.x, TerrainSampler.height_at(sim.world.world_seed, p.x, p.y), p.y), "hp": hp, "max_hp": hp,
-		"alive": true, "owner": "", "tamed": false, "map_id": mid,
+		"alive": true, "owner": "", "tamed": false, "map_id": mid, "boss": bool(def.get("boss", false)),
 		"habitat": str(h["id"]), "home": Vector3(float(h["pos"][0]), 0.0, float(h["pos"][1])), "leash": leash}
 	sim.world.creatures[id] = creature
 	sim.emit_event({"type": Ids.EVT_CREATURE_SPAWNED, "creature": creature.duplicate(true)})

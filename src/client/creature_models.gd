@@ -107,7 +107,7 @@ const _KIND := {
 	"gl_goat": "quad", "brown_bear": "quad", "frost_lynx": "quad",
 	"chicken": "bird", "gl_owl": "bird", "gl_swan": "bird", "cinder_hawk": "bird",
 	"night_slime": "slime", "rock_golem": "golem", "gl_crystal_golem": "golem", "ancient_golem": "golem",
-	"imp": "imp", "skeleton": "skeleton", "gl_scorpion": "scorpion", "giant_scorpion": "scorpion", "lava_hound": "quad", "gl_turtle": "turtle", "mossback_turtle": "turtle",
+	"imp": "imp", "skeleton": "skeleton", "hearth_valkyrie": "skeleton", "gl_scorpion": "scorpion", "giant_scorpion": "scorpion", "lava_hound": "quad", "chimera": "quad", "juvenile_chimera": "quad", "gl_turtle": "turtle", "mossback_turtle": "turtle",
 	"ember_drake": "dragon", "glacial_wyrm": "dragon",
 	"river_otter": "quad", "tide_turtle": "turtle", "silver_dolphin": "aquatic", "ink_octopus": "aquatic", "tempest_serpent": "aquatic", "kraken": "aquatic",
 	"ice_revenant": "skeleton", "crystal_sentry": "golem", "frost_warden": "golem", "crystal_colossus": "golem", "star_keeper": "skeleton", "origin_sentinel": "golem",
@@ -149,6 +149,11 @@ static func _quad_spec(id: String) -> Dictionary:
 			sp.merge({"coat": Color("#6A4A33"), "dark": Color("#3E2A1D"), "legc": Color("#3E2A1D"), "bl": 0.62, "bh": 0.36, "bw": 0.3, "legl": 0.36, "legt": 0.07,
 				"neck_ang": 0.2, "nl": 0.18, "hw": 0.19, "hh": 0.2, "hl": 0.34, "sl": 0.2, "ear": "point_small", "tail": "short", "tusks": true, "bristles": Color("#2E1F16"), "hump": 0.5}, true)
 			if id == "gl_forest_boar": sp["coat"] = Color("#7A5638")
+		"chimera", "juvenile_chimera":
+			var big := id == "chimera"
+			sp.merge({"coat": Color("#A8531F"), "belly": Color("#D88A44"), "legc": Color("#5A2A14"), "mane": Color("#5E1610"), "bl": 0.72, "bh": 0.46, "bw": 0.34, "legl": 0.42, "legt": 0.11,
+				"neck_ang": 0.28, "nl": 0.16, "hw": 0.24, "hh": 0.24, "hl": 0.36, "sl": 0.14, "ear": "point", "tail": "bushy", "tail_col": Color("#3E8F3A"), "horns": "curved", "hoof": false,
+				"scale": 2.4 if big else 1.4}, true)
 		"shadow_wolf", "grey_wolf", "wolf", "lava_hound":
 			var c := Color("#8C929C")
 			if id == "shadow_wolf": c = Color("#34373F")

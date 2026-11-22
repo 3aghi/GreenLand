@@ -30,3 +30,7 @@ static func apply(sim: Simulation, pid: String, effect_id: String, seconds: floa
 
 static func has(player: Dictionary, effect_id: String) -> bool:
 	return int(player.get("effects", {}).get(effect_id, 0)) > 0
+
+## A curse (Chimera claws) halves the armour worn until it runs out.
+static func armor_after_curse(player: Dictionary, armor: float) -> float:
+	return armor * 0.5 if has(player, "cursed") else armor

@@ -1284,5 +1284,107 @@
         "chance": 0.25
       }
     ]
+  },
+  "loot_chimera": {
+    "entries": [
+      {
+        "item": "chimera_hide",
+        "min": 3,
+        "max": 5,
+        "chance": 1.0
+      },
+      {
+        "item": "ember_crystal",
+        "min": 3,
+        "max": 5,
+        "chance": 1.0
+      },
+      {
+        "item": "gold_ingot",
+        "min": 1,
+        "max": 3,
+        "chance": 0.7
+      },
+      {
+        "item": "map_fragment",
+        "min": 1,
+        "max": 2,
+        "chance": 0.5
+      },
+      {
+        "item": "coin",
+        "min": 80,
+        "max": 140,
+        "chance": 1.0
+      },
+      {
+        "item": "enchant_stone",
+        "min": 1,
+        "max": 2,
+        "chance": 0.6
+      }
+    ]
+  },
+  "loot_juvenile_chimera": {
+    "entries": [
+      {
+        "item": "chimera_hide",
+        "min": 1,
+        "max": 1,
+        "chance": 0.25
+      },
+      {
+        "item": "hide",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "raw_meat",
+        "min": 2,
+        "max": 3,
+        "chance": 1.0
+      },
+      {
+        "item": "coin",
+        "min": 15,
+        "max": 35,
+        "chance": 0.9
+      }
+    ]
+  },
+  "loot_hearth_valkyrie": {
+    "entries": [
+      {
+        "item": "valkyrie_feather",
+        "min": 3,
+        "max": 5,
+        "chance": 1.0
+      },
+      {
+        "item": "mythril_ingot",
+        "min": 2,
+        "max": 4,
+        "chance": 0.8
+      },
+      {
+        "item": "frost_salt",
+        "min": 3,
+        "max": 6,
+        "chance": 1.0
+      },
+      {
+        "item": "enchant_stone",
+        "min": 2,
+        "max": 3,
+        "chance": 0.8
+      },
+      {
+        "item": "coin",
+        "min": 150,
+        "max": 260,
+        "chance": 1.0
+      }
+    ]
   }
 }

@@ -245,3 +245,8 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 
 ## 2026-11-23 — islands audit + 3 Utopia-analogue islands
 - docs/team/ISLANDS_AUDIT.md (planned vs done vs Utopia). Added Lumera Sky Isle, Tarnus Caldera, Colora Sunken Reach to the canonical world (regions, landmarks, habitats, story quests en/fa), tameable lava_hound + giant_scorpion (data, models, motion), look colour "cloud". test_utopia_islands, test_sea_travel 13 docks. Tests 8892/0. Not seen on a screen.
+
+## 2026-11-23 — Chimera, Dragon Tree Isle, Valhalla Heights
+- Chimera boss (curse = armour x0.5 via StatusEffectSystem.armor_after_curse, applied on melee and slam), juvenile chimera, Tarnus den/hounds/scorpions habitats; fixed HabitatSystem not setting boss=true on nest creatures (drake/wyrm/chimera now get the 3-phase slam).
+- Dragon Tree Isle and Valhalla Heights (Hearth Valkyrie boss, Valkyrie Helm); gear chains chimera_mantle (back) / valkyrie_helm. 15 islands total.
+- tools/shot/shot.gd: GL_SPAWN=<creature> close-up. Rendered Tarnus + Chimera via xvfb: terrain/crystals fine, model is a placeholder. Tests 9195+/0.

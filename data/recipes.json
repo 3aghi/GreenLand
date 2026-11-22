@@ -2912,5 +2912,7 @@
  "trail_rations": {"station": "cooking_pot", "inputs": {"bread": 2, "cooked_meat": 2, "honey": 1}, "outputs": {"trail_rations": 1}, "seconds": 12, "skill": "cooking", "min_level": 14, "xp": 40, "player_level": 14},
  "ring_of_the_wolf": {"station": "anvil", "inputs": {"steel_ingot": 1, "fang": 2, "gold_ingot": 1}, "outputs": {"ring_of_the_wolf": 1}, "seconds": 14, "skill": "crafting", "min_level": 24, "xp": 60, "player_level": 24},
  "frost_ring": {"station": "anvil", "inputs": {"gold_ingot": 1, "frost_salt": 2, "frostfang_shard": 1}, "outputs": {"frost_ring": 1}, "seconds": 14, "skill": "crafting", "min_level": 22, "xp": 55, "player_level": 22},
- "swift_draught": {"station": "alchemy_table", "inputs": {"sunpetal": 3, "feather": 3, "honey": 1, "fresh_water": 1}, "outputs": {"swift_draught": 1}, "seconds": 10, "skill": "crafting", "min_level": 18, "xp": 45, "player_level": 18}
+ "swift_draught": {"station": "alchemy_table", "inputs": {"sunpetal": 3, "feather": 3, "honey": 1, "fresh_water": 1}, "outputs": {"swift_draught": 1}, "seconds": 10, "skill": "crafting", "min_level": 18, "xp": 45, "player_level": 18},
+ "chimera_mantle": {"station": "anvil", "inputs": {"chimera_hide": 4, "steel_ingot": 2, "ember_crystal": 2}, "outputs": {"chimera_mantle": 1}, "seconds": 20, "skill": "crafting", "min_level": 40, "xp": 120, "player_level": 40},
+ "valkyrie_helm": {"station": "anvil", "inputs": {"valkyrie_feather": 4, "mythril_ingot": 2, "frost_salt": 3}, "outputs": {"valkyrie_helm": 1}, "seconds": 24, "skill": "crafting", "min_level": 50, "xp": 160, "player_level": 50}
 }

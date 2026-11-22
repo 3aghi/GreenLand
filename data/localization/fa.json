@@ -2074,5 +2074,12 @@
   "item.frost_ring": "انگشتر ضدسرما",
   "item.swift_draught": "شربت تندرو",
   "creature.lava_hound": "سگ گدازه",
-  "creature.giant_scorpion": "عقرب غول‌پیکر"
+  "creature.giant_scorpion": "عقرب غول‌پیکر",
+  "creature.chimera": "کیمرا (غول آتش)",
+  "creature.juvenile_chimera": "بچه‌کیمرا",
+  "item.chimera_hide": "چرم کیمرا",
+  "item.chimera_mantle": "شنل کیمرا",
+  "creature.hearth_valkyrie": "والکیری کانون",
+  "item.valkyrie_feather": "پر والکیری",
+  "item.valkyrie_helm": "کلاه‌خود والکیری"
 }

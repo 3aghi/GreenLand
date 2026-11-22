@@ -5,8 +5,8 @@ func run(t: TestCtx) -> void:
 	var data := GameData.new()
 	t.check(data.load_all(), "data loads")
 	var w := WorldDef.load_default()
-	t.check(w.validate(data).is_empty(), "world with 13 islands validates: %s" % str(w.validate(data)))
-	for id in ["lumera_sky", "tarnus_caldera", "colora_reach"]:
+	t.check(w.validate(data).is_empty(), "world with 15 islands validates: %s" % str(w.validate(data)))
+	for id in ["lumera_sky", "tarnus_caldera", "colora_reach", "dragon_tree_isle", "valhalla_heights"]:
 		var isl := w.find(w.islands(), id)
 		t.check(not isl.is_empty(), "%s exists" % id)
 		var c: Array = isl["center"]

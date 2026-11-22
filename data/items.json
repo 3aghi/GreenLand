@@ -2753,5 +2753,44 @@
       "swift": 300
     },
     "icon": "items/swift_potion"
+  },
+  "chimera_hide": {
+    "name_key": "item.chimera_hide",
+    "stack": 50,
+    "weight": 0.4,
+    "category": "material",
+    "rarity": "epic",
+    "icon": "items/hide"
+  },
+  "chimera_mantle": {
+    "name_key": "item.chimera_mantle",
+    "stack": 1,
+    "weight": 0.8,
+    "category": "armor",
+    "rarity": "epic",
+    "slot": "back",
+    "armor": 9,
+    "warmth": 4,
+    "icon": "cloak"
+  },
+  "valkyrie_feather": {
+    "name_key": "item.valkyrie_feather",
+    "stack": 50,
+    "weight": 0.1,
+    "category": "material",
+    "rarity": "epic",
+    "icon": "items/feather"
+  },
+  "valkyrie_helm": {
+    "name_key": "item.valkyrie_helm",
+    "stack": 1,
+    "weight": 1.2,
+    "category": "armor",
+    "rarity": "epic",
+    "slot": "head",
+    "armor": 17,
+    "warmth": 6,
+    "durability": 420,
+    "icon": "helmet"
   }
 }

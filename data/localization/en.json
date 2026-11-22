@@ -2074,5 +2074,12 @@
   "item.frost_ring": "Frostward Ring",
   "item.swift_draught": "Long Swift Draught",
   "creature.lava_hound": "Lava Hound",
-  "creature.giant_scorpion": "Giant Scorpion"
+  "creature.giant_scorpion": "Giant Scorpion",
+  "creature.chimera": "Chimera",
+  "creature.juvenile_chimera": "Juvenile Chimera",
+  "item.chimera_hide": "Chimera Hide",
+  "item.chimera_mantle": "Chimera Mantle",
+  "creature.hearth_valkyrie": "Hearth Valkyrie",
+  "item.valkyrie_feather": "Valkyrie Feather",
+  "item.valkyrie_helm": "Valkyrie Helm"
 }

@@ -29,6 +29,7 @@ var _panel := ""
 var _opened := false
 
 var _teleported := false
+var _spawned := false
 var _travelled := false
 
 func _process(delta: float) -> void:
@@ -42,6 +43,20 @@ func _process(delta: float) -> void:
 		var pl: Dictionary = Game.host.sim.world.players[spid]
 		pl["pos"] = Vector3(wx, TerrainSampler.height_at(Game.host.sim.world.world_seed, wx, wz), wz)
 		Game.host.sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": spid, "pos": pl["pos"], "yaw": 0.0, "to": spid})
+	# GL_SPAWN=creature_id: drop that creature 7 m in front of (-z) the local player for a close-up (GL_SPAWN_FAR=1 keeps it from attacking).
+	if not _spawned and _t > 2.6 and OS.get_environment("GL_SPAWN") != "" and Game.host != null:
+		_spawned = true
+		var sim = Game.host.sim
+		var me: Dictionary = sim.world.players[Game.client.player_id]
+		var cdef: Dictionary = sim.data.get_def("creatures", OS.get_environment("GL_SPAWN"))
+		var cp: Vector3 = (me["pos"] as Vector3) + Vector3(0, 0, -7.0)
+		cp.y = TerrainSampler.height_at(sim.world.world_seed, cp.x, cp.z)
+		var cid: String = sim.world.new_id("c")
+		var hp := int(cdef.get("hp", 10)) * 50
+		var cr := {"id": cid, "type": OS.get_environment("GL_SPAWN"), "pos": cp, "hp": hp, "max_hp": hp, "alive": true, "owner": "", "tamed": false, "map_id": 1, "boss": false, "home": cp, "leash": 2.0}
+		sim.world.creatures[cid] = cr
+		sim.emit_event({"type": Ids.EVT_CREATURE_SPAWNED, "creature": cr.duplicate(true)})
+		me["hp"] = 100000.0
 	# GL_MAP=n: travel to map n through the real travel command (level/coins/beacon faked so the gates pass).
 	if not _travelled and _t > 1.2 and OS.get_environment("GL_MAP") != "" and Game.host != null:
 		_travelled = true

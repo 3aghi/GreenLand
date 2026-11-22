@@ -198,6 +198,32 @@
    "radius": 2200,
    "primary": false,
    "identity": "Shallow drowned reef with a ghost-ship wreck, pearls and sea glass. Levels 36-44. (Utopia: Origin Sleeping Sea / ghost ship analogue.)"
+  },
+  {
+   "id": "dragon_tree_isle",
+   "name_key": "island.dragon_tree_isle",
+   "display_name": "Dragon Tree Isle",
+   "theme": "ancient grove with a giant tree",
+   "center": [
+    -22000,
+    -8000
+   ],
+   "radius": 1800,
+   "primary": false,
+   "identity": "Ancient grove around a giant dragon tree: rich wood, honey and nature runes. Levels 28-36. (Utopia: Origin Dragon Tree Island analogue.)"
+  },
+  {
+   "id": "valhalla_heights",
+   "name_key": "island.valhalla_heights",
+   "display_name": "Valhalla Heights",
+   "theme": "snow hall of the hearth guardian",
+   "center": [
+    62000,
+    -34000
+   ],
+   "radius": 2800,
+   "primary": false,
+   "identity": "Endgame snow isle with a great hall guarded by the Hearth Valkyrie. Levels 56-60. (Utopia: Origin Valhalla analogue.)"
   }
  ],
  "regions": [
@@ -830,6 +856,34 @@
    "level_min": 36,
    "level_max": 44,
    "look": "reef_sand"
+  },
+  {
+   "id": "dragon_tree_isle_main",
+   "island": "dragon_tree_isle",
+   "biome": "meadow",
+   "theme": "ancient grove with a giant tree",
+   "center": [
+    -22000,
+    -8000
+   ],
+   "radius": 1300,
+   "level_min": 28,
+   "level_max": 36,
+   "look": "sun_meadow"
+  },
+  {
+   "id": "valhalla_heights_main",
+   "island": "valhalla_heights",
+   "biome": "frost_highlands",
+   "theme": "snow hall of the hearth guardian",
+   "center": [
+    62000,
+    -34000
+   ],
+   "radius": 2300,
+   "level_min": 56,
+   "level_max": 60,
+   "look": "snow"
   }
  ],
  "spines": {
@@ -1226,6 +1280,69 @@
     30800
    ],
    "level": 40
+  },
+  {
+   "id": "lm_chimera_den",
+   "kind": "boss_arena",
+   "region": "tarnus_caldera_main",
+   "pos": [
+    10900,
+    69300
+   ],
+   "level": 54,
+   "boss": "chimera"
+  },
+  {
+   "id": "lm_dragon_tree_landing",
+   "kind": "beacon",
+   "region": "dragon_tree_isle_main",
+   "pos": [
+    -22000,
+    -8000
+   ],
+   "level": 28
+  },
+  {
+   "id": "lm_dragon_tree",
+   "kind": "resource_site",
+   "region": "dragon_tree_isle_main",
+   "pos": [
+    -21400,
+    -7500
+   ],
+   "level": 30
+  },
+  {
+   "id": "lm_nature_rune_mine",
+   "kind": "mine",
+   "region": "dragon_tree_isle_main",
+   "pos": [
+    -22600,
+    -8500
+   ],
+   "level": 34,
+   "rune": "nature"
+  },
+  {
+   "id": "lm_valhalla_landing",
+   "kind": "beacon",
+   "region": "valhalla_heights_main",
+   "pos": [
+    62000,
+    -34000
+   ],
+   "level": 56
+  },
+  {
+   "id": "lm_hearth_hall",
+   "kind": "boss_arena",
+   "region": "valhalla_heights_main",
+   "pos": [
+    63000,
+    -35200
+   ],
+   "level": 58,
+   "boss": "hearth_valkyrie"
   }
  ],
  "habitats": [
@@ -1582,6 +1699,101 @@
    "node": "crystal_node",
    "density": 0.4,
    "respawn_s": 1800
+  },
+  {
+   "id": "hab_chimera_den",
+   "kind": "creature_nest",
+   "region": "tarnus_caldera_main",
+   "pos": [
+    10900,
+    69300
+   ],
+   "radius": 60,
+   "creature": "chimera",
+   "roam_radius": 200,
+   "spawn_cap": 1,
+   "respawn_s": 2400,
+   "safe_gap_m": 150
+  },
+  {
+   "id": "hab_tarnus_hounds",
+   "kind": "creature_range",
+   "region": "tarnus_caldera_main",
+   "pos": [
+    9200,
+    67200
+   ],
+   "radius": 300,
+   "creature": "lava_hound",
+   "spawn_cap": 4,
+   "respawn_s": 600
+  },
+  {
+   "id": "hab_tarnus_scorpions",
+   "kind": "creature_range",
+   "region": "tarnus_caldera_main",
+   "pos": [
+    10700,
+    66700
+   ],
+   "radius": 300,
+   "creature": "giant_scorpion",
+   "spawn_cap": 3,
+   "respawn_s": 700
+  },
+  {
+   "id": "hab_tarnus_cubs",
+   "kind": "creature_range",
+   "region": "tarnus_caldera_main",
+   "pos": [
+    10300,
+    68900
+   ],
+   "radius": 250,
+   "creature": "juvenile_chimera",
+   "spawn_cap": 2,
+   "respawn_s": 900
+  },
+  {
+   "id": "hab_dragon_tree_grove",
+   "kind": "resource_site",
+   "region": "dragon_tree_isle_main",
+   "pos": [
+    -21400,
+    -7500
+   ],
+   "radius": 200,
+   "node": "oak_tree",
+   "density": 0.9,
+   "respawn_s": 1200
+  },
+  {
+   "id": "hab_dragon_tree_honey",
+   "kind": "resource_site",
+   "region": "dragon_tree_isle_main",
+   "pos": [
+    -22600,
+    -8500
+   ],
+   "radius": 200,
+   "node": "beehive",
+   "density": 0.5,
+   "respawn_s": 1800
+  },
+  {
+   "id": "hab_hearth_valkyrie",
+   "kind": "creature_nest",
+   "region": "valhalla_heights_main",
+   "pos": [
+    63000,
+    -35200
+   ],
+   "radius": 60,
+   "creature": "hearth_valkyrie",
+   "roam_radius": 200,
+   "spawn_cap": 1,
+   "respawn_s": 3000,
+   "safe_gap_m": 150
   }
  ],
  "build_plots": [

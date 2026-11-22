@@ -1022,5 +1022,41 @@
       "gold_coin": 1,
       "fang": 1
     }
+  },
+  "chimera": {
+    "name_key": "creature.chimera",
+    "hp": 900,
+    "damage": 34,
+    "speed": 4.2,
+    "behavior": "hostile",
+    "boss": true,
+    "tameable": false,
+    "size": 3.4,
+    "xp": 700,
+    "curse_s": 14,
+    "loot_table": "loot_chimera"
+  },
+  "juvenile_chimera": {
+    "name_key": "creature.juvenile_chimera",
+    "hp": 300,
+    "damage": 22,
+    "speed": 4.8,
+    "behavior": "hostile",
+    "tameable": false,
+    "size": 2.0,
+    "xp": 160,
+    "loot_table": "loot_juvenile_chimera"
+  },
+  "hearth_valkyrie": {
+    "name_key": "creature.hearth_valkyrie",
+    "hp": 1300,
+    "damage": 42,
+    "speed": 4.6,
+    "behavior": "hostile",
+    "boss": true,
+    "tameable": false,
+    "size": 2.6,
+    "xp": 1000,
+    "loot_table": "loot_hearth_valkyrie"
   }
 }

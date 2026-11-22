@@ -77,9 +77,10 @@ func _land(sim: Simulation, cid: String, boss: Dictionary, slam: Dictionary) -> 
 		var pos: Vector3 = p["pos"]
 		if Vector2(pos.x - centre.x, pos.z - centre.z).length() > radius: continue
 		var stats := EquipmentSystem.stats_of(sim, str(pid))
-		var damage := maxf(1.0, base - float(stats.armor))
+		var damage := maxf(1.0, base - StatusEffectSystem.armor_after_curse(p, float(stats.armor)))
 		p["hp"] = maxf(0.0, float(p["hp"]) - damage)
 		hit.append(str(pid))
+		if float(def.get("curse_s", 0.0)) > 0.0: StatusEffectSystem.apply(sim, str(pid), "cursed", float(def["curse_s"]))
 		sim.emit_event({"type": Ids.EVT_PLAYER_HURT, "player": str(pid), "damage": damage, "cause": cid})
 		sim.emit_event({"type": Ids.EVT_VITALS, "player": str(pid), "hp": p["hp"], "food": p.get("food", 100), "water": p.get("water", 100), "to": str(pid)})
 		if float(p["hp"]) <= 0.0:

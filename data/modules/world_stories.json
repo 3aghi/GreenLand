@@ -304,7 +304,7 @@
     },
     {
      "type": "codex",
-     "key": "materials:gold_ingot",
+     "key": "places:lm_chimera_den",
      "count": 1
     },
     {
@@ -317,7 +317,8 @@
     "xp": 1500,
     "items": {
      "ember_crystal": 3,
-     "gold_coin": 10
+     "gold_coin": 10,
+     "chimera_hide": 2
     }
    }
   },
@@ -346,6 +347,62 @@
     "items": {
      "shell": 6,
      "gold_coin": 8
+    }
+   }
+  },
+  "story_dragon_tree_isle": {
+   "name_key": "quest.story_dragon_tree_isle",
+   "desc_key": "quest.story_dragon_tree_isle.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_dragon_tree",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "places:lm_nature_rune_mine",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:amethyst_bud",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 800,
+    "items": {
+     "honey": 4,
+     "gold_coin": 6
+    }
+   }
+  },
+  "story_valhalla_heights": {
+   "name_key": "quest.story_valhalla_heights",
+   "desc_key": "quest.story_valhalla_heights.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "places:lm_hearth_hall",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:frost_salt",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "materials:mythril_ingot",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 2500,
+    "items": {
+     "valkyrie_feather": 3,
+     "gold_coin": 15
     }
    }
   }

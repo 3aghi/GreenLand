@@ -124,6 +124,8 @@ const FIXED := {
 	"fishing_rod": ["rod", "#8A5E34", "#4A3220", "#C9D0D8"], "treasure_compass": ["compass", "#C9A24A", "#8A6A22", "#C23A3A"],
 	"hunter_trap": ["trap", "#8D98A8", "#5C6470", "#C9A24A"], "snare": ["snare", "#CBB27A", "#8E7440", "#8A5E34"],
 	"crystal_lens": ["lens", "#7FD0F5", "#C9A24A", "#FFFFFF"], "collar": ["collar", "#A9743F", "#6E4A28", "#F2C94C"],
+	"valkyrie_feather": ["feather", "#E8F4FF", "#9FB8D0", "#F2C94C"], "valkyrie_helm": ["helm", "#D9E6F2", "#7A93AD", "#F2C94C"],
+	"chimera_hide": ["pelt", "#C98A3E", "#7A2E1C", "#3E8F3A"], "chimera_mantle": ["cloak", "#7A2E1C", "#3A1510", "#E3B56A"],
 	"lantern": ["torch", "#F2C94C", "#8A6A2E", "#FFF2B0"], "iron_fishing_rod": ["rod", "#8A8F99", "#4E525C", "#D9DEE6"], "trail_rations": ["bread", "#8A6A3E", "#4E3A1E", "#E8C98A"], "ring_of_the_wolf": ["ring", "#C9CED6", "#6E7480", "#D9A441"], "frost_ring": ["ring", "#9FD8F2", "#3E8FC2", "#FFFFFF"], "swift_draught": ["potion", "#F2A23B", "#A8661E", "#FFE9B8"],
 	"fur_gloves": ["pelt", "#C9B79A", "#8A7A5E", "#F2E8D6"], "truffle_feast": ["bowl", "#6B4A2F", "#3E2A1A", "#E8C98A"], "koi_banquet": ["bowl", "#3E8FC2", "#1F5A86", "#F2B22E"], "floral_tonic": ["potion", "#D95C9E", "#8E2E66", "#FFE0F0"],
 	"survival_pack": ["pack", "#6B8A4A", "#43582E", "#C9A24A"], "golden_amulet": ["amulet", "#F2C94C", "#B8963A", "#C23A5E"],
