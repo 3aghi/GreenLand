@@ -70,7 +70,7 @@ func _ready() -> void:
 	dive_controls = DiveControlsUI.new()
 	add_child(dive_controls)
 	var pause := _round("list", 20.0, Vector2(1.0, 0.0), Vector2(-30.0, 104.0), false)
-	pause.kind = "scroll"
+	pause.kind = "pause"
 	pause.pressed.connect(func(): EventBus.ui_panel_requested.emit("pause"))
 	_build_chat_strip()
 	tutorial = TutorialUI.new()
@@ -112,16 +112,14 @@ func _build_top_left() -> void:
 	UiKit.place(minimap, Vector2(0.0, 0.0), Vector2(86.0, 100.0), Vector2(164.0, 190.0))
 	add_child(minimap)
 	minimap.area_name = Localization.tr_key("area.green_island")
-	var mail := _round("mail", 17.0, Vector2(0.0, 0.0), Vector2(30.0, 146.0), false)
-	mail.pressed.connect(func(): EventBus.ui_panel_requested.emit("chat"))
-	var peace := _round("shield", 17.0, Vector2(0.0, 0.0), Vector2(142.0, 146.0), false)
+	var peace := _round("shield", 17.0, Vector2(0.0, 0.0), Vector2(30.0, 146.0), false)
 	peace.icon_color = Color(0.4, 1.0, 0.6)
 	peace.caption = ""
 	peace.pressed.connect(_on_peace_pressed)
 	peace_button = peace
 	var peace_label := UiKit.make_label(Localization.tr_key("ui.peace"), 12, Color(0.5, 1.0, 0.65), 3)
 	peace_text = peace_label
-	UiKit.place(peace_label, Vector2(0.0, 0.0), Vector2(142.0, 176.0), Vector2(60.0, 16.0))
+	UiKit.place(peace_label, Vector2(0.0, 0.0), Vector2(30.0, 176.0), Vector2(60.0, 16.0))
 	peace_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(peace_label)
 	# name + title bars
@@ -164,16 +162,13 @@ func _build_left_dock() -> void:
 	var hammer := _round("hammer", 34.0, Vector2(0.0, 0.0), Vector2(44.0, 250.0), true)
 	hammer.fill = Color(0.12, 0.40, 0.46, 0.85)
 	hammer.pressed.connect(_request.bind("crafting"))
-	var paw := _round("paw", 26.0, Vector2(0.0, 0.0), Vector2(44.0, 322.0), false)
-	paw.pressed.connect(_request.bind("pets"))
-	var activities := _round("quest", 22.0, Vector2(0.0, 0.0), Vector2(44.0, 386.0), false)
+	# one button per panel: pets live on the right-hand beasts button, chat on the bottom-left bubble
+	var activities := _round("compass", 22.0, Vector2(0.0, 0.0), Vector2(44.0, 322.0), false)
 	activities.pressed.connect(_request.bind("activities"))
 	var balloon := _round("balloon", 22.0, Vector2(0.0, 1.0), Vector2(44.0, -190.0), true)
 	balloon.pressed.connect(func(): emote_wheel.open(OwnerHeroes.selected_id()))
-	var chat := _round("chat", 22.0, Vector2(0.0, 1.0), Vector2(44.0, -128.0), true)
+	var chat := _round("chat", 22.0, Vector2(0.0, 1.0), Vector2(44.0, -110.0), true)
 	chat.pressed.connect(_request.bind("chat"))
-	var social := _round("chat_group", 22.0, Vector2(0.0, 1.0), Vector2(44.0, -66.0), true)
-	social.pressed.connect(_request.bind("chat"))
 	id_label = UiKit.make_label("", 13, Color(1, 1, 1, 0.8), 3)
 	UiKit.place(id_label, Vector2(0.0, 1.0), Vector2(60.0, -22.0), Vector2(110.0, 18.0))
 	add_child(id_label)
@@ -187,9 +182,6 @@ func _build_chat_strip() -> void:
 	strip.add_theme_stylebox_override("panel", sb)
 	UiKit.place(strip, Vector2(0.5, 1.0), Vector2(-30.0, -104.0), Vector2(560.0, 30.0))
 	add_child(strip)
-	var speaker := _round("speaker", 15.0, Vector2(0.5, 1.0), Vector2(-324.0, -104.0), false)
-	speaker.fill = Color(0.45, 0.3, 0.75, 0.75)
-	speaker.pressed.connect(_request.bind("chat"))
 	chat_label = UiKit.make_label("", 14, Color(0.92, 0.98, 1.0), 3)
 	UiKit.place(chat_label, Vector2(0.5, 1.0), Vector2(-24.0, -104.0), Vector2(540.0, 26.0))
 	add_child(chat_label)

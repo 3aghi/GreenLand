@@ -76,6 +76,9 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color)
 		"compass": _compass(ci, c, r, col)
 		"campfire": _campfire(ci, c, r, col)
 		"mountain": _mountain(ci, c, r, col)
+		"pause": _pause(ci, c, r, col)
+		"jump": _jump(ci, c, r, col)
+		"star": _star(ci, c, r, col)
 		_: ci.draw_circle(c, r * 0.4, col)
 
 ## Picks the most specific glyph for an item (falls back to its category icon).
@@ -201,6 +204,22 @@ static func _house(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
 	_poly(ci, [c + Vector2(0, -r * 0.85), c + Vector2(r * 0.9, -r * 0.05), c + Vector2(-r * 0.9, -r * 0.05)], col)
 	ci.draw_rect(Rect2(c + Vector2(-r * 0.6, -r * 0.05), Vector2(r * 1.2, r * 0.85)), col, true)
 	ci.draw_rect(Rect2(c + Vector2(-r * 0.15, r * 0.3), Vector2(r * 0.3, r * 0.5)), Color(0, 0, 0, 0.45), true)
+
+static func _pause(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	ci.draw_rect(Rect2(c + Vector2(-r * 0.55, -r * 0.65), Vector2(r * 0.38, r * 1.3)), col, true)
+	ci.draw_rect(Rect2(c + Vector2(r * 0.17, -r * 0.65), Vector2(r * 0.38, r * 1.3)), col, true)
+
+static func _jump(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	_poly(ci, [c + Vector2(0, -r * 0.85), c + Vector2(r * 0.7, -r * 0.05), c + Vector2(-r * 0.7, -r * 0.05)], col)
+	ci.draw_rect(Rect2(c + Vector2(-r * 0.22, -r * 0.05), Vector2(r * 0.44, r * 0.55)), col, true)
+	ci.draw_rect(Rect2(c + Vector2(-r * 0.6, r * 0.68), Vector2(r * 1.2, r * 0.16)), col, true)
+
+static func _star(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
+	var pts: Array = []
+	for i in 10:
+		var a := float(i) / 10.0 * TAU - PI * 0.5
+		pts.append(c + Vector2(cos(a), sin(a)) * r * (0.9 if i % 2 == 0 else 0.4))
+	_poly(ci, pts, col)
 
 static func _list(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
 	for i in 3:
