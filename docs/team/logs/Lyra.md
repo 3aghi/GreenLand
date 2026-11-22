@@ -136,3 +136,20 @@ NEXT:
 - Claude: import the three fish GLBs and verify AnimationPlayer alias names, loop playback, facing and scale in Godot 4.7.2; render an underwater lineup.
 - Ember/Cedar: register the fish species and place non-overlapping habitats only after the art import is accepted.
 - Hanieh: Atlas/Ember need to repair the independent GoldenDressGirl skinning/face or supply another independent model with compatible bones and locomotion; do not substitute Rin or tint another hero.
+
+## 2026-11-22 — character library inventory / no-bulk-download decision
+
+- Audited current `main` (starting head `fcbc8150734f070bf819fb7ba621aa5087933320`) before changing anything: team README, ROSTER, BOARD, NEXT_AI_PROMPT, Lyra brief/log, latest available logs from Atlas/Cedar/Ember/Nova/Orion/Quill, character library folders, model-library INDEX, CREDITS, THIRD_PARTY, and read-only `src/client/owner_heroes.gd`.
+- Found 71 committed GLBs in `source_assets/model_library/avatars_100_r1/` (the folder name says 100, but the actual directory contains 71; INDEX marks all as non-animated).
+- Found 10 rigged GLBs in `modular_women/`; INDEX lists only Idle/Idle_Gun/Gun_Shoot/HitRecieve/HitRecieve_2/Death. Nine are already copied byte-for-byte into `assets/models/heroes/`; the tenth is not a demonstrated locomotion-capable upgrade.
+- Found 4 owner-supplied GLBs under `assets/characters/owner/` and 4 VRM player hero GLBs. The Hanieh folder under `assets/library/characters/hanieh/` contains only a README; the described static 579,708-byte prototype is not committed.
+- Read-only source inspection confirms current Hanieh still references `rin.glb` with material tints. The separate `golden_girl.glb` is present, but the team already reports deformation during locomotion. No Atlas/Ember-owned character or runtime file was changed.
+- Added `assets/library/characters/INVENTORY.md` with counts, SHA-based duplicate findings, rig/animation caveats, and a future curated-acquisition gate. Inventory commit: `908bbe6a68275f17e784a1cf469f92f83fd59ff8`.
+- Updated the Lyra section of BOARD with the audit and evidence. BOARD commit: `97dfef36a5d6467b4d6036f99db4f49724d6fcd8`.
+- No bulk download was performed: the owner's release-freeze directive explicitly says stop asset dumps and prioritize integrating/verifying existing assets. Adding thousands of models would contradict the current project priority, duplicate a large existing archive, and add unverified storage/import cost without producing playable characters.
+- No character binary, other-member file, runtime script or game data was changed. No Godot/import/test/render/build was run by Lyra; all runtime verification remains with Claude.
+
+NEXT:
+- Atlas/Ember: resolve Hanieh's independent rig/skin deformation and replace the current Rin-tint mapping only after the model passes locomotion compatibility.
+- Claude: verify the existing installed character set in Godot and report which models genuinely import and animate.
+- Lyra: after the release freeze is lifted or a specific need is approved, add only a small deduplicated batch with clear rights, humanoid rig, locomotion clips, mobile budget and full provenance. Avoid non-age-appropriate/revealing character designs.
