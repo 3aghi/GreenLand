@@ -16,3 +16,10 @@ Rule used: files touched by both main and the branch keep main's version; files 
 | quill/kenney-cc0-model-library (#9), quill/cc0-model-library-expansion (#8) | merged into source_assets/model_library (ignored by Godot via .gdignore). 92 Kenney models use Draco, Godot cannot import them |
 
 New automatic checks: `tools/integration_audit.py` (unconnected content), `tests/cases/test_first_session_bot.gd` (bot plays the first hour: gather, buy first pickaxe, craft, smelt).
+
+## Audit 2026-11-22 (Cedar, request: collect everything useful from every branch)
+- All 23 remote branches are already reachable from main (no commit left behind). Content-level leftovers:
+  - #5 living-world-contracts: its tests/modules/UI (`test_regional_contracts`, `world_activities_ui`, `greenland_world_activities`) ARE on main and wired (systems auto-register from `src/sim/modules`). The remaining diff is main being far ahead (13-map single world); nothing to port.
+  - #7 textured owner heroes: textured `.glb` files exist only on the branch; main keeps its own owner models. Not adopted (needs Lyra/Atlas visual check on a device; Hanieh still blocked).
+  - #4 client scripts with `# STATUS: PARTIAL` and ZERO references: creature_accessory_factory, weapon_trail_driver, animation_action_profiles, secondary_motion_rig, structure_motion_profiles, footstep_vfx_driver, world_ambient_driver, creature_motion_profiles (reef-fish profiles added there are therefore inert), avatar_customization_factory. NOT wired on purpose: unverifiable visuals/FPS without a phone; wiring them is a feature decision for the owner's playtest.
+- GPT chats are being switched off by the owner: from now on Claude models own all branches/work; stale GPT branches can be ignored or deleted by the owner.
