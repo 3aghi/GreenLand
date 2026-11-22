@@ -36,3 +36,17 @@ func run(t: TestCtx) -> void:
 	var maps: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps.json"))
 	for map_id in maps:
 		t.check(music.has("map_%d" % int(map_id)), "map %s has its own music" % map_id)
+	# Island themes + boss fight music
+	t.eq(MusicDirector.track_at("tarnus_caldera", 1, false, false), "map_12", "Tarnus plays its own theme")
+	t.eq(MusicDirector.track_at("valhalla_heights", 1, false, false), "valhalla", "Valhalla plays its own theme")
+	t.eq(MusicDirector.track_at("dragon_tree_isle", 1, false, false), "grove", "Dragon Tree Isle plays the grove theme")
+	t.eq(MusicDirector.track_at("", 1, false, false), "map_1", "open sea falls back to the starter theme")
+	t.eq(MusicDirector.track_at("aurelia", 1, false, true), "boss", "a boss nearby switches to the fight theme")
+	t.eq(MusicDirector.track_at("aurelia", 1, true, true), "flight", "flying keeps priority")
+	t.check(MusicDirector.boss_near({"a": {"boss": true, "alive": true, "pos": Vector3(10, 0, 0)}}, Vector3.ZERO), "boss within radius")
+	t.check(not MusicDirector.boss_near({"a": {"boss": true, "alive": true, "pos": Vector3(200, 0, 0)}}, Vector3.ZERO), "far boss ignored")
+	t.check(not MusicDirector.boss_near({"a": {"boss": true, "alive": false, "pos": Vector3(1, 0, 0)}}, Vector3.ZERO), "dead boss ignored")
+	var cat: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/audio/catalog.json"))
+	for k in MusicDirector.ISLAND_TRACKS.values() + ["boss"]:
+		t.check((cat["music"] as Dictionary).has(k) and ResourceLoader.exists(str(cat["music"][k])), "track %s exists" % k)
+

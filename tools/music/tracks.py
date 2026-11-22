@@ -370,14 +370,79 @@ def t_deepsea():
     return t
 
 
+
+# =============================================================================================
+# 14. Dragon Tree Isle — D dorian, 84 BPM. Warm, ancient grove: flute over a soft harp and strings.
+# =============================================================================================
+def t_grove():
+    t = Track("grove", 84, 4, {
+        "lead": fm("flute", .50, .10, (.75, .40, .22), 4), "harp": fm("harpsi", .26, -.35, (.75, .3, .2), 3),
+        "pad": fm("strings", .30), "bass": fm("bass_soft", .42), "bell": fm("bell", .18, .4, (1.5, .35, .18)), "drums": dr(.18)}, ("D", "dorian"))
+    A = ("D5=1 F5=1 A5=2 | G5=1 F5=1 E5=2 | D5=1 F5=1 B5=1 A5=1 | G5=2 E5=2 |"
+         " F5=1 A5=1 C6=2 | B5=1 A5=1 G5=2 | E5=1 G5=1 A5=1 F5=1 | D5=4")
+    B = ("A5=2 F5=2 | G5=1 B5=1 D6=2 | C6=1 B5=1 A5=2 | G5=1 A5=1 B5=2 |"
+         " C6=2 E6=2 | D6=1 C6=1 B5=2 | A5=1 G5=1 F5=1 E5=1 | D5=4")
+    PA, PB = "Dm | G | C | Dm | F | C | G | Dm", "Dm | G | C | G | F | C | G | Dm"
+    soft = dict(R="x.......x.......", h="..g...g...g...g.")
+    bs, hs = bass("R--r----", .5, 2, .7), arp("0.2.3.2.", .5, 4)
+    t.section(4, "Dm | G | C | Dm", pad=pad(3, .5), harp=hs, bass=bass("R-------", .5, 2, .7))
+    t.section(8, PA, lead=mel(A), harp=hs, pad=pad(3, .45), bass=bs, drums=drums(**soft))
+    t.section(8, PB, lead=mel(B), harp=hs, pad=pad(3, .45), bass=bs, bell=arp("..4...5.", .5, 6), drums=drums(**soft))
+    t.section(8, PA, lead=mel(A), harp=hs, pad=pad(3, .45), bass=bs, bell=mel(A, .4, .8, 12), drums=drums(**soft))
+    t.section(8, PB, lead=mel(B), harp=hs, pad=pad(3, .45), bass=bs, bell=mel(B, .4, .8, 12), drums=drums(**soft))
+    return t
+
+
+# =============================================================================================
+# 15. Valhalla Heights — A minor, 98 BPM. Brass and choir over a slow war drum, snow and iron.
+# =============================================================================================
+def t_valhalla():
+    t = Track("valhalla", 98, 4, {
+        "lead": fm("brass", .46, .10, (.75, .35, .18), 4), "horn": fm("horn", .28, -.3, (.75, .3, .2), 3),
+        "pad": fm("voice", .30), "str": fm("strings", .22), "bass": fm("bass_grit", .48), "drums": dr(.46)}, ("A", "minor"))
+    A = ("A4=1 C5=1 E5=2 | D5=1 C5=1 B4=2 | C5=1 E5=1 A5=2 | G5=2 E5=2 |"
+         " F5=1 A5=1 C6=2 | B5=1 A5=1 G5=2 | E5=1 G5=1 B5=1 G5=1 | A5=4")
+    B = ("E6=2 C6=1 A5=1 | D6=2 B5=2 | C6=1 E6=1 G6=2 | F6=2 D6=2 |"
+         " E6=1 D6=1 C6=1 B5=1 | A5=2 C6=2 | B5=1 D6=1 E6=1 G5=1 | A5=4")
+    PA, PB = "Am | G | F | Em | Dm | Am | F | Am", "Am | G | F | Dm | Am | F | G | Am"
+    war = dict(K="x.......x...x...", S="........x.......", T="..x.......x.....", h="x...x...x...x...")
+    bs = bass("R--r--R-", .5, 2, .85)
+    t.section(4, "Am | G | F | Em", pad=pad(3, .5), bass=bass("R-------", .5, 2, .85), drums=drums(K="x.......x.......", h="x...x...x...x..."))
+    t.section(8, PA, lead=mel(A), horn=stab("x.......", 1, 3, .5, .9), pad=pad(3, .45), bass=bs, drums=[crash(.8), drums(**war)])
+    t.section(8, PB, lead=mel(B), horn=stab("x.......", 1, 3, .5, .9), pad=pad(3, .45), str=pad(4, .4), bass=bs, drums=drums(**war))
+    t.section(8, PA, lead=mel(A), horn=stab("x.......", 1, 3, .5, .9), pad=pad(3, .45), str=pad(4, .4), bass=bs, drums=[crash(.8), drums(**war)])
+    t.section(8, PB, lead=mel(B), horn=stab("x.......", 1, 3, .5, .9), pad=pad(3, .45), str=pad(4, .4), bass=bs, drums=drums(**war))
+    return t
+
+
+# =============================================================================================
+# 16. Boss fight — D minor, 152 BPM. Played while a boss is close: brass stabs and a pounding kit.
+# =============================================================================================
+def t_boss():
+    t = Track("boss", 152, 4, {
+        "lead": fm("brass", .48, .10, (.75, .30, .14), 4), "harpsi": fm("harpsi", .28, -.35, None, 3),
+        "gtr": fm("guitar", .30, .3), "bass": fm("bass_grit", .56), "pad": fm("organ", .20), "drums": dr(.66)}, ("D", "minor"))
+    A = ("D5=.5 D5=.5 F5=1 A5=.5 G5=.5 F5=1 | E5=1 D5=1 C5=2 | D5=.5 D5=.5 F5=1 A5=1 C6=1 | Bb5=2 A5=2 |"
+         " G5=.5 A5=.5 Bb5=1 A5=1 G5=1 | F5=1 E5=1 D5=2 | C5=1 E5=1 G5=1 Bb5=1 | A5=4")
+    PA = "Dm | Bb | Gm | A | Dm | Bb | C | A"
+    groove = dict(K="x...x...x..x....", S="....x.......x...", h="x.x.x.x.x.x.x.x.")
+    fill = dict(K="x...x...x..x....", S="....x...x.xxxxxx", T="..........xx....", h="x.x.x.x.x.x.....")
+    bs, hs = bass("RrRoRrRo", .5), arp("0242 1242 0242 1242", .25, 4)
+    t.section(4, "Dm | Bb | Gm | A", harpsi=hs, pad=pad(3, .5), bass=bass("R-------", .5), drums=drums(K="x...x...x...x...", h="x.x.x.x.x.x.x.x."))
+    for _ in range(4):
+        t.section(8, PA, lead=mel(A), harpsi=hs, bass=bs, pad=pad(3, .4), gtr=stab("x.......", 1, 3, .5, .9), drums=[crash(.8), drums(fill=fill, **groove)])
+    return t
+
+
 TRACKS = {
     "map_1": t_emerald, "map_2": t_coral, "map_3": t_pine, "map_4": t_ember, "map_5": t_mist,
     "map_6": t_reefs, "map_7": t_iron, "map_8": t_frost, "map_9": t_storm, "map_10": t_origin,
     "map_11": t_sky, "map_12": t_deep, "map_13": t_deepsea,
+    "grove": t_grove, "valhalla": t_valhalla, "boss": t_boss,
     "flight": t_wings,
 }
 TITLES = {
     "map_1": "Emerald Reach", "map_2": "Coral Shore", "map_3": "Pine Highlands", "map_4": "Ember Isles",
     "map_5": "Mistwood Vale", "map_6": "Sunken Reefs", "map_7": "Iron Ridges", "map_8": "Frost Lotus Marsh",
-    "map_9": "Storm Capes", "map_10": "Origin Peak", "map_11": "Lumera Sky Isles", "map_12": "Tarnus Ember Deep", "map_13": "Colora Sunken Reach", "flight": "Wings Over the World",
+    "map_9": "Storm Capes", "map_10": "Origin Peak", "map_11": "Lumera Sky Isles", "map_12": "Tarnus Ember Deep", "map_13": "Colora Sunken Reach", "grove": "Dragon Tree Grove", "valhalla": "Valhalla Heights", "boss": "Boss Fight", "flight": "Wings Over the World",
 }

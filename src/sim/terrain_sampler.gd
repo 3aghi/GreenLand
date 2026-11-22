@@ -223,11 +223,31 @@ static func height_at(world_seed: int, x: float, z: float) -> float:
 		var ld := Vector2(x, z).distance_to(LAKE_CENTER)
 		if ld < LAKE_RADIUS:
 			h = lerpf(h, -2.0, 1.0 - smoothstep(8.0, LAKE_RADIUS, ld))
+	if _isl_ids[i] == "lumera_sky": h = _sky_isle_height(x, z, center, h)
 	for lk in _lakes:
 		var dl := Vector2(x, z).distance_to(Vector2(lk.x, lk.y))
 		if dl < lk.z:
 			h = lerpf(h, -2.5, 1.0 - smoothstep(lk.z * 0.3, lk.z, dl))
 	return h
+
+## Lumera Sky Isle: a small landing atoll at sea level and sheer sky pillars (flat tops 65-110 m up) with open sea between them.
+## A heightfield cannot hang in the air, so the pillars rise from the sea; the way up is a flying mount or the airship.
+## x,y = offset from the island centre, z = pillar radius, w = top height. The first pillar carries lm_lumera_glowstones.
+const SKY_PILLARS := [Vector4(800, 600, 140, 95), Vector4(-700, 500, 110, 75), Vector4(300, -900, 120, 105), Vector4(-500, -700, 90, 65),
+	Vector4(1200, -200, 100, 85), Vector4(-1100, -300, 100, 110), Vector4(100, 1100, 95, 70)]
+const SKY_ATOLL_R0 := 240.0
+const SKY_ATOLL_R1 := 330.0
+
+static func _sky_isle_height(x: float, z: float, center: Vector2, h: float) -> float:
+	var rel := Vector2(x, z) - center
+	var atoll := 1.0 - smoothstep(SKY_ATOLL_R0, SKY_ATOLL_R1, rel.length())
+	var out := lerpf(-3.0, minf(h, 4.5), atoll)
+	for pl in SKY_PILLARS:
+		var d := rel.distance_to(Vector2(pl.x, pl.y))
+		if d > pl.z: continue
+		var wall := 1.0 - smoothstep(0.82, 1.0, d / pl.z)
+		out = maxf(out, lerpf(-3.0, pl.w, wall))
+	return out
 
 static func biome_at(world_seed: int, x: float, z: float) -> String:
 	if is_water(world_seed, x, z): return "coral_reef"

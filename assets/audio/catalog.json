@@ -30,6 +30,9 @@
     "map_11": "res://assets/audio/music/map_11.ogg",
     "map_12": "res://assets/audio/music/map_12.ogg",
     "map_13": "res://assets/audio/music/map_13.ogg",
-    "flight": "res://assets/audio/music/flight.ogg"
+    "flight": "res://assets/audio/music/flight.ogg",
+    "grove": "res://assets/audio/music/grove.ogg",
+    "valhalla": "res://assets/audio/music/valhalla.ogg",
+    "boss": "res://assets/audio/music/boss.ogg"
   }
 }

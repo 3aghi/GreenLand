@@ -18,6 +18,7 @@ var client: GameClient
 var world_seed := 0
 var current := ""
 var flying := false
+var _boss_on := false
 var _players: Array[AudioStreamPlayer] = []
 var _active := 0
 var _timer := 0.0
@@ -28,6 +29,31 @@ static func track_for(map_id: int, is_flying: bool) -> String:
 	if is_flying:
 		return "flight"
 	return "map_%d" % clampi(map_id, 1, MAP_COUNT)
+
+## Soundtrack per canonical-world island (the realm's map id is always 1 now, so the island decides the theme).
+const ISLAND_TRACKS := {
+	"aurelia": "map_1", "borealis": "map_8", "pyrrhos": "map_4", "pearl_atoll": "map_2", "hawk_spire": "map_9",
+	"lantern_shoals": "map_6", "sunken_observatory": "map_5", "frostfang_reach": "map_8", "stormcape": "map_9", "origin_peak": "map_10",
+	"lumera_sky": "map_11", "tarnus_caldera": "map_12", "colora_reach": "map_13", "dragon_tree_isle": "grove", "valhalla_heights": "valhalla",
+}
+const BOSS_RADIUS := 45.0
+const BOSS_LEAVE_RADIUS := 65.0   # hysteresis: stay in the fight theme until clearly away
+
+## Pure helper (unit-tested): the theme for where you are. A boss close by overrides everything but flight keeps priority.
+static func track_at(island_id: String, map_id: int, is_flying: bool, boss_near: bool) -> String:
+	if is_flying: return "flight"
+	if boss_near: return "boss"
+	if map_id == 1 and ISLAND_TRACKS.has(island_id): return str(ISLAND_TRACKS[island_id])
+	return track_for(map_id, false)
+
+## Pure helper (unit-tested): is a live, untamed boss within BOSS_RADIUS (horizontal) of `pos`?
+static func boss_near(creatures: Dictionary, pos: Vector3, radius: float = BOSS_RADIUS) -> bool:
+	for cid in creatures:
+		var c: Dictionary = creatures[cid]
+		if not bool(c.get("boss", false)) or not bool(c.get("alive", true)) or bool(c.get("tamed", false)): continue
+		var cp: Vector3 = c.get("pos", Vector3(1e9, 0, 1e9))
+		if Vector2(cp.x - pos.x, cp.z - pos.z).length() <= radius: return true
+	return false
 
 ## Pure helper (unit-tested): flying = riding a flying mount that is off the ground. `was_flying` adds hysteresis.
 static func flying_state(player: Dictionary, ground_y: float, was_flying: bool) -> bool:
@@ -67,7 +93,8 @@ func _process(delta: float) -> void:
 	var pos: Vector3 = me.get("pos", Vector3.ZERO)
 	var ground := TerrainSampler.height_at(world_seed, pos.x, pos.z)
 	flying = flying_state(me, ground, flying)
-	var want := track_for(int(me.get("map_id", 1)), flying)
+	_boss_on = boss_near(client.mirror.creatures, pos, BOSS_LEAVE_RADIUS if _boss_on else BOSS_RADIUS)
+	var want := track_at(TerrainSampler.island_at(world_seed, pos.x, pos.z), int(me.get("map_id", 1)), flying, _boss_on)
 	if want != current:
 		play(want)
 	elif _tween == null or not _tween.is_running():

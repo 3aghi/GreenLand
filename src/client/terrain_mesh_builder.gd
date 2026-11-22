@@ -98,7 +98,7 @@ const LOOK_COLORS := {
 	"lava_rock": "#5A3B34", "scorched": "#6E4A36", "ash": "#6B6967", "mirage": "#E3C98F", "oasis": "#6CBF63",
 	"crystal": "#8F88CC", "fen": "#5F7F4B", "mist_forest": "#3F7A5C", "sun_meadow": "#A8C74E", "cinder": "#5F5A55",
 	"grey_rock": "#868C92", "iron_rock": "#6F7479", "storm_rock": "#5E6670", "ruin_stone": "#8E8A7C", "ruin_meadow": "#6FAF58",
-	"reef_sand": "#F0E2B2", "summit": "#D9DEE6", "cloud": "#DCEBF5", "beach": "#EBD9A0", "pine": "#2F7847", "meadow": "#65B94C",
+	"reef_sand": "#F0E2B2", "summit": "#D9DEE6", "cloud": "#9CCFB4", "beach": "#EBD9A0", "pine": "#2F7847", "meadow": "#65B94C",
 }
 
 static func _look_color(look: String) -> Color:
