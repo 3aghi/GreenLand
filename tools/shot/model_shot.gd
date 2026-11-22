@@ -24,6 +24,15 @@ func _ready() -> void:
 		var n := root.find_child(isolate, true, false)
 		if n != null: target = n as Node3D
 	var meshes := root.find_children("*", "MeshInstance3D", true, false)
+	if OS.get_environment("GL_UNSKIN") != "":   # debug: drop the skin to see the raw bind-pose mesh
+		for mm in meshes:
+			(mm as MeshInstance3D).skin = null
+			(mm as MeshInstance3D).skeleton = NodePath("")
+	if OS.get_environment("GL_OPAQUE") != "":   # debug: see whether alpha hides the mesh
+		for mm in meshes:
+			for si in (mm as MeshInstance3D).mesh.get_surface_count():
+				var bm := (mm as MeshInstance3D).mesh.surface_get_material(si) as BaseMaterial3D
+				if bm != null: bm.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 	print("meshes ", meshes.size())
 	var tops := []
 	var cur: Node = root

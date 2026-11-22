@@ -222,3 +222,8 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - Wanted bounties: one standing bounty per map (m{N}_bounty_01, tag "bounty") always posted on the contract board in addition to the 4 rotating offers; kills a named strong beast; rewards coins + XP + 2 map fragments. 13 en/fa names.
 - Pen upkeep: animals with pet_hunger < 20 stop producing until fed (existing petui_feed); pet fusion already existed (petui_merge, same species/role/star) — Cedar's table was wrong on that.
 - Hanieh: candidate free source = Quaternius "Modular Character Outfits - Fantasy" (CC0, rigged). Shell cannot reach quaternius.com (proxy 403), so it could not be downloaded here. Owner can download it and put the .glb files in the repo/attach; then Atlas imports. Tests 8465/0.
+
+## 2026-11-22 — owner-supplied models
+- Alfa Romeo Stradale 1967 (owner upload, 23 MB) now is the vessel_steam_car model (auto-fit; front = +Z matches game forward). Textures extracted next to the glb (5.9 MB).
+- NOT adopted: just_a_girl (baked seated pose + stickers, not a walkable rig, youthful), Blue Archive Miyu (third-party franchise character; huge/offset), woman-base / female_character / stylized rig-ready (static meshes without skeleton: cannot use the hero retarget rig), fantasy_low_poly_female (Biped rig, 53 bones; renders empty in Godot even unskinned — mesh/texture problem unresolved).
+- owner_heroes.gd: bone map generalized (BIPED_MAP + _find_bone suffix matching, def["rig"]="biped") ready for a Biped-rigged model; no hero uses it yet. model_shot gained GL_OPAQUE/GL_UNSKIN debug switches.

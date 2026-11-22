@@ -36,6 +36,14 @@ const VRM_MAP := {
 	"arm_r": "J_Bip_R_UpperArm", "fore_r": "J_Bip_R_LowerArm", "hand_r": "J_Bip_R_Hand",
 	"leg_r": "J_Bip_R_UpperLeg", "shin_r": "J_Bip_R_LowerLeg", "foot_r": "J_Bip_R_Foot",
 }
+## Autodesk Biped ("Bip001 ...") rigs, e.g. the winged fae. Bone names carry a numeric suffix, so they are matched by prefix.
+const BIPED_MAP := {
+	"pelvis": "Bip001 Pelvis", "spine": "Bip001 Spine", "chest": "Bip001 Spine1", "neck": "Bip001 Neck", "head": "Bip001 Head",
+	"arm_l": "Bip001 L UpperArm", "fore_l": "Bip001 L Forearm", "hand_l": "Bip001 L Hand",
+	"leg_l": "Bip001 L Thigh", "shin_l": "Bip001 L Calf", "foot_l": "Bip001 L Foot",
+	"arm_r": "Bip001 R UpperArm", "fore_r": "Bip001 R Forearm", "hand_r": "Bip001 R Hand",
+	"leg_r": "Bip001 R Thigh", "shin_r": "Bip001 R Calf", "foot_r": "Bip001 R Foot",
+}
 const ARM_OUT := 0.2   # sideways lean of the arms in the A-pose the driver's "arms hang down" convention expects
 const DEFAULT_MALE := "kuro"
 const DEFAULT_FEMALE := "yuna"
@@ -100,12 +108,13 @@ static func build(id: String) -> Node3D:
 	root.add_child(rig)
 	rig.add_child(model)
 	var vrm := bool(def.get("vrm", false))
-	if vrm: _vrm_fit(model, skel, def)
+	var bmap: Dictionary = BIPED_MAP if str(def.get("rig", "vrm")) == "biped" else VRM_MAP
+	if vrm: _vrm_fit(model, skel, def, bmap)
 	var skel_in_rig := _transform_in(rig, skel)   # not in the tree yet, so global_transform would be identity (and log errors)
 	var rest := {}                      # bone -> position in rig space (the model sits at the origin, unscaled)
 	if vrm:
-		for c in VRM_MAP:
-			var bi := skel.find_bone(str(VRM_MAP[c]))
+		for c in bmap:
+			var bi := _find_bone(skel, str(bmap[c]))
 			if bi >= 0: rest[c] = (skel_in_rig * skel.get_bone_global_rest(bi)).origin
 	else:
 		for i in skel.get_bone_count():
@@ -135,7 +144,7 @@ static func build(id: String) -> Node3D:
 	root.add_child(sync)
 	sync.setup(skel, proxies)
 	if vrm:
-		sync.retarget = _vrm_retarget(skel, skel_in_rig)
+		sync.retarget = _vrm_retarget(skel, skel_in_rig, bmap)
 		for k in skel.get_bone_count():       # loose hair strands sway (VRM spring bones are not simulated)
 			if skel.get_bone_name(k).begins_with("J_Sec_Hair") and not skel.get_bone_name(k).ends_with("_end"):
 				sync.sway_bones.append({"i": k, "rest": skel.get_bone_rest(k).basis.get_rotation_quaternion(), "ph": float(k) * 0.7})
@@ -155,27 +164,27 @@ static func build(id: String) -> Node3D:
 	return root
 
 ## Scale the model to the hero's height and turn it to face -Z (the game's forward).
-static func _vrm_fit(model: Node3D, skel: Skeleton3D, def: Dictionary) -> void:
-	var head := skel.find_bone(str(VRM_MAP["head"]))
+static func _vrm_fit(model: Node3D, skel: Skeleton3D, def: Dictionary, bmap: Dictionary = VRM_MAP) -> void:
+	var head := _find_bone(skel, str(bmap["head"]))
 	var head_y := (_transform_in(model, skel) * skel.get_bone_global_rest(head)).origin.y
 	model.scale = Vector3.ONE * (float(def["height"]) / maxf(head_y * 1.13, 0.5))
 	if bool(def.get("flip", false)): model.rotation.y = PI
 
 ## Per contract bone: the matrices that turn the driver's rig-space rotation into the VRM bone's local pose
 ## (q = Gb^-1 * Gp * Hp^-1 * P * Hb, with H = rest pose after hanging the arms down), see RigSync.
-static func _vrm_retarget(skel: Skeleton3D, skel_in_rig: Transform3D) -> Dictionary:
+static func _vrm_retarget(skel: Skeleton3D, skel_in_rig: Transform3D, bmap: Dictionary = VRM_MAP) -> Dictionary:
 	var m := skel_in_rig.basis.orthonormalized()
 	var offs := {}                       # arm bone index -> rotation that hangs the T-pose arm down
 	for side in ["l", "r"]:
-		var ia := skel.find_bone(str(VRM_MAP["arm_" + side]))
-		var ie := skel.find_bone(str(VRM_MAP["fore_" + side]))
+		var ia := _find_bone(skel, str(bmap["arm_" + side]))
+		var ie := _find_bone(skel, str(bmap["fore_" + side]))
 		if ia < 0 or ie < 0: continue
 		var dir := ((skel_in_rig * skel.get_bone_global_rest(ie)).origin - (skel_in_rig * skel.get_bone_global_rest(ia)).origin).normalized()
 		var target := Vector3(signf(dir.x) * ARM_OUT, -1.0, 0.0).normalized()
 		offs[ia] = Basis(Quaternion(dir, target))
 	var out := {}
-	for c in VRM_MAP:
-		var i := skel.find_bone(str(VRM_MAP[c]))
+	for c in bmap:
+		var i := _find_bone(skel, str(bmap[c]))
 		if i < 0: continue
 		var p := skel.get_bone_parent(i)
 		var gp := _vrm_g(skel, m, p)
@@ -188,6 +197,16 @@ static func _vrm_retarget(skel: Skeleton3D, skel_in_rig: Transform3D) -> Diction
 		out[c] = {"i": i, "follow": follow, "rest": skel.get_bone_rest(i).basis.get_rotation_quaternion(),
 			"a": _vrm_g(skel, m, i).inverse() * gp * _vrm_h(skel, m, p, offs).inverse(), "h": _vrm_h(skel, m, i, offs)}
 	return out
+
+## Exact bone lookup, falling back to a match that ignores a trailing numeric suffix ("Bip001 Spine_04" == "Bip001 Spine").
+static func _find_bone(skel: Skeleton3D, bone_name: String) -> int:
+	var i := skel.find_bone(bone_name)
+	if i >= 0: return i
+	for k in skel.get_bone_count():
+		var n := skel.get_bone_name(k)
+		var cut := n.rfind("_")
+		if cut > 0 and n.substr(cut + 1).is_valid_int() and n.substr(0, cut) == bone_name: return k
+	return -1
 
 static func _vrm_g(skel: Skeleton3D, m: Basis, i: int) -> Basis:
 	return Basis.IDENTITY if i < 0 else m * skel.get_bone_global_rest(i).basis.orthonormalized()
