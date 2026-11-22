@@ -31,7 +31,7 @@ Scope: character folders, source archives, runtime hero registry, team logs, cre
 
 ## New source candidates — not downloaded
 
-- Quaternius Animated Women Pack: 4 textured human models, low-poly and smooth variants, FBX/OBJ/Blend, CC0-1.0; creator describes Idle, Walk, Run, punch, sword attack, death, jump, sitting, roll and more. Official page: https://quaternius.com/packs/animatedwomen.html ; creator post: https://www.patreon.com/quaternius/posts/free-animated-25029311
+- Quaternius Animated Women Pack: 4 textured human models, low-poly and smooth variants, FBX/OBJ/Blend, CC0-1.0; creator describes Idle, Walk, Run, death, jump, sitting, roll and other general actions. Official page: https://quaternius.com/packs/animatedwomen.html ; creator post: https://www.patreon.com/quaternius/posts/free-animated-25029311
 - Quaternius Animated Men Pack: 4 textured human models, low-poly and smooth variants, FBX/OBJ/Blend, CC0-1.0; same broad animation set. Official page: https://quaternius.com/packs/animatedmen.html ; creator post: https://www.patreon.com/quaternius/posts/free-animated-24703403
 
 The candidate packs are not in the current source archive according to the repository manifest. They are source references only; no model files were downloaded or committed in this run.
