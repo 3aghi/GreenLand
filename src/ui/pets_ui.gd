@@ -158,7 +158,7 @@ func refresh() -> void:
 		var pet_name := _display_name(pet, def)
 		var level := int(pet.get("pet_level", 1))
 		var star := int(pet.get("pet_star", 0))
-		var tile := ItemTile.make("paw", pet_name, PlaceholderFactory.color_for(str(pet.get("type", "")), 0.4, 0.95).lightened(0.15), RarityStyle.color_of(Game.data, str(def.get("rarity", "uncommon"))), "Lv%d ★%d" % [level, star])
+		var tile := ItemTile.make("creature:" + str(pet.get("type", "")), pet_name, PlaceholderFactory.color_for(str(pet.get("type", "")), 0.4, 0.95).lightened(0.15), RarityStyle.color_of(Game.data, str(def.get("rarity", "uncommon"))), "Lv%d ★%d" % [level, star])
 		tile.custom_minimum_size = Vector2(98, 96)
 		tile.set_selected(cid == _selected_id or cid == _merge_first_id or cid == _merge_second_id)
 		tile.pressed.connect(_select_pet.bind(cid))
