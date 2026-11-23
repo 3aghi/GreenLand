@@ -107,7 +107,7 @@ const _KIND := {
 	"gl_goat": "quad", "brown_bear": "quad", "frost_lynx": "quad",
 	"chicken": "bird", "gl_owl": "bird", "gl_swan": "bird", "cinder_hawk": "bird",
 	"night_slime": "slime", "rock_golem": "golem", "gl_crystal_golem": "golem", "ancient_golem": "golem",
-	"imp": "imp", "skeleton": "skeleton", "hearth_valkyrie": "skeleton", "gl_scorpion": "scorpion", "giant_scorpion": "scorpion", "lava_hound": "quad", "chimera": "quad", "juvenile_chimera": "quad", "gl_turtle": "turtle", "mossback_turtle": "turtle",
+	"imp": "imp", "skeleton": "skeleton", "hearth_valkyrie": "valkyrie", "gl_scorpion": "scorpion", "giant_scorpion": "scorpion", "lava_hound": "quad", "chimera": "chimera", "juvenile_chimera": "chimera", "gl_turtle": "turtle", "mossback_turtle": "turtle",
 	"ember_drake": "dragon", "glacial_wyrm": "dragon",
 	"river_otter": "quad", "tide_turtle": "turtle", "silver_dolphin": "aquatic", "ink_octopus": "aquatic", "tempest_serpent": "aquatic", "kraken": "aquatic",
 	"ice_revenant": "skeleton", "crystal_sentry": "golem", "frost_warden": "golem", "crystal_colossus": "golem", "star_keeper": "skeleton", "origin_sentinel": "golem",
@@ -123,6 +123,8 @@ static func make(id: String) -> Node3D:
 		"golem": n = _golem(id)
 		"imp": n = _imp()
 		"skeleton": n = _skeleton()
+		"chimera": n = _chimera(id)
+		"valkyrie": n = _valkyrie()
 		"scorpion": n = _scorpion()
 		"turtle": n = _turtle(id)
 		"dragon": n = _dragon(id)
@@ -151,7 +153,7 @@ static func _quad_spec(id: String) -> Dictionary:
 			if id == "gl_forest_boar": sp["coat"] = Color("#7A5638")
 		"chimera", "juvenile_chimera":
 			var big := id == "chimera"
-			sp.merge({"coat": Color("#A8531F"), "belly": Color("#D88A44"), "legc": Color("#5A2A14"), "mane": Color("#5E1610"), "bl": 0.72, "bh": 0.46, "bw": 0.34, "legl": 0.42, "legt": 0.11,
+			sp.merge({"coat": Color("#7E3718"), "belly": Color("#B8743A"), "tusks": true, "legc": Color("#5A2A14"), "mane": Color("#5E1610"), "bl": 0.72, "bh": 0.46, "bw": 0.34, "legl": 0.42, "legt": 0.11,
 				"neck_ang": 0.28, "nl": 0.16, "hw": 0.24, "hh": 0.24, "hl": 0.36, "sl": 0.14, "ear": "point", "tail": "bushy", "tail_col": Color("#3E8F3A"), "horns": "curved", "hoof": false,
 				"scale": 2.4 if big else 1.4}, true)
 		"shadow_wolf", "grey_wolf", "wolf", "lava_hound":
@@ -771,5 +773,85 @@ static func _dragon(id: String) -> Node3D:
 		ell(tail, Vector3(0.22 - 0.028 * t, 0.2 - 0.025 * t, 0.2), scale_c.darkened(0.02 * t), Vector3(0, -0.02 - t * 0.02, 0.1 + t * 0.26))
 	cone(tail, 0.12, 0.3, horn, Vector3(0, -0.14, 1.92), Vector3(-PI * 0.5, 0, 0), 0.0, 4, 0.8)
 	parts["tail"] = tail
+	root.set_meta("parts", parts)
+	return root
+
+
+## Chimera: the lion body from the quad table plus a goat head on the spine, bat wings and a snake tail.
+static func _chimera(id: String) -> Node3D:
+	var root := _quadruped(_quad_spec(id), id)
+	var parts: Dictionary = root.get_meta("parts")
+	var body: Node3D = parts["body"]
+	var goat := Color("#D9D2C0"); var horn := Color("#2F2A26"); var hide := Color("#6B1F18"); var scales := Color("#3E8F3A")
+	# goat head rising from the shoulders
+	var neck2 := _pivot(body, "head2", Vector3(0, 0.34, -0.18))
+	cone(neck2, 0.1, 0.34, goat.darkened(0.1), Vector3(0, 0.14, -0.04), Vector3(-0.25, 0, 0), 0.07, 7)
+	ell(neck2, Vector3(0.1, 0.1, 0.13), goat, Vector3(0, 0.34, -0.12))
+	ell(neck2, Vector3(0.06, 0.05, 0.08), goat.lightened(0.1), Vector3(0, 0.3, -0.24))
+	cone(neck2, 0.025, 0.1, goat.darkened(0.25), Vector3(0, 0.22, -0.19), Vector3(0.2, 0, 0), 0.0, 5)   # beard
+	for sx in [-1.0, 1.0]:
+		cone(neck2, 0.035, 0.26, horn, Vector3(float(sx) * 0.07, 0.46, -0.08), Vector3(0.9, 0, -float(sx) * 0.55), 0.012, 6)
+		_eye(neck2, 0.018, Vector3(float(sx) * 0.07, 0.36, -0.22), Color("#F2C94C"), 1.2)
+	parts["head2"] = neck2
+	# bat wings: arm bone, three finger spars, red membrane
+	for sx in [-1.0, 1.0]:
+		var wing := _pivot(body, "wing_l" if sx < 0 else "wing_r", Vector3(float(sx) * 0.2, 0.28, -0.02))
+		wing.rotation.z = float(sx) * 0.45
+		cone(wing, 0.035, 0.7, horn, Vector3(float(sx) * 0.32, 0.03, 0.0), Vector3(0, 0, -float(sx) * (PI * 0.5 - 0.15)), 0.05, 6)
+		for k in 3:
+			var kf := float(k)
+			cone(wing, 0.012, 0.55 - kf * 0.07, horn, Vector3(float(sx) * (0.52 + kf * 0.04), 0.0, 0.1 + kf * 0.17), Vector3(0.0, float(sx) * (0.1 + kf * 0.25), -float(sx) * (PI * 0.5 - 0.3 + kf * 0.15)), 0.02, 4)
+			ell(wing, Vector3(0.22 - kf * 0.02, 0.012, 0.14), hide, Vector3(float(sx) * (0.36 + kf * 0.06), -0.01, 0.1 + kf * 0.16), Vector3(0, float(sx) * 0.3, 0))
+		parts["wing_l" if sx < 0 else "wing_r"] = wing
+	# snake tail: a chain of scaled segments ending in a small head
+	var tail: Node3D = parts["tail"]
+	for i in 7:
+		var t := float(i)
+		ell(tail, Vector3(0.07 - t * 0.006, 0.07 - t * 0.006, 0.1), scales if i % 2 == 0 else scales.darkened(0.15), Vector3(0, 0.05 + sin(t * 0.7) * 0.06 + t * 0.03, 0.15 + t * 0.16))
+	ell(tail, Vector3(0.06, 0.05, 0.09), scales.lightened(0.1), Vector3(0, 0.34, 1.32))
+	for sx in [-1.0, 1.0]: _eye(tail, 0.012, Vector3(float(sx) * 0.035, 0.37, 1.38), Color("#F2C94C"), 1.0)
+	root.set_meta("parts", parts)
+	return root
+
+## Hearth Valkyrie: a tall armoured warrior in white and gold with feathered wings, a winged helm and a glowing spear.
+static func _valkyrie() -> Node3D:
+	var steel := Color("#DCE4EE"); var gold := Color("#E3B64A"); var cloth := Color("#2C4A8A"); var skin := Color("#E8C4A4"); var hair := Color("#E8C86A"); var plume := Color("#F4F8FF")
+	var root := Node3D.new()
+	var rig := _pivot(root, "rig", Vector3.ZERO)
+	rig.scale = Vector3.ONE * 1.9
+	var body := _pivot(rig, "body", Vector3(0, 0.95, 0))
+	ell(body, Vector3(0.17, 0.24, 0.1), steel, Vector3(0, 0.05, 0))             # cuirass
+	ell(body, Vector3(0.15, 0.08, 0.1), gold, Vector3(0, 0.0, -0.01))           # belt plate
+	ell(body, Vector3(0.12, 0.16, 0.09), cloth, Vector3(0, -0.2, 0))            # tabard
+	cone(body, 0.2, 0.42, cloth, Vector3(0, -0.4, 0.0), Vector3.ZERO, 0.11, 8)   # skirt
+	for sx in [-1.0, 1.0]: ell(body, Vector3(0.09, 0.05, 0.09), gold, Vector3(float(sx) * 0.2, 0.26, 0))   # pauldrons
+	var head := _pivot(body, "head", Vector3(0, 0.36, 0))
+	ell(head, Vector3(0.09, 0.1, 0.09), skin, Vector3(0, 0.04, 0))
+	ell(head, Vector3(0.1, 0.07, 0.1), steel, Vector3(0, 0.1, 0.0))              # helm
+	cone(head, 0.025, 0.12, gold, Vector3(0, 0.2, 0), Vector3.ZERO, 0.0, 5)       # crest
+	for sx in [-1.0, 1.0]:
+		ell(head, Vector3(0.015, 0.1, 0.05), plume, Vector3(float(sx) * 0.12, 0.16, 0.0), Vector3(0, 0, float(sx) * 0.5))   # helm wings
+		_eye(head, 0.014, Vector3(float(sx) * 0.036, 0.05, -0.085), Color("#6AB8FF"), 1.4)
+	cone(head, 0.07, 0.4, hair, Vector3(0, -0.08, 0.1), Vector3(0.25, 0, 0), 0.03, 6)  # long hair down the back
+	var parts := {"root": rig, "body": body, "head": head}
+	for sx in [-1.0, 1.0]:
+		var arm := _pivot(body, "arm_l" if sx < 0 else "arm_r", Vector3(float(sx) * 0.22, 0.24, 0))
+		cone(arm, 0.045, 0.5, skin, Vector3(0, -0.22, 0), Vector3.ZERO, 0.035, 6)
+		ell(arm, Vector3(0.05, 0.1, 0.05), steel, Vector3(0, -0.4, 0))              # vambrace
+		parts["arm_l" if sx < 0 else "arm_r"] = arm
+		var leg := _pivot(rig, "leg_l" if sx < 0 else "leg_r", Vector3(float(sx) * 0.08, 0.8, 0))
+		cone(leg, 0.055, 0.76, steel.darkened(0.08), Vector3(0, -0.38, 0), Vector3.ZERO, 0.04, 6)
+		ell(leg, Vector3(0.05, 0.03, 0.09), gold, Vector3(0, -0.78, -0.03))
+		parts["leg_l" if sx < 0 else "leg_r"] = leg
+		# feathered wings
+		var wing := _pivot(body, "wing_l" if sx < 0 else "wing_r", Vector3(float(sx) * 0.1, 0.2, 0.1))
+		wing.rotation.z = float(sx) * 0.35
+		for k in 5:
+			var kf := float(k)
+			ell(wing, Vector3(0.05, 0.015, 0.5 - kf * 0.05), plume if k % 2 == 0 else plume.darkened(0.06), Vector3(float(sx) * (0.14 + kf * 0.09), 0.18 - kf * 0.05, 0.28 - kf * 0.03), Vector3(0, float(sx) * (0.15 + kf * 0.05), float(sx) * (0.35 - kf * 0.1)))
+		parts["wing_l" if sx < 0 else "wing_r"] = wing
+	var rarm: Node3D = parts["arm_r"]
+	cone(rarm, 0.015, 1.5, Color("#6B5A44"), Vector3(0, -0.45, -0.3), Vector3(PI * 0.5, 0, 0), 0.015, 6)    # spear shaft
+	cone(rarm, 0.04, 0.26, Color("#EAF4FF"), Vector3(0, -0.45, -1.1), Vector3(-PI * 0.5, 0, 0), 0.0, 4, 1.6)   # glowing tip
 	root.set_meta("parts", parts)
 	return root
