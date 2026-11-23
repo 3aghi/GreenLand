@@ -68,6 +68,25 @@ func _select(cat: String) -> void:
 	var have := 0
 	for id in ids: if seen.has("%s:%s" % [cat, id]): have += 1
 	_progress.text = "%s: %d / %d" % [str(TITLES[cat]), have, ids.size()]
+	if cat == "creatures" or cat == "materials":      # icon grid: discovered entries show their own icon, the rest a dimmed "???"
+		var grid := GridContainer.new()
+		grid.columns = 4
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_list.add_child(grid)
+		for id in ids:
+			var known := seen.has("%s:%s" % [cat, id])
+			var tile: ItemTile
+			if cat == "creatures":
+				tile = ItemTile.make("creature:" + str(id), entry_name(cat, str(id)) if known else "???", PlaceholderFactory.color_for(str(id), 0.4, 0.95).lightened(0.15), Color(0.4, 0.75, 0.7))
+			else:
+				tile = ItemTile.for_item(Game.data, str(id), 0)
+				tile.caption = entry_name(cat, str(id)) if known else "???"
+			tile.custom_minimum_size = Vector2(88, 92)
+			tile.dimmed = not known
+			if not known: tile.kind = ""          # undiscovered: no icon spoiler
+			tile.mouse_filter = Control.MOUSE_FILTER_PASS
+			grid.add_child(tile)
+		return
 	for id in ids:
 		var known := seen.has("%s:%s" % [cat, id])
 		var row := Label.new()
