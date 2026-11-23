@@ -2914,5 +2914,14 @@
  "frost_ring": {"station": "anvil", "inputs": {"gold_ingot": 1, "frost_salt": 2, "frostfang_shard": 1}, "outputs": {"frost_ring": 1}, "seconds": 14, "skill": "crafting", "min_level": 22, "xp": 55, "player_level": 22},
  "swift_draught": {"station": "alchemy_table", "inputs": {"sunpetal": 3, "feather": 3, "honey": 1, "fresh_water": 1}, "outputs": {"swift_draught": 1}, "seconds": 10, "skill": "crafting", "min_level": 18, "xp": 45, "player_level": 18},
  "chimera_mantle": {"station": "anvil", "inputs": {"chimera_hide": 4, "steel_ingot": 2, "ember_crystal": 2}, "outputs": {"chimera_mantle": 1}, "seconds": 20, "skill": "crafting", "min_level": 40, "xp": 120, "player_level": 40},
- "valkyrie_helm": {"station": "anvil", "inputs": {"valkyrie_feather": 4, "mythril_ingot": 2, "frost_salt": 3}, "outputs": {"valkyrie_helm": 1}, "seconds": 24, "skill": "crafting", "min_level": 50, "xp": 160, "player_level": 50}
+ "valkyrie_helm": {"station": "anvil", "inputs": {"valkyrie_feather": 4, "mythril_ingot": 2, "frost_salt": 3}, "outputs": {"valkyrie_helm": 1}, "seconds": 24, "skill": "crafting", "min_level": 50, "xp": 160, "player_level": 50},
+ "butter": {"station": "kitchen", "inputs": {"milk": 3}, "outputs": {"butter": 1}, "seconds": 8, "skill": "cooking", "min_level": 6, "xp": 12, "player_level": 6},
+ "cheese": {"station": "kitchen", "inputs": {"milk": 4, "fresh_water": 1}, "outputs": {"cheese": 1}, "seconds": 8, "skill": "cooking", "min_level": 8, "xp": 16, "player_level": 8},
+ "pasta": {"station": "kitchen", "inputs": {"flour": 2, "egg": 1}, "outputs": {"pasta": 2}, "seconds": 8, "skill": "cooking", "min_level": 10, "xp": 20, "player_level": 10},
+ "sausage": {"station": "kitchen", "inputs": {"raw_meat": 2, "berry": 1}, "outputs": {"sausage": 2}, "seconds": 8, "skill": "cooking", "min_level": 10, "xp": 20, "player_level": 10},
+ "honey_pastry": {"station": "kitchen", "inputs": {"flour": 2, "butter": 1, "honey": 1}, "outputs": {"honey_pastry": 1}, "seconds": 8, "skill": "cooking", "min_level": 12, "xp": 30, "player_level": 12},
+ "cheese_pasta": {"station": "kitchen", "inputs": {"pasta": 1, "cheese": 1, "butter": 1}, "outputs": {"cheese_pasta": 1}, "seconds": 8, "skill": "cooking", "min_level": 14, "xp": 36, "player_level": 14},
+ "sausage_stew": {"station": "kitchen", "inputs": {"sausage": 2, "potato": 2, "carrot": 1, "fresh_water": 1}, "outputs": {"sausage_stew": 1}, "seconds": 8, "skill": "cooking", "min_level": 16, "xp": 44, "player_level": 16},
+ "seafood_paella": {"station": "kitchen", "inputs": {"deep_fish": 1, "shore_fish": 1, "corn": 1, "butter": 1}, "outputs": {"seafood_paella": 1}, "seconds": 10, "skill": "cooking", "min_level": 18, "xp": 52, "player_level": 18},
+ "chefs_feast": {"station": "kitchen", "inputs": {"cheese_pasta": 1, "sausage": 1, "truffle": 1, "honey_pastry": 1}, "outputs": {"chefs_feast": 1}, "seconds": 14, "skill": "cooking", "min_level": 25, "xp": 120, "player_level": 25}
 }

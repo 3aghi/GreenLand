@@ -62,6 +62,17 @@
     "size": 1.2,
     "gives_water": true
   },
+  "kitchen_range": {
+    "name_key": "building.kitchen_range",
+    "cost": {
+      "stone": 16,
+      "iron_ingot": 4,
+      "plank": 6
+    },
+    "category": "utility",
+    "size": 1.6,
+    "station": "kitchen"
+  },
   "hut": {
     "name_key": "building.hut",
     "cost": {

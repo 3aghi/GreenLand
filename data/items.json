@@ -2792,5 +2792,117 @@
     "warmth": 6,
     "durability": 420,
     "icon": "helmet"
+  },
+  "butter": {
+    "name_key": "item.butter",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/bread",
+    "weight": 0.2
+  },
+  "cheese": {
+    "name_key": "item.cheese",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/bread",
+    "weight": 0.3,
+    "food": 20,
+    "heal": 3,
+    "effects": {
+      "well_fed": 120
+    }
+  },
+  "pasta": {
+    "name_key": "item.pasta",
+    "category": "material",
+    "rarity": "common",
+    "stack": 99,
+    "icon": "items/bread",
+    "weight": 0.2
+  },
+  "sausage": {
+    "name_key": "item.sausage",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 99,
+    "icon": "items/bread",
+    "weight": 0.3,
+    "food": 24,
+    "heal": 4,
+    "effects": {
+      "well_fed": 120
+    }
+  },
+  "honey_pastry": {
+    "name_key": "item.honey_pastry",
+    "category": "food",
+    "rarity": "uncommon",
+    "stack": 50,
+    "icon": "items/bread",
+    "weight": 0.3,
+    "food": 45,
+    "heal": 10,
+    "effects": {
+      "well_fed": 300,
+      "regen": 30
+    }
+  },
+  "cheese_pasta": {
+    "name_key": "item.cheese_pasta",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 50,
+    "icon": "items/bread",
+    "weight": 0.3,
+    "food": 55,
+    "heal": 16,
+    "effects": {
+      "well_fed": 360
+    }
+  },
+  "sausage_stew": {
+    "name_key": "item.sausage_stew",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 50,
+    "icon": "items/bread",
+    "weight": 0.3,
+    "food": 60,
+    "heal": 20,
+    "effects": {
+      "well_fed": 420,
+      "strength": 60
+    }
+  },
+  "seafood_paella": {
+    "name_key": "item.seafood_paella",
+    "category": "food",
+    "rarity": "rare",
+    "stack": 50,
+    "icon": "items/bread",
+    "weight": 0.3,
+    "food": 62,
+    "heal": 22,
+    "effects": {
+      "well_fed": 480,
+      "swift": 90
+    }
+  },
+  "chefs_feast": {
+    "name_key": "item.chefs_feast",
+    "category": "food",
+    "rarity": "epic",
+    "stack": 20,
+    "icon": "items/bread",
+    "weight": 0.3,
+    "food": 85,
+    "heal": 45,
+    "effects": {
+      "well_fed": 1200,
+      "regen": 120,
+      "strength": 120
+    }
   }
 }

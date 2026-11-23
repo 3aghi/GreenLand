@@ -259,3 +259,6 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 ## 2026-11-24 — Water pump (Nova P1 farm upgrade)
 - New building `water_pump` (plank 4, iron_ingot 2, rope 2): crop fields within 14 m grow 1.4x faster (stacks with rain). `FarmingSystem.irrigated()`; icon, placeholder model, solid radius, en/fa names; test in test_taming_farming.
 - Tests 9336 passed / 0 failed; check_all OK. RELEASE_NOTES_FA.md pushed earlier.
+
+## 2026-11-24 — Advanced kitchen
+- New station building `kitchen_range` (stone 16, iron 4, plank 6). Recipes: butter, cheese, pasta, sausage (intermediates) -> honey_pastry, cheese_pasta, sausage_stew, seafood_paella -> chefs_feast (needs truffle; lvl 25). Icons/loc/model/solid radius; test chain in test_taming_farming. 9404 passed.

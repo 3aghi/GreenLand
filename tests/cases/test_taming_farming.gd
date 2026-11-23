@@ -66,3 +66,19 @@ func run(t: TestCtx) -> void:
 	var far: int = FarmingSystem._grow_ticks(farm, data.get_def("crops", "wheat_seed"), far_field)
 	t.check(wet < plain, "irrigated field grows faster")
 	t.eq(far, plain, "a field out of pump range is unchanged")
+
+	# advanced kitchen: the range unlocks multi-step dishes (milk -> butter/cheese -> pasta -> feast)
+	var chef := Simulation.new(data)
+	chef.add_player("c", "Chef")
+	var cp: Dictionary = chef.world.players["c"]
+	cp["level"] = 30
+	cp["skills"] = {"cooking": 30}
+	cp["inv"] = {"stone": 16, "iron_ingot": 4, "plank": 6, "milk": 10, "fresh_water": 2, "flour": 4, "egg": 1, "honey": 1, "raw_meat": 2, "berry": 1, "truffle": 1, "gl_copper_ingot": 1}
+	var no_range := chef.submit("c", {"type": Ids.CMD_COOK, "recipe_id": "pasta"})
+	t.eq(str(no_range.get("error", "")), "station_required", "pasta needs the range")
+	var range_placed := chef.submit("c", {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "kitchen_range", "pos": cp["pos"] + Vector3(2, 0, 0), "yaw": 0.0})
+	t.check(bool(range_placed.get("ok", false)), "kitchen range placed: %s" % str(range_placed))
+	chef.rng.seed = 1
+	for rid in ["butter", "butter", "cheese", "pasta", "sausage", "honey_pastry", "cheese_pasta", "chefs_feast"]:
+		var cooked := chef.submit("c", {"type": Ids.CMD_COOK, "recipe_id": rid})
+		t.check(bool(cooked.get("ok", false)), "cook %s: %s" % [rid, str(cooked)])
