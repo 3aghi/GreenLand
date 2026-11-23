@@ -83,10 +83,23 @@ static func _plots(sim: Simulation, structure: Dictionary) -> Array:
 	structure["plots"] = plots
 	return plots
 
-static func _grow_ticks(sim: Simulation, seed_def: Dictionary) -> int:
+const PUMP_RADIUS := 14.0
+const PUMP_SPEEDUP := 1.4
+
+## True when a water pump stands within PUMP_RADIUS of the field (irrigation speeds crops up).
+static func irrigated(sim: Simulation, structure: Dictionary) -> bool:
+	var spos: Vector3 = structure.get("pos", Vector3.ZERO)
+	for sid in sim.world.structures:
+		var other: Dictionary = sim.world.structures[sid]
+		if str(other.get("building_id", "")) != "water_pump": continue
+		if (other.get("pos", Vector3.ZERO) as Vector3).distance_to(spos) <= PUMP_RADIUS: return true
+	return false
+
+static func _grow_ticks(sim: Simulation, seed_def: Dictionary, structure: Dictionary = {}) -> int:
 	var seconds := float(seed_def.get("grow_seconds", 90.0))
 	var weather := str(sim.world.flags.get("weather", "clear"))
 	if weather == "rain" or weather == "storm": seconds /= 1.5
+	if not structure.is_empty() and irrigated(sim, structure): seconds /= PUMP_SPEEDUP
 	return maxi(1, int(seconds * Simulation.TICK_RATE))
 
 ## Plant into empty plots (preferred_seed first) and harvest ripe plots. Returns ok if anything happened.
@@ -128,7 +141,7 @@ static func interact(sim: Simulation, pid: String, structure: Dictionary, prefer
 					break
 		if seed_id.is_empty(): break
 		InventoryOps.remove(player["inv"], seed_id, 1)
-		plots[i] = {"seed": seed_id, "stage": 1, "planted": sim.world.tick, "grow_ticks": _grow_ticks(sim, sim.data.get_def("crops", seed_id))}
+		plots[i] = {"seed": seed_id, "stage": 1, "planted": sim.world.tick, "grow_ticks": _grow_ticks(sim, sim.data.get_def("crops", seed_id), structure)}
 		planted += 1
 	if harvested == 0 and planted == 0: return Simulation.fail("nothing_to_do")
 	structure["plots"] = plots

@@ -8,7 +8,7 @@ class_name BuildingIcons
 extends RefCounted
 
 const S := preload("res://src/ui/item_icon_shapes.gd")
-const KNOWN := ["campfire", "workbench", "furnace", "garden", "well", "hut", "storage_chest", "animal_pen", "dock", "wood_foundation",
+const KNOWN := ["campfire", "workbench", "furnace", "garden", "well", "water_pump", "hut", "storage_chest", "animal_pen", "dock", "wood_foundation",
 	"wood_wall", "wood_roof", "wood_door", "anvil", "bed", "stone_wall", "fence", "crop_field", "mill", "alchemy_table", "beacon",
 	"hearth_cornerstone", "aquarium", "sleeping_bag", "home_sign", "portal_shop", "map_portal", "window_wood", "boat_dock", "boss_altar",
 	"dungeon_door", "dungeon_exit", "dungeon_entrance", "vessel_skiff", "vessel_sloop", "vessel_galleon", "vessel_steam_car",
@@ -74,6 +74,9 @@ static func _paint(ci, id: String, a, b, c, al) -> void:
 		"well":
 			S._rect(ci, Rect2(-0.6, 0.0, 1.2, 0.75), Color("#9A9A92"), al); S._rect(ci, Rect2(-0.45, 0.1, 0.9, 0.2), Color("#4A9BD9"), al, false)
 			S._ln(ci, Vector2(-0.6, 0.0), Vector2(-0.6, -0.7), a, 0.1, al); S._ln(ci, Vector2(0.6, 0.0), Vector2(0.6, -0.7), a, 0.1, al); S._poly(ci, [Vector2(-0.85, -0.65), Vector2(0, -0.95), Vector2(0.85, -0.65)], b, al)
+		"water_pump":
+			S._rect(ci, Rect2(-0.35, -0.1, 0.7, 0.8), Color("#6E7378"), al); S._ln(ci, Vector2(0, -0.1), Vector2(0, -0.8), Color("#8A8F94"), 0.22, al)
+			S._ln(ci, Vector2(0, -0.8), Vector2(0.7, -0.8), Color("#8A8F94"), 0.18, al); S._ln(ci, Vector2(0.7, -0.8), Vector2(0.7, -0.35), Color("#4A9BD9"), 0.12, al)
 		"hut": _house(ci, a, Color("#B98A3E"), c, al)
 		"storage_chest":
 			S._rect(ci, Rect2(-0.8, -0.1, 1.6, 0.8), a, al); S._poly(ci, [Vector2(-0.8, -0.1), Vector2(-0.6, -0.55), Vector2(0.6, -0.55), Vector2(0.8, -0.1)], b, al); S._rect(ci, Rect2(-0.1, -0.1, 0.2, 0.3), Color("#F2C94C"), al)

@@ -255,3 +255,7 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - MusicDirector.track_at: per-island themes (15 islands), new tracks grove/valhalla/boss (tools/music/tracks.py), boss fight theme with hysteresis. 
 - Lumera: TerrainSampler._sky_isle_height (atoll + 7 pillars); test_sky_pillars. Rendered atoll and pillar wall.
 - Chimera (lion+goat head+wings+snake tail) and Hearth Valkyrie procedural models, rendered via GL_SPAWN. Tests 9225+/0.
+
+## 2026-11-24 — Water pump (Nova P1 farm upgrade)
+- New building `water_pump` (plank 4, iron_ingot 2, rope 2): crop fields within 14 m grow 1.4x faster (stacks with rain). `FarmingSystem.irrigated()`; icon, placeholder model, solid radius, en/fa names; test in test_taming_farming.
+- Tests 9336 passed / 0 failed; check_all OK. RELEASE_NOTES_FA.md pushed earlier.

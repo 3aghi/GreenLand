@@ -43,3 +43,26 @@ func run(t: TestCtx) -> void:
 	sim.world.structures[pen_id]["last_farm_tick"] = -100000
 	for i in 70: sim.step()
 	t.eq(int(player["inv"].get("egg", 0)), eggs_before, "a hungry hen lays nothing")
+
+	# a water pump near a crop field irrigates it: shorter grow time, and not for far-away fields
+	var farm := Simulation.new(data)
+	farm.add_player("f", "Farmer")
+	var fp: Dictionary = farm.world.players["f"]
+	fp["inv"] = {"soil": 12, "plank": 12, "iron_ingot": 2, "rope": 2, "wheat_seed": 8}
+	fp["level"] = 10
+	var base: Vector3 = fp["pos"]
+	fp["pos"] = base
+	var placed := farm.submit("f", {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "crop_field", "pos": base + Vector3(4, 0, 0), "yaw": 0.0})
+	t.check(bool(placed.get("ok", false)), "field placed: %s" % str(placed))
+	var fields: Array = []
+	for sid in farm.world.structures:
+		if str(farm.world.structures[sid].get("building_id", "")) == "crop_field": fields.append(farm.world.structures[sid])
+	var far_field := {"pos": (fields[0]["pos"] as Vector3) + Vector3(30, 0, 0)}
+	var plain: int = FarmingSystem._grow_ticks(farm, data.get_def("crops", "wheat_seed"), fields[0])
+	fp["pos"] = fields[0]["pos"]
+	var pump := farm.submit("f", {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "water_pump", "pos": fields[0]["pos"] + Vector3(3, 0, 0), "yaw": 0.0})
+	t.check(bool(pump.get("ok", false)), "water pump placed: %s" % str(pump))
+	var wet: int = FarmingSystem._grow_ticks(farm, data.get_def("crops", "wheat_seed"), fields[0])
+	var far: int = FarmingSystem._grow_ticks(farm, data.get_def("crops", "wheat_seed"), far_field)
+	t.check(wet < plain, "irrigated field grows faster")
+	t.eq(far, plain, "a field out of pump range is unchanged")

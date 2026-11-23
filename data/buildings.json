@@ -51,6 +51,17 @@
     "size": 1.5,
     "gives_water": true
   },
+  "water_pump": {
+    "name_key": "building.water_pump",
+    "cost": {
+      "plank": 4,
+      "iron_ingot": 2,
+      "rope": 2
+    },
+    "category": "production",
+    "size": 1.2,
+    "gives_water": true
+  },
   "hut": {
     "name_key": "building.hut",
     "cost": {
