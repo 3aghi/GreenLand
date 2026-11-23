@@ -77,6 +77,9 @@ func clear_model() -> void:
 
 func _set_model(model: Node3D, scale_factor: float) -> void:
 	clear_model()
+	if _stage == null:      # not built yet (panel not ready) — drop the model instead of crashing
+		model.queue_free()
+		return
 	_model = model
 	_model.scale = Vector3.ONE * scale_factor
 	_model.rotation.y = PI
