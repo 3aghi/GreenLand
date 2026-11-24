@@ -51,6 +51,13 @@ func _ready() -> void:
 	var stock := Button.new(); stock.text = Localization.tr_key("ui.add_fish"); stock.pressed.connect(_stock_fish); _body.add_child(stock)
 	_tank_fish_select = OptionButton.new(); _body.add_child(_tank_fish_select)
 	var collect := Button.new(); collect.text = Localization.tr_key("ui.remove_fish"); collect.pressed.connect(_collect_fish); _body.add_child(collect)
+	_add_section(Localization.tr_key("ui.ai_players"), Localization.tr_key("ui.ai_players_hint"))
+	var ai_row := HBoxContainer.new(); _body.add_child(ai_row)
+	for stance in ["friend", "enemy", "neutral"]:
+		var b := Button.new(); b.text = Localization.tr_key("ui.ai_" + stance); b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(_send.bind({"type": "ai_spawn", "stance": stance}))
+		ai_row.add_child(b)
+	var dismiss := Button.new(); dismiss.text = Localization.tr_key("ui.ai_dismiss"); dismiss.pressed.connect(_send.bind({"type": "ai_dismiss"})); _body.add_child(dismiss)
 	_body.add_child(PanelKit.close_button(self))
 
 func _add_section(title: String, desc: String) -> void:

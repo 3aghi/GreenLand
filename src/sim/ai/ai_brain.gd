@@ -436,6 +436,7 @@ static func _lifestyle(sim: Simulation, pid: String, a: Dictionary, centre: Vect
 				return
 		"gather":
 			if _gather_step(sim, pid, a, step, origin, span): return
+	if _make_camp(sim, pid, a): return
 	# nothing planned: take whatever resource is closest, else wander
 	var map_id := int(p.get("map_id", 1))
 	var nid := _nearest(sim, sim.world.nodes, pos, 2.6, func(n): return bool(n.get("alive", true)) and not a["bad_nodes"].has(str(n.get("id", ""))))
@@ -462,6 +463,21 @@ static func _equip_for(sim: Simulation, pid: String, a: Dictionary, ntype: Strin
 		var d := sim.data.get_def("items", str(it))
 		if str(d.get("tool", "")) == kind and int(d.get("tier", 0)) > bt and int(p["inv"][it]) > 0: best = str(it); bt = int(d.get("tier", 0))
 	if best != "": _cmd(sim, pid, a, {"type": Ids.CMD_EQUIP, "item_id": best, "slot": "tool"})
+
+## A lived-in look: when it has the materials and no campfire is within 40 m, set one down (at most once every 5 minutes).
+static func _make_camp(sim: Simulation, pid: String, a: Dictionary) -> bool:
+	if sim.world.tick < int(a.get("next_camp", 0)): return false
+	var p: Dictionary = sim.world.players[pid]
+	var cost: Dictionary = sim.data.get_def("buildings", "campfire").get("cost", {})
+	for it in cost:
+		if InventoryOps.count(p["inv"], str(it)) < int(cost[it]): return false
+	a["next_camp"] = sim.world.tick + 20 * 300
+	if _near_building(sim, p, "campfire", 40.0): return false
+	for off in [Vector3(2.5, 0, 0), Vector3(-3.5, 0, 2), Vector3(0, 0, 4.5)]:
+		if bool(_cmd(sim, pid, a, {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "campfire", "pos": _pos(p) + off, "yaw": 0.0}).get("ok", false)):
+			a["stats"]["builds"] += 1
+			return true
+	return false
 
 static func _wander(sim: Simulation, a: Dictionary, origin: Vector3, radius: float) -> void:
 	if a["dest"].size() == 2 and sim.world.tick < int(a["wander_until"]): return
