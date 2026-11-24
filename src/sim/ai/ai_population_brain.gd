@@ -495,8 +495,8 @@ static func _execute_plan(sim: Simulation, pid: String, state: Dictionary, step:
 		"gather":
 			return AiBrain._gather_step(sim, pid, state, step, player.get("pos", Vector3.ZERO), 120.0)
 		"craft":
-			var result := sim.submit(pid, {"type": Ids.CMD_CRAFT, "recipe_id": str(step.get("recipe", "")), "count": 1})
-			if bool(result.get("ok", false)):
+			var craft_result := sim.submit(pid, {"type": Ids.CMD_CRAFT, "recipe_id": str(step.get("recipe", "")), "count": 1})
+			if bool(craft_result.get("ok", false)):
 				state["stats"]["crafts"] = int(state["stats"].get("crafts", 0)) + 1
 				return true
 			state["blocked"][str(step.get("recipe", ""))] = sim.world.tick + 1200
@@ -504,8 +504,8 @@ static func _execute_plan(sim: Simulation, pid: String, state: Dictionary, step:
 		"station":
 			var here: Vector3 = player.get("pos", Vector3.ZERO)
 			for offset in [Vector3(2.5, 0, 0), Vector3(-3.5, 0, 2), Vector3(0, 0, 4.5), Vector3(5, 0, -3)]:
-				var result := sim.submit(pid, {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": str(step.get("building", "")), "pos": here + offset, "yaw": 0.0})
-				if bool(result.get("ok", false)):
+				var station_result := sim.submit(pid, {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": str(step.get("building", "")), "pos": here + offset, "yaw": 0.0})
+				if bool(station_result.get("ok", false)):
 					state["stats"]["builds"] = int(state["stats"].get("builds", 0)) + 1
 					return true
 			return false
