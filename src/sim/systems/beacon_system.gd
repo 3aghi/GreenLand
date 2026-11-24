@@ -135,7 +135,7 @@ func _cmd_travel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var cost := int(cfg.get("base_cost", 2)) + mini(int(dist / 50.0) * int(cfg.get("cost_per_50m", 1)), int(cfg.get("max_distance_cost", 60)))
 	if not near_any:
 		cost += int(cfg.get("remote_surcharge", 5))
-	if not InventoryOps.remove(player["inv"], "coin", cost): return Simulation.fail("missing_coins")
+	if not Currency.pay(player["inv"], cost): return Simulation.fail("missing_coins")
 	player["pos"] = Vector3(dest.x + 2.0, TerrainSampler.height_at(sim.world.world_seed, dest.x + 2.0, dest.z), dest.z)
 	player["last_move_tick"] = sim.world.tick
 	player["travel_ready_tick"] = sim.world.tick + int(float(cfg.get("travel_cooldown_s", 10.0)) * Simulation.TICK_RATE)

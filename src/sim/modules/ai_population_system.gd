@@ -93,6 +93,7 @@ static func _ensure_population(sim: Simulation, population: Dictionary) -> void:
 			agents[ai_id]["colony"] = AiColony.colony_of(index)
 			var player := sim.add_player(ai_id, str(profile.get("name", "GreenLand AI")), str(profile.get("gender", "male")))
 			player["is_ai"] = true
+			AiMarket.endow(player)
 			player["ai_population"] = true
 			player["ai_role"] = str(profile.get("role", "gatherer"))
 			player["pvp"] = false

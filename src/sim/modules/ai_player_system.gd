@@ -50,6 +50,7 @@ static func spawn(sim: Simulation, owner: String, stance: String, ai_name: Strin
 	sim.add_player(pid, ai_name, gender, outfit)
 	var p: Dictionary = sim.world.players[pid]
 	p["is_ai"] = true
+	AiMarket.endow(p)                                    # 100 gold to start, like a person with savings
 	var home: Dictionary = sim.world.players.get(owner, {})
 	if not home.is_empty():
 		var an := sim.rng.randf() * TAU

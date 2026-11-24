@@ -127,6 +127,8 @@ static func _think(sim: Simulation, pid: String, state: Dictionary) -> void:
 		state["next_gear"] = sim.world.tick + 600
 		AiBrain._gear_up(sim, pid, state)
 
+	if AiMarket.step(sim, pid, state):
+		return
 	# Finish the house once started: committed building work continues until the commitment window ends.
 	if str(state.get("current_activity", "")) == "build" and sim.world.tick < int(state.get("activity_until", 0)) and not _home_done(sim, state):
 		if _colony_home(sim, pid, state):
@@ -193,7 +195,7 @@ static func _rank_activities(sim: Simulation, pid: String, state: Dictionary) ->
 			"market":
 				score = 17.0 + float(traits.get("market_awareness", 50)) * 0.16 + float(traits.get("negotiation", 50)) * 0.08
 				if role in ["trader", "shopper"]: score += 25.0
-				if InventoryOps.count(player.get("inv", {}), "coin") < 12: score += 8.0
+				if Currency.total(player.get("inv", {})) < 12: score += 8.0
 			"combat":
 				score = 8.0 + float(traits.get("combat_skill", 50)) * 0.12 + float(traits.get("courage", 50)) * 0.10 + float(traits.get("aggression", 50)) * 0.08
 				if role in ["hunter", "boss_raider"]: score += 18.0
@@ -616,7 +618,7 @@ static func _market_sell(sim: Simulation, pid: String, state: Dictionary) -> boo
 	var best_score := -1.0
 	for item_value in player.get("inv", {}).keys():
 		var item_id := str(item_value)
-		if item_id == "coin" or not sim.data.has_def("items", item_id):
+		if Currency.is_currency(item_id) or not sim.data.has_def("items", item_id):
 			continue
 		var item_def := sim.data.get_def("items", item_id)
 		if not str(item_def.get("slot", "")).is_empty() or bool(item_def.get("quest", false)) or item_id in desired:
@@ -646,7 +648,7 @@ static func _market_buy_item(sim: Simulation, pid: String, state: Dictionary, it
 		return false
 	var player: Dictionary = sim.world.players[pid]
 	var shop := _best_shop(sim, pid, item_id, "sells", true)
-	if shop.is_empty() or InventoryOps.count(player["inv"], "coin") < int(shop.get("price", 0)):
+	if shop.is_empty() or Currency.total(player["inv"]) < int(shop.get("price", 0)):
 		return false
 	return _trade_at_shop(sim, pid, state, shop, item_id, "buy", 1)
 
@@ -660,7 +662,7 @@ static func _market_buy(sim: Simulation, pid: String, state: Dictionary) -> bool
 		if shop.is_empty():
 			return _pursue(sim, pid, state, item_id, 1)
 		var price := int(shop.get("price", 0))
-		if InventoryOps.count(player["inv"], "coin") < price:
+		if Currency.total(player["inv"]) < price:
 			if _market_sell(sim, pid, state):
 				return true
 			return _pursue(sim, pid, state, "wood", 4)
@@ -699,7 +701,7 @@ static func _market_arbitrage(sim: Simulation, pid: String, state: Dictionary) -
 		var travel_cost := int(ceil(route_distance * 0.035))
 		var risk_buffer := maxi(2, int(float(low.price) * (0.08 + float(_traits(state).get("caution", 50)) * 0.001)))
 		var margin := gross_margin - travel_cost - risk_buffer
-		if margin > best_margin and (InventoryOps.count(player["inv"], item_id) > 0 or InventoryOps.count(player["inv"], "coin") >= int(low.price) + risk_buffer):
+		if margin > best_margin and (InventoryOps.count(player["inv"], item_id) > 0 or Currency.total(player["inv"]) >= int(low.price) + risk_buffer):
 			best_margin = margin
 			best_item = item_id
 			buy_shop = low

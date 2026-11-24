@@ -29,7 +29,7 @@
     "xp": 150,
     "items": {
      "health_potion": 3,
-     "gold_coin": 2
+     "silver_coin": 2
     }
    }
   },
@@ -62,7 +62,7 @@
     "xp": 600,
     "items": {
      "frost_salt": 3,
-     "gold_coin": 5
+     "silver_coin": 5
     }
    }
   },
@@ -95,7 +95,7 @@
     "xp": 1200,
     "items": {
      "ember_crystal": 3,
-     "gold_coin": 8
+     "silver_coin": 8
     }
    }
   },
@@ -118,7 +118,7 @@
     "xp": 120,
     "items": {
      "shell": 4,
-     "gold_coin": 1
+     "silver_coin": 1
     }
    }
   },
@@ -146,7 +146,7 @@
     "xp": 300,
     "items": {
      "sky_ore": 3,
-     "gold_coin": 3
+     "silver_coin": 3
     }
    }
   },
@@ -169,7 +169,7 @@
     "xp": 350,
     "items": {
      "glow_pearl": 3,
-     "gold_coin": 3
+     "silver_coin": 3
     }
    }
   },
@@ -192,7 +192,7 @@
     "xp": 500,
     "items": {
      "star_shard": 3,
-     "gold_coin": 4
+     "silver_coin": 4
     }
    }
   },
@@ -215,7 +215,7 @@
     "xp": 1000,
     "items": {
      "frostfang_shard": 3,
-     "gold_coin": 6
+     "silver_coin": 6
     }
    }
   },
@@ -238,7 +238,7 @@
     "xp": 1500,
     "items": {
      "storm_glass": 3,
-     "gold_coin": 8
+     "silver_coin": 8
     }
    }
   },
@@ -261,7 +261,7 @@
     "xp": 3000,
     "items": {
      "origin_core": 3,
-     "gold_coin": 15
+     "silver_coin": 15
     }
    }
   },
@@ -289,7 +289,7 @@
     "xp": 900,
     "items": {
      "crystal": 3,
-     "gold_coin": 6
+     "silver_coin": 6
     }
    }
   },
@@ -317,7 +317,7 @@
     "xp": 1500,
     "items": {
      "ember_crystal": 3,
-     "gold_coin": 10,
+     "silver_coin": 10,
      "chimera_hide": 2
     }
    }
@@ -346,7 +346,7 @@
     "xp": 1100,
     "items": {
      "shell": 6,
-     "gold_coin": 8
+     "silver_coin": 8
     }
    }
   },
@@ -374,7 +374,7 @@
     "xp": 800,
     "items": {
      "honey": 4,
-     "gold_coin": 6
+     "silver_coin": 6
     }
    }
   },
@@ -402,7 +402,7 @@
     "xp": 2500,
     "items": {
      "valkyrie_feather": 3,
-     "gold_coin": 15
+     "silver_coin": 15
     }
    }
   }

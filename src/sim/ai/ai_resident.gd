@@ -70,6 +70,8 @@ static func think(sim: Simulation, pid: String, a: Dictionary) -> void:
 			a["pause_until"] = sim.world.tick + 20 * sim.rng.randi_range(2, 6)
 			p["yaw"] = float(p.get("yaw", 0.0)) + sim.rng.randf_range(-1.6, 1.6)       # looks around
 			return
+	# 3b. the online market: sell spare goods, buy what I can use (people's listings too)
+	if AiMarket.step(sim, pid, a): return
 	# 4. people: orders and company
 	var friend_id := _company(sim, pid, a)
 	if _follow_orders(sim, pid, a, friend_id): return

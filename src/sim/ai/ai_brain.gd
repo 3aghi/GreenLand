@@ -63,6 +63,7 @@ static func think(sim: Simulation, pid: String, a: Dictionary) -> void:
 	if sim.world.tick >= int(a["next_gear"]):
 		a["next_gear"] = sim.world.tick + 600
 		_gear_up(sim, pid, a)
+	if str(a["stance"]) != "resident" and AiMarket.step(sim, pid, a): return
 	match str(a["stance"]):
 		"resident": AiResident.think(sim, pid, a)
 		"friend": _friend(sim, pid, a)
@@ -322,7 +323,7 @@ static func _shop_step(sim: Simulation, pid: String, a: Dictionary, step: Dictio
 		return
 	clear_dest(a)
 	var price := int(sim.data.get_def("shops", sid).get("sells", {}).get(str(step["item"]), 0))
-	if InventoryOps.count(p["inv"], "coin") >= price:
+	if Currency.can_afford(p["inv"], price):
 		if bool(_cmd(sim, pid, a, {"type": Ids.CMD_SHOP_BUY, "shop_id": sid, "item_id": str(step["item"]), "count": 1}).get("ok", false)): a["stats"]["buys"] = int(a["stats"].get("buys", 0)) + 1
 		return
 	var buys: Dictionary = sim.data.get_def("shops", sid).get("buys", {})

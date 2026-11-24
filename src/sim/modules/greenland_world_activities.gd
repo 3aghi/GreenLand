@@ -81,7 +81,7 @@ func _treasure_search(sim: Simulation, pid: String, _cmd: Dictionary) -> Diction
 	if marker == Vector3.ZERO: return Simulation.fail("decode_treasure_map_first")
 	if Vector2(pos.x - marker.x, pos.z - marker.z).length() > TREASURE_REACH:
 		return Simulation.fail("treasure_not_here")
-	var loot := {"gold_coin": sim.rng.randi_range(8, 18), "iron_ore": sim.rng.randi_range(2, 5)}
+	var loot := {"silver_coin": sim.rng.randi_range(8, 18), "iron_ore": sim.rng.randi_range(2, 5)}
 	if sim.rng.randf() < 0.25: loot["moonbloom"] = 1
 	if sim.rng.randf() < 0.12: loot["treasure_scroll"] = 1
 	for item in loot: InventoryOps.add(p["inv"], str(item), int(loot[item]))

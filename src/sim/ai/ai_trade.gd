@@ -8,20 +8,23 @@ class_name AiTrade
 extends RefCounted
 
 const RARITY_BASE := {"common": 3, "uncommon": 10, "rare": 30, "epic": 90, "legendary": 300}
-const KEEP := ["coin", "waterskin", "large_waterskin", "bandage", "health_potion", "fishing_rod"]
+const KEEP := ["coin", "silver_coin", "gold_coin", "waterskin", "large_waterskin", "bandage", "health_potion", "fishing_rod"]
 const REACH := 12.0
 
 static func base_price(sim: Simulation, item: String) -> int:
+	return base_price_data(sim.data, item)
+
+static func base_price_data(data: GameData, item: String) -> int:
 	var best := 0
-	for sid in sim.data.table("shops"):
-		var def := sim.data.get_def("shops", str(sid))
+	for sid in data.table("shops"):
+		var def := data.get_def("shops", str(sid))
 		var sells: Dictionary = def.get("sells", {})
 		if sells.has(item): best = int(sells[item]) if best == 0 else mini(best, int(sells[item]))
 	if best > 0: return best
-	for sid in sim.data.table("shops"):
-		var buys: Dictionary = sim.data.get_def("shops", str(sid)).get("buys", {})
+	for sid in data.table("shops"):
+		var buys: Dictionary = data.get_def("shops", str(sid)).get("buys", {})
 		if buys.has(item): return maxi(1, int(buys[item]) * 2)
-	return int(RARITY_BASE.get(str(sim.data.get_def("items", item).get("rarity", "common")), 3))
+	return int(RARITY_BASE.get(str(data.get_def("items", item).get("rarity", "common")), 3))
 
 static func ai_near(sim: Simulation, pid: String) -> String:
 	var table := AiBrain.table(sim)
@@ -74,11 +77,11 @@ static func chat_command(sim: Simulation, pid: String, parts: PackedStringArray)
 				AiResident.say(sim, ai_id, a, "این رو نمی‌تونم بفروشم.", "I can't sell that.", 0.6)
 				return ""
 			var cost := maxi(1, roundi(float(base_price(sim, item) * n) * (1.3 - disc)))
-			if InventoryOps.count(me["inv"], "coin") < cost:
+			if not Currency.can_afford(me["inv"], cost):
 				AiResident.say(sim, ai_id, a, "سکهٔ کافی نداری (%d لازمه)." % cost, "You need %d coins." % cost, 0.6)
 				return ""
-			InventoryOps.remove(me["inv"], "coin", cost)
-			InventoryOps.add(ai["inv"], "coin", cost)
+			Currency.pay(me["inv"], cost)
+			Currency.give(ai["inv"], cost)
 			InventoryOps.remove(ai["inv"], item, n)
 			InventoryOps.add(me["inv"], item, n)
 			a["rel"][pid] = float(a["rel"].get(pid, 0.0)) + 3.0
@@ -88,14 +91,14 @@ static func chat_command(sim: Simulation, pid: String, parts: PackedStringArray)
 			if parts.size() < 2: return "/sell <item> [count]"
 			var item2 := parts[1]
 			var n2 := clampi(int(parts[2]) if parts.size() > 2 else 1, 1, 99)
-			if InventoryOps.count(me["inv"], item2) < n2 or item2 == "coin" or sim.data.get_def("items", item2).is_empty():
+			if InventoryOps.count(me["inv"], item2) < n2 or Currency.is_currency(item2) or sim.data.get_def("items", item2).is_empty():
 				return "You do not have that."
 			var pay := maxi(1, roundi(float(base_price(sim, item2) * n2) * (0.5 + disc)))
-			if InventoryOps.count(ai["inv"], "coin") < pay:
+			if not Currency.can_afford(ai["inv"], pay):
 				AiResident.say(sim, ai_id, a, "الان پول کافی ندارم.", "I can't afford that right now.", 0.6)
 				return ""
-			InventoryOps.remove(ai["inv"], "coin", pay)
-			InventoryOps.add(me["inv"], "coin", pay)
+			Currency.pay(ai["inv"], pay)
+			Currency.give(me["inv"], pay)
 			InventoryOps.remove(me["inv"], item2, n2)
 			InventoryOps.add(ai["inv"], item2, n2)
 			a["rel"][pid] = float(a["rel"].get(pid, 0.0)) + 2.0

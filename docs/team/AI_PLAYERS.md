@@ -30,3 +30,9 @@
 
 ## قدم‌های بعدی
 (انجام شد: بخش «بازیکن هوش مصنوعی» در پنل فعالیت‌ها؛ AI حالا کمپ‌فایر هم می‌سازد.) شخصیت/گفتگوی بیشتر، ساخت پایگاه توسط AI، AI در دانجن/باس، ذخیرهٔ تنظیمات AI در منوی بازی.
+
+## Economy: three coins + online market (Cedar, 2026-11-24)
+- `Currency`: `coin` = bronze (base unit of all data prices), `silver_coin` = 100 bronze, `gold_coin` = 100 silver = 10,000 bronze. All shop/travel/beacon/death-loss maths go through `Currency.total/pay/give` (change is made automatically). Old `gold_coin` loot rewards became `silver_coin` with the same counts so they do not inflate.
+- `MarketSystem` (modules): `CMD_MARKET_LIST/BUY/CANCEL`; anyone lists from the bag at an own unit price (escrow), anyone buys from anywhere, seller is paid at once; state in `flags["market"]`, mirrored to clients. UI: `OnlineMarketUI` (button in the NPC shop panel -> panel id `player_market`).
+- `AiMarket`: every AI starts with 100 gold; about one market action per 40 s: reprice stale listings, buy wanted gear/desired items or anything not above market (human listings included), list spare goods at a greed-dependent ask.
+- Not done yet: AI taming, AI-to-AI haggling/chat about prices, price history, market fee/tax. 100 gold = 1,000,000 bronze is far more than shop prices (2–60 bronze); tune `START_GOLD` if the AI is too rich.

@@ -114,7 +114,7 @@ const FIXED := {
 	"health_potion": ["potion", "#E8484E", "#9E2A32", "#FFD0D0"], "swift_potion": ["potion", "#F2D24B", "#B8963A", "#FFF6C0"],
 	"strength_potion": ["potion", "#F2762E", "#B24A1A", "#FFD0A0"], "regen_potion": ["potion", "#5ED27A", "#2E8F4A", "#D6FFE0"],
 	"frost_lotus_tonic": ["potion", "#7FD0F5", "#3E8FC2", "#E8F8FF"], "recall_scroll": ["scroll", "#EBDDB0", "#B9A56A", "#4F8FD6"],
-	"coin": ["coin", "#C9CED6", "#8A909A", "#F2F4F8"], "gold_coin": ["coin", "#F2C94C", "#B8963A", "#FFF0A0"],
+	"coin": ["coin", "#C9854A", "#8A5424", "#F0C08A"], "silver_coin": ["coin", "#C9CED6", "#8A909A", "#F2F4F8"], "gold_coin": ["coin", "#F2C94C", "#B8963A", "#FFF0A0"],
 	"treasure_map": ["map", "#E3CC94", "#A58A52", "#C4412B"], "raft": ["raft", "#B98A52", "#7A5630", "#CBB27A"],
 	"sleeping_bag": ["sleepingbag", "#4F7AC9", "#2E4E8A", "#E8E2D0"], "home_sign": ["sign", "#B98A52", "#7A5630", "#F2E8C8"],
 	"bed": ["bed", "#B98A52", "#7A5630", "#C9484E"], "floor_wood": ["floor", "#C4905A", "#8A5E34", "#E3BE8B"],

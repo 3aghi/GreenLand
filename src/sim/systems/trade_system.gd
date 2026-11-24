@@ -20,8 +20,7 @@ func _cmd_buy(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if not _near_shop(sim, pid, shop_id): return Simulation.fail("too_far")
 	var price := int(shop["sells"][item_id]) * count
 	var player: Dictionary = sim.world.players[pid]
-	if InventoryOps.count(player["inv"], "coin") < price: return Simulation.fail("not_enough_coins")
-	InventoryOps.remove(player["inv"], "coin", price)
+	if not Currency.pay(player["inv"], price): return Simulation.fail("not_enough_coins")
 	InventoryOps.add(player["inv"], item_id, count)
 	_emit_inventory(sim, pid, player)
 	return Simulation.ok()
@@ -35,7 +34,7 @@ func _cmd_sell(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if not _near_shop(sim, pid, shop_id): return Simulation.fail("too_far")
 	var player: Dictionary = sim.world.players[pid]
 	if not InventoryOps.remove(player["inv"], item_id, count): return Simulation.fail("missing_item")
-	InventoryOps.add(player["inv"], "coin", int(shop["buys"][item_id]) * count)
+	Currency.give(player["inv"], int(shop["buys"][item_id]) * count)
 	_emit_inventory(sim, pid, player)
 	return Simulation.ok()
 

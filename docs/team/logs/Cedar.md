@@ -135,3 +135,6 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Merged `lyra/ai-player-population-50-20261124`; fixed its compile errors; added AiColony (colonies, house plots), auto-start of 12 offline, LOD; tests `test_ai_colonies.gd`; test runner filter `ONLY=<substr>`.
 - Tests adjusted: duel test moved outside sanctuary; octopus test keeps the diver alive (drowning now really kills).
 - Not verified on a phone.
+
+## 2026-11-24 evening — economy
+- Three coins (bronze/silver/gold, x100), online player market (MarketSystem + OnlineMarketUI), AiMarket (100 gold start, list/buy/reprice). Test test_market.gd. Full suite 11771 passed. Not seen on a phone.

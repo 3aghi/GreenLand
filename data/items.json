@@ -1536,11 +1536,19 @@
     "icon": "items/scroll",
     "weight": 0.1
   },
+  "silver_coin": {
+    "name_key": "item.silver_coin",
+    "category": "currency",
+    "rarity": "uncommon",
+    "stack": 9999,
+    "icon": "items/coin",
+    "weight": 0.0
+  },
   "gold_coin": {
     "name_key": "item.gold_coin",
     "category": "currency",
-    "rarity": "uncommon",
-    "stack": 999,
+    "rarity": "rare",
+    "stack": 9999,
     "icon": "items/coin",
     "weight": 0.01
   },

@@ -87,9 +87,9 @@ func _die(sim: Simulation, p: Dictionary) -> void:
 	var death: Dictionary = sim.data.get_def("progression", "death")
 	var death_pos: Vector3 = p.get("pos", Vector3.ZERO)
 	var death_map := int(p.get("map_id", 1))
-	var coins := int(p["inv"].get("coin", 0))
+	var coins := Currency.total(p["inv"])
 	var lost := int(float(coins) * float(death.get("coin_loss_fraction", 0.1)))
-	if lost > 0: InventoryOps.remove(p["inv"], "coin", lost)
+	if lost > 0: Currency.pay(p["inv"], lost)
 	var dropped := _take_death_inventory(p["inv"], death)
 	var bag_id := ""
 	if not dropped.is_empty():

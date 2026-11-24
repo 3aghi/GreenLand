@@ -20,6 +20,13 @@ func _ready() -> void:
 	column.add_child(title)
 	coin_label = Label.new()
 	column.add_child(coin_label)
+	var online := Button.new()
+	online.text = Localization.tr_key("market.online")
+	online.custom_minimum_size = Vector2(0, 44)
+	online.pressed.connect(func():
+		EventBus.ui_panel_requested.emit("player_market")
+		queue_free())
+	column.add_child(online)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -45,7 +52,8 @@ func refresh() -> void:
 	PanelKit.clear(list)
 	var player: Dictionary = client.mirror.players.get(client.player_id, {})
 	var inv: Dictionary = player.get("inv", {})
-	coin_label.text = "%s: %d" % [Localization.tr_key("item.coin"), int(inv.get("coin", 0))]
+	var money := Currency.split(Currency.total(inv))
+	coin_label.text = "%s %d  %s %d  %s %d" % [Localization.tr_key("item.gold_coin"), int(money["gold"]), Localization.tr_key("item.silver_coin"), int(money["silver"]), Localization.tr_key("item.coin"), int(money["bronze"])]
 	var shop := data.get_def("shops", shop_id)
 	_section(Localization.tr_key("shop.buy_from"), shop.get("sells", {}), Ids.CMD_SHOP_BUY, inv, false)
 	_section(Localization.tr_key("shop.sell_to"), shop.get("buys", {}), Ids.CMD_SHOP_SELL, inv, true)
@@ -65,7 +73,7 @@ func _section(title: String, prices: Dictionary, command: String, inv: Dictionar
 		if need_owned and owned <= 0: continue
 		var tile := ItemTile.for_item(data, str(item_id), owned if need_owned else 0)
 		tile.badge = "%d" % int(prices[item_id]) if not need_owned else "%d×%d" % [owned, int(prices[item_id])]
-		tile.dimmed = (not need_owned) and int(inv.get("coin", 0)) < int(prices[item_id])
+		tile.dimmed = (not need_owned) and Currency.total(inv) < int(prices[item_id])
 		tile.pressed.connect(_trade.bind(command, str(item_id)))
 		grid.add_child(tile)
 

@@ -70,7 +70,7 @@ func _cmd_travel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if int(player.get("level", 1)) < required_level:
 		return Simulation.fail("map_level_too_low")
 	var cost := int(def.get("portal_cost", 3))
-	if cost > 0 and not InventoryOps.remove(player["inv"], "coin", cost):
+	if cost > 0 and not Currency.pay(player["inv"], cost):
 		return Simulation.fail("missing_coins")
 	player["map_id"] = dest
 	var visited: Dictionary = player.get("visited_maps", {})
