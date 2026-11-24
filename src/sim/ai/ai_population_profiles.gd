@@ -101,8 +101,7 @@ static func get_profile(index: int) -> Dictionary:
 static func _quirks(index: int) -> Array:
 	var result: Array = []
 	var first := posmod(index, QUIRKS.size())
-	var second := posmod(int(index / QUIRKS.size()) * 3 + posmod(index * 7, QUIRKS.size()), QUIRKS.size())
-	if second == first: second = (second + 1) % QUIRKS.size()
+	var second := posmod(first + 1 + int(index / QUIRKS.size()), QUIRKS.size())
 	result.append(QUIRKS[first])
 	result.append(QUIRKS[second])
 	return result
