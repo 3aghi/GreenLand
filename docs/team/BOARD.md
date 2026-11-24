@@ -398,3 +398,15 @@ VERIFY / NEXT:
 
 - DONE (Cedar 2026-11-22): Hanieh now uses the owner's `female_character.glb`, auto-rigged (tools/autorig). See TEAM_RIGGING_TASK.md update. Needs the owner's eye on a phone.
 - AI Player (Cedar): /ai friend|enemy|neutral در چت؛ مستندات docs/team/AI_PLAYERS.md
+
+
+## OWNER-AUTHORIZED EXPERIMENTAL BRANCH — 50 CODE-DRIVEN AI PLAYERS (2026-11-24)
+
+- Owner request: audit the existing player AI and prepare 50 persistent, distinct, code-driven player agents on an isolated branch for Claude review; no external LLM/API/model.
+- Branch: `lyra/ai-player-population-50-20261124`, based on main `5db0ecfb36d2b36575603eec753935a8c81eb050`.
+- Audit: existing `AiBrain` already moves real player entities, gathers, crafts through a goal planner, buys from NPC shops, handles survival/death bags, and supports friend/enemy/neutral stances. Missing: population profiles, profession-specific goals, shop price comparison, dedicated farmer/fisher/boss-raider/social behaviors, and population lifecycle.
+- CODED on the branch only: new `AiPopulationProfiles` (50 named profiles, 12 professions, 37 deterministic 0–100 traits), `AiPopulationBrain` (role decision logic reusing existing AI planner and Simulation commands), `AiPopulationSystem` (persistent population and chat controls), `tests/cases/test_ai_population.gd`, and `docs/AI_POPULATION_50.md`.
+- Activation is opt-in with `/ai population start`; pause/status/remove are available. This avoids spawning 50 agents in existing tests or saves without owner intent.
+- No existing Ember-owned AI brain/player-system file, Nova-owned item/economy data, main branch file, or existing gameplay system was modified. This is an owner-authorized cross-domain experiment; Ember and Nova review is requested before integration.
+- LIMITS: NPC prices are static tables, not a dynamic player exchange. Accuracy does not create hit/miss because CombatSystem has no such mechanic. Boss loot remains existing per-killer loot; party distribution is not implemented.
+- STATUS: source committed to the isolated branch; Godot import, test suite, save/reload, visual check, 50-agent performance benchmark, and Android device verification remain WAITING FOR CLAUDE VERIFY. Do not mark as playable or merge to main until those checks pass.
