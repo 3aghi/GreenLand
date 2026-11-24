@@ -1,4 +1,5 @@
-# STATUS: PARTIAL — headless-verified only; not tested on a phone
+# STATUS: PARTIAL
+# NOTE: headless-verified only; not tested on a phone
 extends RefCounted
 
 func _world() -> Simulation:

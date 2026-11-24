@@ -1,4 +1,5 @@
-# STATUS: PARTIAL — headless-verified only; not tested on a phone
+# STATUS: PARTIAL
+# NOTE: headless-verified only; not tested on a phone
 # Auto-registered by Simulation._load_module_systems(); existing AI modules remain unchanged.
 class_name AiPopulationSystem
 extends SimSystem

@@ -1,4 +1,5 @@
-# STATUS: PARTIAL — headless-verified only; not tested on a phone
+# STATUS: PARTIAL
+# NOTE: headless-verified only; not tested on a phone
 # Reuses AiBrain planning/care helpers and sends gameplay actions through Simulation.submit().
 class_name AiPopulationBrain
 extends RefCounted
