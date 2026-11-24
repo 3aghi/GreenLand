@@ -412,3 +412,5 @@ VERIFY / NEXT:
 - STATUS: source committed to the isolated branch; Godot import, test suite, save/reload, visual check, 50-agent performance benchmark, and Android device verification remain WAITING FOR CLAUDE VERIFY. Do not mark as playable or merge to main until those checks pass.
 
 - FOLLOW-UP (2026-11-24, commit 014bc32f12d601f84da88920802666eab6645bd4): intelligence and accuracy are constrained to 1–100 as requested; all other personality traits remain 0–100. Arbitrage now excludes equipped/quest/desired items. GitHub Actions returned no workflow runs for this feature branch; CI is not claimed.
+
+- FOLLOW-UP (2026-11-24, commit 2453b26663c8176831a42f8c1629ed0c04f5e24c): farmer profiles now use only the seven crop seeds defined by data/crops.json.
