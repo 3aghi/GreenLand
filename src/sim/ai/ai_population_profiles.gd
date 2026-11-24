@@ -22,7 +22,7 @@ const FOCUS_BY_ROLE := {
 	"trader": ["wood", "iron_ore", "copper_ingot"],
 	"shopper": ["wood", "berry", "raw_meat"],
 	"crafter": ["stone_axe", "stone_pickaxe", "bandage"],
-	"farmer": ["wheat_seed", "carrot_seed", "gl_blueberry_seed"],
+	"farmer": ["wheat_seed", "carrot_seed", "potato_seed", "pumpkin_seed", "sunpetal_seed", "corn_seed", "soybean_seed"],
 	"fisher": ["fishing_rod", "rope", "bread"],
 	"builder": ["wood", "stone", "plank"],
 	"explorer": ["weathered_map", "treasure_compass", "rope"],
