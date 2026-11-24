@@ -127,3 +127,4 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - آیکن اختصاصی برای همهٔ موجودات (`src/ui/creature_icons.gd`، kind `creature:<id>`، ۱۷ خانوادهٔ سیلوئت + رنگ مخصوص هر موجود، روبان برای *_maiden)؛ لیست پت از آن استفاده می‌کند. ابزار `tools/shot/creature_sheet.tscn` برای دیدن همهٔ آیکن‌ها. تست `test_creature_icons`. هنوز: ردیف‌های کدکس آیکن ندارند.
 - کدکس: تب موجودات/مواد حالا شبکهٔ آیکن است (کشف‌شده = آیکن و نام، ناشناخته = ???).
 - تست smoke: `test_all_visuals_build` — هر node/ساختمان داده یک مدل بصری غیرخالی می‌سازد (۰ مورد خالی).
+- **بازیکن هوش‌مصنوعی** (`src/sim/ai/ai_brain.gd` + `src/sim/modules/ai_player_system.gd`، مستند در `docs/team/AI_PLAYERS.md`): friend/enemy/neutral، چت `/ai friend|enemy|neutral|dismiss|list`، برنامه‌ریز ساخت با ایستگاه/خرید/کیسهٔ مرگ، رعایت Peace/Chaos. ربات soak حالا با همین مغز کار می‌کند (`ai=friend,enemy`). تست `test_ai_players`. روی گوشی/چند‌نفره واقعی تست نشده.
