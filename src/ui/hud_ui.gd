@@ -18,6 +18,7 @@ var minimap: MinimapUI
 var vitals: VitalsUI
 var mount_stamina_bar: MountStaminaUI
 var oxygen_bar: OxygenBarUI
+var hull_bar: HullUI
 var dive_controls: DiveControlsUI
 var hotbar: HotbarUI
 var action_buttons: ActionButtonsUI
@@ -69,6 +70,8 @@ func _ready() -> void:
 	add_child(oxygen_bar)
 	dive_controls = DiveControlsUI.new()
 	add_child(dive_controls)
+	hull_bar = HullUI.new()
+	add_child(hull_bar)
 	var pause := _round("list", 20.0, Vector2(1.0, 0.0), Vector2(-30.0, 104.0), false)
 	pause.kind = "pause"
 	pause.pressed.connect(func(): EventBus.ui_panel_requested.emit("pause"))
@@ -200,6 +203,7 @@ func bind(p_client: GameClient) -> void:
 	mount_stamina_bar.bind(client)
 	oxygen_bar.bind(client)
 	dive_controls.bind(client)
+	hull_bar.bind(client)
 	tutorial.bind(client, Game.data)
 	hotbar.bind(client, Game.data)
 	action_buttons.bind(client)

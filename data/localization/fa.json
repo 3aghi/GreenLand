@@ -56,6 +56,7 @@
   "building.kitchen_range": "اجاق سرآشپز",
   "creature.pirate_skiff": "اسکیف دزدان دریایی",
   "creature.pirate_cutter": "کاتر دزدان دریایی",
+  "ui.hull_repair_needs": "تعمیر به %d تخته و %d طناب نیاز دارد",
   "building.well": "چاه",
   "building.water_pump": "پمپ آب",
   "building.wood_door": "در چوبی",
