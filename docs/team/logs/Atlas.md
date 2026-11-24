@@ -275,3 +275,7 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 - boot.gd smoke test repaired (world no longer origin-centred: gathers the nearest node, per-node tool) -> `godot --headless res://scenes/smoke_test.tscn --quit-after 4000` prints SELF-TEST PASSED.
 - New calm "night" track (tools/music t_night, assets/audio/music/night.ogg, catalog) used on aurelia/pearl_atoll/lumera_sky/dragon_tree_isle/colora_reach after dark; test in test_v058_music.
 - NOT done on purpose: Lyra P2 poly reduction of buttercup/rose/daisy — owner rule is "never reduce triangle counts"; runtime LOD/impostors by Quill already exist.
+
+## 2026-11-24 — Hull bar + repair, menu clearance
+- HullUI (top-centre bar + hammer button, shown while aboard) and CMD_VESSEL_REPAIR (planks = ceil(maxhp/110) + 1 rope -> +30% hull). Tests in test_sea_raids.
+- AppFlow._present caps modal height to viewport-140 and lifts it on short screens so panels stop overlapping the hotbar; bag right column slimmed; activities contract list min height 150->70. Equipment preview "empty" was only the screenshot harness (inventory preview renders the hero).

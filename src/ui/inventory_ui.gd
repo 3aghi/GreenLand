@@ -105,7 +105,7 @@ func _ready() -> void:
 	gear_tabs.add_child(armor_button)
 	preview = ModelPreview.new()
 	preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	preview.custom_minimum_size = Vector2(250, 245)
+	preview.custom_minimum_size = Vector2(250, 125)
 	right.add_child(preview)
 	outfit_label = Label.new()
 	outfit_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -188,7 +188,7 @@ func _refresh_equipment() -> void:
 			tile = ItemTile.for_item(data, item_id, 0)
 			tile.caption = Localization.tr_key("equip." + slot)
 			tile.pressed.connect(_unequip.bind(slot))
-		tile.custom_minimum_size = Vector2(78, 82)
+		tile.custom_minimum_size = Vector2(78, 70)
 		equipment_grid.add_child(tile)
 
 func _slot_icon(slot: String) -> String:
