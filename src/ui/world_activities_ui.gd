@@ -53,7 +53,7 @@ func _ready() -> void:
 	var collect := Button.new(); collect.text = Localization.tr_key("ui.remove_fish"); collect.pressed.connect(_collect_fish); _body.add_child(collect)
 	_add_section(Localization.tr_key("ui.ai_players"), Localization.tr_key("ui.ai_players_hint"))
 	var ai_row := HBoxContainer.new(); _body.add_child(ai_row)
-	for stance in ["friend", "enemy", "neutral"]:
+	for stance in ["resident", "friend", "enemy", "neutral"]:
 		var b := Button.new(); b.text = Localization.tr_key("ui.ai_" + stance); b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_send.bind({"type": "ai_spawn", "stance": stance}))
 		ai_row.add_child(b)

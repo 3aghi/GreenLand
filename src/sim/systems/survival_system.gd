@@ -32,6 +32,9 @@ func tick(sim: Simulation, dt: float) -> void:
 		var food := maxf(0.0, float(p["food"]) - FOOD_DRAIN_PER_S * drain_scale * dt)
 		var water := maxf(0.0, float(p["water"]) - WATER_DRAIN_PER_S * dt)
 		var hp := float(p["hp"])
+		if hp <= 0.0:                      # PvP / combat clamp health to exactly 0: that must be a death, not a regen tick
+			_die(sim, p)
+			continue
 		# Lightweight temperature/wetness survival loop. Heat sources and shelter matter,
 		# while rain and night make exposed travel more dangerous.
 		var weather := str(sim.world.flags.get("weather", "clear"))
@@ -100,6 +103,7 @@ func _die(sim: Simulation, p: Dictionary) -> void:
 		sim.world.flags[DEATH_BAGS_KEY] = bags
 		# Generic mirror_flags keeps the map marker synchronized and survives snapshots.
 		sim.emit_event({"type": "world_state_changed", "mirror_flags": {DEATH_BAGS_KEY: bags.duplicate(true)}})
+	p["last_death_tick"] = sim.world.tick               # AI players read this to notice they died (revenge, stats)
 	p["hp"] = float(p.get("max_hp", Rules.PLAYER_MAX_HP)) * float(death.get("respawn_hp_fraction", 0.6))
 	p["food"] = 50.0
 	p["water"] = 50.0

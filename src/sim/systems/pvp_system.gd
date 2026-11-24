@@ -80,6 +80,8 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if crit: raw *= float(sim.data.get_def("progression", "combat").get("crit_multiplier", 1.75))
 	var damage := roundf(maxf(1.0, raw - float(target_stats.armor) * 0.5))
 	ProgressionSystem.wear(sim, pid, "weapon")
+	target["last_attacker"] = pid                       # lets an AI player remember who beat it (revenge)
+	target["last_attacked_tick"] = sim.world.tick
 	target["hp"] = maxf(0.0, float(target.get("hp", 1.0)) - damage)
 	sim.emit_event({"type": Ids.EVT_PLAYER_HURT, "player": target_id, "damage": damage, "cause": pid})
 	sim.emit_event({"type": Ids.EVT_VITALS, "player": target_id, "hp": target["hp"], "food": target["food"], "water": target["water"], "to": target_id})

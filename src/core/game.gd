@@ -40,6 +40,7 @@ func start_single_player(player_name: String, saved_snapshot: Dictionary = {}, g
 	if not resolved_snapshot.is_empty():
 		world = WorldState.from_dict(resolved_snapshot)
 	var sim := Simulation.new(data, world)
+	if not sim.world.flags.has("ai_auto"): sim.world.flags["ai_auto"] = true      # "AI 3AGHI" joins new worlds (set false once the player dismisses it)
 	var pair := LoopbackTransport.create_pair()
 	host = GameHost.new(sim, pair[0])
 	client = GameClient.new(pair[1])

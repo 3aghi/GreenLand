@@ -17,16 +17,16 @@ func _cmd_chat(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if sim.world.tick < int(player.get("chat_next_tick", 0)): return Simulation.fail("chat_rate_limited")
 	var message := str(cmd.get("text", "")).strip_edges()
 	if message.is_empty(): return Simulation.fail("empty_message")
-	if message.begins_with("/ai"):                       # testing shortcut: /ai friend | enemy | neutral | dismiss | list (AiPlayerSystem)
+	if message.begins_with("/ai") or message.begins_with("/trade") or message.begins_with("/buy") or message.begins_with("/sell"):                       # testing shortcut: /ai friend | enemy | neutral | dismiss | list (AiPlayerSystem)
 		var reply := AiPlayerSystem.chat_command(sim, pid, message)
-		if reply != "":
-			sim.emit_event({"type": Ids.EVT_CHAT, "player": pid, "name": "AI", "text": reply, "to": pid})
-			return Simulation.ok()
+		if reply != "": sim.emit_event({"type": Ids.EVT_CHAT, "player": pid, "name": "AI", "text": reply, "to": pid})
+		return Simulation.ok()
 	if message.length() > MAX_LENGTH: return Simulation.fail("message_too_long")
 	message = _filter_text(message)
 	if message.is_empty(): return Simulation.fail("empty_message")
 	player["chat_next_tick"] = sim.world.tick + RATE_LIMIT_TICKS
 	sim.emit_event({"type": Ids.EVT_CHAT, "player": pid, "name": str(player.get("name", "Player")), "text": message})
+	if not bool(player.get("is_ai", false)): AiResident.on_chat(sim, pid, message)          # AI residents hear and answer
 	return Simulation.ok()
 
 func _filter_text(value: String) -> String:

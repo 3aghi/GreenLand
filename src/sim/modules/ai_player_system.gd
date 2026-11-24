@@ -17,6 +17,12 @@ func setup(sim: Simulation) -> void:
 	sim.register_command("ai_stance", _cmd_stance)
 
 func tick(sim: Simulation, _dt: float) -> void:
+	# "AI 3AGHI" joins every new world together with the first human player (the game sets flags["ai_auto"] when it starts a world)
+	if bool(sim.world.flags.get("ai_auto", false)) and not bool(sim.world.flags.get("ai_auto_done", false)) and sim.world.tick % 40 == 0:
+		var hs := AiResident.humans(sim)
+		if not hs.is_empty():
+			sim.world.flags["ai_auto_done"] = true
+			spawn(sim, hs[0], "resident")
 	if not sim.world.flags.has("ai_players"): return
 	var table := AiBrain.table(sim)
 	for pid in table.keys():
@@ -32,9 +38,16 @@ static func spawn(sim: Simulation, owner: String, stance: String, ai_name: Strin
 	if owner != "" and n >= MAX_PER_OWNER: return ""
 	var idx := table.size() + 1
 	var pid := "ai_%d_%d" % [sim.world.tick, idx]
+	var outfit := "starter"
+	if stance == "resident":
+		var heroes: Array = AiResident.HEROES.keys()
+		var hero := str(heroes[sim.rng.randi_range(0, heroes.size() - 1)])           # picks one of the four main characters, like a person in the lobby
+		gender = str(AiResident.HEROES[hero])
+		outfit = "hero_" + hero
+		if ai_name == "": ai_name = AiResident.NAME
 	if gender == "": gender = "female" if sim.rng.randf() < 0.5 else "male"
 	if ai_name == "": ai_name = str((NAMES_F if gender == "female" else NAMES_M)[sim.rng.randi_range(0, 4)])
-	sim.add_player(pid, ai_name, gender)
+	sim.add_player(pid, ai_name, gender, outfit)
 	var p: Dictionary = sim.world.players[pid]
 	p["is_ai"] = true
 	var home: Dictionary = sim.world.players.get(owner, {})
@@ -47,6 +60,7 @@ static func spawn(sim: Simulation, owner: String, stance: String, ai_name: Strin
 		p["pos"] = at
 		p["map_id"] = int(home.get("map_id", 1))
 	table[pid] = AiBrain.new_state(stance, owner, idx)
+	if stance == "resident": table[pid].merge(AiResident.new_state_extras())
 	return pid
 
 func _owned(sim: Simulation, pid: String, ai_id: String) -> bool:
@@ -69,6 +83,7 @@ func _cmd_dismiss(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		sim.world.players.erase(ai_id)
 		sim.emit_event({"type": Ids.EVT_PLAYER_LEFT, "player": ai_id})
 		removed += 1
+	if removed > 0: sim.world.flags["ai_auto"] = false
 	return Simulation.ok({"removed": removed}) if removed > 0 else Simulation.fail("no_such_ai")
 
 func _cmd_stance(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
@@ -81,10 +96,11 @@ func _cmd_stance(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 ## "/ai friend" ... typed in chat. Returns the reply line for the typist (empty = not an /ai command).
 static func chat_command(sim: Simulation, pid: String, text: String) -> String:
 	var parts := text.strip_edges().split(" ", false)
+	if not parts.is_empty() and parts[0] in ["/trade", "/buy", "/sell"]: return AiTrade.chat_command(sim, pid, parts)
 	if parts.is_empty() or parts[0] != "/ai": return ""
 	var sub := parts[1] if parts.size() > 1 else "help"
 	match sub:
-		"friend", "enemy", "neutral":
+		"friend", "enemy", "neutral", "resident":
 			var id := spawn(sim, pid, sub)
 			return ("AI %s (%s) joined." % [sim.world.players[id]["name"], sub]) if id != "" else "AI limit reached (max %d)." % MAX_PER_OWNER
 		"dismiss":
@@ -93,6 +109,7 @@ static func chat_command(sim: Simulation, pid: String, text: String) -> String:
 				if str(table[ai_id].get("owner", "")) == pid:
 					table.erase(ai_id); sim.world.players.erase(ai_id)
 					sim.emit_event({"type": Ids.EVT_PLAYER_LEFT, "player": ai_id})
+			sim.world.flags["ai_auto"] = false
 			return "AI players dismissed."
 		"list":
 			var lines: Array = []

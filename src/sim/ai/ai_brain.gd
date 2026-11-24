@@ -16,7 +16,7 @@ extends RefCounted
 const MOVE_EVERY := 5                 # ticks between steps (4 Hz -> smooth remote movement)
 const THINK_EVERY := 20               # ticks between decisions (1 Hz)
 const STEP := 0.6                     # metres per step (2.4 m/s, well under every speed limit)
-const STANCES := ["neutral", "friend", "enemy"]
+const STANCES := ["neutral", "friend", "enemy", "resident"]
 const GOALS := ["stone_axe", "stone_pickaxe", "bandage", "iron_pickaxe", "iron_axe", "iron_sword", "copper_ingot", "steel_sword"]
 const GEAR_SLOTS := ["weapon", "head", "chest", "legs", "feet", "tool"]
 const TAUNTS := ["Your days are numbered.", "I see you.", "Turn around.", "Not so brave now?", "This land is mine."]
@@ -40,16 +40,31 @@ static func tick(sim: Simulation, pid: String, a: Dictionary) -> void:
 	if (t + int(a["phase"])) % MOVE_EVERY == 0: _advance(sim, pid, a)
 	if (t + int(a["phase"])) % THINK_EVERY == 0: think(sim, pid, a)
 
+static func _note_death(sim: Simulation, pid: String, a: Dictionary, p: Dictionary) -> void:
+	var dt := int(p.get("last_death_tick", -1))
+	if dt < 0 or dt == int(a.get("seen_death", -1)): return
+	a["seen_death"] = dt
+	a["stats"]["deaths"] += 1
+	var killer := str(p.get("last_attacker", ""))
+	if killer != "" and dt - int(p.get("last_attacked_tick", -99999)) < 20 * 45 and sim.world.players.has(killer):
+		a["revenge"] = {"who": killer, "until": sim.world.tick + 20 * 900}      # re-arm at once, fight them again when THEY have PvP on
+		var rel: Dictionary = a.get("rel", {})
+		rel[killer] = float(rel.get(killer, 0.0)) - 40.0
+		a["rel"] = rel
+		a["stats"]["revenge_set"] = int(a["stats"].get("revenge_set", 0)) + 1
+
 static func think(sim: Simulation, pid: String, a: Dictionary) -> void:
 	var p: Dictionary = sim.world.players[pid]
+	_note_death(sim, pid, a, p)
 	a["_memo"] = {}
-	p["pvp"] = true                                   # AI players are always "chaos"; Peace/Chaos is enforced by the target's flag
+	if str(a["stance"]) != "resident": p["pvp"] = true      # test AIs are always "chaos"; the resident NEVER raises its own flag (AiResident)
 	if _care(sim, pid, a): return
 	if _recover_bag(sim, pid, a): return
 	if sim.world.tick >= int(a["next_gear"]):
 		a["next_gear"] = sim.world.tick + 600
 		_gear_up(sim, pid, a)
 	match str(a["stance"]):
+		"resident": AiResident.think(sim, pid, a)
 		"friend": _friend(sim, pid, a)
 		"enemy": _enemy(sim, pid, a)
 		_: _lifestyle(sim, pid, a, Vector3.INF, 0.0)
@@ -158,7 +173,6 @@ static func _recover_bag(sim: Simulation, pid: String, a: Dictionary) -> bool:
 		if not seen.has(bid):
 			seen[bid] = true
 			a["seen_bags"] = seen
-			a["stats"]["deaths"] += 1
 		if int(bag.get("map_id", 1)) != int(p.get("map_id", 1)) or float(p.get("hp", 100.0)) < 40.0: continue
 		var bp: Vector3 = bag["pos"]
 		if _flat(bp, _pos(p)) > 2.5:
@@ -413,29 +427,7 @@ static func _lifestyle(sim: Simulation, pid: String, a: Dictionary, centre: Vect
 		step = plan(sim, p, a, str(goals[k]))
 		if str(step["do"]) != "done" and str(step["do"]) != "blocked": break
 		step = {"do": "done"}
-	match str(step["do"]):
-		"craft":
-			var r := _cmd(sim, pid, a, {"type": Ids.CMD_CRAFT, "recipe_id": str(step["recipe"]), "count": 1})
-			if bool(r.get("ok", false)): a["stats"]["crafts"] += 1
-			else: a["blocked"][str(step["recipe"])] = sim.world.tick + 1200 * 5
-			return
-		"station":
-			for off in [Vector3(2.5, 0, 0), Vector3(-3.5, 0, 2), Vector3(0, 0, 4.5), Vector3(5, 0, -3), Vector3(-6, 0, -4)]:
-				if bool(_cmd(sim, pid, a, {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": str(step["building"]), "pos": pos + off, "yaw": 0.0}).get("ok", false)):
-					a["stats"]["builds"] += 1
-					return
-			a["wander_until"] = 0
-		"goto":
-			set_dest(a, step["pos"], Rules.STATION_REACH - 1.5)
-			return
-		"shop":
-			if int(a["blocked"].get(str(step["item"]), 0)) > sim.world.tick:
-				if _gather_step(sim, pid, a, {"node": "oak_tree", "tool": ""}, origin, span): return
-			else:
-				_shop_step(sim, pid, a, step)
-				return
-		"gather":
-			if _gather_step(sim, pid, a, step, origin, span): return
+	if _do_step(sim, pid, a, step, origin, span): return
 	if _make_camp(sim, pid, a): return
 	# nothing planned: take whatever resource is closest, else wander
 	var map_id := int(p.get("map_id", 1))
@@ -477,6 +469,35 @@ static func _make_camp(sim: Simulation, pid: String, a: Dictionary) -> bool:
 		if bool(_cmd(sim, pid, a, {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "campfire", "pos": _pos(p) + off, "yaw": 0.0}).get("ok", false)):
 			a["stats"]["builds"] += 1
 			return true
+	return false
+
+## Carries out one planned step (craft / place station / walk / gather / shop). Returns true when it used this think.
+static func _do_step(sim: Simulation, pid: String, a: Dictionary, step: Dictionary, origin: Vector3, span: float) -> bool:
+	var p: Dictionary = sim.world.players[pid]
+	var pos := _pos(p)
+	match str(step["do"]):
+		"craft":
+			var r := _cmd(sim, pid, a, {"type": Ids.CMD_CRAFT, "recipe_id": str(step["recipe"]), "count": 1})
+			if bool(r.get("ok", false)): a["stats"]["crafts"] += 1
+			else: a["blocked"][str(step["recipe"])] = sim.world.tick + 1200 * 5
+			return true
+		"station":
+			for off in [Vector3(2.5, 0, 0), Vector3(-3.5, 0, 2), Vector3(0, 0, 4.5), Vector3(5, 0, -3), Vector3(-6, 0, -4)]:
+				if bool(_cmd(sim, pid, a, {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": str(step["building"]), "pos": pos + off, "yaw": 0.0}).get("ok", false)):
+					a["stats"]["builds"] += 1
+					return true
+			a["wander_until"] = 0
+		"goto":
+			set_dest(a, step["pos"], Rules.STATION_REACH - 1.5)
+			return true
+		"shop":
+			if int(a["blocked"].get(str(step["item"]), 0)) > sim.world.tick:
+				if _gather_step(sim, pid, a, {"node": "oak_tree", "tool": ""}, origin, span): return true
+			else:
+				_shop_step(sim, pid, a, step)
+				return true
+		"gather":
+			if _gather_step(sim, pid, a, step, origin, span): return true
 	return false
 
 static func _wander(sim: Simulation, a: Dictionary, origin: Vector3, radius: float) -> void:
