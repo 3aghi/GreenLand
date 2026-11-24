@@ -42,3 +42,16 @@ func run(t: TestCtx) -> void:
 		var st: Dictionary = sim.world.structures[sid]
 		if str(st.get("owner", "")).begins_with("gl_ai_"): built += 1
 	t.check(built >= 1, "colonists built something (%d structures)" % built)
+
+	# solid obstacles: the spatial grid agrees with walking rules (a wall blocks, a felled tree does not)
+	var structs := {"w1": {"building_id": "wood_wall", "pos": Vector3(100, 0, 100)}}
+	var nodes := {"t1": {"type": "oak_tree", "pos": Vector3(120, 0, 120), "alive": true}}
+	t.check(SolidObstacles.blocked(structs, nodes, 100.2, 100.1), "wall blocks")
+	t.check(not SolidObstacles.blocked(structs, nodes, 105.0, 100.0), "open ground does not block")
+	t.check(SolidObstacles.blocked(structs, nodes, 120.1, 120.0), "tree blocks")
+	nodes["t1"]["alive"] = false
+	t.check(not SolidObstacles.blocked(structs, nodes, 120.1, 120.0), "a felled tree stops blocking at once")
+	structs["w2"] = {"building_id": "stone_wall", "pos": Vector3(140, 0, 140)}
+	t.check(SolidObstacles.blocked(structs, nodes, 140.0, 140.2), "a newly built wall blocks at once")
+	structs.erase("w2")
+	t.check(not SolidObstacles.blocked(structs, nodes, 140.0, 140.2), "a removed wall stops blocking at once")

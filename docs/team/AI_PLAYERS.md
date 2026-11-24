@@ -39,3 +39,6 @@
 
 ## Taming (AiTamer)
 AI players tame animals the way a person does: pick the nearest easy tameable animal, get the capture tool (petui_collar/petui_snare/saddle) and its food by planner/market, stun with an equippable stun weapon (stone_club) when the species needs it, feed (CMD_TAME_FEED) until ready, then `petui_capture`. Max 3 pets, 10-minute budget per animal. "tame" is a resident activity (chat: رام / tame) and a population activity. Not done: AI riding mounts, feeding/levelling pets, using pets in fights beyond the shared PetSystem.
+
+## Performance (Cedar)
+Measured headless on PC, ms per sim tick (budget 50 ms at 20 tps): 0 AI 0.2, 12 AI 3.6, 50 AI 14. Fixes: SolidObstacles uses a spatial grid (was a full scan of all nodes/structures per query, ~3 ms per move), survival caches campfire positions, population join check twice a second, far AIs run at 1/2-1/4 rate. A phone is likely 3-4x slower than this PC, so keep the default population at 12; 50 is for strong devices only.

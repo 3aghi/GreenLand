@@ -23,8 +23,19 @@ const CAMPFIRE_WARMTH_RADIUS := 8.0
 func setup(sim: Simulation) -> void:
 	sim.register_command(Ids.CMD_RECOVER_DEATH_BAG, _cmd_recover_death_bag)
 
+var _fires: Array = []
+var _fires_for := -1
+
 func tick(sim: Simulation, dt: float) -> void:
 	var announce := sim.world.tick % VITALS_EVERY_TICKS == 0
+	# Fire positions are looked up once per second (or when buildings are added/removed), not scanned per player per tick.
+	if sim.world.tick % 20 == 0 or sim.world.structures.size() != _fires_for:
+		_fires.clear()
+		_fires_for = sim.world.structures.size()
+		for sid in sim.world.structures:
+			var fs: Dictionary = sim.world.structures[sid]
+			if str(fs.get("building_id", fs.get("type", ""))) in ["campfire", "bonfire"]:
+				_fires.append(fs.get("pos", Vector3.ZERO))
 	for pid in sim.world.players:
 		var p: Dictionary = sim.world.players[pid]
 		var drain_scale := 0.6 if StatusEffectSystem.has(p, "well_fed") else 1.0
@@ -42,10 +53,7 @@ func tick(sim: Simulation, dt: float) -> void:
 		var wetness := float(p.get("wetness", 0.0))
 		var pos: Vector3 = p.get("pos", Vector3.ZERO)
 		var near_fire := false
-		for sid in sim.world.structures:
-			var structure: Dictionary = sim.world.structures[sid]
-			if str(structure.get("building_id", structure.get("type", ""))) not in ["campfire", "bonfire"]: continue
-			var fire_pos: Vector3 = structure.get("pos", Vector3.ZERO)
+		for fire_pos in _fires:
 			if Vector2(pos.x - fire_pos.x, pos.z - fire_pos.z).length() <= CAMPFIRE_WARMTH_RADIUS:
 				near_fire = true
 				break

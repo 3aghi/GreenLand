@@ -49,7 +49,7 @@ static func tick(sim: Simulation, pid: String, state: Dictionary, lod: int = 1) 
 	var move_interval := clampi(int(state.get("move_interval", MOVE_INTERVAL)), 3, 8)
 	var think_interval := clampi(int(state.get("think_interval", THINK_INTERVAL)), 12, 30)
 	if now % (move_interval * lod) == int(state.get("move_phase", 0)):
-		AiBrain._advance(sim, pid, state)
+		AiBrain._advance(sim, pid, state, float(lod))
 	if now % (think_interval * lod) == int(state.get("think_phase", 0)):
 		_think(sim, pid, state)
 

@@ -27,14 +27,17 @@ func tick(sim: Simulation, _dt: float) -> void:
 		return
 	if sim.world.nodes.is_empty() or sim.world.flags.get("generated_chunks", {}).is_empty():
 		return
-	_ensure_population(sim, population)
+	if sim.world.tick % 40 == 11 or not bool(population.get("settled", false)):         # joining/leaving is checked twice a second, not every tick
+		_ensure_population(sim, population)
+		population["settled"] = (population.get("agents", {}) as Dictionary).size() >= clampi(int(population.get("target_size", POPULATION_SIZE)), 1, POPULATION_SIZE)
 	var agents: Dictionary = population.get("agents", {})
 	for pid in agents.keys():
 		if not sim.world.players.has(str(pid)):
 			continue
 		var lod := 1
-		if AiColony.nearest_human_dist(sim, sim.world.players[str(pid)]["pos"]) > FAR_DIST:
-			lod = 2
+		var hd := AiColony.nearest_human_dist(sim, sim.world.players[str(pid)]["pos"])
+		if hd > FAR_DIST * 2.0: lod = 4          # far over the horizon: 1/4 of the work, same walking speed
+		elif hd > FAR_DIST: lod = 2
 		AiPopulationBrain.tick(sim, str(pid), agents[pid], lod)
 
 static func _population(sim: Simulation) -> Dictionary:

@@ -98,7 +98,7 @@ static func _pick(sim: Simulation, list: Array) -> String:
 	return str(list[sim.rng.randi_range(0, list.size() - 1)])
 
 ## One step toward a["dest"], steering round obstacles like a player would.
-static func _advance(sim: Simulation, pid: String, a: Dictionary) -> void:
+static func _advance(sim: Simulation, pid: String, a: Dictionary, scale: float = 1.0) -> void:
 	var dest: Array = a["dest"]
 	if dest.size() != 2: return
 	var p: Dictionary = sim.world.players[pid]
@@ -109,7 +109,7 @@ static func _advance(sim: Simulation, pid: String, a: Dictionary) -> void:
 		return
 	for ang in [0.0, 0.6, -0.6, 1.2, -1.2, 2.0, -2.0]:
 		var dir := d.normalized().rotated(Vector3.UP, ang)
-		var step := dir * minf(d.length(), STEP)
+		var step := dir * minf(d.length(), STEP * scale)      # scale > 1: fewer, longer moves for far-away AIs (same walking speed)
 		var r := sim.submit(pid, {"type": Ids.CMD_MOVE, "pos": pos + step, "yaw": atan2(-dir.x, -dir.z)})
 		if bool(r.get("ok", false)):
 			a["stuck_n"] = 0
