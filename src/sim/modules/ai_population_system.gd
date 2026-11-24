@@ -1,9 +1,11 @@
-# STATUS: EXPERIMENTAL — optional 50-player population, disabled until /ai population start.
+# STATUS: PARTIAL — headless-verified only; not tested on a phone
 # Auto-registered by Simulation._load_module_systems(); existing AI modules remain unchanged.
 class_name AiPopulationSystem
 extends SimSystem
 
 const POPULATION_SIZE := 50
+const AUTO_SIZE := 12          # offline worlds start with a lighter village-sized crowd; /ai population start [n] goes up to 50
+const FAR_DIST := 160.0        # beyond this distance from every human an agent thinks at half rate
 const POPULATION_PREFIX := "gl_ai_"
 
 func setup(sim: Simulation) -> void:
@@ -13,6 +15,13 @@ func setup(sim: Simulation) -> void:
 
 func tick(sim: Simulation, _dt: float) -> void:
 	var population := _population(sim)
+	if bool(sim.world.flags.get("ai_auto", false)) and not bool(population.get("auto_done", false)) and sim.world.tick % 40 == 7:
+		for h in sim.world.players:
+			if not bool(sim.world.players[h].get("is_ai", false)):
+				population["auto_done"] = true
+				population["enabled"] = true
+				population["target_size"] = int(sim.world.flags.get("ai_population_size", AUTO_SIZE))
+				break
 	if not bool(population.get("enabled", false)):
 		return
 	if sim.world.nodes.is_empty() or sim.world.flags.get("generated_chunks", {}).is_empty():
@@ -20,8 +29,12 @@ func tick(sim: Simulation, _dt: float) -> void:
 	_ensure_population(sim, population)
 	var agents: Dictionary = population.get("agents", {})
 	for pid in agents.keys():
-		if sim.world.players.has(str(pid)):
-			AiPopulationBrain.tick(sim, str(pid), agents[pid])
+		if not sim.world.players.has(str(pid)):
+			continue
+		var lod := 1
+		if AiColony.nearest_human_dist(sim, sim.world.players[str(pid)]["pos"]) > FAR_DIST:
+			lod = 2
+		AiPopulationBrain.tick(sim, str(pid), agents[pid], lod)
 
 static func _population(sim: Simulation) -> Dictionary:
 	if not sim.world.flags.has("ai_population"):
@@ -42,7 +55,8 @@ func _cmd_chat(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		match action:
 			"start", "resume":
 				population["enabled"] = true
-				reply = "GreenLand AI population enabled. 50 independent players will enter the world."
+				population["target_size"] = clampi(int(parts[3]) if parts.size() >= 4 else POPULATION_SIZE, 1, POPULATION_SIZE)
+				reply = "GreenLand AI population enabled. %d independent players will settle the world in colonies." % int(population["target_size"])
 			"pause", "stop":
 				population["enabled"] = false
 				reply = "GreenLand AI population paused. Existing AI players remain saved."
@@ -66,18 +80,22 @@ func _cmd_chat(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 
 static func _ensure_population(sim: Simulation, population: Dictionary) -> void:
 	var agents: Dictionary = population.get("agents", {})
-	for index in AiPopulationProfiles.count():
+	AiColony.ensure(sim, population)
+	var size := clampi(int(population.get("target_size", POPULATION_SIZE)), 1, POPULATION_SIZE)
+	for index in size:
 		var profile := AiPopulationProfiles.get_profile(index)
 		var ai_id := POPULATION_PREFIX + "%02d" % (index + 1)
 		if not agents.has(ai_id):
 			agents[ai_id] = AiPopulationBrain.new_state(profile, index)
 		if not sim.world.players.has(ai_id):
+			agents[ai_id]["home"] = [AiColony.plot_of(population, index).x, AiColony.plot_of(population, index).z]
+			agents[ai_id]["colony"] = AiColony.colony_of(index)
 			var player := sim.add_player(ai_id, str(profile.get("name", "GreenLand AI")), str(profile.get("gender", "male")))
 			player["is_ai"] = true
 			player["ai_population"] = true
 			player["ai_role"] = str(profile.get("role", "gatherer"))
 			player["pvp"] = false
-			var spawn_pos := _spawn_position(sim, index)
+			var spawn_pos := _spawn_position(sim, index, population)
 			player["pos"] = spawn_pos
 			player["map_id"] = 1
 			sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": ai_id, "pos": spawn_pos, "yaw": 0.0})
@@ -89,11 +107,15 @@ static func _ensure_population(sim: Simulation, population: Dictionary) -> void:
 			existing["ai_role"] = str(profile.get("role", "gatherer"))
 			existing["pvp"] = false
 	population["agents"] = agents
-	population["target_size"] = POPULATION_SIZE
 	sim.world.flags["ai_population"] = population
 
-static func _spawn_position(sim: Simulation, index: int) -> Vector3:
-	var center := sim.spawn_point()
+static func _spawn_position(sim: Simulation, index: int, population: Dictionary) -> Vector3:
+	var center := AiColony.plot_of(population, index)
+	if center == Vector3.INF:
+		center = sim.spawn_point()
+	else:
+		WorldGenerator.ensure_around(sim, center, 2)
+		center.y = TerrainSampler.height_at(sim.world.world_seed, center.x, center.z)
 	var angle := float(index) * 2.399963229728653
 	var radius := 12.0 + float(index % 8) * 4.0
 	for attempt in 18:

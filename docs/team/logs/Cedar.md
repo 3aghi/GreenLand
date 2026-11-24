@@ -129,3 +129,9 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - تست smoke: `test_all_visuals_build` — هر node/ساختمان داده یک مدل بصری غیرخالی می‌سازد (۰ مورد خالی).
 - **بازیکن هوش‌مصنوعی** (`src/sim/ai/ai_brain.gd` + `src/sim/modules/ai_player_system.gd`، مستند در `docs/team/AI_PLAYERS.md`): friend/enemy/neutral، چت `/ai friend|enemy|neutral|dismiss|list`، برنامه‌ریز ساخت با ایستگاه/خرید/کیسهٔ مرگ، رعایت Peace/Chaos. ربات soak حالا با همین مغز کار می‌کند (`ai=friend,enemy`). تست `test_ai_players`. روی گوشی/چند‌نفره واقعی تست نشده.
 - پنل فعالیت‌ها: بخش «بازیکن هوش مصنوعی» (افزودن دوست/دشمن/مستقل، حذف همه)؛ AI در صورت داشتن مواد کمپ‌فایر می‌سازد.
+
+## 2026-11-24 — AI 3AGHI resident + Lyra's population merged into colonies
+- Resident AI ("AI 3AGHI"): auto-joins, hero from 4 mains, answers PvP only, revenge, /trade /buy /sell, chat orders, home program. Fixed latent bug: hp clamped to exactly 0 now dies (survival_system).
+- Merged `lyra/ai-player-population-50-20261124`; fixed its compile errors; added AiColony (colonies, house plots), auto-start of 12 offline, LOD; tests `test_ai_colonies.gd`; test runner filter `ONLY=<substr>`.
+- Tests adjusted: duel test moved outside sanctuary; octopus test keeps the diver alive (drowning now really kills).
+- Not verified on a phone.

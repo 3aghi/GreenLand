@@ -11,8 +11,8 @@
 | 6 | Art, audio and polish | 29 | 1 | 0 | 30 |
 | 7 | ? | 19 | 2 | 0 | 21 |
 | 8 | ? | 7 | 0 | 0 | 7 |
-| 9 | ? | 40 | 0 | 0 | 49 |
-| all | | 204 | 3 | 0 | 207 |
+| 9 | ? | 42 | 0 | 0 | 55 |
+| all | | 206 | 3 | 0 | 209 |
 
 Weighted completion: 99.3%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 
@@ -32,3 +32,7 @@ Weighted completion: 99.3%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 - [QUILL EXPANSION] src/client/structure_motion_profiles.gd
 - [QUILL EXPANSION] src/client/weapon_trail_driver.gd
 - [QUILL EXPANSION] src/client/world_ambient_driver.gd
+- [PARTIAL — headless-verified only; not tested on a phone] src/sim/ai/ai_colony.gd
+- [PARTIAL — headless-verified only; not tested on a phone] src/sim/ai/ai_population_brain.gd
+- [PARTIAL — headless-verified only; not tested on a phone] src/sim/ai/ai_population_profiles.gd
+- [PARTIAL — headless-verified only; not tested on a phone] src/sim/modules/ai_population_system.gd

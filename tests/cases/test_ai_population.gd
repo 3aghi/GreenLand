@@ -1,4 +1,4 @@
-# STATUS: EXPERIMENTAL — Claude must run with the full scene test suite.
+# STATUS: PARTIAL — headless-verified only; not tested on a phone
 extends RefCounted
 
 func _world() -> Simulation:

@@ -1,4 +1,4 @@
-# STATUS: EXPERIMENTAL — code-driven population brain; no external model or network AI.
+# STATUS: PARTIAL — headless-verified only; not tested on a phone
 # Reuses AiBrain planning/care helpers and sends gameplay actions through Simulation.submit().
 class_name AiPopulationBrain
 extends RefCounted
@@ -37,7 +37,7 @@ static func new_state(profile: Dictionary, index: int) -> Dictionary:
 	}, true)
 	return state
 
-static func tick(sim: Simulation, pid: String, state: Dictionary) -> void:
+static func tick(sim: Simulation, pid: String, state: Dictionary, lod: int = 1) -> void:
 	_migrate_state(state)
 	if not sim.world.players.has(pid):
 		return
@@ -47,9 +47,9 @@ static func tick(sim: Simulation, pid: String, state: Dictionary) -> void:
 	var now := sim.world.tick
 	var move_interval := clampi(int(state.get("move_interval", MOVE_INTERVAL)), 3, 8)
 	var think_interval := clampi(int(state.get("think_interval", THINK_INTERVAL)), 12, 30)
-	if now % move_interval == int(state.get("move_phase", 0)):
+	if now % (move_interval * lod) == int(state.get("move_phase", 0)):
 		AiBrain._advance(sim, pid, state)
-	if now % think_interval == int(state.get("think_phase", 0)):
+	if now % (think_interval * lod) == int(state.get("think_phase", 0)):
 		_think(sim, pid, state)
 
 
@@ -126,6 +126,10 @@ static func _think(sim: Simulation, pid: String, state: Dictionary) -> void:
 		state["next_gear"] = sim.world.tick + 600
 		AiBrain._gear_up(sim, pid, state)
 
+	# Finish the house once started: committed building work continues until the commitment window ends.
+	if str(state.get("current_activity", "")) == "build" and sim.world.tick < int(state.get("activity_until", 0)) and not _home_done(sim, state):
+		if _colony_home(sim, pid, state):
+			return
 	var candidates := _rank_activities(sim, pid, state)
 	for candidate in candidates:
 		var activity := str(candidate.get("id", ""))
@@ -211,6 +215,8 @@ static func _rank_activities(sim: Simulation, pid: String, state: Dictionary) ->
 			"build":
 				score = 4.0 + float(traits.get("creativity", 50)) * 0.10 + float(traits.get("discipline", 50)) * 0.08
 				if role == "builder": score += 40.0
+				if (state.get("home", []) as Array).size() >= 2 and not _home_done(sim, state):
+					score += 22.0 + float(traits.get("ambition", 50)) * 0.1     # everyone wants a roof over their head
 			"lifestyle":
 				score = 12.0 + float(traits.get("adaptability", 50)) * 0.05
 		# Daily rhythm creates different activity patterns without hard-locking a profession.
@@ -267,6 +273,7 @@ static func _run_activity(sim: Simulation, pid: String, state: Dictionary, activ
 		"fish":
 			return _fish(sim, pid, state)
 		"build":
+			if _colony_home(sim, pid, state): return true
 			if AiBrain._make_camp(sim, pid, state): return true
 			return _build(sim, pid, state)
 		"lifestyle":
@@ -427,7 +434,7 @@ static func _socialize_population(sim: Simulation, pid: String, state: Dictionar
 	state["next_socialize"] = sim.world.tick + 3600 + int(_random01(state) * 7200.0)
 	if float(traits.get("sociability", 50)) > 72.0 and _random01(state) < 0.28:
 		var lines := ["Hey, how's your day going?", "Found anything useful around here?", "I'm working nearby. Need a hand?", "This area looks promising.", "Good to see another traveler."]
-		_say(sim, pid, state, str(lines[int(_random01(state) * lines.size())]), 180.0)
+		_say(sim, pid, state, str(lines[int(_random01(state) * lines.size())]))
 	return true
 
 static func _traits(state: Dictionary) -> Dictionary:
@@ -766,14 +773,14 @@ static func _raid_boss(sim: Simulation, pid: String, state: Dictionary) -> bool:
 	var stress := float(traits.get("stress_control", 50))
 	var retreat_at := clampf(65.0 - courage * 0.20 - risk * 0.20 - confidence * 0.10 + survival * 0.12 + stress * 0.08, 18.0, 75.0)
 	if float(player.get("hp", 100.0)) < retreat_at:
-		var away := (player["pos"] - boss_pos).normalized()
+		var away: Vector3 = (player["pos"] - boss_pos).normalized()
 		if away.length() < 0.1:
 			away = Vector3.RIGHT
 		AiBrain.set_dest(state, player["pos"] + away * 14.0, 2.0)
 		return true
 	var reach := float(EquipmentSystem.stats_of(sim, pid).reach)
 	if Vector2(player["pos"].x - boss_pos.x, player["pos"].z - boss_pos.z).length() > reach + 0.3:
-		var profile_hash := abs(str(state.get("profile_id", "")).hash())
+		var profile_hash: int = absi(str(state.get("profile_id", "")).hash())
 		var offset_angle := float(profile_hash % 628) / 100.0
 		var teamwork := float(traits.get("teamwork", 50)) / 100.0
 		var offset := Vector3(cos(offset_angle), 0.0, sin(offset_angle)) * lerpf(3.0, 1.5, teamwork)
@@ -873,6 +880,21 @@ static func _fish(sim: Simulation, pid: String, state: Dictionary) -> bool:
 		var cast := sim.submit(pid, {"type": Ids.CMD_FISH_CAST})
 		return bool(cast.get("ok", false))
 	return false
+
+static func _home_done(sim: Simulation, state: Dictionary) -> bool:
+	var home := AiResident._home_pos(state)
+	for bid in AiResident.HOME_PLAN:
+		if int(state.get("home_fail_" + bid, 0)) > 6: continue
+		if not AiResident._has_home_piece(sim, bid, home): return false
+	return true
+
+## Build the agent's own house plot in its colony (campfire, hut, bed, crop field) with the same program AI 3AGHI uses.
+static func _colony_home(sim: Simulation, pid: String, state: Dictionary) -> bool:
+	if (state.get("home", []) as Array).size() < 2:
+		return false
+	if not state["stats"].has("builds"):
+		state["stats"]["builds"] = 0
+	return AiResident._home_program(sim, pid, state)
 
 static func _build(sim: Simulation, pid: String, state: Dictionary) -> bool:
 	var player: Dictionary = sim.world.players[pid]

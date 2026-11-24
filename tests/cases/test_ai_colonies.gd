@@ -1,0 +1,44 @@
+# STATUS: EXPERIMENTAL — AI population forms colonies and builds homes.
+extends RefCounted
+
+func run(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	var sim := Simulation.new(data)
+	sim.add_player("human_1", "Human")
+	sim.step()
+	WorldGenerator.generate_initial(sim)
+	sim.world.flags["ai_auto"] = true
+	sim.world.flags["ai_population_size"] = 12
+	for _i in 60:
+		sim.step()
+	var pop: Dictionary = sim.world.flags.get("ai_population", {})
+	t.check(bool(pop.get("enabled", false)), "offline world auto-starts the AI population")
+	var n := 0
+	for pid in sim.world.players:
+		if bool(sim.world.players[pid].get("ai_population", false)): n += 1
+	t.eq(n, 12, "twelve population players joined")
+	t.eq((pop.get("colonies", []) as Array).size(), 2, "twelve players settle two colonies")
+	var cols := {}
+	for pid in pop["agents"]:
+		var a: Dictionary = pop["agents"][pid]
+		cols[int(a.get("colony", -1))] = true
+		var home: Array = a.get("home", [])
+		t.eq(home.size(), 2, "agent has a house plot")
+	t.eq(cols.size(), 2, "agents are split across both colonies")
+	# colonies are far from spawn and from each other
+	var c0: Dictionary = pop["colonies"][0]; var c1: Dictionary = pop["colonies"][1]
+	t.check(Vector2(c0["center"][0], c0["center"][1]).distance_to(Vector2(c1["center"][0], c1["center"][1])) > 40.0, "colonies are apart")
+	# fixture: starter materials (a real colonist gathers/buys these; 5 game-minutes would be too short for a unit test)
+	for pid in pop["agents"]:
+		InventoryOps.add(sim.world.players[pid]["inv"], "wood", 60)
+		InventoryOps.add(sim.world.players[pid]["inv"], "stone", 30)
+		InventoryOps.add(sim.world.players[pid]["inv"], "fiber", 20)
+	for _s in 300:
+		for _k in Simulation.TICK_RATE: sim.step()
+		sim.drain_events()
+	var built := 0
+	for sid in sim.world.structures:
+		var st: Dictionary = sim.world.structures[sid]
+		if str(st.get("owner", "")).begins_with("gl_ai_"): built += 1
+	t.check(built >= 1, "colonists built something (%d structures)" % built)

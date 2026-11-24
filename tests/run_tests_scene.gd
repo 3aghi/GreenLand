@@ -8,7 +8,7 @@ func _ready() -> void:
 	var dir := DirAccess.open("res://tests/cases")
 	if dir != null:
 		for f in dir.get_files():
-			if f.begins_with("test_") and f.ends_with(".gd"):
+			if f.begins_with("test_") and f.ends_with(".gd") and (OS.get_environment("ONLY").is_empty() or f.contains(OS.get_environment("ONLY"))):
 				files.append(f)
 	files.sort()
 	for f in files:

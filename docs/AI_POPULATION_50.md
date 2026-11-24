@@ -101,3 +101,13 @@ Claude verification required:
 6. Confirm the new chat wrapper preserves all existing /ai commands and ordinary chat.
 
 GPT status: source authored and structurally reviewed against the repository's existing command/data definitions; Godot import, tests, rendering, benchmarks, and device checks were not run here. Awaiting Claude verification.
+
+## Cedar integration (colonies, offline auto-start, LOD) — verified headless
+
+- Branch merged into main by Cedar. The original file did not compile (3 typing errors) — fixed.
+- Offline worlds (`flags["ai_auto"]`, set by `Game.start_single_player`) auto-start a village-sized population of 12 (`flags["ai_population_size"]` overrides); `/ai population start [n]` goes up to 50.
+- `AiColony` (src/sim/ai/ai_colony.gd): 6 members per colony; colony centres are on a ring 110–330 m around spawn on dry gentle land; each member gets a house plot 11 m from the centre. Members spawn at their plot (chunks are generated first).
+- Building: the "build" activity runs `AiResident._home_program` (campfire, hut, bed, crop field) on the member's plot; it gets a +22 utility bonus until the home is complete and commits to the work while it is running.
+- LOD: agents farther than 160 m from every human think and move at half rate.
+- The population is neutral/Peace by design; "AI 3AGHI" (resident) stays the only AI that fights PvP.
+- Not verified: frame cost with 12–50 agents on a phone; colony life over several game days (only a 5-minute fixture test); trade between colonies.

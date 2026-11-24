@@ -131,7 +131,10 @@ func _test_ai(t: TestCtx) -> void:
 	var own := _creature("ink_octopus", Vector3(deep.x + 6.0, -2.0, deep.z), {"tamed": true, "owner": "a", "role": "companion"})
 	p["pos"] = Vector3(deep.x, -2.5, deep.z)
 	p["diving"] = true
-	for i in 20 * 12: _sim.step()
+	for i in 20 * 12:
+		p["hp"] = float(p.get("max_hp", 100.0))      # the diver may run out of breath; this test is about the pet, not about drowning
+		p["pos"] = Vector3(deep.x, -2.5, deep.z)
+		_sim.step()
 	var op: Vector3 = _sim.world.creatures[own]["pos"]
 	t.check(Vector2(op.x - deep.x, op.z - deep.z).length() < 4.5, "an octopus pet swims to its diver (%s m)" % str(Vector2(op.x - deep.x, op.z - deep.z).length()))
 	t.check(absf(op.y - (-2.5 + 0.6)) < 3.0 or op.y < 0.0, "at his depth (y=%s)" % str(op.y))

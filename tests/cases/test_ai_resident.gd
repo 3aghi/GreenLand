@@ -51,7 +51,10 @@ func run(t: TestCtx) -> void:
 	var sim2 := _world(true)
 	_run(sim2, 5)
 	var ai2 := _resident(sim2)
-	sim2.world.players["me"]["pos"] = sim2.world.players[ai2]["pos"] + Vector3(6, 0, 0)
+	var far: Vector3 = sim2.spawn_point() + Vector3(90, 0, 0)       # a duel happens outside the sanctuary (nobody can be hit inside it)
+	far.y = TerrainSampler.height_at(sim2.world.world_seed, far.x, far.z)
+	sim2.world.players[ai2]["pos"] = far
+	sim2.world.players["me"]["pos"] = far + Vector3(6, 0, 0)
 	sim2.world.players["me"]["pvp"] = true
 	sim2.world.players["me"]["max_hp"] = 400.0
 	sim2.world.players["me"]["hp"] = 400.0
