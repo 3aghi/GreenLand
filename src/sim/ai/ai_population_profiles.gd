@@ -44,6 +44,13 @@ const DESIRED_BY_ROLE := {
 	"social_helper": ["health_potion", "bread", "repair_kit"]
 }
 
+
+const QUIRKS := [
+	"bargain_hunter", "wanderer", "homebody", "night_owl", "early_bird",
+	"helpful", "collector", "risk_taker", "careful_planner", "social_butterfly",
+	"independent", "patient_worker"
+]
+
 const ROLE_BIASES := {
 	"woodcutter": {"gathering_skill": 24, "patience": 8, "discipline": 8, "resourcefulness": 8},
 	"miner": {"gathering_skill": 25, "patience": 15, "caution": 8, "attention": 10},
@@ -87,15 +94,42 @@ static func get_profile(index: int) -> Dictionary:
 		"id": str(row[0]), "name": str(row[1]), "gender": str(row[2]), "role": role,
 		"focus_items": (FOCUS_BY_ROLE.get(role, []) as Array).duplicate(),
 		"desired_items": (DESIRED_BY_ROLE.get(role, []) as Array).duplicate(),
+		"quirks": _quirks(index),
 		"traits": make_traits(index, role)
 	}
+
+static func _quirks(index: int) -> Array:
+	var result: Array = []
+	var first := posmod(index, QUIRKS.size())
+	var second := posmod(int(index / QUIRKS.size()) * 3 + posmod(index * 7, QUIRKS.size()), QUIRKS.size())
+	if second == first: second = (second + 1) % QUIRKS.size()
+	result.append(QUIRKS[first])
+	result.append(QUIRKS[second])
+	return result
 
 static func make_traits(index: int, role: String) -> Dictionary:
 	var result: Dictionary = {}
 	var bias: Dictionary = ROLE_BIASES.get(role, {})
+	var profile_id := str(ROWS[index][0])
+	var social_base := posmod(("%s:social" % profile_id).hash(), 101)
+	var discipline_base := posmod(("%s:discipline" % profile_id).hash(), 101)
+	var openness_base := posmod(("%s:openness" % profile_id).hash(), 101)
+	var stability_base := posmod(("%s:stability" % profile_id).hash(), 101)
+	var risk_base := posmod(("%s:risk" % profile_id).hash(), 101)
 	for i in TRAIT_KEYS.size():
 		var key := str(TRAIT_KEYS[i])
-		var raw := ((index + 1) * 37 + (i + 3) * 53 + (index + 11) * (i + 7) * 17) % 101
+		var raw := posmod(("%s:%s" % [profile_id, key]).hash(), 101)
+		var cluster := raw
+		if key in ["empathy", "sociability", "cooperation", "loyalty", "generosity", "teamwork"]:
+			cluster = int((raw + social_base) / 2)
+		elif key in ["patience", "discipline", "attention", "stamina_management", "resourcefulness"]:
+			cluster = int((raw + discipline_base) / 2)
+		elif key in ["creativity", "curiosity", "learning", "adaptability", "exploration_skill"]:
+			cluster = int((raw + openness_base) / 2)
+		elif key in ["resilience", "stress_control", "confidence", "survival_instinct"]:
+			cluster = int((raw + stability_base) / 2)
+		elif key in ["courage", "risk_tolerance", "aggression", "competitiveness"]:
+			cluster = int((raw + risk_base) / 2)
 		var minimum := 1 if key in ["intelligence", "accuracy"] else 0
-		result[key] = clampi(raw + int(bias.get(key, 0)), minimum, 100)
+		result[key] = clampi(cluster + int(bias.get(key, 0)), minimum, 100)
 	return result

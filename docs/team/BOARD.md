@@ -414,3 +414,5 @@ VERIFY / NEXT:
 - FOLLOW-UP (2026-11-24, commit 014bc32f12d601f84da88920802666eab6645bd4): intelligence and accuracy are constrained to 1–100 as requested; all other personality traits remain 0–100. Arbitrage now excludes equipped/quest/desired items. GitHub Actions returned no workflow runs for this feature branch; CI is not claimed.
 
 - FOLLOW-UP (2026-11-24, commit 2453b26663c8176831a42f8c1629ed0c04f5e24c): farmer profiles now use only the seven crop seeds defined by data/crops.json.
+
+- FOLLOW-UP: one-time brain-version migration now avoids scanning all 50 profiles on every simulation tick; trader market scans use a bounded watchlist + each agent's own goals; boss squad wait is one-time per boss and proceeds solo after the wait expires; each of the 50 profiles now has a distinct pair of personality quirks. Regression test updated to assert 50 unique quirk pairs. 

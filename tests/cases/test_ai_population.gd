@@ -27,6 +27,8 @@ func run(t: TestCtx) -> void:
 	t.eq(before, 0, "no population before explicit start")
 
 	var names := {}
+	var trait_signatures := {}
+	var quirk_signatures := {}
 	for i in AiPopulationProfiles.count():
 		var profile := AiPopulationProfiles.get_profile(i)
 		var name := str(profile.get("name", ""))
@@ -34,10 +36,44 @@ func run(t: TestCtx) -> void:
 		names[name] = true
 		var traits: Dictionary = profile.get("traits", {})
 		t.eq(traits.size(), AiPopulationProfiles.TRAIT_KEYS.size(), "all traits are assigned")
+		var signature := str(traits)
+		t.check(not trait_signatures.has(signature), "each profile has a distinct trait vector")
+		trait_signatures[signature] = true
+		var quirks: Array = profile.get("quirks", [])
+		t.eq(quirks.size(), 2, "each profile has two personality quirks")
+		quirk_signatures[str(quirks)] = true
 		for key in AiPopulationProfiles.TRAIT_KEYS:
 			var value := int(traits.get(str(key), -1))
 			var minimum := 1 if str(key) in ["intelligence", "accuracy"] else 0
 			t.check(value >= minimum and value <= 100, "trait %s is within its allowed range" % key)
+
+	t.eq(quirk_signatures.size(), 50, "all fifty agents have distinct quirk combinations")
+
+	var sample_profile := AiPopulationProfiles.get_profile(0)
+	var sample_state := AiPopulationBrain.new_state(sample_profile, 0)
+	t.eq(sample_state.get("memory", {}).get("lessons", {}).size(), 0, "brain starts with persistent learning memory")
+	t.check(sample_state.has("activity_history") and sample_state.has("activity_cooldowns"), "brain stores decision history and failure cooldowns")
+
+	var legacy_state := AiPopulationBrain.new_state(sample_profile, 0)
+	legacy_state.erase("brain_version")
+	legacy_state.erase("activity_history")
+	legacy_state.erase("activity_failures")
+	legacy_state.erase("activity_cooldowns")
+	legacy_state["profile"].erase("quirks")
+	AiPopulationBrain._migrate_state(legacy_state)
+	t.check(legacy_state.has("activity_history") and legacy_state.has("activity_failures"), "older saved brains are migrated safely")
+	t.eq(legacy_state["profile"].get("quirks", []).size(), 2, "profile migration adds current personality quirks")
+	var random_a := AiPopulationBrain.new_state(AiPopulationProfiles.get_profile(0), 0)
+	var random_b := AiPopulationBrain.new_state(AiPopulationProfiles.get_profile(0), 0)
+	t.eq(AiPopulationBrain._random01(random_a), AiPopulationBrain._random01(random_b), "agent-local randomness is reproducible")
+	var ai_player := sim.add_player("gl_ai_memory_test", "Memory Test")
+	sample_state["memory"]["relationships"]["human_1"] = {"trust": 73, "last_interaction_tick": 1234}
+	AiPopulationBrain._remember_nearby(sim, "gl_ai_memory_test", sample_state)
+	t.eq(int(sample_state["memory"]["relationships"]["human_1"].get("last_interaction_tick", -1)), 1234, "observation updates preserve relationship history")
+	var ranked := AiPopulationBrain._rank_activities(sim, "gl_ai_memory_test", sample_state)
+	t.eq(ranked.size(), 9, "brain ranks nine possible activities")
+	for rank_index in range(1, ranked.size()):
+		t.check(float(ranked[rank_index - 1].get("score", 0.0)) >= float(ranked[rank_index].get("score", 0.0)), "activity utility ranking is ordered")
 
 	var started := sim.submit("human_1", {"type": Ids.CMD_CHAT, "text": "/ai population start"})
 	t.check(bool(started.get("ok", false)), "population start chat command works")

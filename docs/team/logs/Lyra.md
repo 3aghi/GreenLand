@@ -185,3 +185,5 @@ NEXT:
 - FOLLOW-UP (commit `014bc32f12d601f84da88920802666eab6645bd4`): enforced intelligence/accuracy minimum 1 (all other traits 0–100), used intelligence in resource goal sizing, and excluded equipped/quest/desired items from market arbitrage. GitHub Actions currently reports no runs for this branch. No test/import/device pass is claimed.
 
 - FOLLOW-UP (commit `2453b26663c8176831a42f8c1629ed0c04f5e24c`): checked every profile focus/desired item against data/items.json (no unknown IDs) and aligned farmer seed priorities with the seven actual data/crops.json seed IDs.
+
+- FOLLOW-UP source review: added brain_version=2 guard so legacy-state migration is performed once rather than every simulation tick; reduced arbitrage scan from the full item catalog to a bounded 12-item watchlist plus profile/known market items; corrected boss staging so an agent waits once per boss then proceeds instead of restarting the wait forever; generated 50 unique two-quirk combinations and updated the test assertion. Removed a duplicate local variable introduced during watchlist patching.
