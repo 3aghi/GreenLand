@@ -168,3 +168,24 @@ NEXT:
 NEXT:
 - When binary source transfer is available, download only a small deduplicated selection from the two CC0 packs, preserve original archives and licence evidence, and record hashes before any conversion.
 - Atlas/Ember/Claude: check adult appearance, skeleton/skin weights, locomotion clips and face quality before selecting a new hero. Hanieh must not remain Rin with tints; Lyra will not edit Atlas-owned hero integration without explicit BOARD coordination.
+
+
+## Lyra — owner-authorized AI population experiment (2026-11-24)
+
+- READ/AUDIT: current main HEAD `5db0ecfb36d2b36575603eec753935a8c81eb050`; inspected `docs/team/AI_PLAYERS.md`, `src/sim/ai/ai_brain.gd`, `src/sim/modules/ai_player_system.gd`, `tests/cases/test_ai_players.gd`, Simulation module loading, NPC/settlement shops, trade, gathering, crafting, farming, fishing, combat, boss and world-generation systems.
+- FINDING: existing AI is already a real Simulation player entity and can move, gather, craft via its goal planner, buy from NPC vendors, manage survival, recover death bags, and fight hostile creatures. It has only three stances and one shared progression ladder; there is no 50-agent population, role catalog, market comparison, farmer/fisher specialization, or coordinated boss group.
+- CREATED branch `lyra/ai-player-population-50-20261124` from main `5db0ecfb36d2b36575603eec753935a8c81eb050`.
+- CODED: 50 named profile rows across 12 roles; 37 deterministic 0–100 trait values per profile; role-specific gathering/crafting/trading/shopping/farming/fishing/building/exploration/social/boss behavior; saved population state; opt-in chat controls `/ai population start|pause|status|remove`; regression test and handoff documentation.
+- DESIGN: all actual gameplay operations route through existing Simulation commands or existing AiBrain helpers that submit commands. No external AI models, API calls, direct inventory grants, or direct coin edits. Population defaults to Peace and does not target human players.
+- FILES: new `src/sim/ai/ai_population_profiles.gd`, `src/sim/ai/ai_population_brain.gd`, `src/sim/modules/ai_population_system.gd`, `tests/cases/test_ai_population.gd`, `docs/AI_POPULATION_50.md`; updated this log and BOARD.
+- COORDINATION: owner explicitly requested this cross-domain experiment. Existing Ember AI files and Nova economy/content files were left unchanged; Ember/Nova/Claude review is required before any integration. Existing main branch is untouched.
+- LIMITS: shop comparison uses static NPC shop buy/sell tables, not player-to-player market listings; CombatSystem has no generic hit/miss accuracy field; boss loot is not party-shared. Some personality traits are stored profile attributes for later mechanics, while active decision hooks are documented in the handoff.
+- VERIFY: source authored only. No Godot runtime was available in this session; import, test suite, save/reload, avatar rendering, boss/farm/fishing behavior, tick-time/memory benchmark and Android device test were NOT run. Status is WAITING FOR CLAUDE VERIFY.
+
+- FOLLOW-UP (commit `014bc32f12d601f84da88920802666eab6645bd4`): enforced intelligence/accuracy minimum 1 (all other traits 0–100), used intelligence in resource goal sizing, and excluded equipped/quest/desired items from market arbitrage. GitHub Actions currently reports no runs for this branch. No test/import/device pass is claimed.
+
+- FOLLOW-UP (commit `2453b26663c8176831a42f8c1629ed0c04f5e24c`): checked every profile focus/desired item against data/items.json (no unknown IDs) and aligned farmer seed priorities with the seven actual data/crops.json seed IDs.
+
+- FOLLOW-UP source review: added brain_version=2 guard so legacy-state migration is performed once rather than every simulation tick; reduced arbitrage scan from the full item catalog to a bounded 12-item watchlist plus profile/known market items; corrected boss staging so an agent waits once per boss then proceeds instead of restarting the wait forever; generated 50 unique two-quirk combinations and updated the test assertion. Removed a duplicate local variable introduced during watchlist patching.
+
+- FOLLOW-UP: each agent now has an intelligence-scaled thinking cadence (18–24 ticks) and adaptability-scaled movement cadence (4–7 ticks), each phase-staggered by profile. Tests assert bounds and migration defaults. This adds per-agent pacing variation without changing shared AiBrain movement rules.
