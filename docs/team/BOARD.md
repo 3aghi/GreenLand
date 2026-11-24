@@ -410,3 +410,5 @@ VERIFY / NEXT:
 - No existing Ember-owned AI brain/player-system file, Nova-owned item/economy data, main branch file, or existing gameplay system was modified. This is an owner-authorized cross-domain experiment; Ember and Nova review is requested before integration.
 - LIMITS: NPC prices are static tables, not a dynamic player exchange. Accuracy does not create hit/miss because CombatSystem has no such mechanic. Boss loot remains existing per-killer loot; party distribution is not implemented.
 - STATUS: source committed to the isolated branch; Godot import, test suite, save/reload, visual check, 50-agent performance benchmark, and Android device verification remain WAITING FOR CLAUDE VERIFY. Do not mark as playable or merge to main until those checks pass.
+
+- FOLLOW-UP (2026-11-24, commit 014bc32f12d601f84da88920802666eab6645bd4): intelligence and accuracy are constrained to 1–100 as requested; all other personality traits remain 0–100. Arbitrage now excludes equipped/quest/desired items. GitHub Actions returned no workflow runs for this feature branch; CI is not claimed.

@@ -181,3 +181,5 @@ NEXT:
 - COORDINATION: owner explicitly requested this cross-domain experiment. Existing Ember AI files and Nova economy/content files were left unchanged; Ember/Nova/Claude review is required before any integration. Existing main branch is untouched.
 - LIMITS: shop comparison uses static NPC shop buy/sell tables, not player-to-player market listings; CombatSystem has no generic hit/miss accuracy field; boss loot is not party-shared. Some personality traits are stored profile attributes for later mechanics, while active decision hooks are documented in the handoff.
 - VERIFY: source authored only. No Godot runtime was available in this session; import, test suite, save/reload, avatar rendering, boss/farm/fishing behavior, tick-time/memory benchmark and Android device test were NOT run. Status is WAITING FOR CLAUDE VERIFY.
+
+- FOLLOW-UP (commit `014bc32f12d601f84da88920802666eab6645bd4`): enforced intelligence/accuracy minimum 1 (all other traits 0–100), used intelligence in resource goal sizing, and excluded equipped/quest/desired items from market arbitrage. GitHub Actions currently reports no runs for this branch. No test/import/device pass is claimed.
