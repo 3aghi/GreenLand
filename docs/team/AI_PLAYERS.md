@@ -36,3 +36,6 @@
 - `MarketSystem` (modules): `CMD_MARKET_LIST/BUY/CANCEL`; anyone lists from the bag at an own unit price (escrow), anyone buys from anywhere, seller is paid at once; state in `flags["market"]`, mirrored to clients. UI: `OnlineMarketUI` (button in the NPC shop panel -> panel id `player_market`).
 - `AiMarket`: every AI starts with 100 gold; about one market action per 40 s: reprice stale listings, buy wanted gear/desired items or anything not above market (human listings included), list spare goods at a greed-dependent ask.
 - Not done yet: AI taming, AI-to-AI haggling/chat about prices, price history, market fee/tax. 100 gold = 1,000,000 bronze is far more than shop prices (2–60 bronze); tune `START_GOLD` if the AI is too rich.
+
+## Taming (AiTamer)
+AI players tame animals the way a person does: pick the nearest easy tameable animal, get the capture tool (petui_collar/petui_snare/saddle) and its food by planner/market, stun with an equippable stun weapon (stone_club) when the species needs it, feed (CMD_TAME_FEED) until ready, then `petui_capture`. Max 3 pets, 10-minute budget per animal. "tame" is a resident activity (chat: رام / tame) and a population activity. Not done: AI riding mounts, feeding/levelling pets, using pets in fights beyond the shared PetSystem.

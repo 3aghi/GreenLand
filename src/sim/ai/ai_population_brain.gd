@@ -175,7 +175,7 @@ static func _rank_activities(sim: Simulation, pid: String, state: Dictionary) ->
 	var role := str(state.get("role", "gatherer"))
 	var hour := float(sim.world.hour)
 	var candidates: Array = []
-	var kinds := ["role", "market", "combat", "social", "explore", "farm", "fish", "build", "lifestyle"]
+	var kinds := ["role", "market", "combat", "social", "explore", "farm", "fish", "build", "tame", "lifestyle"]
 	for kind in kinds:
 		var score := 10.0
 		match kind:
@@ -192,6 +192,11 @@ static func _rank_activities(sim: Simulation, pid: String, state: Dictionary) ->
 					"explorer": score += float(traits.get("exploration_skill", 50)) * 0.28 + float(traits.get("curiosity", 50)) * 0.18
 					"social_helper": score += float(traits.get("empathy", 50)) * 0.22 + float(traits.get("cooperation", 50)) * 0.18
 					_: score += float(traits.get("gathering_skill", 50)) * 0.20 + float(traits.get("resourcefulness", 50)) * 0.12
+			"tame":
+				score = 14.0 + float(traits.get("patience", 50)) * 0.12 + float(traits.get("curiosity", 50)) * 0.1
+				if role == "farmer": score += 14.0
+				if AiTamer.pets_of(sim, pid) >= AiTamer.MAX_PETS: score = 0.0
+				if str(state.get("tame", {}).get("cid", "")) != "": score += 40.0     # finish what I started
 			"market":
 				score = 17.0 + float(traits.get("market_awareness", 50)) * 0.16 + float(traits.get("negotiation", 50)) * 0.08
 				if role in ["trader", "shopper"]: score += 25.0
@@ -275,6 +280,8 @@ static func _run_activity(sim: Simulation, pid: String, state: Dictionary, activ
 			return _farm(sim, pid, state)
 		"fish":
 			return _fish(sim, pid, state)
+		"tame":
+			return AiTamer.step(sim, pid, state)
 		"build":
 			if _colony_home(sim, pid, state): return true
 			if AiBrain._make_camp(sim, pid, state): return true

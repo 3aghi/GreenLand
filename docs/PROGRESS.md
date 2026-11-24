@@ -11,10 +11,10 @@
 | 6 | Art, audio and polish | 30 | 1 | 0 | 31 |
 | 7 | ? | 19 | 2 | 0 | 21 |
 | 8 | ? | 7 | 0 | 0 | 7 |
-| 9 | ? | 45 | 5 | 0 | 59 |
-| all | | 210 | 8 | 0 | 218 |
+| 9 | ? | 45 | 6 | 0 | 60 |
+| all | | 210 | 9 | 0 | 219 |
 
-Weighted completion: 98.2%  (DONE=1, PARTIAL=0.5, EMPTY=0)
+Weighted completion: 97.9%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 
 ## Files not DONE
 ### Phase 6
@@ -35,5 +35,6 @@ Weighted completion: 98.2%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 - [PARTIAL] src/sim/ai/ai_colony.gd
 - [PARTIAL] src/sim/ai/ai_population_brain.gd
 - [PARTIAL] src/sim/ai/ai_population_profiles.gd
+- [PARTIAL] src/sim/ai/ai_tamer.gd
 - [PARTIAL] src/sim/modules/ai_population_system.gd
 - [PARTIAL] src/ui/online_market_ui.gd

@@ -21,7 +21,7 @@ const ENGAGE_RANGE := 45.0               # a human with PvP on within this dista
 const DISENGAGE_RANGE := 70.0
 const POWER_SLOTS := ["weapon", "chest", "legs", "head", "feet"]
 const HOME_PLAN := ["campfire", "hut", "bed", "crop_field"]
-const ACTIVITIES := ["gather", "hunt", "fish", "farm", "mine", "explore"]
+const ACTIVITIES := ["gather", "hunt", "fish", "farm", "mine", "explore", "tame"]
 const HEROES := {"kuro": "male", "yuna": "female", "mika": "female", "rin": "female"}
 const NAME := "AI 3AGHI"
 
@@ -133,6 +133,9 @@ static func on_chat(sim: Simulation, from: String, text: String) -> void:
 		elif _has_any(low, ["بمون", "stay", "wait", "صبر"]):
 			a["mode"] = "stay"; a["mode_until"] = sim.world.tick + 20 * 120
 			say(sim, ai_id, a, "اوکی، همین‌جا هستم.", "Okay, I'll wait here.")
+		elif _has_any(low, ["رام", "tame", "pet"]):
+			a["mode"] = "tame"; a["mode_until"] = sim.world.tick + 20 * 400; a["mode_target"] = from
+			say(sim, ai_id, a, "باشه، یه حیوون رام کنیم!", "Sure, let's tame an animal!")
 		elif _has_any(low, ["شکار", "hunt"]):
 			a["mode"] = "hunt"; a["mode_until"] = sim.world.tick + 20 * 300; a["mode_target"] = from
 			say(sim, ai_id, a, "بریم شکار!", "Let's go hunting!")
@@ -407,13 +410,14 @@ static func _daily_life(sim: Simulation, pid: String, a: Dictionary, friend_id: 
 		"fish": if _fish(sim, pid, a): return
 		"farm": if _farm(sim, pid, a): return
 		"mine": if _mine(sim, pid, a, centre, radius): return
+		"tame": if AiTamer.step(sim, pid, a): return
 		"explore":
 			AiBrain._wander(sim, a, p["pos"], 60.0)
 			return
 	AiBrain._lifestyle(sim, pid, a, centre, radius)
 
 static func _fa_act(act: String) -> String:
-	return {"hunt": "شکار", "fish": "ماهیگیری", "farm": "مزرعه", "mine": "معدن", "gather": "جمع‌آوری", "explore": "گشت"}.get(act, act)
+	return {"hunt": "شکار", "fish": "ماهیگیری", "farm": "مزرعه", "mine": "معدن", "gather": "جمع‌آوری", "explore": "گشت", "tame": "رام کردن حیوان"}.get(act, act)
 
 static func _hunt(sim: Simulation, pid: String, a: Dictionary, centre: Vector3, radius: float) -> bool:
 	var p: Dictionary = sim.world.players[pid]

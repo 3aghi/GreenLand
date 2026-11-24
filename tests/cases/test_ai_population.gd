@@ -77,7 +77,7 @@ func run(t: TestCtx) -> void:
 	AiPopulationBrain._remember_nearby(sim, "gl_ai_memory_test", sample_state)
 	t.eq(int(sample_state["memory"]["relationships"]["human_1"].get("last_interaction_tick", -1)), 1234, "observation updates preserve relationship history")
 	var ranked := AiPopulationBrain._rank_activities(sim, "gl_ai_memory_test", sample_state)
-	t.eq(ranked.size(), 9, "brain ranks nine possible activities")
+	t.eq(ranked.size(), 10, "brain ranks ten possible activities")
 	for rank_index in range(1, ranked.size()):
 		t.check(float(ranked[rank_index - 1].get("score", 0.0)) >= float(ranked[rank_index].get("score", 0.0)), "activity utility ranking is ordered")
 

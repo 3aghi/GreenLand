@@ -38,7 +38,7 @@ static func tick(sim: Simulation, pid: String, a: Dictionary) -> void:
 		return
 	var t := sim.world.tick
 	if (t + int(a["phase"])) % MOVE_EVERY == 0: _advance(sim, pid, a)
-	if (t + int(a["phase"])) % THINK_EVERY == 0: think(sim, pid, a)
+	if (t + int(a["phase"])) % THINK_EVERY == 0 and not bool(a.get("frozen", false)): think(sim, pid, a)      # "frozen" = tests drive the AI by hand
 
 static func _note_death(sim: Simulation, pid: String, a: Dictionary, p: Dictionary) -> void:
 	var dt := int(p.get("last_death_tick", -1))

@@ -138,3 +138,5 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 
 ## 2026-11-24 evening — economy
 - Three coins (bronze/silver/gold, x100), online player market (MarketSystem + OnlineMarketUI), AiMarket (100 gold start, list/buy/reprice). Test test_market.gd. Full suite 11771 passed. Not seen on a phone.
+
+- Cedar: AI taming (AiTamer) added; test_ai_taming.gd; `frozen` AI flag for tests. Full suite re-run below.
