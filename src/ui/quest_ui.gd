@@ -27,7 +27,24 @@ func refresh() -> void:
 	var player: Dictionary = client.mirror.players.get(client.player_id, {})
 	var states: Dictionary = player.get("quests", {})
 	var ids: Array = data.table("quests").keys()
-	ids.sort_custom(func(a, b): return int(bool(states.get(a, {}).get("completed", false))) < int(bool(states.get(b, {}).get("completed", false))))
+	# Open quests you can do now come first (started ones on top, then by level), locked ones next, finished last.
+	var my_level := int(player.get("level", 1))
+	var order: Dictionary = {}
+	for i in ids.size(): order[ids[i]] = i
+	var key := func(qid) -> Array:
+		var qd := data.get_def("quests", str(qid))
+		var st: Dictionary = states.get(qid, {})
+		var need := int(qd.get("min_level", 1))
+		for o in qd.get("objectives", []):
+			if str(o.get("type", "")) == "level": need = maxi(need, int(o.get("count", 1)))
+		var done := bool(st.get("completed", false))
+		return [int(done), int(need > my_level), -int(int(st.get("progress", 0)) > 0), need, int(order[qid])]
+	ids.sort_custom(func(a, b):
+		var ka: Array = key.call(a)
+		var kb: Array = key.call(b)
+		for i in ka.size():
+			if ka[i] != kb[i]: return ka[i] < kb[i]
+		return false)
 	for quest_id in ids:
 		var def := data.get_def("quests", str(quest_id))
 		var state: Dictionary = states.get(quest_id, {"progress": 0, "completed": false})

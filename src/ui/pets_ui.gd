@@ -167,6 +167,7 @@ func refresh() -> void:
 		var empty := Label.new()
 		empty.text = Localization.tr_key("petui.empty")
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		empty.custom_minimum_size = Vector2(220, 0)   # a 2-column grid would otherwise squeeze it to one letter per line
 		_pet_grid.add_child(empty)
 	_refresh_details()
 

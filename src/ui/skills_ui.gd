@@ -34,6 +34,7 @@ func refresh() -> void:
 		var unlock := int(def.get("unlock_level", 1))
 		var open := level >= unlock
 		var card := PanelContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.add_theme_stylebox_override("panel", RarityStyle.panel_style(Color(0.6, 0.45, 0.95) if open else Color(0.3, 0.3, 0.36)))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
@@ -47,6 +48,7 @@ func refresh() -> void:
 		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		desc.custom_minimum_size = Vector2(100, 0)
+		desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		desc.modulate = Color(1, 1, 1, 1.0 if open else 0.5)
 		row.add_child(desc)
 		var buttons := VBoxContainer.new()
