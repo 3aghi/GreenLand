@@ -434,15 +434,35 @@ def t_boss():
     return t
 
 
+# =============================================================================================
+# 17. Night — A minor (aeolian), 58 BPM. No drums: warm pad, sparse harp and a lone soft flute, for calm nights.
+# =============================================================================================
+def t_night():
+    t = Track("night", 58, 4, {
+        "lead": fm("flute", .34, .12, (.9, .5, .3), 4), "harp": fm("harpsi", .20, -.3, (.9, .4, .3), 3),
+        "pad": fm("strings", .30), "bass": fm("bass_soft", .30), "bell": fm("bell", .14, .4, (1.8, .4, .2))}, ("A", "minor"))
+    A = ("E5=2 C5=2 | D5=3 B4=1 | C5=2 E5=2 | A4=4 |"
+         " F5=2 E5=2 | D5=2 C5=2 | B4=2 E5=2 | A4=4")
+    B = ("A5=3 G5=1 | E5=4 | F5=2 A5=2 | E5=4 |"
+         " D5=2 F5=2 | C5=2 E5=2 | B4=2 G4=2 | A4=4")
+    PA, PB = "Am | G | F | Am | Dm | C | E | Am", "Am | Em | F | C | Dm | Am | E | Am"
+    hs, bs = arp("0.2.1.2.", .5, 4), bass("R-------", .5, 2, .6)
+    t.section(4, "Am | G | F | E", pad=pad(3, .5), bell=arp("..4.....", .5, 6))
+    t.section(8, PA, lead=mel(A), harp=hs, pad=pad(3, .5), bass=bs)
+    t.section(8, PB, lead=mel(B), harp=hs, pad=pad(3, .5), bass=bs, bell=arp("..4...5.", .5, 6))
+    t.section(8, PA, lead=mel(A), harp=hs, pad=pad(3, .5), bass=bs, bell=mel(A, .4, .8, 12))
+    return t
+
+
 TRACKS = {
     "map_1": t_emerald, "map_2": t_coral, "map_3": t_pine, "map_4": t_ember, "map_5": t_mist,
     "map_6": t_reefs, "map_7": t_iron, "map_8": t_frost, "map_9": t_storm, "map_10": t_origin,
     "map_11": t_sky, "map_12": t_deep, "map_13": t_deepsea,
     "grove": t_grove, "valhalla": t_valhalla, "boss": t_boss,
-    "flight": t_wings,
+    "flight": t_wings, "night": t_night,
 }
 TITLES = {
     "map_1": "Emerald Reach", "map_2": "Coral Shore", "map_3": "Pine Highlands", "map_4": "Ember Isles",
     "map_5": "Mistwood Vale", "map_6": "Sunken Reefs", "map_7": "Iron Ridges", "map_8": "Frost Lotus Marsh",
-    "map_9": "Storm Capes", "map_10": "Origin Peak", "map_11": "Lumera Sky Isles", "map_12": "Tarnus Ember Deep", "map_13": "Colora Sunken Reach", "grove": "Dragon Tree Grove", "valhalla": "Valhalla Heights", "boss": "Boss Fight", "flight": "Wings Over the World",
+    "map_9": "Storm Capes", "map_10": "Origin Peak", "map_11": "Lumera Sky Isles", "map_12": "Tarnus Ember Deep", "map_13": "Colora Sunken Reach", "grove": "Dragon Tree Grove", "valhalla": "Valhalla Heights", "boss": "Boss Fight", "night": "Quiet Night", "flight": "Wings Over the World",
 }

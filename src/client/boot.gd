@@ -13,6 +13,8 @@ var _lines: Array = []
 var _timer: float = 0.0
 var _started: bool = false
 var _finished: bool = false
+var _welcomed_pid: String = ""
+var _nodes_spawned: bool = false
 
 func _ready() -> void:
 	var layer := CanvasLayer.new()
@@ -31,9 +33,7 @@ func _ready() -> void:
 func _on_welcomed(pid: String) -> void:
 	_log("welcomed as " + pid)
 	var sim := Game.host.sim
-	sim.spawn_node("oak_tree", Vector3(1, 0, 1))
-	sim.spawn_node("boulder", Vector3(-1, 0, 1))
-	sim.spawn_node("berry_bush", Vector3(0, 0, -2))
+	_welcomed_pid = pid
 	_started = true
 
 func _on_event(ev: Dictionary) -> void:
@@ -50,13 +50,33 @@ func _process(delta: float) -> void:
 	_timer += delta
 	if _timer < 0.4:
 		return
+	# The world is no longer centred on the origin and the player is moved onto the island shortly after
+	# joining, so the test nodes are placed next to the player's real position on the first tick after that.
+	if not _nodes_spawned:
+		_nodes_spawned = true
+		var sim := Game.host.sim
+		var base: Vector3 = sim.world.players[_welcomed_pid].get("pos", Vector3.ZERO)
+		sim.spawn_node("oak_tree", base + Vector3(1, 0, 1))
+		sim.spawn_node("boulder", base + Vector3(-1, 0, 1))
+		sim.spawn_node("berry_bush", base + Vector3(0, 0, -2))
+		return
 	_timer = 0.0
+	# The island already holds many resource nodes; gather the nearest live one (the three we placed beside the player).
 	var target := ""
+	var best := 6.0
+	var mypos: Vector3 = Game.client.mirror.players.get(Game.local_player_id(), {}).get("pos", Vector3.ZERO)
 	for nid in Game.client.mirror.nodes:
-		if Game.client.mirror.nodes[nid]["alive"]:
+		var node: Dictionary = Game.client.mirror.nodes[nid]
+		if not node["alive"]: continue
+		var np: Vector3 = node["pos"]
+		var d := Vector2(np.x - mypos.x, np.z - mypos.z).length()
+		if d < best:
+			best = d
 			target = str(nid)
-			break
 	if target != "":
+		# boulders need a pickaxe; trees are chopped by hand and berries picked bare-handed
+		var ntype := str(Game.client.mirror.nodes[target].get("type", ""))
+		Game.host.sim.world.players[_welcomed_pid]["equip"] = {"tool": "stone_pickaxe"} if ntype == "boulder" else {}
 		Game.client.send_command({"type": Ids.CMD_GATHER, "node_id": target})
 		return
 	_finished = true
