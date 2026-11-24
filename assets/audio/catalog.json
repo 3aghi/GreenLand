@@ -33,6 +33,7 @@
     "flight": "res://assets/audio/music/flight.ogg",
     "grove": "res://assets/audio/music/grove.ogg",
     "valhalla": "res://assets/audio/music/valhalla.ogg",
-    "boss": "res://assets/audio/music/boss.ogg"
+    "boss": "res://assets/audio/music/boss.ogg",
+    "night": "res://assets/audio/music/night.ogg"
   }
 }

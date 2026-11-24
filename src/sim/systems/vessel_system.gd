@@ -19,6 +19,7 @@ func setup(sim: Simulation) -> void:
 	sim.register_command(Ids.CMD_VESSEL_DEPLOY, _cmd_deploy)
 	sim.register_command(Ids.CMD_VESSEL_PICKUP, _cmd_pickup)
 	sim.register_command(Ids.CMD_VESSEL_FIRE, _cmd_fire)
+	sim.register_command(Ids.CMD_VESSEL_REPAIR, _cmd_repair)
 
 # ---------------------------------------------------------------- deploy / pickup
 func _cmd_deploy(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
@@ -155,6 +156,28 @@ func _cmd_fire(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
 	var hit_pos: Vector3 = (sim.world.creatures[best] as Dictionary).get("pos", vp)
 	sim.emit_event({"type": Ids.EVT_CANNON_FIRED, "player": pid, "from": vp + Vector3(fwd.x * 2.0, 1.5, fwd.y * 2.0), "to": hit_pos, "fired": fired})
 	return Simulation.ok({"fired": fired, "target": best})
+
+## Patch the hull of the vessel the player is aboard: costs planks + rope, restores REPAIR_FRAC of max hull.
+const REPAIR_FRAC := 0.3
+static func repair_cost(max_hp: int) -> Dictionary:
+	return {"plank": maxi(2, int(ceil(float(max_hp) / 110.0))), "rope": 1}
+
+func _cmd_repair(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
+	var player: Dictionary = sim.world.players[pid]
+	var sid := str(player.get("vessel_id", player.get("on_vessel", "")))
+	if sid.is_empty() or not sim.world.structures.has(sid): return Simulation.fail("not_aboard")
+	var st: Dictionary = sim.world.structures[sid]
+	var max_hp := int(VesselDeck.def_of(sim.data, st).get("hp", 200))
+	if int(st.get("hp", max_hp)) >= max_hp: return Simulation.fail("hull_intact")
+	var cost := repair_cost(max_hp)
+	for item in cost:
+		if InventoryOps.count(player["inv"], str(item)) < int(cost[item]): return Simulation.fail("missing_item")
+	for item in cost: InventoryOps.remove(player["inv"], str(item), int(cost[item]))
+	st["hp"] = mini(max_hp, int(st.get("hp", max_hp)) + int(ceil(max_hp * REPAIR_FRAC)))
+	sim.emit_event({"type": Ids.EVT_STRUCTURE_UPDATED, "structure": st.duplicate(true)})
+	sim.emit_event({"type": Ids.EVT_VESSEL_HULL, "structure": sid, "hp": int(st["hp"]), "max_hp": max_hp, "cause": "repair"})
+	emit_inventory(sim, pid, player)
+	return Simulation.ok()
 
 ## Enemy fire on a hull. Emits the new hull state; at 0 hp the vessel sinks: crew is thrown clear,
 ## the owner salvages planks and rope (and half the time the kit itself).

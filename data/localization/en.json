@@ -56,6 +56,7 @@
   "building.kitchen_range": "Chef's Range",
   "creature.pirate_skiff": "Pirate Skiff",
   "creature.pirate_cutter": "Pirate Cutter",
+  "ui.hull_repair_needs": "Repair needs %d planks and %d rope",
   "building.well": "Well",
   "building.water_pump": "Water Pump",
   "building.wood_door": "Wood Door",

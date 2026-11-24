@@ -266,3 +266,16 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 ## 2026-11-24 — Pirate raids + hull damage
 - `pirate_skiff` / `pirate_cutter` (ship:true creatures, procedural ship model). SeaRaidSystem spawns one near a captain who has sailed >60 s in open sea (>400 m from any coast); raiders shell the hull (CreatureAISystem._ship_think, VesselSystem.damage_hull, EVT_VESSEL_HULL). Hull 0 hp = vessel sinks, crew thrown clear, owner salvages planks/rope and 50% the kit. Hulls mend slowly in peace. Player cannons already target them. Raiders vanish at >160 m.
 - Gap: no HUD hull bar / repair command yet (event + structure hp are emitted for it). tests/cases/test_sea_raids.gd. 9441 passed.
+
+## 2026-11-24 — Phone-aspect UI review (1600x720 shots of build/bag/crafting/equipment/quests/skills/pets/codex/activities/map)
+- Fixed: quests panel listed level-92 quests first at Lv1 (now: started, then doable, then level-locked, finished last); skills cards used half the panel width (now full width); pets empty-state text wrapped one letter per line.
+- Seen, not fixed (cosmetic): bag/codex Close bar touches the hotbar; equipment panel has no hero preview in this harness; activities panel has a blank gap between sections. Not verified on a real phone.
+
+## 2026-11-24 — Board leftovers
+- boot.gd smoke test repaired (world no longer origin-centred: gathers the nearest node, per-node tool) -> `godot --headless res://scenes/smoke_test.tscn --quit-after 4000` prints SELF-TEST PASSED.
+- New calm "night" track (tools/music t_night, assets/audio/music/night.ogg, catalog) used on aurelia/pearl_atoll/lumera_sky/dragon_tree_isle/colora_reach after dark; test in test_v058_music.
+- NOT done on purpose: Lyra P2 poly reduction of buttercup/rose/daisy — owner rule is "never reduce triangle counts"; runtime LOD/impostors by Quill already exist.
+
+## 2026-11-24 — Hull bar + repair, menu clearance
+- HullUI (top-centre bar + hammer button, shown while aboard) and CMD_VESSEL_REPAIR (planks = ceil(maxhp/110) + 1 rope -> +30% hull). Tests in test_sea_raids.
+- AppFlow._present caps modal height to viewport-140 and lifts it on short screens so panels stop overlapping the hotbar; bag right column slimmed; activities contract list min height 150->70. Equipment preview "empty" was only the screenshot harness (inventory preview renders the hero).

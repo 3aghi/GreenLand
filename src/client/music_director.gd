@@ -36,13 +36,16 @@ const ISLAND_TRACKS := {
 	"lantern_shoals": "map_6", "sunken_observatory": "map_5", "frostfang_reach": "map_8", "stormcape": "map_9", "origin_peak": "map_10",
 	"lumera_sky": "map_11", "tarnus_caldera": "map_12", "colora_reach": "map_13", "dragon_tree_isle": "grove", "valhalla_heights": "valhalla",
 }
+## Gentle islands switch to the quiet night theme after dark; eerie/harsh ones keep their own music.
+const CALM_NIGHT_ISLANDS := ["aurelia", "pearl_atoll", "lumera_sky", "dragon_tree_isle", "colora_reach"]
 const BOSS_RADIUS := 45.0
 const BOSS_LEAVE_RADIUS := 65.0   # hysteresis: stay in the fight theme until clearly away
 
 ## Pure helper (unit-tested): the theme for where you are. A boss close by overrides everything but flight keeps priority.
-static func track_at(island_id: String, map_id: int, is_flying: bool, boss_near: bool) -> String:
+static func track_at(island_id: String, map_id: int, is_flying: bool, boss_near: bool, night: bool = false) -> String:
 	if is_flying: return "flight"
 	if boss_near: return "boss"
+	if night and CALM_NIGHT_ISLANDS.has(island_id): return "night"   # calm, drum-less night theme (a boss or flight still wins)
 	if map_id == 1 and ISLAND_TRACKS.has(island_id): return str(ISLAND_TRACKS[island_id])
 	return track_for(map_id, false)
 
@@ -94,7 +97,7 @@ func _process(delta: float) -> void:
 	var ground := TerrainSampler.height_at(world_seed, pos.x, pos.z)
 	flying = flying_state(me, ground, flying)
 	_boss_on = boss_near(client.mirror.creatures, pos, BOSS_LEAVE_RADIUS if _boss_on else BOSS_RADIUS)
-	var want := track_at(TerrainSampler.island_at(world_seed, pos.x, pos.z), int(me.get("map_id", 1)), flying, _boss_on)
+	var want := track_at(TerrainSampler.island_at(world_seed, pos.x, pos.z), int(me.get("map_id", 1)), flying, _boss_on, TimeSystem.is_night(client.mirror.hour))
 	if want != current:
 		play(want)
 	elif _tween == null or not _tween.is_running():

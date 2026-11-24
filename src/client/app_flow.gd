@@ -259,11 +259,15 @@ func _present(content: Control, panel_size: Vector2) -> Control:
 	wrapper.anchor_right = 0.5
 	wrapper.anchor_top = 0.5
 	wrapper.anchor_bottom = 0.5
-	var half := panel_size * 0.5
+	# Keep clear of the hotbar along the bottom edge: cap the height and lift the panel a little (phone aspect is short).
+	var vp_h := get_viewport().get_visible_rect().size.y
+	var panel_h := minf(panel_size.y, maxf(240.0, vp_h - 140.0)) if vp_h > 0.0 else panel_size.y
+	var lift := 36.0 if vp_h > 0.0 and vp_h < 900.0 else 0.0
+	var half := Vector2(panel_size.x * 0.5, panel_h * 0.5)
 	wrapper.offset_left = -half.x
 	wrapper.offset_right = half.x
-	wrapper.offset_top = -half.y
-	wrapper.offset_bottom = half.y
+	wrapper.offset_top = -half.y - lift
+	wrapper.offset_bottom = half.y - lift
 	add_child(wrapper)
 	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	content.offset_left = 14.0

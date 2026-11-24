@@ -81,3 +81,24 @@ func run(t: TestCtx) -> void:
 	sim3.add_player("cap", "Captain")
 	var p3: Dictionary = sim3.world.players["cap"]
 	t.check(not SeaRaidSystem.is_open_sea(sim3, p3["pos"]), "the starting coast is not open sea")
+
+	# repairing: planks + rope restore hull; refused when intact, not aboard or short of materials
+	var sim4 := Simulation.new(data)
+	sim4.add_player("cap", "Captain")
+	var p4: Dictionary = sim4.world.players["cap"]
+	var v4 := sim4.world.new_id("s")
+	sim4.world.structures[v4] = {"id": v4, "building_id": "vessel_sloop", "type": "vessel_sloop", "owner": "cap", "pos": Vector3(sea.x, Rules.BOAT_WATER_Y, sea.z), "yaw": 0.0, "hp": 200, "map_id": 1, "inv": {}, "driver": "cap"}
+	t.eq(str(sim4.submit("cap", {"type": Ids.CMD_VESSEL_REPAIR}).get("error", "")), "not_aboard", "repair needs you aboard")
+	p4["vessel_id"] = v4
+	p4["inv"] = {}
+	t.eq(str(sim4.submit("cap", {"type": Ids.CMD_VESSEL_REPAIR}).get("error", "")), "missing_item", "repair needs planks and rope")
+	p4["inv"] = {"plank": 9, "rope": 3}
+	var fixed := sim4.submit("cap", {"type": Ids.CMD_VESSEL_REPAIR})
+	t.check(bool(fixed.get("ok", false)), "repair works: %s" % str(fixed))
+	t.eq(int(sim4.world.structures[v4]["hp"]), 200 + int(ceil(440 * 0.3)), "hull gains 30% of max")
+	t.eq(int(p4["inv"].get("plank", 0)), 9 - int(VesselSystem.repair_cost(440)["plank"]), "planks spent")
+	sim4.world.structures[v4]["hp"] = 440
+	t.eq(str(sim4.submit("cap", {"type": Ids.CMD_VESSEL_REPAIR}).get("error", "")), "hull_intact", "no repair at full hull")
+	var hs := HullUI.read(p4, sim4.world.structures, data)
+	t.check(bool(hs["shown"]) and not bool(hs["damaged"]) and absf(float(hs["frac"]) - 1.0) < 0.001, "hull bar reads a full hull")
+	t.check(not bool(HullUI.read({}, sim4.world.structures, data)["shown"]), "hull bar hidden when not aboard")
