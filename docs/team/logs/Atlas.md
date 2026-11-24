@@ -262,3 +262,7 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 
 ## 2026-11-24 — Advanced kitchen
 - New station building `kitchen_range` (stone 16, iron 4, plank 6). Recipes: butter, cheese, pasta, sausage (intermediates) -> honey_pastry, cheese_pasta, sausage_stew, seafood_paella -> chefs_feast (needs truffle; lvl 25). Icons/loc/model/solid radius; test chain in test_taming_farming. 9404 passed.
+
+## 2026-11-24 — Pirate raids + hull damage
+- `pirate_skiff` / `pirate_cutter` (ship:true creatures, procedural ship model). SeaRaidSystem spawns one near a captain who has sailed >60 s in open sea (>400 m from any coast); raiders shell the hull (CreatureAISystem._ship_think, VesselSystem.damage_hull, EVT_VESSEL_HULL). Hull 0 hp = vessel sinks, crew thrown clear, owner salvages planks/rope and 50% the kit. Hulls mend slowly in peace. Player cannons already target them. Raiders vanish at >160 m.
+- Gap: no HUD hull bar / repair command yet (event + structure hp are emitted for it). tests/cases/test_sea_raids.gd. 9441 passed.

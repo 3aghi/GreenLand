@@ -23,6 +23,9 @@ func tick(sim: Simulation, _dt: float) -> void:
 		var def := sim.data.get_def("creatures", str(creature.get("type", "")))
 		var owner := str(creature.get("owner", ""))
 		var medium := CreatureMedium.medium_of(def)
+		if bool(def.get("ship", false)):
+			_ship_think(sim, str(cid), creature, def, medium)
+			continue
 		var target_id := owner if bool(creature.get("tamed", false)) else _nearest_player(sim, creature)
 		# Habitat creatures are leashed: with no target, or when dragged past the leash, they walk back home.
 		if creature.has("home") and not bool(creature.get("tamed", false)):
@@ -92,6 +95,39 @@ func tick(sim: Simulation, _dt: float) -> void:
 			creature["swim_y"] = to.y + 0.6                    # swimmers follow a diver up and down
 		creature["pos"] = CreatureMedium.place(creature, def, sim.world.world_seed, next_x, next_z)
 		sim.emit_event({"type": Ids.EVT_CREATURE_MOVED, "creature": str(cid), "pos": creature["pos"]})
+
+const SHIP_AGGRO := 70.0
+const SHIP_STANDOFF := 11.0
+const SHIP_FIRE_RANGE := 16.0
+const SHIP_FIRE_TICKS := 100
+
+## Pirate ships hunt player vessels: close to broadside range, then shell the hull.
+func _ship_think(sim: Simulation, cid: String, creature: Dictionary, def: Dictionary, medium: String) -> void:
+	var from: Vector3 = creature.get("pos", Vector3.ZERO)
+	var best := ""
+	var best_d := SHIP_AGGRO
+	for sid in sim.world.structures:
+		var st: Dictionary = sim.world.structures[sid]
+		if not VesselDeck.is_vessel(sim.data, st) or str(VesselDeck.def_of(sim.data, st).get("medium", "")) != "sea": continue
+		var sp: Vector3 = st["pos"]
+		var d := Vector2(sp.x - from.x, sp.z - from.z).length()
+		if d < best_d:
+			best_d = d
+			best = str(sid)
+	if best.is_empty(): return
+	var target: Vector3 = sim.world.structures[best]["pos"]
+	if best_d > SHIP_STANDOFF:
+		var dir := Vector2(target.x - from.x, target.z - from.z).normalized()
+		var step := minf(best_d - SHIP_STANDOFF, float(def.get("speed", 3.0)) * THINK_TICKS * Simulation.TICK_DT)
+		var nx := from.x + dir.x * step
+		var nz := from.z + dir.y * step
+		if CreatureMedium.can_enter(medium, sim.world.world_seed, nx, nz):
+			creature["pos"] = CreatureMedium.place(creature, def, sim.world.world_seed, nx, nz)
+			sim.emit_event({"type": Ids.EVT_CREATURE_MOVED, "creature": cid, "pos": creature["pos"]})
+	if best_d <= SHIP_FIRE_RANGE and sim.world.tick >= int(creature.get("next_attack_tick", 0)):
+		creature["next_attack_tick"] = sim.world.tick + SHIP_FIRE_TICKS
+		sim.emit_event({"type": Ids.EVT_CANNON_FIRED, "player": "", "from": from + Vector3(0, 1.5, 0), "to": target, "fired": 1})
+		VesselSystem.damage_hull(sim, best, float(def.get("damage", 10)), cid)
 
 func _nearest_player(sim: Simulation, creature: Dictionary) -> String:
 	var best := ""

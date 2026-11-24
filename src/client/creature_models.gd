@@ -110,7 +110,7 @@ const _KIND := {
 	"imp": "imp", "skeleton": "skeleton", "hearth_valkyrie": "valkyrie", "gl_scorpion": "scorpion", "giant_scorpion": "scorpion", "lava_hound": "quad", "chimera": "chimera", "juvenile_chimera": "chimera", "gl_turtle": "turtle", "mossback_turtle": "turtle",
 	"ember_drake": "dragon", "glacial_wyrm": "dragon",
 	"river_otter": "quad", "tide_turtle": "turtle", "silver_dolphin": "aquatic", "ink_octopus": "aquatic", "tempest_serpent": "aquatic", "kraken": "aquatic",
-	"ice_revenant": "skeleton", "crystal_sentry": "golem", "frost_warden": "golem", "crystal_colossus": "golem", "star_keeper": "skeleton", "origin_sentinel": "golem",
+	"pirate_skiff": "ship", "pirate_cutter": "ship", "ice_revenant": "skeleton", "crystal_sentry": "golem", "frost_warden": "golem", "crystal_colossus": "golem", "star_keeper": "skeleton", "origin_sentinel": "golem",
 }
 
 static func make(id: String) -> Node3D:
@@ -129,6 +129,7 @@ static func make(id: String) -> Node3D:
 		"turtle": n = _turtle(id)
 		"dragon": n = _dragon(id)
 		"aquatic": n = AquaticModels.make(id)
+		"ship": n = _pirate_ship(id)
 	return n
 
 # ---------------------------------------------------------------------------
@@ -655,6 +656,32 @@ static func _scorpion() -> Node3D:
 		cone(leg, 0.012, 0.2, dark, Vector3(sx * 0.27, -0.14, 0), Vector3(0, 0, sx * 0.3), 0.018, 5)
 		parts[names[i]] = leg
 	root.set_meta("parts", parts)
+	return root
+
+## Pirate raiders: dark hull, black sails with a red pennant, a bowsprit and a row of gunports.
+static func _pirate_ship(id: String) -> Node3D:
+	var cutter := id == "pirate_cutter"
+	var hull := Color("#3B2A20"); var plank := Color("#5A4030"); var sail := Color("#26262C")
+	var root := Node3D.new()
+	var rig := _pivot(root, "rig", Vector3.ZERO)
+	rig.scale = Vector3.ONE * (1.25 if cutter else 1.0)
+	var body := _pivot(rig, "body", Vector3(0, 0.12, 0))
+	ell(body, Vector3(0.22, 0.12, 0.52), hull, Vector3.ZERO)
+	ell(body, Vector3(0.2, 0.04, 0.46), plank, Vector3(0, 0.1, 0.02))
+	ell(body, Vector3(0.1, 0.07, 0.1), hull, Vector3(0, 0.12, 0.4))            # stern castle
+	cone(body, 0.02, 0.3, hull, Vector3(0, 0.12, -0.6), Vector3(PI * 0.5 - 0.35, 0, 0), 0.008, 5)   # bowsprit
+	for sx in [-1.0, 1.0]:
+		for gz in [-0.18, 0.04, 0.26]:
+			ell(body, Vector3(0.012, 0.018, 0.022), Color("#0E0E10"), Vector3(float(sx) * 0.215, 0.02, gz))
+	var head := _pivot(body, "head", Vector3(0, 0.14, -0.1))
+	cone(head, 0.014, 0.75, plank, Vector3(0, 0.38, 0), Vector3.ZERO, 0.01, 5)
+	ell(head, Vector3(0.2, 0.2, 0.012), sail, Vector3(0, 0.4, -0.02))
+	ell(head, Vector3(0.14, 0.12, 0.012), sail, Vector3(0, 0.7, -0.02))
+	ell(head, Vector3(0.07, 0.03, 0.008), Color("#C9302C"), Vector3(0.06, 0.78, 0.0), Vector3.ZERO, 0.4)
+	if cutter:
+		cone(body, 0.014, 0.55, plank, Vector3(0, 0.3, 0.28), Vector3.ZERO, 0.01, 5)
+		ell(body, Vector3(0.14, 0.14, 0.01), sail, Vector3(0, 0.32, 0.27))
+	root.set_meta("parts", {"root": rig, "body": body, "head": head})
 	return root
 
 static func _turtle(id: String) -> Node3D:

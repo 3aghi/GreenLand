@@ -1058,5 +1058,52 @@
     "size": 2.6,
     "xp": 1000,
     "loot_table": "loot_hearth_valkyrie"
+  },
+  "pirate_skiff": {
+    "name_key": "creature.pirate_skiff",
+    "hp": 150,
+    "damage": 16,
+    "speed": 4.4,
+    "behavior": "hostile",
+    "tameable": false,
+    "xp": 90,
+    "size": 3.0,
+    "medium": "surface",
+    "ship": true,
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    },
+    "loot": {
+      "coin": 40,
+      "plank": 6,
+      "rope": 3,
+      "iron_ingot": 1
+    }
+  },
+  "pirate_cutter": {
+    "name_key": "creature.pirate_cutter",
+    "hp": 340,
+    "damage": 26,
+    "speed": 3.8,
+    "behavior": "hostile",
+    "tameable": false,
+    "xp": 220,
+    "size": 4.4,
+    "medium": "surface",
+    "ship": true,
+    "taming": {
+      "foods": [],
+      "difficulty": 0,
+      "role": "none"
+    },
+    "loot": {
+      "gold_coin": 3,
+      "plank": 12,
+      "rope": 6,
+      "iron_ingot": 3,
+      "treasure_map": 1
+    }
   }
 }

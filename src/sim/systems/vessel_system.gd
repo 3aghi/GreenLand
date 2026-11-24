@@ -156,6 +156,43 @@ func _cmd_fire(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
 	sim.emit_event({"type": Ids.EVT_CANNON_FIRED, "player": pid, "from": vp + Vector3(fwd.x * 2.0, 1.5, fwd.y * 2.0), "to": hit_pos, "fired": fired})
 	return Simulation.ok({"fired": fired, "target": best})
 
+## Enemy fire on a hull. Emits the new hull state; at 0 hp the vessel sinks: crew is thrown clear,
+## the owner salvages planks and rope (and half the time the kit itself).
+static func damage_hull(sim: Simulation, sid: String, dmg: float, cause: String = "") -> void:
+	if not sim.world.structures.has(sid): return
+	var st: Dictionary = sim.world.structures[sid]
+	var vd := VesselDeck.def_of(sim.data, st)
+	var max_hp := int(vd.get("hp", 200))
+	st["hp"] = maxi(0, int(st.get("hp", max_hp)) - int(roundf(dmg)))
+	st["hull_hit_tick"] = sim.world.tick
+	sim.emit_event({"type": Ids.EVT_STRUCTURE_UPDATED, "structure": st.duplicate(true)})
+	sim.emit_event({"type": Ids.EVT_VESSEL_HULL, "structure": sid, "hp": int(st["hp"]), "max_hp": max_hp, "cause": cause})
+	if int(st["hp"]) > 0: return
+	for pid in sim.world.players:
+		var pl: Dictionary = sim.world.players[pid]
+		if str(pl.get("vessel_id", "")) == sid: leave(sim, str(pid))
+		elif str(pl.get("on_vessel", "")) == sid and str(pl.get("vehicle", "")) == "passenger": leave_passenger(sim, str(pid), st)
+	var owner := str(st.get("owner", ""))
+	if sim.world.players.has(owner):
+		var op: Dictionary = sim.world.players[owner]
+		InventoryOps.add(op["inv"], "plank", maxi(2, int(max_hp / 80)))
+		InventoryOps.add(op["inv"], "rope", maxi(1, int(max_hp / 160)))
+		if sim.rng.randf() < 0.5: InventoryOps.add(op["inv"], str(vd.get("kit", "")), 1)
+		emit_inventory(sim, owner, op)
+	sim.world.structures.erase(sid)
+	sim.emit_event({"type": Ids.EVT_STRUCTURE_REMOVED, "structure": sid, "pos": st["pos"]})
+
+## Hulls knit back together slowly while no raider is near (called once a second by SeaRaidSystem).
+static func mend_hulls(sim: Simulation, raiders_near: Dictionary) -> void:
+	for sid in sim.world.structures:
+		var st: Dictionary = sim.world.structures[sid]
+		if not VesselDeck.is_vessel(sim.data, st): continue
+		var vd := VesselDeck.def_of(sim.data, st)
+		var max_hp := int(vd.get("hp", 200))
+		if int(st.get("hp", max_hp)) >= max_hp or raiders_near.has(str(sid)): continue
+		if sim.world.tick - int(st.get("hull_hit_tick", -100000)) < 15 * Simulation.TICK_RATE: continue
+		st["hp"] = mini(max_hp, int(st.get("hp", max_hp)) + maxi(1, int(max_hp / 100)))
+
 ## Join a moving vessel's driver as a passenger (carried by after_move like deck crew).
 static func board_passenger(sim: Simulation, pid: String, structure: Dictionary, vd: Dictionary) -> Dictionary:
 	if not owner_allows_passengers(structure, pid, sim): return Simulation.fail("in_use")

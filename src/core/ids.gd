@@ -78,6 +78,7 @@ const EVT_CRAFTED := "crafted"
 const EVT_CREATURE_SPAWNED := "creature_spawned"
 const EVT_CREATURE_MOVED := "creature_moved"
 const EVT_CREATURE_DAMAGED := "creature_damaged"
+const EVT_VESSEL_HULL := "vessel_hull"   # {structure, hp, max_hp, cause} enemy fire on a hull
 const EVT_CANNON_FIRED := "cannon_fired"     # {player, from: Vector3, to: Vector3, fired} a vessel cannon volley (muzzle flash, smoke, splash, boom)
 const EVT_CREATURE_DIED := "creature_died"
 const EVT_CREATURE_TAMED := "creature_tamed"

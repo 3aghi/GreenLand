@@ -14,7 +14,7 @@ static func family(id: String) -> String:
 	if base == "pet": return "quad"
 	for k in [["clownfish", "fish"], ["tang", "fish"], ["butterfly_fish", "fish"], ["ray", "ray"], ["chicken", "bird"], ["hawk", "bird"],
 			["drake", "wyrm"], ["wyrm", "wyrm"], ["turtle", "turtle"], ["imp", "humanoid"], ["skeleton", "humanoid"], ["golem", "humanoid"],
-			["valkyrie", "humanoid"], ["slime", "slime"], ["scorpion", "scorpion"], ["hound", "hound"], ["chimera", "chimera"],
+			["valkyrie", "humanoid"], ["slime", "slime"], ["scorpion", "scorpion"], ["hound", "hound"], ["chimera", "chimera"], ["pirate", "humanoid"],
 			["cow", "horned"], ["bull", "horned"], ["stag", "horned"], ["sheep", "wool"], ["woolpuff", "wool"], ["boar", "tusk"], ["pig", "tusk"],
 			["horse", "horse"], ["rabbit", "rabbit"], ["lynx", "cat"], ["wolf", "hound"], ["bear", "quad"],
 			["fox", "hound"], ["deer", "horned"], ["moose", "horned"], ["goat", "horned"], ["owl", "bird"], ["swan", "bird"], ["dolphin", "fish"],
