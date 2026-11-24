@@ -1,10 +1,14 @@
 name: Android APK
 
+# Manual only (saves the free monthly Actions minutes): Actions tab -> "Android APK" -> Run workflow.
+# The unit tests already run before every commit in the dev session, so they are optional here (they cost ~10 minutes).
 on:
-  push:
-    branches: [ main, master ]
-  pull_request:
   workflow_dispatch:
+    inputs:
+      run_tests:
+        description: "Also run the GDScript test suite (slower)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,6 +33,7 @@ jobs:
       - name: Import project resources
         run: timeout 500 godot --headless --editor --path . --import
       - name: Run GDScript tests
+        if: ${{ inputs.run_tests }}
         run: timeout 500 godot --headless --path . res://tests/run_tests_scene.tscn
       - name: Install Android export prerequisites
         shell: sh
@@ -101,7 +106,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
       - name: Publish APK to rolling release (works even when artifact quota is full)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-debug

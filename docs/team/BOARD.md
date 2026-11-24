@@ -420,3 +420,5 @@ VERIFY / NEXT:
 - FOLLOW-UP: trait-scaled thinking (18–24 ticks) and movement (4–7 ticks) intervals now vary per agent with staggered phases; tests cover bounds and legacy migration defaults.
 
 - Cedar: AI 3AGHI resident + 12-agent offline colonies (Lyra branch merged). See docs/AI_POPULATION_50.md.
+
+- Cedar: Android APK workflow is manual-only now (GitHub free minutes ran out); see docs/team/README note. Build: Actions -> Android APK -> Run workflow.
