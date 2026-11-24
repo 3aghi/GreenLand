@@ -416,3 +416,5 @@ VERIFY / NEXT:
 - FOLLOW-UP (2026-11-24, commit 2453b26663c8176831a42f8c1629ed0c04f5e24c): farmer profiles now use only the seven crop seeds defined by data/crops.json.
 
 - FOLLOW-UP: one-time brain-version migration now avoids scanning all 50 profiles on every simulation tick; trader market scans use a bounded watchlist + each agent's own goals; boss squad wait is one-time per boss and proceeds solo after the wait expires; each of the 50 profiles now has a distinct pair of personality quirks. Regression test updated to assert 50 unique quirk pairs. 
+
+- FOLLOW-UP: trait-scaled thinking (18–24 ticks) and movement (4–7 ticks) intervals now vary per agent with staggered phases; tests cover bounds and legacy migration defaults.

@@ -86,7 +86,7 @@ The population contains woodcutters, miners, hunters, boss raiders, traders, sho
 
 ## Performance design
 
-Movement checks are staggered across five tick phases and decisions across twenty phases, so all 50 players do not think on the same simulation tick. Activity ranking is bounded to nine candidates. Market scans are only run for market-oriented actions. The population is opt-in and can be paused without deleting saved state.
+Each agent has a trait-scaled thinking interval (18–24 ticks) and movement interval (4–7 ticks), with staggered phases, so all 50 players do not move or think in lockstep. Activity ranking is bounded to nine candidates. Market scans are only run for market-oriented actions. The population is opt-in and can be paused without deleting saved state.
 
 ## Integration and verification
 

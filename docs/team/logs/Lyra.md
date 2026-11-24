@@ -187,3 +187,5 @@ NEXT:
 - FOLLOW-UP (commit `2453b26663c8176831a42f8c1629ed0c04f5e24c`): checked every profile focus/desired item against data/items.json (no unknown IDs) and aligned farmer seed priorities with the seven actual data/crops.json seed IDs.
 
 - FOLLOW-UP source review: added brain_version=2 guard so legacy-state migration is performed once rather than every simulation tick; reduced arbitrage scan from the full item catalog to a bounded 12-item watchlist plus profile/known market items; corrected boss staging so an agent waits once per boss then proceeds instead of restarting the wait forever; generated 50 unique two-quirk combinations and updated the test assertion. Removed a duplicate local variable introduced during watchlist patching.
+
+- FOLLOW-UP: each agent now has an intelligence-scaled thinking cadence (18–24 ticks) and adaptability-scaled movement cadence (4–7 ticks), each phase-staggered by profile. Tests assert bounds and migration defaults. This adds per-agent pacing variation without changing shared AiBrain movement rules.

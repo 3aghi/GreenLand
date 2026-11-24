@@ -14,8 +14,10 @@ static func new_state(profile: Dictionary, index: int) -> Dictionary:
 	state["profile"] = profile.duplicate(true)
 	state["role"] = str(profile.get("role", "gatherer"))
 	state["traits"] = (profile.get("traits", {}) as Dictionary).duplicate(true)
-	state["think_phase"] = index % THINK_INTERVAL
-	state["move_phase"] = index % MOVE_INTERVAL
+	state["think_interval"] = clampi(24 - int(float(profile.get("traits", {}).get("intelligence", 50)) / 20.0), 18, 24)
+	state["move_interval"] = clampi(7 - int(float(profile.get("traits", {}).get("adaptability", 50)) / 25.0), 4, 7)
+	state["think_phase"] = index % int(state["think_interval"])
+	state["move_phase"] = index % int(state["move_interval"])
 	state["goal_cursor"] = 0
 	state["next_gear"] = 0
 	state["next_chat"] = 0
@@ -43,9 +45,11 @@ static func tick(sim: Simulation, pid: String, state: Dictionary) -> void:
 	if float(player.get("hp", 0.0)) <= 0.0 or bool(player.get("dead", false)):
 		return
 	var now := sim.world.tick
-	if now % MOVE_INTERVAL == int(state.get("move_phase", 0)):
+	var move_interval := clampi(int(state.get("move_interval", MOVE_INTERVAL)), 3, 8)
+	var think_interval := clampi(int(state.get("think_interval", THINK_INTERVAL)), 12, 30)
+	if now % move_interval == int(state.get("move_phase", 0)):
 		AiBrain._advance(sim, pid, state)
-	if now % THINK_INTERVAL == int(state.get("think_phase", 0)):
+	if now % think_interval == int(state.get("think_phase", 0)):
 		_think(sim, pid, state)
 
 
@@ -87,11 +91,13 @@ static func _migrate_state(state: Dictionary) -> void:
 	for key in ["current_activity", "goal_item"]:
 		if not state.has(key):
 			state[key] = ""
-	for key in ["activity_until", "next_socialize", "rest_until", "goal_until"]:
+	for key in ["activity_until", "next_socialize", "rest_until", "goal_until", "think_interval", "move_interval"]:
 		if not state.has(key):
 			state[key] = 0
 	if not state.has("rng_state"):
 		state["rng_state"] = posmod(profile_id.hash(), 2147483646) + 1
+	if int(state.get("think_interval", 0)) <= 0: state["think_interval"] = THINK_INTERVAL
+	if int(state.get("move_interval", 0)) <= 0: state["move_interval"] = MOVE_INTERVAL
 	if not state.has("stats"):
 		state["stats"] = {}
 	state["stats"].merge({
