@@ -23,7 +23,7 @@ The 50 profiles have unique IDs and names, roles, focus items, desired items, an
 - Motivation: greed, ambition, competitiveness, risk tolerance, curiosity.
 - Gameplay aptitudes: survival instinct, stamina management, market awareness, combat skill, gathering skill, crafting skill, exploration skill, resourcefulness.
 
-Trait values are deterministic per profile and biased by profession. They are saved with each AI state. These are gameplay behavior controls, not a claim that human personality can be completely reduced to numbers.
+Trait values are deterministic per profile and biased by profession. Intelligence and accuracy are 1–100; the other traits are 0–100. They are saved with each AI state. These are gameplay behavior controls, not a claim that human personality can be completely reduced to numbers.
 
 ## Profession behavior
 

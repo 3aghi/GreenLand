@@ -96,5 +96,6 @@ static func make_traits(index: int, role: String) -> Dictionary:
 	for i in TRAIT_KEYS.size():
 		var key := str(TRAIT_KEYS[i])
 		var raw := ((index + 1) * 37 + (i + 3) * 53 + (index + 11) * (i + 7) * 17) % 101
-		result[key] = clampi(raw + int(bias.get(key, 0)), 0, 100)
+		var minimum := 1 if key in ["intelligence", "accuracy"] else 0
+		result[key] = clampi(raw + int(bias.get(key, 0)), minimum, 100)
 	return result

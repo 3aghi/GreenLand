@@ -117,7 +117,7 @@ static func _role_goal(sim: Simulation, pid: String, state: Dictionary) -> bool:
 			continue
 		var wanted := 1
 		if item_id in ["wood", "stone", "iron_ore", "copper_ore", "wheat", "carrot", "raw_meat"]:
-			wanted = clampi(1 + int((int(traits.get("ambition", 50)) + int(traits.get("gathering_skill", 50))) / 100), 1, 3)
+			wanted = clampi(1 + int((int(traits.get("ambition", 50)) + int(traits.get("gathering_skill", 50)) + int(traits.get("intelligence", 50))) / 150), 1, 3)
 		if AiBrain._have(player, item_id) >= wanted:
 			continue
 		state["goal_cursor"] = index
@@ -304,6 +304,9 @@ static func _market_arbitrage(sim: Simulation, pid: String, state: Dictionary) -
 	var best_margin := 0
 	for item_value in sim.data.table("items"):
 		var item_id := str(item_value)
+		var item_def := sim.data.get_def("items", item_id)
+		if not str(item_def.get("slot", "")).is_empty() or bool(item_def.get("quest", false)) or item_id in _profile(state).get("desired_items", []):
+			continue
 		var low := _best_shop(sim, pid, item_id, "sells", true)
 		var high := _best_shop(sim, pid, item_id, "buys", false)
 		if low.is_empty() or high.is_empty():

@@ -36,7 +36,8 @@ func run(t: TestCtx) -> void:
 		t.eq(traits.size(), AiPopulationProfiles.TRAIT_KEYS.size(), "all traits are assigned")
 		for key in AiPopulationProfiles.TRAIT_KEYS:
 			var value := int(traits.get(str(key), -1))
-			t.check(value >= 0 and value <= 100, "trait %s is within 0..100" % key)
+			var minimum := 1 if str(key) in ["intelligence", "accuracy"] else 0
+			t.check(value >= minimum and value <= 100, "trait %s is within its allowed range" % key)
 
 	var started := sim.submit("human_1", {"type": Ids.CMD_CHAT, "text": "/ai population start"})
 	t.check(bool(started.get("ok", false)), "population start chat command works")
