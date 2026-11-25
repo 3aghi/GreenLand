@@ -63,6 +63,7 @@ static func think(sim: Simulation, pid: String, a: Dictionary) -> void:
 	if sim.world.tick >= int(a["next_gear"]):
 		a["next_gear"] = sim.world.tick + 600
 		_gear_up(sim, pid, a)
+	if str(a["stance"]) != "resident" and float(sim.world.players[pid].get("hp", 100.0)) > 0.0 and safety_reflex(sim, pid, a): return
 	if str(a["stance"]) != "resident" and AiMarket.step(sim, pid, a): return
 	match str(a["stance"]):
 		"resident": AiResident.think(sim, pid, a)
@@ -107,9 +108,17 @@ static func _advance(sim: Simulation, pid: String, a: Dictionary, scale: float =
 	if d.length() <= float(a["dest_r"]):
 		a["dest"] = []
 		return
+	var run := 2.4 if sim.world.tick < int(a.get("sprint_until", 0)) else 1.0
+	if run == 1.0 and a.has("danger") and float(p.get("water", 100.0)) > 25.0 and float(p.get("food", 100.0)) > 12.0:   # unless thirst/hunger forces the risk
+		for z in a["danger"]:         # never walk into a spot where something dangerous waits
+			if sim.world.tick < int(z[2]) and Vector2(float(dest[0]) - float(z[0]), float(dest[1]) - float(z[1])).length() < 32.0:
+				a["dest"] = []
+				a["wander_until"] = 0
+				a["stats"]["avoided"] = int(a["stats"].get("avoided", 0)) + 1
+				return
 	for ang in [0.0, 0.6, -0.6, 1.2, -1.2, 2.0, -2.0]:
 		var dir := d.normalized().rotated(Vector3.UP, ang)
-		var step := dir * minf(d.length(), STEP * scale)      # scale > 1: fewer, longer moves for far-away AIs (same walking speed)
+		var step := dir * minf(d.length(), STEP * scale * run)      # scale > 1: fewer, longer moves for far-away AIs (same walking speed)
 		var r := sim.submit(pid, {"type": Ids.CMD_MOVE, "pos": pos + step, "yaw": atan2(-dir.x, -dir.z)})
 		if bool(r.get("ok", false)):
 			a["stuck_n"] = 0
@@ -134,6 +143,9 @@ static func _care(sim: Simulation, pid: String, a: Dictionary) -> bool:
 	var food := float(p.get("food", 100.0)); var water := float(p.get("water", 100.0)); var hp := float(p.get("hp", 100.0))
 	if food >= 55.0 and water >= 55.0 and hp >= 60.0:
 		a.erase("seek_water")
+		if water < 75.0 and not a.has("last_water"):          # top up early near a known spring
+			var near_w := _find_water(sim, _pos(p))
+			if near_w != Vector3.INF: a["last_water"] = [near_w.x, near_w.z]
 		return false
 	var inv: Dictionary = p["inv"]
 	for item in inv.keys():
@@ -143,6 +155,7 @@ static func _care(sim: Simulation, pid: String, a: Dictionary) -> bool:
 		if need and int(inv[item]) > 0:
 			if bool(_cmd(sim, pid, a, {"type": Ids.CMD_USE_ITEM, "item_id": str(item)}).get("ok", false)): a["stats"]["eats"] += 1
 			return false
+	if food < 40.0 and _secure_food(sim, pid, a): return true
 	if water < 55.0:
 		if int(p.get("canteen", 0)) > 0 and InventoryOps.count(p["inv"], "waterskin") > 0 and bool(_cmd(sim, pid, a, {"type": Ids.CMD_USE_ITEM, "item_id": "waterskin"}).get("ok", false)):
 			a["stats"]["drinks"] += 1
@@ -152,6 +165,7 @@ static func _care(sim: Simulation, pid: String, a: Dictionary) -> bool:
 			sim.submit(pid, {"type": Ids.CMD_MOVE, "pos": pos, "yaw": TAU * k / 8.0})
 			if bool(sim.submit(pid, {"type": Ids.CMD_DRINK_WATER}).get("ok", false)):
 				a["stats"]["drinks"] += 1
+				a["last_water"] = [_pos(p).x, _pos(p).z]            # remember where I drank
 				clear_dest(a)
 				return false
 		if water < 45.0:
@@ -159,8 +173,33 @@ static func _care(sim: Simulation, pid: String, a: Dictionary) -> bool:
 			if w != Vector3.INF:
 				set_dest(a, w, 0.5)
 				return true
-			_wander(sim, a, _pos(p), 90.0)      # no water in sight: explore
+			# no water in sight: walk back to the last place I drank, else home, else explore
+			var back: Array = a.get("last_water", a.get("home", []))
+			if back.size() >= 2:
+				set_dest(a, Vector3(float(back[0]), _pos(p).y, float(back[1])), 2.0)
+				a["sprint_until"] = sim.world.tick + 40
+				return true
+			_wander(sim, a, _pos(p), 90.0)
 			return true
+	return false
+
+const FOOD_WISHES := ["bread", "cooked_meat", "cooked_fish", "berry"]
+
+## Hungry with nothing to eat: buy it from the player market, else let the shared planner gather/cook/buy it. True while working on it.
+static func _secure_food(sim: Simulation, pid: String, a: Dictionary) -> bool:
+	var p: Dictionary = sim.world.players[pid]
+	var all := MarketSystem.listings(sim)
+	for id in all:
+		var l: Dictionary = all[id]
+		if str(l["seller"]) == pid: continue
+		if float(sim.data.get_def("items", str(l["item"])).get("food", 0)) > 0.0 and Currency.can_afford(p["inv"], int(l["price"])):
+			if bool(sim.submit(pid, {"type": Ids.CMD_MARKET_BUY, "listing_id": str(id), "count": mini(int(l["count"]), 4)}).get("ok", false)): return false
+	for item in FOOD_WISHES:
+		if sim.data.get_def("items", item).is_empty(): continue
+		var step := plan(sim, p, a, item, 2, 0)
+		if str(step.get("do", "blocked")) in ["done", "blocked"]: continue
+		_do_step(sim, pid, a, step, _pos(p), 80.0)
+		return true
 	return false
 
 ## After dying, walk back to the death bag and pick the belongings up (counts each new bag as a death).
@@ -184,9 +223,10 @@ static func _recover_bag(sim: Simulation, pid: String, a: Dictionary) -> bool:
 	return false
 
 static func _find_water(sim: Simulation, pos: Vector3) -> Vector3:
-	for r in [8.0, 16.0, 32.0, 64.0, 128.0]:
-		for k in 16:
-			var an := TAU * k / 16.0
+	for r in [8.0, 16.0, 32.0, 64.0, 128.0, 220.0, 360.0]:
+		var dirs := 16 if r <= 128.0 else 32
+		for k in dirs:
+			var an := TAU * k / float(dirs)
 			if TerrainSampler.is_water(sim.world.world_seed, pos.x + cos(an) * r, pos.z + sin(an) * r):
 				return pos + Vector3(cos(an) * (r - 2.0), 0.0, sin(an) * (r - 2.0))
 	return Vector3.INF
@@ -227,6 +267,46 @@ static func _hostile(sim: Simulation, c: Dictionary, map_id: int) -> bool:
 	if not bool(c.get("alive", true)) or bool(c.get("tamed", false)) or int(c.get("map_id", 1)) != map_id: return false
 	var def := sim.data.get_def("creatures", str(c.get("type", "")))
 	return str(def.get("behavior", "passive")) == "hostile" or bool(c.get("aggro", false))
+
+## Survival reflex for every AI: when a hostile creature is close, either fight it (healthy and the odds are fine) or heal and run
+## (low health, or the creature can kill me in a few hits). Returns true when this think was spent on it.
+static func safety_reflex(sim: Simulation, pid: String, a: Dictionary) -> bool:
+	var p: Dictionary = sim.world.players[pid]
+	var pos := _pos(p)
+	var map_id := int(p.get("map_id", 1))
+	var cid := _nearest(sim, sim.world.creatures, pos, 13.0, func(c): return _hostile(sim, c, map_id))
+	if cid == "": return false
+	var c: Dictionary = sim.world.creatures[cid]
+	var def := sim.data.get_def("creatures", str(c.get("type", "")))
+	var hp := float(p.get("hp", 100.0))
+	var max_hp := float(p.get("max_hp", 100.0))
+	var hits_to_die := hp / maxf(1.0, float(def.get("damage", 5)) * 0.8)
+	var too_strong := str(def.get("behavior", "")) == "boss" or (float(c.get("hp", 0.0)) > 160.0 and hits_to_die < 12.0)
+	if hp >= max_hp * 0.5 and hits_to_die >= 5.0 and not too_strong:
+		return _fight_creatures(sim, pid, a, pos, 13.0)
+	a["stats"]["fled"] = int(a["stats"].get("fled", 0)) + 1
+	# heal on the run: bandage / potion / food, one per think
+	for item in ["health_potion", "bandage", "bread", "cooked_meat"]:
+		if InventoryOps.count(p["inv"], item) > 0 and hp < max_hp * 0.7:
+			_cmd(sim, pid, a, {"type": Ids.CMD_USE_ITEM, "item_id": item})
+			break
+	# remember the danger: resources around the threat are avoided until the next bad-node reset
+	var cpos: Vector3 = c["pos"]
+	for nid in sim.world.nodes:
+		var nd: Dictionary = sim.world.nodes[nid]
+		if absf(nd["pos"].x - cpos.x) < 30.0 and absf(nd["pos"].z - cpos.z) < 30.0: a["bad_nodes"][str(nid)] = true
+	var zones: Array = a.get("danger", [])
+	zones.append([cpos.x, cpos.z, sim.world.tick + 20 * 360])          # stay out of this spot for 6 minutes
+	if zones.size() > 5: zones.pop_front()
+	a["danger"] = zones
+	var away: Vector3 = (pos - Vector3(c["pos"])).normalized()
+	var home: Array = a.get("home", [])
+	var target := pos + away * 30.0
+	if home.size() >= 2 and _flat(pos, Vector3(float(home[0]), pos.y, float(home[1]))) < 160.0 and _flat(c["pos"], Vector3(float(home[0]), pos.y, float(home[1]))) > 60.0:
+		target = Vector3(float(home[0]), pos.y, float(home[1]))          # run to the colony: friends and fires are there (unless the threat sits at home)
+	set_dest(a, target, 3.0)
+	a["sprint_until"] = sim.world.tick + 80          # run (players can move up to 7 m/s; normal AI walking is 2.4)
+	return true
 
 ## Fight an enemy creature near `centre`; returns true if this think was spent fighting.
 static func _fight_creatures(sim: Simulation, pid: String, a: Dictionary, centre: Vector3, radius: float) -> bool:

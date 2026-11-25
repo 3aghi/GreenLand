@@ -127,6 +127,8 @@ static func _think(sim: Simulation, pid: String, state: Dictionary) -> void:
 		state["next_gear"] = sim.world.tick + 600
 		AiBrain._gear_up(sim, pid, state)
 
+	if AiBrain.safety_reflex(sim, pid, state):
+		return
 	if AiMarket.step(sim, pid, state):
 		return
 	# Finish the house once started: committed building work continues until the commitment window ends.

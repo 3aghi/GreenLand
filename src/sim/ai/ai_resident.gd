@@ -59,7 +59,7 @@ static func think(sim: Simulation, pid: String, a: Dictionary) -> void:
 		return
 	if bool(p.get("pvp", false)) and sim.world.tick >= int(a["pvp_until"]): p["pvp"] = false      # fight over -> back to peace
 	# 2. hostile creatures near me
-	if AiBrain._fight_creatures(sim, pid, a, p["pos"], 10.0): return
+	if AiBrain.safety_reflex(sim, pid, a): return
 	# 3. a pause (reading the map, "typing", looking around)
 	if sim.world.tick < int(a["pause_until"]):
 		AiBrain.clear_dest(a)

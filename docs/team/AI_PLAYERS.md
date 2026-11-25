@@ -42,3 +42,11 @@ AI players tame animals the way a person does: pick the nearest easy tameable an
 
 ## Performance (Cedar)
 Measured headless on PC, ms per sim tick (budget 50 ms at 20 tps): 0 AI 0.2, 12 AI 3.6, 50 AI 14. Fixes: SolidObstacles uses a spatial grid (was a full scan of all nodes/structures per query, ~3 ms per move), survival caches campfire positions, population join check twice a second, far AIs run at 1/2-1/4 rate. A phone is likely 3-4x slower than this PC, so keep the default population at 12; 50 is for strong devices only.
+
+## Soak findings and fixes (Cedar, colony_soak.gd, seed 7, 2 game days, 12 colonists + AI 3AGHI)
+`godot --headless --path . -s tools/soak/colony_soak.gd -- days=2 seed=7 size=12` prints a report every half day (deaths, vitals, houses, market, pets, stuck, ms/tick) and the first deaths with their causes.
+- Before: 39 deaths in the first day (wolves/golems while working, thirst, hunger). After: 4 deaths in 2 days, 15 structures, 148 market sales, 0 stuck.
+- `AiBrain.safety_reflex` (all AIs): fight when healthy and the odds are fine, otherwise heal and sprint away; the spot is avoided for 6 minutes (`a["danger"]`), unless thirst/hunger forces the risk.
+- Thirst: `last_water` memory, search radius up to 360 m, walk back to the last spring or home. Hunger: `_secure_food` buys food on the player market or lets the planner craft/buy it.
+- Colony sites: 288 candidate sites scanned; need water within 65 m, calm biome, no hostile creatures, 90 m apart. (Inland water is rare on seed 7: only 10 of 288 sites.)
+- Open: pets stay at 0 after 2 days (AiTamer starts but never finishes without supplies: collar/snare need iron or rope, food is not at hand); AI 3AGHI and colonists have no long-term plan beyond hut/bed/field; golems near water still cost a death now and then.

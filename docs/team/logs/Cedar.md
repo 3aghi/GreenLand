@@ -144,3 +144,5 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Cedar: performance pass (SolidObstacles grid, survival fire cache, AI LOD); 12 AI = 3.6 ms/tick headless.
 
 - Cedar: Residents panel (Activities -> Residents) + colony/AI markers on the world map; roster sent as mirror flag ai_residents every 5 s.
+
+- Cedar: colony soak tool + survival fixes (flee/heal, thirst memory, food buying, safer colony sites): 39 -> 4 deaths per 2 days.
