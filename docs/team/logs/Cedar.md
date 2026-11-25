@@ -142,3 +142,5 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Cedar: AI taming (AiTamer) added; test_ai_taming.gd; `frozen` AI flag for tests. Full suite re-run below.
 
 - Cedar: performance pass (SolidObstacles grid, survival fire cache, AI LOD); 12 AI = 3.6 ms/tick headless.
+
+- Cedar: Residents panel (Activities -> Residents) + colony/AI markers on the world map; roster sent as mirror flag ai_residents every 5 s.

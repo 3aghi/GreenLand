@@ -309,6 +309,7 @@ func _draw_map() -> void:
 	if zoom >= OVERVIEW_ZOOM and bool(filters.get("resources", true)): _draw_resources(area)
 	_draw_portals(area)
 	_draw_world_events(area)
+	_draw_residents(area)
 	_draw_death_bags(area)
 	if bool(filters.get("missions", true)): _draw_contract_sites(area)
 	if bool(filters.get("pins", true)): _draw_pins(area)
@@ -442,6 +443,28 @@ func _draw_contract_sites(area: Rect2) -> void:
 		map_area.draw_arc(pt, 9.0, 0, TAU, 24, Color("#F2D9FF"), 2.0)
 		map_area.draw_circle(pt, 4.0, col)
 		map_area.draw_string(font, pt + Vector2(14, 5), Localization.tr_key(str(site.get("name_key", cid))), HORIZONTAL_ALIGNMENT_LEFT, 190, 13, Color("#F4E7FF"))
+
+## Colonies (a roof + name) and the AI players living in the world (small dots, name when zoomed in).
+func _draw_residents(area: Rect2) -> void:
+	var data: Dictionary = client.mirror.flags.get("ai_residents", {})
+	if data.is_empty(): return
+	var font := ThemeDB.fallback_font
+	var fa := Localization.language == "fa"
+	for c in data.get("colonies", []):
+		var pt := to_screen(Vector2(float(c["x"]), float(c["z"])))
+		if not area.grow(20).has_point(pt): continue
+		var col := Color("#8FD6A0")
+		map_area.draw_circle(pt, 13.0, Color(col, 0.25))
+		map_area.draw_colored_polygon(PackedVector2Array([pt + Vector2(-8, 2), pt + Vector2(0, -7), pt + Vector2(8, 2)]), col)
+		map_area.draw_rect(Rect2(pt + Vector2(-6, 2), Vector2(12, 6)), Color("#E8F6EA"))
+		map_area.draw_string(font, pt + Vector2(14, 5), str(c["name_fa"] if fa else c["name"]), HORIZONTAL_ALIGNMENT_LEFT, 160, 13, Color("#DDF5E1"))
+	for a in data.get("agents", []):
+		var p := to_screen(Vector2(float(a["x"]), float(a["z"])))
+		if not area.grow(10).has_point(p): continue
+		var rc := Color("#FFD166") if bool(a.get("resident", false)) else Color("#9AD0FF")
+		map_area.draw_circle(p, 4.0, rc)
+		if zoom >= OVERVIEW_ZOOM or bool(a.get("resident", false)):
+			map_area.draw_string(font, p + Vector2(7, 4), str(a["name"]), HORIZONTAL_ALIGNMENT_LEFT, 120, 11, rc)
 
 func _draw_world_events(area: Rect2) -> void:
 	var font := ThemeDB.fallback_font

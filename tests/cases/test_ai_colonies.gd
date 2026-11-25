@@ -55,3 +55,14 @@ func run(t: TestCtx) -> void:
 	t.check(SolidObstacles.blocked(structs, nodes, 140.0, 140.2), "a newly built wall blocks at once")
 	structs.erase("w2")
 	t.check(not SolidObstacles.blocked(structs, nodes, 140.0, 140.2), "a removed wall stops blocking at once")
+
+	# residents roster for the client panel + map
+	var roster := AiPopulationSystem.residents_summary(sim)
+	t.eq((roster["agents"] as Array).size(), 13, "roster lists the 12 colonists and AI 3AGHI")
+	t.eq((roster["colonies"] as Array).size(), 2, "roster lists both colonies")
+	var first: Dictionary = roster["agents"][0]
+	t.check(first.has("name") and first.has("role") and first.has("wealth") and first.has("x"), "roster entries are complete")
+	t.check(ResidentsUI.role_text("farmer") != "", "role text exists")
+	var rui := ResidentsUI.new()
+	rui._ready()
+	rui.free()

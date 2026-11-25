@@ -14,7 +14,28 @@ func setup(sim: Simulation) -> void:
 	# Intercept only /ai population and delegate every other chat message to the original parser.
 	sim.register_command(Ids.CMD_CHAT, _cmd_chat)
 
+## Compact roster for the client (panel + world map): 12-50 entries, sent every 5 s. Positions are [x, z].
+static func residents_summary(sim: Simulation) -> Dictionary:
+	var population := _population(sim)
+	var out_agents: Array = []
+	var pop_agents: Dictionary = population.get("agents", {})
+	var table: Dictionary = sim.world.flags.get("ai_players", {})
+	for pid in sim.world.players:
+		var p: Dictionary = sim.world.players[pid]
+		if not bool(p.get("is_ai", false)): continue
+		var a: Dictionary = pop_agents.get(pid, table.get(pid, {}))
+		out_agents.append({"id": str(pid), "name": str(p.get("name", pid)), "x": snappedf(float(p["pos"].x), 0.1), "z": snappedf(float(p["pos"].z), 0.1),
+			"role": str(a.get("role", str(a.get("stance", "")))), "activity": str(a.get("current_activity", a.get("mode", ""))),
+			"wealth": Currency.total(p["inv"]), "pets": AiTamer.pets_of(sim, str(pid)), "colony": int(a.get("colony", -1)),
+			"resident": str(a.get("stance", "")) == "resident"})
+	var cols: Array = []
+	for c in population.get("colonies", []):
+		cols.append({"id": int(c["id"]), "name": str(c["name"]), "name_fa": str(c["name_fa"]), "x": float(c["center"][0]), "z": float(c["center"][1])})
+	return {"agents": out_agents, "colonies": cols}
+
 func tick(sim: Simulation, _dt: float) -> void:
+	if sim.world.tick % 100 == 53:
+		sim.emit_event({"type": "world_state_changed", "mirror_flags": {"ai_residents": residents_summary(sim)}})
 	var population := _population(sim)
 	if bool(sim.world.flags.get("ai_auto", false)) and not bool(population.get("auto_done", false)) and sim.world.tick % 40 == 7:
 		for h in sim.world.players:

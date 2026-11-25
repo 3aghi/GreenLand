@@ -57,6 +57,7 @@ func _ready() -> void:
 		var b := Button.new(); b.text = Localization.tr_key("ui.ai_" + stance); b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_send.bind({"type": "ai_spawn", "stance": stance}))
 		ai_row.add_child(b)
+	var roster := Button.new(); roster.text = Localization.tr_key("residents.title"); roster.pressed.connect(func(): EventBus.ui_panel_requested.emit("residents")); _body.add_child(roster)
 	var dismiss := Button.new(); dismiss.text = Localization.tr_key("ui.ai_dismiss"); dismiss.pressed.connect(_send.bind({"type": "ai_dismiss"})); _body.add_child(dismiss)
 	_body.add_child(PanelKit.close_button(self))
 

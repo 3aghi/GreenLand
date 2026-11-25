@@ -299,6 +299,7 @@ func _on_panel_requested(panel_id: String) -> void:
 		"inventory": _open_inventory()
 		"market": _open_market("harbor_trader")
 		"player_market": _open_player_market()
+		"residents": _open_residents()
 		"pets": _open_pets()
 		"quests": _open_quests()
 		"equipment": _open_equipment()
@@ -373,6 +374,13 @@ func _open_market(shop_id: String = "harbor_trader") -> void:
 	market_panel = MarketUI.new()
 	_present(market_panel, Vector2(500, 580))
 	market_panel.bind(Game.client, Game.data, shop_id)
+
+func _open_residents() -> void:
+	if Game.client == null: return
+	var panel := ResidentsUI.new()
+	var viewport_size := get_viewport().get_visible_rect().size
+	_present(panel, Vector2(minf(520.0, viewport_size.x * 0.94), minf(620.0, viewport_size.y * 0.94)))
+	panel.bind(Game.client)
 
 func _open_player_market() -> void:
 	if Game.client == null: return
