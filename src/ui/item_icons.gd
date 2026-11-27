@@ -135,6 +135,7 @@ const FIXED := {
 	"seafood_paella": ["bowl", "#E8A23B", "#A8661E", "#C9484E"], "chefs_feast": ["bowl", "#F2C94C", "#8A5A1E", "#C9484E"],
 	"rune_fire": ["crystal", "#FF7A3D", "#9A3A12", "#FFD0A8"], "rune_frost": ["crystal", "#7FD4FF", "#3A7AA8", "#E6F8FF"], "rune_storm": ["crystal", "#B79BFF", "#5E48B5", "#EFE6FF"], "rune_ancient": ["crystal", "#E8C86A", "#8A6A1E", "#FFF2C0"],
 	"bp_water_pump": ["scroll", "#CFE3F2", "#6E8CA8", "#4A9BD9"], "bp_kitchen_range": ["scroll", "#F2E2C0", "#A8895A", "#C9484E"], "bp_rune_table": ["scroll", "#E6DAFF", "#7B62C9", "#9B7BFF"],
+	"wooden_flute": ["rod", "#C99A5E", "#7A5630", "#F0D9A8"], "travelers_lute": ["rod", "#B5753E", "#6A4222", "#E8C98A"], "war_drum": ["bowl", "#B5452E", "#6A2A1A", "#E8C98A"], "spyglass": ["lens", "#C9A24A", "#6E5A2A", "#BFE6FF"],
 	"survival_pack": ["pack", "#6B8A4A", "#43582E", "#C9A24A"], "golden_amulet": ["amulet", "#F2C94C", "#B8963A", "#C23A5E"],
 	"ring_of_vigor": ["ring", "#F2C94C", "#B8963A", "#E8484E"],
 	"elixir_vigor": ["potion", "#E8484E", "#5A2A2A", "#FFF0C8"],
