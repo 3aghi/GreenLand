@@ -334,8 +334,10 @@ func _draw_labels(area: Rect2) -> void:
 				map_area.draw_string(font, pr - Vector2(font.get_string_size(theme, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x * 0.5, 0), theme, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.78))
 
 func landmark_label(lm: Dictionary) -> String:
-	var id := str(lm.get("id", "")).trim_prefix("lm_").replace("_", " ")
-	return id.capitalize()
+	var raw := str(lm.get("id", "")).trim_prefix("lm_")
+	var key := "landmark." + raw
+	var t := Localization.tr_key(key)
+	return t if t != key else raw.replace("_", " ").capitalize()
 
 func _draw_landmarks(area: Rect2) -> void:
 	if zoom < 0.006: return

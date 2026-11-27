@@ -280,7 +280,7 @@ func refresh_player() -> void:
 	if client.player_id != "":
 		id_label.text = "ID %s" % client.player_id.substr(0, 10)
 	var mid := int(me.get("map_id", 1))
-	level_label.text = "Lv.%d  ·  Map %d" % [int(me.get("level", 1)), mid]
+	level_label.text = Localization.tr_key("ui.level_map") % [int(me.get("level", 1)), mid]
 	if minimap != null:
 		var mdef: Dictionary = Game.data.get_def("maps", str(mid))
 		minimap.area_name = str(mdef.get("display_name", "Map %d" % mid))

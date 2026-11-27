@@ -44,7 +44,18 @@ func _ready() -> void:
 	get_window().theme = UIThemeBuilder.build()      # one theme (with the Persian-capable font) for every panel
 	EventBus.ui_panel_requested.connect(_on_panel_requested)
 	EventBus.beacon_menu_requested.connect(open_beacon_menu)
+	Localization.set_language(str(SettingsStore.get_value("general", "language", "fa")))
+	EventBus.language_changed.connect(_on_language_changed)
 	_show_menu()
+
+func _on_language_changed() -> void:
+	if menu_root != null and is_instance_valid(menu_root) and menu_root.is_inside_tree():
+		_show_menu()          # the lobby is rebuilt in the new language
+		return
+	var old := find_child("Modal_SettingsUI", true, false)
+	if old != null:
+		old.queue_free()
+		_open_settings()      # reopen so the settings panel itself switches language
 
 func _show_menu() -> void:
 	_clear_root()

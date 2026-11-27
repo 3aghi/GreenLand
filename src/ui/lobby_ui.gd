@@ -38,33 +38,33 @@ func _ready() -> void:
 	scroll.add_child(column)
 
 	var title := Label.new()
-	title.text = "LOCAL Wi-Fi  ·  HOTSPOT MULTIPLAYER"
+	title.text = Localization.tr_key("lobby.title")
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", Color(0.7, 0.9, 1.0))
 	column.add_child(title)
 
 	var rules := Label.new()
 	rules.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	rules.text = "Host keeps the map on this phone. Friends join with the same Wi-Fi or your hotspot.\nYour username is your account on that host — leave and return (even another phone) with the same name to restore gear.\nIf the host deletes the save, that world and its accounts are gone."
+	rules.text = Localization.tr_key("lobby.intro")
 	rules.add_theme_font_size_override("font_size", 13)
 	column.add_child(rules)
 
 	var name_lbl := Label.new()
-	name_lbl.text = "Your username (account on this server)"
+	name_lbl.text = Localization.tr_key("lobby.username_hint")
 	column.add_child(name_lbl)
 	name_input = LineEdit.new()
-	name_input.placeholder_text = "Username"
+	name_input.placeholder_text = Localization.tr_key("lobby.username")
 	name_input.text = str(SettingsStore.get_value("player", "name", "Player"))
 	column.add_child(name_input)
 
 	var host_hdr := Label.new()
-	host_hdr.text = "——  HOST (create server)  ——"
+	host_hdr.text = Localization.tr_key("lobby.host_header")
 	host_hdr.add_theme_color_override("font_color", Color(0.55, 1.0, 0.7))
 	column.add_child(host_hdr)
 
 	server_name_input = LineEdit.new()
-	server_name_input.placeholder_text = "Server name shown to others"
-	server_name_input.text = str(SettingsStore.get_value("lan", "server_name", "Green Land"))
+	server_name_input.placeholder_text = Localization.tr_key("lobby.server_name")
+	server_name_input.text = str(SettingsStore.get_value("lan", "server_name", Localization.tr_key("ui.game_title")))
 	column.add_child(server_name_input)
 
 	port_input = SpinBox.new()
@@ -74,29 +74,29 @@ func _ready() -> void:
 	column.add_child(port_input)
 
 	continue_host_check = CheckBox.new()
-	continue_host_check.text = "Continue previous Wi-Fi world (if saved)"
+	continue_host_check.text = Localization.tr_key("lobby.continue_world")
 	continue_host_check.button_pressed = SaveSystem.has_slot("lan_world")
 	continue_host_check.disabled = not SaveSystem.has_slot("lan_world")
 	column.add_child(continue_host_check)
 
 	ip_label = Label.new()
 	ip_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ip_label.text = "Your IPs (tell joiners):\n" + _local_ips_text()
+	ip_label.text = Localization.tr_key("lobby.your_ips") + _local_ips_text()
 	column.add_child(ip_label)
 
 	var host := Button.new()
-	host.text = "START HOST — open hotspot or stay on Wi-Fi"
+	host.text = Localization.tr_key("lobby.start_host")
 	host.custom_minimum_size = Vector2(0, 48)
 	host.pressed.connect(_host_game)
 	column.add_child(host)
 
 	var join_hdr := Label.new()
-	join_hdr.text = "——  JOIN (connect to host)  ——"
+	join_hdr.text = Localization.tr_key("lobby.join_header")
 	join_hdr.add_theme_color_override("font_color", Color(0.55, 0.85, 1.0))
 	column.add_child(join_hdr)
 
 	var scan := Button.new()
-	scan.text = "SCAN for hosts on this network"
+	scan.text = Localization.tr_key("lobby.scan")
 	scan.pressed.connect(_scan)
 	column.add_child(scan)
 
@@ -104,20 +104,20 @@ func _ready() -> void:
 	column.add_child(hosts_list)
 
 	ip_input = LineEdit.new()
-	ip_input.placeholder_text = "Host IP (manual) e.g. 192.168.43.1"
+	ip_input.placeholder_text = Localization.tr_key("lobby.host_ip")
 	column.add_child(ip_input)
 
 	join_code_input = LineEdit.new()
-	join_code_input.placeholder_text = "Paste map code: GL1|192.168.1.5|47778"
+	join_code_input.placeholder_text = Localization.tr_key("lobby.paste_code")
 	column.add_child(join_code_input)
 	var join_code := Button.new()
-	join_code.text = "JOIN WITH MAP CODE"
+	join_code.text = Localization.tr_key("lobby.join_code")
 	join_code.custom_minimum_size = Vector2(0, 48)
 	join_code.pressed.connect(_join_by_code)
 	column.add_child(join_code)
 
 	var join := Button.new()
-	join.text = "JOIN host"
+	join.text = Localization.tr_key("lobby.join_host")
 	join.custom_minimum_size = Vector2(0, 48)
 	join.pressed.connect(_join_manual)
 	column.add_child(join)
@@ -127,7 +127,7 @@ func _ready() -> void:
 	column.add_child(status_label)
 
 	var close := Button.new()
-	close.text = "Back"
+	close.text = Localization.tr_key("ui.back2")
 	close.pressed.connect(queue_free)
 	column.add_child(close)
 
@@ -145,27 +145,27 @@ func _local_ips_text() -> String:
 			continue
 		lines.append("  • " + s)
 	if lines.is_empty():
-		return "  (no LAN IP yet — turn on Wi-Fi or hotspot)"
+		return Localization.tr_key("lobby.no_ip")
 	return "\n".join(lines)
 
 func _host_game() -> void:
 	var player_name := _player_name()
 	var server_name := server_name_input.text.strip_edges()
 	if server_name.is_empty():
-		server_name = "Green Land"
+		server_name = Localization.tr_key("ui.game_title")
 	SettingsStore.set_value("lan", "server_name", server_name)
 	SettingsStore.set_value("lan", "port", int(port_input.value))
 	var load_save := continue_host_check.button_pressed and SaveSystem.has_slot("lan_world")
 	if Game.session_manager.start_lan_host_ex(player_name, int(port_input.value), server_name, load_save):
-		status_label.text = "Host running. Share the map code with phones on the same Wi-Fi / hotspot."
+		status_label.text = Localization.tr_key("lobby.host_running")
 		session_started.emit()
 	else:
-		status_label.text = "Host failed (error %d). Port in use? Try another." % Game.session_manager.last_error
+		status_label.text = Localization.tr_key("lobby.host_failed") % Game.session_manager.last_error
 
 func _join_by_code() -> void:
 	var parsed := parse_join_code(join_code_input.text)
 	if not bool(parsed.get("ok", false)):
-		status_label.text = "Invalid map code. Paste GL1|IP|PORT or enter a valid IP:port."
+		status_label.text = Localization.tr_key("lobby.bad_code")
 		return
 	ip_input.text = str(parsed["ip"])
 	port_input.value = int(parsed["port"])
@@ -180,10 +180,10 @@ static func parse_join_code(raw_code: String) -> Dictionary:
 func _join_manual() -> void:
 	var player_name := _player_name()
 	if Game.join_lan(player_name, ip_input.text, int(port_input.value)):
-		status_label.text = "Connecting to %s…" % ip_input.text
+		status_label.text = Localization.tr_key("lobby.connecting") % ip_input.text
 		session_started.emit()
 	else:
-		status_label.text = "Join failed. Check IP, port, same Wi-Fi/hotspot."
+		status_label.text = Localization.tr_key("lobby.join_failed")
 
 func _join_host(host: Dictionary) -> void:
 	ip_input.text = str(host.get("ip", ""))
@@ -194,9 +194,9 @@ func _scan() -> void:
 	if Game.session_manager == null:
 		return
 	if Game.session_manager.start_discovery() != OK:
-		status_label.text = "Discovery failed (UDP bind). You can still join by IP."
+		status_label.text = Localization.tr_key("lobby.discovery_failed")
 	_refresh_hosts(Game.session_manager.discovered_hosts())
-	ip_label.text = "Your IPs (tell joiners):\n" + _local_ips_text()
+	ip_label.text = Localization.tr_key("lobby.your_ips") + _local_ips_text()
 
 func _on_hosts_changed(hosts: Array) -> void:
 	_refresh_hosts(hosts)
@@ -208,13 +208,13 @@ func _refresh_hosts(hosts: Array) -> void:
 		child.queue_free()
 	if hosts.is_empty():
 		var none := Label.new()
-		none.text = "No hosts found yet — wait or type IP manually."
+		none.text = Localization.tr_key("lobby.no_hosts")
 		hosts_list.add_child(none)
 		return
 	for host in hosts:
 		var button := Button.new()
-		button.text = "%s   %s:%d   players %d/%d" % [
-			str(host.get("name", "Green Land")),
+		button.text = Localization.tr_key("lobby.host_row") % [
+			str(host.get("name", Localization.tr_key("ui.game_title"))),
 			str(host.get("ip", "")),
 			int(host.get("port", 0)),
 			int(host.get("players", 0)),

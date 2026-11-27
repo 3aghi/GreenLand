@@ -78,4 +78,4 @@ func _take() -> void:
 	DirAccess.make_dir_recursive_absolute("user://photos")
 	var path := photo_path(Time.get_datetime_dict_from_system())
 	var ok := img != null and img.save_png(path) == OK
-	_note.text = "عکس ذخیره شد ✔" if ok else "ذخیرهٔ عکس ناموفق بود"
+	_note.text = Localization.tr_key("photo.saved") if ok else Localization.tr_key("photo.failed")

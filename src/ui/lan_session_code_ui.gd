@@ -35,7 +35,7 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", 8)
 	column.add_child(row)
 	var title := Label.new()
-	title.text = "MAP CODE"
+	title.text = Localization.tr_key("lan.map_code")
 	title.add_theme_color_override("font_color", Color("#9fffe2"))
 	row.add_child(title)
 	code_label = Label.new()
@@ -43,11 +43,11 @@ func _ready() -> void:
 	code_label.text = _code
 	row.add_child(code_label)
 	var copy := Button.new()
-	copy.text = "COPY"
+	copy.text = Localization.tr_key("lan.copy")
 	copy.pressed.connect(_copy_code)
 	row.add_child(copy)
 	var hint := Label.new()
-	hint.text = "Friends must join the same Wi-Fi / hotspot"
+	hint.text = Localization.tr_key("lan.same_wifi")
 	hint.add_theme_font_size_override("font_size", 11)
 	hint.add_theme_color_override("font_color", Color("#b9d8d5"))
 	column.add_child(hint)

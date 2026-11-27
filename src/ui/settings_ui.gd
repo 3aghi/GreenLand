@@ -11,13 +11,14 @@ func _ready() -> void:
 	add_child(column)
 	_add_heading(column, "settings.title")
 	var language := OptionButton.new()
-	language.add_item(Localization.tr_key("settings.persian"), 0)
+	language.add_item("فارسی", 0)           # each language is named in itself
 	language.add_item("English", 1)
 	language.select(0 if str(SettingsStore.get_value("general", "language", "fa")) == "fa" else 1)
 	language.item_selected.connect(func(index: int):
 		var lang := "fa" if index == 0 else "en"
 		SettingsStore.set_value("general", "language", lang)
 		Localization.set_language(lang)
+		EventBus.language_changed.emit()
 	)
 	column.add_child(language)
 	_add_slider(column, "settings.music", "audio", "music", 1.0)

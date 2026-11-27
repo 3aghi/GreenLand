@@ -162,3 +162,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## Rarity rules (Cedar, 2026-11-27)
 - Research note: docs/team/DESIGN_RARITY_RULES.md. New gather rules `weather`/`min_gathering`; module gl_rare_rules (3 nodes, 4 items, tempest_elixir); `reject.*` toasts. Full suite 11874 pass, check_all OK, audits 0 problems. Not tested on a phone.
 - Found: Localization.set_language forces "en" (comment "English-only build"); asked owner.
+
+## Two real languages (Cedar, 2026-11-27, owner request)
+- `Localization.set_language` was forced to English; now fa/en work, default fa, saved in settings (`general/language`), loaded at start (AppFlow), button in the lobby + settings picker, panels rebuild on `EventBus.language_changed`. Persian digits only in fa.
+- Moved hardcoded UI text (lobby, main menu, codex, emotes, VFX floaters, minimap, outfits, map landmarks) to keys; contract descriptions now use localized item/creature names instead of raw ids. `tools/check_language.py` (in check_all) fails on Persian in en or English words in fa; `test_language_ui.gd` checks menu/lobby/settings widgets in both languages.
+- Not covered/verified: in-game HUD built once keeps the old language until restart; not tested on a phone (font shaping of Persian on Android unverified).

@@ -5,7 +5,8 @@
 class_name CodexUI
 extends Control
 
-const TITLES := {"daily": "روزانه", "creatures": "موجودات", "materials": "مواد", "biomes": "بیوم‌ها", "places": "مکان‌ها", "dungeons": "دانجن‌ها"}
+static func title_of(cat: String) -> String:
+	return Localization.tr_key("codex.cat." + cat)
 
 var client: GameClient
 var _tab := "creatures"
@@ -19,14 +20,14 @@ func _ready() -> void:
 	outer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10)
 	add_child(outer)
 	var title := Label.new()
-	title.text = "دفترچهٔ کشف  /  CODEX"
+	title.text = Localization.tr_key("ui.codex_title")
 	title.add_theme_font_size_override("font_size", 20)
 	outer.add_child(title)
 	var tabs := HBoxContainer.new()
 	outer.add_child(tabs)
 	for cat in ["daily"] + CodexSystem.CATEGORIES:
 		var b := Button.new()
-		b.text = str(TITLES[cat])
+		b.text = title_of(cat)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func(): _select(cat))
 		tabs.add_child(b)
@@ -39,7 +40,7 @@ func _ready() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_list)
 	var close := Button.new()
-	close.text = "بستن"
+	close.text = Localization.tr_key("ui.close")
 	close.pressed.connect(queue_free)
 	outer.add_child(close)
 
@@ -54,7 +55,9 @@ func entry_name(cat: String, id: String) -> String:
 		"creatures": return Localization.tr_key(str(Game.data.get_def("creatures", id).get("name_key", id)))
 		"materials": return Localization.tr_key(str(Game.data.get_def("items", id).get("name_key", id)))
 		"biomes": return Localization.tr_key(str(Game.data.get_def("biomes", id).get("name_key", id)))
-	return id.trim_prefix("lm_").replace("_", " ").capitalize()
+	var lkey := "landmark." + id.trim_prefix("lm_")
+	var lt := Localization.tr_key(lkey)
+	return lt if lt != lkey else id.trim_prefix("lm_").replace("_", " ").capitalize()
 
 func _select(cat: String) -> void:
 	_tab = cat
@@ -67,7 +70,7 @@ func _select(cat: String) -> void:
 	var ids: Array = _catalog.get(cat, [])
 	var have := 0
 	for id in ids: if seen.has("%s:%s" % [cat, id]): have += 1
-	_progress.text = "%s: %d / %d" % [str(TITLES[cat]), have, ids.size()]
+	_progress.text = "%s: %d / %d" % [title_of(cat), have, ids.size()]
 	if cat == "creatures" or cat == "materials":      # icon grid: discovered entries show their own icon, the rest a dimmed "???"
 		var grid := GridContainer.new()
 		grid.columns = 4
@@ -96,7 +99,7 @@ func _select(cat: String) -> void:
 
 func _show_daily(me: Dictionary) -> void:
 	var daily: Dictionary = me.get("daily", {})
-	_progress.text = "ماموریت‌های امروز  ·  رکورد پیاپی: %d روز" % int(daily.get("streak", 0))
+	_progress.text = Localization.tr_key("codex.daily_progress") % int(daily.get("streak", 0))
 	var counters := {"kill": "kills", "gather": "gathered", "craft": "crafted"}
 	for q in daily.get("quests", []):
 		var row := Label.new()
@@ -107,7 +110,7 @@ func _show_daily(me: Dictionary) -> void:
 		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_list.add_child(row)
 	var hint := Label.new()
-	hint.text = "هر روز ۳ ماموریت جدید می‌آید. سه روز پیاپی نقشه، هفت روز مواد کمیاب، چهارده روز ماده‌های خاص و ۲۸ روز جایزهٔ بزرگ."
+	hint.text = Localization.tr_key("codex.daily_hint")
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.modulate = Color(1, 1, 1, 0.6)
 	_list.add_child(hint)

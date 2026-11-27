@@ -30,7 +30,7 @@ func _refresh() -> void:
 	var cur := int(me.get("map_id", 1))
 	var info := Label.new()
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.text = "Current: Map %d — %s\nStand at a glowing Map Portal near spawn, then pick a destination." % [
+	info.text = Localization.tr_key("map.current") % [
 		cur, str(Game.data.get_def("maps", str(cur)).get("display_name", ""))
 	]
 	body.add_child(info)
@@ -40,8 +40,8 @@ func _refresh() -> void:
 		var cost := int(def.get("portal_cost", 3))
 		var required_level := int(def.get("recommended_level", 1))
 		var player_level := int(me.get("level", 1))
-		b.text = "Map %d — %s  (%d coins)" % [i, str(def.get("display_name", "")), cost]
-		if required_level > 1: b.text += "  ·  Lv.%d" % required_level
+		b.text = Localization.tr_key("map.travel_row") % [i, str(def.get("display_name", "")), cost]
+		if required_level > 1: b.text += Localization.tr_key("ui.lv_dot") % required_level
 		if player_level < required_level:
 			b.disabled = true
 			b.text += "  [locked]"

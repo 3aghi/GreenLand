@@ -27,7 +27,6 @@ var hero_dots_label: Label
 var _preview_container: SubViewportContainer
 var _dragging := false
 const OUTFITS := ["starter", "royalty", "celestial_guard", "elite_ops", "cyber_chrome", "desert_explorer", "urban_tech", "nightlife", "wilderness_hunter", "sports_tech"]
-const OUTFIT_LABELS := ["Survivor", "Royalty", "Celestial Guard", "Elite Ops", "Cyber Chrome", "Desert Explorer", "Urban Tech", "Nightlife", "Wilderness Hunter", "Sports Tech"]
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -44,6 +43,7 @@ func _ready() -> void:
 	_build_hero_switcher()
 	_build_side_actions()
 	_build_footer()
+	_build_language_button()
 	_build_start_button()
 	_refresh_preview()
 
@@ -55,7 +55,7 @@ func _build_backdrop() -> void:
 
 func _build_title() -> void:
 	var title := Label.new()
-	title.text = "GREEN LAND"
+	title.text = Localization.tr_key("ui.game_title")
 	title.add_theme_font_size_override("font_size", 46)
 	title.add_theme_color_override("font_color", LobbyPalette.GOLD)
 	title.add_theme_color_override("font_outline_color", Color(0.25, 0.12, 0.0, 0.95))
@@ -72,7 +72,7 @@ func _build_title() -> void:
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(title)
 	var sub := Label.new()
-	sub.text = "سرزمین سبز"
+	sub.text = Localization.tr_key("ui.game_subtitle")
 	sub.add_theme_font_size_override("font_size", 17)
 	sub.add_theme_color_override("font_color", LobbyPalette.CREAM)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -113,22 +113,22 @@ func _build_profile() -> void:
 	col.add_theme_constant_override("separation", 8)
 	panel.add_child(col)
 	var profile := Label.new()
-	profile.text = "✦  ADVENTURER PROFILE"
+	profile.text = Localization.tr_key("menu.profile")
 	profile.add_theme_font_size_override("font_size", 18)
 	profile.add_theme_color_override("font_color", LobbyPalette.GOLD)
 	col.add_child(profile)
 	name_input = LineEdit.new()
-	name_input.placeholder_text = "Character name"
+	name_input.placeholder_text = Localization.tr_key("menu.char_name")
 	name_input.text = str(SettingsStore.get_value("player", "name", "Player"))
 	col.add_child(name_input)
 	gender_select = OptionButton.new()
-	gender_select.add_item("Male", 0)
-	gender_select.add_item("Female", 1)
+	gender_select.add_item(Localization.tr_key("menu.male"), 0)
+	gender_select.add_item(Localization.tr_key("menu.female"), 1)
 	gender_select.select(1 if str(SettingsStore.get_value("character", "gender", "male")) == "female" else 0)
 	gender_select.item_selected.connect(_on_gender_selected)
 	col.add_child(gender_select)
 	outfit_select = OptionButton.new()
-	for i in OUTFITS.size(): outfit_select.add_item(OUTFIT_LABELS[i], i)
+	for i in OUTFITS.size(): outfit_select.add_item(Localization.tr_key("outfit." + str(OUTFITS[i])), i)
 	var outfit_index := OUTFITS.find(str(SettingsStore.get_value("character", "outfit", "starter")))
 	outfit_select.select(maxi(0, outfit_index))
 	outfit_select.item_selected.connect(_on_outfit_selected)
@@ -231,17 +231,34 @@ func _build_side_actions() -> void:
 	col.add_theme_constant_override("separation", 8)
 	panel.add_child(col)
 	var modes := Label.new()
-	modes.text = "PLAY MODES"
+	modes.text = Localization.tr_key("menu.modes")
 	modes.add_theme_font_size_override("font_size", 16)
 	modes.add_theme_color_override("font_color", LobbyPalette.GOLD)
 	col.add_child(modes)
 	# 1) Solo offline — whole world for one player
-	_add_action(col, "1  Solo Offline", func(): new_game_requested.emit(_player_name()))
+	_add_action(col, Localization.tr_key("menu.solo"), func(): new_game_requested.emit(_player_name()))
 	# 2) Local Wi-Fi / hotspot multiplayer
-	_add_action(col, "2  Local Wi-Fi (Host / Join)", func(): lan_requested.emit())
+	_add_action(col, Localization.tr_key("menu.lan"), func(): lan_requested.emit())
 	# 3) Online dedicated (Utopia-style)
-	_add_action(col, "3  Online (later — no server yet)", func(): EventBus.toast_requested.emit("Online mode is disabled for now. Use Solo or Local Wi-Fi.", []))
-	_add_action(col, "⚙  Settings", func(): settings_requested.emit())
+	_add_action(col, Localization.tr_key("menu.online"), func(): EventBus.toast_requested.emit(Localization.tr_key("menu.online_off"), []))
+	_add_action(col, Localization.tr_key("menu.settings"), func(): settings_requested.emit())
+
+func _build_language_button() -> void:
+	var lang := Button.new()
+	lang.text = "English" if Localization.language == "fa" else "فارسی"          # shows the language you can switch to, in that language
+	lang.custom_minimum_size = Vector2(104, 40)
+	lang.anchor_left = 1.0
+	lang.anchor_right = 1.0
+	lang.offset_left = -120
+	lang.offset_right = -16
+	lang.offset_top = 14
+	lang.offset_bottom = 54
+	lang.pressed.connect(func():
+		var next := "en" if Localization.language == "fa" else "fa"
+		SettingsStore.set_value("general", "language", next)
+		Localization.set_language(next)
+		EventBus.language_changed.emit())
+	add_child(lang)
 
 func _build_footer() -> void:
 	var row := HBoxContainer.new()
@@ -256,7 +273,7 @@ func _build_footer() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 18)
 	add_child(row)
-	for pair in [["World", Callable(self, "_open_online")], ["Market", Callable(self, "_open_online")], ["Guild", Callable(self, "_open_lobby")], ["Help", Callable(self, "_open_settings")]]:
+	for pair in [[Localization.tr_key("menu.world"), Callable(self, "_open_online")], [Localization.tr_key("menu.market"), Callable(self, "_open_online")], [Localization.tr_key("menu.guild"), Callable(self, "_open_lobby")], [Localization.tr_key("menu.help"), Callable(self, "_open_settings")]]:
 		var b := Button.new()
 		b.text = str(pair[0])
 		b.custom_minimum_size = Vector2(108, 42)
@@ -265,7 +282,7 @@ func _build_footer() -> void:
 
 func _build_start_button() -> void:
 	var start := Button.new()
-	start.text = "▶   SOLO — NEW WORLD"
+	start.text = Localization.tr_key("menu.new_world")
 	start.theme_type_variation = "PrimaryButton"
 	start.custom_minimum_size = Vector2(280, 74)
 	start.add_theme_font_size_override("font_size", 23)
@@ -281,7 +298,7 @@ func _build_start_button() -> void:
 	add_child(start)
 	if SaveSystem.has_slot("autosave"):
 		var resume := Button.new()
-		resume.text = "▶   SOLO — CONTINUE"
+		resume.text = Localization.tr_key("menu.continue")
 		resume.anchor_left = 1.0
 		resume.anchor_right = 1.0
 		resume.anchor_top = 1.0
@@ -312,8 +329,9 @@ func _refresh_preview() -> void:
 	var entry := LobbyHeroes.entry(hero_index)
 	var custom := LobbyHeroes.is_custom(hero_index)
 	if hero_name_label != null:
-		hero_name_label.text = str(entry["name"])
-		hero_sub_label.text = str(entry["fa"])
+		var fa_ui := Localization.language == "fa"
+		hero_name_label.text = str(entry["fa"]) if fa_ui else str(entry["name"])
+		hero_sub_label.text = ""
 		hero_dots_label.text = LobbyHeroes.dots_for(hero_index, _gender())
 	if outfit_select != null: outfit_select.disabled = not custom
 	var node: Node3D = null

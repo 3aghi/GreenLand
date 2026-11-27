@@ -21,6 +21,7 @@ def main():
     run("fix_indent.py")
     rc |= run("lint_gd.py", "--quiet")
     rc |= run("validate_data.py")
+    rc |= run("check_language.py")
     rc |= run("progression_audit.py", "--strict")
     run("progress.py")
     print("\ncheck_all:", "FAILED - fix the errors above" if rc else "OK")

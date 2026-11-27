@@ -5,6 +5,7 @@
 #   It is NOT a replacement for simulation events and must never carry authoritative game state.
 extends Node
 
+signal language_changed()
 signal toast_requested(text_key: String, args: Array)
 signal item_gained(item_id: String, count: int)
 signal target_changed(target: Dictionary)

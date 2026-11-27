@@ -141,7 +141,7 @@ func set_tame_state(stunned: bool, progress: float) -> void:
 	var hearts := int(round(progress * 5.0))
 	var bar := ""
 	for i in 5: bar += "#" if i < hearts else "-"
-	_tame_label.text = "♥ READY" if progress >= 1.0 else (("ZZZ  " if stunned else "") + "[" + bar + "]")
+	_tame_label.text = Localization.tr_key("ui.tame_ready") if progress >= 1.0 else (("ZZZ  " if stunned else "") + "[" + bar + "]")
 	_tame_label.modulate = Color(1.0, 0.5, 0.65) if progress > 0.0 else Color(1, 1, 1)
 	_tame_label.visible = stunned or progress > 0.0
 

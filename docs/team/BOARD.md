@@ -424,3 +424,5 @@ VERIFY / NEXT:
 - Cedar: Android APK workflow is manual-only now (GitHub free minutes ran out); see docs/team/README note. Build: Actions -> Android APK -> Run workflow.
 
 - DONE (Cedar, 2026-11-27) **قانون‌های کمیابی:** گره‌های وابسته به آب‌وهوا/شب/سطح مهارت (`weather`, `min_gathering` در resource_nodes)، ۳ گره و ۴ آیتم نادر، اکسیر توفان، و پیام توضیح رد شدن دستور (`reject.*`). سند: `docs/team/DESIGN_RARITY_RULES.md`. روی گوشی تأیید نشده.
+
+- DONE (Cedar, 2026-11-27) **دو زبانه واقعی:** فارسی/انگلیسی از لابی و تنظیمات؛ `tools/check_language.py` جزو check_all است (فارسی بدون انگلیسی، انگلیسی بدون فارسی). هر متن جدید باید کلید en+fa داشته باشد. HUD ساخته‌شده تا ریستارت زبان قبلی را نگه می‌دارد.

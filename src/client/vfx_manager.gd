@@ -218,7 +218,7 @@ func _on_event(ev: Dictionary) -> void:
 			if str(ev.get("killer", "")) == client.player_id:
 				var drops: Dictionary = ev.get("drops", {})
 				for item_id in drops:
-					loot(fallen_pos, int(drops[item_id]), str(item_id).replace("_", " ").capitalize())
+					loot(fallen_pos, int(drops[item_id]), _item_label(str(item_id)))
 		Ids.EVT_LEVEL_UP:
 			if _local_event(ev):
 				level_up(_player_position())
@@ -265,15 +265,15 @@ func _on_event(ev: Dictionary) -> void:
 					if "fish" in item_name or "koi" in item_name or "glassfin" in item_name or "betta" in item_name:
 						fishing_catch(_player_position(), item_name)
 					else:
-						loot(_player_position(), int(gained[item_id]), item_name.replace("_", " ").capitalize())
+						loot(_player_position(), int(gained[item_id]), _item_label(item_name))
 		Ids.EVT_CRAFTED:
 			if _local_event(ev):
 				var outputs: Dictionary = ev.get("outputs", {})
-				var first_output := str(outputs.keys()[0]) if not outputs.is_empty() else "Crafted"
-				craft(_player_position(), first_output.replace("_", " ").capitalize())
+				var first_output := str(outputs.keys()[0]) if not outputs.is_empty() else "crafted"
+				craft(_player_position(), _item_label(first_output))
 		Ids.EVT_ITEM_BROKEN:
 			if _local_event(ev):
-				floating_text(_player_position() + Vector3(0, 1.8, 0), "ITEM BROKEN", Color("#FF8C83"))
+				floating_text(_player_position() + Vector3(0, 1.8, 0), Localization.tr_key("vfx.broken"), Color("#FF8C83"))
 				impact(_player_position() + Vector3.UP, true)
 		Ids.EVT_PLAYER_DIED:
 			if _local_event(ev):
@@ -301,7 +301,7 @@ func dust(pos: Vector3) -> void:
 func level_up(pos: Vector3) -> void:
 	_burst(pos + Vector3.UP * 0.25, Color("#7DFFB0"), 1.1, 3.0, Vector3(0, 2.0, 0), 180.0, 24)
 	ring(pos, Color("#8DFFC0"), 2.4, 0.95)
-	floating_text(pos + Vector3(0, 2.4, 0), "LEVEL UP!", Color("#A5FFC7"))
+	floating_text(pos + Vector3(0, 2.4, 0), Localization.tr_key("vfx.level_up"), Color("#A5FFC7"))
 
 func heal(pos: Vector3) -> void:
 	_burst(pos, Color("#6DFFB2"), 0.9, 2.1, Vector3(0, 1.4, 0), 150.0, 18)
@@ -317,13 +317,13 @@ func loot(pos: Vector3, amount: int = 1, item_name: String = "Loot") -> void:
 	_burst(pos + Vector3.UP * 0.25, Color("#F5D779"), 0.75, 2.4, Vector3(0, 1.5, 0), 100.0, 16)
 	floating_text(pos + Vector3(0, 1.3, 0), "+%d %s" % [amount, item_name], Color("#FFE59A"))
 
-func craft(pos: Vector3, item_name: String = "Crafted") -> void:
+func craft(pos: Vector3, item_name: String = "crafted") -> void:
 	_burst(pos, Color("#A9D7FF"), 0.55, 1.8, Vector3(0, 0.8, 0), 120.0, 14)
 	floating_text(pos + Vector3(0, 1.2, 0), item_name, Color("#B9E2FF"))
 
 func harvest(pos: Vector3) -> void:
 	_burst(pos, Color("#A6D77A"), 0.7, 2.0, Vector3(0, 1.0, 0), 145.0, 18)
-	floating_text(pos + Vector3(0, 1.0, 0), "Gathered", Color("#C8F2A2"))
+	floating_text(pos + Vector3(0, 1.0, 0), Localization.tr_key("vfx.gathered"), Color("#C8F2A2"))
 
 func discovery(pos: Vector3, discovery_name: String = "New discovery") -> void:
 	_burst(pos + Vector3.UP * 0.4, Color("#7EDCFF"), 1.2, 2.6, Vector3(0, 1.8, 0), 180.0, 24)
@@ -333,7 +333,7 @@ func discovery(pos: Vector3, discovery_name: String = "New discovery") -> void:
 func quest_complete(pos: Vector3) -> void:
 	_burst(pos + Vector3.UP * 0.5, Color("#F4D16D"), 1.0, 3.4, Vector3(0, 2.0, 0), 180.0, 28)
 	ring(pos, Color("#FFE08A"), 2.8, 1.0)
-	floating_text(pos + Vector3(0, 2.2, 0), "QUEST COMPLETE", Color("#FFE8A6"))
+	floating_text(pos + Vector3(0, 2.2, 0), Localization.tr_key("vfx.quest_done"), Color("#FFE8A6"))
 
 func teleport(pos: Vector3) -> void:
 	_burst(pos, Color("#8CB8FF"), 0.65, 4.2, Vector3(0, 0.5, 0), 180.0, 26)
@@ -368,7 +368,7 @@ func treasure(pos: Vector3) -> void:
 func fishing_catch(pos: Vector3, fish_name: String = "Fish") -> void:
 	splash(pos)
 	_burst(pos + Vector3.UP * 0.35, Color("#9DEBFF"), 0.75, 2.0, Vector3(0, 1.6, 0), 140.0, 16)
-	floating_text(pos + Vector3(0, 1.4, 0), fish_name.replace("_", " ").capitalize(), Color("#B8F0FF"))
+	floating_text(pos + Vector3(0, 1.4, 0), _item_label(fish_name), Color("#B8F0FF"))
 
 func weather_shift(pos: Vector3, weather: String) -> void:
 	var label := weather.replace("_", " ").to_upper()
@@ -400,7 +400,7 @@ func checkpoint(pos: Vector3) -> void:
 func shield(pos: Vector3, enabled: bool = true) -> void:
 	var tint := Color("#8CCBFF") if enabled else Color("#AAB5C0")
 	_burst(pos + Vector3.UP, tint, 0.65, 1.5, Vector3(0, 0.8, 0), 120.0, 16)
-	floating_text(pos + Vector3(0, 1.8, 0), "SHIELD ON" if enabled else "SHIELD OFF", tint)
+	floating_text(pos + Vector3(0, 1.8, 0), Localization.tr_key("vfx.shield_on") if enabled else Localization.tr_key("vfx.shield_off"), tint)
 
 func celebration(pos: Vector3) -> void:
 	firework(pos + Vector3.UP * 1.5, Color("#FFD66F"))
@@ -432,7 +432,7 @@ func boss_intro(pos: Vector3, boss_name: String) -> void:
 func boss_defeated(pos: Vector3) -> void:
 	celebration(pos)
 	ring(pos, Color("#FFD77C"), 3.8, 1.2)
-	floating_text(pos + Vector3(0, 3.0, 0), "BOSS DEFEATED", Color("#FFE8A6"))
+	floating_text(pos + Vector3(0, 3.0, 0), Localization.tr_key("vfx.boss_down"), Color("#FFE8A6"))
 
 func pet_happy(pos: Vector3) -> void:
 	_burst(pos + Vector3.UP * 0.7, Color("#FFB5D8"), 0.8, 1.7, Vector3(0, 1.4, 0), 150.0, 14)
@@ -446,7 +446,7 @@ func dungeon_enter(pos: Vector3) -> void:
 func dungeon_exit(pos: Vector3) -> void:
 	_burst(pos, Color("#8ADFC5"), 0.75, 2.4, Vector3(0, 1.4, 0), 180.0, 18)
 	ring(pos, Color("#8ADFC5"), 2.0, 0.75)
-	floating_text(pos + Vector3(0, 1.8, 0), "SAFE ZONE", Color("#B1F3DE"))
+	floating_text(pos + Vector3(0, 1.8, 0), Localization.tr_key("vfx.safe_zone"), Color("#B1F3DE"))
 
 func nightfall(pos: Vector3) -> void:
 	_burst(pos + Vector3.UP * 2.0, Color("#9BA9E8"), 1.2, 1.1, Vector3(0, 0.15, 0), 180.0, 12)
@@ -562,3 +562,9 @@ func _update_rings(delta: float) -> void:
 		var material := visual.material_override as StandardMaterial3D
 		var tint: Color = visual.get_meta("ring_tint", Color.WHITE)
 		material.albedo_color = Color(tint.r, tint.g, tint.b, (1.0 - progress) * tint.a)
+
+## Localized display name of an item id (falls back to a readable id).
+static func _item_label(id: String) -> String:
+	var key := "item." + id
+	var t := Localization.tr_key(key)
+	return t if t != key else id.replace("_", " ").capitalize()

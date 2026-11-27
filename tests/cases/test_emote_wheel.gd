@@ -9,7 +9,7 @@ func run(t) -> void:
 	for items in [boy, girl, EmoteWheelUI.items_for("")]:
 		t.check("sit" in items and "stand" in items and "photo" in items and "dance" in items, "wheel has the shared entries")
 		for id in items:
-			t.check(EmoteWheelUI.LABELS.has(id), "label for %s" % id)
+			t.check(Localization.tr_key("emote." + str(id)) != "emote." + str(id), "label for %s" % id)
 			if id not in ["photo"]:
 				t.check(HumanoidMoves.handles(str(id)) or id in ["wave", "stand"], "%s maps to an animation" % id)
 	var offs := EmoteWheelUI.slot_offsets(8, 100.0)

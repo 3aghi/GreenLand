@@ -22,7 +22,7 @@ func _ready() -> void:
 	var backdrop := LobbyBackdrop.new(0.12)
 	add_child(backdrop)
 	var title := Label.new()
-	title.text = "GREEN LAND"
+	title.text = Localization.tr_key("ui.game_title")
 	title.add_theme_font_size_override("font_size", 54)
 	title.add_theme_color_override("font_color", LobbyPalette.GOLD)
 	title.add_theme_color_override("font_outline_color", Color(0.25, 0.12, 0.0, 0.95))

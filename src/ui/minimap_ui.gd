@@ -256,14 +256,14 @@ func _draw() -> void:
 					draw_arc(screen, 10.0 if expanded else 5.5, 0.0, TAU, 16, Color(1, 1, 1, 0.85 if discovered else 0.35), 2.0, true)
 					if expanded and discovered:
 						_beacon_hits.append({"id": str(sid), "screen": screen})
-						draw_string(get_theme_default_font(), screen + Vector2(12, 4), "Portal", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.7, 0.95, 1.0))
+						draw_string(get_theme_default_font(), screen + Vector2(12, 4), Localization.tr_key("minimap.portal"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.7, 0.95, 1.0))
 			elif str(st.get("owner", "")) == str(client.player_id) and str(st.get("building_id", "")) in ["sleeping_bag", "bed", "home_sign", "hearth_cornerstone"]:
 				var screen2 := _world_to_map(c, pos, st.get("pos", Vector3.ZERO), s, co)
 				if screen2 != Vector2.INF:
 					var is_bound := str(player.get("respawn_id", "")) == str(sid)
 					draw_circle(screen2, 6.0 if expanded else 3.5, Color(0.35, 1.0, 0.55) if is_bound else Color(0.55, 0.9, 0.65))
 					if expanded:
-						draw_string(get_theme_default_font(), screen2 + Vector2(12, 4), "Home" if is_bound else "Bed", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.7, 1.0, 0.8))
+						draw_string(get_theme_default_font(), screen2 + Vector2(12, 4), Localization.tr_key("minimap.home") if is_bound else Localization.tr_key("minimap.bed"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.7, 1.0, 0.8))
 			else:
 				_dot(c, pos, st.get("pos", Vector3.ZERO), s, co, Color.WHITE, 2.4)
 		var facing := float(player.get("yaw", 0.0)) - camera_yaw
@@ -286,7 +286,7 @@ func _draw() -> void:
 	draw_string_outline(font, Vector2(c.x - cw * 0.5, c.y + R + 20.0), _coord, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0, 0, 0, 0.9))
 	draw_string(font, Vector2(c.x - cw * 0.5, c.y + R + 20.0), _coord, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.85, 0.95, 1.0))
 	if expanded:
-		draw_string(font, Vector2(c.x - 110.0, c.y + R + 40.0), "TAP PORTAL TO TRAVEL  ·  TAP MAP TO CLOSE", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.7, 0.88, 1.0, 0.9))
+		draw_string(font, Vector2(c.x - 110.0, c.y + R + 40.0), Localization.tr_key("minimap.tap_hint"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.7, 0.88, 1.0, 0.9))
 
 func _world_to_map(c: Vector2, me: Vector3, target: Vector3, s: float, co: float) -> Vector2:
 	var radius_world := WORLD_RADIUS * (3.6 if expanded else 1.0)

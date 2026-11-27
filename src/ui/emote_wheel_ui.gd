@@ -11,10 +11,6 @@ signal chosen(id: String)
 
 const RADIUS := 128.0
 
-const LABELS := {
-	"wave": "سلام", "cheer": "تشویق", "dance": "رقص", "flex": "عضله", "curtsy": "تعظیم",
-	"sit": "نشستن", "sleep": "خواب", "eat": "غذا", "handshake": "دست دادن", "stand": "ایستادن", "photo": "عکس",
-}
 
 ## Items in wheel order for the given hero id ("" = custom character).
 static func items_for(hero_id: String) -> Array:
@@ -49,7 +45,7 @@ func open(hero_id: String) -> void:
 	for i in items.size():
 		var id := str(items[i])
 		var b := Button.new()
-		b.text = str(LABELS.get(id, id))
+		b.text = Localization.tr_key("emote." + str(id))
 		b.focus_mode = Control.FOCUS_NONE
 		b.add_theme_font_size_override("font_size", 17)
 		var sb := StyleBoxFlat.new()

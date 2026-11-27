@@ -12,7 +12,7 @@ var _grid: GridContainer
 
 func _ready() -> void:
 	var magic_btn := Button.new()
-	magic_btn.text = "Draw Magic"
+	magic_btn.text = Localization.tr_key("skills.draw_magic")
 	magic_btn.pressed.connect(func(): EventBus.ui_panel_requested.emit("magic_draw"))
 	add_child(magic_btn)
 
@@ -39,7 +39,7 @@ func refresh() -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
 		card.add_child(row)
-		var tile := ItemTile.make(str(def.get("icon", "burst")), Localization.tr_key(str(def.get("name_key", ""))), Color(1, 0.95, 0.7), Color(0.6, 0.45, 0.95), "" if open else "Lv%d" % unlock)
+		var tile := ItemTile.make(str(def.get("icon", "burst")), Localization.tr_key(str(def.get("name_key", ""))), Color(1, 0.95, 0.7), Color(0.6, 0.45, 0.95), "" if open else Localization.tr_key("ui.lv_short") % unlock)
 		tile.custom_minimum_size = Vector2(100, 98)
 		tile.dimmed = not open
 		row.add_child(tile)

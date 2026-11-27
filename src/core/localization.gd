@@ -9,13 +9,14 @@
 class_name Localization
 extends RefCounted
 
-static var language := "en"
+static var language := "fa"
 static var persian_digits := true
 static var _strings: Dictionary = {}
 static var _loaded_lang := ""
 
 static func set_language(lang: String) -> void:
-	language = "en" if lang.to_lower().begins_with("en") else "en"  # English-only build
+	language = "en" if lang.to_lower().begins_with("en") else "fa"
+	persian_digits = language == "fa"          # Persian digits only in the Persian UI; the English UI is fully English
 	_loaded_lang = ""
 	_load_strings()
 

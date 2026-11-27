@@ -45,7 +45,7 @@ func show_hero(node: Node3D) -> void:
 	if _hero != null and is_instance_valid(_hero):
 		_hero.queue_free()
 	_hero = node
-	if node != null:
+	if node != null and _slot != null:
 		_slot.add_child(node)
 
 var zoom_factor := 1.0     # 0.55 (close up) .. 1.35 (far), pinch / mouse wheel in the lobby
