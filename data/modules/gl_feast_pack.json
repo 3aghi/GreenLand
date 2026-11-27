@@ -1,0 +1,151 @@
+{
+ "items": {
+  "orchard_tart": {
+   "name_key": "item.orchard_tart",
+   "category": "food",
+   "rarity": "rare",
+   "stack": 99,
+   "weight": 0.25,
+   "food": 54,
+   "heal": 8,
+   "effects": {
+    "well_fed": 200
+   }
+  },
+  "harvest_soup": {
+   "name_key": "item.harvest_soup",
+   "category": "food",
+   "rarity": "uncommon",
+   "stack": 99,
+   "weight": 0.25,
+   "food": 44,
+   "heal": 6,
+   "effects": {
+    "regen": 40
+   }
+  },
+  "cheese_omelette": {
+   "name_key": "item.cheese_omelette",
+   "category": "food",
+   "rarity": "uncommon",
+   "stack": 99,
+   "weight": 0.25,
+   "food": 38,
+   "heal": 6,
+   "effects": {
+    "swift": 90
+   }
+  },
+  "veggie_hotpot": {
+   "name_key": "item.veggie_hotpot",
+   "category": "food",
+   "rarity": "uncommon",
+   "stack": 99,
+   "weight": 0.25,
+   "food": 46,
+   "heal": 4,
+   "effects": {
+    "strength": 120
+   }
+  }
+ },
+ "recipes": {
+  "orchard_tart": {
+   "station": "kitchen",
+   "inputs": {
+    "flour": 2,
+    "butter": 1,
+    "apple": 3
+   },
+   "outputs": {
+    "orchard_tart": 1
+   },
+   "seconds": 8,
+   "skill": "cooking",
+   "min_level": 13,
+   "xp": 32,
+   "player_level": 13
+  },
+  "harvest_soup": {
+   "station": "campfire",
+   "inputs": {
+    "pumpkin": 2,
+    "milk": 1
+   },
+   "outputs": {
+    "harvest_soup": 1
+   },
+   "seconds": 6,
+   "skill": "cooking",
+   "min_level": 8,
+   "xp": 20,
+   "player_level": 8
+  },
+  "cheese_omelette": {
+   "station": "campfire",
+   "inputs": {
+    "egg": 2,
+    "cheese": 1
+   },
+   "outputs": {
+    "cheese_omelette": 1
+   },
+   "seconds": 5,
+   "skill": "cooking",
+   "min_level": 6,
+   "xp": 16,
+   "player_level": 6
+  },
+  "veggie_hotpot": {
+   "station": "kitchen",
+   "inputs": {
+    "potato": 2,
+    "carrot": 2,
+    "corn": 1
+   },
+   "outputs": {
+    "veggie_hotpot": 1
+   },
+   "seconds": 7,
+   "skill": "cooking",
+   "min_level": 10,
+   "xp": 24,
+   "player_level": 10
+  }
+ },
+ "quests": {
+  "cook_four_dishes": {
+   "name_key": "quest.cook_four_dishes",
+   "desc_key": "quest.cook_four_dishes.desc",
+   "objectives": [
+    {
+     "type": "craft",
+     "recipe": "orchard_tart",
+     "count": 1
+    },
+    {
+     "type": "craft",
+     "recipe": "harvest_soup",
+     "count": 1
+    },
+    {
+     "type": "craft",
+     "recipe": "cheese_omelette",
+     "count": 1
+    },
+    {
+     "type": "craft",
+     "recipe": "veggie_hotpot",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 220,
+    "items": {
+     "orchard_tart": 2,
+     "honey_toast": 1
+    }
+   }
+  }
+ }
+}

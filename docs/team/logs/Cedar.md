@@ -154,3 +154,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## Market fee + last price (Cedar)
 - 5% fee on each player-market sale (seller side, coin sink); `MarketSystem.last_price(sim,item)` remembers the last unit price; fee note in the sell form (en/fa). Full suite 11806 pass, check_all OK. Not tested on a phone.
 - Audits clean: progression_audit 0 problems, validate_data 0 errors; integration_audit only flags example_berry_jam (mod example).
+
+## Feast pack module (Cedar)
+- `data/modules/gl_feast_pack.json`: 4 foods (orchard_tart, harvest_soup, cheese_omelette, veggie_hotpot; base ingredients, campfire/kitchen, cooking lvl 6-13) + quest `cook_four_dishes`; en/fa names, icons. Full suite 11830 pass, progression_audit 0 problems.
+- GitHub Actions still blocked (billing) as of 2026-11-27: a manual dispatch run failed with "payments failed / spending limit".

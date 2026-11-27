@@ -129,6 +129,7 @@ const FIXED := {
 	"lantern": ["torch", "#F2C94C", "#8A6A2E", "#FFF2B0"], "iron_fishing_rod": ["rod", "#8A8F99", "#4E525C", "#D9DEE6"], "trail_rations": ["bread", "#8A6A3E", "#4E3A1E", "#E8C98A"], "ring_of_the_wolf": ["ring", "#C9CED6", "#6E7480", "#D9A441"], "frost_ring": ["ring", "#9FD8F2", "#3E8FC2", "#FFFFFF"], "swift_draught": ["potion", "#F2A23B", "#A8661E", "#FFE9B8"],
 	"fur_gloves": ["pelt", "#C9B79A", "#8A7A5E", "#F2E8D6"], "truffle_feast": ["bowl", "#6B4A2F", "#3E2A1A", "#E8C98A"], "koi_banquet": ["bowl", "#3E8FC2", "#1F5A86", "#F2B22E"], "floral_tonic": ["potion", "#D95C9E", "#8E2E66", "#FFE0F0"],
 	"butter": ["bowl", "#F2D24B", "#B8963A", "#FFF2B0"], "cheese": ["bowl", "#F2B22E", "#B87A1A", "#FFE08A"], "pasta": ["bowl", "#E8D08A", "#B89A52", "#F5EBC0"], "sausage": ["pelt", "#B8523E", "#7A2E22", "#E8A08A"],
+	"orchard_tart": ["bread", "#D9A05A", "#9A5A2E", "#C9484E"], "harvest_soup": ["bowl", "#E8872E", "#A8561E", "#FFD9A0"], "cheese_omelette": ["crepe", "#F2D24B", "#B88A2E", "#FFF2B0"], "veggie_hotpot": ["bowl", "#8A9A3E", "#4E5A22", "#E8872E"],
 	"honey_pastry": ["bread", "#E3A83E", "#9A6A1E", "#FFE3A0"], "cheese_pasta": ["bowl", "#F2C94C", "#B88A2E", "#FFF2B0"], "sausage_stew": ["bowl", "#8A4A2E", "#4E2A1A", "#E8A06A"],
 	"seafood_paella": ["bowl", "#E8A23B", "#A8661E", "#C9484E"], "chefs_feast": ["bowl", "#F2C94C", "#8A5A1E", "#C9484E"],
 	"survival_pack": ["pack", "#6B8A4A", "#43582E", "#C9A24A"], "golden_amulet": ["amulet", "#F2C94C", "#B8963A", "#C23A5E"],
