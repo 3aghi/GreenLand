@@ -170,7 +170,15 @@ static func build(id: String) -> Node3D:
 static func _vrm_fit(model: Node3D, skel: Skeleton3D, def: Dictionary, bmap: Dictionary = VRM_MAP) -> void:
 	var head := _find_bone(skel, str(bmap["head"]))
 	var head_y := (_transform_in(model, skel) * skel.get_bone_global_rest(head)).origin.y
-	model.scale = Vector3.ONE * (float(def["height"]) / maxf(head_y * 1.13, 0.5))
+	# Some auto-rigged models (Hanieh) have their origin at the pelvis, so the feet sit far below y=0: measure the height from
+	# the feet, not from the origin, and lift the model so the soles touch the floor (otherwise she is too big and sunk in).
+	var foot := _find_bone(skel, str(bmap.get("foot_l", "")))
+	var lift := 0.0
+	if foot >= 0:
+		var foot_y := (_transform_in(model, skel) * skel.get_bone_global_rest(foot)).origin.y
+		if absf(foot_y - 0.07) > 0.15: lift = foot_y - 0.07
+	model.scale = Vector3.ONE * (float(def["height"]) / maxf((head_y - lift) * 1.13, 0.5))
+	model.position.y = -lift * model.scale.y
 	if bool(def.get("flip", false)): model.rotation.y = PI
 
 ## Per contract bone: the matrices that turn the driver's rig-space rotation into the VRM bone's local pose
