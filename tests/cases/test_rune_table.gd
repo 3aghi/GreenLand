@@ -13,6 +13,17 @@ func run(t: TestCtx) -> void:
 	p["level"] = 30
 	p["inv"] = {"wooden_spear": 1, "stone": 10, "crystal": 2, "plank": 4, "rune_fire": 1, "rune_frost": 1, "rune_storm": 1, "rune_ancient": 1}
 	sim.submit("m", {"type": Ids.CMD_EQUIP, "item_id": "wooden_spear", "slot": "weapon"})
+	# blueprint gate: refused until the design is learned from its blueprint item
+	var table_cmd := {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "rune_table", "pos": p["pos"] + Vector3(2, 0, 0), "yaw": 0.0}
+	t.eq(str(sim.submit("m", table_cmd).get("error", "")), "blueprint_required", "rune table needs its blueprint")
+	p["inv"]["bp_rune_table"] = 1
+	var learned := sim.submit("m", {"type": Ids.CMD_USE_ITEM, "item_id": "bp_rune_table"})
+	t.check(bool(learned.get("ok", false)) and (p["blueprints"] as Array).has("rune_table"), "using a blueprint teaches the design")
+	t.eq(int(p["inv"].get("bp_rune_table", 0)), 0, "blueprint is consumed")
+	p["inv"]["bp_rune_table"] = 1
+	t.eq(str(sim.submit("m", {"type": Ids.CMD_USE_ITEM, "item_id": "bp_rune_table"}).get("error", "")), "already_known", "a known design is not re-learned")
+	for bp in ["bp_water_pump", "bp_kitchen_range", "bp_rune_table"]:
+		t.check(float(data.get_def("shops", "harbor_trader").get("sells", {}).get(bp, 0)) > 0.0, "%s is sold by the harbor trader" % bp)
 	t.eq(str(sim.submit("m", {"type": Ids.CMD_ENCHANT, "item_slot": "weapon", "rune": "rune_fire"}).get("error", "")), "need_rune_table", "runes need the table too")
 	t.check(bool(sim.submit("m", {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "rune_table", "pos": p["pos"] + Vector3(2, 0, 0), "yaw": 0.0}).get("ok", false)), "rune table placed")
 	t.eq(str(sim.submit("m", {"type": Ids.CMD_ENCHANT, "item_slot": "head", "rune": "rune_fire"}).get("error", "")), "empty_slot", "empty slot refused")

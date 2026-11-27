@@ -46,6 +46,9 @@
       "milk_bottle": 6
     },
     "sells": {
+      "bp_water_pump": 150,
+      "bp_kitchen_range": 250,
+      "bp_rune_table": 900,
       "rope": 6,
       "arrow": 3,
       "torch": 4,

@@ -41,6 +41,7 @@ func run(t: TestCtx) -> void:
 	enchant_sim.submit("smith", {"type": Ids.CMD_EQUIP, "item_id": "wooden_spear", "slot": "weapon"})
 	var no_table := enchant_sim.submit("smith", {"type": Ids.CMD_ENCHANT, "item_slot": "weapon", "stone_id": "enchant_stone"})
 	t.eq(str(no_table.get("error", "")), "need_rune_table", "enchanting needs a rune table")
+	smith["blueprints"] = ["rune_table"]
 	smith["inv"]["stone"] = 10; smith["inv"]["crystal"] = 2; smith["inv"]["plank"] = 4
 	enchant_sim.submit("smith", {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "rune_table", "pos": smith["pos"] + Vector3(2, 0, 0), "yaw": 0.0})
 	var enchanted := enchant_sim.submit("smith", {"type": Ids.CMD_ENCHANT, "item_slot": "weapon", "stone_id": "enchant_stone"})

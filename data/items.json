@@ -2944,5 +2944,32 @@
     "stack": 20,
     "icon": "items/rune_ancient",
     "weight": 0.2
+  },
+  "bp_water_pump": {
+    "name_key": "item.bp_water_pump",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/bp_water_pump",
+    "weight": 0.1,
+    "teaches": "water_pump"
+  },
+  "bp_kitchen_range": {
+    "name_key": "item.bp_kitchen_range",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/bp_kitchen_range",
+    "weight": 0.1,
+    "teaches": "kitchen_range"
+  },
+  "bp_rune_table": {
+    "name_key": "item.bp_rune_table",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/bp_rune_table",
+    "weight": 0.1,
+    "teaches": "rune_table"
   }
 }

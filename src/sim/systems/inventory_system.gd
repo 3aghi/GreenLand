@@ -28,6 +28,17 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": "raft"}, "to": pid})
 		sim.emit_event({"type": "toast", "player": pid, "text": "Boarded raft — move on water", "to": pid})
 		return Simulation.ok()
+	if not str(def.get("teaches", "")).is_empty():
+		var building_id := str(def["teaches"])
+		var known: Array = player.get("blueprints", [])
+		if known.has(building_id): return Simulation.fail("already_known")
+		InventoryOps.remove(player["inv"], item_id, 1)
+		known.append(building_id)
+		player["blueprints"] = known
+		_emit_inventory(sim, pid, player)
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"blueprints": known.duplicate()}, "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "Learned a new design", "to": pid})
+		return Simulation.ok({"learned": building_id})
 	if str(def.get("use", "")) == "canteen": return _use_canteen(sim, pid, player, def)
 	if str(def.get("use", "")) == "elixir":
 		var stat := str(def.get("elixir_stat", ""))

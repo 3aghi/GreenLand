@@ -31,6 +31,7 @@ func _cmd_place(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var pos: Vector3 = cmd.get("pos", Vector3.ZERO)
 	var yaw := float(cmd.get("yaw", 0.0))
 	var player: Dictionary = sim.world.players[pid]
+	if bool(def.get("blueprint", false)) and not (player.get("blueprints", []) as Array).has(building_id): return Simulation.fail("blueprint_required")
 	if _flat_distance(player.get("pos", Vector3.ZERO), pos) > Rules.BUILD_REACH: return Simulation.fail("too_far")
 	var snapped := BuildingRules.snap(sim.world, sim.data, building_id, pos, yaw)
 	pos = snapped.pos

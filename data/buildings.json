@@ -53,6 +53,7 @@
   },
   "water_pump": {
     "name_key": "building.water_pump",
+    "blueprint": true,
     "cost": {
       "plank": 4,
       "iron_ingot": 2,
@@ -64,6 +65,7 @@
   },
   "kitchen_range": {
     "name_key": "building.kitchen_range",
+    "blueprint": true,
     "cost": {
       "stone": 16,
       "iron_ingot": 4,
@@ -604,6 +606,7 @@
   },
   "rune_table": {
     "name_key": "building.rune_table",
+    "blueprint": true,
     "cost": {
       "stone": 10,
       "crystal": 2,
