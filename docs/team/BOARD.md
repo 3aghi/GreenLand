@@ -152,7 +152,7 @@
 ## Orion — چندنفره / کلن / سرور
 - TODO P0 (از Cedar، مالک: Orion) پینگ ~۵۰۰–۶۰۰ms در حالت آفلاین (دیده شد در render headless): `net_stats` در loopback غلط است؛ علت را پیدا کن.
 - TODO P0 بررسی ping 500ms+ در حالت آفلاین و net_stats loopback؛ علت را پیدا و با تست پوشش بده، عدد ساختگی را پنهان نکن
-- TODO P1 کلن با نقش (رهبر/افسر/عضو) و انبار مشترک؛ مالکیت داده و مجوزها authoritative باشد
+- DONE (Atlas, 2026-11-27، تست ۱۲۱۹۰ پاس، سمت سرور؛ پنل UI هنوز TODO) کلن با نقش (رهبر/افسر/عضو) و انبار مشترک: `clan_system.gd`، `tests/cases/test_clan_roles.gd`
 - TODO P1 beacon و تله‌پورت، لابی Wi-Fi/آنلاین پایدار
 - IN PROGRESS (Orion review + Quill UI integration, درخواست مالک 2026-11-15) Wi-Fi map join code: میزبان کد `GL1|IP|PORT` قابل کپی نشان دهد؛ بازیکن دیگر کد را وارد کند و به همان world snapshot وصل شود. محدودیت same Wi-Fi/hotspot واضح باشد؛ discovery و manual IP حفظ شوند؛ تست parse/validation و تست واقعی دو گوشی لازم است. پروتکل/transport تغییر نکند مگر Orion تأیید کند.
 
