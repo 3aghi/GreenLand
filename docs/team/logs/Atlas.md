@@ -288,3 +288,5 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 ## 2026-11-27 — instruments + spyglass
 - Items wooden_flute / war_drum / travelers_lute (regen / strength / swift aura, 25 m, per-item cooldown, EVT_INSTRUMENT + synthesized sfx) and spyglass (nearest landmark + compass bearing, EVT_SPYGLASS). Recipes at workbench. tests/cases/test_instruments.gd. Tests 11995/0, check_all OK, progression audit 369 reachable.
 - Not heard/seen on a real phone; sfx are synthesized.
+
+- 2026-11-27: ClanSystem roles (leader/officer/member: promote/demote/kick/transfer) + shared vault; tests/cases/test_clan_roles.gd; tests 12190/0. Tester checklist extended. Not verified on phone; no UI panel for clan yet.
