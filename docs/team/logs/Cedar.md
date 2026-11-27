@@ -150,3 +150,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## AI taming finished (Cedar)
 - Cause of pets=0: snare/collar recipes need rope+plank+workbench+skill; AIs now start with a tamer's kit (2 snares, 2 collars). Taming in progress also sticks (+75 score, 15 min budget).
 - Soak 2 days seed 7: pets 0 -> 2. Per owner request, AI work stops here; moving on to other features.
+
+## Market fee + last price (Cedar)
+- 5% fee on each player-market sale (seller side, coin sink); `MarketSystem.last_price(sim,item)` remembers the last unit price; fee note in the sell form (en/fa). Full suite 11806 pass, check_all OK. Not tested on a phone.
+- Audits clean: progression_audit 0 problems, validate_data 0 errors; integration_audit only flags example_berry_jam (mod example).

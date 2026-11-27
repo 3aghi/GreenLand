@@ -561,6 +561,7 @@
   "market.typical": "قیمت معمول",
   "market.count": "تعداد",
   "market.price_each": "قیمت هر عدد (برنز)",
+  "market.fee_note": "از هر فروش ۵٪ کارمزد کسر می‌شود.",
   "market.list": "گذاشتن برای فروش",
   "market.cancel": "پس گرفتن",
   "market.none_mine": "چیزی برای فروش نگذاشته‌ای.",

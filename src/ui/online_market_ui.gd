@@ -145,7 +145,7 @@ func _render_sell(inv: Dictionary) -> void:
 
 func _update_preview() -> void:
 	if _price_preview != null and _price_box != null:
-		_price_preview.text = "= " + Currency.text(int(_price_box.value)) + " " + Localization.tr_key("market.each")
+		_price_preview.text = "= " + Currency.text(int(_price_box.value)) + " " + Localization.tr_key("market.each") + "\n" + Localization.tr_key("market.fee_note")
 
 func _render_mine() -> void:
 	var any := false

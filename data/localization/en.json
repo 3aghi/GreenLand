@@ -561,6 +561,7 @@
   "market.typical": "typical",
   "market.count": "Amount",
   "market.price_each": "Price each (bronze)",
+  "market.fee_note": "A 5% fee is taken from each sale.",
   "market.list": "List for sale",
   "market.cancel": "Take back",
   "market.none_mine": "You have nothing listed.",

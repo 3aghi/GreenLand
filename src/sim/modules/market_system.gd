@@ -6,6 +6,7 @@
 class_name MarketSystem
 extends SimSystem
 
+const FEE_PERCENT := 5          # of each sale, taken from the seller (0 below 20 bronze)
 const MAX_LISTINGS_PER_PLAYER := 12
 const MAX_PRICE := 100000000          # 10,000 gold in bronze: a sanity cap, not a game rule
 const KEY := "market"
@@ -22,6 +23,9 @@ func tick(sim: Simulation, _dt: float) -> void:
 		if sim.world.players.has(who):
 			Currency.give(sim.world.players[who]["inv"], int(owed[who]))
 			owed.erase(who)
+
+static func last_price(sim: Simulation, item: String) -> int:
+	return int(state(sim).get("last", {}).get(item, 0))
 
 static func state(sim: Simulation) -> Dictionary:
 	if not sim.world.flags.has(KEY):
@@ -66,19 +70,24 @@ func _cmd_buy(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var buyer: Dictionary = sim.world.players[pid]
 	if not Currency.pay(buyer["inv"], cost): return Simulation.fail("not_enough_coins")
 	InventoryOps.add(buyer["inv"], str(l["item"]), n)
+	var fee := cost * FEE_PERCENT / 100          # market fee: a coin sink so 100-gold AI wallets do not inflate forever
+	var payout := cost - fee
 	if sim.world.players.has(seller):
-		Currency.give(sim.world.players[seller]["inv"], cost)
+		Currency.give(sim.world.players[seller]["inv"], payout)
 	else:
 		var owed: Dictionary = state(sim).get("owed", {})
-		owed[seller] = int(owed.get(seller, 0)) + cost          # seller left the world: the money waits for them
+		owed[seller] = int(owed.get(seller, 0)) + payout          # seller left the world: the money waits for them
 		state(sim)["owed"] = owed
 	l["count"] = int(l["count"]) - n
 	if int(l["count"]) <= 0: all.erase(id)
 	var sales := int(state(sim).get("sales", 0)) + 1
 	state(sim)["sales"] = sales
-	sim.emit_event({"type": "market_sale", "player": pid, "seller": seller, "item": str(l["item"]), "count": n, "cost": cost, "to": pid})
+	var last: Dictionary = state(sim).get("last", {})          # most recent unit price per item (bronze), shown in the market UI
+	last[str(l["item"])] = int(l["price"])
+	state(sim)["last"] = last
+	sim.emit_event({"type": "market_sale", "player": pid, "seller": seller, "item": str(l["item"]), "count": n, "cost": cost, "fee": fee, "to": pid})
 	_sync(sim, [pid, seller])
-	return Simulation.ok({"cost": cost})
+	return Simulation.ok({"cost": cost, "fee": fee})
 
 func _cmd_cancel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var id := str(cmd.get("listing_id", ""))
