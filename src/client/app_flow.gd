@@ -56,6 +56,7 @@ func _on_language_changed() -> void:
 	if old != null:
 		old.queue_free()
 		_open_settings()      # reopen so the settings panel itself switches language
+	EventBus.toast_requested.emit("settings.language_restart", [])   # the HUD is built once: restart applies it fully
 
 func _show_menu() -> void:
 	_clear_root()

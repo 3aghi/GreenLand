@@ -12,7 +12,7 @@ const KNOWN := ["campfire", "workbench", "furnace", "garden", "well", "water_pum
 	"wood_wall", "wood_roof", "wood_door", "anvil", "bed", "stone_wall", "fence", "crop_field", "mill", "alchemy_table", "beacon",
 	"hearth_cornerstone", "aquarium", "sleeping_bag", "home_sign", "portal_shop", "map_portal", "window_wood", "boat_dock", "boss_altar",
 	"dungeon_door", "dungeon_exit", "dungeon_entrance", "vessel_skiff", "vessel_sloop", "vessel_galleon", "vessel_steam_car",
-	"vessel_airship", "gl_cooking_pot", "kitchen_range", "rune_table", "gl_greenhouse", "gl_animal_trough", "gl_pet_house", "gl_trophy_stand", "production_basket"]
+	"vessel_airship", "gl_cooking_pot", "kitchen_range", "rune_table", "gl_greenhouse", "gl_animal_trough", "gl_pet_house", "gl_trophy_stand", "production_basket", "garden_lantern_post", "flower_planter", "stone_fountain", "banner_pole"]
 
 static func tier(id: String) -> Array:
 	if id.ends_with("_royal"): return [Color("#8E5CC9"), Color("#4E2E7E"), Color("#F2C94C")]
@@ -142,5 +142,9 @@ static func _paint(ci, id: String, a, b, c, al) -> void:
 		"gl_animal_trough": S._poly(ci, [Vector2(-0.85, -0.1), Vector2(0.85, -0.1), Vector2(0.6, 0.55), Vector2(-0.6, 0.55)], a, al); S._rect(ci, Rect2(-0.7, -0.1, 1.4, 0.18), Color("#E3CE5A"), al); S._rect(ci, Rect2(-0.7, 0.55, 0.14, 0.3), b, al); S._rect(ci, Rect2(0.56, 0.55, 0.14, 0.3), b, al)
 		"gl_pet_house": _house(ci, Color("#D9B27A"), Color("#C94A4A"), Color("#2A2B30"), al); S._circ(ci, Vector2(0, 0.45), 0.18, Color("#2A2B30"), al, false); S._circ(ci, Vector2(0.55, -0.55), 0.14, Color("#F1E9DD"), al)
 		"gl_trophy_stand": S._rect(ci, Rect2(-0.55, 0.5, 1.1, 0.3), b, al); S._rect(ci, Rect2(-0.1, 0.05, 0.2, 0.45), a, al); S._poly(ci, [Vector2(-0.5, -0.7), Vector2(0.5, -0.7), Vector2(0.4, 0.05), Vector2(-0.4, 0.05)], Color("#F2C94C"), al); S._ln(ci, Vector2(-0.5, -0.5), Vector2(-0.75, -0.3), Color("#F2C94C"), 0.08, al); S._ln(ci, Vector2(0.5, -0.5), Vector2(0.75, -0.3), Color("#F2C94C"), 0.08, al)
+		"garden_lantern_post": S._rect(ci, Rect2(-0.08, -0.3, 0.16, 1.05), b, al); S._rect(ci, Rect2(-0.3, -0.75, 0.6, 0.5), Color("#F2D46A"), al); S._poly(ci, [Vector2(-0.38, -0.75), Vector2(0, -0.98), Vector2(0.38, -0.75)], a, al); S._rect(ci, Rect2(-0.3, 0.7, 0.6, 0.15), a, al)
+		"flower_planter": S._poly(ci, [Vector2(-0.7, 0.1), Vector2(0.7, 0.1), Vector2(0.5, 0.75), Vector2(-0.5, 0.75)], Color("#B8683E"), al); S._circ(ci, Vector2(-0.35, -0.2), 0.2, Color("#E8587A"), al); S._circ(ci, Vector2(0.05, -0.4), 0.22, Color("#F2D46A"), al); S._circ(ci, Vector2(0.4, -0.15), 0.18, Color("#C98AE8"), al); S._rect(ci, Rect2(-0.6, 0.0, 1.2, 0.14), Color("#4F9A3A"), al)
+		"stone_fountain": S._poly(ci, [Vector2(-0.85, 0.3), Vector2(0.85, 0.3), Vector2(0.6, 0.75), Vector2(-0.6, 0.75)], Color("#A9A9A2"), al); S._rect(ci, Rect2(-0.08, -0.5, 0.16, 0.8), Color("#8C8C86"), al); S._circ(ci, Vector2(0, -0.55), 0.18, Color("#7FC8F2"), al); S._ln(ci, Vector2(0, -0.5), Vector2(-0.5, 0.2), Color("#7FC8F2"), 0.07, al); S._ln(ci, Vector2(0, -0.5), Vector2(0.5, 0.2), Color("#7FC8F2"), 0.07, al)
+		"banner_pole": S._rect(ci, Rect2(-0.06, -0.9, 0.12, 1.7), b, al); S._poly(ci, [Vector2(0.06, -0.85), Vector2(0.8, -0.6), Vector2(0.06, -0.2)], Color("#C94A4A"), al); S._circ(ci, Vector2(0.3, -0.55), 0.09, Color("#F2D46A"), al)
 		"production_basket": S._poly(ci, [Vector2(-0.8, -0.1), Vector2(0.8, -0.1), Vector2(0.55, 0.75), Vector2(-0.55, 0.75)], Color("#C9A05A"), al); S._ln(ci, Vector2(-0.7, -0.1), Vector2(0.7, -0.1), b, 0.1, al); S._circ(ci, Vector2(-0.25, -0.25), 0.2, Color("#C94A4A"), al); S._circ(ci, Vector2(0.2, -0.28), 0.2, Color("#F2C94C"), al)
 		_: _house(ci, a, b, c, al)

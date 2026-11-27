@@ -167,3 +167,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - `Localization.set_language` was forced to English; now fa/en work, default fa, saved in settings (`general/language`), loaded at start (AppFlow), button in the lobby + settings picker, panels rebuild on `EventBus.language_changed`. Persian digits only in fa.
 - Moved hardcoded UI text (lobby, main menu, codex, emotes, VFX floaters, minimap, outfits, map landmarks) to keys; contract descriptions now use localized item/creature names instead of raw ids. `tools/check_language.py` (in check_all) fails on Persian in en or English words in fa; `test_language_ui.gd` checks menu/lobby/settings widgets in both languages.
 - Not covered/verified: in-game HUD built once keeps the old language until restart; not tested on a phone (font shaping of Persian on Android unverified).
+
+## Keepsakes pack + language toast (Cedar, 2026-11-27)
+- module gl_keepsakes: 5 accessories (wayfarer_cloak back, stormglass_pendant neck, moonpetal_ring ring, oak_buckler offhand, wool_gloves hands) with recipes + 4 decoration buildings (lantern post, planter, fountain, banner pole) with icons; en/fa names.
+- Changing language in-game now toasts "reopen the game to apply fully" (HUD is built once; a live rebuild was judged too risky to do without a phone). 12173 tests pass, check_all OK.

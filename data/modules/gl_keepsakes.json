@@ -1,0 +1,176 @@
+{
+ "items": {
+  "wayfarer_cloak": {
+   "name_key": "item.wayfarer_cloak",
+   "category": "armor",
+   "rarity": "uncommon",
+   "stack": 1,
+   "weight": 0.5,
+   "slot": "back",
+   "armor": 4,
+   "icon": "cloak",
+   "warmth": 3
+  },
+  "stormglass_pendant": {
+   "name_key": "item.stormglass_pendant",
+   "category": "armor",
+   "rarity": "epic",
+   "stack": 1,
+   "weight": 0.5,
+   "slot": "neck",
+   "armor": 4,
+   "icon": "gem"
+  },
+  "moonpetal_ring": {
+   "name_key": "item.moonpetal_ring",
+   "category": "armor",
+   "rarity": "rare",
+   "stack": 1,
+   "weight": 0.5,
+   "slot": "ring",
+   "armor": 2,
+   "icon": "ring",
+   "warmth": 4
+  },
+  "oak_buckler": {
+   "name_key": "item.oak_buckler",
+   "category": "armor",
+   "rarity": "uncommon",
+   "stack": 1,
+   "weight": 0.5,
+   "slot": "offhand",
+   "armor": 5,
+   "icon": "shield"
+  },
+  "wool_gloves": {
+   "name_key": "item.wool_gloves",
+   "category": "armor",
+   "rarity": "common",
+   "stack": 1,
+   "weight": 0.5,
+   "slot": "hands",
+   "armor": 1,
+   "icon": "gloves",
+   "warmth": 6
+  }
+ },
+ "recipes": {
+  "wool_gloves": {
+   "station": "workbench",
+   "inputs": {
+    "wool": 3,
+    "rope": 1
+   },
+   "outputs": {
+    "wool_gloves": 1
+   },
+   "seconds": 8,
+   "skill": "crafting",
+   "min_level": 8,
+   "xp": 18,
+   "player_level": 8
+  },
+  "wayfarer_cloak": {
+   "station": "workbench",
+   "inputs": {
+    "cloth": 4,
+    "leather": 2,
+    "rope": 1
+   },
+   "outputs": {
+    "wayfarer_cloak": 1
+   },
+   "seconds": 8,
+   "skill": "crafting",
+   "min_level": 14,
+   "xp": 28,
+   "player_level": 14
+  },
+  "oak_buckler": {
+   "station": "workbench",
+   "inputs": {
+    "plank": 4,
+    "leather": 2,
+    "iron_ingot": 1
+   },
+   "outputs": {
+    "oak_buckler": 1
+   },
+   "seconds": 8,
+   "skill": "crafting",
+   "min_level": 16,
+   "xp": 32,
+   "player_level": 16
+  },
+  "moonpetal_ring": {
+   "station": "anvil",
+   "inputs": {
+    "moon_orchid_petal": 2,
+    "iron_ingot": 1
+   },
+   "outputs": {
+    "moonpetal_ring": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 18,
+   "xp": 45,
+   "player_level": 18
+  },
+  "stormglass_pendant": {
+   "station": "anvil",
+   "inputs": {
+    "stormglass_shard": 2,
+    "gold_ingot": 1,
+    "rope": 1
+   },
+   "outputs": {
+    "stormglass_pendant": 1
+   },
+   "seconds": 12,
+   "skill": "crafting",
+   "min_level": 28,
+   "xp": 70,
+   "player_level": 28
+  }
+ },
+ "buildings": {
+  "garden_lantern_post": {
+   "name_key": "building.garden_lantern_post",
+   "cost": {
+    "plank": 3,
+    "stone": 2,
+    "crystal": 1
+   },
+   "category": "decoration",
+   "size": 1.0
+  },
+  "flower_planter": {
+   "name_key": "building.flower_planter",
+   "cost": {
+    "plank": 4,
+    "stone": 2
+   },
+   "category": "decoration",
+   "size": 1.0
+  },
+  "stone_fountain": {
+   "name_key": "building.stone_fountain",
+   "cost": {
+    "stone": 24,
+    "crystal": 2
+   },
+   "category": "decoration",
+   "size": 1.0
+  },
+  "banner_pole": {
+   "name_key": "building.banner_pole",
+   "cost": {
+    "plank": 4,
+    "cloth": 3
+   },
+   "category": "decoration",
+   "size": 1.0
+  }
+ }
+}
