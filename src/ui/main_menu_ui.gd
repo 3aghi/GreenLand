@@ -324,6 +324,18 @@ func _add_action(parent: VBoxContainer, label: String, callback: Callable) -> vo
 	button.pressed.connect(callback)
 	parent.add_child(button)
 
+var _pending_hero_file := ""
+var _hero_res: Resource
+
+func _process(_delta: float) -> void:
+	if _pending_hero_file == "": return
+	var st := ResourceLoader.load_threaded_get_status(_pending_hero_file)
+	if st == ResourceLoader.THREAD_LOAD_LOADED or ResourceLoader.has_cached(_pending_hero_file):
+		_hero_res = ResourceLoader.load_threaded_get(_pending_hero_file)   # keep it referenced: the cache only holds weak refs
+		_refresh_preview()
+	elif st == ResourceLoader.THREAD_LOAD_FAILED or st == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		_pending_hero_file = ""
+
 func _refresh_preview() -> void:
 	if preview_viewport == null or lobby_ambience == null: return
 	var entry := LobbyHeroes.entry(hero_index)
@@ -335,6 +347,16 @@ func _refresh_preview() -> void:
 		hero_dots_label.text = LobbyHeroes.dots_for(hero_index, _gender())
 	if outfit_select != null: outfit_select.disabled = not custom
 	var node: Node3D = null
+	# Hero models are 10-34 MB: loading one on the main thread froze the lobby when switching characters.
+	# Load in a background thread, keep showing the previous character, and build once the file is ready.
+	var hero_file := OwnerHeroes.path_of(str(entry["id"])) if LobbyHeroes.is_owner(hero_index) else ("" if custom else str(entry["path"]))
+	if hero_file != "" and ResourceLoader.exists(hero_file) and not ResourceLoader.has_cached(hero_file):
+		if ResourceLoader.load_threaded_get_status(hero_file) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ResourceLoader.load_threaded_request(hero_file)
+		_pending_hero_file = hero_file
+		if hero_dots_label != null: hero_dots_label.text = Localization.tr_key("menu.loading_hero")
+		return
+	_pending_hero_file = ""
 	if LobbyHeroes.is_owner(hero_index):
 		var owner := OwnerHeroes.build(str(entry["id"]))
 		if owner != null:

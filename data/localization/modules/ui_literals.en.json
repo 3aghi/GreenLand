@@ -96,5 +96,6 @@
  "minimap.home": "Home",
  "minimap.bed": "Bed",
  "minimap.tap_hint": "TAP PORTAL TO TRAVEL  ·  TAP MAP TO CLOSE",
- "lobby.no_ip": "  (no LAN IP yet — turn on Wi-Fi or hotspot)"
+ "lobby.no_ip": "  (no LAN IP yet — turn on Wi-Fi or hotspot)",
+ "menu.loading_hero": "Loading character…"
 }

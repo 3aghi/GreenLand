@@ -219,6 +219,16 @@ func _process(delta: float) -> void:
 			position = _target
 			_has_target = false
 
+	# Owner bug: a creature that flees / is shoved / chases while facing the other way played its walk cycle backwards.
+	# If the real displacement points away from where it faces, drop any look-at hold and turn to the travel direction fast.
+	var disp := Vector3(position.x - previous_position.x, 0.0, position.z - previous_position.z)
+	if delta > 0.0 and disp.length() / delta > 0.5 and not animation.is_busy():
+		var fwd := Vector3(-sin(rotation.y), 0.0, -cos(rotation.y))
+		if fwd.dot(disp.normalized()) < 0.35:
+			_turn_hold = 0.0
+			_target_yaw = atan2(-disp.x, -disp.z)
+			rotation.y = lerp_angle(rotation.y, _target_yaw, 1.0 - exp(-16.0 * delta))
+
 	# Drive the gait from actual displacement, not the requested target or elapsed time.
 	# This keeps remote creatures' feet planted when they slow down or are blocked.
 	var travel := Vector2(position.x - previous_position.x, position.z - previous_position.z).length()

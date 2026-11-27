@@ -171,3 +171,11 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## Keepsakes pack + language toast (Cedar, 2026-11-27)
 - module gl_keepsakes: 5 accessories (wayfarer_cloak back, stormglass_pendant neck, moonpetal_ring ring, oak_buckler offhand, wool_gloves hands) with recipes + 4 decoration buildings (lantern post, planter, fountain, banner pole) with icons; en/fa names.
 - Changing language in-game now toasts "reopen the game to apply fully" (HUD is built once; a live rebuild was judged too risky to do without a phone). 12173 tests pass, check_all OK.
+
+## Owner bug batch 2026-11-28 (Cedar)
+- Hanieh: model origin was at the pelvis (feet at y=-0.88), so `_vrm_fit` made her ~2.7 m tall and sunk in the floor (legs hidden, no visible walk). `_vrm_fit` now measures height from the feet and lifts the model. Verified by xvfb renders (walk strip + lobby shot).
+- Lobby hero switching froze (10-34 MB GLB loaded on the main thread): MainMenuUI now loads the hero file with ResourceLoader.load_threaded_request, shows "loading", keeps a reference (cache holds weak refs), builds when ready.
+- Creatures walking backwards / attacking with the back: all creature models face -Z (checked on a render sheet of all 81), so the cause was logic: facing hold vs real displacement. CreatureView now drops the look-at hold and turns fast when real movement points >70 deg away from the facing. Not verified in a live fight.
+- Floating rocks: node visuals stood on one sampled height; wide nodes now sink to the lowest ground point under their footprint (<= half height).
+- AI "does not move after spawn": could NOT reproduce in sim (8 seeds, moves every time). Likely client-side; needs repro details from the owner.
+- Performance: sim is cheap (0.4 ms/tick); remaining cost is rendering/model size (hero GLBs 10-34 MB). Not measured on a phone.

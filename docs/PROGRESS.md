@@ -9,19 +9,18 @@
 | 4 | Local Wi-Fi / hotspot multiplayer | 11 | 0 | 0 | 11 |
 | 5 | Online dedicated server | 8 | 0 | 0 | 8 |
 | 6 | Art, audio and polish | 31 | 1 | 0 | 32 |
-| 7 | ? | 19 | 2 | 0 | 21 |
+| 7 | ? | 20 | 1 | 0 | 21 |
 | 8 | ? | 7 | 0 | 0 | 7 |
 | 9 | ? | 45 | 7 | 0 | 61 |
-| all | | 211 | 10 | 0 | 221 |
+| all | | 212 | 9 | 0 | 221 |
 
-Weighted completion: 97.7%  (DONE=1, PARTIAL=0.5, EMPTY=0)
+Weighted completion: 98.0%  (DONE=1, PARTIAL=0.5, EMPTY=0)
 
 ## Files not DONE
 ### Phase 6
 - [PARTIAL] src/ui/world_activities_ui.gd
 ### Phase 7
 - [PARTIAL] src/sim/modules/greenland_world_activities.gd
-- [PARTIAL] src/sim/systems/clan_system.gd
 ### Phase 9
 - [QUILL EXPANSION] src/client/animation_action_profiles.gd
 - [QUILL EXPANSION] src/client/avatar_customization_factory.gd
