@@ -15,6 +15,9 @@ static func endow(player: Dictionary) -> void:
 	if bool(player.get("market_endowed", false)): return
 	player["market_endowed"] = true
 	Currency.give(player["inv"], START_GOLD * Currency.PER_GOLD)
+	# Starter tamer's kit: the snare/collar recipes need rope+planks+workbench+skill, too deep a chain for a newcomer.
+	for kit in ["petui_snare", "petui_collar"]:
+		InventoryOps.add(player["inv"], kit, 2)
 
 static func _greed(a: Dictionary) -> float:
 	return float(a.get("traits", {}).get("greed", 50)) / 100.0

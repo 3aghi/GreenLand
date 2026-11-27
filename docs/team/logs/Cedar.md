@@ -146,3 +146,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Cedar: Residents panel (Activities -> Residents) + colony/AI markers on the world map; roster sent as mirror flag ai_residents every 5 s.
 
 - Cedar: colony soak tool + survival fixes (flee/heal, thirst memory, food buying, safer colony sites): 39 -> 4 deaths per 2 days.
+
+## AI taming finished (Cedar)
+- Cause of pets=0: snare/collar recipes need rope+plank+workbench+skill; AIs now start with a tamer's kit (2 snares, 2 collars). Taming in progress also sticks (+75 score, 15 min budget).
+- Soak 2 days seed 7: pets 0 -> 2. Per owner request, AI work stops here; moving on to other features.

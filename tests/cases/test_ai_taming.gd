@@ -17,6 +17,7 @@ func run(t: TestCtx) -> void:
 	var cid := "wp_test"
 	sim.world.creatures[cid] = {"id": cid, "type": "woolpuff", "pos": at, "hp": 20.0, "max_hp": 20.0, "alive": true, "map_id": int(p.get("map_id", 1)), "tamed": false}
 	InventoryOps.add(p["inv"], "berry", 10)
+	InventoryOps.remove(p["inv"], "petui_collar", InventoryOps.count(p["inv"], "petui_collar"))
 	InventoryOps.add(p["inv"], "petui_collar", 1)
 	var st: Dictionary = AiBrain.table(sim)[ai]
 	st["frozen"] = true                          # only AiTamer acts in this test

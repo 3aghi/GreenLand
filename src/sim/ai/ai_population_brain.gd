@@ -198,7 +198,7 @@ static func _rank_activities(sim: Simulation, pid: String, state: Dictionary) ->
 				score = 14.0 + float(traits.get("patience", 50)) * 0.12 + float(traits.get("curiosity", 50)) * 0.1
 				if role == "farmer": score += 14.0
 				if AiTamer.pets_of(sim, pid) >= AiTamer.MAX_PETS: score = 0.0
-				if str(state.get("tame", {}).get("cid", "")) != "": score += 40.0     # finish what I started
+				if str(state.get("tame", {}).get("cid", "")) != "": score += 75.0     # finish what I started (commit until captured or given up)
 			"market":
 				score = 17.0 + float(traits.get("market_awareness", 50)) * 0.16 + float(traits.get("negotiation", 50)) * 0.08
 				if role in ["trader", "shopper"]: score += 25.0

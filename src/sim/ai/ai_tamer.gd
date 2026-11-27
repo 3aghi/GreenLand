@@ -8,7 +8,7 @@ extends RefCounted
 
 const MAX_PETS := 3
 const SEARCH_RANGE := 90.0
-const GIVE_UP_TICKS := 20 * 600    # time budget per animal (10 minutes) before it is ignored
+const GIVE_UP_TICKS := 20 * 900    # time budget per animal (15 minutes) before it is ignored
 
 static func pets_of(sim: Simulation, pid: String) -> int:
 	var n := 0
