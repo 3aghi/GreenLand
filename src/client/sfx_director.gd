@@ -31,6 +31,7 @@ static func cue_for(ev_type: String) -> String:
 		Ids.EVT_PLAYER_HURT: return "hurt"
 		Ids.EVT_CANNON_FIRED: return "cannon"
 		Ids.EVT_BOSS_SLAM: return "slam"
+		Ids.EVT_INSTRUMENT: return "flute"   # the real cue comes from the event's `sound`
 	return ""
 
 ## Pure helper (unit-tested): volume factor 1..0 by distance, silent beyond HEAR_RADIUS.
@@ -76,7 +77,7 @@ func _on_cue(cue: String, volume: float = 1.0) -> void:
 func _on_event(ev: Dictionary) -> void:
 	if client == null: return
 	var ev_type := str(ev.get("type", ""))
-	var cue := cue_for(ev_type)
+	var cue := str(ev.get("sound", "flute")) if ev_type == Ids.EVT_INSTRUMENT else cue_for(ev_type)
 	if cue.is_empty(): return
 	var me := str(client.player_id)
 	# private-to-me events only count when they are mine
@@ -87,7 +88,7 @@ func _on_event(ev: Dictionary) -> void:
 		Ids.EVT_NODE_DAMAGED, Ids.EVT_NODE_DEPLETED: at = (client.mirror.nodes.get(str(ev.get("node", "")), {}) as Dictionary).get("pos", here)
 		Ids.EVT_CREATURE_DAMAGED, Ids.EVT_CREATURE_DIED: at = (client.mirror.creatures.get(str(ev.get("creature", "")), {}) as Dictionary).get("pos", here)
 		Ids.EVT_CANNON_FIRED: at = ev.get("from", here)
-		Ids.EVT_BOSS_SLAM: at = ev.get("pos", here)
+		Ids.EVT_BOSS_SLAM, Ids.EVT_INSTRUMENT: at = ev.get("pos", here)
 		Ids.EVT_STRUCTURE_PLACED: at = (ev.get("structure", {}) as Dictionary).get("pos", here)
 	_on_cue(cue, falloff(here.distance_to(at)))
 	if ev_type == Ids.EVT_CANNON_FIRED:

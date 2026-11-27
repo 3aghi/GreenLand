@@ -31,6 +31,7 @@ func _cmd_place(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var pos: Vector3 = cmd.get("pos", Vector3.ZERO)
 	var yaw := float(cmd.get("yaw", 0.0))
 	var player: Dictionary = sim.world.players[pid]
+	if bool(def.get("blueprint", false)) and not (player.get("blueprints", []) as Array).has(building_id): return Simulation.fail("blueprint_required")
 	if _flat_distance(player.get("pos", Vector3.ZERO), pos) > Rules.BUILD_REACH: return Simulation.fail("too_far")
 	var snapped := BuildingRules.snap(sim.world, sim.data, building_id, pos, yaw)
 	pos = snapped.pos
@@ -97,6 +98,9 @@ func _cmd_interact(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		return Simulation.fail("too_far")
 	if def.has("vessel"): return VesselSystem.interact(sim, pid, structure)
 	if int(def.get("crop_plots", 0)) > 0: return FarmingSystem.interact(sim, pid, structure)
+	if bool(def.get("rune_table", false)):
+		sim.emit_event({"type": "EVT_RUNE_TABLE", "player": pid, "to": pid})
+		return Simulation.ok()
 	if bool(def.get("beacon", false)): return BeaconSystem.open_menu(sim, pid, structure)
 	if str(structure.get("building_id", "")) == "boat_dock": return SeaTravelSystem.interact_dock(sim, pid, structure)
 	if str(structure.get("building_id", "")) == "dungeon_door": return DungeonSystem.advance(sim, pid)

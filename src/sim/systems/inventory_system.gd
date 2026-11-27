@@ -28,6 +28,19 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": "raft"}, "to": pid})
 		sim.emit_event({"type": "toast", "player": pid, "text": "Boarded raft — move on water", "to": pid})
 		return Simulation.ok()
+	if not str(def.get("teaches", "")).is_empty():
+		var building_id := str(def["teaches"])
+		var known: Array = player.get("blueprints", [])
+		if known.has(building_id): return Simulation.fail("already_known")
+		InventoryOps.remove(player["inv"], item_id, 1)
+		known.append(building_id)
+		player["blueprints"] = known
+		_emit_inventory(sim, pid, player)
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"blueprints": known.duplicate()}, "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "Learned a new design", "to": pid})
+		return Simulation.ok({"learned": building_id})
+	if def.has("instrument"): return _play_instrument(sim, pid, player, item_id, def["instrument"])
+	if str(def.get("use", "")) == "spyglass": return _use_spyglass(sim, pid, player)
 	if str(def.get("use", "")) == "canteen": return _use_canteen(sim, pid, player, def)
 	if str(def.get("use", "")) == "elixir":
 		var stat := str(def.get("elixir_stat", ""))
@@ -180,3 +193,48 @@ func _recall_point(sim: Simulation, p: Dictionary) -> Vector3:
 			var pos2: Vector3 = st2.get("pos", Vector3.ZERO)
 			return Vector3(pos2.x + 1.5, TerrainSampler.height_at(sim.world.world_seed, pos2.x + 1.5, pos2.z), pos2.z)
 	return sim.spawn_point()
+
+
+## Play an instrument: everyone within `radius` (and the player) gets the buff, then a per-player cooldown applies.
+func _play_instrument(sim: Simulation, pid: String, player: Dictionary, item_id: String, spec: Dictionary) -> Dictionary:
+	var cool: Dictionary = player.get("instrument_next_tick", {})
+	if sim.world.tick < int(cool.get(item_id, 0)): return Simulation.fail("cooling_down")
+	cool[item_id] = sim.world.tick + int(float(spec.get("cooldown_s", 45.0)) * Simulation.TICK_RATE)
+	player["instrument_next_tick"] = cool
+	var here: Vector3 = player.get("pos", Vector3.ZERO)
+	var radius := float(spec.get("radius", 25.0))
+	var heard: Array = []
+	for other in sim.world.players:
+		var op: Dictionary = sim.world.players[other]
+		var opos: Vector3 = op.get("pos", Vector3.ZERO)
+		if str(other) != pid and Vector2(opos.x - here.x, opos.z - here.z).length() > radius: continue
+		StatusEffectSystem.apply(sim, str(other), str(spec.get("effect", "regen")), float(spec.get("seconds", 30.0)))
+		heard.append(str(other))
+	sim.emit_event({"type": Ids.EVT_INSTRUMENT, "player": pid, "item": item_id, "sound": str(spec.get("sound", "flute")), "pos": here, "effect": str(spec.get("effect", "regen")), "heard": heard})
+	return Simulation.ok({"heard": heard.size()})
+
+const DIRS := ["n", "ne", "e", "se", "s", "sw", "w", "nw"]
+
+## 8-way compass word for a world offset (north is -z).
+static func compass_dir(dx: float, dz: float) -> String:
+	var ang := fposmod(atan2(dx, -dz), TAU)           # 0 = north, clockwise
+	return DIRS[int(roundf(ang / (TAU / 8.0))) % 8]
+
+## Spyglass: reports the nearest landmark of the world and its bearing (private event).
+func _use_spyglass(sim: Simulation, pid: String, player: Dictionary) -> Dictionary:
+	var here: Vector3 = player.get("pos", Vector3.ZERO)
+	var best := ""
+	var best_d := INF
+	var best_off := Vector2.ZERO
+	for lm in WorldDef.shared().landmarks():
+		var arr: Array = lm.get("pos", [])
+		if arr.size() < 2: continue
+		var off := Vector2(float(arr[0]) - here.x, float(arr[1]) - here.z)
+		if off.length() < 12.0 or off.length() >= best_d: continue      # ignore the one you stand on
+		best_d = off.length(); best = str(lm.get("id", "")); best_off = off
+	if best.is_empty():
+		sim.emit_event({"type": Ids.EVT_SPYGLASS, "player": pid, "landmark": "", "dist": 0, "dir": "", "to": pid})
+		return Simulation.ok({"landmark": ""})
+	var dir := compass_dir(best_off.x, best_off.y)
+	sim.emit_event({"type": Ids.EVT_SPYGLASS, "player": pid, "landmark": best, "dist": int(best_d), "dir": dir, "to": pid})
+	return Simulation.ok({"landmark": best, "dir": dir, "dist": int(best_d)})

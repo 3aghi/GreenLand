@@ -279,3 +279,12 @@ Wrote docs/team/OWNER_RELEASE_CANDIDATE.md + BOARD banner (owner wants a bug-fre
 ## 2026-11-24 — Hull bar + repair, menu clearance
 - HullUI (top-centre bar + hammer button, shown while aboard) and CMD_VESSEL_REPAIR (planks = ceil(maxhp/110) + 1 rope -> +30% hull). Tests in test_sea_raids.
 - AppFlow._present caps modal height to viewport-140 and lifts it on short screens so panels stop overlapping the hotbar; bag right column slimmed; activities contract list min height 150->70. Equipment preview "empty" was only the screenshot harness (inventory preview renders the hero).
+
+## 2026-11-27 — Rune Table
+- `rune_table` station: enchanting now REQUIRES standing next to one (CMD_ENCHANT rune?/stone). Runes rune_fire/frost/storm/ancient (crafted at the table from enchant_stone + element materials) choose the element; the enchant stone still rolls randomly. Affixes were stat-only before; now real weapon procs (EnchantSystem.on_hit): fire +35% burn damage, frost 25% stun 2 s (not bosses), storm arcs 40% to foes within 7 m, ancient 8% lifesteal. RuneTableUI panel (EVT_RUNE_TABLE). Before this the stone had no UI at all. tests/cases/test_rune_table.gd.
+- Ping diagnosis (Orion P0): offline "500 ms" = loopback pong waits for the next frame; shots ran at 2 FPS so the number is the frame time, not network. On 30 fps it reads ~33-66 ms. Not hidden, just explained.
+- Blueprints: buildings with `"blueprint": true` (water_pump, kitchen_range, rune_table) need a learned design (`player.blueprints`); using bp_* items (`teaches`) learns it. Harbor Trader sells them (150/250/900 coins). Build menu shows them dimmed + hint. Tests in test_rune_table.
+
+## 2026-11-27 — instruments + spyglass
+- Items wooden_flute / war_drum / travelers_lute (regen / strength / swift aura, 25 m, per-item cooldown, EVT_INSTRUMENT + synthesized sfx) and spyglass (nearest landmark + compass bearing, EVT_SPYGLASS). Recipes at workbench. tests/cases/test_instruments.gd. Tests 11995/0, check_all OK, progression audit 369 reachable.
+- Not heard/seen on a real phone; sfx are synthesized.

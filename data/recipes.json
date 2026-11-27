@@ -2923,5 +2923,13 @@
  "cheese_pasta": {"station": "kitchen", "inputs": {"pasta": 1, "cheese": 1, "butter": 1}, "outputs": {"cheese_pasta": 1}, "seconds": 8, "skill": "cooking", "min_level": 14, "xp": 36, "player_level": 14},
  "sausage_stew": {"station": "kitchen", "inputs": {"sausage": 2, "potato": 2, "carrot": 1, "fresh_water": 1}, "outputs": {"sausage_stew": 1}, "seconds": 8, "skill": "cooking", "min_level": 16, "xp": 44, "player_level": 16},
  "seafood_paella": {"station": "kitchen", "inputs": {"deep_fish": 1, "shore_fish": 1, "corn": 1, "butter": 1}, "outputs": {"seafood_paella": 1}, "seconds": 10, "skill": "cooking", "min_level": 18, "xp": 52, "player_level": 18},
- "chefs_feast": {"station": "kitchen", "inputs": {"cheese_pasta": 1, "sausage": 1, "truffle": 1, "honey_pastry": 1}, "outputs": {"chefs_feast": 1}, "seconds": 14, "skill": "cooking", "min_level": 25, "xp": 120, "player_level": 25}
+ "chefs_feast": {"station": "kitchen", "inputs": {"cheese_pasta": 1, "sausage": 1, "truffle": 1, "honey_pastry": 1}, "outputs": {"chefs_feast": 1}, "seconds": 14, "skill": "cooking", "min_level": 25, "xp": 120, "player_level": 25},
+ "rune_fire": {"station": "rune_table", "inputs": {"enchant_stone": 1, "coal": 6, "crystal": 1}, "outputs": {"rune_fire": 1}, "seconds": 10, "skill": "crafting", "min_level": 14, "xp": 45, "player_level": 14},
+ "rune_frost": {"station": "rune_table", "inputs": {"enchant_stone": 1, "frost_lotus": 3, "crystal": 1}, "outputs": {"rune_frost": 1}, "seconds": 10, "skill": "crafting", "min_level": 14, "xp": 45, "player_level": 14},
+ "rune_storm": {"station": "rune_table", "inputs": {"enchant_stone": 1, "crystal_lens": 1, "iron_ingot": 2}, "outputs": {"rune_storm": 1}, "seconds": 10, "skill": "crafting", "min_level": 16, "xp": 45, "player_level": 16},
+ "rune_ancient": {"station": "rune_table", "inputs": {"enchant_stone": 1, "golem_core": 1, "adamant_shard": 1}, "outputs": {"rune_ancient": 1}, "seconds": 10, "skill": "crafting", "min_level": 20, "xp": 45, "player_level": 20},
+ "wooden_flute": {"station": "workbench", "inputs": {"wood": 2, "fiber": 2}, "outputs": {"wooden_flute": 1}, "seconds": 12, "skill": "crafting", "min_level": 8, "xp": 40, "player_level": 8},
+ "travelers_lute": {"station": "workbench", "inputs": {"plank": 3, "rope": 2, "fiber": 3}, "outputs": {"travelers_lute": 1}, "seconds": 12, "skill": "crafting", "min_level": 10, "xp": 40, "player_level": 10},
+ "war_drum": {"station": "workbench", "inputs": {"plank": 4, "hide": 2, "rope": 2}, "outputs": {"war_drum": 1}, "seconds": 12, "skill": "crafting", "min_level": 12, "xp": 40, "player_level": 12},
+ "spyglass": {"station": "workbench", "inputs": {"copper_ingot": 2, "crystal_lens": 1, "leather": 1}, "outputs": {"spyglass": 1}, "seconds": 12, "skill": "crafting", "min_level": 14, "xp": 40, "player_level": 14}
 }

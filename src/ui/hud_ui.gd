@@ -217,6 +217,17 @@ func _on_event(ev: Dictionary) -> void:
 	if t == "EVT_SHOP_OPEN" and str(ev.get("player", "")) == client.player_id:
 		EventBus.ui_panel_requested.emit("market:" + str(ev.get("shop_id", "portal_vendor")))
 		return
+	if t == Ids.EVT_SPYGLASS and str(ev.get("player", "")) == client.player_id:
+		var lm := str(ev.get("landmark", ""))
+		if lm.is_empty(): EventBus.toast_requested.emit("ui.spyglass_none", [])
+		else: EventBus.toast_requested.emit("ui.spyglass_sees", [lm.trim_prefix("lm_").replace("_", " ").capitalize(), int(ev.get("dist", 0)), Localization.tr_key("dir." + str(ev.get("dir", "n")))])
+		return
+	if t == Ids.EVT_INSTRUMENT and str(ev.get("player", "")) == client.player_id:
+		EventBus.toast_requested.emit("ui.instrument_played", [Localization.tr_key(str(Game.data.get_def("items", str(ev.get("item", ""))).get("name_key", ""))), Localization.tr_key("effect." + str(ev.get("effect", "regen")))])
+		return
+	if t == "EVT_RUNE_TABLE" and str(ev.get("player", "")) == client.player_id:
+		EventBus.ui_panel_requested.emit("rune_table")
+		return
 	if t == "EVT_MAP_MENU" and str(ev.get("player", "")) == client.player_id:
 		EventBus.ui_panel_requested.emit("map_travel")
 		return

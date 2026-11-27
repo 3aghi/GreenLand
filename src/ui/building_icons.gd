@@ -12,7 +12,7 @@ const KNOWN := ["campfire", "workbench", "furnace", "garden", "well", "water_pum
 	"wood_wall", "wood_roof", "wood_door", "anvil", "bed", "stone_wall", "fence", "crop_field", "mill", "alchemy_table", "beacon",
 	"hearth_cornerstone", "aquarium", "sleeping_bag", "home_sign", "portal_shop", "map_portal", "window_wood", "boat_dock", "boss_altar",
 	"dungeon_door", "dungeon_exit", "dungeon_entrance", "vessel_skiff", "vessel_sloop", "vessel_galleon", "vessel_steam_car",
-	"vessel_airship", "gl_cooking_pot", "kitchen_range", "gl_greenhouse", "gl_animal_trough", "gl_pet_house", "gl_trophy_stand", "production_basket"]
+	"vessel_airship", "gl_cooking_pot", "kitchen_range", "rune_table", "gl_greenhouse", "gl_animal_trough", "gl_pet_house", "gl_trophy_stand", "production_basket"]
 
 static func tier(id: String) -> Array:
 	if id.ends_with("_royal"): return [Color("#8E5CC9"), Color("#4E2E7E"), Color("#F2C94C")]
@@ -132,6 +132,9 @@ static func _paint(ci, id: String, a, b, c, al) -> void:
 			for x in [-0.4, 0.4]: S._ln(ci, Vector2(x, 0.0), Vector2(x * 0.6, 0.3), b, 0.05, al)
 		"gl_cooking_pot":
 			S._poly(ci, S._ell(Vector2(0, 0.15), 0.7, 0.55), Color("#3E3F46"), al); S._rect(ci, Rect2(-0.7, -0.15, 1.4, 0.2), Color("#55575F"), al); S._poly(ci, [Vector2(-0.4, 0.75), Vector2(0, 0.35), Vector2(0.4, 0.75)], Color("#F2762E"), al, false)
+		"rune_table":
+			S._rect(ci, Rect2(-0.7, -0.05, 1.4, 0.75), Color("#4C505A"), al); S._rect(ci, Rect2(-0.8, -0.2, 1.6, 0.2), Color("#6A6F7A"), al)
+			S._circ(ci, Vector2(0, -0.55), 0.3, Color("#9B7BFF"), al); S._circ(ci, Vector2(0, -0.55), 0.14, Color("#E6DAFF"), al)
 		"kitchen_range":
 			S._rect(ci, Rect2(-0.8, -0.1, 1.6, 0.85), Color("#5E6168"), al); S._rect(ci, Rect2(-0.8, -0.1, 1.6, 0.16), Color("#2A2B30"), al)
 			S._circ(ci, Vector2(-0.35, -0.02), 0.2, Color("#C9484E"), al); S._circ(ci, Vector2(0.35, -0.02), 0.2, Color("#C9484E"), al); S._rect(ci, Rect2(-0.4, 0.3, 0.8, 0.35), Color("#F2762E"), al, false); S._rect(ci, Rect2(0.4, -0.85, 0.3, 0.75), Color("#686861"), al)

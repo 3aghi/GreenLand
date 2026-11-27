@@ -8,7 +8,7 @@ extends RefCounted
 const STRUCTURE_RADIUS := {
 	"wood_wall": 0.95, "stone_wall": 0.95, "wall_wood": 0.95, "wall_stone": 0.95, "wall_royal": 0.95, "window_wood": 0.95, "fence": 0.7,
 	"workbench": 0.8, "furnace": 0.8, "anvil": 0.5, "well": 0.7, "water_pump": 0.5, "storage_chest": 0.45, "mill": 1.1, "alchemy_table": 0.7,
-	"aquarium": 0.8, "gl_cooking_pot": 0.45, "kitchen_range": 0.85, "gl_trophy_stand": 0.4, "hearth_cornerstone": 0.7, "beacon": 0.6, "campfire": 0.35,
+	"aquarium": 0.8, "gl_cooking_pot": 0.45, "kitchen_range": 0.85, "rune_table": 0.8, "gl_trophy_stand": 0.4, "hearth_cornerstone": 0.7, "beacon": 0.6, "campfire": 0.35,
 }
 
 ## Resource nodes that stop walking while they stand (a felled tree or mined-out rock no longer blocks).

@@ -57,6 +57,14 @@ func _inventory() -> Dictionary:
 	if Game.client == null: return {}
 	return Game.client.mirror.players.get(Game.client.player_id, {}).get("inv", {})
 
+func _blueprints() -> Array:
+	if Game.client == null: return []
+	return Game.client.mirror.players.get(Game.client.player_id, {}).get("blueprints", [])
+
+## Designs that need a blueprint stay visible but locked until it has been learned.
+func _locked(building_id: String) -> bool:
+	return bool(data.get_def("buildings", building_id).get("blueprint", false)) and not _blueprints().has(building_id)
+
 func refresh() -> void:
 	if list == null or data == null: return
 	PanelKit.clear(list)
@@ -68,6 +76,7 @@ func refresh() -> void:
 			PlaceholderFactory.color_for(str(building_id), 0.35, 1.0).lightened(0.25), Color(0.75, 0.6, 0.35))
 		tile.fill = Color(0.18, 0.12, 0.06, 0.92)
 		tile.set_selected(str(building_id) == selected)
+		tile.dimmed = _locked(str(building_id))
 		tile.pressed.connect(_select.bind(str(building_id)))
 		list.add_child(tile)
 	_refresh_detail()
@@ -88,6 +97,13 @@ func _refresh_detail() -> void:
 		tile.custom_minimum_size = Vector2(74, 84)
 		if have < need: affordable = false
 		cost_row.add_child(tile)
+	if _locked(selected):
+		var lock := Label.new()
+		lock.text = "%s\n%s" % [Localization.tr_key("ui.blueprint_required"), Localization.tr_key("ui.blueprint_hint")]
+		lock.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lock.add_theme_color_override("font_color", Color(1.0, 0.75, 0.4))
+		build_box.add_child(lock)
+		return
 	build_box.add_child(PanelKit.action_button(Localization.tr_key("ui.place"), func(): building_selected.emit(selected)))
 
 func _select(building_id: String) -> void:

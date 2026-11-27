@@ -50,6 +50,7 @@ func run(t: TestCtx) -> void:
 	var fp: Dictionary = farm.world.players["f"]
 	fp["inv"] = {"soil": 12, "plank": 12, "iron_ingot": 2, "rope": 2, "wheat_seed": 8}
 	fp["level"] = 10
+	fp["blueprints"] = ["water_pump"]
 	var base: Vector3 = fp["pos"]
 	fp["pos"] = base
 	var placed := farm.submit("f", {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "crop_field", "pos": base + Vector3(4, 0, 0), "yaw": 0.0})
@@ -72,6 +73,7 @@ func run(t: TestCtx) -> void:
 	chef.add_player("c", "Chef")
 	var cp: Dictionary = chef.world.players["c"]
 	cp["level"] = 30
+	cp["blueprints"] = ["kitchen_range"]
 	cp["skills"] = {"cooking": 30}
 	cp["inv"] = {"stone": 16, "iron_ingot": 4, "plank": 6, "milk": 10, "fresh_water": 2, "flour": 4, "egg": 1, "honey": 1, "raw_meat": 2, "berry": 1, "truffle": 1, "gl_copper_ingot": 1}
 	var no_range := chef.submit("c", {"type": Ids.CMD_COOK, "recipe_id": "pasta"})

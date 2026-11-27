@@ -2912,5 +2912,118 @@
       "regen": 120,
       "strength": 120
     }
+  },
+  "rune_fire": {
+    "name_key": "item.rune_fire",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/rune_fire",
+    "weight": 0.2
+  },
+  "rune_frost": {
+    "name_key": "item.rune_frost",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/rune_frost",
+    "weight": 0.2
+  },
+  "rune_storm": {
+    "name_key": "item.rune_storm",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/rune_storm",
+    "weight": 0.2
+  },
+  "rune_ancient": {
+    "name_key": "item.rune_ancient",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/rune_ancient",
+    "weight": 0.2
+  },
+  "bp_water_pump": {
+    "name_key": "item.bp_water_pump",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/bp_water_pump",
+    "weight": 0.1,
+    "teaches": "water_pump"
+  },
+  "bp_kitchen_range": {
+    "name_key": "item.bp_kitchen_range",
+    "category": "material",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/bp_kitchen_range",
+    "weight": 0.1,
+    "teaches": "kitchen_range"
+  },
+  "bp_rune_table": {
+    "name_key": "item.bp_rune_table",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/bp_rune_table",
+    "weight": 0.1,
+    "teaches": "rune_table"
+  },
+  "wooden_flute": {
+    "name_key": "item.wooden_flute",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/wooden_flute",
+    "weight": 0.5,
+    "instrument": {
+      "sound": "flute",
+      "effect": "regen",
+      "seconds": 30,
+      "radius": 25,
+      "cooldown_s": 45
+    }
+  },
+  "war_drum": {
+    "name_key": "item.war_drum",
+    "category": "consumable",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/war_drum",
+    "weight": 0.5,
+    "instrument": {
+      "sound": "drum",
+      "effect": "strength",
+      "seconds": 20,
+      "radius": 25,
+      "cooldown_s": 60
+    }
+  },
+  "travelers_lute": {
+    "name_key": "item.travelers_lute",
+    "category": "consumable",
+    "rarity": "uncommon",
+    "stack": 1,
+    "icon": "items/travelers_lute",
+    "weight": 0.5,
+    "instrument": {
+      "sound": "lute",
+      "effect": "swift",
+      "seconds": 30,
+      "radius": 25,
+      "cooldown_s": 45
+    }
+  },
+  "spyglass": {
+    "name_key": "item.spyglass",
+    "category": "consumable",
+    "rarity": "rare",
+    "stack": 1,
+    "icon": "items/spyglass",
+    "weight": 0.5,
+    "use": "spyglass"
   }
 }
