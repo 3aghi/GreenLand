@@ -217,6 +217,9 @@ func _on_event(ev: Dictionary) -> void:
 	if t == "EVT_SHOP_OPEN" and str(ev.get("player", "")) == client.player_id:
 		EventBus.ui_panel_requested.emit("market:" + str(ev.get("shop_id", "portal_vendor")))
 		return
+	if t == "EVT_RUNE_TABLE" and str(ev.get("player", "")) == client.player_id:
+		EventBus.ui_panel_requested.emit("rune_table")
+		return
 	if t == "EVT_MAP_MENU" and str(ev.get("player", "")) == client.player_id:
 		EventBus.ui_panel_requested.emit("map_travel")
 		return

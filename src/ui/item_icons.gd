@@ -133,6 +133,7 @@ const FIXED := {
 	"orchard_tart": ["bread", "#D9A05A", "#9A5A2E", "#C9484E"], "harvest_soup": ["bowl", "#E8872E", "#A8561E", "#FFD9A0"], "cheese_omelette": ["crepe", "#F2D24B", "#B88A2E", "#FFF2B0"], "veggie_hotpot": ["bowl", "#8A9A3E", "#4E5A22", "#E8872E"],
 	"honey_pastry": ["bread", "#E3A83E", "#9A6A1E", "#FFE3A0"], "cheese_pasta": ["bowl", "#F2C94C", "#B88A2E", "#FFF2B0"], "sausage_stew": ["bowl", "#8A4A2E", "#4E2A1A", "#E8A06A"],
 	"seafood_paella": ["bowl", "#E8A23B", "#A8661E", "#C9484E"], "chefs_feast": ["bowl", "#F2C94C", "#8A5A1E", "#C9484E"],
+	"rune_fire": ["crystal", "#FF7A3D", "#9A3A12", "#FFD0A8"], "rune_frost": ["crystal", "#7FD4FF", "#3A7AA8", "#E6F8FF"], "rune_storm": ["crystal", "#B79BFF", "#5E48B5", "#EFE6FF"], "rune_ancient": ["crystal", "#E8C86A", "#8A6A1E", "#FFF2C0"],
 	"survival_pack": ["pack", "#6B8A4A", "#43582E", "#C9A24A"], "golden_amulet": ["amulet", "#F2C94C", "#B8963A", "#C23A5E"],
 	"ring_of_vigor": ["ring", "#F2C94C", "#B8963A", "#E8484E"],
 	"elixir_vigor": ["potion", "#E8484E", "#5A2A2A", "#FFF0C8"],

@@ -766,6 +766,11 @@ static func _make_structure(id: String) -> Node3D:
 			n.add_child(_box(Vector3(0.1, 1.6, 0.1), dark_wood, Vector3(-0.65, 1.1, 0)))
 			n.add_child(_box(Vector3(0.1, 1.6, 0.1), dark_wood, Vector3(0.65, 1.1, 0)))
 			n.add_child(_cyl(0.0, 1.0, 0.5, Color("#A0522D"), Vector3(0, 2.1, 0), 4))
+		"rune_table":
+			n.add_child(_box(Vector3(1.4, 0.8, 1.4), Color("#4C505A"), Vector3(0, 0.4, 0)))
+			n.add_child(_box(Vector3(1.6, 0.12, 1.6), Color("#6A6F7A"), Vector3(0, 0.86, 0)))
+			n.add_child(_cyl(0.32, 0.32, 0.04, Color("#9B7BFF"), Vector3(0, 0.94, 0), 6))
+			n.add_child(_box(Vector3(0.12, 0.5, 0.12), Color("#9B7BFF"), Vector3(0, 1.25, 0)))
 		"kitchen_range":
 			n.add_child(_box(Vector3(1.6, 0.9, 1.0), Color("#5E6168"), Vector3(0, 0.45, 0)))
 			n.add_child(_box(Vector3(1.6, 0.08, 1.0), Color("#2A2B30"), Vector3(0, 0.94, 0)))

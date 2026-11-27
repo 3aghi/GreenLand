@@ -39,6 +39,10 @@ func run(t: TestCtx) -> void:
 	smith["inv"]["wooden_spear"] = 1
 	smith["inv"]["enchant_stone"] = 1
 	enchant_sim.submit("smith", {"type": Ids.CMD_EQUIP, "item_id": "wooden_spear", "slot": "weapon"})
+	var no_table := enchant_sim.submit("smith", {"type": Ids.CMD_ENCHANT, "item_slot": "weapon", "stone_id": "enchant_stone"})
+	t.eq(str(no_table.get("error", "")), "need_rune_table", "enchanting needs a rune table")
+	smith["inv"]["stone"] = 10; smith["inv"]["crystal"] = 2; smith["inv"]["plank"] = 4
+	enchant_sim.submit("smith", {"type": Ids.CMD_PLACE_STRUCTURE, "building_id": "rune_table", "pos": smith["pos"] + Vector3(2, 0, 0), "yaw": 0.0})
 	var enchanted := enchant_sim.submit("smith", {"type": Ids.CMD_ENCHANT, "item_slot": "weapon", "stone_id": "enchant_stone"})
 	t.check(bool(enchanted.get("ok", false)), "enchant stone applies an affix")
 	t.check(float(EquipmentSystem.stats_of(enchant_sim, "smith").damage) >= 12.0, "weapon affix increases damage")

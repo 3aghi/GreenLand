@@ -2912,5 +2912,37 @@
       "regen": 120,
       "strength": 120
     }
+  },
+  "rune_fire": {
+    "name_key": "item.rune_fire",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/rune_fire",
+    "weight": 0.2
+  },
+  "rune_frost": {
+    "name_key": "item.rune_frost",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/rune_frost",
+    "weight": 0.2
+  },
+  "rune_storm": {
+    "name_key": "item.rune_storm",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/rune_storm",
+    "weight": 0.2
+  },
+  "rune_ancient": {
+    "name_key": "item.rune_ancient",
+    "category": "material",
+    "rarity": "rare",
+    "stack": 20,
+    "icon": "items/rune_ancient",
+    "weight": 0.2
   }
 }

@@ -2923,5 +2923,9 @@
  "cheese_pasta": {"station": "kitchen", "inputs": {"pasta": 1, "cheese": 1, "butter": 1}, "outputs": {"cheese_pasta": 1}, "seconds": 8, "skill": "cooking", "min_level": 14, "xp": 36, "player_level": 14},
  "sausage_stew": {"station": "kitchen", "inputs": {"sausage": 2, "potato": 2, "carrot": 1, "fresh_water": 1}, "outputs": {"sausage_stew": 1}, "seconds": 8, "skill": "cooking", "min_level": 16, "xp": 44, "player_level": 16},
  "seafood_paella": {"station": "kitchen", "inputs": {"deep_fish": 1, "shore_fish": 1, "corn": 1, "butter": 1}, "outputs": {"seafood_paella": 1}, "seconds": 10, "skill": "cooking", "min_level": 18, "xp": 52, "player_level": 18},
- "chefs_feast": {"station": "kitchen", "inputs": {"cheese_pasta": 1, "sausage": 1, "truffle": 1, "honey_pastry": 1}, "outputs": {"chefs_feast": 1}, "seconds": 14, "skill": "cooking", "min_level": 25, "xp": 120, "player_level": 25}
+ "chefs_feast": {"station": "kitchen", "inputs": {"cheese_pasta": 1, "sausage": 1, "truffle": 1, "honey_pastry": 1}, "outputs": {"chefs_feast": 1}, "seconds": 14, "skill": "cooking", "min_level": 25, "xp": 120, "player_level": 25},
+ "rune_fire": {"station": "rune_table", "inputs": {"enchant_stone": 1, "coal": 6, "crystal": 1}, "outputs": {"rune_fire": 1}, "seconds": 10, "skill": "crafting", "min_level": 14, "xp": 45, "player_level": 14},
+ "rune_frost": {"station": "rune_table", "inputs": {"enchant_stone": 1, "frost_lotus": 3, "crystal": 1}, "outputs": {"rune_frost": 1}, "seconds": 10, "skill": "crafting", "min_level": 14, "xp": 45, "player_level": 14},
+ "rune_storm": {"station": "rune_table", "inputs": {"enchant_stone": 1, "crystal_lens": 1, "iron_ingot": 2}, "outputs": {"rune_storm": 1}, "seconds": 10, "skill": "crafting", "min_level": 16, "xp": 45, "player_level": 16},
+ "rune_ancient": {"station": "rune_table", "inputs": {"enchant_stone": 1, "golem_core": 1, "adamant_shard": 1}, "outputs": {"rune_ancient": 1}, "seconds": 10, "skill": "crafting", "min_level": 20, "xp": 45, "player_level": 20}
 }

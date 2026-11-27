@@ -48,6 +48,7 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	ProgressionSystem.wear(sim, pid, "weapon")
 	player["attack_next_tick"] = sim.world.tick + (cooldown_ticks * 3 / 2 if charged else cooldown_ticks)
 	deal_damage(sim, pid, target_id, damage, crit, true)
+	EnchantSystem.on_hit(sim, pid, target_id, damage)
 	var splash := maxf(float(weapon.get("aoe", 0.0)), float(ammo_def.get("aoe", 0.0)))
 	if splash > 0.0: _splash(sim, pid, target_id, target_pos, splash, damage * SPLASH_SHARE)
 	return Simulation.ok()

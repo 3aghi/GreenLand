@@ -601,5 +601,17 @@
     "category": "house",
     "size": 2.0,
     "modular": true
+  },
+  "rune_table": {
+    "name_key": "building.rune_table",
+    "cost": {
+      "stone": 10,
+      "crystal": 2,
+      "plank": 4
+    },
+    "category": "utility",
+    "size": 1.4,
+    "station": "rune_table",
+    "rune_table": true
   }
 }
