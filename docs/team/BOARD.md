@@ -422,3 +422,5 @@ VERIFY / NEXT:
 - Cedar: AI 3AGHI resident + 12-agent offline colonies (Lyra branch merged). See docs/AI_POPULATION_50.md.
 
 - Cedar: Android APK workflow is manual-only now (GitHub free minutes ran out); see docs/team/README note. Build: Actions -> Android APK -> Run workflow.
+
+- DONE (Cedar, 2026-11-27) **قانون‌های کمیابی:** گره‌های وابسته به آب‌وهوا/شب/سطح مهارت (`weather`, `min_gathering` در resource_nodes)، ۳ گره و ۴ آیتم نادر، اکسیر توفان، و پیام توضیح رد شدن دستور (`reject.*`). سند: `docs/team/DESIGN_RARITY_RULES.md`. روی گوشی تأیید نشده.

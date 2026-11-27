@@ -43,6 +43,10 @@ func _cmd_gather(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		return Simulation.fail("no_stamina")
 	var node_def := sim.data.get_def("resource_nodes", str(n["type"]))
 	if bool(node_def.get("night_only", false)) and not TimeSystem.is_night(w.hour): return Simulation.fail("night_only")
+	# Rarity rules (data-driven): "weather": [..] = only while it is that weather; "min_gathering": gathering skill level needed.
+	var weather_rule: Array = node_def.get("weather", [])
+	if not weather_rule.is_empty() and str(w.flags.get("weather", "clear")) not in weather_rule: return Simulation.fail("wrong_weather")
+	if int(p.get("skills", {}).get("gathering", 1)) < int(node_def.get("min_gathering", 1)): return Simulation.fail("skill_too_low")
 	if bool(node_def.get("underwater", false)):
 		if not TerrainSampler.is_water(w.world_seed, ppos.x, ppos.z): return Simulation.fail("need_water")
 		if absf(ppos.y - npos.y) > Rules.GATHER_REACH_V: return Simulation.fail("too_far")      # a diver must be level with the seabed node

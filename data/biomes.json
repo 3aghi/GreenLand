@@ -22,7 +22,9 @@
       "rose_patch": 0.25,
       "daisy_patch": 0.45,
       "buttercup_patch": 0.4,
-      "spotted_mushroom_patch": 0.3
+      "spotted_mushroom_patch": 0.3,
+      "moon_orchid_plant": 0.08,
+      "fog_truffle_patch": 0.08
     },
     "creatures": {
       "woolpuff": 6,
@@ -82,7 +84,9 @@
       "gold_vein": 0.12,
       "crystal_node": 0.08,
       "buttercup_patch": 0.4,
-      "amethyst_bud_patch": 0.12
+      "amethyst_bud_patch": 0.12,
+      "stormglass_geode": 0.07,
+      "fog_truffle_patch": 0.1
     },
     "creatures": {
       "tusk_boar": 2,
@@ -118,7 +122,9 @@
       "glimmer_mushroom_patch": 0.25,
       "rose_patch": 0.25,
       "lupine_patch": 0.3,
-      "spotted_mushroom_patch": 0.3
+      "spotted_mushroom_patch": 0.3,
+      "moon_orchid_plant": 0.1,
+      "fog_truffle_patch": 0.12
     },
     "creatures": {
       "tusk_boar": 3,
@@ -200,7 +206,8 @@
       "glimmer_mushroom_patch": 0.12,
       "boulder": 0.5,
       "iron_vein": 0.2,
-      "crystal_node": 0.25
+      "crystal_node": 0.25,
+      "stormglass_geode": 0.08
     },
     "creatures": {
       "frost_lynx": 1.1,

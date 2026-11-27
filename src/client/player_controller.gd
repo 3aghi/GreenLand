@@ -327,7 +327,9 @@ func _on_local_landed(hard: bool) -> void:
 	if camera_rig != null:
 		camera_rig.trigger_impact(0.68 if hard else 0.3, 0.46 if hard else 0.3)
 
-func _on_rejected(seq: int, _error: String) -> void:
+func _on_rejected(seq: int, error: String) -> void:
+	var reject_key := "reject." + error          # explain why a gather/use was refused (night only, wrong weather, tool too weak...)
+	if Localization.tr_key(reject_key) != reject_key: EventBus.toast_requested.emit(reject_key, [])
 	if not prediction.has_sequence(seq): return
 	prediction.reset()
 	var player: Dictionary = client.mirror.players.get(client.player_id, {})

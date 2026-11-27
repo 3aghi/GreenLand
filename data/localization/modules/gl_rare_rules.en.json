@@ -1,0 +1,14 @@
+{
+ "item.stormglass_shard": "Stormglass shard",
+ "item.moon_orchid_petal": "Moon orchid petal",
+ "item.fog_truffle": "Fog truffle",
+ "item.tempest_elixir": "Tempest elixir",
+ "node.stormglass_geode": "Stormglass geode",
+ "node.moon_orchid_plant": "Moon orchid",
+ "node.fog_truffle_patch": "Fog truffle patch",
+ "reject.night_only": "This only gives its yield at night.",
+ "reject.wrong_weather": "The weather is wrong: storm geodes need a storm, fog truffles need fog.",
+ "reject.skill_too_low": "Your gathering skill is too low for this.",
+ "reject.tool_tier_too_low": "Your tool is too weak for this.",
+ "reject.need_tool": "You need the right tool."
+}

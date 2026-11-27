@@ -1,0 +1,134 @@
+{
+ "items": {
+  "stormglass_shard": {
+   "name_key": "item.stormglass_shard",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 50,
+   "weight": 0.2
+  },
+  "moon_orchid_petal": {
+   "name_key": "item.moon_orchid_petal",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 50,
+   "weight": 0.2
+  },
+  "fog_truffle": {
+   "name_key": "item.fog_truffle",
+   "category": "food",
+   "rarity": "rare",
+   "stack": 50,
+   "weight": 0.2,
+   "food": 48,
+   "heal": 10,
+   "effects": {
+    "regen": 60
+   }
+  },
+  "tempest_elixir": {
+   "name_key": "item.tempest_elixir",
+   "category": "consumable",
+   "rarity": "epic",
+   "stack": 20,
+   "weight": 0.2,
+   "heal": 40,
+   "effects": {
+    "strength": 240,
+    "swift": 240
+   }
+  }
+ },
+ "recipes": {
+  "tempest_elixir": {
+   "station": "alchemy_table",
+   "inputs": {
+    "stormglass_shard": 1,
+    "moon_orchid_petal": 2,
+    "fresh_water": 1
+   },
+   "outputs": {
+    "tempest_elixir": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 10,
+   "xp": 40,
+   "player_level": 10
+  }
+ },
+ "resource_nodes": {
+  "stormglass_geode": {
+   "name_key": "node.stormglass_geode",
+   "loot_table": "loot_stormglass_geode",
+   "hits": 6,
+   "respawn_seconds": 900,
+   "tool": "pickaxe",
+   "tool_tier": 2,
+   "weather": [
+    "storm"
+   ],
+   "min_gathering": 6
+  },
+  "moon_orchid_plant": {
+   "name_key": "node.moon_orchid_plant",
+   "loot_table": "loot_moon_orchid_plant",
+   "hits": 1,
+   "respawn_seconds": 600,
+   "tool": "",
+   "tool_tier": 0,
+   "night_only": true,
+   "min_gathering": 4
+  },
+  "fog_truffle_patch": {
+   "name_key": "node.fog_truffle_patch",
+   "loot_table": "loot_fog_truffle_patch",
+   "hits": 2,
+   "respawn_seconds": 600,
+   "tool": "",
+   "tool_tier": 0,
+   "weather": [
+    "fog"
+   ],
+   "min_gathering": 3
+  }
+ },
+ "loot_tables": {
+  "loot_stormglass_geode": {
+   "entries": [
+    {
+     "item": "stormglass_shard",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    },
+    {
+     "item": "crystal",
+     "min": 1,
+     "max": 1,
+     "chance": 0.2
+    }
+   ]
+  },
+  "loot_moon_orchid_plant": {
+   "entries": [
+    {
+     "item": "moon_orchid_petal",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    }
+   ]
+  },
+  "loot_fog_truffle_patch": {
+   "entries": [
+    {
+     "item": "fog_truffle",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    }
+   ]
+  }
+ }
+}

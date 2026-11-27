@@ -1,0 +1,14 @@
+{
+ "item.stormglass_shard": "تکه شیشهٔ طوفان",
+ "item.moon_orchid_petal": "گلبرگ ارکیدهٔ ماه",
+ "item.fog_truffle": "قارچ مه",
+ "item.tempest_elixir": "اکسیر توفان",
+ "node.stormglass_geode": "ژئود شیشهٔ طوفان",
+ "node.moon_orchid_plant": "ارکیدهٔ ماه",
+ "node.fog_truffle_patch": "بستر قارچ مه",
+ "reject.night_only": "این فقط شب‌ها محصول می‌دهد.",
+ "reject.wrong_weather": "هوا مناسب نیست: ژئود طوفان فقط در طوفان و قارچ مه فقط در مه.",
+ "reject.skill_too_low": "مهارت جمع‌آوری‌ات برای این کم است.",
+ "reject.tool_tier_too_low": "ابزارت برای این ضعیف است.",
+ "reject.need_tool": "ابزار درست لازم داری."
+}
