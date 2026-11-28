@@ -38,6 +38,7 @@ static var _reg_look: PackedStringArray = PackedStringArray()
 static var _reg_amp: PackedFloat32Array = PackedFloat32Array()
 static var _reg_sigma: PackedFloat32Array = PackedFloat32Array()
 static var _lakes: PackedVector3Array = PackedVector3Array()
+static var _keepout: PackedVector3Array = PackedVector3Array()      # x, z, radius: designed landforms never bury landmarks, nests or build plots
 
 ## Builds the island/region tables. Call once from the main thread before spawning workers (also done lazily).
 static func warm_up() -> void:
@@ -84,6 +85,14 @@ static func warm_up() -> void:
 			lakes.append(Vector3(float(l["pos"][0]), float(l["pos"][1]), 420.0))
 	_isl_ids = ids; _isl_c = cs; _isl_r = rs; _isl_relief = relief
 	_reg_ids = rid; _reg_isl = ri; _reg_c = rc; _reg_r = rr; _reg_biome = rb; _reg_look = rlook; _reg_amp = ra; _reg_sigma = rsig
+	var keep := PackedVector3Array()
+	for l in w.landmarks():
+		if str(l.get("kind", "")) != "lake": keep.append(Vector3(float(l["pos"][0]), float(l["pos"][1]), 170.0))
+	for hb in w.habitats():
+		keep.append(Vector3(float(hb["pos"][0]), float(hb["pos"][1]), float(hb.get("roam_radius", 150.0)) + 60.0))
+	for bp in w.build_plots():
+		keep.append(Vector3(float(bp["pos"][0]), float(bp["pos"][1]), float(bp.get("radius", 80.0)) + 90.0))
+	_keepout = keep
 	_lakes = lakes
 	_ready_flag = true
 
@@ -214,6 +223,10 @@ static func height_at(world_seed: int, x: float, z: float) -> float:
 			var sg := _reg_sigma[k]
 			if dd < sg * 3.0: region_relief += _reg_amp[k] * exp(-(dd * dd) / (2.0 * sg * sg))
 		h += (macro + region_relief) * far * inland
+		var lf := landform_at(world_seed, x, z)
+		if lf != 0.0:
+			lf *= far * inland
+			h = maxf(h + lf, minf(h, 1.0)) if lf < 0.0 else h + lf          # valleys never drown the land
 	if i == 0:
 		# Legacy starter-basin features (mountain, volcano, lake) keep their exact shape and place.
 		var md := Vector2(x, z).distance_to(MOUNTAIN_CENTER)
@@ -229,6 +242,72 @@ static func height_at(world_seed: int, x: float, z: float) -> float:
 		if dl < lk.z:
 			h = lerpf(h, -2.5, 1.0 - smoothstep(lk.z * 0.3, lk.z, dl))
 	return h
+
+## Designed landforms. The world is cut into 480 m cells; most cells stay gentle, the rest hold ONE deliberate feature whose
+## kind, size and position come from a hash of (seed, cell): peaks, mesas (flat tops, steep walls), valleys, craters (rim +
+## basin) and terraces (stepped hills). Pure and cheap (zero cost where no feature reaches). Returns a height delta in metres.
+const LF_CELL := 480.0
+const LF_NONE := 0
+const LF_PEAK := 2
+const LF_MESA := 3
+const LF_VALLEY := 4
+const LF_CRATER := 5
+const LF_TERRACE := 6
+
+static func _lf_hash(world_seed: int, ix: int, iz: int, salt: int) -> float:
+	var n: int = (ix * 73856093) ^ (iz * 19349663) ^ (salt * 83492791) ^ (world_seed * 2654435761)
+	n = (n ^ (n >> 13)) * 1274126177
+	n = n ^ (n >> 16)
+	return float(n & 0xFFFF) / 65535.0
+
+## {"kind","center","radius","amp"} of the feature owned by a cell, or {} for a gentle cell.
+static func landform_cell(world_seed: int, ix: int, iz: int) -> Dictionary:
+	var k := int(_lf_hash(world_seed, ix, iz, 1) * 8.0)
+	if k < 2 or k > 6: return {}
+	var amp := _lf_hash(world_seed, ix, iz, 5)
+	return {"kind": k,
+		"center": Vector2((float(ix) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 2)) * LF_CELL, (float(iz) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 3)) * LF_CELL),
+		"radius": 100.0 + 70.0 * _lf_hash(world_seed, ix, iz, 4), "amp": amp}
+
+static func landform_at(world_seed: int, x: float, z: float) -> float:
+	if not _ready_flag: warm_up()
+	var cx := floori(x / LF_CELL)
+	var cz := floori(z / LF_CELL)
+	var total := 0.0
+	for dz in 1:          # a feature never leaves its own cell (centre >= 173 m from every border, radius <= 170 m): one cell is enough
+		for dx in 1:
+			var ix := cx
+			var iz := cz
+			var kind := int(_lf_hash(world_seed, ix, iz, 1) * 8.0)
+			if kind < 2 or kind > 6: continue
+			var c := Vector2((float(ix) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 2)) * LF_CELL, (float(iz) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 3)) * LF_CELL)
+			var r := 100.0 + 70.0 * _lf_hash(world_seed, ix, iz, 4)
+			var d := Vector2(x, z).distance_to(c)
+			if d >= r: continue
+			var t := d / r
+			var a := _lf_hash(world_seed, ix, iz, 5)
+			var delta := 0.0
+			match kind:
+				LF_PEAK:
+					var ridge := 0.85 + 0.3 * _noise(world_seed + 17, x, z, 0.03)
+					delta = (16.0 + 24.0 * a) * (1.0 - smoothstep(0.0, 1.0, t)) * ridge
+				LF_MESA:
+					delta = (9.0 + 9.0 * a) * (1.0 - smoothstep(0.62, 0.84, t))
+				LF_VALLEY:
+					delta = -(3.0 + 3.0 * a) * (1.0 - smoothstep(0.0, 1.0, t))
+				LF_CRATER:
+					var ring := exp(-pow((t - 0.7) / 0.16, 2.0))
+					delta = ring * (6.0 + 6.0 * a) - (1.0 - smoothstep(0.0, 0.55, t)) * 3.5
+				LF_TERRACE:
+					var raw := (12.0 + 8.0 * a) * (1.0 - smoothstep(0.0, 1.0, t))
+					delta = lerpf(raw, roundf(raw / 3.5) * 3.5, 0.85)
+			if delta != 0.0:
+				var fade := 1.0
+				for ko in _keepout:          # fade out near landmarks / nests / plots instead of cutting a cliff
+					var dk := Vector2(x, z).distance_to(Vector2(ko.x, ko.y))
+					if dk < ko.z: fade = minf(fade, smoothstep(ko.z * 0.55, ko.z, dk))
+				total += delta * fade
+	return total
 
 ## Lumera Sky Isle: a small landing atoll at sea level and sheer sky pillars (flat tops 65-110 m up) with open sea between them.
 ## A heightfield cannot hang in the air, so the pillars rise from the sea; the way up is a flying mount or the airship.
@@ -267,6 +346,10 @@ static func biome_at(world_seed: int, x: float, z: float) -> String:
 	if coast_distance_at(world_seed, x, z) < 60.0: return "shore"
 	var k := _nearest_region(world_seed, i, x, z)
 	var biome := "meadow" if k < 0 else str(_reg_biome[k])
+	if biome == "meadow" or biome == "pine_forest":          # designed peaks turn bare and rocky (and icy when very high)
+		var lf := landform_at(world_seed, x, z)
+		if lf > 30.0: return "frost_highlands"
+		if lf > 9.0: return "rocky_hills"
 	# Sprinkle the neighbouring-terrain feel: small rocky / pine patches inside meadow regions.
 	if biome == "meadow" and _noise(CANON_SEED + 7, x, z, 0.004) > 0.45: return "rocky_hills"
 	if biome == "meadow" and _noise(CANON_SEED + 21, x, z, 0.003) > 0.35: return "pine_forest"

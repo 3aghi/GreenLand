@@ -186,3 +186,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 
 ## Lobby lotus pond
 - Owner: the red lotus (moon_lotus, a water plant with lily pads) looked like it stood on land, also in the lobby. The model file is fine; the lobby pond was only 0.5 m wide and mostly under the lawn, so the 1.1 m wide pads lay on grass. Pond is now 2 m wide with a stone rim, raised above the lawn. In-world moonbloom nodes are already water-only (world generator skips water_plant, SeabedNodesSystem removes stranded ones; test_seabed_nodes). Not verified on a real phone.
+
+## Designed landforms (2026-11-28)
+- Owner: world should be a "designed" land, not random; different sights wherever you walk. `TerrainSampler.landform_at/landform_cell`: 480 m cells, each gentle or holding one feature (peak, mesa with flat top, valley, crater with rim+basin, stepped terrace); centre/size from a hash of (seed, cell); one cell per query (≈2 µs). Added only beyond the starter basin (far/inland masks); valleys never create water; fades out near landmarks, habitats and build plots (`_keepout`). Tall peaks become rocky_hills (>9 m) / frost_highlands (>30 m) in meadow/pine regions, so resources and creatures change too. Test: tests/cases/test_landforms.gd. Suite 12195/0, check_all OK. Not verified on a phone.
+- Ideas next: cave mouths at mesa/peak bases leading to dungeons, rivers carved through valleys, per-landform landmarks.
