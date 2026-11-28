@@ -49,6 +49,9 @@ static func generate_chunk(sim: Simulation, chunk: Vector2i, chunk_size: float) 
 			for node_id in sim.data.get_def("biomes", biome).get("nodes", {}):
 				if bool(sim.data.get_def("resource_nodes", str(node_id)).get("water_plant", false)): continue        # reeds / lotus grow in the shallows (SeabedNodesSystem), never on dry land
 				weights[node_id] = sim.data.get_def("biomes", biome)["nodes"][node_id]
+			var region_extra: Dictionary = sim.data.table("region_flora").get(TerrainSampler.region_at(sim.world.world_seed, x, z), {})
+			for node_id in region_extra:
+				if str(node_id) != "name_key": weights[node_id] = float(region_extra[node_id])          # region-exclusive resources: only found when exploring there
 			var total := 0.0
 			for node_id in weights: total += float(weights[node_id])
 			if total <= 0.0: continue

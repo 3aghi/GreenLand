@@ -305,7 +305,9 @@ func _draw_map() -> void:
 		var top_left := to_screen(_tile.center) - size_px * 0.5 * k
 		map_area.draw_texture_rect(_tile_tex, Rect2(top_left, size_px * k), false)
 	_draw_labels(area)
-	if bool(filters.get("landmarks", true)): _draw_landmarks(area)
+	if bool(filters.get("landmarks", true)):
+		_draw_landmarks(area)
+		_draw_explored(area)
 	if zoom >= OVERVIEW_ZOOM and bool(filters.get("resources", true)): _draw_resources(area)
 	_draw_portals(area)
 	_draw_world_events(area)
@@ -338,6 +340,36 @@ func landmark_label(lm: Dictionary) -> String:
 	var key := "landmark." + raw
 	var t := Localization.tr_key(key)
 	return t if t != key else raw.replace("_", " ").capitalize()
+
+## Explorer's journal markers: every landform cell the player has walked through (peak, mesa, valley, river, crater, terrace) and
+## every cave mouth they found, drawn at the feature's centre / mouth. Zoomed out they are small dots, zoomed in they carry the name.
+func _draw_explored(area: Rect2) -> void:
+	if client == null or zoom < 0.004: return
+	var me: Dictionary = client.mirror.players.get(client.player_id, {})
+	var explored: Dictionary = me.get("explored", {})
+	if explored.is_empty(): return
+	var font := ThemeDB.fallback_font
+	var colors := {"peak": Color("#C9CED6"), "mesa": Color("#E0A060"), "valley": Color("#5FC27A"), "river": Color("#5AB0F0"), "crater": Color("#C06A50"), "terrace": Color("#D8D060"), "cave": Color("#B58CFF")}
+	for key in explored:
+		var parts := str(key).split(":")
+		var kind := str(explored[key])
+		var wp := Vector2.INF
+		if parts[0] == "cell" and parts.size() == 3:
+			var f := TerrainSampler.landform_cell(_world_seed, int(parts[1]), int(parts[2]))
+			if not f.is_empty(): wp = f["center"]
+		elif parts[0] == "cave" and parts.size() == 2:
+			var sub := parts[1].split("_")          # "cave_<ix>_<iz>" (the key keeps the dungeon id)
+			if sub.size() == 3:
+				var cd := DungeonSystem.cave_def(int(sub[1]), int(sub[2]), _world_seed)
+				if not cd.is_empty(): wp = cd["entrance"]
+		if wp == Vector2.INF: continue
+		var pl := to_screen(wp)
+		if not area.grow(20).has_point(pl): continue
+		var col: Color = colors.get(kind, Color.WHITE)
+		map_area.draw_circle(pl, 4.5, col)
+		map_area.draw_arc(pl, 5.5, 0.0, TAU, 14, Color("#18252B"), 1.5)
+		if zoom >= 0.02:
+			map_area.draw_string(font, pl + Vector2(8, 4), Localization.tr_key("codex.lf." + kind), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.9))
 
 func _draw_landmarks(area: Rect2) -> void:
 	if zoom < 0.006: return

@@ -11,11 +11,14 @@ extends SimSystem
 
 const CHECK_EVERY_TICKS := 40
 const PLACE_REACH_M := 30.0
-const CATEGORIES := ["creatures", "materials", "biomes", "places", "dungeons"]
+const CATEGORIES := ["creatures", "materials", "biomes", "places", "dungeons", "regions", "landforms"]
+const LANDFORM_KINDS := ["peak", "mesa", "valley", "crater", "terrace", "river", "pond", "summit", "ridge", "cave", "cave_cleared"]
+const MAX_EXPLORED := 400
 
 ## {category: [ids]} of everything that can be discovered.
 static func catalog(data: GameData) -> Dictionary:
-	var out := {"creatures": [], "materials": [], "biomes": [], "places": [], "dungeons": []}
+	var out := {"creatures": [], "materials": [], "biomes": [], "places": [], "dungeons": [], "regions": [], "landforms": LANDFORM_KINDS.duplicate()}
+	for r in WorldDef.shared().regions(): out["regions"].append(str(r["id"]))
 	for id in data.table("creatures"):
 		var def: Dictionary = data.get_def("creatures", str(id))
 		if not def.has("name_key") or bool(def.get("codex_hidden", false)) or str(id).begins_with("gl_hidden"): continue
@@ -69,6 +72,7 @@ func scan(sim: Simulation, pid: String, player: Dictionary) -> int:
 		var lz := float(l["pos"][1])
 		if absf(pos.x - lx) < PLACE_REACH_M and absf(pos.z - lz) < PLACE_REACH_M and Vector2(pos.x - lx, pos.z - lz).length() <= PLACE_REACH_M:
 			_mark(seen, "places:" + str(l["id"]), fresh)
+	_explore(sim, player, seen, fresh)
 	if fresh.is_empty(): return 0
 	var cfg: Dictionary = sim.data.get_def("codex_config", "main")
 	var xp_each := int(cfg.get("xp_per_entry", 4))
@@ -103,3 +107,45 @@ func _milestones(sim: Simulation, pid: String, player: Dictionary, codex: Dictio
 			player["xp"] = int(player.get("xp", 0)) + int(step.get("xp", 0))
 			sim.emit_event({"type": "codex_milestone", "player": pid, "category": cat, "pct": pct, "to": pid})
 			sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
+
+
+## Explorer's journal: the region under the player, the designed landform / river / pond / summit / ridge they stand in and any
+## cave mouth they reach. Landform cells also go into player["explored"] ("cell:ix:iz" -> kind) so the world map can mark them.
+func _explore(sim: Simulation, player: Dictionary, seen: Dictionary, fresh: Array) -> void:
+	var pos: Vector3 = player.get("pos", Vector3.ZERO)
+	if not str(player.get("dungeon", "")).is_empty():
+		if str(player["dungeon"]).begins_with("cave_"): _mark(seen, "landforms:cave", fresh)
+		return
+	var ws := sim.world.world_seed
+	var region := TerrainSampler.region_at(ws, pos.x, pos.z)
+	if region != "": _mark(seen, "regions:" + region, fresh)
+	var explored: Dictionary = player.get("explored", {})
+	var size_before := explored.size()
+	var lt := TerrainSampler.landform_tint(ws, pos.x, pos.z)
+	if lt.y >= 0.5:
+		var names := {TerrainSampler.LF_PEAK: "peak", TerrainSampler.LF_MESA: "mesa", TerrainSampler.LF_VALLEY: "valley", TerrainSampler.LF_CRATER: "crater", TerrainSampler.LF_TERRACE: "terrace"}
+		var kind: String = names.get(int(lt.x), "")
+		if kind != "":
+			_mark(seen, "landforms:" + kind, fresh)
+			var key := "cell:%d:%d" % [floori(pos.x / TerrainSampler.LF_CELL), floori(pos.z / TerrainSampler.LF_CELL)]
+			if not explored.has(key) and explored.size() < MAX_EXPLORED: explored[key] = kind
+	if TerrainSampler.river_at(ws, pos.x, pos.z) > 0.4:
+		_mark(seen, "landforms:river", fresh)
+		var rkey := "cell:%d:%d" % [floori(pos.x / TerrainSampler.LF_CELL), floori(pos.z / TerrainSampler.LF_CELL)]
+		if explored.get(rkey, "") == "valley" or not explored.has(rkey): if explored.size() < MAX_EXPLORED: explored[rkey] = "river"
+	elif TerrainSampler.is_water(ws, pos.x, pos.z) and TerrainSampler.island_index_at(ws, pos.x, pos.z) >= 0 and TerrainSampler.coast_distance_at(ws, pos.x, pos.z) > 150.0:
+		_mark(seen, "landforms:pond", fresh)
+	if pos.y > 26.0: _mark(seen, "landforms:summit", fresh)
+	if TerrainSampler.ridge_at(ws, pos.x, pos.z) > 0.5 and pos.y > 3.0: _mark(seen, "landforms:ridge", fresh)
+	for did in sim.world.flags.get("dungeons", {}):
+		if not str(did).begins_with("cave_"): continue
+		var e: Vector3 = sim.world.flags["dungeons"][did].get("entrance", Vector3.INF)
+		if Vector2(pos.x - e.x, pos.z - e.z).length() <= PLACE_REACH_M:
+			_mark(seen, "landforms:cave", fresh)
+			var ck := "cave:%s" % did
+			if not explored.has(ck) and explored.size() < MAX_EXPLORED: explored[ck] = "cave"
+	for d in player.get("dungeons_cleared", {}):
+		if str(d).begins_with("cave_"): _mark(seen, "landforms:cave_cleared", fresh)
+	if explored.size() != size_before:
+		player["explored"] = explored
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": str(player.get("id", "")), "fields": {"explored": explored.duplicate(true)}, "to": str(player.get("id", ""))})

@@ -11,7 +11,8 @@ extends RefCounted
 
 const IDS := ["corn_patch", "soybean_patch", "sugar_cane_patch", "potato_patch", "meteor_fragment", "event_chest", "gl_copper_cluster",
 	"gl_silver_cluster", "gl_obsidian_cluster", "sky_ore_vein", "frost_salt_deposit", "glow_oyster", "ember_crystal_node", "star_shard_node",
-	"storm_glass_cluster", "frostfang_ice_node", "origin_core_node"]
+	"storm_glass_cluster", "frostfang_ice_node", "origin_core_node",
+	"whisper_resin_node", "amber_gourd_patch", "pearl_reed_patch", "glacier_moss_patch", "sand_rose_patch", "cinder_bloom_patch", "prism_geode_node", "ghost_cap_patch"]
 
 static func make(id: String) -> Node3D:
 	if not (id in IDS): return null
@@ -27,6 +28,14 @@ static func make(id: String) -> Node3D:
 		"gl_silver_cluster": _ore(n, id, Color("#6A6F78"), Color("#DDE6F2"), 0.1, 7)
 		"gl_obsidian_cluster": _ore(n, id, Color("#1B1824"), Color("#3A2F5C"), 0.6, 6)
 		"sky_ore_vein": _ore(n, id, Color("#8DA2B8"), Color("#8FE8FF"), 1.0, 8)
+		"whisper_resin_node": _ore(n, id, Color("#5C3E24"), Color("#E0A030"), 0.3, 5)
+		"prism_geode_node": _ore(n, id, Color("#5E5A78"), Color("#B8A8FF"), 0.9, 8)
+		"amber_gourd_patch": _patch(n, id, Color("#3F8F3A"), Color("#6DC454"), Color("#E8892B"), 4, 0.4, true)
+		"pearl_reed_patch": _patch(n, id, Color("#2E7C68"), Color("#7FD1B5"), Color("#F6F2EA"), 5, 0.9, false)
+		"glacier_moss_patch": _patch(n, id, Color("#6FA7A3"), Color("#C8F0EC"), Color("#E6FBFF"), 7, 0.25, false)
+		"sand_rose_patch": _patch(n, id, Color("#C9A35E"), Color("#E8CD8F"), Color("#E9A9A0"), 5, 0.35, false)
+		"cinder_bloom_patch": _patch(n, id, Color("#4A3A34"), Color("#8A5A44"), Color("#FF6A2E"), 4, 0.7, false, 1.0)
+		"ghost_cap_patch": _patch(n, id, Color("#8D93A0"), Color("#C9CEDA"), Color("#EEF0F8"), 6, 0.3, true, 0.5)
 		"frost_salt_deposit": _ore(n, id, Color("#C9D6DE"), Color("#F2FAFF"), 0.15, 9)
 		"glow_oyster":
 			_oyster(n)
@@ -147,3 +156,20 @@ static func _core(n: Node3D) -> void:
 		var a := float(i) / 6.0 * TAU
 		_e(n, Vector3(0.05, 0.05, 0.05), Color("#FFFFFF"), Vector3(cos(a) * 0.62, 1.15 + sin(a * 2.0) * 0.12, sin(a) * 0.62), Vector3.ZERO, 1.8)
 	_c(n, 0.55, 0.05, Color("#7B5FD6"), Vector3(0, 1.15, 0), Vector3(0.35, 0, 0.2), 0.55, 20, 0.8)
+
+
+## Small flowering/fruiting patch: a few leaf blades and `count` heads (round fruit when `round_heads`, petal tufts otherwise) at height `h`.
+static func _patch(n: Node3D, id: String, leaf_a: Color, leaf_b: Color, head: Color, count: int, h: float, round_heads: bool, glow: float = 0.0) -> void:
+	var rg := PlantModels._rng(id)
+	for i in 8:
+		PlantModels.blade(n, 0.45 + rg.randf() * 0.25, 0.16, 0.7, leaf_a, leaf_b, Vector3(cos(float(i)) * 0.18, 0.0, sin(float(i)) * 0.18), float(i) * 0.8, 0.8, 0.0, 0.2, 5, 0.5)
+	for i in count:
+		var a := float(i) * 2.399 + rg.randf() * 0.3
+		var d := 0.12 + rg.randf() * 0.4
+		var p := Vector3(cos(a) * d, 0.0, sin(a) * d)
+		var hh := h * (0.7 + rg.randf() * 0.6)
+		if round_heads:
+			PlantModels._e(n, Vector3(0.11, 0.1, 0.11), head, p + Vector3(0, 0.1, 0), Vector3.ZERO, glow)
+		else:
+			PlantModels._c(n, 0.015, hh, leaf_a, p + Vector3(0, hh * 0.5, 0), Vector3.ZERO, 0.012, 5)
+			PlantModels._e(n, Vector3(0.07, 0.05, 0.07), head, p + Vector3(0, hh, 0), Vector3.ZERO, glow)

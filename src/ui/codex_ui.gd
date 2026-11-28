@@ -55,6 +55,8 @@ func entry_name(cat: String, id: String) -> String:
 		"creatures": return Localization.tr_key(str(Game.data.get_def("creatures", id).get("name_key", id)))
 		"materials": return Localization.tr_key(str(Game.data.get_def("items", id).get("name_key", id)))
 		"biomes": return Localization.tr_key(str(Game.data.get_def("biomes", id).get("name_key", id)))
+		"regions": return Localization.tr_key("region." + id)
+		"landforms": return Localization.tr_key("codex.lf." + id)
 	var lkey := "landmark." + id.trim_prefix("lm_")
 	var lt := Localization.tr_key(lkey)
 	return lt if lt != lkey else id.trim_prefix("lm_").replace("_", " ").capitalize()

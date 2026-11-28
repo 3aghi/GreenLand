@@ -230,8 +230,7 @@ static func height_at(world_seed: int, x: float, z: float) -> float:
 		var fm := far * inland
 		if fm > 0.0:
 			var fade := _keep_fade(x, z)
-			var ridge := 1.0 - absf(_noise(world_seed + 61, x, z, 0.0035))          # long ridgelines wander across the land
-			if ridge > 0.9: h += 8.0 * pow((ridge - 0.9) * 10.0, 2.0) * fm * fade
+			h += 8.0 * ridge_at(world_seed, x, z) * fm * fade          # long ridgelines wander across the land
 			var pn := _noise(world_seed + 55, x, z, 0.011)                           # small ponds in hollows
 			if pn > 0.74: h = lerpf(h, -1.1, smoothstep(0.74, 0.84, pn) * fm * fade)
 		var rv := river_at(world_seed, x, z)
@@ -321,6 +320,11 @@ static func _keep_fade(x: float, z: float) -> float:
 		var dk := Vector2(x, z).distance_to(Vector2(ko.x, ko.y))
 		if dk < ko.z: fade = minf(fade, smoothstep(ko.z * 0.55, ko.z, dk))
 	return fade
+
+## 0..1 strength of the ridgeline under a point (the crest of a long wandering ridge is 1).
+static func ridge_at(world_seed: int, x: float, z: float) -> float:
+	var ridge := 1.0 - absf(_noise(world_seed + 61, x, z, 0.0035))
+	return pow((ridge - 0.9) * 10.0, 2.0) if ridge > 0.9 else 0.0
 
 ## Ground-colour hint of the designed landform under a point: Vector2(kind, weight 0..1); (0,0) outside features. Client only.
 static func landform_tint(world_seed: int, x: float, z: float) -> Vector2:

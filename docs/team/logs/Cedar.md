@@ -201,3 +201,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 
 ## More variety on the ground (2026-11-28)
 - Owner: no big flat repetitive map; wherever you go something new. Added: long wandering ridgelines (height_at), small ponds in hollows (rare, fades near landmarks), per-landform soil colours (`landform_tint`: rock/sandstone/lush green/scorched/golden) and snow caps above 26 m in `TerrainMeshBuilder`. test_canonical_world coast walk now stops at the sea (island_index) instead of any inland water. Suite 12314/0.
+
+## Explorer's journal, exclusive resources, map markers (2026-11-28)
+- Codex gets two categories: `regions` (all 47 world regions, fa/en names `region.<id>`) and `landforms` (peak, mesa, valley, crater, terrace, river, pond, summit, ridge, cave, cave_cleared). Discovered by standing in them (`CodexSystem._explore`); the usual 25/50/75/100 % milestone rewards apply. Landform cells and cave mouths are stored in `player["explored"]` (capped at 400) and mirrored to the client; `WorldMapUI._draw_explored` draws coloured dots (names when zoomed in).
+- Region-exclusive resources: `data/modules/gl_explorer.json` (8 nodes/items: whisper resin, amber gourd, lake pearl, glacier moss, sand rose, cinder bloom, prism geode, ghost cap), table `region_flora` read by `WorldGenerator`; models in NodeModels, icons in item_icons. Wanderer's elixir (alchemy table) needs sand rose + glacier moss + whisper resin + fresh water, so three regions.
+- `TerrainSampler.ridge_at` extracted. Tests: tests/cases/test_explorer.gd. Suite 12428/0, check_all OK. Not verified on a phone (map dot look, node models in game).

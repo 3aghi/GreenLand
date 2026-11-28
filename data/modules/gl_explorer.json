@@ -1,0 +1,280 @@
+{
+ "items": {
+  "whisper_resin": {
+   "name_key": "item.whisper_resin",
+   "category": "material",
+   "rarity": "uncommon",
+   "stack": 50,
+   "weight": 0.2
+  },
+  "amber_gourd": {
+   "name_key": "item.amber_gourd",
+   "category": "food",
+   "rarity": "uncommon",
+   "stack": 50,
+   "weight": 0.2,
+   "food": 40,
+   "heal": 10
+  },
+  "lake_pearl": {
+   "name_key": "item.lake_pearl",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 50,
+   "weight": 0.2
+  },
+  "glacier_moss": {
+   "name_key": "item.glacier_moss",
+   "category": "material",
+   "rarity": "uncommon",
+   "stack": 50,
+   "weight": 0.2
+  },
+  "sand_rose": {
+   "name_key": "item.sand_rose",
+   "category": "material",
+   "rarity": "uncommon",
+   "stack": 50,
+   "weight": 0.2
+  },
+  "cinder_bloom": {
+   "name_key": "item.cinder_bloom",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 50,
+   "weight": 0.2
+  },
+  "prism_geode": {
+   "name_key": "item.prism_geode",
+   "category": "material",
+   "rarity": "rare",
+   "stack": 50,
+   "weight": 0.2
+  },
+  "ghost_cap": {
+   "name_key": "item.ghost_cap",
+   "category": "material",
+   "rarity": "uncommon",
+   "stack": 50,
+   "weight": 0.2
+  },
+  "wanderers_elixir": {
+   "name_key": "item.wanderers_elixir",
+   "category": "consumable",
+   "rarity": "epic",
+   "stack": 20,
+   "weight": 0.2,
+   "heal": 60,
+   "effects": {
+    "regen": 240,
+    "swift": 300
+   }
+  }
+ },
+ "resource_nodes": {
+  "whisper_resin_node": {
+   "name_key": "node.whisper_resin_node",
+   "loot_table": "loot_whisper_resin_node",
+   "hits": 1,
+   "respawn_seconds": 600,
+   "tool": "",
+   "tool_tier": 0,
+   "min_gathering": 2
+  },
+  "amber_gourd_patch": {
+   "name_key": "node.amber_gourd_patch",
+   "loot_table": "loot_amber_gourd_patch",
+   "hits": 1,
+   "respawn_seconds": 600,
+   "tool": "",
+   "tool_tier": 0
+  },
+  "pearl_reed_patch": {
+   "name_key": "node.pearl_reed_patch",
+   "loot_table": "loot_pearl_reed_patch",
+   "hits": 2,
+   "respawn_seconds": 600,
+   "tool": "",
+   "tool_tier": 0,
+   "min_gathering": 3
+  },
+  "glacier_moss_patch": {
+   "name_key": "node.glacier_moss_patch",
+   "loot_table": "loot_glacier_moss_patch",
+   "hits": 1,
+   "respawn_seconds": 600,
+   "tool": "",
+   "tool_tier": 0
+  },
+  "sand_rose_patch": {
+   "name_key": "node.sand_rose_patch",
+   "loot_table": "loot_sand_rose_patch",
+   "hits": 1,
+   "respawn_seconds": 600,
+   "tool": "",
+   "tool_tier": 0,
+   "min_gathering": 2
+  },
+  "cinder_bloom_patch": {
+   "name_key": "node.cinder_bloom_patch",
+   "loot_table": "loot_cinder_bloom_patch",
+   "hits": 2,
+   "respawn_seconds": 600,
+   "tool": "",
+   "tool_tier": 0,
+   "min_gathering": 4
+  },
+  "prism_geode_node": {
+   "name_key": "node.prism_geode_node",
+   "loot_table": "loot_prism_geode_node",
+   "hits": 5,
+   "respawn_seconds": 900,
+   "tool": "pickaxe",
+   "tool_tier": 2,
+   "min_gathering": 5
+  },
+  "ghost_cap_patch": {
+   "name_key": "node.ghost_cap_patch",
+   "loot_table": "loot_ghost_cap_patch",
+   "hits": 1,
+   "respawn_seconds": 600,
+   "tool": "",
+   "tool_tier": 0
+  }
+ },
+ "loot_tables": {
+  "loot_whisper_resin_node": {
+   "entries": [
+    {
+     "item": "whisper_resin",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    }
+   ]
+  },
+  "loot_amber_gourd_patch": {
+   "entries": [
+    {
+     "item": "amber_gourd",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    }
+   ]
+  },
+  "loot_pearl_reed_patch": {
+   "entries": [
+    {
+     "item": "lake_pearl",
+     "min": 1,
+     "max": 1,
+     "chance": 1.0
+    }
+   ]
+  },
+  "loot_glacier_moss_patch": {
+   "entries": [
+    {
+     "item": "glacier_moss",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    }
+   ]
+  },
+  "loot_sand_rose_patch": {
+   "entries": [
+    {
+     "item": "sand_rose",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    }
+   ]
+  },
+  "loot_cinder_bloom_patch": {
+   "entries": [
+    {
+     "item": "cinder_bloom",
+     "min": 1,
+     "max": 1,
+     "chance": 1.0
+    }
+   ]
+  },
+  "loot_prism_geode_node": {
+   "entries": [
+    {
+     "item": "prism_geode",
+     "min": 1,
+     "max": 1,
+     "chance": 1.0
+    }
+   ]
+  },
+  "loot_ghost_cap_patch": {
+   "entries": [
+    {
+     "item": "ghost_cap",
+     "min": 1,
+     "max": 2,
+     "chance": 1.0
+    }
+   ]
+  }
+ },
+ "recipes": {
+  "wanderers_elixir": {
+   "station": "alchemy_table",
+   "inputs": {
+    "sand_rose": 1,
+    "glacier_moss": 1,
+    "whisper_resin": 1,
+    "fresh_water": 1
+   },
+   "outputs": {
+    "wanderers_elixir": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 8,
+   "xp": 50,
+   "player_level": 8
+  }
+ },
+ "region_flora": {
+  "aur_whisper_pines": {
+   "whisper_resin_node": 0.5,
+   "name_key": "region.aur_whisper_pines"
+  },
+  "aur_amber_fields": {
+   "amber_gourd_patch": 0.6,
+   "name_key": "region.aur_amber_fields"
+  },
+  "aur_lakeland": {
+   "pearl_reed_patch": 0.4,
+   "name_key": "region.aur_lakeland"
+  },
+  "bor_glacier_basin": {
+   "glacier_moss_patch": 0.5,
+   "name_key": "region.bor_glacier_basin"
+  },
+  "pyr_dune_sea": {
+   "sand_rose_patch": 0.5,
+   "name_key": "region.pyr_dune_sea"
+  },
+  "pyr_ember_range": {
+   "cinder_bloom_patch": 0.4,
+   "name_key": "region.pyr_ember_range"
+  },
+  "pyr_crystal_wild": {
+   "prism_geode_node": 0.4,
+   "name_key": "region.pyr_crystal_wild"
+  },
+  "aur_nw_mistwood": {
+   "ghost_cap_patch": 0.5,
+   "name_key": "region.aur_nw_mistwood"
+  }
+ }
+}
