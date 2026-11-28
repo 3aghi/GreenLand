@@ -30,6 +30,16 @@ func run(t: TestCtx) -> void:
 	t.check(int(st["gathers"]) > 5, "neutral AI gathers resources (%d)" % int(st["gathers"]))
 	t.check((sim.world.players[n]["pos"] as Vector3).distance_to(sim.spawn_point()) > 3.0, "neutral AI moved")
 
+	# a fresh AI announces its real position (clients first see it at the join point)
+	var sim0 := _world()
+	sim0.drain_events()
+	var fa := AiPlayerSystem.spawn(sim0, "me", "friend")
+	var told := false
+	for ev in sim0.drain_events():
+		if str(ev.get("type", "")) == Ids.EVT_PLAYER_TELEPORT and str(ev.get("player", "")) == fa:
+			told = (ev["pos"] as Vector3).distance_to(sim0.world.players[fa]["pos"]) < 0.01
+	t.check(told, "AI spawn emits a teleport event with its final position")
+
 	# friend: stays near the owner who walks away
 	var sim2 := _world()
 	var f := AiPlayerSystem.spawn(sim2, "me", "friend")

@@ -179,3 +179,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Floating rocks: node visuals stood on one sampled height; wide nodes now sink to the lowest ground point under their footprint (<= half height).
 - AI "does not move after spawn": could NOT reproduce in sim (8 seeds, moves every time). Likely client-side; needs repro details from the owner.
 - Performance: sim is cheap (0.4 ms/tick); remaining cost is rendering/model size (hero GLBs 10-34 MB). Not measured on a phone.
+
+## AI stuck at spawn point (client view)
+- Cause: `AiPlayerSystem.spawn` moved the AI next to its owner after `add_player` without any event, so clients kept its avatar at the origin until it first moved.
+- Fix: spawn emits `EVT_PLAYER_TELEPORT` with the final position; `WorldView` snaps remote avatars on teleport (no long glide). Test in `test_ai_players.gd`. Suite 12189/0, check_all OK. Not verified on a real phone.

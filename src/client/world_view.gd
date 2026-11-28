@@ -99,7 +99,10 @@ func _on_event(ev: Dictionary) -> void:
 			_players.erase(str(ev.player))
 		Ids.EVT_PLAYER_MOVED, Ids.EVT_PLAYER_TELEPORT:
 			var view := _players.get(str(ev.player)) as PlayerView
-			if is_instance_valid(view): view.set_remote_target(ev.pos, float(ev.get("yaw", 0.0)))
+			if is_instance_valid(view):
+				view.set_remote_target(ev.pos, float(ev.get("yaw", 0.0)))
+				if str(ev.get("type", "")) == Ids.EVT_PLAYER_TELEPORT and str(ev.player) != client.player_id:
+					view.position = ev.pos            # a teleport is a jump, not a 30 m glide across the map
 		Ids.EVT_NODE_SPAWNED:
 			_add_node(str(ev.node.id), ev.node)
 		Ids.EVT_NODE_REMOVED:

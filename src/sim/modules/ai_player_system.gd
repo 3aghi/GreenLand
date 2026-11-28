@@ -60,6 +60,9 @@ static func spawn(sim: Simulation, owner: String, stance: String, ai_name: Strin
 		if TerrainSampler.is_water(sim.world.world_seed, at.x, at.z): at = home["pos"]
 		p["pos"] = at
 		p["map_id"] = int(home.get("map_id", 1))
+		# Clients created this AI's avatar at the join position (the world origin): tell them where it really is,
+		# otherwise a still-standing AI looked frozen at the spawn portal.
+		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": at, "yaw": 0.0})
 	table[pid] = AiBrain.new_state(stance, owner, idx)
 	if stance == "resident": table[pid].merge(AiResident.new_state_extras())
 	return pid
