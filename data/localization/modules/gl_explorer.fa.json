@@ -108,5 +108,11 @@
  "ability.shadow_step.desc": "ناپدید می‌شوی و پشت یک دشمن نزدیک ظاهر می‌شوی و ۶ ثانیه قوی‌تر هستی.",
  "reject.no_anchor": "جلوی تو چیزی برای قلاب‌کردن نیست.",
  "item.ram_horn": "شاخ قوچ",
- "creature.crag_ram": "قوچ صخره"
+ "creature.crag_ram": "قوچ صخره",
+ "creature.summit_titan": "تایتان قله",
+ "item.titan_heart": "قلب تایتان",
+ "creature.phase_2": "تایتان غرش می‌کند و شروع به هجوم می‌کند!",
+ "creature.phase_3": "تایتان فرزندان سنگی‌اش را صدا می‌زند!",
+ "quest.explore_titan_slayer": "تایتان‌کش",
+ "quest.explore_titan_slayer.desc": "بلندترین قله‌ها نگهبانی به نام تایتان قله دارند. با قلاب بالا برو، از هجومش جا خالی بده و او را از پا درآور."
 }

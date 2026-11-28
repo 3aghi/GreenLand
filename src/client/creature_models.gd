@@ -106,7 +106,7 @@ const _KIND := {
 	"brown_horse": "quad", "white_horse": "quad", "horse": "quad", "sky_stag": "quad", "gl_deer": "quad", "gl_moose": "quad",
 	"gl_goat": "quad", "crag_ram": "quad", "brown_bear": "quad", "frost_lynx": "quad",
 	"chicken": "bird", "gl_owl": "bird", "gl_swan": "bird", "cinder_hawk": "bird",
-	"night_slime": "slime", "rock_golem": "golem", "gl_crystal_golem": "golem", "ancient_golem": "golem",
+	"night_slime": "slime", "rock_golem": "golem", "summit_titan": "golem", "gl_crystal_golem": "golem", "ancient_golem": "golem",
 	"imp": "imp", "skeleton": "skeleton", "hearth_valkyrie": "valkyrie", "gl_scorpion": "scorpion", "giant_scorpion": "scorpion", "lava_hound": "quad", "chimera": "chimera", "juvenile_chimera": "chimera", "gl_turtle": "turtle", "mossback_turtle": "turtle",
 	"ember_drake": "dragon", "glacial_wyrm": "dragon",
 	"river_otter": "quad", "tide_turtle": "turtle", "silver_dolphin": "aquatic", "ink_octopus": "aquatic", "tempest_serpent": "aquatic", "kraken": "aquatic",
@@ -534,6 +534,7 @@ static func _golem(id: String) -> Node3D:
 	if id == "crystal_colossus": stone = Color("#7A5CB0"); dark = Color("#4B3A78"); glow = Color("#F0C4FF"); moss = Color("#D9A8FF"); sc = 2.6
 	if id == "origin_sentinel": stone = Color("#D8C48A"); dark = Color("#8A7A4A"); glow = Color("#FFF2B0"); moss = Color("#FFE27A"); sc = 2.8
 	if id == "ancient_golem": stone = Color("#6F6A5E"); dark = Color("#4A463E"); glow = Color("#7CF2A6"); moss = Color("#4E7A3E"); sc = 2.1
+	if id == "summit_titan": stone = Color("#8C8F98"); dark = Color("#4E5058"); glow = Color("#FFC24A"); moss = Color("#DDE8F0"); sc = 2.6
 	var root := Node3D.new()
 	var rig := _pivot(root, "rig", Vector3.ZERO)
 	rig.scale = Vector3.ONE * sc

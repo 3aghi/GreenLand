@@ -108,5 +108,11 @@
  "ability.shadow_step.desc": "Vanish and appear behind a nearby enemy, empowered for 6 seconds.",
  "reject.no_anchor": "Nothing to hook onto ahead of you.",
  "item.ram_horn": "Ram horn",
- "creature.crag_ram": "Crag ram"
+ "creature.crag_ram": "Crag ram",
+ "creature.summit_titan": "Summit Titan",
+ "item.titan_heart": "Titan heart",
+ "creature.phase_2": "The Titan roars and begins to charge!",
+ "creature.phase_3": "The Titan calls its stone brood!",
+ "quest.explore_titan_slayer": "Titan Slayer",
+ "quest.explore_titan_slayer.desc": "The tallest peaks are guarded by a Summit Titan. Hook your way up, dodge its charge and bring it down."
 }

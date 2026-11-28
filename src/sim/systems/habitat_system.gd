@@ -20,7 +20,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 	if sim.world.tick % CHECK_TICKS != 0: return
 	var world := WorldDef.shared()
 	var state: Dictionary = sim.world.flags.get("habitats", {})
-	var habitats := world.habitats()
+	var habitats := all_habitats(sim)
 	for pid in sim.world.players:
 		var player: Dictionary = sim.world.players[pid]
 		if not bool(player.get("online", true)): continue
@@ -51,6 +51,12 @@ func tick(sim: Simulation, _dt: float) -> void:
 		elif sim.world.tick >= int(st["next"]):
 			_spawn_creature(sim, h, mid2, alive)
 			st["next"] = 0
+
+## Authored habitats of world.json plus the dynamic ones the world generator registers (e.g. a Summit Titan on a tall peak).
+static func all_habitats(sim: Simulation) -> Array:
+	var out: Array = WorldDef.shared().habitats().duplicate()
+	for id in sim.world.flags.get("dyn_habitats", {}): out.append(sim.world.flags["dyn_habitats"][id])
+	return out
 
 static func count_alive(sim: Simulation, habitat_id: String, mid: int) -> int:
 	var n := 0

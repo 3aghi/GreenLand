@@ -21,6 +21,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 			creature["hp"] = float(creature.get("max_hp", 10.0)) * 0.5
 			sim.emit_event({"type": Ids.EVT_CREATURE_STATE, "creature": str(cid), "stunned": false, "tame_progress": float(creature.get("tame_progress", 0.0))})
 		var def := sim.data.get_def("creatures", str(creature.get("type", "")))
+		if def.has("phases"): _phase_think(sim, str(cid), creature, def)
 		var owner := str(creature.get("owner", ""))
 		var medium := CreatureMedium.medium_of(def)
 		if bool(def.get("ship", false)):
@@ -79,7 +80,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 		elif not should_chase:
 			if bool(def.get("wander", false)) and not bool(creature.get("tamed", false)): _wander(sim, str(cid), creature, def, medium)
 			continue
-		var charge: Dictionary = def.get("charge", {})
+		var charge: Dictionary = creature.get("charge_override", def.get("charge", {}))
 		if not charge.is_empty() and not bool(creature.get("tamed", false)) and not near_safe and should_chase:
 			if _charge_think(sim, str(cid), creature, def, charge, target_id, player, delta, distance): continue
 		if near_safe and distance <= MELEE_RANGE and not bool(creature.get("tamed", false)):
@@ -149,7 +150,7 @@ func _nearest_player(sim: Simulation, creature: Dictionary) -> String:
 func _attack_player(sim: Simulation, creature_id: String, creature: Dictionary, def: Dictionary, pid: String, player: Dictionary, mult: float = 1.0, force: bool = false) -> void:
 	if not force and sim.world.tick < int(creature.get("next_attack_tick", 0)): return
 	var stats := EquipmentSystem.stats_of(sim, pid)
-	var damage := maxf(1.0, float(def.get("damage", 1)) * mult - StatusEffectSystem.armor_after_curse(player, float(stats.armor)) - float(player.get("petui_defense_bonus", 0.0)))
+	var damage := maxf(1.0, float(def.get("damage", 1)) * mult * float(creature.get("dmg_mult", 1.0)) - StatusEffectSystem.armor_after_curse(player, float(stats.armor)) - float(player.get("petui_defense_bonus", 0.0)))
 	if float(def.get("curse_s", 0.0)) > 0.0: StatusEffectSystem.apply(sim, pid, "cursed", float(def["curse_s"]))
 	player["hp"] = maxf(0.0, float(player.get("hp", 0.0)) - damage)
 	var chest: String = str(player.get("equip", {}).get("chest", ""))
@@ -230,3 +231,37 @@ static func _distance_to_segment(p: Vector2, a: Vector2, b: Vector2) -> float:
 	var len2 := ab.length_squared()
 	if len2 < 0.0001: return p.distance_to(a)
 	return p.distance_to(a + ab * clampf((p - a).dot(ab) / len2, 0.0, 1.0))
+
+
+## Boss phases (def["phases"], each {hp_below: 0..1, speed_mult?, damage_mult?, charge?, summon?: {type, count}}): the first time the
+## creature's health falls to a threshold it enters that phase for good: faster, harder-hitting, a charge attack and/or a brood of
+## minions around it. Event "creature_phase" {creature, phase} lets clients announce it.
+func _phase_think(sim: Simulation, cid: String, creature: Dictionary, def: Dictionary) -> void:
+	var max_hp := maxf(1.0, float(creature.get("max_hp", 1.0)))
+	var ratio := float(creature.get("hp", max_hp)) / max_hp
+	var phases: Array = def["phases"]
+	var done := int(creature.get("phase", 0))
+	for i in range(done, phases.size()):
+		var ph: Dictionary = phases[i]
+		if ratio > float(ph.get("hp_below", 0.0)): break
+		creature["phase"] = i + 1
+		if ph.has("speed_mult"): creature["speed_mult"] = float(ph["speed_mult"])
+		if ph.has("damage_mult"): creature["dmg_mult"] = float(ph["damage_mult"])
+		if ph.has("charge"): creature["charge_override"] = ph["charge"]
+		if ph.has("summon"):
+			var sm: Dictionary = ph["summon"]
+			var base: Vector3 = creature.get("pos", Vector3.ZERO)
+			var minion_def := sim.data.get_def("creatures", str(sm.get("type", "")))
+			for k in int(sm.get("count", 1)):
+				if minion_def.is_empty(): break
+				var ang := TAU * float(k) / maxf(1.0, float(sm.get("count", 1))) + 0.7
+				var mx := base.x + cos(ang) * 4.0
+				var mz := base.z + sin(ang) * 4.0
+				if TerrainSampler.is_water(sim.world.world_seed, mx, mz): continue
+				var mid := sim.world.new_id("c")
+				var mhp := int(minion_def.get("hp", 10))
+				var minion := {"id": mid, "type": str(sm["type"]), "pos": Vector3(mx, TerrainSampler.height_at(sim.world.world_seed, mx, mz), mz), "hp": mhp, "max_hp": mhp, "alive": true,
+					"owner": "", "tamed": false, "map_id": int(creature.get("map_id", 1)), "provoked": true}
+				sim.world.creatures[mid] = minion
+				sim.emit_event({"type": Ids.EVT_CREATURE_SPAWNED, "creature": minion.duplicate(true)})
+		sim.emit_event({"type": "creature_phase", "creature": cid, "phase": i + 2})

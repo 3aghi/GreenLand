@@ -58,6 +58,7 @@ func run(t: TestCtx) -> void:
 		t.check(mp.z < cp.z and mp.distance_to(cp) < 2.5, "shadow step lands behind the target")
 		t.check(StatusEffectSystem.has(me, "strength"), "shadow step empowers")
 	_charge(t, data)
+	run_titan(t)
 
 # The ram winds up (stands still), then rushes along the locked line: standing in it hurts, sidestepping misses.
 func _charge(t: TestCtx, data: GameData) -> void:
@@ -96,3 +97,40 @@ func _spawn(sim: Simulation, type_id: String, at: Vector3) -> String:
 	var id := "t_%s_%d" % [type_id, sim.world.creatures.size()]
 	sim.world.creatures[id] = {"id": id, "type": type_id, "pos": at, "hp": float(def.get("hp", 10)), "max_hp": float(def.get("hp", 10)), "alive": true, "owner": "", "tamed": false, "map_id": 1}
 	return id
+
+# Summit Titan: dynamic habitat on the tallest peaks, three phases as its health drops.
+func run_titan(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	var sim := Simulation.new(data)
+	sim.add_player("p", "Pat")
+	var ws := sim.world.world_seed
+	var nest := ""
+	for iz in range(-12, 13):
+		for ix in range(-12, 13):
+			var f := TerrainSampler.landform_cell(ws, ix, iz)
+			if f.is_empty() or int(f["kind"]) != TerrainSampler.LF_PEAK or float(f["amp"]) < 0.55: continue
+			var c: Vector2 = f["center"]
+			if TerrainSampler.island_index_at(ws, c.x, c.y) < 0 or TerrainSampler.is_water(ws, c.x, c.y): continue
+			WorldGenerator.generate_chunk(sim, Vector2i(floori(c.x / 32.0), floori(c.y / 32.0)), 32.0)
+			nest = "titan_%d_%d" % [ix, iz]
+			break
+		if nest != "": break
+	t.check(nest != "" and (sim.world.flags.get("dyn_habitats", {}) as Dictionary).has(nest), "a tall peak registers a titan nest")
+	t.check(HabitatSystem.all_habitats(sim).size() > WorldDef.shared().habitats().size(), "dynamic habitats join the authored ones")
+	# phases
+	var id := "t_titan"
+	var def := sim.data.get_def("creatures", "summit_titan")
+	sim.world.creatures[id] = {"id": id, "type": "summit_titan", "pos": Vector3(0, 4, 20), "hp": 900.0, "max_hp": 900.0, "alive": true, "owner": "", "tamed": false, "map_id": 1}
+	var cr: Dictionary = sim.world.creatures[id]
+	var before := sim.world.creatures.size()
+	cr["hp"] = 550.0
+	for i in 8: sim.step()
+	t.eq(int(cr.get("phase", 0)), 1, "phase 2 starts below 66 % health")
+	t.check(cr.has("charge_override") and float(cr.get("speed_mult", 1.0)) > 1.2, "phase 2 adds a charge and speed")
+	cr["hp"] = 200.0
+	for i in 8: sim.step()
+	t.eq(int(cr.get("phase", 0)), 2, "phase 3 starts below 33 % health")
+	t.check(sim.world.creatures.size() >= before + 2, "phase 3 summons a stone brood")
+	t.check(float(cr.get("dmg_mult", 1.0)) > 1.3, "phase 3 hits harder")
+	t.check(not def.is_empty() and (def["loot"] as Dictionary).has("titan_heart"), "the titan drops its heart")

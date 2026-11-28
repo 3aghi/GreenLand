@@ -76,6 +76,13 @@
    "rarity": "uncommon",
    "stack": 50,
    "weight": 0.4
+  },
+  "titan_heart": {
+   "name_key": "item.titan_heart",
+   "category": "material",
+   "rarity": "epic",
+   "stack": 10,
+   "weight": 0.6
   }
  },
  "resource_nodes": {
@@ -535,6 +542,26 @@
      "gold_coin": 1
     }
    }
+  },
+  "explore_titan_slayer": {
+   "name_key": "quest.explore_titan_slayer",
+   "desc_key": "quest.explore_titan_slayer.desc",
+   "objectives": [
+    {
+     "type": "kill",
+     "types": [
+      "summit_titan"
+     ],
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 600,
+    "items": {
+     "titan_heart": 1,
+     "gold_coin": 3
+    }
+   }
   }
  },
  "abilities": {
@@ -600,6 +627,49 @@
     "damage_mult": 2.0,
     "hit_radius": 2.0
    }
+  },
+  "summit_titan": {
+   "name_key": "creature.summit_titan",
+   "behavior": "hostile",
+   "hp": 900,
+   "speed": 2.4,
+   "damage": 24,
+   "boss": true,
+   "loot": {
+    "coin": 200,
+    "crystal": 8,
+    "gold_ingot": 2,
+    "titan_heart": 1,
+    "golem_core": 2
+   },
+   "tameable": false,
+   "night_only": false,
+   "size": 2.8,
+   "xp": 700,
+   "phases": [
+    {
+     "hp_below": 0.66,
+     "speed_mult": 1.25,
+     "charge": {
+      "range": 16,
+      "min_range": 5,
+      "windup": 1.6,
+      "dash": 14,
+      "cooldown": 9,
+      "damage_mult": 1.8,
+      "hit_radius": 2.4
+     }
+    },
+    {
+     "hp_below": 0.33,
+     "speed_mult": 1.5,
+     "damage_mult": 1.4,
+     "summon": {
+      "type": "rock_golem",
+      "count": 2
+     }
+    }
+   ]
   }
  }
 }

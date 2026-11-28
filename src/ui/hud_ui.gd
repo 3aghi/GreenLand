@@ -270,6 +270,11 @@ func _on_event(ev: Dictionary) -> void:
 	elif t == "world_event":
 		if str(ev.get("player", "")) == client.player_id:
 			EventBus.toast_requested.emit("ui.world_event", [Localization.tr_key("event.%s.%s" % [str(ev.get("event", "")), str(ev.get("phase", "start"))])])
+	elif t == "creature_phase":
+		var boss: Dictionary = client.mirror.creatures.get(str(ev.get("creature", "")), {})
+		var me: Dictionary = client.mirror.players.get(client.player_id, {})
+		if not boss.is_empty() and not me.is_empty() and (boss.get("pos", Vector3.ZERO) as Vector3).distance_to(me.get("pos", Vector3.ZERO)) < 60.0:
+			EventBus.toast_requested.emit("creature.phase_%d" % int(ev.get("phase", 2)), [])
 	elif t == "daily_assigned" and str(ev.get("player", "")) == client.player_id:
 		EventBus.toast_requested.emit("ui.daily_assigned", [])
 	elif t == "daily_done" and str(ev.get("player", "")) == client.player_id:
