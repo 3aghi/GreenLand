@@ -68,6 +68,7 @@ func run(t: TestCtx) -> void:
 	t.check(found.size() >= 3, "landform sites spawn resources for several kinds (%d)" % found.size())
 	run_caves(t)
 	run_rivers(t)
+	run_variety(t)
 
 # Cave mouths: generated from landform cells, registered once, enterable, clearable, on dry land.
 func run_caves(t: TestCtx) -> void:
@@ -137,3 +138,31 @@ func run_rivers(t: TestCtx) -> void:
 		if str(l.get("kind", "")) == "lake": continue
 		if TerrainSampler.river_at(seed, float(l["pos"][0]), float(l["pos"][1])) > 0.0: bad += 1
 	t.check(bad == 0, "no river runs over a landmark (%d)" % bad)
+
+func run_variety(t: TestCtx) -> void:
+	var seed := TerrainSampler.CANON_SEED
+	# a 3 km walk across the heartland shows hills, ponds and rises: count distinct height bands and water patches
+	var bands := {}
+	var wet := 0
+	var n := 0
+	for i in 600:
+		var x := 1500.0 + float(i) * 5.0
+		var h := TerrainSampler.height_at(seed, x, 1800.0)
+		n += 1
+		bands[int(floor(h / 4.0))] = true
+		if h <= 0.0: wet += 1
+	t.check(bands.size() >= 4, "a 3 km walk crosses at least four height bands (%d)" % bands.size())
+	var tints := {}
+	for iz in range(-10, 10):
+		for ix in range(-10, 10):
+			var f := TerrainSampler.landform_cell(seed, ix, iz)
+			if f.is_empty(): continue
+			var c: Vector2 = f["center"]
+			var lt := TerrainSampler.landform_tint(seed, c.x, c.y)
+			if lt.y > 0.0: tints[int(lt.x)] = true
+	t.check(tints.size() >= 4, "landform soil tints cover several kinds (%d)" % tints.size())
+	var dry := true
+	for i in 200:
+		var a := float(i) * 0.5
+		if TerrainSampler.height_at(seed, cos(a) * 150.0, sin(a) * 150.0) <= 0.0: dry = false
+	t.check(dry, "starter surroundings stay dry")

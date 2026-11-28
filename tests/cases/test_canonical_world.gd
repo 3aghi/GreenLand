@@ -66,7 +66,7 @@ func run(t: TestCtx) -> void:
 	var x := 0.0
 	var regions := {}
 	while x > -19500.0:
-		if TerrainSampler.is_water(seed_value, x, 0.0): break
+		if TerrainSampler.island_index_at(seed_value, x, 0.0) < 0: break          # the sea; inland ponds and rivers are not the coast
 		regions[TerrainSampler.region_at(seed_value, x, 0.0)] = true
 		x -= 100.0
 	t.check(x < -12000.0 and x > -19500.0, "Aurelia west coast is 12-19 km from the origin (x=%.0f)" % x)

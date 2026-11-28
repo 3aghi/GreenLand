@@ -84,6 +84,17 @@ static func _vertex_color(world_seed: int, x: float, z: float, h: float, up: flo
 	# Soft large-scale tint so the grass is not one flat colour.
 	var tint := sin(x * 0.11 + z * 0.07) * 0.42 + sin(x * 0.043 - z * 0.09) * 0.38 + sin(x * 0.23 + z * 0.19) * 0.20
 	base = base.lightened(tint * 0.10) if tint > 0.0 else base.darkened(-tint * 0.09)
+	var lt := TerrainSampler.landform_tint(world_seed, x, z)          # each designed landform has its own soil
+	if lt.y > 0.0 and h > 0.55:
+		var soil := Color("#8C9096")
+		match int(lt.x):
+			TerrainSampler.LF_MESA: soil = Color("#C98B5A")
+			TerrainSampler.LF_VALLEY: soil = Color("#3F9A55")
+			TerrainSampler.LF_CRATER: soil = Color("#5E5551")
+			TerrainSampler.LF_TERRACE: soil = Color("#B7C45A")
+		base = base.lerp(soil, lt.y * 0.7)
+	if h > 26.0:
+		base = base.lerp(Color("#F1F5F8"), clampf((h - 26.0) / 8.0, 0.0, 0.9))          # snow caps on the highest summits
 	if h < 0.55:
 		base = base.lerp(Color("#E9D8A6"), clampf((0.55 - h) / 0.55, 0.0, 1.0))
 	if h <= 0.0:

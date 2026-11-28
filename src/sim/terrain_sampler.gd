@@ -227,6 +227,13 @@ static func height_at(world_seed: int, x: float, z: float) -> float:
 		if lf != 0.0:
 			lf *= far * inland
 			h = maxf(h + lf, minf(h, 1.0)) if lf < 0.0 else h + lf          # valleys never drown the land
+		var fm := far * inland
+		if fm > 0.0:
+			var fade := _keep_fade(x, z)
+			var ridge := 1.0 - absf(_noise(world_seed + 61, x, z, 0.0035))          # long ridgelines wander across the land
+			if ridge > 0.9: h += 8.0 * pow((ridge - 0.9) * 10.0, 2.0) * fm * fade
+			var pn := _noise(world_seed + 55, x, z, 0.011)                           # small ponds in hollows
+			if pn > 0.74: h = lerpf(h, -1.1, smoothstep(0.74, 0.84, pn) * fm * fade)
 		var rv := river_at(world_seed, x, z)
 		if rv > 0.0: h = lerpf(h, RIVER_DEPTH, rv * far * inland)          # winding streams run through valleys
 	if i == 0:
@@ -314,6 +321,19 @@ static func _keep_fade(x: float, z: float) -> float:
 		var dk := Vector2(x, z).distance_to(Vector2(ko.x, ko.y))
 		if dk < ko.z: fade = minf(fade, smoothstep(ko.z * 0.55, ko.z, dk))
 	return fade
+
+## Ground-colour hint of the designed landform under a point: Vector2(kind, weight 0..1); (0,0) outside features. Client only.
+static func landform_tint(world_seed: int, x: float, z: float) -> Vector2:
+	if not _ready_flag: warm_up()
+	var ix := floori(x / LF_CELL)
+	var iz := floori(z / LF_CELL)
+	var kind := int(_lf_hash(world_seed, ix, iz, 1) * 8.0)
+	if kind < 2 or kind > 6: return Vector2.ZERO
+	var c := Vector2((float(ix) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 2)) * LF_CELL, (float(iz) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 3)) * LF_CELL)
+	var r := 100.0 + 70.0 * _lf_hash(world_seed, ix, iz, 4)
+	var t := Vector2(x, z).distance_to(c) / r
+	if t >= 1.0: return Vector2.ZERO
+	return Vector2(float(kind), (1.0 - smoothstep(0.55, 1.0, t)) * _keep_fade(x, z))
 
 ## Rivers: every valley holds a winding stream through its centre. Returns 0..1 (1 = river bed) for the point; 0 outside valleys.
 const RIVER_DEPTH := -0.9
