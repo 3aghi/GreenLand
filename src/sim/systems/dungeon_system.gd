@@ -57,20 +57,76 @@ const DUNGEONS := {
 	},
 }
 
+## Definition of a dungeon: a fixed one from DUNGEONS, or a cave generated from a landform cell ("cave_<ix>_<iz>", see cave_def).
+static func def_of(did: String) -> Dictionary:
+	if DUNGEONS.has(did): return DUNGEONS[did]
+	if did.begins_with("cave_"):
+		var parts := did.split("_")
+		if parts.size() == 3 and parts[1].is_valid_int() and parts[2].is_valid_int():
+			return cave_def(int(parts[1]), int(parts[2]), _cave_seed)
+	return {}
+
+static var _cave_seed := 0          # world seed the caves were generated for (set by register_cave; one world per process)
+
+## Landform cells (peaks, mesas, craters) that hide a cave: the mouth sits at the foot of the feature, the chambers 60 m east
+## of it. Difficulty grows with the distance from the start: 2 guardians + a wolf boss near home, golems and wardens far away.
+static func cave_def(ix: int, iz: int, world_seed: int) -> Dictionary:
+	var f := TerrainSampler.landform_cell(world_seed, ix, iz)
+	if f.is_empty(): return {}
+	var c: Vector2 = f["center"]
+	var ang := TAU * TerrainSampler._lf_hash(world_seed, ix, iz, 21)
+	var mouth := c + Vector2(cos(ang), sin(ang)) * float(f["radius"]) * 0.8
+	var far := c.length()
+	var tier := 0 if far < 3000.0 else (1 if far < 9000.0 else 2)
+	var guards: Array = [["skeleton", "shadow_wolf"], ["rock_golem", "skeleton"], ["crystal_sentry", "rock_golem"]][tier]
+	var boss: String = ["black_alpha_wolf", "ancient_golem", "frost_warden"][tier]
+	var loots := [{"coin": 60, "iron_ingot": 3, "bone": 6}, {"coin": 140, "gold_ingot": 1, "crystal": 4}, {"coin": 260, "gold_ingot": 2, "crystal": 8}]
+	var rewards := [{"coin": 10}, {"coin": 25, "crystal": 1}, {"coin": 50, "crystal": 2}]
+	return {
+		"entrance": mouth, "room": mouth + Vector2(60.0, 0.0), "boss": boss, "boss_hp": 160.0 + 140.0 * float(tier),
+		"loot": loots[tier], "cave": true,
+		"rooms": [
+			{"id": "mouth_hall", "encounter": [{"type": guards[0], "count": 2}], "reward": rewards[tier]},
+			{"id": "deep_hall", "encounter": [{"type": guards[0], "count": 1}, {"type": guards[1], "count": 2}], "reward": rewards[tier]},
+		],
+	}
+
+## Registers the cave of a landform cell (entrance marker, doors, exit). Idempotent; called when the landform's chunk is generated.
+static func register_cave(sim: Simulation, ix: int, iz: int) -> String:
+	_cave_seed = sim.world.world_seed
+	var did := "cave_%d_%d" % [ix, iz]
+	var d := cave_def(ix, iz, sim.world.world_seed)
+	if d.is_empty(): return ""
+	var bag: Dictionary = sim.world.flags.get("dungeons", {})
+	if bag.has(did): return did
+	var e: Vector2 = d["entrance"]
+	if TerrainSampler.is_water(sim.world.world_seed, e.x, e.y): return ""
+	for i in rooms_of(did).size() + 1:          # every chamber must stand on dry land
+		var rc := room_center(did, i)
+		if TerrainSampler.is_water(sim.world.world_seed, rc.x, rc.y): return ""
+	bag[did] = {"entrance": _ground(sim, e), "cleared": false, "props": true}
+	sim.world.flags["dungeons"] = bag
+	_place(sim, "dungeon_entrance", bag[did]["entrance"], did)
+	var rooms := rooms_of(did)
+	for i in rooms.size():
+		_place(sim, "dungeon_door", _ground(sim, room_center(did, i) + DOOR_OFFSET), did, i)
+	_place(sim, "dungeon_exit", _ground(sim, room_center(did, boss_room_index(did)) + EXIT_OFFSET), did, boss_room_index(did))
+	return did
+
 const ROOM_SPACING := 26.0      # metres between consecutive room centres (along +x)
 const DOOR_OFFSET := Vector2(9.0, 0.0)
 const EXIT_OFFSET := Vector2(-7.0, 0.0)
 
 ## Rooms of an encounter dungeon (empty for the classic boss-only dungeons).
 static func rooms_of(did: String) -> Array:
-	return (DUNGEONS.get(did, {}) as Dictionary).get("rooms", [])
+	return def_of(did).get("rooms", [])
 
 ## Index of the boss hall: right after the last encounter room (0 for boss-only dungeons).
 static func boss_room_index(did: String) -> int:
 	return rooms_of(did).size()
 
 static func room_center(did: String, index: int) -> Vector2:
-	var base: Vector2 = (DUNGEONS[did] as Dictionary)["room"]
+	var base: Vector2 = def_of(did)["room"]
 	return base + Vector2(ROOM_SPACING * float(index), 0.0)
 
 static func creature_id(did: String, room: int, n: int) -> String:
@@ -102,6 +158,7 @@ func setup(sim: Simulation) -> void:
 ## Creates every dungeon's entrance marker, door and exit structures that do not exist yet. Idempotent, so worlds
 ## saved before a dungeon (or its doors/exits) existed get them on load.
 static func ensure_world(sim: Simulation) -> void:
+	_cave_seed = sim.world.world_seed
 	var bag: Dictionary = sim.world.flags.get("dungeons", {})
 	for did in DUNGEONS:
 		var d: Dictionary = DUNGEONS[did]
@@ -151,9 +208,9 @@ func _cmd_enter(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 			var e: Vector3 = sr["entrance"]
 			if Vector2(pos.x - e.x, pos.z - e.z).length() <= Rules.INTERACT_REACH + 2.0:
 				chosen = "starter_ruins"
-	if chosen.is_empty() or not DUNGEONS.has(chosen):
+	if chosen.is_empty() or def_of(chosen).is_empty():
 		return Simulation.fail("too_far")
-	var def: Dictionary = DUNGEONS[chosen]
+	var def: Dictionary = def_of(chosen)
 	var room: Vector2 = def["room"]
 	player["dungeon"] = chosen
 	player["dungeon_room"] = 0
@@ -186,7 +243,7 @@ static func _spawn_room(sim: Simulation, did: String, index: int) -> void:
 		var boss_id := "boss_" + did
 		var state: Dictionary = sim.world.flags.get("dungeons", {}).get(did, {})
 		if bool(state.get("cleared", false)) or sim.world.creatures.has(boss_id): return
-		var def: Dictionary = DUNGEONS[did]
+		var def: Dictionary = def_of(did)
 		var bhp := float(def.get("boss_hp", 100))
 		sim.world.creatures[boss_id] = {
 			"id": boss_id, "type": str(def.get("boss", "shadow_wolf")), "pos": ground + Vector3(4, 0.5, 0), "hp": bhp, "max_hp": bhp,
@@ -280,7 +337,7 @@ func _cmd_exit(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:
 			if not bool(claimed.get(did, false)):
 				claimed[did] = true
 				player["dungeons_cleared"] = claimed
-				var loot: Dictionary = DUNGEONS.get(did, {}).get("loot", {})
+				var loot: Dictionary = def_of(did).get("loot", {})
 				for item_id in loot:
 					InventoryOps.add(player["inv"], str(item_id), int(loot[item_id]))
 			sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})

@@ -52,7 +52,7 @@ static func read(player: Dictionary, persian: bool = true) -> Dictionary:
 
 func _process(_delta: float) -> void:
 	if client == null: return
-	var st := read(client.mirror.players.get(client.player_id, {}), TranslationServer.get_locale().begins_with("fa"))
+	var st := read(client.mirror.players.get(client.player_id, {}), Localization.language == "fa")
 	visible = bool(st["shown"])
 	if visible and _label.text != str(st["text"]):
 		_label.text = str(st["text"])

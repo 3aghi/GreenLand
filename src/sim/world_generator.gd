@@ -106,6 +106,8 @@ static func _spawn_landform_sites(sim: Simulation, chunk: Vector2i, chunk_size: 
 			var c: Vector2 = f["center"]
 			if c.x < x0 or c.x >= x0 + chunk_size or c.y < z0 or c.y >= z0 + chunk_size: continue
 			if TerrainSampler.island_index_at(ws, c.x, c.y) < 0 or TerrainSampler.is_water(ws, c.x, c.y): continue
+			if int(f["kind"]) in [TerrainSampler.LF_PEAK, TerrainSampler.LF_MESA, TerrainSampler.LF_CRATER] and TerrainSampler._lf_hash(ws, cx, cz, 22) < 0.6:
+				DungeonSystem.register_cave(sim, cx, cz)          # a cave mouth at the foot of the feature
 			var list: Array = LANDFORM_SITES.get(int(f["kind"]), [])
 			for i in list.size():
 				var ang := TAU * (float(i) / float(list.size())) + TerrainSampler._lf_hash(ws, cx, cz, 9)

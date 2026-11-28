@@ -227,6 +227,8 @@ static func height_at(world_seed: int, x: float, z: float) -> float:
 		if lf != 0.0:
 			lf *= far * inland
 			h = maxf(h + lf, minf(h, 1.0)) if lf < 0.0 else h + lf          # valleys never drown the land
+		var rv := river_at(world_seed, x, z)
+		if rv > 0.0: h = lerpf(h, RIVER_DEPTH, rv * far * inland)          # winding streams run through valleys
 	if i == 0:
 		# Legacy starter-basin features (mountain, volcano, lake) keep their exact shape and place.
 		var md := Vector2(x, z).distance_to(MOUNTAIN_CENTER)
@@ -302,12 +304,42 @@ static func landform_at(world_seed: int, x: float, z: float) -> float:
 					var raw := (12.0 + 8.0 * a) * (1.0 - smoothstep(0.0, 1.0, t))
 					delta = lerpf(raw, roundf(raw / 3.5) * 3.5, 0.85)
 			if delta != 0.0:
-				var fade := 1.0
-				for ko in _keepout:          # fade out near landmarks / nests / plots instead of cutting a cliff
-					var dk := Vector2(x, z).distance_to(Vector2(ko.x, ko.y))
-					if dk < ko.z: fade = minf(fade, smoothstep(ko.z * 0.55, ko.z, dk))
-				total += delta * fade
+				total += delta * _keep_fade(x, z)
 	return total
+
+## 0..1: how much a designed feature may show at this point (fades out near landmarks / nests / plots instead of cutting a cliff).
+static func _keep_fade(x: float, z: float) -> float:
+	var fade := 1.0
+	for ko in _keepout:
+		var dk := Vector2(x, z).distance_to(Vector2(ko.x, ko.y))
+		if dk < ko.z: fade = minf(fade, smoothstep(ko.z * 0.55, ko.z, dk))
+	return fade
+
+## Rivers: every valley holds a winding stream through its centre. Returns 0..1 (1 = river bed) for the point; 0 outside valleys.
+const RIVER_DEPTH := -0.9
+static func river_at(world_seed: int, x: float, z: float) -> float:
+	if not _ready_flag: warm_up()
+	var ix := floori(x / LF_CELL)
+	var iz := floori(z / LF_CELL)
+	if int(_lf_hash(world_seed, ix, iz, 1) * 8.0) != LF_VALLEY: return 0.0
+	var c := Vector2((float(ix) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 2)) * LF_CELL, (float(iz) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 3)) * LF_CELL)
+	var r := 100.0 + 70.0 * _lf_hash(world_seed, ix, iz, 4)
+	var rel := Vector2(x, z) - c
+	if rel.length() >= r: return 0.0
+	var ang := TAU * _lf_hash(world_seed, ix, iz, 30)
+	var dir := Vector2(cos(ang), sin(ang))
+	var perp := Vector2(-dir.y, dir.x)
+	var s := rel.dot(dir)
+	var k := 0.035 + 0.02 * _lf_hash(world_seed, ix, iz, 31)
+	var amp := 14.0 + 12.0 * _lf_hash(world_seed, ix, iz, 32)
+	var phase := TAU * _lf_hash(world_seed, ix, iz, 33)
+	var lateral := rel.dot(perp) - amp * sin(s * k + phase)
+	var slope := amp * k * cos(s * k + phase)
+	var dist := absf(lateral) / sqrt(1.0 + slope * slope)
+	var width := 3.2 + 1.8 * _lf_hash(world_seed, ix, iz, 34)
+	var ends := 1.0 - smoothstep(0.7, 0.95, absf(s) / r)          # the stream starts at a spring and ends in a pool
+	var f := (1.0 - smoothstep(width * 0.45, width, dist)) * ends
+	return f * _keep_fade(x, z) if f > 0.0 else 0.0
 
 ## Lumera Sky Isle: a small landing atoll at sea level and sheer sky pillars (flat tops 65-110 m up) with open sea between them.
 ## A heightfield cannot hang in the air, so the pillars rise from the sea; the way up is a flying mount or the airship.

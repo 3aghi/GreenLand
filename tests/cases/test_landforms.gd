@@ -66,3 +66,74 @@ func run(t: TestCtx) -> void:
 			WorldGenerator.generate_chunk(sim, chunk, 32.0)
 			t.check(sim.world.nodes.size() == again, "chunk generation is idempotent")
 	t.check(found.size() >= 3, "landform sites spawn resources for several kinds (%d)" % found.size())
+	run_caves(t)
+	run_rivers(t)
+
+# Cave mouths: generated from landform cells, registered once, enterable, clearable, on dry land.
+func run_caves(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	var sim := Simulation.new(data)
+	var ws := sim.world.world_seed
+	var did := ""
+	var cell := Vector2i.ZERO
+	for iz in range(-8, 9):
+		for ix in range(-8, 9):
+			var f := TerrainSampler.landform_cell(ws, ix, iz)
+			if f.is_empty() or not int(f["kind"]) in [TerrainSampler.LF_PEAK, TerrainSampler.LF_MESA, TerrainSampler.LF_CRATER]: continue
+			if TerrainSampler.island_index_at(ws, (f["center"] as Vector2).x, (f["center"] as Vector2).y) < 0: continue
+			did = DungeonSystem.register_cave(sim, ix, iz)
+			if did != "":
+				cell = Vector2i(ix, iz)
+				break
+		if did != "": break
+	t.check(did != "", "a cave registers on a landform cell")
+	if did == "": return
+	var n := sim.world.structures.size()
+	t.eq(DungeonSystem.register_cave(sim, cell.x, cell.y), did, "registering twice returns the same cave")
+	t.eq(sim.world.structures.size(), n, "no duplicate structures")
+	var rooms := DungeonSystem.rooms_of(did)
+	t.eq(rooms.size(), 2, "cave has two chambers")
+	sim.add_player("r", "Raider")
+	var me: Dictionary = sim.world.players["r"]
+	me["hp"] = 9999.0
+	var ent: Vector3 = sim.world.flags["dungeons"][did]["entrance"]
+	me["pos"] = ent
+	t.check(bool(sim.submit("r", {"type": Ids.CMD_DUNGEON_ENTER}).get("ok", false)), "enter the cave")
+	for i in rooms.size():
+		for k in 12:
+			var c: Dictionary = sim.world.creatures.get(DungeonSystem.creature_id(did, i, k), {})
+			if not c.is_empty(): c["alive"] = false; c["hp"] = 0.0
+		t.check(bool(sim.submit("r", {"type": Ids.CMD_DUNGEON_ADVANCE}).get("ok", false)), "advance past chamber %d" % i)
+	t.check(sim.world.creatures.has("boss_" + did), "boss hall has its boss")
+
+# Rivers: valleys hold a winding stream that is real water, never near the start or a landmark.
+func run_rivers(t: TestCtx) -> void:
+	var seed := TerrainSampler.CANON_SEED
+	var wet := 0
+	var valleys := 0
+	for iz in range(-25, 25):
+		for ix in range(-25, 25):
+			var f := TerrainSampler.landform_cell(seed, ix, iz)
+			if f.is_empty() or int(f["kind"]) != TerrainSampler.LF_VALLEY: continue
+			var c: Vector2 = f["center"]
+			if TerrainSampler.island_index_at(seed, c.x, c.y) < 0 or c.length() < 600.0: continue
+			valleys += 1
+			var found := false
+			for k in 60:
+				var p := c + Vector2(-100.0 + float(k) * 3.4, 0.0)
+				for q in [-20.0, 0.0, 20.0]:
+					if TerrainSampler.river_at(seed, p.x, p.y + q) > 0.8 and TerrainSampler.is_water(seed, p.x, p.y + q): found = true
+			if found: wet += 1
+	t.check(valleys > 5 and wet >= valleys / 2, "most valleys hold a river (%d of %d)" % [wet, valleys])
+	var dry := true
+	for i in 300:
+		var a := float(i) * 0.31
+		if TerrainSampler.height_at(seed, cos(a) * 200.0, sin(a) * 200.0) < 0.5: dry = false
+	t.check(dry, "starter basin has no river")
+	var w := WorldDef.load_default()
+	var bad := 0
+	for l in w.landmarks():
+		if str(l.get("kind", "")) == "lake": continue
+		if TerrainSampler.river_at(seed, float(l["pos"][0]), float(l["pos"][1])) > 0.0: bad += 1
+	t.check(bad == 0, "no river runs over a landmark (%d)" % bad)

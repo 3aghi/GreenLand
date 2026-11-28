@@ -194,3 +194,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## Landform sites
 - `WorldGenerator._spawn_landform_sites`: each landform gets a themed resource cluster beside its centre (peak: crystal/gold/iron; mesa: sunpetal/hive/iron/berries; valley: mushrooms/moss/clay/lupine; crater: amethyst/crystal/glimmer/copper; terrace: apples/roses/berries). Spawned once with the chunk holding the centre (idempotent). Test in test_landforms.gd. Suite 12305/0, check_all OK.
 - Not done yet: cave mouths into dungeons, rivers through valleys.
+
+## Caves and rivers (2026-11-28)
+- Caves: `DungeonSystem.def_of/cave_def/register_cave`. 60% of peaks/mesas/craters hide a cave `cave_<ix>_<iz>`: mouth at the foot of the feature, two chambers + boss hall 60 m east (dry land checked), tier by distance from start (wolves/skeletons -> golems -> frost warden), loot/room rewards like the fixed dungeons. Registered when the landform's chunk is generated (idempotent, uses the normal entrance/door/exit structures). Dungeon banner now follows `Localization.language` (it used the engine locale).
+- Rivers: `TerrainSampler.river_at` carves a winding stream (bed -0.9 m) through every valley, spring to pool, fades near landmarks; real water for swimming/boats/reeds. Tests in test_landforms.gd. Suite 12313/0, check_all OK. Not verified on a phone (water look, swimming in the stream, cave entrance model).
