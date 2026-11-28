@@ -38,6 +38,19 @@ func tick(sim: Simulation, _dt: float) -> void:
 		if not bool(player.get("online", true)): continue
 		scan(sim, str(pid), player)
 
+## Explorer rank 0..5 from the number of region + landform discoveries (thresholds 0, 6, 15, 28, 45, 60).
+const RANK_STEPS := [0, 6, 15, 28, 45, 60]
+static func explorer_count(player: Dictionary) -> int:
+	var n := 0
+	for key in (player.get("codex", {}) as Dictionary).get("seen", {}):
+		if str(key).begins_with("regions:") or str(key).begins_with("landforms:"): n += 1
+	return n
+
+static func explorer_rank(count: int) -> int:
+	var r := 0
+	for i in RANK_STEPS.size(): if count >= int(RANK_STEPS[i]): r = i
+	return r
+
 ## Detects new discoveries for one player. Public so tests and quests can call it directly.
 func scan(sim: Simulation, pid: String, player: Dictionary) -> int:
 	var codex: Dictionary = player.get("codex", {"seen": {}, "milestones": {}})

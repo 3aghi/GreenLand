@@ -73,6 +73,9 @@ func _select(cat: String) -> void:
 	var have := 0
 	for id in ids: if seen.has("%s:%s" % [cat, id]): have += 1
 	_progress.text = "%s: %d / %d" % [title_of(cat), have, ids.size()]
+	if cat == "regions" or cat == "landforms":
+		var count := CodexSystem.explorer_count(me)
+		_progress.text += "   |   " + Localization.tr_key("codex.explorer_rank") % [Localization.tr_key("explorer.rank.%d" % CodexSystem.explorer_rank(count)), count]
 	if cat == "creatures" or cat == "materials":      # icon grid: discovered entries show their own icon, the rest a dimmed "???"
 		var grid := GridContainer.new()
 		grid.columns = 4

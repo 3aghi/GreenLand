@@ -276,5 +276,236 @@
    "ghost_cap_patch": 0.5,
    "name_key": "region.aur_nw_mistwood"
   }
+ },
+ "quests": {
+  "explore_first_heights": {
+   "name_key": "quest.explore_first_heights",
+   "desc_key": "quest.explore_first_heights.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "landforms:peak",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "landforms:mesa",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "landforms:valley",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 120,
+    "items": {
+     "health_potion": 2,
+     "silver_coin": 2
+    }
+   }
+  },
+  "explore_waters_and_caves": {
+   "name_key": "quest.explore_waters_and_caves",
+   "desc_key": "quest.explore_waters_and_caves.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "landforms:river",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "landforms:pond",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "landforms:cave",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 160,
+    "items": {
+     "torch": 5,
+     "silver_coin": 3
+    }
+   }
+  },
+  "explore_summit_seeker": {
+   "name_key": "quest.explore_summit_seeker",
+   "desc_key": "quest.explore_summit_seeker.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "landforms:summit",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "landforms:ridge",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "landforms:crater",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "landforms:terrace",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 260,
+    "items": {
+     "crystal": 3,
+     "gold_coin": 1
+    }
+   }
+  },
+  "explore_aurelia_wide": {
+   "name_key": "quest.explore_aurelia_wide",
+   "desc_key": "quest.explore_aurelia_wide.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "regions:aur_whisper_pines",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "regions:aur_lakeland",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "regions:aur_amber_fields",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "regions:aur_greywind_hills",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "regions:aur_cinder_hills",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 240,
+    "items": {
+     "health_potion": 3,
+     "silver_coin": 4
+    }
+   }
+  },
+  "explore_frozen_north": {
+   "name_key": "quest.explore_frozen_north",
+   "desc_key": "quest.explore_frozen_north.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "regions:bor_frost_marsh",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "regions:bor_pale_forest",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "regions:bor_iron_ridges",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "regions:bor_glacier_basin",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 360,
+    "items": {
+     "frost_salt": 3,
+     "gold_coin": 1
+    }
+   }
+  },
+  "explore_burning_south": {
+   "name_key": "quest.explore_burning_south",
+   "desc_key": "quest.explore_burning_south.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "regions:pyr_dune_sea",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "regions:pyr_oasis_belt",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "regions:pyr_ember_range",
+     "count": 1
+    },
+    {
+     "type": "codex",
+     "key": "regions:pyr_crystal_wild",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 420,
+    "items": {
+     "crystal": 4,
+     "gold_coin": 2
+    }
+   }
+  },
+  "explore_cave_conqueror": {
+   "name_key": "quest.explore_cave_conqueror",
+   "desc_key": "quest.explore_cave_conqueror.desc",
+   "objectives": [
+    {
+     "type": "codex",
+     "key": "landforms:cave_cleared",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 200,
+    "items": {
+     "health_potion": 3,
+     "gold_coin": 1
+    }
+   }
+  },
+  "explore_wanderers_brew": {
+   "name_key": "quest.explore_wanderers_brew",
+   "desc_key": "quest.explore_wanderers_brew.desc",
+   "objectives": [
+    {
+     "type": "craft",
+     "recipe": "wanderers_elixir",
+     "count": 1
+    }
+   ],
+   "rewards": {
+    "xp": 300,
+    "items": {
+     "wanderers_elixir": 1,
+     "gold_coin": 1
+    }
+   }
+  }
  }
 }

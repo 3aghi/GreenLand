@@ -67,3 +67,9 @@ func run(t: TestCtx) -> void:
 	# the elixir needs resources from three different regions
 	var rec: Dictionary = data.get_def("recipes", "wanderers_elixir")
 	t.check(not rec.is_empty() and (rec["inputs"] as Dictionary).size() == 4, "wanderer's elixir recipe exists")
+	# ranks and explorer quests
+	t.eq(CodexSystem.explorer_rank(0), 0, "no discoveries: rank 0")
+	t.eq(CodexSystem.explorer_rank(15), 2, "15 discoveries: rank 2")
+	t.eq(CodexSystem.explorer_rank(200), 5, "many discoveries: top rank")
+	for qid in ["explore_first_heights", "explore_waters_and_caves", "explore_summit_seeker", "explore_aurelia_wide", "explore_frozen_north", "explore_burning_south", "explore_cave_conqueror", "explore_wanderers_brew"]:
+		t.check(not data.get_def("quests", qid).is_empty(), "quest %s exists" % qid)

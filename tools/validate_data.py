@@ -216,8 +216,10 @@ def main():
             if kind == "level": continue
             if kind == "codex":
                 cat, _, cid = str(o.get("key", "")).partition(":")
-                pool = {"materials": items, "creatures": t["creatures"], "biomes": t["biomes"]}.get(cat)
-                if cat not in ("materials", "creatures", "biomes", "places", "dungeons") or not cid:
+                world_regions = {r["id"] for r in json.load(open(ROOT / "data" / "world.json"))["regions"]}
+                landform_kinds = {"peak", "mesa", "valley", "crater", "terrace", "river", "pond", "summit", "ridge", "cave", "cave_cleared"}
+                pool = {"materials": items, "creatures": t["creatures"], "biomes": t["biomes"], "regions": world_regions, "landforms": landform_kinds}.get(cat)
+                if cat not in ("materials", "creatures", "biomes", "places", "dungeons", "regions", "landforms") or not cid:
                     err(f"quests.{qid}: bad codex key {o.get('key')}")
                 elif pool is not None and cid not in pool:
                     err(f"quests.{qid}: codex key references unknown {cat} id {cid}")
