@@ -209,3 +209,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 
 ## Explorer quests and ranks
 - 8 quests in gl_explorer.json (heights, water and dark, summit seeker, Aurelia/Borealis/Pyrrhos region tours, cave conqueror, wanderer's brew) using the existing `codex` objective type; validate_data now knows `regions:` and `landforms:` codex keys. `CodexSystem.explorer_rank/explorer_count` (6 ranks) shown in the codex tabs Regions/Explorations. Suite 12439/0, check_all OK.
+
+## New moves + crag ram (2026-11-28; owner: no weather, want mechanics/cool moves)
+- Abilities (data/modules/gl_explorer.json, code in AbilitySystem): `grapple_hook` (lvl 12: hooks the highest ledge within 32 m ahead and pulls the player up; fails with `no_anchor` without cooldown), `leap_slam` (lvl 22: 8 m leap + landing shockwave), `shadow_step` (lvl 35: appears behind the target, strength 6 s). They show up in the skill-slot picker automatically.
+- Creature `crag_ram` (rocky_hills / frost_highlands, tameable, horn drop): telegraphed CHARGE (`def.charge`, CreatureAiSystem._charge_think): 1.4 s wind-up standing still with event `creature_charge` (VfxManager draws a red strip on the ground), then rushes 13 m along the locked line; standing in it = 2x damage, sidestepping = miss and the ram overshoots. Any creature can get a charge by adding the `charge` block.
+- Tests: tests/cases/test_gl_moves.gd. Suite 12537/0, check_all OK. Not verified on a phone (strip look, skill icons: hand / chevrons / eye).

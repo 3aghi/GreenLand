@@ -186,10 +186,37 @@ func _update_status_effects(effects_value: Variant) -> void:
 			floating_text(_player_position() + Vector3(0, 1.3, 0), "%s ENDED" % str(effect_id).to_upper(), Color("#C8D4E4"))
 	_active_effects = effects.duplicate(true)
 
+## Telegraph of a charging creature: a red strip on the ground along the locked line that lingers for the wind-up, so the
+## player can see where to sidestep.
+func _charge_warning(ev: Dictionary) -> void:
+	if client == null: return
+	var cr: Dictionary = client.mirror.creatures.get(str(ev.get("creature", "")), {})
+	if cr.is_empty(): return
+	var origin: Vector3 = cr.get("pos", Vector3.ZERO)
+	var dir: Vector2 = ev.get("dir", Vector2(0, -1))
+	var length := float(ev.get("dash", 13.0))
+	var strip := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(1.8, 0.05, length)
+	strip.mesh = box
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(1.0, 0.15, 0.1, 0.35)
+	strip.material_override = mat
+	add_child(strip)
+	strip.global_position = origin + Vector3(dir.x, 0.0, dir.y) * length * 0.5 + Vector3(0, 0.12, 0)
+	strip.rotation.y = atan2(-dir.x, -dir.y)
+	var tween := create_tween()
+	tween.tween_property(mat, "albedo_color:a", 0.75, 1.3)
+	tween.tween_callback(strip.queue_free)
+
 func _on_event(ev: Dictionary) -> void:
 	if client == null:
 		return
 	match str(ev.get("type", "")):
+		"creature_charge":
+			if str(ev.get("phase", "")) == "windup": _charge_warning(ev)
 		Ids.EVT_NODE_DAMAGED:
 			var node_id := str(ev.get("node", ""))
 			spark(_node_position(node_id) + Vector3.UP)

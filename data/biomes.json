@@ -89,6 +89,7 @@
       "fog_truffle_patch": 0.1
     },
     "creatures": {
+    "crag_ram": 0.9,
       "tusk_boar": 2,
       "brown_bear": 0.6,
       "rock_golem": 0.5,
@@ -210,6 +211,7 @@
       "stormglass_geode": 0.08
     },
     "creatures": {
+    "crag_ram": 0.6,
       "frost_lynx": 1.1,
       "brown_bear": 0.25,
       "shadow_wolf": 0.45,

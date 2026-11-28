@@ -79,6 +79,9 @@ func tick(sim: Simulation, _dt: float) -> void:
 		elif not should_chase:
 			if bool(def.get("wander", false)) and not bool(creature.get("tamed", false)): _wander(sim, str(cid), creature, def, medium)
 			continue
+		var charge: Dictionary = def.get("charge", {})
+		if not charge.is_empty() and not bool(creature.get("tamed", false)) and not near_safe and should_chase:
+			if _charge_think(sim, str(cid), creature, def, charge, target_id, player, delta, distance): continue
 		if near_safe and distance <= MELEE_RANGE and not bool(creature.get("tamed", false)):
 			continue  # do not attack while player is near fire/hearth
 		if distance <= MELEE_RANGE and not bool(creature.get("tamed", false)) and behavior != "passive":
@@ -143,10 +146,10 @@ func _nearest_player(sim: Simulation, creature: Dictionary) -> String:
 			best = str(pid)
 	return best
 
-func _attack_player(sim: Simulation, creature_id: String, creature: Dictionary, def: Dictionary, pid: String, player: Dictionary) -> void:
-	if sim.world.tick < int(creature.get("next_attack_tick", 0)): return
+func _attack_player(sim: Simulation, creature_id: String, creature: Dictionary, def: Dictionary, pid: String, player: Dictionary, mult: float = 1.0, force: bool = false) -> void:
+	if not force and sim.world.tick < int(creature.get("next_attack_tick", 0)): return
 	var stats := EquipmentSystem.stats_of(sim, pid)
-	var damage := maxf(1.0, float(def.get("damage", 1)) - StatusEffectSystem.armor_after_curse(player, float(stats.armor)) - float(player.get("petui_defense_bonus", 0.0)))
+	var damage := maxf(1.0, float(def.get("damage", 1)) * mult - StatusEffectSystem.armor_after_curse(player, float(stats.armor)) - float(player.get("petui_defense_bonus", 0.0)))
 	if float(def.get("curse_s", 0.0)) > 0.0: StatusEffectSystem.apply(sim, pid, "cursed", float(def["curse_s"]))
 	player["hp"] = maxf(0.0, float(player.get("hp", 0.0)) - damage)
 	var chest: String = str(player.get("equip", {}).get("chest", ""))
@@ -184,3 +187,46 @@ func _wander(sim: Simulation, cid: String, creature: Dictionary, def: Dictionary
 	if sim.rng.randf() < 0.12: creature["swim_y"] = lerpf(-1.0, Seabed.height_at(sim.world.world_seed, nx, nz) + 1.0, sim.rng.randf())
 	creature["pos"] = CreatureMedium.place(creature, def, sim.world.world_seed, nx, nz)
 	sim.emit_event({"type": Ids.EVT_CREATURE_MOVED, "creature": cid, "pos": creature["pos"]})
+
+
+## Charge attack (def["charge"] = {range, min_range, windup, dash, cooldown, damage_mult}): the creature lowers its head and stands
+## still for `windup` seconds (telegraph, event "creature_charge" phase windup), then rushes `dash` m along the line it locked at the
+## start. Anyone still on that line is hit hard; sidestepping makes it overshoot, which is the opening to strike back.
+## Returns true when the creature spent this think on the charge.
+func _charge_think(sim: Simulation, cid: String, creature: Dictionary, def: Dictionary, charge: Dictionary, pid: String, player: Dictionary, delta: Vector2, distance: float) -> bool:
+	var st: Dictionary = creature.get("charge_state", {})
+	if not st.is_empty():
+		if sim.world.tick < int(st["go_tick"]): return true
+		var dir: Vector2 = st["dir"]
+		var from: Vector3 = creature.get("pos", Vector3.ZERO)
+		var medium := CreatureMedium.medium_of(def)
+		var end := Vector2(from.x, from.z)
+		var travelled := 0.0
+		var dash := float(charge.get("dash", 12.0))
+		while travelled < dash:
+			var nxt := end + dir * 1.0
+			if not CreatureMedium.can_enter(medium, sim.world.world_seed, nxt.x, nxt.y): break
+			end = nxt
+			travelled += 1.0
+		creature["pos"] = CreatureMedium.place(creature, def, sim.world.world_seed, end.x, end.y)
+		sim.emit_event({"type": Ids.EVT_CREATURE_MOVED, "creature": cid, "pos": creature["pos"]})
+		sim.emit_event({"type": "creature_charge", "creature": cid, "phase": "release"})
+		var pp: Vector3 = player.get("pos", Vector3.ZERO)
+		var line_dist := _distance_to_segment(Vector2(pp.x, pp.z), Vector2(from.x, from.z), end)
+		if line_dist <= float(charge.get("hit_radius", 2.0)) and not bool(player.get("climbing", false)):
+			_attack_player(sim, cid, creature, def, pid, player, float(charge.get("damage_mult", 2.0)), true)
+		creature.erase("charge_state")
+		creature["charge_ready"] = sim.world.tick + int(float(charge.get("cooldown", 8.0)) * Simulation.TICK_RATE)
+		creature["next_attack_tick"] = sim.world.tick + Simulation.TICK_RATE * 2
+		return true
+	if distance < float(charge.get("min_range", 5.0)) or distance > float(charge.get("range", 14.0)): return false
+	if sim.world.tick < int(creature.get("charge_ready", 0)): return false
+	creature["charge_state"] = {"go_tick": sim.world.tick + int(float(charge.get("windup", 1.4)) * Simulation.TICK_RATE), "dir": delta.normalized()}
+	sim.emit_event({"type": "creature_charge", "creature": cid, "phase": "windup", "dir": delta.normalized(), "dash": float(charge.get("dash", 12.0))})
+	return true
+
+static func _distance_to_segment(p: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab := b - a
+	var len2 := ab.length_squared()
+	if len2 < 0.0001: return p.distance_to(a)
+	return p.distance_to(a + ab * clampf((p - a).dot(ab) / len2, 0.0, 1.0))

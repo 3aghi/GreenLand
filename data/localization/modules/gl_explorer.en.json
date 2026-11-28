@@ -99,5 +99,14 @@
  "explorer.rank.3": "Trailblazer",
  "explorer.rank.4": "Cartographer",
  "explorer.rank.5": "Worldwalker",
- "codex.explorer_rank": "Explorer rank: %s (%d discoveries)"
+ "codex.explorer_rank": "Explorer rank: %s (%d discoveries)",
+ "ability.grapple_hook": "Grappling Hook",
+ "ability.grapple_hook.desc": "Hook the highest ledge ahead (up to 32 m) and swing up onto it. Perfect for peaks and mesas.",
+ "ability.leap_slam": "Leap Slam",
+ "ability.leap_slam.desc": "Leap 8 m forward and shake the ground where you land.",
+ "ability.shadow_step": "Shadow Step",
+ "ability.shadow_step.desc": "Vanish and appear behind a nearby enemy, empowered for 6 seconds.",
+ "reject.no_anchor": "Nothing to hook onto ahead of you.",
+ "item.ram_horn": "Ram horn",
+ "creature.crag_ram": "Crag ram"
 }

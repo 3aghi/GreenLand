@@ -104,7 +104,7 @@ const _KIND := {
 	"woolpuff": "quad", "sheep": "quad", "tusk_boar": "quad", "gl_forest_boar": "quad", "boar": "quad", "pig": "quad",
 	"shadow_wolf": "quad", "grey_wolf": "quad", "wolf": "quad", "gl_fox": "quad", "rabbit": "quad", "cow": "quad", "bull": "quad",
 	"brown_horse": "quad", "white_horse": "quad", "horse": "quad", "sky_stag": "quad", "gl_deer": "quad", "gl_moose": "quad",
-	"gl_goat": "quad", "brown_bear": "quad", "frost_lynx": "quad",
+	"gl_goat": "quad", "crag_ram": "quad", "brown_bear": "quad", "frost_lynx": "quad",
 	"chicken": "bird", "gl_owl": "bird", "gl_swan": "bird", "cinder_hawk": "bird",
 	"night_slime": "slime", "rock_golem": "golem", "gl_crystal_golem": "golem", "ancient_golem": "golem",
 	"imp": "imp", "skeleton": "skeleton", "hearth_valkyrie": "valkyrie", "gl_scorpion": "scorpion", "giant_scorpion": "scorpion", "lava_hound": "quad", "chimera": "chimera", "juvenile_chimera": "chimera", "gl_turtle": "turtle", "mossback_turtle": "turtle",
@@ -204,6 +204,10 @@ static func _quad_spec(id: String) -> Dictionary:
 		"gl_goat":
 			sp.merge({"coat": Color("#E2D9C4"), "belly": Color("#F3EEDF"), "legc": Color("#7A6C5A"), "bl": 0.4, "bh": 0.22, "bw": 0.16, "legl": 0.4, "legt": 0.045,
 				"neck_ang": 0.8, "nl": 0.22, "hw": 0.09, "hh": 0.11, "hl": 0.22, "sl": 0.12, "ear": "side", "tail": "short_up", "horns": "goat", "beard": Color("#CFC4AC"), "muzzle": Color("#B8AC98")}, true)
+		"crag_ram":
+			sp.merge({"coat": Color("#B9AE9A"), "belly": Color("#D8CFBD"), "legc": Color("#5E5448"), "bl": 0.62, "bh": 0.34, "bw": 0.26, "legl": 0.5, "legt": 0.06,
+				"neck_ang": 0.5, "nl": 0.2, "nw": 0.16, "hw": 0.14, "hh": 0.15, "hl": 0.3, "sl": 0.15, "ear": "side", "tail": "short_up", "horns": "curved",
+				"muzzle": Color("#8C8070"), "hoof_col": Color("#2E2822")}, true)
 		"brown_bear":
 			sp.merge({"coat": Color("#5E3C24"), "belly": Color("#6E4A2F"), "legc": Color("#4B2F1C"), "bl": 0.85, "bh": 0.5, "bw": 0.44, "legl": 0.62, "legt": 0.15,
 				"neck_ang": 0.1, "nl": 0.2, "nw": 0.3, "hw": 0.22, "hh": 0.22, "hl": 0.4, "sl": 0.2, "ear": "round", "tail": "stub", "hoof": false, "hump": 0.9, "head_pitch": -0.3,
