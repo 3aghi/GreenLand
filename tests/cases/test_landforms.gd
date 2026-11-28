@@ -45,3 +45,24 @@ func run(t: TestCtx) -> void:
 	for i in 20000: acc += TerrainSampler.landform_at(seed, float(i) * 7.3, float(i) * 3.1)
 	var ms := float(Time.get_ticks_usec() - t0) / 1000.0
 	t.check(ms < 800.0, "landform_at is cheap (%.0f ms per 20k)" % ms)
+	# every landform carries a resource site, spawned once with its chunk
+	var data := GameData.new()
+	data.load_all()
+	var sim := Simulation.new(data)
+	sim.add_player("me", "Me")
+	sim.step()
+	var found := {}
+	for iz in range(-6, 7):
+		for ix in range(-6, 7):
+			var f := TerrainSampler.landform_cell(sim.world.world_seed, ix + 4, iz + 4)
+			if f.is_empty(): continue
+			var c: Vector2 = f["center"]
+			if TerrainSampler.island_index_at(sim.world.world_seed, c.x, c.y) < 0 or TerrainSampler.is_water(sim.world.world_seed, c.x, c.y): continue
+			var chunk := Vector2i(floori(c.x / 32.0), floori(c.y / 32.0))
+			var before := sim.world.nodes.size()
+			WorldGenerator.generate_chunk(sim, chunk, 32.0)
+			if not found.has(int(f["kind"])) and sim.world.nodes.size() > before: found[int(f["kind"])] = true
+			var again := sim.world.nodes.size()
+			WorldGenerator.generate_chunk(sim, chunk, 32.0)
+			t.check(sim.world.nodes.size() == again, "chunk generation is idempotent")
+	t.check(found.size() >= 3, "landform sites spawn resources for several kinds (%d)" % found.size())

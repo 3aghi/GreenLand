@@ -63,6 +63,7 @@ static func generate_chunk(sim: Simulation, chunk: Vector2i, chunk_size: float) 
 					break
 			if selected.is_empty(): selected = str(weights.keys()[0])
 			sim.spawn_node(selected, Vector3(x, TerrainSampler.height_at(sim.world.world_seed, x, z), z), mid)
+	_spawn_landform_sites(sim, chunk, chunk_size, mid)
 	generated[key] = true
 	sim.world.flags["generated_chunks"] = generated
 
@@ -78,3 +79,38 @@ static func ensure_around(sim: Simulation, pos: Vector3, radius: int, chunk_size
 static func _unit(seed: int, x: int, z: int, cx: int, cz: int, salt: int) -> float:
 	var value := sin(float(seed) * 0.001 + float(x * 127 + z * 311 + cx * 719 + cz * 997 + salt * 1597)) * 43758.5453
 	return value - floor(value)
+
+
+## Landform sites: every designed landform (TerrainSampler.landform_cell) carries a small cluster of resources that fits it, so
+## climbing a peak, crossing a mesa or entering a crater is worth the walk. Deterministic; spawned with the chunk that holds the centre.
+const LANDFORM_SITES := {
+	TerrainSampler.LF_PEAK: ["crystal_node", "crystal_node", "gold_vein", "iron_vein"],
+	TerrainSampler.LF_MESA: ["sunpetal_patch", "sunpetal_patch", "beehive", "iron_vein", "berry_bush"],
+	TerrainSampler.LF_VALLEY: ["spotted_mushroom_patch", "mushroom_patch", "moss_patch", "clay_bank", "lupine_patch"],
+	TerrainSampler.LF_CRATER: ["amethyst_bud_patch", "amethyst_bud_patch", "crystal_node", "glimmer_mushroom_patch", "copper_vein"],
+	TerrainSampler.LF_TERRACE: ["apple_tree", "apple_tree", "rose_patch", "berry_bush", "daisy_patch"],
+}
+
+static func _spawn_landform_sites(sim: Simulation, chunk: Vector2i, chunk_size: float, mid: int) -> void:
+	var ws := sim.world.world_seed
+	var x0 := float(chunk.x) * chunk_size
+	var z0 := float(chunk.y) * chunk_size
+	var cx0 := floori(x0 / TerrainSampler.LF_CELL)
+	var cz0 := floori(z0 / TerrainSampler.LF_CELL)
+	var cx1 := floori((x0 + chunk_size) / TerrainSampler.LF_CELL)
+	var cz1 := floori((z0 + chunk_size) / TerrainSampler.LF_CELL)
+	for cz in range(cz0, cz1 + 1):
+		for cx in range(cx0, cx1 + 1):
+			var f := TerrainSampler.landform_cell(ws, cx, cz)
+			if f.is_empty(): continue
+			var c: Vector2 = f["center"]
+			if c.x < x0 or c.x >= x0 + chunk_size or c.y < z0 or c.y >= z0 + chunk_size: continue
+			if TerrainSampler.island_index_at(ws, c.x, c.y) < 0 or TerrainSampler.is_water(ws, c.x, c.y): continue
+			var list: Array = LANDFORM_SITES.get(int(f["kind"]), [])
+			for i in list.size():
+				var ang := TAU * (float(i) / float(list.size())) + TerrainSampler._lf_hash(ws, cx, cz, 9)
+				var rad := 3.0 + 7.0 * TerrainSampler._lf_hash(ws, cx, cz, 10 + i)
+				if int(f["kind"]) == TerrainSampler.LF_CRATER: rad += float(f["radius"]) * 0.12
+				var p := c + Vector2(cos(ang), sin(ang)) * rad
+				if TerrainSampler.is_water(ws, p.x, p.y): continue
+				sim.spawn_node(str(list[i]), Vector3(p.x, TerrainSampler.height_at(ws, p.x, p.y), p.y), mid)

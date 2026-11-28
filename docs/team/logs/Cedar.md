@@ -190,3 +190,7 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## Designed landforms (2026-11-28)
 - Owner: world should be a "designed" land, not random; different sights wherever you walk. `TerrainSampler.landform_at/landform_cell`: 480 m cells, each gentle or holding one feature (peak, mesa with flat top, valley, crater with rim+basin, stepped terrace); centre/size from a hash of (seed, cell); one cell per query (≈2 µs). Added only beyond the starter basin (far/inland masks); valleys never create water; fades out near landmarks, habitats and build plots (`_keepout`). Tall peaks become rocky_hills (>9 m) / frost_highlands (>30 m) in meadow/pine regions, so resources and creatures change too. Test: tests/cases/test_landforms.gd. Suite 12195/0, check_all OK. Not verified on a phone.
 - Ideas next: cave mouths at mesa/peak bases leading to dungeons, rivers carved through valleys, per-landform landmarks.
+
+## Landform sites
+- `WorldGenerator._spawn_landform_sites`: each landform gets a themed resource cluster beside its centre (peak: crystal/gold/iron; mesa: sunpetal/hive/iron/berries; valley: mushrooms/moss/clay/lupine; crater: amethyst/crystal/glimmer/copper; terrace: apples/roses/berries). Spawned once with the chunk holding the centre (idempotent). Test in test_landforms.gd. Suite 12305/0, check_all OK.
+- Not done yet: cave mouths into dungeons, rivers through valleys.
