@@ -258,22 +258,37 @@ func _side_angle(rng: RandomNumberGenerator, i: int, count: int) -> float:
 	return PI
 
 func _build_lotus_pond() -> void:
+	# The lotus (and its lily pads, ~1.1 m wide) is a WATER plant: it needs a pond wider than the pads, standing clear of the
+	# lawn, otherwise the pads read as lying on grass.
+	var centre := Vector3(-1.5, -0.2, 1.6)
+	var radius := 1.0
 	var pond := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
-	disc.top_radius = 0.5
-	disc.bottom_radius = 0.5
-	disc.height = 0.02
-	disc.radial_segments = 28
+	disc.top_radius = radius
+	disc.bottom_radius = radius
+	disc.height = 0.06
+	disc.radial_segments = 36
 	pond.mesh = disc
-	var water := _mat(Color(0.2, 0.55, 0.85, 0.85), 0.15, 0.1)
+	var water := _mat(Color(0.16, 0.5, 0.78, 0.92), 0.1, 0.1)
 	water.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	pond.material_override = water
-	pond.position = Vector3(-1.45, -0.19, 1.55)
+	pond.position = centre + Vector3(0, 0.03, 0)
 	pond.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(pond)
-	var lotus := FloraKit.build("moon_lotus", 0.5)
+	var rim := MeshInstance3D.new()
+	var ring := TorusMesh.new()
+	ring.inner_radius = radius - 0.02
+	ring.outer_radius = radius + 0.12
+	ring.rings = 36
+	ring.ring_segments = 8
+	rim.mesh = ring
+	rim.material_override = _mat(Color(0.45, 0.43, 0.4), 0.9, 0.0)
+	rim.position = centre + Vector3(0, 0.05, 0)
+	rim.scale = Vector3(1, 0.5, 1)
+	add_child(rim)
+	var lotus := FloraKit.build("moon_lotus", 0.55)
 	if lotus != null:
-		lotus.position = Vector3(-1.45, -0.18, 1.55)
+		lotus.position = centre + Vector3(0, 0.07, 0)
 		lotus.rotation_degrees.y = 35.0
 		add_child(lotus)
 

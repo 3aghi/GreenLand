@@ -183,3 +183,6 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## AI stuck at spawn point (client view)
 - Cause: `AiPlayerSystem.spawn` moved the AI next to its owner after `add_player` without any event, so clients kept its avatar at the origin until it first moved.
 - Fix: spawn emits `EVT_PLAYER_TELEPORT` with the final position; `WorldView` snaps remote avatars on teleport (no long glide). Test in `test_ai_players.gd`. Suite 12189/0, check_all OK. Not verified on a real phone.
+
+## Lobby lotus pond
+- Owner: the red lotus (moon_lotus, a water plant with lily pads) looked like it stood on land, also in the lobby. The model file is fine; the lobby pond was only 0.5 m wide and mostly under the lawn, so the 1.1 m wide pads lay on grass. Pond is now 2 m wide with a stone rim, raised above the lawn. In-world moonbloom nodes are already water-only (world generator skips water_plant, SeabedNodesSystem removes stranded ones; test_seabed_nodes). Not verified on a real phone.
