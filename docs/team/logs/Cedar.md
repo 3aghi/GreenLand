@@ -220,3 +220,4 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 
 ## Terrain speed pass (2026-11-29)
 - Designed landforms had doubled `height_at` (12.6 -> 25.7 µs). Now: per-cell feature cache (`_lf_info`), keep-out lookup through a 256 m grid (`_keep_grid`), keep-out fade only computed when a ridge/pond is actually present -> 19.8 µs. Same heights (suite 12564/0). Further idea: cache heights per chunk vertex grid in TerrainMeshBuilder.
+- TerrainMeshBuilder.build_chunk: heights sampled once on a padded grid, normals from grid differences (5 -> 1 height_at per vertex): chunk build 148 -> 53 ms on the dev box (seams stay exact; normals use the vertex step instead of 0.8 m, slightly softer).

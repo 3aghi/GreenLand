@@ -26,14 +26,23 @@ static func build_chunk(world_seed: int, chunk: Vector2i) -> ArrayMesh:
 	normals.resize(count * count)
 	colors.resize(count * count)
 	uvs.resize(count * count)
+	# Heights once for a grid padded by one vertex, normals by central differences on that grid (a neighbouring chunk samples the
+	# same absolute points, so seams stay exact) - one height_at per vertex instead of five.
+	var pad := count + 2
+	var heights := PackedFloat32Array()
+	heights.resize(pad * pad)
+	for z in pad:
+		for x in pad:
+			heights[z * pad + x] = TerrainSampler.height_at(world_seed, origin.x + float(x - 1) * STEP, origin.y + float(z - 1) * STEP)
 	for z in count:
 		for x in count:
 			var wx := origin.x + float(x) * STEP
 			var wz := origin.y + float(z) * STEP
-			var h := TerrainSampler.height_at(world_seed, wx, wz)
+			var pi := (z + 1) * pad + (x + 1)
+			var h := heights[pi]
 			var i := z * count + x
 			vertices[i] = Vector3(wx, h, wz)
-			normals[i] = _normal(world_seed, wx, wz)
+			normals[i] = Vector3(heights[pi - 1] - heights[pi + 1], 2.0 * STEP, heights[pi - pad] - heights[pi + pad]).normalized()
 			colors[i] = _vertex_color(world_seed, wx, wz, h, normals[i].y)
 			uvs[i] = Vector2(wx, wz) * 0.08
 	for z in steps:
