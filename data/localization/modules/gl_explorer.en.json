@@ -114,5 +114,8 @@
  "creature.phase_2": "The Titan roars and begins to charge!",
  "creature.phase_3": "The Titan calls its stone brood!",
  "quest.explore_titan_slayer": "Titan Slayer",
- "quest.explore_titan_slayer.desc": "The tallest peaks are guarded by a Summit Titan. Hook your way up, dodge its charge and bring it down."
+ "quest.explore_titan_slayer.desc": "The tallest peaks are guarded by a Summit Titan. Hook your way up, dodge its charge and bring it down.",
+ "node.ruined_cache": "Ruined cache",
+ "node.abandoned_pack": "Abandoned pack",
+ "node.rune_stone": "Rune stone"
 }

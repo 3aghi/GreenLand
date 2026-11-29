@@ -67,9 +67,25 @@ func run(t: TestCtx) -> void:
 	# the elixir needs resources from three different regions
 	var rec: Dictionary = data.get_def("recipes", "wanderers_elixir")
 	t.check(not rec.is_empty() and (rec["inputs"] as Dictionary).size() == 4, "wanderer's elixir recipe exists")
+	run_wayside(t)
 	# ranks and explorer quests
 	t.eq(CodexSystem.explorer_rank(0), 0, "no discoveries: rank 0")
 	t.eq(CodexSystem.explorer_rank(15), 2, "15 discoveries: rank 2")
 	t.eq(CodexSystem.explorer_rank(200), 5, "many discoveries: top rank")
 	for qid in ["explore_first_heights", "explore_waters_and_caves", "explore_summit_seeker", "explore_aurelia_wide", "explore_frozen_north", "explore_burning_south", "explore_cave_conqueror", "explore_wanderers_brew"]:
 		t.check(not data.get_def("quests", qid).is_empty(), "quest %s exists" % qid)
+
+func run_wayside(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	var sim := Simulation.new(data)
+	sim.add_player("e", "E")
+	var types := {}
+	for cz in range(60, 100):
+		for cx in range(60, 100): WorldGenerator.generate_chunk(sim, Vector2i(cx, cz), 32.0)
+	for id in sim.world.nodes:
+		var ty := str(sim.world.nodes[id].get("type", ""))
+		if ty in WorldGenerator.WAYSIDE: types[ty] = (types.get(ty, 0) as int) + 1
+	t.check(types.size() == 3, "all three wayside discoveries appear (%s)" % str(types))
+	for nid in ["ruined_cache", "abandoned_pack", "rune_stone"]:
+		t.check(NodeModels.make(nid) != null, "%s has a model" % nid)

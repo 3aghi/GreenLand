@@ -154,6 +154,30 @@
    "respawn_seconds": 600,
    "tool": "",
    "tool_tier": 0
+  },
+  "ruined_cache": {
+   "name_key": "node.ruined_cache",
+   "loot_table": "loot_ruined_cache",
+   "hits": 1,
+   "respawn_seconds": 3600,
+   "tool": "",
+   "tool_tier": 0
+  },
+  "abandoned_pack": {
+   "name_key": "node.abandoned_pack",
+   "loot_table": "loot_abandoned_pack",
+   "hits": 1,
+   "respawn_seconds": 2400,
+   "tool": "",
+   "tool_tier": 0
+  },
+  "rune_stone": {
+   "name_key": "node.rune_stone",
+   "loot_table": "loot_rune_stone",
+   "hits": 3,
+   "respawn_seconds": 3000,
+   "tool": "",
+   "tool_tier": 0
   }
  },
  "loot_tables": {
@@ -256,6 +280,96 @@
      "min": 1,
      "max": 2,
      "chance": 0.9
+    }
+   ]
+  },
+  "loot_ruined_cache": {
+   "entries": [
+    {
+     "item": "coin",
+     "min": 8,
+     "max": 25,
+     "chance": 1.0
+    },
+    {
+     "item": "silver_coin",
+     "min": 1,
+     "max": 2,
+     "chance": 0.3
+    },
+    {
+     "item": "health_potion",
+     "min": 1,
+     "max": 1,
+     "chance": 0.5
+    },
+    {
+     "item": "crystal",
+     "min": 1,
+     "max": 1,
+     "chance": 0.2
+    },
+    {
+     "item": "weathered_map",
+     "min": 1,
+     "max": 1,
+     "chance": 0.12
+    }
+   ]
+  },
+  "loot_abandoned_pack": {
+   "entries": [
+    {
+     "item": "cooked_meat",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    },
+    {
+     "item": "waterskin",
+     "min": 1,
+     "max": 1,
+     "chance": 0.2
+    },
+    {
+     "item": "health_potion",
+     "min": 1,
+     "max": 1,
+     "chance": 0.25
+    },
+    {
+     "item": "coin",
+     "min": 2,
+     "max": 8,
+     "chance": 0.8
+    }
+   ]
+  },
+  "loot_rune_stone": {
+   "entries": [
+    {
+     "item": "crystal",
+     "min": 1,
+     "max": 2,
+     "chance": 0.8
+    },
+    {
+     "item": "map_fragment",
+     "min": 1,
+     "max": 1,
+     "chance": 0.3
+    },
+    {
+     "item": "frost_salt",
+     "min": 1,
+     "max": 1,
+     "chance": 0.2
+    },
+    {
+     "item": "coin",
+     "min": 5,
+     "max": 15,
+     "chance": 0.6
     }
    ]
   }

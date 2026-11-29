@@ -67,6 +67,7 @@ static func generate_chunk(sim: Simulation, chunk: Vector2i, chunk_size: float) 
 			if selected.is_empty(): selected = str(weights.keys()[0])
 			sim.spawn_node(selected, Vector3(x, TerrainSampler.height_at(sim.world.world_seed, x, z), z), mid)
 	_spawn_landform_sites(sim, chunk, chunk_size, mid)
+	_spawn_wayside(sim, chunk, chunk_size, mid)
 	generated[key] = true
 	sim.world.flags["generated_chunks"] = generated
 
@@ -125,3 +126,18 @@ static func _spawn_landform_sites(sim: Simulation, chunk: Vector2i, chunk_size: 
 				var p := c + Vector2(cos(ang), sin(ang)) * rad
 				if TerrainSampler.is_water(ws, p.x, p.y): continue
 				sim.spawn_node(str(list[i]), Vector3(p.x, TerrainSampler.height_at(ws, p.x, p.y), p.y), mid)
+
+
+## Wayside discoveries: roughly one per 250 x 250 m of inland ground (never near the starter basin, landmarks, nests or plots):
+## a ruined cache, an abandoned pack or a rune stone. Deterministic per chunk so every player finds the same ones.
+const WAYSIDE := ["ruined_cache", "ruined_cache", "abandoned_pack", "abandoned_pack", "rune_stone"]
+static func _spawn_wayside(sim: Simulation, chunk: Vector2i, chunk_size: float, mid: int) -> void:
+	var ws := sim.world.world_seed
+	if TerrainSampler._lf_hash(ws, chunk.x, chunk.y, 77) >= 0.02: return
+	var x := (float(chunk.x) + 0.15 + 0.7 * TerrainSampler._lf_hash(ws, chunk.x, chunk.y, 78)) * chunk_size
+	var z := (float(chunk.y) + 0.15 + 0.7 * TerrainSampler._lf_hash(ws, chunk.x, chunk.y, 79)) * chunk_size
+	if Vector2(x, z).length() < 160.0: return
+	if TerrainSampler.island_index_at(ws, x, z) < 0 or TerrainSampler.is_water(ws, x, z): return
+	if TerrainSampler._keep_fade(x, z) < 0.999: return
+	var kind := int(TerrainSampler._lf_hash(ws, chunk.x, chunk.y, 80) * float(WAYSIDE.size())) % WAYSIDE.size()
+	sim.spawn_node(WAYSIDE[kind], Vector3(x, TerrainSampler.height_at(ws, x, z), z), mid)

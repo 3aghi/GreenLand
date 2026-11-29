@@ -12,7 +12,7 @@ extends RefCounted
 const IDS := ["corn_patch", "soybean_patch", "sugar_cane_patch", "potato_patch", "meteor_fragment", "event_chest", "gl_copper_cluster",
 	"gl_silver_cluster", "gl_obsidian_cluster", "sky_ore_vein", "frost_salt_deposit", "glow_oyster", "ember_crystal_node", "star_shard_node",
 	"storm_glass_cluster", "frostfang_ice_node", "origin_core_node",
-	"whisper_resin_node", "amber_gourd_patch", "pearl_reed_patch", "glacier_moss_patch", "sand_rose_patch", "cinder_bloom_patch", "prism_geode_node", "ghost_cap_patch"]
+	"ruined_cache", "abandoned_pack", "rune_stone", "whisper_resin_node", "amber_gourd_patch", "pearl_reed_patch", "glacier_moss_patch", "sand_rose_patch", "cinder_bloom_patch", "prism_geode_node", "ghost_cap_patch"]
 
 static func make(id: String) -> Node3D:
 	if not (id in IDS): return null
@@ -28,6 +28,9 @@ static func make(id: String) -> Node3D:
 		"gl_silver_cluster": _ore(n, id, Color("#6A6F78"), Color("#DDE6F2"), 0.1, 7)
 		"gl_obsidian_cluster": _ore(n, id, Color("#1B1824"), Color("#3A2F5C"), 0.6, 6)
 		"sky_ore_vein": _ore(n, id, Color("#8DA2B8"), Color("#8FE8FF"), 1.0, 8)
+		"ruined_cache": _old_chest(n)
+		"abandoned_pack": _pack(n)
+		"rune_stone": _ore(n, id, Color("#6A6E78"), Color("#6FE3FF"), 0.8, 1)
 		"whisper_resin_node": _ore(n, id, Color("#5C3E24"), Color("#E0A030"), 0.3, 5)
 		"prism_geode_node": _ore(n, id, Color("#5E5A78"), Color("#B8A8FF"), 0.9, 8)
 		"amber_gourd_patch": _patch(n, id, Color("#3F8F3A"), Color("#6DC454"), Color("#E8892B"), 4, 0.4, true)
@@ -173,3 +176,22 @@ static func _patch(n: Node3D, id: String, leaf_a: Color, leaf_b: Color, head: Co
 		else:
 			PlantModels._c(n, 0.015, hh, leaf_a, p + Vector3(0, hh * 0.5, 0), Vector3.ZERO, 0.012, 5)
 			PlantModels._e(n, Vector3(0.07, 0.05, 0.07), head, p + Vector3(0, hh, 0), Vector3.ZERO, glow)
+
+
+## A weathered wooden chest with iron bands, half buried, flanked by two broken pillar stumps.
+static func _old_chest(n: Node3D) -> void:
+	_e(n, Vector3(0.5, 0.24, 0.34), Color("#6B4A2E"), Vector3(0, 0.22, 0))
+	_c(n, 0.34, 0.8, Color("#7A5535"), Vector3(0, 0.44, 0), Vector3(0, 0, PI * 0.5), 0.34, 10)
+	for sx in [-0.28, 0.28]:
+		_e(n, Vector3(0.05, 0.32, 0.36), Color("#3F4147"), Vector3(sx, 0.32, 0))
+	_e(n, Vector3(0.07, 0.08, 0.04), Color("#B8B4A8"), Vector3(0, 0.38, 0.34))
+	_e(n, Vector3(0.6, 0.12, 0.45), Color("#4F6B3A"), Vector3(0.05, 0.08, 0.05))          # moss
+	for side in [-1.0, 1.0]:
+		_c(n, 0.2, 0.55 if side < 0.0 else 0.3, Color("#8A867A"), Vector3(side * 0.95, 0.25, -0.2), Vector3.ZERO, 0.17, 8)
+
+## A dropped traveller's sack with a bedroll strapped on top.
+static func _pack(n: Node3D) -> void:
+	_e(n, Vector3(0.32, 0.36, 0.26), Color("#8A6A42"), Vector3(0, 0.34, 0))
+	_e(n, Vector3(0.22, 0.12, 0.2), Color("#9C7C50"), Vector3(0, 0.66, 0))
+	_c(n, 0.1, 0.55, Color("#9A4A3A"), Vector3(0, 0.55, 0.22), Vector3(0, 0, PI * 0.5), 0.1, 8)
+	_e(n, Vector3(0.05, 0.05, 0.03), Color("#D8C890"), Vector3(0.0, 0.42, 0.26))

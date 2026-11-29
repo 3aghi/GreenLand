@@ -221,3 +221,9 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 ## Terrain speed pass (2026-11-29)
 - Designed landforms had doubled `height_at` (12.6 -> 25.7 µs). Now: per-cell feature cache (`_lf_info`), keep-out lookup through a 256 m grid (`_keep_grid`), keep-out fade only computed when a ridge/pond is actually present -> 19.8 µs. Same heights (suite 12564/0). Further idea: cache heights per chunk vertex grid in TerrainMeshBuilder.
 - TerrainMeshBuilder.build_chunk: heights sampled once on a padded grid, normals from grid differences (5 -> 1 height_at per vertex): chunk build 148 -> 53 ms on the dev box (seams stay exact; normals use the vertex step instead of 0.8 m, slightly softer).
+
+## Wayside discoveries (procedural POIs)
+- New nodes `ruined_cache`, `abandoned_pack`, `rune_stone` (gl_explorer.json, fa/en names, models in node_models.gd).
+- `WorldGenerator._spawn_wayside`: ~1 per 250 m chunk-area on inland dry land, >160 m from start, outside keep-out zones; deterministic per chunk.
+- Gotcha: AI planner treats any node whose loot has an ingredient (rope, iron_ingot, torch...) as a source -> broke bot tests. Keep wayside loot to coins/potions/crystals/maps/food only.
+- Tests: test_explorer `run_wayside`. Suite 12583 pass; check_all OK. Not verified on a phone.
