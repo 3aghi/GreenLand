@@ -168,6 +168,7 @@ func _setup_game_scene(world_seed: int) -> void:
 	finder.terrain_height = func(x: float, z: float) -> float: return TerrainSampler.height_at(world_seed, x, z)
 	game_root.add_child(finder)
 	actions.bind(Game.client)
+	WorldMapUI.prewarm(Game.client, get_viewport().get_visible_rect().size * 0.94 - Vector2(20, 120))
 	actions.action_buttons.bind(Game.client, finder)
 	chat_panel = ChatUI.new()
 	chat_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

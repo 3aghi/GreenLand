@@ -48,6 +48,41 @@ var _press_active := false
 var _long_fired := false
 var _pinch_last := 0.0
 
+## The last rendered terrain tile survives panel instances, and `prewarm` renders one in the background
+## right after the world starts, so opening the map shows terrain immediately instead of after a pause.
+static var _cache_job: TileJob = null
+static var _cache_seed := -1
+static var _warm_task := -1
+static var _warm_job: TileJob = null
+static var _warm_seed := -1
+
+static func prewarm(p_client: GameClient, view_size: Vector2) -> void:
+	if p_client == null or _warm_task != -1: return
+	var seed_value := int(p_client.mirror.world_seed)
+	if _cache_job != null and _cache_seed == seed_value: return
+	var me: Dictionary = p_client.mirror.players.get(p_client.player_id, {})
+	var pos: Vector3 = me.get("pos", Vector3.ZERO)
+	var job := TileJob.new()
+	job.center = Vector2(pos.x, pos.z)
+	job.scale = 2.0 * 0.6
+	job.cell_px = CELL_PX * 2.0                     # coarse: the exact tile replaces it a moment after opening
+	job.cols = int(ceil(view_size.x * 1.5 / job.cell_px))
+	job.rows = int(ceil(view_size.y * 1.5 / job.cell_px))
+	_warm_job = job
+	_warm_seed = seed_value
+	var revealed := MapMemory.revealed_copy(MapMemory.key_for(seed_value, p_client.player_id))
+	_warm_task = WorkerThreadPool.add_task(Callable(WorldMapUI, "_render_job").bind(job, seed_value, revealed), false, "GreenLand map prewarm")
+
+## Moves a finished prewarm into the cache (call from the main thread).
+static func poll_prewarm() -> void:
+	if _warm_task == -1 or not WorkerThreadPool.is_task_completed(_warm_task): return
+	WorkerThreadPool.wait_for_task_completion(_warm_task)
+	_warm_task = -1
+	if _warm_job != null and _warm_job.image != null:
+		_cache_job = _warm_job
+		_cache_seed = _warm_seed
+	_warm_job = null
+
 var _tile_tex: ImageTexture
 var _tile: TileJob
 var _tile_task := -1
@@ -185,6 +220,11 @@ func bind(p_client: GameClient) -> void:
 	_refresh_state()
 	view_center = Vector2(_player_pos.x, _player_pos.z)
 	_set_zoom(0.6)
+	poll_prewarm()
+	if _tile == null and _cache_job != null and _cache_seed == _world_seed and _cache_job.image != null:
+		_tile = _cache_job
+		_tile_tex = ImageTexture.create_from_image(_cache_job.image)
+		_tile_dirty = true
 
 func _refresh_state() -> void:
 	if client == null: return
@@ -254,6 +294,7 @@ func _tile_stale() -> bool:
 	# the visible rectangle left the rendered one
 	var half := Vector2(_tile.cols, _tile.rows) * _tile.cell_px * 0.5 / _tile.scale
 	var view_half := map_area.size * 0.5 / _scale()
+	if _tile.cell_px > CELL_PX + 0.1: return true      # coarse placeholder: replace with the sharp tile
 	return absf(view_center.x - _tile.center.x) + view_half.x > half.x or absf(view_center.y - _tile.center.y) + view_half.y > half.y
 
 func _start_tile() -> void:
@@ -261,7 +302,8 @@ func _start_tile() -> void:
 	var job := TileJob.new()
 	job.center = view_center
 	job.scale = _scale()
-	job.cell_px = CELL_PX
+	# first picture ever: draw coarse (9x cheaper) so something shows at once; the sharp one follows
+	job.cell_px = CELL_PX * 2.0 if _tile == null else CELL_PX
 	job.cols = int(ceil(map_area.size.x * 1.5 / CELL_PX))
 	job.rows = int(ceil(map_area.size.y * 1.5 / CELL_PX))
 	_tile_job_pending = job
@@ -269,6 +311,9 @@ func _start_tile() -> void:
 	_tile_task = WorkerThreadPool.add_task(Callable(self, "_render_tile").bind(job, _world_seed, revealed), false, "GreenLand map")
 
 func _render_tile(job: TileJob, world_seed: int, revealed: Dictionary) -> void:
+	_render_job(job, world_seed, revealed)
+
+static func _render_job(job: TileJob, world_seed: int, revealed: Dictionary) -> void:
 	var img := Image.create(job.cols, job.rows, false, Image.FORMAT_RGB8)
 	var m_per_cell := job.cell_px / job.scale
 	var origin := job.center - Vector2(job.cols, job.rows) * 0.5 * m_per_cell
@@ -738,6 +783,9 @@ func _travel_selected() -> void:
 func _exit_tree() -> void:
 	if _tile_task != -1: WorkerThreadPool.wait_for_task_completion(_tile_task)
 	_tile_task = -1
+	if _tile != null and _tile.image != null:
+		_cache_job = _tile
+		_cache_seed = _world_seed
 	MapMemory.flush()
 	if client != null and client.event_received.is_connected(_on_event):
 		client.event_received.disconnect(_on_event)

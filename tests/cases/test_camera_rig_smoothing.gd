@@ -2,6 +2,7 @@ extends RefCounted
 ## Camera follow, input sensitivity and auto-recentre should behave consistently.
 
 func run(t: TestCtx) -> void:
+	run_look_up(t)
 	var coarse := CameraRig.new()
 	var fine := CameraRig.new()
 
@@ -224,3 +225,22 @@ func run(t: TestCtx) -> void:
 	water_rig.free()
 	dive_coarse.free()
 	dive_fine.free()
+
+func run_look_up(t: TestCtx) -> void:
+	var piv := Vector3(0, 1.5, 0)
+	var cam := Vector3(0, 0.6, 4)
+	t.check(CameraRig.look_target_for(piv, cam, 0.48) == piv, "normal pitch aims at the character")
+	var up := CameraRig.look_target_for(piv, cam, CameraRig.MIN_PITCH)
+	t.check(up.y > cam.y + 8.0, "lowest pitch aims at the sky (%s)" % str(up))
+	var rig := CameraRig.new()
+	rig.rotate_by(0.0, -10.0)
+	t.check(is_equal_approx(rig.pitch, CameraRig.MIN_PITCH), "pitch can go below the horizon down to MIN_PITCH")
+	rig.free()
+	var job := WorldMapUI.TileJob.new()
+	job.center = Vector2.ZERO
+	job.scale = 1.2
+	job.cell_px = 14.0
+	job.cols = 6
+	job.rows = 4
+	WorldMapUI._render_job(job, 12345, {})
+	t.check(job.image != null and job.image.get_width() == 6, "static map tile renderer works off-instance")

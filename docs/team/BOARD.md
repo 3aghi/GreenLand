@@ -432,3 +432,4 @@ VERIFY / NEXT:
 - DONE (Cedar, 2026-11-28) **حرکت‌ها و موجود:** قلاب کوهنوردی، پرش کوبشی، گام سایه + قوچ صخره با حملهٔ هجوم (هشدار قرمز روی زمین). روی گوشی تأیید نشده.
 - DONE Cedar: wayside discoveries (ruined cache / abandoned pack / rune stone) scattered over land.
 - DONE Cedar: tutorial guide arrow + explorer steps in first-session path.
+- DONE Cedar: look-up camera, map prewarm/cache, first_session_bot pinned to a fixed calendar day.

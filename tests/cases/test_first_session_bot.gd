@@ -149,6 +149,9 @@ func _ensure_station(station: String, depth: int) -> String:
 	return "place %s failed: %s" % [b, last]
 
 func run(t: TestCtx) -> void:
+	# The daily-quest rotation follows the real calendar and changes what the greedy bot ends up holding
+	# (some days it spends planks before the workbench is placed). Pin the day so the test is deterministic.
+	DailyQuestSystem.day_override = 20600
 	var data := GameData.new()
 	t.check(data.load_all(), "game data loads")
 	_sim = Simulation.new(data)
@@ -158,3 +161,4 @@ func run(t: TestCtx) -> void:
 		var err := obtain(goal, 1)
 		t.check(err == "", "bot obtains %s from scratch%s" % [goal, "" if err == "" else " (" + err + ")"])
 	for rid in grinds: print("BOT: %s needed %d filler crafts to unlock" % [rid, int(grinds[rid])])
+	DailyQuestSystem.day_override = -1

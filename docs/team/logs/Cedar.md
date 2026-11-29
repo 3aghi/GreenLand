@@ -232,3 +232,9 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Guide banner now has a direction arrow + distance to the nearest living tree/rock that drops the needed item, or nearest creature to hunt (`TutorialUI.guide_target`/`arrow_angle`, camera yaw fed by HudUI). Craft/build steps show none.
 - Guide path now includes the two first explorer quests after night_survivor; banner title for stage-less quests is "Guide — <quest>".
 - Tests in test_v056_tutorial `run_guide`. Suite 12598 pass; check_all OK. Not seen on a real phone.
+
+## Look-up camera, instant map, flaky bot test
+- CameraRig: pitch may go below the horizon (MIN_PITCH -0.7); under GROUND_PITCH the camera stays on the ground and the aim tilts up to ~70 deg (`look_target_for`), so players can look at the sky from beside/under the character.
+- WorldMapUI: static tile cache + `prewarm` (worker thread, started from AppFlow right after the HUD binds) and a coarse first tile when none exists; reopening the map shows terrain immediately, the sharp tile replaces it a moment later.
+- test_first_session_bot pinned `DailyQuestSystem.day_override` (it failed on some calendar days: daily-quest rotation changes what the greedy bot holds). Real cause in the bot's plank accounting is untouched.
+- Suite 12602 pass; check_all OK. Not seen on a phone.

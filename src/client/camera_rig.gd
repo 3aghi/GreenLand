@@ -21,7 +21,8 @@ extends Node3D
 const MIN_DISTANCE := 3.0
 const MAX_DISTANCE := 16.0
 const MIN_COLLISION_DISTANCE := 1.0
-const MIN_PITCH := 0.12
+const MIN_PITCH := -0.7            # below GROUND_PITCH the camera stays at ground level and tilts up towards the sky
+const GROUND_PITCH := 0.12
 const MAX_PITCH := 1.35
 const PIVOT_HEIGHT := 1.6
 const DRAG_SENSITIVITY := 0.006
@@ -209,7 +210,8 @@ func _update_camera_transform(delta: float = 0.0) -> void:
 	if camera == null or not camera.is_inside_tree():
 		return
 	var pivot := _camera_pivot_for(_smoothed)
-	var dir := Basis(Vector3.UP, yaw) * Vector3(0, sin(pitch), cos(pitch))
+	var eff_pitch := maxf(pitch, GROUND_PITCH)
+	var dir := Basis(Vector3.UP, yaw) * Vector3(0, sin(eff_pitch), cos(eff_pitch))
 	var requested_distance := clampf(distance + _mode_distance_offset, MIN_DISTANCE, MAX_DISTANCE)
 	var safe_distance := _terrain_safe_distance(pivot, dir, requested_distance)
 	if delta <= 0.0:
@@ -222,8 +224,18 @@ func _update_camera_transform(delta: float = 0.0) -> void:
 	var cam_pos := pivot + dir * _resolved_distance
 	cam_pos = _constrain_camera_position(pivot, cam_pos)
 	camera.global_position = cam_pos
-	camera.look_at(pivot, Vector3.UP)
+	camera.look_at(look_target_for(pivot, cam_pos, pitch), Vector3.UP)
 	_apply_camera_presentation(delta)
+
+## Where the camera aims. Normally at the pivot (the character); once the player drags below GROUND_PITCH
+## the camera stays put and the aim climbs towards the sky (up to ~70 degrees), so you can lie back and look up.
+static func look_target_for(pivot: Vector3, cam_pos: Vector3, p_pitch: float) -> Vector3:
+	if p_pitch >= GROUND_PITCH: return pivot
+	var t := clampf((GROUND_PITCH - p_pitch) / (GROUND_PITCH - MIN_PITCH), 0.0, 1.0)
+	var flat := Vector3(pivot.x - cam_pos.x, 0.0, pivot.z - cam_pos.z)
+	flat = flat.normalized() if flat.length() > 0.001 else Vector3.FORWARD
+	var far := cam_pos + flat * 10.0 * cos(1.2) + Vector3.UP * 10.0 * sin(1.2)
+	return pivot.lerp(far, t)
 
 ## Apply low-cost cinematic FOV and transient impact feedback after the stable look-at transform.
 ## The impact is rotational only, so it cannot push the camera through terrain or the water surface.
