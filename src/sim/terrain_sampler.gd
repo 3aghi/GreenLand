@@ -35,6 +35,7 @@ static var _reg_c: PackedVector2Array = PackedVector2Array()
 static var _reg_r: PackedFloat32Array = PackedFloat32Array()
 static var _reg_biome: PackedStringArray = PackedStringArray()
 static var _reg_look: PackedStringArray = PackedStringArray()
+static var _reg_lv: PackedInt32Array = PackedInt32Array()          # level_min, level_max per region
 static var _reg_amp: PackedFloat32Array = PackedFloat32Array()
 static var _reg_sigma: PackedFloat32Array = PackedFloat32Array()
 static var _lakes: PackedVector3Array = PackedVector3Array()
@@ -64,6 +65,7 @@ static func warm_up() -> void:
 	var rlook := PackedStringArray()
 	var ra := PackedFloat32Array()
 	var rsig := PackedFloat32Array()
+	var rlv := PackedInt32Array()
 	for r in w.regions():
 		rid.append(str(r["id"]))
 		ri.append(int(index.get(str(r["island"]), -1)))
@@ -71,6 +73,8 @@ static func warm_up() -> void:
 		rr.append(float(r["radius"]))
 		rb.append(str(r["biome"]))
 		rlook.append(str(r.get("look", "")))
+		rlv.append(int(r.get("level_min", 1)))
+		rlv.append(int(r.get("level_max", 60)))
 		var amp := 0.0
 		match str(r["biome"]):
 			"rocky_hills": amp = 34.0
@@ -85,7 +89,7 @@ static func warm_up() -> void:
 		if str(l.get("kind", "")) == "lake":
 			lakes.append(Vector3(float(l["pos"][0]), float(l["pos"][1]), 420.0))
 	_isl_ids = ids; _isl_c = cs; _isl_r = rs; _isl_relief = relief
-	_reg_ids = rid; _reg_isl = ri; _reg_c = rc; _reg_r = rr; _reg_biome = rb; _reg_look = rlook; _reg_amp = ra; _reg_sigma = rsig
+	_reg_ids = rid; _reg_isl = ri; _reg_c = rc; _reg_r = rr; _reg_biome = rb; _reg_look = rlook; _reg_amp = ra; _reg_sigma = rsig; _reg_lv = rlv
 	var keep := PackedVector3Array()
 	for l in w.landmarks():
 		if str(l.get("kind", "")) != "lake": keep.append(Vector3(float(l["pos"][0]), float(l["pos"][1]), 170.0))
@@ -189,6 +193,12 @@ static func island_count() -> int:
 static func island_id(i: int) -> String:
 	if not _ready_flag: warm_up()
 	return str(_isl_ids[i]) if i >= 0 and i < _isl_ids.size() else ""
+
+## Recommended character levels of a region ("" or unknown id -> Vector2i(1, 60)).
+static func region_level_range(region_id: String) -> Vector2i:
+	if not _ready_flag: warm_up()
+	var k := _reg_ids.find(region_id)
+	return Vector2i(1, 60) if k < 0 else Vector2i(_reg_lv[k * 2], _reg_lv[k * 2 + 1])
 
 static func region_at(world_seed: int, x: float, z: float) -> String:
 	var i := island_index_at(world_seed, x, z)

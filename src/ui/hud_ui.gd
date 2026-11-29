@@ -288,6 +288,29 @@ func _on_event(ev: Dictionary) -> void:
 	elif t == Ids.EVT_CHAT:
 		chat_label.text = "%s: %s" % [str(ev.get("name", "")), str(ev.get("text", ""))]
 
+## How a region's recommended levels compare with the player's: "easy", "fair" or "danger".
+static func region_danger(player_level: int, lmin: int, lmax: int) -> String:
+	if player_level >= lmax + 4: return "easy"
+	if lmin > player_level + 4: return "danger"
+	return "fair"
+
+var _last_region := "*"
+
+## Shows "Whisper Pines · Lv 6-14" in the minimap caption and announces each new region with a warning when it is far above the player.
+func _update_region(me: Dictionary) -> void:
+	if not me.has("pos") or client == null: return
+	var p: Vector3 = me["pos"]
+	var rid := TerrainSampler.region_at(int(client.mirror.world_seed), p.x, p.z) if int(me.get("map_id", 1)) == 1 else ""
+	if rid == _last_region: return
+	_last_region = rid
+	if rid == "":
+		return
+	var lv := TerrainSampler.region_level_range(rid)
+	var rname := Localization.tr_key("region." + rid)
+	minimap.area_name = "%s · %s %d-%d" % [rname, Localization.tr_key("ui.lv"), lv.x, lv.y]
+	var danger := region_danger(int(me.get("level", 1)), lv.x, lv.y)
+	EventBus.toast_requested.emit("ui.region_" + danger, [rname, lv.x, lv.y])
+
 func refresh_player() -> void:
 	if client == null: return
 	var me: Dictionary = client.mirror.players.get(client.player_id, {})
@@ -299,7 +322,8 @@ func refresh_player() -> void:
 	level_label.text = Localization.tr_key("ui.level_map") % [int(me.get("level", 1)), mid]
 	if minimap != null:
 		var mdef: Dictionary = Game.data.get_def("maps", str(mid))
-		minimap.area_name = str(mdef.get("display_name", "Map %d" % mid))
+		if _last_region == "*" or _last_region == "" or mid != 1: minimap.area_name = str(mdef.get("display_name", "Map %d" % mid))
+		_update_region(me)
 
 func refresh_clock() -> void:
 	if client == null: return

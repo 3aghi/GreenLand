@@ -12,7 +12,7 @@ extends RefCounted
 const IDS := ["corn_patch", "soybean_patch", "sugar_cane_patch", "potato_patch", "meteor_fragment", "event_chest", "gl_copper_cluster",
 	"gl_silver_cluster", "gl_obsidian_cluster", "sky_ore_vein", "frost_salt_deposit", "glow_oyster", "ember_crystal_node", "star_shard_node",
 	"storm_glass_cluster", "frostfang_ice_node", "origin_core_node",
-	"ruined_cache", "abandoned_pack", "rune_stone", "whisper_resin_node", "amber_gourd_patch", "pearl_reed_patch", "glacier_moss_patch", "sand_rose_patch", "cinder_bloom_patch", "prism_geode_node", "ghost_cap_patch"]
+	"snow_pine_tree", "charred_tree", "snow_boulder", "ruined_cache", "abandoned_pack", "rune_stone", "whisper_resin_node", "amber_gourd_patch", "pearl_reed_patch", "glacier_moss_patch", "sand_rose_patch", "cinder_bloom_patch", "prism_geode_node", "ghost_cap_patch"]
 
 static func make(id: String) -> Node3D:
 	if not (id in IDS): return null
@@ -28,6 +28,9 @@ static func make(id: String) -> Node3D:
 		"gl_silver_cluster": _ore(n, id, Color("#6A6F78"), Color("#DDE6F2"), 0.1, 7)
 		"gl_obsidian_cluster": _ore(n, id, Color("#1B1824"), Color("#3A2F5C"), 0.6, 6)
 		"sky_ore_vein": _ore(n, id, Color("#8DA2B8"), Color("#8FE8FF"), 1.0, 8)
+		"snow_pine_tree": _snow_pine(n)
+		"charred_tree": _charred(n)
+		"snow_boulder": _snow_boulder(n)
 		"ruined_cache": _old_chest(n)
 		"abandoned_pack": _pack(n)
 		"rune_stone": _ore(n, id, Color("#6A6E78"), Color("#6FE3FF"), 0.8, 1)
@@ -195,3 +198,29 @@ static func _pack(n: Node3D) -> void:
 	_e(n, Vector3(0.22, 0.12, 0.2), Color("#9C7C50"), Vector3(0, 0.66, 0))
 	_c(n, 0.1, 0.55, Color("#9A4A3A"), Vector3(0, 0.55, 0.22), Vector3(0, 0, PI * 0.5), 0.1, 8)
 	_e(n, Vector3(0.05, 0.05, 0.03), Color("#D8C890"), Vector3(0.0, 0.42, 0.26))
+
+
+## Pine dusted with snow: dark cold-green tiers, each topped with a white cap, snow banked at the foot.
+static func _snow_pine(n: Node3D) -> void:
+	_c(n, 0.28, 1.8, Color("#4A3A30"), Vector3(0, 0.9, 0), Vector3.ZERO, 0.18, 8)
+	var tiers := [[1.35, 1.5, 2.15], [1.15, 1.35, 3.05], [0.9, 1.2, 3.9], [0.55, 0.95, 4.6]]
+	for t in tiers:
+		_c(n, float(t[0]), float(t[1]), Color("#2C5A4E"), Vector3(0, float(t[2]), 0), Vector3.ZERO, 0.0, 8)
+		_c(n, float(t[0]) * 0.8, float(t[1]) * 0.55, Color("#F2F7FA"), Vector3(0, float(t[2]) + float(t[1]) * 0.24, 0), Vector3.ZERO, 0.0, 8)
+	_e(n, Vector3(0.7, 0.18, 0.7), Color("#F2F7FA"), Vector3(0, 0.1, 0))
+
+## Burnt, leafless trunk with snapped limbs for ash and lava country.
+static func _charred(n: Node3D) -> void:
+	_c(n, 0.3, 2.9, Color("#26211F"), Vector3(0, 1.45, 0), Vector3.ZERO, 0.14, 8)
+	_c(n, 0.1, 1.2, Color("#2E2724"), Vector3(0.4, 2.3, 0.0), Vector3(0, 0, -0.9), 0.04, 6)
+	_c(n, 0.08, 0.9, Color("#2E2724"), Vector3(-0.35, 2.55, 0.1), Vector3(0, 0, 0.8), 0.03, 6)
+	_c(n, 0.06, 0.6, Color("#2E2724"), Vector3(0.05, 3.0, -0.25), Vector3(0.6, 0, 0.1), 0.02, 6)
+	_e(n, Vector3(0.55, 0.12, 0.55), Color("#4A4542"), Vector3(0, 0.06, 0))
+	_e(n, Vector3(0.12, 0.18, 0.12), Color("#E2552A"), Vector3(0.05, 0.9, 0.28), Vector3.ZERO, 0.8)       # a last ember in the bark
+
+## Grey boulder under a cap of snow.
+static func _snow_boulder(n: Node3D) -> void:
+	_e(n, Vector3(1.05, 0.8, 0.92), Color("#737C86"), Vector3(0, 0.62, 0), Vector3(0.08, 0.22, -0.12))
+	_e(n, Vector3(0.62, 0.45, 0.55), Color("#8C949C"), Vector3(0.78, 0.34, 0.32))
+	_e(n, Vector3(0.85, 0.28, 0.75), Color("#F2F7FA"), Vector3(0, 1.25, 0), Vector3(0.08, 0.22, -0.12))
+	_e(n, Vector3(0.45, 0.16, 0.4), Color("#F2F7FA"), Vector3(0.78, 0.72, 0.32))

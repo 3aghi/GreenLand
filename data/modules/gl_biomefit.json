@@ -1,0 +1,392 @@
+{
+ "resource_nodes": {
+  "snow_pine_tree": {
+   "name_key": "node.snow_pine_tree",
+   "loot_table": "loot_pine_tree",
+   "hits": 5,
+   "respawn_seconds": 100,
+   "tool": "axe",
+   "tool_tier": 0
+  },
+  "charred_tree": {
+   "name_key": "node.charred_tree",
+   "loot_table": "loot_pine_tree",
+   "hits": 4,
+   "respawn_seconds": 100,
+   "tool": "axe",
+   "tool_tier": 0
+  },
+  "snow_boulder": {
+   "name_key": "node.snow_boulder",
+   "loot_table": "loot_boulder",
+   "hits": 5,
+   "respawn_seconds": 120,
+   "tool": "pickaxe",
+   "tool_tier": 0
+  }
+ },
+ "look_rules": {
+  "snow": {
+   "name_key": "look.snow",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "red_lily_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "spotted_mushroom_patch"
+   ],
+   "replace": {
+    "pine_tree": "snow_pine_tree",
+    "boulder": "snow_boulder",
+    "oak_tree": "snow_pine_tree"
+   }
+  },
+  "snow_pine": {
+   "name_key": "look.snow_pine",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "red_lily_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "spotted_mushroom_patch"
+   ],
+   "replace": {
+    "pine_tree": "snow_pine_tree",
+    "boulder": "snow_boulder",
+    "oak_tree": "snow_pine_tree"
+   }
+  },
+  "glacier": {
+   "name_key": "look.glacier",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "red_lily_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "spotted_mushroom_patch"
+   ],
+   "replace": {
+    "pine_tree": "snow_pine_tree",
+    "boulder": "snow_boulder",
+    "oak_tree": "snow_pine_tree"
+   }
+  },
+  "ice_beach": {
+   "name_key": "look.ice_beach",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "red_lily_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "spotted_mushroom_patch"
+   ],
+   "replace": {
+    "pine_tree": "snow_pine_tree",
+    "boulder": "snow_boulder",
+    "oak_tree": "snow_pine_tree"
+   }
+  },
+  "frost_fen": {
+   "name_key": "look.frost_fen",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "red_lily_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "spotted_mushroom_patch"
+   ],
+   "replace": {
+    "pine_tree": "snow_pine_tree",
+    "boulder": "snow_boulder",
+    "oak_tree": "snow_pine_tree"
+   }
+  },
+  "tundra": {
+   "name_key": "look.tundra",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "red_lily_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "spotted_mushroom_patch"
+   ],
+   "replace": {
+    "pine_tree": "snow_pine_tree",
+    "boulder": "snow_boulder",
+    "oak_tree": "snow_pine_tree"
+   }
+  },
+  "iron_rock": {
+   "name_key": "look.iron_rock",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "red_lily_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "spotted_mushroom_patch"
+   ],
+   "replace": {
+    "pine_tree": "snow_pine_tree",
+    "boulder": "snow_boulder",
+    "oak_tree": "snow_pine_tree"
+   }
+  },
+  "lava_rock": {
+   "name_key": "look.lava_rock",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "berry_bush",
+    "spotted_mushroom_patch",
+    "clay_bank"
+   ],
+   "replace": {
+    "pine_tree": "charred_tree",
+    "oak_tree": "charred_tree"
+   }
+  },
+  "ash": {
+   "name_key": "look.ash",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "berry_bush",
+    "spotted_mushroom_patch",
+    "clay_bank"
+   ],
+   "replace": {
+    "pine_tree": "charred_tree",
+    "oak_tree": "charred_tree"
+   }
+  },
+  "scorched": {
+   "name_key": "look.scorched",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "berry_bush",
+    "spotted_mushroom_patch",
+    "clay_bank"
+   ],
+   "replace": {
+    "pine_tree": "charred_tree",
+    "oak_tree": "charred_tree"
+   }
+  },
+  "cinder": {
+   "name_key": "look.cinder",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "berry_bush",
+    "spotted_mushroom_patch",
+    "clay_bank"
+   ],
+   "replace": {
+    "pine_tree": "charred_tree",
+    "oak_tree": "charred_tree"
+   }
+  },
+  "black_sand": {
+   "name_key": "look.black_sand",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "berry_bush",
+    "spotted_mushroom_patch",
+    "clay_bank"
+   ],
+   "replace": {
+    "pine_tree": "charred_tree",
+    "oak_tree": "charred_tree"
+   }
+  },
+  "desert": {
+   "name_key": "look.desert",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "berry_bush",
+    "spotted_mushroom_patch",
+    "clay_bank",
+    "pine_tree",
+    "oak_tree",
+    "mushroom_patch",
+    "moss_patch"
+   ],
+   "replace": {}
+  },
+  "badlands": {
+   "name_key": "look.badlands",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "berry_bush",
+    "spotted_mushroom_patch",
+    "clay_bank",
+    "pine_tree",
+    "oak_tree",
+    "mushroom_patch",
+    "moss_patch"
+   ],
+   "replace": {}
+  },
+  "salt": {
+   "name_key": "look.salt",
+   "remove": [
+    "buttercup_patch",
+    "daisy_patch",
+    "sunpetal_patch",
+    "sugar_cane_patch",
+    "rose_patch",
+    "apple_tree",
+    "lupine_patch",
+    "wheat_patch",
+    "carrot_patch",
+    "corn_patch",
+    "soybean_patch",
+    "berry_bush",
+    "spotted_mushroom_patch",
+    "clay_bank",
+    "pine_tree",
+    "oak_tree",
+    "mushroom_patch",
+    "moss_patch"
+   ],
+   "replace": {}
+  },
+  "sun_meadow": {
+   "name_key": "look.sun_meadow",
+   "remove": [],
+   "replace": {
+    "pine_tree": "oak_tree"
+   }
+  },
+  "ruin_meadow": {
+   "name_key": "look.ruin_meadow",
+   "remove": [],
+   "replace": {
+    "pine_tree": "oak_tree"
+   }
+  }
+ }
+}

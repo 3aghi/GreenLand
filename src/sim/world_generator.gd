@@ -52,6 +52,7 @@ static func generate_chunk(sim: Simulation, chunk: Vector2i, chunk_size: float) 
 			var region_extra: Dictionary = sim.data.table("region_flora").get(TerrainSampler.region_at(sim.world.world_seed, x, z), {})
 			for node_id in region_extra:
 				if str(node_id) != "name_key": weights[node_id] = float(region_extra[node_id])          # region-exclusive resources: only found when exploring there
+			_apply_look_rules(sim, weights, TerrainSampler.look_at(sim.world.world_seed, x, z))
 			var total := 0.0
 			for node_id in weights: total += float(weights[node_id])
 			if total <= 0.0: continue
@@ -141,3 +142,18 @@ static func _spawn_wayside(sim: Simulation, chunk: Vector2i, chunk_size: float, 
 	if TerrainSampler._keep_fade(x, z) < 0.999: return
 	var kind := int(TerrainSampler._lf_hash(ws, chunk.x, chunk.y, 80) * float(WAYSIDE.size())) % WAYSIDE.size()
 	sim.spawn_node(WAYSIDE[kind], Vector3(x, TerrainSampler.height_at(ws, x, z), z), mid)
+
+
+## Makes the flora fit the ground it grows on (data/modules/gl_biomefit.json): no daisies on ice, snow-dusted pines in the
+## frozen north, charred trunks on lava and ash, no pines in farmland. `remove` drops entries, `replace` moves a weight to another node.
+static func _apply_look_rules(sim: Simulation, weights: Dictionary, look: String) -> void:
+	if look == "": return
+	var rules: Dictionary = sim.data.table("look_rules").get(look, {})
+	if rules.is_empty(): return
+	for rem in rules.get("remove", []): weights.erase(str(rem))
+	var rep: Dictionary = rules.get("replace", {})
+	for from in rep:
+		if weights.has(from):
+			var to := str(rep[from])
+			weights[to] = float(weights.get(to, 0.0)) + float(weights[from])
+			weights.erase(from)

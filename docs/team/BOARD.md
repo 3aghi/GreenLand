@@ -434,3 +434,4 @@ VERIFY / NEXT:
 - DONE Cedar: tutorial guide arrow + explorer steps in first-session path.
 - DONE Cedar: look-up camera, map prewarm/cache, first_session_bot pinned to a fixed calendar day.
 - DONE Cedar: multi-objective quest bars, named caves with rock mouth model.
+- DONE Cedar: world-fit audit (look_rules flora, snow/charred trees), region level HUD, creature clip mapping fixes.

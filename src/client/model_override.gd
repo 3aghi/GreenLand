@@ -78,7 +78,7 @@ static func wrap(kind: String, id: String, procedural: Node3D) -> Node3D:
 	return root
 
 ## Clip name aliases per driver state: asset packs name their clips differently (Gallop, Punch, HitReact...).
-const STATE_ALIASES := {"attack": ["attack", "punch", "bite", "headbutt"], "run": ["run", "gallop", "walk"],
+const STATE_ALIASES := {"attack": ["attack", "punch", "bite", "headbutt"], "run": ["run", "gallop", "fast_flying", "walk"], "walk": ["walk", "fast_flying", "run"],
 	"hurt": ["hurt", "hitreact", "hitrecieve"], "death": ["death"]}
 
 ## Pure lookup (no playback): the clip for a driver state, "" if none. Exact clip names win over partial matches, so

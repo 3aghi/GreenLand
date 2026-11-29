@@ -243,3 +243,11 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - Quest progress bar (QuestUI + guide banner) maxes at the sum of all objective counts (`QuestUI.required_total`), matching QuestSystem's summed progress.
 - Generated caves: deterministic names (`DungeonSystem.cave_name_parts`, keys cave.adj.N/cave.noun.N/cave.fmt, fa/en) shown in the dungeon banner; entrance uses a rocky `cave_mouth` model (WorldView.visual_type_of) instead of the ruin arch. Simulation still uses building `dungeon_entrance`.
 - Suite 12622 pass; check_all OK.
+
+## World fit audit (owner: "nothing random, everything must fit")
+Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/buried nodes, 0 dry nodes in water. Real problems found and fixed:
+- Flora ignored the ground look: green pines in snow forests, daisies/sugar cane on ice and black-sand beaches, pines in farmland. New `data/modules/gl_biomefit.json` `look_rules` (per look: remove/replace weights) applied in `WorldGenerator._apply_look_rules`; new nodes `snow_pine_tree`, `charred_tree`, `snow_boulder` (+models, fa/en). Test: tests/cases/test_biome_fit.gd.
+- Region level ranges (world.json level_min/max) were validated but never used. Now `TerrainSampler.region_level_range`; the HUD shows "<region> · Lv a-b" in the minimap caption and toasts on entering a region (easy / fair / dangerous vs the player's level, `HudUI.region_danger`). Creature stats are NOT scaled by region (habitats are already placed per region by design).
+- Animation clip audit of all creature GLBs: golems, imp, ember drake, glacial wyrm used Flying_Idle while walking/running; chicken had no walk. `ModelOverride.STATE_ALIASES` now maps walk/run to Fast_Flying / Run. Clip-name tests added.
+- Utopia-Origin style gaps still open (first look only): no per-region creature level scaling, no region level on the world map, no pet/creature level display.
+- Suite 12664 pass; check_all OK. Nothing seen on a real phone.
