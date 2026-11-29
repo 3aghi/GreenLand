@@ -313,6 +313,7 @@ func refresh_clock() -> void:
 func _process(delta: float) -> void:
 	if camera_yaw_source != null and is_instance_valid(camera_yaw_source):
 		minimap.camera_yaw = camera_yaw_source.yaw
+		if tutorial != null: tutorial.camera_yaw = camera_yaw_source.yaw
 	_fps_timer += delta
 	if _fps_timer >= 0.5:
 		_fps_timer = 0.0

@@ -117,5 +117,7 @@
  "quest.explore_titan_slayer.desc": "بلندترین قله‌ها نگهبانی به نام تایتان قله دارند. با قلاب بالا برو، از هجومش جا خالی بده و او را از پا درآور.",
  "node.ruined_cache": "صندوق ویرانه",
  "node.abandoned_pack": "کوله‌پشتی رهاشده",
- "node.rune_stone": "سنگ رونی"
+ "node.rune_stone": "سنگ رونی",
+ "tutorial.hint.explore_first_heights": "از یک کوه بالا برو، از یک تپهٔ مسطح عبور کن و به درهٔ پایین برو — نقشهٔ جهان یافته‌هایت را نشان می‌دهد.",
+ "tutorial.hint.explore_waters_and_caves": "رودی را دنبال کن، برکه‌ای پیدا کن و وارد دهانهٔ یک غار شو."
 }

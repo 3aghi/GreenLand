@@ -117,5 +117,7 @@
  "quest.explore_titan_slayer.desc": "The tallest peaks are guarded by a Summit Titan. Hook your way up, dodge its charge and bring it down.",
  "node.ruined_cache": "Ruined cache",
  "node.abandoned_pack": "Abandoned pack",
- "node.rune_stone": "Rune stone"
+ "node.rune_stone": "Rune stone",
+ "tutorial.hint.explore_first_heights": "Climb a mountain, cross a mesa and walk down a valley — the world map shows what you have found.",
+ "tutorial.hint.explore_waters_and_caves": "Follow a river, find a pond and step into a cave mouth."
 }

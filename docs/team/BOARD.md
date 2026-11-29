@@ -431,3 +431,4 @@ VERIFY / NEXT:
 - DONE (Cedar, 2026-11-28) **دفتر کاوشگر:** دستهٔ منطقه‌ها و اکتشاف‌ها در کدکس، نشانگر روی نقشه، ۸ منبع انحصاری منطقه و اکسیر سرگردان. روی گوشی تأیید نشده.
 - DONE (Cedar, 2026-11-28) **حرکت‌ها و موجود:** قلاب کوهنوردی، پرش کوبشی، گام سایه + قوچ صخره با حملهٔ هجوم (هشدار قرمز روی زمین). روی گوشی تأیید نشده.
 - DONE Cedar: wayside discoveries (ruined cache / abandoned pack / rune stone) scattered over land.
+- DONE Cedar: tutorial guide arrow + explorer steps in first-session path.

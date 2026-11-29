@@ -227,3 +227,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - `WorldGenerator._spawn_wayside`: ~1 per 250 m chunk-area on inland dry land, >160 m from start, outside keep-out zones; deterministic per chunk.
 - Gotcha: AI planner treats any node whose loot has an ingredient (rope, iron_ingot, torch...) as a source -> broke bot tests. Keep wayside loot to coins/potions/crystals/maps/food only.
 - Tests: test_explorer `run_wayside`. Suite 12583 pass; check_all OK. Not verified on a phone.
+
+## First-session experience
+- Guide banner now has a direction arrow + distance to the nearest living tree/rock that drops the needed item, or nearest creature to hunt (`TutorialUI.guide_target`/`arrow_angle`, camera yaw fed by HudUI). Craft/build steps show none.
+- Guide path now includes the two first explorer quests after night_survivor; banner title for stage-less quests is "Guide — <quest>".
+- Tests in test_v056_tutorial `run_guide`. Suite 12598 pass; check_all OK. Not seen on a real phone.
