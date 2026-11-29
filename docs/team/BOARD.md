@@ -433,3 +433,4 @@ VERIFY / NEXT:
 - DONE Cedar: wayside discoveries (ruined cache / abandoned pack / rune stone) scattered over land.
 - DONE Cedar: tutorial guide arrow + explorer steps in first-session path.
 - DONE Cedar: look-up camera, map prewarm/cache, first_session_bot pinned to a fixed calendar day.
+- DONE Cedar: multi-objective quest bars, named caves with rock mouth model.

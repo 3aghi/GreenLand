@@ -236,12 +236,18 @@ func _add_creature(cid: String, data: Dictionary) -> void:
 	_creatures[cid] = view
 	WorldLod.attach(view, "creature", str(data.get("type", "")), 2.2)
 
+## Cave mouths share the dungeon entrance rules but get their own rocky look.
+static func visual_type_of(data: Dictionary) -> String:
+	var ty := str(data.get("type", ""))
+	if ty == "dungeon_entrance" and str(data.get("dungeon_id", "")).begins_with("cave_"): return "cave_mouth"
+	return ty
+
 func _add_structure(sid: String, data: Dictionary) -> void:
 	if not _visible_on_map(data): return
 	if _structures.has(sid): return
 	var view := StructureView.new()
 	structures_root.add_child(view)
-	view.add_structure(sid, str(data.get("type", "")), data.get("pos", Vector3.ZERO), float(data.get("yaw", 0.0)))
+	view.add_structure(sid, visual_type_of(data), data.get("pos", Vector3.ZERO), float(data.get("yaw", 0.0)))
 	_structures[sid] = view
 	if str(data.get("type", "")) == "aquarium":
 		view.set_aquarium_fish(sid, data.get("aquarium_fish", {}))

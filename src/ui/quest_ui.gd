@@ -50,7 +50,7 @@ func refresh() -> void:
 		var state: Dictionary = states.get(quest_id, {"progress": 0, "completed": false})
 		var done := bool(state.get("completed", false))
 		var objective: Dictionary = def.get("objectives", [{}])[0]
-		var required := int(objective.get("count", 1))
+		var required := required_total(def)
 		var progress := mini(int(state.get("progress", 0)), required)
 		var card := PanelContainer.new()
 		card.add_theme_stylebox_override("panel", RarityStyle.panel_style(Color(0.4, 0.8, 0.4) if done else Color(0.9, 0.75, 0.3)))
@@ -87,6 +87,14 @@ func refresh() -> void:
 			rt.dimmed = done
 			row.add_child(rt)
 		_grid.add_child(card)
+
+## QuestSystem stores one progress number: the sum over all objectives of min(progress, count).
+## So the bar's maximum is the sum of every objective's count, not just the first one's.
+static func required_total(def: Dictionary) -> int:
+	var total := 0
+	for o in def.get("objectives", []):
+		total += maxi(1, int((o as Dictionary).get("count", 1)))
+	return maxi(1, total)
 
 func _on_event(ev: Dictionary) -> void:
 	if str(ev.get("type", "")) == Ids.EVT_QUEST_UPDATED and str(ev.get("player", "")) == client.player_id: refresh()

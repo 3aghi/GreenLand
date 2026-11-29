@@ -26,6 +26,7 @@ const PROFILES := {
 	"portal_shop": {"effect": "portal", "speed": 0.7, "amplitude": 0.2, "light": "#B8A0FF", "interactive": true},
 	"map_portal": {"effect": "portal", "speed": 0.9, "amplitude": 0.24, "light": "#80E7D0", "interactive": true},
 	"boss_altar": {"effect": "altar", "speed": 0.8, "amplitude": 0.18, "light": "#E48BFF", "interactive": true},
+	"cave_mouth": {"effect": "dungeon", "speed": 1.2, "amplitude": 0.1, "light": "#8E86C8", "interactive": true},
 	"dungeon_entrance": {"effect": "dungeon", "speed": 1.2, "amplitude": 0.1, "light": "#A58BE0", "interactive": true},
 	"production_basket": {"effect": "basket", "speed": 0.6, "amplitude": 0.06, "interactive": true},
 	"hut": {"effect": "lantern", "speed": 1.0, "amplitude": 0.04},

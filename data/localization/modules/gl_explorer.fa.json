@@ -119,5 +119,22 @@
  "node.abandoned_pack": "کوله‌پشتی رهاشده",
  "node.rune_stone": "سنگ رونی",
  "tutorial.hint.explore_first_heights": "از یک کوه بالا برو، از یک تپهٔ مسطح عبور کن و به درهٔ پایین برو — نقشهٔ جهان یافته‌هایت را نشان می‌دهد.",
- "tutorial.hint.explore_waters_and_caves": "رودی را دنبال کن، برکه‌ای پیدا کن و وارد دهانهٔ یک غار شو."
+ "tutorial.hint.explore_waters_and_caves": "رودی را دنبال کن، برکه‌ای پیدا کن و وارد دهانهٔ یک غار شو.",
+ "cave.fmt": "{1} {0}",
+ "cave.adj.0": "نجواگر",
+ "cave.noun.0": "کهف",
+ "cave.adj.1": "تو‌خالی",
+ "cave.noun.1": "لانه",
+ "cave.adj.2": "درخشان",
+ "cave.noun.2": "رواق",
+ "cave.adj.3": "فرورفته",
+ "cave.noun.3": "ژرفا",
+ "cave.adj.4": "پژواک‌دار",
+ "cave.noun.4": "خزانه",
+ "cave.adj.5": "خاکستری",
+ "cave.noun.5": "مغاک",
+ "cave.adj.6": "یخ‌زده",
+ "cave.noun.6": "پیچ‌وخم",
+ "cave.adj.7": "فراموش‌شده",
+ "cave.noun.7": "کام"
 }

@@ -169,7 +169,7 @@ func refresh() -> void:
 		return
 	var def: Dictionary = defs[current_step]
 	var objective: Dictionary = (def.get("objectives", [{}]) as Array)[0]
-	var required := maxi(1, int(objective.get("count", 1)))
+	var required := QuestUI.required_total(def)
 	var progress := mini(int((states.get(current_step, {}) as Dictionary).get("progress", 0)), required)
 	var stage := int(def.get("stage", 1))
 	if not def.has("stage"):

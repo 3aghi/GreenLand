@@ -901,6 +901,16 @@ static func _make_structure(id: String) -> Node3D:
 			n.add_child(_box(Vector3(0.5, 2.4, 0.5), stone, Vector3(1.2, 1.2, 0)))
 			n.add_child(_box(Vector3(3.0, 0.4, 0.5), stone, Vector3(0, 2.5, 0)))
 			n.add_child(_box(Vector3(1.4, 1.8, 0.2), Color("#1a1020"), Vector3(0, 1.0, 0.1)))
+		"cave_mouth":
+			var rock := Color("#6E6A66")
+			var rock2 := Color("#57534F")
+			n.add_child(_box(Vector3(4.6, 3.4, 1.6), rock2, Vector3(0, 1.7, -0.6)))
+			n.add_child(_box(Vector3(1.5, 3.6, 1.5), rock, Vector3(-2.2, 1.8, 0.1)))
+			n.add_child(_box(Vector3(1.4, 3.0, 1.4), rock, Vector3(2.2, 1.5, 0.1)))
+			n.add_child(_box(Vector3(3.6, 1.1, 1.6), rock, Vector3(0, 3.5, 0.1)))
+			n.add_child(_box(Vector3(1.8, 2.6, 0.3), Color("#0B0810"), Vector3(0, 1.3, 0.55)))
+			n.add_child(_box(Vector3(2.6, 0.35, 1.0), Color("#4F6B3A"), Vector3(0, 4.1, 0.1)))     # moss on the lintel
+			n.add_child(_box(Vector3(0.6, 0.5, 0.6), Color("#8E86C8"), Vector3(-1.5, 0.3, 1.1)))   # a glowing crystal at the foot
 		"dungeon_door":
 			n.add_child(_box(Vector3(0.6, 3.0, 0.6), stone, Vector3(-1.3, 1.5, 0)))
 			n.add_child(_box(Vector3(0.6, 3.0, 0.6), stone, Vector3(1.3, 1.5, 0)))

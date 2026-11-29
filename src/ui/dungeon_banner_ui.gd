@@ -48,7 +48,15 @@ static func read(player: Dictionary, persian: bool = true) -> Dictionary:
 	var state := ""
 	if persian: state = ("✔ پاک شد" if boss_hall else "✔ در باز است") if cleared else "🔒 نگهبانان زنده‌اند"
 	else: state = ("✔ Cleared" if boss_hall else "✔ Door open") if cleared else "🔒 Guardians alive"
+	var title := cave_title(did)
+	if title != "": where = "%s · %s" % [title, where]
 	return {"shown": true, "text": "%s · %s" % [where, state], "locked": not cleared}
+
+## "Whispering Den" / "کهف نجواگر" for generated caves, "" for fixed dungeons.
+static func cave_title(did: String) -> String:
+	var parts := DungeonSystem.cave_name_parts(did)
+	if parts.is_empty(): return ""
+	return Localization.tr_key("cave.fmt").replace("{0}", Localization.tr_key("cave.adj.%d" % int(parts[0]))).replace("{1}", Localization.tr_key("cave.noun.%d" % int(parts[1])))
 
 func _process(_delta: float) -> void:
 	if client == null: return

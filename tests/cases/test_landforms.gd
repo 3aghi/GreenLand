@@ -4,6 +4,7 @@
 extends RefCounted
 
 func run(t: TestCtx) -> void:
+	run_cave_names(t)
 	var seed := TerrainSampler.CANON_SEED
 	# deterministic
 	t.check(is_equal_approx(TerrainSampler.landform_at(seed, 5000.0, 3000.0), TerrainSampler.landform_at(seed, 5000.0, 3000.0)), "landform is deterministic")
@@ -166,3 +167,19 @@ func run_variety(t: TestCtx) -> void:
 		var a := float(i) * 0.5
 		if TerrainSampler.height_at(seed, cos(a) * 150.0, sin(a) * 150.0) <= 0.0: dry = false
 	t.check(dry, "starter surroundings stay dry")
+
+func run_cave_names(t: TestCtx) -> void:
+	DungeonSystem._cave_seed = TerrainSampler.CANON_SEED
+	var seen := {}
+	for ix in range(-6, 6):
+		var parts := DungeonSystem.cave_name_parts("cave_%d_%d" % [ix, 3])
+		t.check(parts.size() == 2 and int(parts[0]) < 8 and int(parts[1]) < 8, "cave name parts valid")
+		seen[str(parts)] = true
+	t.check(seen.size() >= 5, "cave names vary (%d distinct of 12)" % seen.size())
+	t.check(DungeonSystem.cave_name_parts("hollow_crypt").is_empty(), "fixed dungeons keep their own names")
+	t.eq(WorldView.visual_type_of({"type": "dungeon_entrance", "dungeon_id": "cave_1_2"}), "cave_mouth", "cave entrance gets the rock mouth")
+	t.eq(WorldView.visual_type_of({"type": "dungeon_entrance", "dungeon_id": "hollow_crypt"}), "dungeon_entrance", "ruin entrance keeps its arch")
+	t.check(DungeonBannerUI.cave_title("cave_1_2") != "", "banner has a title for caves")
+	var mouth := AssetCatalog.make_visual("structure", "cave_mouth")
+	t.check(mouth != null and mouth.get_child_count() >= 5, "cave mouth model builds")
+	if mouth != null: mouth.free()

@@ -238,3 +238,8 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 - WorldMapUI: static tile cache + `prewarm` (worker thread, started from AppFlow right after the HUD binds) and a coarse first tile when none exists; reopening the map shows terrain immediately, the sharp tile replaces it a moment later.
 - test_first_session_bot pinned `DailyQuestSystem.day_override` (it failed on some calendar days: daily-quest rotation changes what the greedy bot holds). Real cause in the bot's plank accounting is untouched.
 - Suite 12602 pass; check_all OK. Not seen on a phone.
+
+## Quest bars + cave identity
+- Quest progress bar (QuestUI + guide banner) maxes at the sum of all objective counts (`QuestUI.required_total`), matching QuestSystem's summed progress.
+- Generated caves: deterministic names (`DungeonSystem.cave_name_parts`, keys cave.adj.N/cave.noun.N/cave.fmt, fa/en) shown in the dungeon banner; entrance uses a rocky `cave_mouth` model (WorldView.visual_type_of) instead of the ruin arch. Simulation still uses building `dungeon_entrance`.
+- Suite 12622 pass; check_all OK.

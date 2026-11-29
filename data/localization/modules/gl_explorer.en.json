@@ -119,5 +119,22 @@
  "node.abandoned_pack": "Abandoned pack",
  "node.rune_stone": "Rune stone",
  "tutorial.hint.explore_first_heights": "Climb a mountain, cross a mesa and walk down a valley — the world map shows what you have found.",
- "tutorial.hint.explore_waters_and_caves": "Follow a river, find a pond and step into a cave mouth."
+ "tutorial.hint.explore_waters_and_caves": "Follow a river, find a pond and step into a cave mouth.",
+ "cave.fmt": "{0} {1}",
+ "cave.adj.0": "Whispering",
+ "cave.noun.0": "Hollow",
+ "cave.adj.1": "Hollow",
+ "cave.noun.1": "Den",
+ "cave.adj.2": "Glimmering",
+ "cave.noun.2": "Gallery",
+ "cave.adj.3": "Sunken",
+ "cave.noun.3": "Depths",
+ "cave.adj.4": "Echoing",
+ "cave.noun.4": "Vault",
+ "cave.adj.5": "Ashen",
+ "cave.noun.5": "Grotto",
+ "cave.adj.6": "Frostbitten",
+ "cave.noun.6": "Warren",
+ "cave.adj.7": "Forgotten",
+ "cave.noun.7": "Maw"
 }

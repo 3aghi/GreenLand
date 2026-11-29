@@ -66,6 +66,17 @@ static func def_of(did: String) -> Dictionary:
 			return cave_def(int(parts[1]), int(parts[2]), _cave_seed)
 	return {}
 
+const CAVE_ADJ := 8
+const CAVE_NOUN := 8
+## Deterministic [adjective, noun] indices of a cave's name (localization keys cave.adj.N / cave.noun.N); [] for fixed dungeons.
+static func cave_name_parts(did: String) -> Array:
+	if not did.begins_with("cave_"): return []
+	var parts := did.split("_")
+	if parts.size() != 3 or not parts[1].is_valid_int() or not parts[2].is_valid_int(): return []
+	var ix := int(parts[1])
+	var iz := int(parts[2])
+	return [int(TerrainSampler._lf_hash(_cave_seed, ix, iz, 31) * CAVE_ADJ) % CAVE_ADJ, int(TerrainSampler._lf_hash(_cave_seed, ix, iz, 32) * CAVE_NOUN) % CAVE_NOUN]
+
 static var _cave_seed := 0          # world seed the caves were generated for (set by register_cave; one world per process)
 
 ## Landform cells (peaks, mesas, craters) that hide a cave: the mouth sits at the foot of the feature, the chambers 60 m east
