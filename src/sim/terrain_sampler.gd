@@ -38,7 +38,8 @@ static var _reg_look: PackedStringArray = PackedStringArray()
 static var _reg_amp: PackedFloat32Array = PackedFloat32Array()
 static var _reg_sigma: PackedFloat32Array = PackedFloat32Array()
 static var _lakes: PackedVector3Array = PackedVector3Array()
-static var _keepout: PackedVector3Array = PackedVector3Array()      # x, z, radius: designed landforms never bury landmarks, nests or build plots
+static var _keepout: PackedVector3Array = PackedVector3Array()
+static var _keep_grid: Dictionary = {}          # 256 m cell -> PackedVector3Array of the keep-outs that touch it (fast lookup)      # x, z, radius: designed landforms never bury landmarks, nests or build plots
 
 ## Builds the island/region tables. Call once from the main thread before spawning workers (also done lazily).
 static func warm_up() -> void:
@@ -93,6 +94,18 @@ static func warm_up() -> void:
 	for bp in w.build_plots():
 		keep.append(Vector3(float(bp["pos"][0]), float(bp["pos"][1]), float(bp.get("radius", 80.0)) + 90.0))
 	_keepout = keep
+	_keep_grid = {}
+	for ko in keep:
+		var gx0 := floori((ko.x - ko.z) / 256.0)
+		var gx1 := floori((ko.x + ko.z) / 256.0)
+		var gz0 := floori((ko.y - ko.z) / 256.0)
+		var gz1 := floori((ko.y + ko.z) / 256.0)
+		for gz in range(gz0, gz1 + 1):
+			for gx in range(gx0, gx1 + 1):
+				var key := Vector2i(gx, gz)
+				var arr: PackedVector3Array = _keep_grid.get(key, PackedVector3Array())
+				arr.append(ko)
+				_keep_grid[key] = arr
 	_lakes = lakes
 	_ready_flag = true
 
@@ -229,10 +242,12 @@ static func height_at(world_seed: int, x: float, z: float) -> float:
 			h = maxf(h + lf, minf(h, 1.0)) if lf < 0.0 else h + lf          # valleys never drown the land
 		var fm := far * inland
 		if fm > 0.0:
-			var fade := _keep_fade(x, z)
-			h += 8.0 * ridge_at(world_seed, x, z) * fm * fade          # long ridgelines wander across the land
-			var pn := _noise(world_seed + 55, x, z, 0.011)                           # small ponds in hollows
-			if pn > 0.74: h = lerpf(h, -1.1, smoothstep(0.74, 0.84, pn) * fm * fade)
+			var rg := ridge_at(world_seed, x, z)          # long ridgelines wander across the land
+			var pn := _noise(world_seed + 55, x, z, 0.011)          # small ponds in hollows
+			if rg > 0.0 or pn > 0.74:
+				var fade := _keep_fade(x, z)
+				h += 8.0 * rg * fm * fade
+				if pn > 0.74: h = lerpf(h, -1.1, smoothstep(0.74, 0.84, pn) * fm * fade)
 		var rv := river_at(world_seed, x, z)
 		if rv > 0.0: h = lerpf(h, RIVER_DEPTH, rv * far * inland)          # winding streams run through valleys
 	if i == 0:
@@ -268,6 +283,21 @@ static func _lf_hash(world_seed: int, ix: int, iz: int, salt: int) -> float:
 	n = n ^ (n >> 16)
 	return float(n & 0xFFFF) / 65535.0
 
+static var _lf_cache: Dictionary = {}          # Vector3i(ix, iz, seed) -> [] (gentle cell) or [kind, cx, cz, radius, amp]
+
+static func _lf_info(world_seed: int, ix: int, iz: int) -> Array:
+	var key := Vector3i(ix, iz, world_seed % 1000003)
+	var hit: Variant = _lf_cache.get(key)
+	if hit != null: return hit
+	if _lf_cache.size() > 30000: _lf_cache.clear()
+	var info: Array = []
+	var kind := int(_lf_hash(world_seed, ix, iz, 1) * 8.0)
+	if kind >= 2 and kind <= 6:
+		info = [kind, (float(ix) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 2)) * LF_CELL, (float(iz) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 3)) * LF_CELL,
+			100.0 + 70.0 * _lf_hash(world_seed, ix, iz, 4), _lf_hash(world_seed, ix, iz, 5)]
+	_lf_cache[key] = info
+	return info
+
 ## {"kind","center","radius","amp"} of the feature owned by a cell, or {} for a gentle cell.
 static func landform_cell(world_seed: int, ix: int, iz: int) -> Dictionary:
 	var k := int(_lf_hash(world_seed, ix, iz, 1) * 8.0)
@@ -284,16 +314,14 @@ static func landform_at(world_seed: int, x: float, z: float) -> float:
 	var total := 0.0
 	for dz in 1:          # a feature never leaves its own cell (centre >= 173 m from every border, radius <= 170 m): one cell is enough
 		for dx in 1:
-			var ix := cx
-			var iz := cz
-			var kind := int(_lf_hash(world_seed, ix, iz, 1) * 8.0)
-			if kind < 2 or kind > 6: continue
-			var c := Vector2((float(ix) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 2)) * LF_CELL, (float(iz) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 3)) * LF_CELL)
-			var r := 100.0 + 70.0 * _lf_hash(world_seed, ix, iz, 4)
-			var d := Vector2(x, z).distance_to(c)
+			var info := _lf_info(world_seed, cx, cz)
+			if info.is_empty(): continue
+			var kind: int = info[0]
+			var d := Vector2(x - float(info[1]), z - float(info[2])).length()
+			var r: float = info[3]
 			if d >= r: continue
 			var t := d / r
-			var a := _lf_hash(world_seed, ix, iz, 5)
+			var a: float = info[4]
 			var delta := 0.0
 			match kind:
 				LF_PEAK:
@@ -315,8 +343,10 @@ static func landform_at(world_seed: int, x: float, z: float) -> float:
 
 ## 0..1: how much a designed feature may show at this point (fades out near landmarks / nests / plots instead of cutting a cliff).
 static func _keep_fade(x: float, z: float) -> float:
+	var arr: PackedVector3Array = _keep_grid.get(Vector2i(floori(x / 256.0), floori(z / 256.0)), PackedVector3Array())
+	if arr.is_empty(): return 1.0
 	var fade := 1.0
-	for ko in _keepout:
+	for ko in arr:
 		var dk := Vector2(x, z).distance_to(Vector2(ko.x, ko.y))
 		if dk < ko.z: fade = minf(fade, smoothstep(ko.z * 0.55, ko.z, dk))
 	return fade
@@ -331,11 +361,10 @@ static func landform_tint(world_seed: int, x: float, z: float) -> Vector2:
 	if not _ready_flag: warm_up()
 	var ix := floori(x / LF_CELL)
 	var iz := floori(z / LF_CELL)
-	var kind := int(_lf_hash(world_seed, ix, iz, 1) * 8.0)
-	if kind < 2 or kind > 6: return Vector2.ZERO
-	var c := Vector2((float(ix) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 2)) * LF_CELL, (float(iz) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 3)) * LF_CELL)
-	var r := 100.0 + 70.0 * _lf_hash(world_seed, ix, iz, 4)
-	var t := Vector2(x, z).distance_to(c) / r
+	var info := _lf_info(world_seed, ix, iz)
+	if info.is_empty(): return Vector2.ZERO
+	var kind: int = info[0]
+	var t := Vector2(x - float(info[1]), z - float(info[2])).length() / float(info[3])
 	if t >= 1.0: return Vector2.ZERO
 	return Vector2(float(kind), (1.0 - smoothstep(0.55, 1.0, t)) * _keep_fade(x, z))
 
@@ -345,9 +374,10 @@ static func river_at(world_seed: int, x: float, z: float) -> float:
 	if not _ready_flag: warm_up()
 	var ix := floori(x / LF_CELL)
 	var iz := floori(z / LF_CELL)
-	if int(_lf_hash(world_seed, ix, iz, 1) * 8.0) != LF_VALLEY: return 0.0
-	var c := Vector2((float(ix) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 2)) * LF_CELL, (float(iz) + 0.36 + 0.28 * _lf_hash(world_seed, ix, iz, 3)) * LF_CELL)
-	var r := 100.0 + 70.0 * _lf_hash(world_seed, ix, iz, 4)
+	var info := _lf_info(world_seed, ix, iz)
+	if info.is_empty() or int(info[0]) != LF_VALLEY: return 0.0
+	var c := Vector2(float(info[1]), float(info[2]))
+	var r: float = info[3]
 	var rel := Vector2(x, z) - c
 	if rel.length() >= r: return 0.0
 	var ang := TAU * _lf_hash(world_seed, ix, iz, 30)

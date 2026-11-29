@@ -217,3 +217,6 @@ NEXT: Cedar — boss attack phases + telegraph (BOARD P0), HUD room indicator.
 
 ## Summit Titan (2026-11-29)
 - Boss `summit_titan` (900 hp) guards every tall peak (amp >= 0.55): dynamic habitat `titan_<cx>_<cz>` registered by WorldGenerator in world.flags["dyn_habitats"], read by `HabitatSystem.all_habitats` (so activation + respawn after 1 h work like authored nests). Generic boss phases in CreatureAiSystem (`def.phases`: hp_below, speed_mult, damage_mult, charge, summon): phase 2 (<66 %) faster + charge, phase 3 (<33 %) harder + two rock golems; event `creature_phase` -> HUD toast fa/en. Drops titan_heart; quest explore_titan_slayer. Tests in test_gl_moves.gd. Suite 12564/0.
+
+## Terrain speed pass (2026-11-29)
+- Designed landforms had doubled `height_at` (12.6 -> 25.7 µs). Now: per-cell feature cache (`_lf_info`), keep-out lookup through a 256 m grid (`_keep_grid`), keep-out fade only computed when a ridge/pond is actually present -> 19.8 µs. Same heights (suite 12564/0). Further idea: cache heights per chunk vertex grid in TerrainMeshBuilder.
