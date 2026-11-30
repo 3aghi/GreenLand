@@ -436,3 +436,4 @@ VERIFY / NEXT:
 - DONE Cedar: multi-objective quest bars, named caves with rock mouth model.
 - DONE Cedar: world-fit audit (look_rules flora, snow/charred trees), region level HUD, creature clip mapping fixes.
 - DONE Cedar: tool ladder L1-L60 (7 tiers), node tiers, docs/ROADMAP.md.
+- DONE Cedar: gear ladder silver..obsidian, levels smoothed (iron 10, steel 15, mythril 60).

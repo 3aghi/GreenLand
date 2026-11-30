@@ -14,7 +14,7 @@ extends RefCounted
 const TIERS := [
 	["mythril", "#4FD1C5"], ["adamant", "#9B6BD6"], ["titan", "#D7B55A"], ["storm", "#6FA8FF"], ["dragon", "#D9482B"],
 	["legend", "#F2C94C"], ["tidecaller", "#3E9BD6"], ["dawn", "#F3B86A"], ["aegis", "#E9DDA8"], ["silver", "#DDE3EA"],
-	["golden", "#F2C94C"], ["gold_", "#F2C94C"], ["crystal_p", "#9FE3F2"], ["crystal_a", "#9FE3F2"], ["obsidian", "#3B2F4A"], ["steel", "#B9C6D3"], ["iron", "#8D98A8"], ["copper", "#D98A4E"], ["stone", "#8F8F86"],
+	["golden", "#F2C94C"], ["gold_pickaxe", "#F2C94C"], ["gold_axe", "#F2C94C"], ["gold_sword", "#F2C94C"], ["gold_helm", "#F2C94C"], ["gold_plate", "#F2C94C"], ["gold_greaves", "#F2C94C"], ["gold_sabatons", "#F2C94C"], ["crystal_pickaxe", "#9FE3F2"], ["crystal_axe", "#9FE3F2"], ["crystal_sword", "#9FE3F2"], ["crystal_helm", "#9FE3F2"], ["crystal_plate", "#9FE3F2"], ["crystal_greaves", "#9FE3F2"], ["crystal_sabatons", "#9FE3F2"], ["obsidian", "#3B2F4A"], ["steel", "#B9C6D3"], ["iron", "#8D98A8"], ["copper", "#D98A4E"], ["stone", "#8F8F86"],
 	["wooden", "#A9743F"], ["hunter", "#8A5A32"], ["heavy", "#7C8794"], ["ember", "#F28A2E"], ["frost", "#9FD8F2"],
 	["thunder", "#F2D24B"], ["leather", "#A9743F"], ["hide", "#8B6B4A"], ["linen", "#E8DFC8"], ["fur", "#DAD3C6"],
 	["chain", "#A7B0BB"], ["ranger", "#4F7A4A"], ["traveler", "#5F7F4F"], ["shadow", "#3E2C5C"],

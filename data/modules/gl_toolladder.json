@@ -103,6 +103,250 @@
    "slot": "tool",
    "durability": 900,
    "weight": 1.8
+  },
+  "silver_plate": {
+   "name_key": "item.silver_plate",
+   "category": "armor",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "armor",
+   "slot": "chest",
+   "armor": 14,
+   "warmth": 0,
+   "durability": 360,
+   "weight": 4.5
+  },
+  "silver_helm": {
+   "name_key": "item.silver_helm",
+   "category": "armor",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "helm",
+   "slot": "head",
+   "armor": 8,
+   "warmth": 0,
+   "durability": 260,
+   "weight": 2.0
+  },
+  "silver_greaves": {
+   "name_key": "item.silver_greaves",
+   "category": "armor",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "pants",
+   "slot": "legs",
+   "armor": 10,
+   "warmth": 0,
+   "durability": 300,
+   "weight": 3.0
+  },
+  "silver_sabatons": {
+   "name_key": "item.silver_sabatons",
+   "category": "armor",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "boots",
+   "slot": "feet",
+   "armor": 6,
+   "warmth": 0,
+   "durability": 220,
+   "weight": 2.0
+  },
+  "silver_sword": {
+   "name_key": "item.silver_sword",
+   "category": "weapon",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "sword",
+   "slot": "weapon",
+   "damage": 25,
+   "durability": 420,
+   "reach": 2.7,
+   "speed": 1.0,
+   "weight": 2.5
+  },
+  "gold_plate": {
+   "name_key": "item.gold_plate",
+   "category": "armor",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "armor",
+   "slot": "chest",
+   "armor": 16,
+   "warmth": 0,
+   "durability": 440,
+   "weight": 4.5
+  },
+  "gold_helm": {
+   "name_key": "item.gold_helm",
+   "category": "armor",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "helm",
+   "slot": "head",
+   "armor": 9,
+   "warmth": 0,
+   "durability": 340,
+   "weight": 2.0
+  },
+  "gold_greaves": {
+   "name_key": "item.gold_greaves",
+   "category": "armor",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "pants",
+   "slot": "legs",
+   "armor": 11,
+   "warmth": 0,
+   "durability": 380,
+   "weight": 3.0
+  },
+  "gold_sabatons": {
+   "name_key": "item.gold_sabatons",
+   "category": "armor",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "boots",
+   "slot": "feet",
+   "armor": 7,
+   "warmth": 0,
+   "durability": 300,
+   "weight": 2.0
+  },
+  "gold_sword": {
+   "name_key": "item.gold_sword",
+   "category": "weapon",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "sword",
+   "slot": "weapon",
+   "damage": 29,
+   "durability": 520,
+   "reach": 2.7,
+   "speed": 1.0,
+   "weight": 2.5
+  },
+  "crystal_plate": {
+   "name_key": "item.crystal_plate",
+   "category": "armor",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "armor",
+   "slot": "chest",
+   "armor": 18,
+   "warmth": 0,
+   "durability": 520,
+   "weight": 4.5
+  },
+  "crystal_helm": {
+   "name_key": "item.crystal_helm",
+   "category": "armor",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "helm",
+   "slot": "head",
+   "armor": 10,
+   "warmth": 0,
+   "durability": 420,
+   "weight": 2.0
+  },
+  "crystal_greaves": {
+   "name_key": "item.crystal_greaves",
+   "category": "armor",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "pants",
+   "slot": "legs",
+   "armor": 12,
+   "warmth": 0,
+   "durability": 460,
+   "weight": 3.0
+  },
+  "crystal_sabatons": {
+   "name_key": "item.crystal_sabatons",
+   "category": "armor",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "boots",
+   "slot": "feet",
+   "armor": 8,
+   "warmth": 0,
+   "durability": 380,
+   "weight": 2.0
+  },
+  "crystal_sword": {
+   "name_key": "item.crystal_sword",
+   "category": "weapon",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "sword",
+   "slot": "weapon",
+   "damage": 33,
+   "durability": 620,
+   "reach": 2.7,
+   "speed": 1.0,
+   "weight": 2.5
+  },
+  "obsidian_plate": {
+   "name_key": "item.obsidian_plate",
+   "category": "armor",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "armor",
+   "slot": "chest",
+   "armor": 20,
+   "warmth": 0,
+   "durability": 600,
+   "weight": 4.5
+  },
+  "obsidian_helm": {
+   "name_key": "item.obsidian_helm",
+   "category": "armor",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "helm",
+   "slot": "head",
+   "armor": 11,
+   "warmth": 0,
+   "durability": 500,
+   "weight": 2.0
+  },
+  "obsidian_greaves": {
+   "name_key": "item.obsidian_greaves",
+   "category": "armor",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "pants",
+   "slot": "legs",
+   "armor": 13,
+   "warmth": 0,
+   "durability": 540,
+   "weight": 3.0
+  },
+  "obsidian_sabatons": {
+   "name_key": "item.obsidian_sabatons",
+   "category": "armor",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "boots",
+   "slot": "feet",
+   "armor": 9,
+   "warmth": 0,
+   "durability": 460,
+   "weight": 2.0
+  },
+  "obsidian_sword": {
+   "name_key": "item.obsidian_sword",
+   "category": "weapon",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "sword",
+   "slot": "weapon",
+   "damage": 37,
+   "durability": 720,
+   "reach": 2.7,
+   "speed": 1.0,
+   "weight": 2.5
   }
  },
  "recipes": {
@@ -236,6 +480,320 @@
    "skill": "crafting",
    "min_level": 50,
    "xp": 56,
+   "player_level": 50
+  },
+  "silver_plate": {
+   "station": "anvil",
+   "inputs": {
+    "gl_silver_ingot": 5,
+    "leather": 1
+   },
+   "outputs": {
+    "silver_plate": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 22,
+   "xp": 60,
+   "player_level": 22
+  },
+  "silver_helm": {
+   "station": "anvil",
+   "inputs": {
+    "gl_silver_ingot": 3,
+    "leather": 1
+   },
+   "outputs": {
+    "silver_helm": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 20,
+   "xp": 60,
+   "player_level": 20
+  },
+  "silver_greaves": {
+   "station": "anvil",
+   "inputs": {
+    "gl_silver_ingot": 4,
+    "leather": 1
+   },
+   "outputs": {
+    "silver_greaves": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 21,
+   "xp": 60,
+   "player_level": 21
+  },
+  "silver_sabatons": {
+   "station": "anvil",
+   "inputs": {
+    "gl_silver_ingot": 3,
+    "leather": 1
+   },
+   "outputs": {
+    "silver_sabatons": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 21,
+   "xp": 60,
+   "player_level": 21
+  },
+  "silver_sword": {
+   "station": "anvil",
+   "inputs": {
+    "gl_silver_ingot": 3,
+    "leather": 1,
+    "rope": 1
+   },
+   "outputs": {
+    "silver_sword": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 20,
+   "xp": 70,
+   "player_level": 20
+  },
+  "gold_plate": {
+   "station": "anvil",
+   "inputs": {
+    "gold_ingot": 5,
+    "leather": 1
+   },
+   "outputs": {
+    "gold_plate": 1
+   },
+   "seconds": 11,
+   "skill": "crafting",
+   "min_level": 32,
+   "xp": 70,
+   "player_level": 32
+  },
+  "gold_helm": {
+   "station": "anvil",
+   "inputs": {
+    "gold_ingot": 3,
+    "leather": 1
+   },
+   "outputs": {
+    "gold_helm": 1
+   },
+   "seconds": 11,
+   "skill": "crafting",
+   "min_level": 30,
+   "xp": 70,
+   "player_level": 30
+  },
+  "gold_greaves": {
+   "station": "anvil",
+   "inputs": {
+    "gold_ingot": 4,
+    "leather": 1
+   },
+   "outputs": {
+    "gold_greaves": 1
+   },
+   "seconds": 11,
+   "skill": "crafting",
+   "min_level": 31,
+   "xp": 70,
+   "player_level": 31
+  },
+  "gold_sabatons": {
+   "station": "anvil",
+   "inputs": {
+    "gold_ingot": 3,
+    "leather": 1
+   },
+   "outputs": {
+    "gold_sabatons": 1
+   },
+   "seconds": 11,
+   "skill": "crafting",
+   "min_level": 31,
+   "xp": 70,
+   "player_level": 31
+  },
+  "gold_sword": {
+   "station": "anvil",
+   "inputs": {
+    "gold_ingot": 3,
+    "leather": 1,
+    "rope": 1
+   },
+   "outputs": {
+    "gold_sword": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 30,
+   "xp": 80,
+   "player_level": 30
+  },
+  "crystal_plate": {
+   "station": "anvil",
+   "inputs": {
+    "crystal": 6,
+    "steel_ingot": 1,
+    "leather": 1
+   },
+   "outputs": {
+    "crystal_plate": 1
+   },
+   "seconds": 12,
+   "skill": "crafting",
+   "min_level": 42,
+   "xp": 80,
+   "player_level": 42
+  },
+  "crystal_helm": {
+   "station": "anvil",
+   "inputs": {
+    "crystal": 4,
+    "steel_ingot": 1,
+    "leather": 1
+   },
+   "outputs": {
+    "crystal_helm": 1
+   },
+   "seconds": 12,
+   "skill": "crafting",
+   "min_level": 40,
+   "xp": 80,
+   "player_level": 40
+  },
+  "crystal_greaves": {
+   "station": "anvil",
+   "inputs": {
+    "crystal": 5,
+    "steel_ingot": 1,
+    "leather": 1
+   },
+   "outputs": {
+    "crystal_greaves": 1
+   },
+   "seconds": 12,
+   "skill": "crafting",
+   "min_level": 41,
+   "xp": 80,
+   "player_level": 41
+  },
+  "crystal_sabatons": {
+   "station": "anvil",
+   "inputs": {
+    "crystal": 4,
+    "steel_ingot": 1,
+    "leather": 1
+   },
+   "outputs": {
+    "crystal_sabatons": 1
+   },
+   "seconds": 12,
+   "skill": "crafting",
+   "min_level": 41,
+   "xp": 80,
+   "player_level": 41
+  },
+  "crystal_sword": {
+   "station": "anvil",
+   "inputs": {
+    "crystal": 3,
+    "steel_ingot": 1,
+    "leather": 1,
+    "rope": 1
+   },
+   "outputs": {
+    "crystal_sword": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 40,
+   "xp": 90,
+   "player_level": 40
+  },
+  "obsidian_plate": {
+   "station": "anvil",
+   "inputs": {
+    "gl_obsidian": 6,
+    "gl_crystal_shard": 2,
+    "leather": 1
+   },
+   "outputs": {
+    "obsidian_plate": 1
+   },
+   "seconds": 13,
+   "skill": "crafting",
+   "min_level": 52,
+   "xp": 90,
+   "player_level": 52
+  },
+  "obsidian_helm": {
+   "station": "anvil",
+   "inputs": {
+    "gl_obsidian": 4,
+    "gl_crystal_shard": 2,
+    "leather": 1
+   },
+   "outputs": {
+    "obsidian_helm": 1
+   },
+   "seconds": 13,
+   "skill": "crafting",
+   "min_level": 50,
+   "xp": 90,
+   "player_level": 50
+  },
+  "obsidian_greaves": {
+   "station": "anvil",
+   "inputs": {
+    "gl_obsidian": 5,
+    "gl_crystal_shard": 2,
+    "leather": 1
+   },
+   "outputs": {
+    "obsidian_greaves": 1
+   },
+   "seconds": 13,
+   "skill": "crafting",
+   "min_level": 51,
+   "xp": 90,
+   "player_level": 51
+  },
+  "obsidian_sabatons": {
+   "station": "anvil",
+   "inputs": {
+    "gl_obsidian": 4,
+    "gl_crystal_shard": 2,
+    "leather": 1
+   },
+   "outputs": {
+    "obsidian_sabatons": 1
+   },
+   "seconds": 13,
+   "skill": "crafting",
+   "min_level": 51,
+   "xp": 90,
+   "player_level": 51
+  },
+  "obsidian_sword": {
+   "station": "anvil",
+   "inputs": {
+    "gl_obsidian": 3,
+    "gl_crystal_shard": 2,
+    "leather": 1,
+    "rope": 1
+   },
+   "outputs": {
+    "obsidian_sword": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 50,
+   "xp": 100,
    "player_level": 50
   }
  }

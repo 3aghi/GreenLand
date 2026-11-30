@@ -1645,7 +1645,7 @@
     "stack": 1,
     "icon": "sword",
     "weight": 3.0,
-    "damage": 28
+    "damage": 42
   },
   "mythril_axe": {
     "name_key": "item.mythril_axe",

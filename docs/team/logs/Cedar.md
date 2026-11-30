@@ -257,3 +257,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - Node tiers re-assigned so every rock/ore has its own requirement (see docs/ROADMAP.md); circular dependency avoided (sky_ore stays tier 2 because steel needs it).
 - AI fixes found by the ladder: AiBrain now unequips a pickaxe before chopping bare-handed and skips nodes it has no tool for (`_can_work_node`).
 - docs/ROADMAP.md added with goals. Tests: test_tool_ladder.gd. Suite 12808 pass, check_all OK.
+
+## Gear ladder
+- 20 new items (silver/gold/crystal/obsidian: sword, plate, helm, greaves, sabatons), recipes at levels 20/30/40/50 (+0..2 per piece), armour 14/16/18/20 for plates etc. Iron gear now L10-12, steel L15-17, mythril L60-62, mythril sword dmg 42. Monotonic checks in test_tool_ladder.gd. Suite 13000 pass, check_all OK (413 items reachable).

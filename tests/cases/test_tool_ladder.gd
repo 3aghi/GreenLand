@@ -3,6 +3,7 @@ extends RefCounted
 const LADDER := [["stone", 1, 1], ["iron", 2, 10], ["silver", 3, 20], ["gold", 4, 30], ["crystal", 5, 40], ["obsidian", 6, 50], ["mythril", 7, 60]]
 
 func run(t: TestCtx) -> void:
+	run_gear(t)
 	var data := GameData.new()
 	data.load_all()
 	var prev_power := 0
@@ -23,3 +24,26 @@ func run(t: TestCtx) -> void:
 	# every ore tier must be minable by a tool the player can reach before it
 	var ore := {"gl_silver_cluster": 2, "gold_vein": 3, "crystal_node": 4, "gl_obsidian_cluster": 5, "origin_core_node": 6}
 	for nid in ore: t.eq(int(data.get_def("resource_nodes", nid).get("tool_tier", -1)), int(ore[nid]), "%s tier" % nid)
+
+func run_gear(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	# armour value and sword damage must rise with every rung; craft levels must not go down
+	var rungs := ["copper", "iron", "steel", "silver", "gold", "crystal", "obsidian", "mythril"]
+	for part in ["plate", "helm", "greaves", "sabatons"]:
+		var prev_a := -1
+		var prev_l := -1
+		for m in rungs:
+			var id := "%s_%s" % [m, part if not (m == "iron" and part == "helm") else "helmet"]
+			if m == "copper" and part == "helm": id = "copper_helm"
+			var d: Dictionary = data.get_def("items", id)
+			if d.is_empty(): t.check(false, "%s missing" % id); continue
+			t.check(int(d.get("armor", 0)) >= prev_a, "%s armour %d is not below the previous rung" % [id, int(d.get("armor", 0))])
+			var lv := int(data.get_def("recipes", id).get("player_level", 0))
+			t.check(lv >= prev_l, "%s craft level %d is not below the previous rung" % [id, lv])
+			prev_a = int(d.get("armor", 0)); prev_l = lv
+	var prev_d := 0
+	for m in ["copper", "iron", "steel", "silver", "gold", "crystal", "obsidian", "mythril"]:
+		var dmg := int(data.get_def("items", "%s_sword" % m).get("damage", 0))
+		t.check(dmg > prev_d, "%s_sword damage %d beats the previous rung" % [m, dmg])
+		prev_d = dmg

@@ -270,9 +270,9 @@
   },
   "seconds": 7.0,
   "skill": "crafting",
-  "min_level": 14,
+  "min_level": 10,
   "xp": 25,
-  "player_level": 14
+  "player_level": 10
  },
  "fishing_rod": {
   "station": "workbench",
@@ -579,9 +579,9 @@
   },
   "seconds": 8,
   "skill": "crafting",
-  "min_level": 12,
+  "min_level": 10,
   "xp": 32,
-  "player_level": 12
+  "player_level": 10
  },
  "steel_sword": {
   "station": "anvil",
@@ -595,9 +595,9 @@
   },
   "seconds": 10,
   "skill": "crafting",
-  "min_level": 20,
+  "min_level": 15,
   "xp": 50,
-  "player_level": 20
+  "player_level": 15
  },
  "stone_club": {
   "station": "workbench",
@@ -627,9 +627,9 @@
   },
   "seconds": 7,
   "skill": "crafting",
-  "min_level": 13,
+  "min_level": 12,
   "xp": 28,
-  "player_level": 13
+  "player_level": 12
  },
  "war_axe": {
   "station": "anvil",
@@ -812,9 +812,9 @@
   },
   "seconds": 8,
   "skill": "crafting",
-  "min_level": 22,
+  "min_level": 15,
   "xp": 54,
-  "player_level": 22
+  "player_level": 15
  },
  "steel_plate": {
   "station": "anvil",
@@ -828,9 +828,9 @@
   },
   "seconds": 8,
   "skill": "crafting",
-  "min_level": 22,
+  "min_level": 17,
   "xp": 54,
-  "player_level": 22
+  "player_level": 17
  },
  "steel_greaves": {
   "station": "anvil",
@@ -844,9 +844,9 @@
   },
   "seconds": 8,
   "skill": "crafting",
-  "min_level": 23,
+  "min_level": 16,
   "xp": 54,
-  "player_level": 23
+  "player_level": 16
  },
  "steel_sabatons": {
   "station": "anvil",
@@ -860,9 +860,9 @@
   },
   "seconds": 8,
   "skill": "crafting",
-  "min_level": 23,
+  "min_level": 16,
   "xp": 54,
-  "player_level": 23
+  "player_level": 16
  },
  "bread": {
   "station": "campfire",
@@ -1487,8 +1487,8 @@
   },
   "seconds": 9,
   "skill": "crafting",
-  "min_level": 62,
-  "player_level": 62,
+  "min_level": 60,
+  "player_level": 60,
   "xp": 50
  },
  "mythril_plate": {
@@ -1501,8 +1501,8 @@
   },
   "seconds": 12,
   "skill": "crafting",
-  "min_level": 65,
-  "player_level": 65,
+  "min_level": 62,
+  "player_level": 62,
   "xp": 70
  },
  "mythril_greaves": {
@@ -1515,8 +1515,8 @@
   },
   "seconds": 10,
   "skill": "crafting",
-  "min_level": 63,
-  "player_level": 63,
+  "min_level": 61,
+  "player_level": 61,
   "xp": 55
  },
  "mythril_sabatons": {
@@ -1529,8 +1529,8 @@
   },
   "seconds": 8,
   "skill": "crafting",
-  "min_level": 63,
-  "player_level": 63,
+  "min_level": 61,
+  "player_level": 61,
   "xp": 50
  },
  "legend_bow": {
@@ -1574,8 +1574,8 @@
   },
   "seconds": 8,
   "skill": "crafting",
-  "min_level": 17,
-  "player_level": 17,
+  "min_level": 12,
+  "player_level": 12,
   "xp": 35
  },
  "iron_greaves": {
@@ -1588,8 +1588,8 @@
   },
   "seconds": 7,
   "skill": "crafting",
-  "min_level": 17,
-  "player_level": 17,
+  "min_level": 11,
+  "player_level": 11,
   "xp": 30
  },
  "iron_sabatons": {
@@ -1602,8 +1602,8 @@
   },
   "seconds": 6,
   "skill": "crafting",
-  "min_level": 17,
-  "player_level": 17,
+  "min_level": 11,
+  "player_level": 11,
   "xp": 25
  },
  "steel_knife": {
