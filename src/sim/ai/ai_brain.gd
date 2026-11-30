@@ -60,6 +60,7 @@ static func think(sim: Simulation, pid: String, a: Dictionary) -> void:
 	if str(a["stance"]) != "resident": p["pvp"] = true      # test AIs are always "chaos"; the resident NEVER raises its own flag (AiResident)
 	if _care(sim, pid, a): return
 	if _recover_bag(sim, pid, a): return
+	if _collect_loot(sim, pid, a): return
 	if sim.world.tick >= int(a["next_gear"]):
 		a["next_gear"] = sim.world.tick + 600
 		_gear_up(sim, pid, a)
@@ -82,6 +83,26 @@ static func _cmd(sim: Simulation, pid: String, a: Dictionary, c: Dictionary) -> 
 
 static func _pos(p: Dictionary) -> Vector3: return p["pos"]
 static func _flat(a: Vector3, b: Vector3) -> float: return Vector2(a.x - b.x, a.z - b.z).length()
+
+## Walks to the nearest loot pile it may take (within 25 m) and takes it. True while busy with it.
+static func _collect_loot(sim: Simulation, pid: String, a: Dictionary) -> bool:
+	var piles: Dictionary = sim.world.flags.get(LootPileSystem.FLAG, {})
+	if piles.is_empty(): return false
+	var p: Dictionary = sim.world.players[pid]
+	var pos := _pos(p)
+	var best := ""
+	var best_d := 25.0
+	for id in piles:
+		var pile: Dictionary = piles[id]
+		if int(pile.get("map_id", 1)) != int(p.get("map_id", 1)) or LootPileSystem.can_take(pile, pid, sim.world.tick) != "": continue
+		var d := _flat(pile["pos"], pos)
+		if d < best_d: best_d = d; best = str(id)
+	if best == "": return false
+	if best_d <= 2.6:
+		_cmd(sim, pid, a, {"type": Ids.CMD_TAKE_LOOT, "pile_id": best})
+		return true
+	set_dest(a, piles[best]["pos"], 1.8)
+	return true
 
 static func set_dest(a: Dictionary, to: Vector3, radius: float = 1.0) -> void:
 	a["dest"] = [to.x, to.z]

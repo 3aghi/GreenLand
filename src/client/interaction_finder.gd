@@ -89,6 +89,17 @@ static func pick(mirror: WorldState, pid: String, data: GameData = null, terrain
 				best_score = sp
 				best = {"kind": "player", "id": str(other_id), "type": "player", "action": "attack_player", "name_key": "", "dist": Vector2((other["pos"] as Vector3).x - pos.x, (other["pos"] as Vector3).z - pos.z).length()}
 
+	for kind_key in ["loot_piles", "death_bags"]:
+		var holders: Dictionary = mirror.flags.get(kind_key, {})
+		for lid in holders:
+			var lp: Dictionary = holders[lid]
+			if int(lp.get("map_id", 1)) != int(me.get("map_id", 1)): continue
+			var sl := _score(pos, fwd, lp["pos"] as Vector3, Rules.INTERACT_REACH)
+			if sl < best_score:
+				best_score = sl
+				best = {"kind": "loot", "id": str(lid), "type": "bag" if kind_key == "death_bags" else "pile", "action": "loot",
+					"name_key": "ui.death_bag" if kind_key == "death_bags" else "ui.loot_pile", "dist": Vector2((lp["pos"] as Vector3).x - pos.x, (lp["pos"] as Vector3).z - pos.z).length()}
+
 	for sid in mirror.structures:
 		var st: Dictionary = mirror.structures[sid]
 		var s3 := _score(pos, fwd, st["pos"] as Vector3, Rules.INTERACT_REACH + float(VesselDeck.def_of(data, st).get("radius", 0.0)))

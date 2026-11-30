@@ -145,7 +145,8 @@ func _cmd_recover_death_bag(sim: Simulation, pid: String, cmd: Dictionary) -> Di
 	var bags: Dictionary = sim.world.flags.get(DEATH_BAGS_KEY, {})
 	if not bags.has(bag_id): return Simulation.fail("already_recovered")
 	var bag: Dictionary = bags[bag_id]
-	if str(bag.get("owner", "")) != pid: return Simulation.fail("not_owner")
+	var open_to_all: bool = sim.world.tick >= int(bag.get("created_tick", 0)) + int(LootPileSystem.BAG_OPEN_S * Simulation.TICK_RATE)
+	if str(bag.get("owner", "")) != pid and not open_to_all: return Simulation.fail("not_owner")
 	var player: Dictionary = sim.world.players[pid]
 	if int(bag.get("map_id", 1)) != int(player.get("map_id", 1)): return Simulation.fail("wrong_map")
 	var player_pos: Vector3 = player.get("pos", Vector3.ZERO)

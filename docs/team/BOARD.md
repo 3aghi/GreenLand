@@ -437,3 +437,4 @@ VERIFY / NEXT:
 - DONE Cedar: world-fit audit (look_rules flora, snow/charred trees), region level HUD, creature clip mapping fixes.
 - DONE Cedar: tool ladder L1-L60 (7 tiers), node tiers, docs/ROADMAP.md.
 - DONE Cedar: gear ladder silver..obsidian, levels smoothed (iron 10, steel 15, mythril 60).
+- DONE Cedar: loot piles (creature kills), death bags recoverable by players (UI+3D), AI picks up loot.

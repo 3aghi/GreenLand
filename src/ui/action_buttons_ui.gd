@@ -177,10 +177,10 @@ func _on_target_changed(target: Dictionary) -> void:
 	attack_button.kind = "sword"
 	var action := str(target.get("action", ""))
 	match action:
-		"gather", "feed", "interact": interact_button.kind = "hand"
+		"gather", "feed", "interact", "loot": interact_button.kind = "hand"
 		"drink": interact_button.kind = "drop"
 		_: interact_button.kind = "burst"
-	interact_button.selected = action in ["gather", "feed", "interact", "drink"]
+	interact_button.selected = action in ["gather", "feed", "interact", "drink", "loot"]
 	interact_button.modulate = Color.WHITE if interact_button.selected else Color(1, 1, 1, 0.78)
 	attack_button.queue_redraw()
 	interact_button.queue_redraw()
@@ -229,6 +229,9 @@ func _on_interact() -> void:
 		"interact": client.send_command({"type": Ids.CMD_INTERACT, "structure_id": str(_target.get("id", ""))})
 		"drink": client.send_command({"type": Ids.CMD_DRINK_WATER})
 		"gather": _send_gather()
+		"loot":
+			if str(_target.get("type", "")) == "bag": client.send_command({"type": Ids.CMD_RECOVER_DEATH_BAG, "bag_id": str(_target.get("id", ""))})
+			else: client.send_command({"type": Ids.CMD_TAKE_LOOT, "pile_id": str(_target.get("id", ""))})
 		"feed": _feed_target()
 		_: EventBus.toast_requested.emit("ui.nothing_to_interact", [])
 

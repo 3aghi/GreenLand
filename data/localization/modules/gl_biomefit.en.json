@@ -22,5 +22,8 @@
  "ui.lv": "Lv",
  "ui.region_easy": "%s — levels %d-%d (easy for you)",
  "ui.region_fair": "%s — levels %d-%d",
- "ui.region_danger": "%s — levels %d-%d. Dangerous for you!"
+ "ui.region_danger": "%s — levels %d-%d. Dangerous for you!",
+ "ui.loot_pile": "Loot",
+ "ui.death_bag": "Belongings bag",
+ "ui.loot_taken": "Picked up: %s"
 }

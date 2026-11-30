@@ -260,3 +260,10 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## Gear ladder
 - 20 new items (silver/gold/crystal/obsidian: sword, plate, helm, greaves, sabatons), recipes at levels 20/30/40/50 (+0..2 per piece), armour 14/16/18/20 for plates etc. Iron gear now L10-12, steel L15-17, mythril L60-62, mythril sword dmg 42. Monotonic checks in test_tool_ladder.gd. Suite 13000 pass, check_all OK (413 items reachable).
+
+## Loot on the ground (owner: "everything that dies leaves its loot; the player picks it up, or another player can")
+- FOUND: death bags had a map marker but no 3D object and no button, so a human could never recover them (only AI could).
+- New `LootPileSystem` (CMD_TAKE_LOOT, flags.loot_piles mirrored): creature kills now leave a pile where the body fell; killer has 15 s head start, then anyone may take it; unclaimed piles vanish after 10 min. Death bags open to anyone after 10 min (`BAG_OPEN_S`).
+- Client: `LootPileView` (sack + glow ring, gold for piles, purple for bags), `InteractionFinder` offers action "loot" -> hand button -> take / recover; toast "Picked up: 2× Boar hide". AI residents walk to piles and take them (`AiBrain._collect_loot`).
+- Not done yet: tree/rock nodes still give items straight to the pocket (kept on purpose: mining must stay fast); PvP kill loot = death bag; combat/creature AI review still open.
+- Tests: test_loot_pile.gd. Remember `godot --headless --path . --import` after adding a class_name. Suite 13020 pass.

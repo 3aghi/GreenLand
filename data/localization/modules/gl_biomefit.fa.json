@@ -22,5 +22,8 @@
  "ui.lv": "سطح",
  "ui.region_easy": "%s — سطح %d تا %d (برایت آسان است)",
  "ui.region_fair": "%s — سطح %d تا %d",
- "ui.region_danger": "%s — سطح %d تا %d. برایت خطرناک است!"
+ "ui.region_danger": "%s — سطح %d تا %d. برایت خطرناک است!",
+ "ui.loot_pile": "غنیمت",
+ "ui.death_bag": "کیسهٔ وسایل",
+ "ui.loot_taken": "برداشتی: %s"
 }

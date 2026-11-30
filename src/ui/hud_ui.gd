@@ -270,6 +270,11 @@ func _on_event(ev: Dictionary) -> void:
 	elif t == "world_event":
 		if str(ev.get("player", "")) == client.player_id:
 			EventBus.toast_requested.emit("ui.world_event", [Localization.tr_key("event.%s.%s" % [str(ev.get("event", "")), str(ev.get("phase", "start"))])])
+	elif t == "loot_taken" and str(ev.get("player", "")) == client.player_id:
+		var parts: Array = []
+		for item_id in ev.get("items", {}):
+			parts.append("%d× %s" % [int(ev["items"][item_id]), Localization.tr_key(str(Game.data.get_def("items", str(item_id)).get("name_key", item_id)))])
+		EventBus.toast_requested.emit("ui.loot_taken", [", ".join(parts)])
 	elif t == "creature_phase":
 		var boss: Dictionary = client.mirror.creatures.get(str(ev.get("creature", "")), {})
 		var me: Dictionary = client.mirror.players.get(client.player_id, {})

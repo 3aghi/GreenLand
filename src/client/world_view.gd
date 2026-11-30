@@ -20,8 +20,14 @@ var _structures: Dictionary = {}
 var _npcs: Dictionary = {}
 var _telegraphs: Array = []            # live BossTelegraph rings
 
+var loot_view: LootPileView
+var _loot_timer := 0.0
+
 func _ready() -> void:
 	_ensure_roots()
+	loot_view = LootPileView.new()
+	loot_view.name = "LootPiles"
+	add_child(loot_view)
 	EventBus.target_changed.connect(_on_target_for_held)
 	EventBus.hud_action.connect(_on_hud_action_for_held)
 
@@ -69,6 +75,10 @@ const NPC_HIDE_M := 180.0
 var _npc_timer := 0.0
 
 func _process(delta: float) -> void:
+	_loot_timer += delta
+	if _loot_timer >= 0.3 and client != null:
+		_loot_timer = 0.0
+		loot_view.sync(client.mirror.flags, int(client.mirror.players.get(client.player_id, {}).get("map_id", 1)))
 	_npc_timer += delta
 	if _npc_timer >= 0.5:
 		_npc_timer = 0.0

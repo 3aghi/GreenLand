@@ -53,6 +53,7 @@ func _init(p_data: GameData, p_world: WorldState = null) -> void:
 	add_system(SeaRaidSystem.new())
 	add_system(TamingSystem.new())
 	add_system(CombatSystem.new())
+	add_system(LootPileSystem.new())
 	add_system(FarmingSystem.new())
 	add_system(AbilitySystem.new())
 	add_system(PetSystem.new())

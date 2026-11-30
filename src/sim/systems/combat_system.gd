@@ -114,10 +114,10 @@ static func deal_damage(sim: Simulation, pid: String, target_id: String, damage:
 		if bool(creature.get("boss", false)):
 			drops["coin"] = int(drops.get("coin", 0)) + 30
 			drops["crystal"] = int(drops.get("crystal", 0)) + 1
-		for item_id in drops: InventoryOps.add(player["inv"], str(item_id), int(drops[item_id]))
-		sim.emit_event({"type": Ids.EVT_CREATURE_DIED, "creature": target_id, "killer": pid, "drops": drops})
-		if not drops.is_empty():
-			sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
+		# The loot stays on the ground where the creature fell; the killer has a head start to pick it up.
+		var cpos: Vector3 = creature.get("pos", player.get("pos", Vector3.ZERO))
+		var pile_id := LootPileSystem.spawn_pile(sim, cpos, int(creature.get("map_id", player.get("map_id", 1))), drops, pid, "creature")
+		sim.emit_event({"type": Ids.EVT_CREATURE_DIED, "creature": target_id, "killer": pid, "drops": drops, "pile": pile_id})
 		PetSystem.on_kill(sim, pid, creature.get("pos", Vector3.ZERO))
 	else:
 		sim.emit_event({"type": Ids.EVT_CREATURE_DAMAGED, "creature": target_id, "hp": creature["hp"], "damage": damage, "crit": crit, "by": pid})
