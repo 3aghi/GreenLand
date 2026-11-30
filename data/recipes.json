@@ -208,9 +208,9 @@
   },
   "seconds": 5.0,
   "skill": "crafting",
-  "min_level": 11,
+  "min_level": 10,
   "xp": 20,
-  "player_level": 11
+  "player_level": 10
  },
  "short_bow": {
   "station": "workbench",
@@ -515,9 +515,9 @@
   },
   "seconds": 6,
   "skill": "crafting",
-  "min_level": 18,
+  "min_level": 20,
   "xp": 24,
-  "player_level": 18
+  "player_level": 20
  },
  "steel_pickaxe": {
   "station": "anvil",
@@ -531,9 +531,9 @@
   },
   "seconds": 6,
   "skill": "crafting",
-  "min_level": 19,
+  "min_level": 20,
   "xp": 24,
-  "player_level": 19
+  "player_level": 20
  },
  "steel_sickle": {
   "station": "anvil",
@@ -1458,8 +1458,8 @@
   },
   "seconds": 10,
   "skill": "crafting",
-  "min_level": 58,
-  "player_level": 58,
+  "min_level": 60,
+  "player_level": 60,
   "xp": 55
  },
  "mythril_pickaxe": {
@@ -1473,8 +1473,8 @@
   },
   "seconds": 10,
   "skill": "crafting",
-  "min_level": 58,
-  "player_level": 58,
+  "min_level": 60,
+  "player_level": 60,
   "xp": 55
  },
  "mythril_helm": {

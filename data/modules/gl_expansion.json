@@ -802,7 +802,7 @@
       "hits": 7,
       "respawn_seconds": 300,
       "tool": "pickaxe",
-      "tool_tier": 1
+      "tool_tier": 2
     },
     "gl_obsidian_cluster": {
       "name_key": "node.gl_obsidian_cluster",
@@ -810,7 +810,7 @@
       "hits": 8,
       "respawn_seconds": 360,
       "tool": "pickaxe",
-      "tool_tier": 1
+      "tool_tier": 5
     },
     "gl_herb_patch": {
       "name_key": "node.gl_herb_patch",
@@ -826,7 +826,7 @@
       "hits": 9,
       "respawn_seconds": 480,
       "tool": "axe",
-      "tool_tier": 0
+      "tool_tier": 4
     }
   },
   "buildings": {

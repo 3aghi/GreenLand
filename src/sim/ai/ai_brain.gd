@@ -441,6 +441,17 @@ static func plan(sim: Simulation, p: Dictionary, a: Dictionary, item: String, co
 	memo[mk] = res
 	return res
 
+## Can this character work a node of this type with a tool it owns? (Nodes up to tier 0 need no tool.)
+static func _can_work_node(sim: Simulation, p: Dictionary, ntype: String) -> bool:
+	var ndef: Dictionary = sim.data.get_def("resource_nodes", ntype)
+	var tier := int(ndef.get("tool_tier", 0))
+	var kind := str(ndef.get("tool", ""))
+	if kind == "" or tier == 0 and kind == "axe": return true
+	for it in p["inv"].keys() + p.get("equip", {}).values():
+		var d: Dictionary = sim.data.get_def("items", str(it))
+		if str(d.get("tool", "")) == kind and int(d.get("tier", 0)) >= tier: return true
+	return false
+
 static func _plan_inner(sim: Simulation, p: Dictionary, a: Dictionary, item: String, count: int, depth: int) -> Dictionary:
 	var nodes := _nodes_for(sim, item)
 	var rid := "" if not nodes.is_empty() else _recipe_for(sim, item)
@@ -512,14 +523,14 @@ static func _lifestyle(sim: Simulation, pid: String, a: Dictionary, centre: Vect
 	if _make_camp(sim, pid, a): return
 	# nothing planned: take whatever resource is closest, else wander
 	var map_id := int(p.get("map_id", 1))
-	var nid := _nearest(sim, sim.world.nodes, pos, 2.6, func(n): return bool(n.get("alive", true)) and not a["bad_nodes"].has(str(n.get("id", ""))))
+	var nid := _nearest(sim, sim.world.nodes, pos, 2.6, func(n): return bool(n.get("alive", true)) and _can_work_node(sim, p, str(n.get("type", ""))) and not a["bad_nodes"].has(str(n.get("id", ""))))
 	if nid != "":
 		_equip_for(sim, pid, a, str(sim.world.nodes[nid].get("type", "")))
 		if bool(_cmd(sim, pid, a, {"type": Ids.CMD_GATHER, "node_id": nid}).get("ok", false)): a["stats"]["gathers"] += 1
 		else: a["bad_nodes"][nid] = true
 		p["stamina"] = maxf(float(p.get("stamina", 0)), 20.0)
 		return
-	var far := _nearest(sim, sim.world.nodes, origin, span, func(n): return bool(n.get("alive", true)) and not a["bad_nodes"].has(str(n.get("id", ""))) and int(n.get("map_id", 1)) == map_id)
+	var far := _nearest(sim, sim.world.nodes, origin, span, func(n): return bool(n.get("alive", true)) and _can_work_node(sim, p, str(n.get("type", ""))) and not a["bad_nodes"].has(str(n.get("id", ""))) and int(n.get("map_id", 1)) == map_id)
 	if far != "" and sim.rng.randf() < 0.85: set_dest(a, sim.world.nodes[far]["pos"], 1.8)
 	else: _wander(sim, a, origin, minf(span, 40.0))
 
@@ -536,6 +547,8 @@ static func _equip_for(sim: Simulation, pid: String, a: Dictionary, ntype: Strin
 		var d := sim.data.get_def("items", str(it))
 		if str(d.get("tool", "")) == kind and int(d.get("tier", 0)) > bt and int(p["inv"][it]) > 0: best = str(it); bt = int(d.get("tier", 0))
 	if best != "": _cmd(sim, pid, a, {"type": Ids.CMD_EQUIP, "item_id": best, "slot": "tool"})
+	elif kind == "axe" and cur != "":
+		_cmd(sim, pid, a, {"type": Ids.CMD_UNEQUIP, "slot": "tool"})       # no axe yet: trees can still be chopped bare-handed, but not with a pickaxe in hand
 
 ## A lived-in look: when it has the materials and no campfire is within 40 m, set one down (at most once every 5 minutes).
 static func _make_camp(sim: Simulation, pid: String, a: Dictionary) -> bool:

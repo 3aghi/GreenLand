@@ -1654,7 +1654,10 @@
     "stack": 1,
     "icon": "axe",
     "weight": 3.5,
-    "tool": "axe"
+    "tool": "axe",
+  "tier": 7,
+  "power": 15,
+  "durability": 1400
   },
   "mythril_pickaxe": {
     "name_key": "item.mythril_pickaxe",
@@ -1663,7 +1666,10 @@
     "stack": 1,
     "icon": "pickaxe",
     "weight": 3.5,
-    "tool": "pickaxe"
+    "tool": "pickaxe",
+  "tier": 7,
+  "power": 15,
+  "durability": 1400
   },
   "mythril_helm": {
     "name_key": "item.mythril_helm",

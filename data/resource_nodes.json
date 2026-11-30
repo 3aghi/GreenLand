@@ -105,7 +105,7 @@
     "hits": 8,
     "respawn_seconds": 360,
     "tool": "pickaxe",
-    "tool_tier": 2
+    "tool_tier": 4
   },
   "wheat_patch": {
     "name_key": "node.wheat_patch",

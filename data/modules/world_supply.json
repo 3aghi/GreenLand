@@ -72,7 +72,7 @@
    "hits": 5,
    "respawn_seconds": 900,
    "tool": "pickaxe",
-   "tool_tier": 1
+   "tool_tier": 2
   },
   "frost_salt_deposit": {
    "name_key": "node.frost_salt_deposit",
@@ -80,7 +80,7 @@
    "hits": 5,
    "respawn_seconds": 900,
    "tool": "pickaxe",
-   "tool_tier": 1
+   "tool_tier": 2
   },
   "glow_oyster": {
    "name_key": "node.glow_oyster",
@@ -96,7 +96,7 @@
    "hits": 7,
    "respawn_seconds": 1500,
    "tool": "pickaxe",
-   "tool_tier": 2
+   "tool_tier": 5
   },
   "star_shard_node": {
    "name_key": "node.star_shard_node",
@@ -104,7 +104,7 @@
    "hits": 7,
    "respawn_seconds": 1500,
    "tool": "pickaxe",
-   "tool_tier": 2
+   "tool_tier": 4
   },
   "storm_glass_cluster": {
    "name_key": "node.storm_glass_cluster",
@@ -112,7 +112,7 @@
    "hits": 7,
    "respawn_seconds": 1500,
    "tool": "pickaxe",
-   "tool_tier": 2
+   "tool_tier": 4
   },
   "frostfang_ice_node": {
    "name_key": "node.frostfang_ice_node",
@@ -120,7 +120,7 @@
    "hits": 7,
    "respawn_seconds": 1800,
    "tool": "pickaxe",
-   "tool_tier": 2
+   "tool_tier": 5
   },
   "origin_core_node": {
    "name_key": "node.origin_core_node",
@@ -128,7 +128,7 @@
    "hits": 9,
    "respawn_seconds": 3600,
    "tool": "pickaxe",
-   "tool_tier": 3
+   "tool_tier": 6
   }
  },
  "loot_tables": {

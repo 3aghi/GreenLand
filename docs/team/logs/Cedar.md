@@ -251,3 +251,9 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - Animation clip audit of all creature GLBs: golems, imp, ember drake, glacial wyrm used Flying_Idle while walking/running; chicken had no walk. `ModelOverride.STATE_ALIASES` now maps walk/run to Fast_Flying / Run. Clip-name tests added.
 - Utopia-Origin style gaps still open (first look only): no per-region creature level scaling, no region level on the world map, no pet/creature level display.
 - Suite 12664 pass; check_all OK. Nothing seen on a real phone.
+
+## Tool ladder (owner: "pickaxe iron 10, silver 20, gold 30, crystal 40, obsidian 50, mythril 60")
+- New tools silver/gold/crystal/obsidian pickaxe+axe (data/modules/gl_toolladder.json, fa/en names, icon colours); iron recipes -> player level 10, steel 20, mythril tier 7 at level 60.
+- Node tiers re-assigned so every rock/ore has its own requirement (see docs/ROADMAP.md); circular dependency avoided (sky_ore stays tier 2 because steel needs it).
+- AI fixes found by the ladder: AiBrain now unequips a pickaxe before chopping bare-handed and skips nodes it has no tool for (`_can_work_node`).
+- docs/ROADMAP.md added with goals. Tests: test_tool_ladder.gd. Suite 12808 pass, check_all OK.

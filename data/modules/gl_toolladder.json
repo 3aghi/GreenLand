@@ -1,0 +1,242 @@
+{
+ "items": {
+  "silver_pickaxe": {
+   "name_key": "item.silver_pickaxe",
+   "category": "tool",
+   "rarity": "uncommon",
+   "stack": 1,
+   "icon": "pickaxe",
+   "tool": "pickaxe",
+   "tier": 3,
+   "power": 6,
+   "slot": "tool",
+   "durability": 380,
+   "weight": 1.8
+  },
+  "silver_axe": {
+   "name_key": "item.silver_axe",
+   "category": "tool",
+   "rarity": "uncommon",
+   "stack": 1,
+   "icon": "axe",
+   "tool": "axe",
+   "tier": 3,
+   "power": 6,
+   "slot": "tool",
+   "durability": 380,
+   "weight": 1.8
+  },
+  "gold_pickaxe": {
+   "name_key": "item.gold_pickaxe",
+   "category": "tool",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "pickaxe",
+   "tool": "pickaxe",
+   "tier": 4,
+   "power": 8,
+   "slot": "tool",
+   "durability": 520,
+   "weight": 1.8
+  },
+  "gold_axe": {
+   "name_key": "item.gold_axe",
+   "category": "tool",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "axe",
+   "tool": "axe",
+   "tier": 4,
+   "power": 8,
+   "slot": "tool",
+   "durability": 520,
+   "weight": 1.8
+  },
+  "crystal_pickaxe": {
+   "name_key": "item.crystal_pickaxe",
+   "category": "tool",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "pickaxe",
+   "tool": "pickaxe",
+   "tier": 5,
+   "power": 10,
+   "slot": "tool",
+   "durability": 700,
+   "weight": 1.8
+  },
+  "crystal_axe": {
+   "name_key": "item.crystal_axe",
+   "category": "tool",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "axe",
+   "tool": "axe",
+   "tier": 5,
+   "power": 10,
+   "slot": "tool",
+   "durability": 700,
+   "weight": 1.8
+  },
+  "obsidian_pickaxe": {
+   "name_key": "item.obsidian_pickaxe",
+   "category": "tool",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "pickaxe",
+   "tool": "pickaxe",
+   "tier": 6,
+   "power": 12,
+   "slot": "tool",
+   "durability": 900,
+   "weight": 1.8
+  },
+  "obsidian_axe": {
+   "name_key": "item.obsidian_axe",
+   "category": "tool",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "axe",
+   "tool": "axe",
+   "tier": 6,
+   "power": 12,
+   "slot": "tool",
+   "durability": 900,
+   "weight": 1.8
+  }
+ },
+ "recipes": {
+  "silver_pickaxe": {
+   "station": "anvil",
+   "inputs": {
+    "gl_silver_ingot": 3,
+    "plank": 2,
+    "rope": 1
+   },
+   "outputs": {
+    "silver_pickaxe": 1
+   },
+   "seconds": 9,
+   "skill": "crafting",
+   "min_level": 20,
+   "xp": 38,
+   "player_level": 20
+  },
+  "silver_axe": {
+   "station": "anvil",
+   "inputs": {
+    "gl_silver_ingot": 3,
+    "plank": 2,
+    "rope": 1
+   },
+   "outputs": {
+    "silver_axe": 1
+   },
+   "seconds": 9,
+   "skill": "crafting",
+   "min_level": 20,
+   "xp": 38,
+   "player_level": 20
+  },
+  "gold_pickaxe": {
+   "station": "anvil",
+   "inputs": {
+    "gold_ingot": 3,
+    "plank": 2,
+    "rope": 1
+   },
+   "outputs": {
+    "gold_pickaxe": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 30,
+   "xp": 44,
+   "player_level": 30
+  },
+  "gold_axe": {
+   "station": "anvil",
+   "inputs": {
+    "gold_ingot": 3,
+    "plank": 2,
+    "rope": 1
+   },
+   "outputs": {
+    "gold_axe": 1
+   },
+   "seconds": 10,
+   "skill": "crafting",
+   "min_level": 30,
+   "xp": 44,
+   "player_level": 30
+  },
+  "crystal_pickaxe": {
+   "station": "anvil",
+   "inputs": {
+    "crystal": 6,
+    "steel_ingot": 1,
+    "plank": 2,
+    "rope": 1
+   },
+   "outputs": {
+    "crystal_pickaxe": 1
+   },
+   "seconds": 11,
+   "skill": "crafting",
+   "min_level": 40,
+   "xp": 50,
+   "player_level": 40
+  },
+  "crystal_axe": {
+   "station": "anvil",
+   "inputs": {
+    "crystal": 6,
+    "steel_ingot": 1,
+    "plank": 2,
+    "rope": 1
+   },
+   "outputs": {
+    "crystal_axe": 1
+   },
+   "seconds": 11,
+   "skill": "crafting",
+   "min_level": 40,
+   "xp": 50,
+   "player_level": 40
+  },
+  "obsidian_pickaxe": {
+   "station": "anvil",
+   "inputs": {
+    "gl_obsidian": 4,
+    "gl_crystal_shard": 2,
+    "steel_ingot": 1,
+    "plank": 2
+   },
+   "outputs": {
+    "obsidian_pickaxe": 1
+   },
+   "seconds": 12,
+   "skill": "crafting",
+   "min_level": 50,
+   "xp": 56,
+   "player_level": 50
+  },
+  "obsidian_axe": {
+   "station": "anvil",
+   "inputs": {
+    "gl_obsidian": 4,
+    "gl_crystal_shard": 2,
+    "steel_ingot": 1,
+    "plank": 2
+   },
+   "outputs": {
+    "obsidian_axe": 1
+   },
+   "seconds": 12,
+   "skill": "crafting",
+   "min_level": 50,
+   "xp": 56,
+   "player_level": 50
+  }
+ }
+}
