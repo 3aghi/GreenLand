@@ -72,6 +72,7 @@ const EVT_PLAYER_DIED := "player_died"
 const EVT_VITALS := "vitals"
 const EVT_INVENTORY := "inventory"
 const EVT_STORAGE := "storage"
+const EVT_STRUCTURE_MENU := "structure_menu"  # private: {player, structure} opens the own-structure menu (demolish)
 const EVT_STORAGE_OPEN := "storage_open"  # private: {player, structure, inv} opens the chest panel
 const EVT_NODE_SPAWNED := "node_spawned"
 const EVT_NODE_DAMAGED := "node_damaged"

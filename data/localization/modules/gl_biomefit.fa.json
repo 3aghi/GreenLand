@@ -86,5 +86,8 @@
  "toast.boss_star_keeper_2": "ستاره‌بان اخترشناسان کهن را فرا می‌خواند!",
  "toast.boss_star_keeper_3": "ستاره‌ها علیه تو برمی‌گردند!",
  "toast.boss_origin_sentinel_2": "دیده‌بان نگهبانی‌اش را بالا می‌برد!",
- "toast.boss_origin_sentinel_3": "دیده‌بان آغازین کاملاً بیدار شد!"
+ "toast.boss_origin_sentinel_3": "دیده‌بان آغازین کاملاً بیدار شد!",
+ "ui.demolish": "تخریب",
+ "ui.demolish_refund": "با تخریب، نیمی از مصالح برمی‌گردد:",
+ "ui.demolish_nothing": "با تخریب چیزی برنمی‌گردد."
 }

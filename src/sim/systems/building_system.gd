@@ -131,7 +131,12 @@ func _cmd_interact(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		return Simulation.ok({"storage": sid})
 	var produced := str(def.get("produces", ""))
 	var amount := int(structure.get("harvest", 0))
-	if produced.is_empty() or amount <= 0: return Simulation.fail("nothing_to_collect")
+	if produced.is_empty() or amount <= 0:
+		# Nothing to collect: the owner gets the structure menu (demolish for a 50% refund) instead of a dead end.
+		if str(structure.get("owner", "")) == pid:
+			sim.emit_event({"type": Ids.EVT_STRUCTURE_MENU, "player": pid, "structure": sid, "to": pid})
+			return Simulation.ok({"menu": sid})
+		return Simulation.fail("nothing_to_collect")
 	InventoryOps.add(player["inv"], produced, amount)
 	structure["harvest"] = 0
 	_emit_inventory(sim, pid, player)

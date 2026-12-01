@@ -86,5 +86,8 @@
  "toast.boss_star_keeper_2": "The Star Keeper summons the old astronomers!",
  "toast.boss_star_keeper_3": "The stars turn against you!",
  "toast.boss_origin_sentinel_2": "The Sentinel raises its guard!",
- "toast.boss_origin_sentinel_3": "The Origin Sentinel awakens fully!"
+ "toast.boss_origin_sentinel_3": "The Origin Sentinel awakens fully!",
+ "ui.demolish": "Demolish",
+ "ui.demolish_refund": "Demolishing returns half the materials:",
+ "ui.demolish_nothing": "Demolishing returns nothing."
 }

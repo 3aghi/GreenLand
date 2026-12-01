@@ -274,6 +274,8 @@ func _on_event(ev: Dictionary) -> void:
 			EventBus.beacon_menu_requested.emit(ev.get("beacons", []), str(ev.get("from", "")))
 	elif t == "toast":
 		_show_server_toast(ev)
+	elif t == Ids.EVT_STRUCTURE_MENU:
+		if str(ev.get("player", "")) == client.player_id: EventBus.structure_menu_requested.emit(str(ev.get("structure", "")))
 	elif t == Ids.EVT_STORAGE_OPEN:
 		if str(ev.get("player", "")) == client.player_id:
 			var chest: Dictionary = client.mirror.structures.get(str(ev.get("structure", "")), {})

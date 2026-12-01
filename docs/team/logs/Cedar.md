@@ -280,3 +280,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## Creature levels on nameplates (2026-12-01)
 - `Rules.creature_level(def)` (hp/30 + damage/2, 1..60); CreatureView label shows "Lv N  hp/max", always visible, coloured by gap to the local player's level (green/yellow/red/purple). Test: test_biome_fit run_creature_level.
+
+## Demolish menu (2026-12-01)
+- Players could not remove their own structures (CMD_REMOVE_STRUCTURE had no UI). Interacting with an own structure that has nothing to collect now opens StructureMenuUI (refund list + Demolish). Event EVT_STRUCTURE_MENU. Test: test_storage_repair run_demolish.
