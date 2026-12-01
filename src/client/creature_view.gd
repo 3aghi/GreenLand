@@ -46,6 +46,7 @@ func setup(id: String, type_id: String) -> void:
 	tamed_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	tamed_label.visible = false
 	WorldLod.add_near_child(self, tamed_label)
+	level = Rules.creature_level(def)
 	set_health(float(def.get("hp", 1)), float(def.get("hp", 1)))
 	WorldLod.attach(self, "creature", type_id, maxf(float(def.get("size", 1.0)) + 0.9, 1.8))
 
@@ -120,10 +121,32 @@ func set_target(pos: Vector3) -> void:
 	elif not animation.is_busy():
 		animation.set_state("idle", 0.0)
 
+var level := 0
+
 func set_health(current: float, maximum: float) -> void:
 	if health_label == null: return
 	health_label.text = "%d / %d" % [int(current), int(maximum)]
-	health_label.visible = current < maximum
+	if level > 0:
+		health_label.text = "%s %d   %s" % [Localization.tr_key("ui.lv"), level, health_label.text]
+		health_label.modulate = level_color(level, _local_player_level())
+	health_label.visible = level > 0 or current < maximum
+
+## Green = easy, yellow = even match, red = dangerous, purple = far beyond you.
+static func level_color(creature_lv: int, player_lv: int) -> Color:
+	var gap := creature_lv - player_lv
+	if gap <= -6: return Color(0.6, 1.0, 0.6)
+	if gap <= 3: return Color(1.0, 0.95, 0.6)
+	if gap <= 12: return Color(1.0, 0.55, 0.45)
+	return Color(0.85, 0.5, 1.0)
+
+func _local_player_level() -> int:
+	var main_loop := Engine.get_main_loop()
+	if main_loop is SceneTree and (main_loop as SceneTree).root != null:
+		var game_node := (main_loop as SceneTree).root.get_node_or_null("Game")
+		if game_node != null and game_node.get("client") != null:
+			var c: Variant = game_node.get("client")
+			return int(c.mirror.players.get(c.player_id, {}).get("level", 1))
+	return 1
 
 var _tame_label: Label3D
 

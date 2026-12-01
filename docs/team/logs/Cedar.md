@@ -277,3 +277,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - BUG: the client had NO handler for server "toast" events: sealed door, tree climb, waterskin, level unlock, tutorial tips, boss phase lines, respawn point, death bag... were never shown, and all were English-only.
 - Fix: every toast now carries a localization key + args (`toast.*` in gl_biomefit en/fa); HudUI._show_server_toast (args that are keys get translated; boss lines only within 70 m).
 - Test: tests/cases/test_toast_keys.gd scans src/sim for toast keys and checks both languages. Not verified on a phone.
+
+## Creature levels on nameplates (2026-12-01)
+- `Rules.creature_level(def)` (hp/30 + damage/2, 1..60); CreatureView label shows "Lv N  hp/max", always visible, coloured by gap to the local player's level (green/yellow/red/purple). Test: test_biome_fit run_creature_level.

@@ -20,6 +20,7 @@ func _census(sim: Simulation, centre: Vector2, half: float) -> Dictionary:
 func run(t: TestCtx) -> void:
 	run_clips(t)
 	run_regions(t)
+	run_creature_level(t)
 	var data := GameData.new()
 	data.load_all()
 	var sim := Simulation.new(data)
@@ -69,3 +70,12 @@ func run_clips(t: TestCtx) -> void:
 	t.eq(ModelOverride.pick_clip(wolf, "walk"), "Walk", "walkers keep Walk")
 	t.eq(ModelOverride.pick_clip(wolf, "run"), "Gallop", "walkers gallop")
 	fly.free(); hen.free(); wolf.free()
+
+func run_creature_level(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	t.eq(Rules.creature_level(data.get_def("creatures", "rabbit")), 1, "rabbit is level 1")
+	var wolf := Rules.creature_level(data.get_def("creatures", "wolf"))
+	var chimera := Rules.creature_level(data.get_def("creatures", "chimera"))
+	t.check(wolf > 1 and chimera > wolf and chimera <= 60, "levels grow with danger (wolf %d, chimera %d)" % [wolf, chimera])
+	t.check(CreatureView.level_color(30, 5) != CreatureView.level_color(2, 20), "colour tells easy from deadly")

@@ -440,3 +440,4 @@ VERIFY / NEXT:
 - DONE Cedar: loot piles (creature kills), death bags recoverable by players (UI+3D), AI picks up loot.
 - DONE (Cedar): صندوق ذخیره قابل استفاده شد (StorageUI) + دکمهٔ تعمیر در پنل تجهیزات.
 - DONE (Cedar): پیام‌های سرور (toast) تا الان اصلاً نمایش داده نمی‌شدند و انگلیسی بودند؛ حالا کلیددار و دوزبانه + تست.
+- DONE (Cedar): سطح موجودات روی اسمشان (رنگ بر اساس اختلاف با سطح بازیکن) + تست.

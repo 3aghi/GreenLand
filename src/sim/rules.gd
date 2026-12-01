@@ -34,3 +34,7 @@ const HP_PER_LEVEL := 8.0
 ## Max health for a player level (client HUD and simulation both use this).
 static func max_hp(level: int) -> float:
 	return PLAYER_MAX_HP + HP_PER_LEVEL * float(maxi(0, level - 1))
+
+## Creature level (Utopia-style danger rating) derived from its stats: 1 for a rabbit, ~10 for a wolf, 60 for the top bosses.
+static func creature_level(def: Dictionary) -> int:
+	return clampi(int(round(float(def.get("hp", 1)) / 30.0 + float(def.get("damage", 0)) * 0.5)), 1, 60)
