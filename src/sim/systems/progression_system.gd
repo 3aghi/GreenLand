@@ -91,7 +91,7 @@ func _update_level(sim: Simulation, pid: String, p: Dictionary) -> void:
 		for lv in range(old_level + 1, new_level + 1):
 			var entry = unlocks.get(str(lv), {})
 			if typeof(entry) == TYPE_DICTIONARY and entry.has("toast"):
-				sim.emit_event({"type": "toast", "player": pid, "text": str(entry["toast"]), "to": pid})
+				sim.emit_event({"type": "toast", "player": pid, "text": "toast.unlock_%d" % lv, "args": [], "to": pid})
 	sim.emit_event({"type": Ids.EVT_XP, "player": pid, "xp": int(p.get("xp", 0)), "level": new_level, "max_hp": p["max_hp"], "skills": p.get("skills", {}).duplicate(true), "skill_xp": p.get("skill_xp", {}).duplicate(true), "to": pid})
 
 static func damage_bonus(sim: Simulation, player: Dictionary) -> float:

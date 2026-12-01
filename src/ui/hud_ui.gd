@@ -212,6 +212,22 @@ func bind(p_client: GameClient) -> void:
 	refresh_clock()
 	refresh_player()
 
+## Server toasts carry a localization key + args (args that are themselves keys get translated);
+## area toasts (boss phases) only show to players within earshot.
+func _show_server_toast(ev: Dictionary) -> void:
+	if ev.has("player") and str(ev["player"]) != client.player_id: return
+	if ev.has("pos"):
+		var me: Dictionary = client.mirror.players.get(client.player_id, {})
+		var a: Vector3 = me.get("pos", Vector3.ZERO)
+		var b: Vector3 = ev["pos"]
+		if Vector2(a.x - b.x, a.z - b.z).length() > 70.0: return
+	var args: Array = []
+	for a in ev.get("args", []):
+		var shown := str(a)
+		if a is String and Localization.tr_key(shown) != shown: shown = Localization.tr_key(shown)
+		args.append(shown if a is String else a)
+	EventBus.toast_requested.emit(str(ev.get("text", "")), args)
+
 func _on_event(ev: Dictionary) -> void:
 	var t := str(ev.get("type", ""))
 	if t == "EVT_SHOP_OPEN" and str(ev.get("player", "")) == client.player_id:
@@ -256,6 +272,8 @@ func _on_event(ev: Dictionary) -> void:
 	elif t == Ids.EVT_BEACON_MENU:
 		if str(ev.get("player", "")) == client.player_id:
 			EventBus.beacon_menu_requested.emit(ev.get("beacons", []), str(ev.get("from", "")))
+	elif t == "toast":
+		_show_server_toast(ev)
 	elif t == Ids.EVT_STORAGE_OPEN:
 		if str(ev.get("player", "")) == client.player_id:
 			var chest: Dictionary = client.mirror.structures.get(str(ev.get("structure", "")), {})

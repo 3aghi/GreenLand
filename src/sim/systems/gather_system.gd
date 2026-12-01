@@ -118,5 +118,5 @@ func _cmd_climb(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	player["last_move_tick"] = sim.world.tick
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
 	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"climbing": true, "stamina": player.get("stamina", 0.0)}, "to": pid})
-	sim.emit_event({"type": "toast", "player": pid, "text": "Climbed a tree — wait out the danger", "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "toast.tree_climb", "args": [], "to": pid})
 	return Simulation.ok()

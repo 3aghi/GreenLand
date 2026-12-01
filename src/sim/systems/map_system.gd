@@ -93,7 +93,7 @@ func _cmd_travel(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
 	if cost > 0:
 		sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
-	sim.emit_event({"type": "toast", "player": pid, "text": "Arrived: Map %d — %s" % [dest, str(def.get("display_name", ""))], "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "toast.arrived", "args": [dest, str(def.get("display_name", ""))], "to": pid})
 	return Simulation.ok()
 
 static func same_map(a: Dictionary, b: Dictionary) -> bool:

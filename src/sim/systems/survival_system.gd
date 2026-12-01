@@ -160,7 +160,7 @@ func _cmd_recover_death_bag(sim: Simulation, pid: String, cmd: Dictionary) -> Di
 	sim.world.flags[DEATH_BAGS_KEY] = bags
 	sim.emit_event({"type": "world_state_changed", "mirror_flags": {DEATH_BAGS_KEY: bags.duplicate(true)}})
 	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
-	sim.emit_event({"type": "toast", "player": pid, "text": "Death bag recovered", "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "toast.bag_recovered", "args": [], "to": pid})
 	return Simulation.ok({"recovered": contents, "bag_id": bag_id})
 
 ## Respawn priority: bound sleeping bag/bed/sign → any owned respawn structure → world spawn.

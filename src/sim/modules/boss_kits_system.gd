@@ -35,7 +35,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 		if phase - 1 < speeds.size(): boss["speed_mult"] = float(speeds[phase - 1])
 		var toasts: Dictionary = kit.get("toast", {})
 		if toasts.has(phase):
-			sim.emit_event({"type": "toast", "text": str(toasts[phase]), "pos": boss.get("pos", Vector3.ZERO)})
+			sim.emit_event({"type": "toast", "text": "toast.boss_%s_%d" % [str(boss.get("type", "")), phase], "args": [], "pos": boss.get("pos", Vector3.ZERO)})
 		var summons: Dictionary = kit.get("summon", {})
 		if summons.has(phase): summon(sim, str(cid), boss, summons[phase])
 

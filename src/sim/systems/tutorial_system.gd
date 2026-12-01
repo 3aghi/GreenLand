@@ -30,4 +30,4 @@ func tick(sim: Simulation, _dt: float) -> void:
 		if sim.world.tick - born < step * Simulation.TICK_RATE * 50:
 			continue
 		p["tutorial_step"] = step + 1
-		sim.emit_event({"type": "toast", "player": pid, "text": "Tip: " + TIPS[step], "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.tip_%d" % step, "args": [], "to": pid})

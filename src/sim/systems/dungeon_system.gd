@@ -229,7 +229,7 @@ func _cmd_enter(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if not rooms_of(chosen).is_empty():
 		_spawn_room(sim, chosen, 0)
 		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
-		sim.emit_event({"type": "toast", "player": pid, "text": "Entered " + chosen.replace("_", " "), "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.entered", "args": [], "to": pid})
 		return Simulation.ok()
 	var state: Dictionary = sim.world.flags.get("dungeons", {}).get(chosen, {})
 	var boss_id := "boss_" + chosen
@@ -242,7 +242,7 @@ func _cmd_enter(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		}
 		sim.emit_event({"type": Ids.EVT_CREATURE_SPAWNED, "creature": sim.world.creatures[boss_id].duplicate(true)})
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
-	sim.emit_event({"type": "toast", "player": pid, "text": "Entered " + chosen.replace("_", " "), "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "toast.entered", "args": [], "to": pid})
 	return Simulation.ok()
 
 ## Spawns the guardians of encounter room `index` (or the boss when `index` is the boss hall). Idempotent.
@@ -305,7 +305,7 @@ static func advance(sim: Simulation, pid: String) -> Dictionary:
 	var index := int(player.get("dungeon_room", 0))
 	if index >= rooms.size(): return Simulation.fail("last_room")
 	if not room_cleared(sim, did, index):
-		sim.emit_event({"type": "toast", "player": pid, "text": "The door is sealed. Defeat the guardians first.", "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.door_sealed", "args": [], "to": pid})
 		return Simulation.fail("room_not_cleared")
 	# Room reward: once per player per room (re-entering must not mint it again).
 	var claimed: Dictionary = player.get("dungeon_rooms_cleared", {})
@@ -323,7 +323,7 @@ static func advance(sim: Simulation, pid: String) -> Dictionary:
 	var c := room_center(did, index)
 	player["pos"] = Vector3(c.x, TerrainSampler.height_at(sim.world.world_seed, c.x, c.y) + 0.5, c.y)
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
-	sim.emit_event({"type": "toast", "player": pid, "text": "The door opens..." if index < rooms.size() else "The boss hall.", "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "toast.door_opens" if index < rooms.size() else "toast.boss_hall", "args": [], "to": pid})
 	return Simulation.ok()
 
 ## Used by the exit structure: same as the exit command.

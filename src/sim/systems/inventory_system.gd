@@ -26,7 +26,7 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		player["vehicle"] = "raft"
 		_emit_inventory(sim, pid, player)
 		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": "raft"}, "to": pid})
-		sim.emit_event({"type": "toast", "player": pid, "text": "Boarded raft — move on water", "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.raft", "args": [], "to": pid})
 		return Simulation.ok()
 	if not str(def.get("teaches", "")).is_empty():
 		var building_id := str(def["teaches"])
@@ -37,7 +37,7 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		player["blueprints"] = known
 		_emit_inventory(sim, pid, player)
 		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"blueprints": known.duplicate()}, "to": pid})
-		sim.emit_event({"type": "toast", "player": pid, "text": "Learned a new design", "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.design", "args": [], "to": pid})
 		return Simulation.ok({"learned": building_id})
 	if def.has("instrument"): return _play_instrument(sim, pid, player, item_id, def["instrument"])
 	if str(def.get("use", "")) == "spyglass": return _use_spyglass(sim, pid, player)
@@ -55,7 +55,7 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 			player["hp"] = float(player.get("hp", 1.0)) + ProgressionSystem.ELIXIR_VIGOR_HP
 		_emit_inventory(sim, pid, player)
 		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"max_hp": player.get("max_hp", Rules.PLAYER_MAX_HP), "hp": player.get("hp", 1.0)}, "to": pid})
-		sim.emit_event({"type": "toast", "player": pid, "text": "Elixir absorbed: %s %d/%d" % [stat, int(absorbed[stat]), cap], "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.elixir", "args": ["toast.stat_" + stat, int(absorbed[stat]), cap], "to": pid})
 		return Simulation.ok({"stat": stat, "count": int(absorbed[stat])})
 	if str(def.get("use", "")) == "dig_treasure":
 		InventoryOps.remove(player["inv"], item_id, 1)
@@ -72,7 +72,7 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 			amt = 20 + int(sim.rng.randf() * 30)
 		InventoryOps.add(player["inv"], loot_id, amt)
 		_emit_inventory(sim, pid, player)
-		sim.emit_event({"type": "toast", "player": pid, "text": "Treasure found!", "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "ui.treasure_found", "args": [], "to": pid})
 		return Simulation.ok()
 	if str(def.get("use", "")) == "recall_home":
 		InventoryOps.remove(player["inv"], item_id, 1)
@@ -81,7 +81,7 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		player["last_move_tick"] = sim.world.tick
 		_emit_inventory(sim, pid, player)
 		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": dest, "yaw": player.get("yaw", 0.0), "to": pid})
-		sim.emit_event({"type": "toast", "player": pid, "text": "Returned home", "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.home", "args": [], "to": pid})
 		return Simulation.ok()
 	var food := float(def.get("food", 0.0))
 	var water := float(def.get("water", 0.0))
@@ -149,7 +149,7 @@ func _use_canteen(sim: Simulation, pid: String, player: Dictionary, _def: Dictio
 		if charges >= cap: return Simulation.fail("canteen_full")
 		player["canteen"] = cap
 		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"canteen": cap, "canteen_cap": cap}, "to": pid})
-		sim.emit_event({"type": "toast", "player": pid, "text": "Waterskin filled (%d/%d)" % [cap, cap], "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.skin_filled", "args": [cap, cap], "to": pid})
 		return Simulation.ok({"filled": cap})
 	if charges <= 0: return Simulation.fail("canteen_empty")
 	if float(player.get("water", 0.0)) >= 99.0: return Simulation.fail("not_thirsty")
@@ -157,7 +157,7 @@ func _use_canteen(sim: Simulation, pid: String, player: Dictionary, _def: Dictio
 	player["water"] = clampf(float(player.get("water", 0.0)) + CANTEEN_SIP, 0.0, 100.0)
 	sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": player["hp"], "food": player["food"], "water": player["water"], "to": pid})
 	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"canteen": charges - 1, "canteen_cap": cap}, "to": pid})
-	sim.emit_event({"type": "toast", "player": pid, "text": "Drank from waterskin (%d/%d)" % [charges - 1, cap], "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "toast.skin_drank", "args": [charges - 1, cap], "to": pid})
 	return Simulation.ok({"left": charges - 1})
 
 func _cmd_drink_water(sim: Simulation, pid: String, _cmd: Dictionary) -> Dictionary:

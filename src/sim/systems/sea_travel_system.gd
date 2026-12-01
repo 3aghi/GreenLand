@@ -74,7 +74,7 @@ static func interact_dock(sim: Simulation, pid: String, structure: Dictionary) -
 		var land: Vector3 = structure.get("pos", Vector3.ZERO)
 		player["vehicle"] = ""
 		player["pos"] = Vector3(land.x, TerrainSampler.height_at(seed_value, land.x, land.z), land.z)
-		_sync(sim, pid, player, "You step onto the dock.")
+		_sync(sim, pid, player, "toast.dock")
 		return Simulation.ok()
 	if not str(player.get("mount_id", "")).is_empty(): return Simulation.fail("already_mounted")
 	var sea: Vector3 = structure.get("sea_pos", Vector3.INF)
@@ -94,11 +94,11 @@ static func interact_dock(sim: Simulation, pid: String, structure: Dictionary) -
 	player["vehicle"] = "boat"
 	player["pos"] = sea
 	player["on_raft"] = false
-	_sync(sim, pid, player, "You board the boat. Sail into a shore to land.")
+	_sync(sim, pid, player, "toast.boat")
 	return Simulation.ok()
 
 static func _sync(sim: Simulation, pid: String, player: Dictionary, text: String) -> void:
 	player["last_move_tick"] = sim.world.tick
 	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"vehicle": str(player.get("vehicle", ""))}, "to": pid})
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": player["pos"], "yaw": player.get("yaw", 0.0), "to": pid})
-	sim.emit_event({"type": "toast", "player": pid, "text": text, "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": text, "args": [], "to": pid})

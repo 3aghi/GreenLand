@@ -106,7 +106,7 @@ func _cmd_interact(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if str(structure.get("building_id", "")) == "dungeon_door": return DungeonSystem.advance(sim, pid)
 	if str(structure.get("building_id", "")) == "dungeon_exit": return DungeonSystem.leave(sim, pid)
 	if str(structure.get("building_id", "")) == "dungeon_entrance":
-		sim.emit_event({"type": "toast", "player": pid, "text": "Entering ruins...", "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.ruins_enter", "args": [], "to": pid})
 		# Direct enter via dungeon system command path
 		var ds := DungeonSystem.new()
 		return ds._cmd_enter(sim, pid, {})
@@ -123,7 +123,7 @@ func _cmd_interact(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 			return Simulation.fail("not_owner")
 		player["respawn_id"] = sid
 		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"respawn_id": sid}, "to": pid})
-		sim.emit_event({"type": "toast", "player": pid, "text": "Respawn point set", "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.respawn_set", "args": [], "to": pid})
 		return Simulation.ok({"bound": sid})
 	if str(structure.get("building_id", "")) == "storage_chest":
 		if str(structure.get("owner", "")) != pid: return Simulation.fail("not_owner")

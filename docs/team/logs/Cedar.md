@@ -272,3 +272,8 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - Storage chest was unusable by players (no interact branch, no UI): added EVT_STORAGE_OPEN, owner-only interact, `StorageUI` (tap to take/put, auto-closes when far), EventBus/AppFlow/HudUI wiring.
 - Repair had no UI: EquipmentUI now lists a repair button per worn-down item (needs repair kit; CMD_REPAIR).
 - Test: tests/cases/test_storage_repair.gd. Not verified on a real phone.
+
+## Server toasts (2026-12-01)
+- BUG: the client had NO handler for server "toast" events: sealed door, tree climb, waterskin, level unlock, tutorial tips, boss phase lines, respawn point, death bag... were never shown, and all were English-only.
+- Fix: every toast now carries a localization key + args (`toast.*` in gl_biomefit en/fa); HudUI._show_server_toast (args that are keys get translated; boss lines only within 70 m).
+- Test: tests/cases/test_toast_keys.gd scans src/sim for toast keys and checks both languages. Not verified on a phone.

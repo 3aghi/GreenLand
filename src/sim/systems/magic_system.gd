@@ -67,5 +67,5 @@ func _cmd_cast(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		_:
 			pass
 	sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": player.get("hp", 0), "food": player.get("food", 0), "water": player.get("water", 0), "stamina": player.get("stamina", 100), "to": pid})
-	sim.emit_event({"type": "toast", "player": pid, "text": "Cast: " + ability_id.replace("_", " "), "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "toast.cast", "args": ["ability." + ability_id], "to": pid})
 	return Simulation.ok()
