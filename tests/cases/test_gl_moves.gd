@@ -68,6 +68,9 @@ func _charge(t: TestCtx, data: GameData) -> void:
 		sim.step()
 		var pl: Dictionary = sim.world.players["p"]
 		pl["hp"] = 500.0
+		sim.world.flags["npcs"] = {}      # no sanctuary near the origin: creatures ignore players inside one
+		sim.world.structures.clear()
+		pl["in_safe_zone"] = false
 		pl["pos"] = Vector3(0, TerrainSampler.height_at(sim.world.world_seed, 0.0, 0.0), 0)
 		var ram: String = _spawn(sim, "crag_ram", Vector3(0, TerrainSampler.height_at(sim.world.world_seed, 0.0, 10.0), 10.0))
 		var cr: Dictionary = sim.world.creatures[ram]
@@ -83,7 +86,7 @@ func _charge(t: TestCtx, data: GameData) -> void:
 				if not saw_windup: hp_before = float(pl["hp"])
 				saw_windup = true
 				t.check((cr["pos"] as Vector3).distance_to(start) < 0.01, "the ram stands still while winding up")
-				if dodge: pl["pos"] = Vector3(6.0, (pl["pos"] as Vector3).y, 0.0)          # sidestep out of the locked line
+				if dodge: pl["pos"] = Vector3(-6.0, (pl["pos"] as Vector3).y, 0.0)          # sidestep out of the locked line
 			elif saw_windup:
 				released = true
 				break

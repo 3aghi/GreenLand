@@ -283,3 +283,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## Demolish menu (2026-12-01)
 - Players could not remove their own structures (CMD_REMOVE_STRUCTURE had no UI). Interacting with an own structure that has nothing to collect now opens StructureMenuUI (refund list + Demolish). Event EVT_STRUCTURE_MENU. Test: test_storage_repair run_demolish.
+
+## Creature AI review (2026-12-01)
+- Bugs: wild creatures hunted players in beacon sanctuaries (safe zones did nothing vs animals), players in other maps/dungeons (overworld monsters near dungeon coordinates, dungeon monsters outside), and players at 0 hp. Passive animals within 1.3 m of the player stepped TOWARD them (flee step used the chase formula and went negative).
+- Fix: `CreatureAISystem.can_target` (online, alive, not in sanctuary, same map, same dungeon), flee step fixed. Test: test_creature_targeting.gd; test_gl_moves ram test cleared its start-area sanctuary.

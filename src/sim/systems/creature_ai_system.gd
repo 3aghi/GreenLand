@@ -59,6 +59,7 @@ func tick(sim: Simulation, _dt: float) -> void:
 		if bool(creature.get("tamed", false)) and distance <= 2.5: continue
 		# Campfire / hearth protection (Utopia Origin style): hostiles avoid fire and hearth
 		var near_safe := false
+		var fleeing := false
 		if not bool(creature.get("tamed", false)) and behavior in ["hostile", "neutral"]:
 			for sid in sim.world.structures:
 				var st: Dictionary = sim.world.structures[sid]
@@ -74,9 +75,11 @@ func tick(sim: Simulation, _dt: float) -> void:
 			# flee from the safe zone / player
 			delta = -delta
 			should_chase = true
+			fleeing = true
 		elif not should_chase and behavior == "passive" and distance < 5.0:
 			delta = -delta
 			should_chase = true
+			fleeing = true
 		elif not should_chase:
 			if bool(def.get("wander", false)) and not bool(creature.get("tamed", false)): _wander(sim, str(cid), creature, def, medium)
 			continue
@@ -91,7 +94,8 @@ func tick(sim: Simulation, _dt: float) -> void:
 		if distance < 0.1: continue
 		var speed := float(def.get("speed", 2.0)) * float(creature.get("speed_mult", 1.0))
 		var direction := delta.normalized()
-		var step := minf(distance - MELEE_RANGE * 0.75, speed * THINK_TICKS * Simulation.TICK_DT)
+		var step := speed * THINK_TICKS * Simulation.TICK_DT
+		if not fleeing: step = minf(distance - MELEE_RANGE * 0.75, step)    # chasers stop at melee range; runaways never "arrive"
 		var next_x := from.x + direction.x * step
 		var next_z := from.z + direction.y * step
 		if not CreatureMedium.can_enter(medium, sim.world.world_seed, next_x, next_z): continue
@@ -133,13 +137,22 @@ func _ship_think(sim: Simulation, cid: String, creature: Dictionary, def: Dictio
 		sim.emit_event({"type": Ids.EVT_CANNON_FIRED, "player": "", "from": from + Vector3(0, 1.5, 0), "to": target, "fired": 1})
 		VesselSystem.damage_hull(sim, best, float(def.get("damage", 10)), cid)
 
+## Who a wild creature may hunt: online, alive, in the same map and the same dungeon (or none), and not hiding in a
+## beacon sanctuary (safe zones used to be ignored by creatures, which made them pointless against animals).
+static func can_target(creature: Dictionary, player: Dictionary) -> bool:
+	if not bool(player.get("online", true)): return false
+	if float(player.get("hp", 1.0)) <= 0.0 or bool(player.get("in_safe_zone", false)): return false
+	var cmap := int(creature.get("map_id", 1))
+	if cmap != 0 and cmap != int(player.get("map_id", 1)): return false
+	return str(creature.get("dungeon", "")) == str(player.get("dungeon", ""))
+
 func _nearest_player(sim: Simulation, creature: Dictionary) -> String:
 	var best := ""
 	var best_distance := AGGRO_RANGE
 	var from: Vector3 = creature.get("pos", Vector3.ZERO)
 	for pid in sim.world.players:
 		var player: Dictionary = sim.world.players[pid]
-		if not bool(player.get("online", true)): continue
+		if not can_target(creature, player): continue
 		var pos: Vector3 = player.get("pos", Vector3.ZERO)
 		var distance := Vector2(pos.x - from.x, pos.z - from.z).length()
 		if distance < best_distance:
