@@ -15,3 +15,4 @@ signal ui_panel_closed(panel_id: String)
 ## HUD -> gameplay client actions that are not simulation commands: "jump", "sprint_toggle", "camera_cycle".
 signal hud_action(action_id: String)
 signal beacon_menu_requested(beacons: Array, from_id: String)
+signal storage_menu_requested(structure_id: String)

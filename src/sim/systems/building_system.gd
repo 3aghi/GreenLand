@@ -125,6 +125,10 @@ func _cmd_interact(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"respawn_id": sid}, "to": pid})
 		sim.emit_event({"type": "toast", "player": pid, "text": "Respawn point set", "to": pid})
 		return Simulation.ok({"bound": sid})
+	if str(structure.get("building_id", "")) == "storage_chest":
+		if str(structure.get("owner", "")) != pid: return Simulation.fail("not_owner")
+		sim.emit_event({"type": Ids.EVT_STORAGE_OPEN, "player": pid, "structure": sid, "inv": (structure.get("inv", {}) as Dictionary).duplicate(true), "to": pid})
+		return Simulation.ok({"storage": sid})
 	var produced := str(def.get("produces", ""))
 	var amount := int(structure.get("harvest", 0))
 	if produced.is_empty() or amount <= 0: return Simulation.fail("nothing_to_collect")

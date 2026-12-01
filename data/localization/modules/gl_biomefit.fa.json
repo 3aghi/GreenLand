@@ -25,5 +25,11 @@
  "ui.region_danger": "%s — سطح %d تا %d. برایت خطرناک است!",
  "ui.loot_pile": "غنیمت",
  "ui.death_bag": "کیسهٔ وسایل",
- "ui.loot_taken": "برداشتی: %s"
+ "ui.loot_taken": "برداشتی: %s",
+ "ui.storage_chest": "صندوق ذخیره",
+ "ui.backpack": "کوله‌پشتی",
+ "ui.chest_empty": "خالی (برای ذخیره، روی وسیلهٔ کوله‌پشتی بزن)",
+ "ui.repair": "تعمیر",
+ "ui.repair_none": "کیت تعمیر نداری",
+ "ui.repaired": "تعمیر شد"
 }

@@ -256,6 +256,11 @@ func _on_event(ev: Dictionary) -> void:
 	elif t == Ids.EVT_BEACON_MENU:
 		if str(ev.get("player", "")) == client.player_id:
 			EventBus.beacon_menu_requested.emit(ev.get("beacons", []), str(ev.get("from", "")))
+	elif t == Ids.EVT_STORAGE_OPEN:
+		if str(ev.get("player", "")) == client.player_id:
+			var chest: Dictionary = client.mirror.structures.get(str(ev.get("structure", "")), {})
+			if not chest.is_empty(): chest["inv"] = ev.get("inv", {})
+			EventBus.storage_menu_requested.emit(str(ev.get("structure", "")))
 	elif t == Ids.EVT_PLAYER_STATE:
 		if str(ev.get("player", "")) == client.player_id and (ev.get("fields", {}) as Dictionary).has("pvp"):
 			_refresh_pvp_badge()

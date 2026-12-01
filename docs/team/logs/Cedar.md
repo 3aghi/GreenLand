@@ -267,3 +267,8 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - Client: `LootPileView` (sack + glow ring, gold for piles, purple for bags), `InteractionFinder` offers action "loot" -> hand button -> take / recover; toast "Picked up: 2× Boar hide". AI residents walk to piles and take them (`AiBrain._collect_loot`).
 - Not done yet: tree/rock nodes still give items straight to the pocket (kept on purpose: mining must stay fast); PvP kill loot = death bag; combat/creature AI review still open.
 - Tests: test_loot_pile.gd. Remember `godot --headless --path . --import` after adding a class_name. Suite 13020 pass.
+
+## Chest + repair (2026-12-01)
+- Storage chest was unusable by players (no interact branch, no UI): added EVT_STORAGE_OPEN, owner-only interact, `StorageUI` (tap to take/put, auto-closes when far), EventBus/AppFlow/HudUI wiring.
+- Repair had no UI: EquipmentUI now lists a repair button per worn-down item (needs repair kit; CMD_REPAIR).
+- Test: tests/cases/test_storage_repair.gd. Not verified on a real phone.

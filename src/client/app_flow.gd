@@ -44,6 +44,7 @@ func _ready() -> void:
 	get_window().theme = UIThemeBuilder.build()      # one theme (with the Persian-capable font) for every panel
 	EventBus.ui_panel_requested.connect(_on_panel_requested)
 	EventBus.beacon_menu_requested.connect(open_beacon_menu)
+	EventBus.storage_menu_requested.connect(open_storage_menu)
 	Localization.set_language(str(SettingsStore.get_value("general", "language", "fa")))
 	EventBus.language_changed.connect(_on_language_changed)
 	_show_menu()
@@ -428,6 +429,12 @@ func _open_skills() -> void:
 	var panel := SkillsUI.new()
 	_present(panel, Vector2(520, 460))
 	panel.bind(Game.client)
+
+func open_storage_menu(structure_id: String) -> void:
+	if Game.client == null: return
+	var panel := StorageUI.new()
+	_present(panel, Vector2(520, 560))
+	panel.bind(Game.client, Game.data, structure_id)
 
 func open_beacon_menu(beacons: Array, from_id: String) -> void:
 	if Game.client == null: return

@@ -25,5 +25,11 @@
  "ui.region_danger": "%s — levels %d-%d. Dangerous for you!",
  "ui.loot_pile": "Loot",
  "ui.death_bag": "Belongings bag",
- "ui.loot_taken": "Picked up: %s"
+ "ui.loot_taken": "Picked up: %s",
+ "ui.storage_chest": "Storage chest",
+ "ui.backpack": "Backpack",
+ "ui.chest_empty": "Empty (tap backpack items to store)",
+ "ui.repair": "Repair",
+ "ui.repair_none": "No repair kit",
+ "ui.repaired": "Repaired"
 }

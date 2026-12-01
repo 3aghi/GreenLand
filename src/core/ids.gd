@@ -72,6 +72,7 @@ const EVT_PLAYER_DIED := "player_died"
 const EVT_VITALS := "vitals"
 const EVT_INVENTORY := "inventory"
 const EVT_STORAGE := "storage"
+const EVT_STORAGE_OPEN := "storage_open"  # private: {player, structure, inv} opens the chest panel
 const EVT_NODE_SPAWNED := "node_spawned"
 const EVT_NODE_DAMAGED := "node_damaged"
 const EVT_NODE_DEPLETED := "node_depleted"
