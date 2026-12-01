@@ -59,23 +59,36 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if not bool(target.get("pvp", false)): return Simulation.fail("peace")
 	if not str(player.get("dungeon", "")).is_empty() or not str(target.get("dungeon", "")).is_empty(): return Simulation.fail("in_dungeon")
 	if float(target.get("hp", 0.0)) <= 0.0: return Simulation.fail("already_dead")
+	if not bool(target.get("online", true)): return Simulation.fail("no_such_player")
+	if int(player.get("map_id", 1)) != int(target.get("map_id", 1)): return Simulation.fail("wrong_map")
 	var stats := EquipmentSystem.stats_of(sim, pid)
 	var pos: Vector3 = player.get("pos", Vector3.ZERO)
 	var tpos: Vector3 = target.get("pos", Vector3.ZERO)
 	# Safe zone: cannot kill someone standing at portal/shop
 	if is_in_safe_zone(sim, tpos):
 		return Simulation.fail("safe_zone")
+	if is_in_safe_zone(sim, pos):         # no sniping out of a sanctuary: its protection works both ways
+		return Simulation.fail("safe_zone")
 	# Bow / crossbow / sickle reach an airborne rider (see MountKnockoff); everything else keeps the normal weapon reach.
 	var unseat_reach := MountKnockoff.unseating_reach(sim, pid, target)
 	if Vector2(pos.x - tpos.x, pos.z - tpos.z).length() > maxf(float(stats.reach), unseat_reach) + 0.8: return Simulation.fail("too_far")
 	if sim.world.tick < int(player.get("attack_next_tick", 0)): return Simulation.fail("cooldown")
+	# Ranged weapons spend ammo like they do against creatures; every swing costs stamina.
+	var weapon := sim.data.get_def("items", str(player.get("equip", {}).get("weapon", "")))
+	var ammo_damage := 0.0
+	if bool(weapon.get("ranged", false)):
+		var ammo_id := str(weapon.get("ammo", ""))
+		if not ammo_id.is_empty():          # crossbows / legend bows carry no ammo field: they fire freely
+			if not InventoryOps.remove(player["inv"], ammo_id, 1): return Simulation.fail("no_ammo")
+			ammo_damage = float(sim.data.get_def("items", ammo_id).get("damage", 0.0))
+	if not SurvivalSystem.spend_stamina(player, Rules.STAMINA_ATTACK_COST * 0.5): return Simulation.fail("no_stamina")
 	player["attack_next_tick"] = sim.world.tick + maxi(1, int(float(stats.speed) * Simulation.TICK_RATE))
 	var lock := sim.world.tick + int(float(cfg.get("toggle_cooldown_s", 120.0)) * Simulation.TICK_RATE)
 	player["pvp_lock_tick"] = lock
 	target["pvp_lock_tick"] = lock
 	var target_stats := EquipmentSystem.stats_of(sim, target_id)
 	var crit := ProgressionSystem.crit_roll(sim, player)
-	var raw := float(stats.damage) * ProgressionSystem.damage_bonus(sim, player) * float(cfg.get("damage_mult", 0.6))
+	var raw := (float(stats.damage) + ammo_damage) * ProgressionSystem.damage_bonus(sim, player) * float(cfg.get("damage_mult", 0.6))
 	if StatusEffectSystem.has(player, "strength"): raw *= Rules.STRENGTH_MULT
 	if crit: raw *= float(sim.data.get_def("progression", "combat").get("crit_multiplier", 1.75))
 	var damage := roundf(maxf(1.0, raw - float(target_stats.armor) * 0.5))
@@ -91,5 +104,10 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		var kills: Dictionary = player.get("kills", {})
 		kills["player"] = int(kills.get("player", 0)) + 1
 		player["kills"] = kills
-		player["xp"] = int(player.get("xp", 0)) + int(cfg.get("kill_xp", 25))
+		# Farming one victim over and over gives nothing: the reward only counts once per victim per window.
+		var kill_log: Dictionary = player.get("pvp_kill_log", {})
+		if sim.world.tick >= int(kill_log.get(target_id, 0)):
+			player["xp"] = int(player.get("xp", 0)) + int(cfg.get("kill_xp", 25))
+			kill_log[target_id] = sim.world.tick + int(float(cfg.get("farm_window_s", 600.0)) * Simulation.TICK_RATE)
+			player["pvp_kill_log"] = kill_log
 	return Simulation.ok()

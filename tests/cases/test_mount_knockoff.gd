@@ -11,6 +11,8 @@ func _setup_pair(t: TestCtx, attacker_items: Dictionary, altitude: float, mount_
 	_sim = Simulation.new(_data)
 	_sim.add_player("a", "Archer")
 	_sim.add_player("b", "Rider")
+	_sim.world.flags["npcs"] = {}            # no start-area sanctuary: attackers inside one cannot hit
+	_sim.world.structures.clear()
 	var a: Dictionary = _sim.world.players["a"]
 	var b: Dictionary = _sim.world.players["b"]
 	var seed := _sim.world.world_seed

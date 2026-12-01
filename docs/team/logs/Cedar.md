@@ -287,3 +287,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## Creature AI review (2026-12-01)
 - Bugs: wild creatures hunted players in beacon sanctuaries (safe zones did nothing vs animals), players in other maps/dungeons (overworld monsters near dungeon coordinates, dungeon monsters outside), and players at 0 hp. Passive animals within 1.3 m of the player stepped TOWARD them (flee step used the chase formula and went negative).
 - Fix: `CreatureAISystem.can_target` (online, alive, not in sanctuary, same map, same dungeon), flee step fixed. Test: test_creature_targeting.gd; test_gl_moves ram test cleared its start-area sanctuary.
+
+## PvP rules (2026-12-01)
+- Bugs: PvP ignored maps (hits across maps), allowed attacking OUT of a sanctuary, bows needed no ammo and swings cost no stamina, same victim could be farmed for kill XP endlessly, offline targets were hittable.
+- Fix in pvp_system `_cmd_attack`: wrong_map, attacker in sanctuary -> safe_zone, ammo consumed (+ammo damage) for ranged weapons that declare `ammo`, stamina cost (half of the creature swing), kill XP once per victim per `farm_window_s` (600 s). Tests: test_pvp_rules.gd; test_mount_knockoff clears the start sanctuary.
