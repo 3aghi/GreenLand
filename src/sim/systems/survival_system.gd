@@ -98,7 +98,8 @@ func _die(sim: Simulation, p: Dictionary) -> void:
 	var coins := Currency.total(p["inv"])
 	var lost := int(float(coins) * float(death.get("coin_loss_fraction", 0.1)))
 	if lost > 0: Currency.pay(p["inv"], lost)
-	var dropped := _take_death_inventory(p["inv"], death)
+	var dropped := _take_death_inventory(sim, p["inv"], death)
+	_drop_equipped_bow(sim, p, dropped)
 	var bag_id := ""
 	if not dropped.is_empty():
 		bag_id = sim.world.new_id("bag")
@@ -122,9 +123,20 @@ func _die(sim: Simulation, p: Dictionary) -> void:
 	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": p["id"], "inv": p["inv"].duplicate(true), "hotbar": p.get("hotbar", []).duplicate(true), "to": p["id"]})
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": p["id"], "pos": p["pos"], "yaw": p["yaw"], "to": p["id"]})
 
+## A plain bow (`drops_on_death`) falls with its owner so anyone can take it from the bag; crossbows and guns stay equipped.
+func _drop_equipped_bow(sim: Simulation, p: Dictionary, dropped: Dictionary) -> void:
+	var equip: Dictionary = p.get("equip", {})
+	var weapon_id := str(equip.get("weapon", ""))
+	if weapon_id.is_empty() or not bool(sim.data.get_def("items", weapon_id).get("drops_on_death", false)): return
+	equip.erase("weapon")
+	p["equip"] = equip
+	(p.get("dur", {}) as Dictionary).erase(weapon_id)
+	dropped[weapon_id] = int(dropped.get(weapon_id, 0)) + 1
+	ProgressionSystem.emit_equipment(sim, str(p.get("id", "")), p)
+
 ## Moves the configured fraction of each non-protected stack into the persistent world bag.
 ## Coins retain the existing separate coin-loss rule and are never also dropped.
-func _take_death_inventory(inv: Dictionary, death: Dictionary) -> Dictionary:
+func _take_death_inventory(sim: Simulation, inv: Dictionary, death: Dictionary) -> Dictionary:
 	var fraction := clampf(float(death.get("drop_inventory_fraction", 1.0)), 0.0, 1.0)
 	var protected: Array = death.get("protected_items", [])
 	var dropped: Dictionary = {}
@@ -132,6 +144,7 @@ func _take_death_inventory(inv: Dictionary, death: Dictionary) -> Dictionary:
 	for raw_id in inv.keys():
 		var item_id := str(raw_id)
 		if item_id == "coin" or item_id in protected: continue
+		if bool(sim.data.get_def("items", item_id).get("death_keep", false)): continue     # crossbows and guns are never lost
 		var count := int(inv.get(item_id, 0))
 		var amount := mini(count, int(floor(float(count) * fraction)))
 		if amount <= 0: continue

@@ -49,7 +49,9 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	damage = roundf(damage)
 	ProgressionSystem.wear(sim, pid, "weapon")
 	player["attack_next_tick"] = sim.world.tick + (cooldown_ticks * 3 / 2 if charged else cooldown_ticks)
-	if not shot_ammo.is_empty(): emit_shot(sim, pid, target_id, "creature", target_pos, shot_ammo, weapon_id)
+	if not shot_ammo.is_empty():
+		emit_shot(sim, pid, target_id, "creature", target_pos, shot_ammo, weapon_id)
+		maybe_recover_arrow(sim, pid, weapon, shot_ammo, target_pos)
 	deal_damage(sim, pid, target_id, damage, crit, true)
 	EnchantSystem.on_hit(sim, pid, target_id, damage)
 	var splash := maxf(float(weapon.get("aoe", 0.0)), float(ammo_def.get("aoe", 0.0)))
@@ -78,6 +80,14 @@ static func pick_ammo_from(data: GameData, inv: Dictionary, weapon: Dictionary) 
 			best_key = key
 			best = str(item_id)
 	return best
+
+## Plain bows (weapon `ammo_recover`) leave some arrows lying where they struck; crossbow bolts and gun shots are always spent.
+## The arrows are reserved for the shooter for a while (loot pile rules) and can be picked up like any pile.
+static func maybe_recover_arrow(sim: Simulation, pid: String, weapon: Dictionary, ammo_id: String, at: Vector3) -> void:
+	var chance := float(weapon.get("ammo_recover", 0.0))
+	if chance <= 0.0 or sim.rng.randf() >= chance: return
+	var shooter: Dictionary = sim.world.players.get(pid, {})
+	LootPileSystem.add_to_nearby(sim, at, int(shooter.get("map_id", 1)), ammo_id, 1, pid, "arrows")
 
 ## Public event for the shot's flight visuals (arrow / bolt / blast travelling from the shooter to the target).
 static func emit_shot(sim: Simulation, pid: String, target_id: String, kind: String, target_pos: Vector3, ammo_id: String, weapon_id: String) -> void:

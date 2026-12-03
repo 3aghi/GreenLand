@@ -2,6 +2,8 @@ extends RefCounted
 ## Every ranged weapon fires its own ammo class; stronger weapons also fire the previous tiers; best usable ammo goes first.
 
 func run(t: TestCtx) -> void:
+	run_recovery(t)
+	run_death_rules(t)
 	run_ai_dry_bow(t)
 	run_flight(t)
 	run_reach(t)
@@ -82,3 +84,55 @@ func run_ai_dry_bow(t: TestCtx) -> void:
 	t.check(AiBrain._out_of_ammo(sim, {"inv": {}}, data.get_def("items", "short_bow")), "a bow without arrows counts as out of ammo")
 	t.check(not AiBrain._out_of_ammo(sim, {"inv": {"arrow": 4}}, data.get_def("items", "short_bow")), "with arrows it is fine")
 	t.check(not AiBrain._out_of_ammo(sim, {"inv": {}}, data.get_def("items", "iron_sword")), "melee weapons never need ammo")
+
+func run_recovery(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	var sim := Simulation.new(data)
+	sim.add_player("a", "A")
+	sim.step()
+	sim.world.flags["npcs"] = {}
+	sim.world.structures.clear()
+	var a: Dictionary = sim.world.players["a"]
+	a["pos"] = Vector3(300, 0, 300)
+	a["equip"] = {"weapon": "short_bow"}
+	a["inv"] = {"arrow": 40}
+	sim.world.creatures["c"] = {"id": "c", "type": "wolf", "pos": Vector3(306, 0, 300), "hp": 99999.0, "max_hp": 99999.0, "alive": true, "owner": "", "tamed": false, "map_id": 1}
+	for i in 30:
+		sim.world.tick += 60
+		sim.submit("a", {"type": Ids.CMD_ATTACK, "target_id": "c"})
+	var piles: Dictionary = sim.world.flags.get(LootPileSystem.FLAG, {})
+	var found := 0
+	for id in piles: found += int(piles[id]["inv"].get("arrow", 0))
+	t.check(found > 0 and found < 30, "a plain bow leaves some (not all) arrows on the ground (%d of 30)" % found)
+	t.check(piles.size() <= 3, "recovered arrows stack into few piles (%d)" % piles.size())
+	# crossbow bolts are always spent
+	var before := (sim.world.flags.get(LootPileSystem.FLAG, {}) as Dictionary).size()
+	a["equip"] = {"weapon": "heavy_crossbow"}
+	a["inv"] = {"wood_bolt": 20}
+	for i in 15:
+		sim.world.tick += 60
+		sim.submit("a", {"type": Ids.CMD_ATTACK, "target_id": "c"})
+	var after := 0
+	for id in sim.world.flags.get(LootPileSystem.FLAG, {}): after += 1
+	t.eq(after, before, "crossbow bolts never drop back")
+
+func run_death_rules(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	var sim := Simulation.new(data)
+	sim.add_player("a", "A")
+	sim.step()
+	var a: Dictionary = sim.world.players["a"]
+	a["equip"] = {"weapon": "short_bow"}
+	a["inv"] = {"heavy_crossbow": 1, "wood": 5, "arrow": 9}
+	a["hp"] = 0.0
+	for i in 12: sim.step()
+	t.eq(str(a.get("equip", {}).get("weapon", "")), "", "a plain bow leaves your hands when you die")
+	var bags: Dictionary = sim.world.flags.get(SurvivalSystem.DEATH_BAGS_KEY, {})
+	var in_bag := {}
+	for id in bags: for k in bags[id]["inv"]: in_bag[k] = true
+	t.check(in_bag.has("short_bow"), "the bow is in the death bag for others to take")
+	t.check(in_bag.has("wood") and in_bag.has("arrow"), "normal items still drop")
+	t.check(not in_bag.has("heavy_crossbow"), "a crossbow never drops")
+	t.eq(int(a["inv"].get("heavy_crossbow", 0)), 1, "the crossbow stays with its owner")

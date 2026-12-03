@@ -300,3 +300,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## Ammo HUD + AI dry bow (2026-12-03)
 - HUD label above the hotbar shows the ammo the equipped ranged weapon fires next ("Silver Arrow x12", red "no ammo"); `CombatSystem.pick_ammo_from(data, inv, weapon)` is the shared picker.
 - AiBrain no longer equips (or keeps) a ranged weapon it has no ammo for. Test: test_ammo run_ai_dry_bow.
+
+## Arrow recovery + bow death rules (2026-12-03, owner's Utopia rule)
+- Plain bows (`ammo_recover` 0.6 on short/hunter/tidecaller/legend/greatbow): ~60% of arrows that strike stay on the ground as a stacked, shooter-reserved loot pile (LootPileSystem.add_to_nearby). Crossbow / bowgun / sniper ammo is always spent.
+- Death: a plain bow (`drops_on_death`) falls into the death bag (anyone can take it after the reserve window); crossbow/bowgun/sniper (`death_keep`) never drop, equipped or carried. Tests: test_ammo run_recovery/run_death_rules.

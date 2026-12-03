@@ -32,6 +32,21 @@ static func spawn_pile(sim: Simulation, pos: Vector3, map_id: int, inv: Dictiona
 	_publish(sim, piles)
 	return id
 
+## Recovered arrows pile up: one stack per shooter within 2.5 m instead of a pile per arrow.
+static func add_to_nearby(sim: Simulation, pos: Vector3, map_id: int, item_id: String, count: int, owner: String, source: String) -> void:
+	var piles: Dictionary = sim.world.flags.get(FLAG, {})
+	for id in piles:
+		var pile: Dictionary = piles[id]
+		if str(pile.get("source", "")) != source or str(pile.get("owner", "")) != owner or int(pile.get("map_id", 1)) != map_id: continue
+		var pp: Vector3 = pile.get("pos", Vector3.ZERO)
+		if Vector2(pp.x - pos.x, pp.z - pos.z).length() > 2.5: continue
+		var inv: Dictionary = pile["inv"]
+		inv[item_id] = int(inv.get(item_id, 0)) + count
+		pile["expires_tick"] = sim.world.tick + int(LIFETIME_S * Simulation.TICK_RATE)
+		_publish(sim, piles)
+		return
+	spawn_pile(sim, pos, map_id, {item_id: count}, owner, source)
+
 static func _publish(sim: Simulation, piles: Dictionary) -> void:
 	sim.emit_event({"type": "world_state_changed", "mirror_flags": {FLAG: piles.duplicate(true)}})
 
