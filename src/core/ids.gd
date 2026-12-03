@@ -99,6 +99,7 @@ const EVT_SPYGLASS := "spyglass"   # {player, landmark, dist, dir} private: the 
 const EVT_BOSS_SLAM := "boss_slam"             # {creature, pos, radius, hit:[player ids]} the slam landed
 const EVT_OXYGEN := "oxygen"                   # {player, oxygen, submerged, to} private breath update while diving
 const EVT_ATTACK := "attack"
+const EVT_SHOT := "shot"   # public: {player, target, target_kind, from, to, ammo, weapon} projectile flight visual
 const EVT_XP := "xp"            # private: {player, xp, level, skills, skill_xp, max_hp}
 const EVT_LEVEL_UP := "level_up"      # private: {player, level}
 const EVT_PLAYER_HURT := "player_hurt"  # {player, damage, cause}

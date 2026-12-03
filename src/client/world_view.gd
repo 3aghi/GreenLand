@@ -176,6 +176,12 @@ func _on_event(ev: Dictionary) -> void:
 				if str(ev.type) == Ids.EVT_MOUNTED:       # use the event itself, not the mirror (its update order is not guaranteed)
 					ridden_type = str(client.mirror.creatures.get(str(ev.creature), {}).get("type", ""))
 				MountRider.sync(rider, ridden_type, Game.data)
+		Ids.EVT_SHOT:
+			var archer := _players.get(str(ev.get("player", ""))) as PlayerView
+			if is_instance_valid(archer):
+				if str(ev.get("player", "")) != client.player_id:       # your own draw already played on the swing button
+					var w := str(ev.get("weapon", ""))
+					archer.set_action("shoot" if w.contains("bowgun") or w.contains("crossbow") else "bow")
 		Ids.EVT_RIDER_UNSEATED:
 			var fallen := _players.get(str(ev.player)) as PlayerView
 			if is_instance_valid(fallen): fallen.play_fall(float(ev.get("height", 0.0)) + fallen.seat_height)

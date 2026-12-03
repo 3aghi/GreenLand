@@ -1,0 +1,14 @@
+{
+ "item.silver_arrow": "تیر نقره‌ای",
+ "item.gold_arrow": "تیر طلایی",
+ "item.crystal_arrow": "تیر کریستالی",
+ "item.obsidian_arrow": "تیر ابسیدین",
+ "item.mythril_arrow": "تیر میتریل",
+ "item.wood_bolt": "پیکان چوبی",
+ "item.iron_bolt": "پیکان آهنی",
+ "item.crystal_bolt": "پیکان کریستالی",
+ "item.magma_arrow": "تیر گدازه",
+ "item.crystal_sniper_arrow": "تیر تک‌تیرانداز کریستالی",
+ "error.no_ammo_fit": "مهمات مناسب این سلاح را نداری.",
+ "ui.ammo_left": "مهمات: {0}"
+}

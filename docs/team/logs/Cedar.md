@@ -291,3 +291,8 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## PvP rules (2026-12-01)
 - Bugs: PvP ignored maps (hits across maps), allowed attacking OUT of a sanctuary, bows needed no ammo and swings cost no stamina, same victim could be farmed for kill XP endlessly, offline targets were hittable.
 - Fix in pvp_system `_cmd_attack`: wrong_map, attacker in sanctuary -> safe_zone, ammo consumed (+ammo damage) for ranged weapons that declare `ammo`, stamina cost (half of the creature swing), kill XP once per victim per `farm_window_s` (600 s). Tests: test_pvp_rules.gd; test_mount_knockoff clears the start sanctuary.
+
+## Ammo ladder + shot visuals (2026-12-03)
+- BUGS: bows/crossbows without `reach` inherited the 2 m fist reach (could only "shoot" point blank); legend_bow/heavy_crossbow/storm_greatbow had no `ammo` so combat refused them (no_ammo); PvP used no ammo.
+- Ammo classes: weapon `ammo_class`+`ammo_tier`; ammo items the same. `CombatSystem.pick_ammo`: same class, tier <= weapon tier, best first (stronger weapon uses previous-level ammo, weaker cannot use stronger ammo). Ladders: arrow 1..8 (arrow, iron, frost/ember, silver, gold, crystal, obsidian, mythril), bolt 1..4 (wood, iron, storm, crystal), explosive 1..2 (+magma), sniper 1..2 (+crystal sniper). New module gl_ammo (items+recipes at workbench/anvil with the tool-ladder ingredients, fa/en). Default ranged reach by class (EquipmentSystem.ranged_default_reach).
+- Public EVT_SHOT; `ProjectileView` (arc, speed per class, trail, spin for blasts) + VfxManager impact (blast ring, frost mist); remote archers play bow/shoot draw. PvP and creature shots share it. Tests: test_ammo.gd.

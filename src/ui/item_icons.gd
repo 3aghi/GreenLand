@@ -14,7 +14,7 @@ extends RefCounted
 const TIERS := [
 	["mythril", "#4FD1C5"], ["adamant", "#9B6BD6"], ["titan", "#D7B55A"], ["storm", "#6FA8FF"], ["dragon", "#D9482B"],
 	["legend", "#F2C94C"], ["tidecaller", "#3E9BD6"], ["dawn", "#F3B86A"], ["aegis", "#E9DDA8"], ["silver", "#DDE3EA"],
-	["golden", "#F2C94C"], ["gold_pickaxe", "#F2C94C"], ["gold_axe", "#F2C94C"], ["gold_sword", "#F2C94C"], ["gold_helm", "#F2C94C"], ["gold_plate", "#F2C94C"], ["gold_greaves", "#F2C94C"], ["gold_sabatons", "#F2C94C"], ["crystal_pickaxe", "#9FE3F2"], ["crystal_axe", "#9FE3F2"], ["crystal_sword", "#9FE3F2"], ["crystal_helm", "#9FE3F2"], ["crystal_plate", "#9FE3F2"], ["crystal_greaves", "#9FE3F2"], ["crystal_sabatons", "#9FE3F2"], ["obsidian", "#3B2F4A"], ["steel", "#B9C6D3"], ["iron", "#8D98A8"], ["copper", "#D98A4E"], ["stone", "#8F8F86"],
+	["golden", "#F2C94C"], ["gold_arrow", "#F2C94C"], ["gold_bolt", "#F2C94C"], ["crystal_arrow", "#9FE3F2"], ["crystal_bolt", "#9FE3F2"], ["crystal_sniper", "#9FE3F2"], ["magma", "#E8571F"], ["gold_pickaxe", "#F2C94C"], ["gold_axe", "#F2C94C"], ["gold_sword", "#F2C94C"], ["gold_helm", "#F2C94C"], ["gold_plate", "#F2C94C"], ["gold_greaves", "#F2C94C"], ["gold_sabatons", "#F2C94C"], ["crystal_pickaxe", "#9FE3F2"], ["crystal_axe", "#9FE3F2"], ["crystal_sword", "#9FE3F2"], ["crystal_helm", "#9FE3F2"], ["crystal_plate", "#9FE3F2"], ["crystal_greaves", "#9FE3F2"], ["crystal_sabatons", "#9FE3F2"], ["obsidian", "#3B2F4A"], ["steel", "#B9C6D3"], ["iron", "#8D98A8"], ["copper", "#D98A4E"], ["stone", "#8F8F86"],
 	["wooden", "#A9743F"], ["hunter", "#8A5A32"], ["heavy", "#7C8794"], ["ember", "#F28A2E"], ["frost", "#9FD8F2"],
 	["thunder", "#F2D24B"], ["leather", "#A9743F"], ["hide", "#8B6B4A"], ["linen", "#E8DFC8"], ["fur", "#DAD3C6"],
 	["chain", "#A7B0BB"], ["ranger", "#4F7A4A"], ["traveler", "#5F7F4F"], ["shadow", "#3E2C5C"],
@@ -105,6 +105,12 @@ const FIXED := {
 	"tempest_cutlass": ["sword", "#7FD0F5", "#8A5E34", "#C9A24A"], "stormcaller_trident": ["spear", "#4FD1C5", "#8A5E34", "#C9A24A"],
 	"big_sword": ["sword", "#B9C6D3", "#4A3220", "#C9A24A"], "reaper_scythe": ["sickle", "#8D98A8", "#4A3220", "#B24A4A"],
 	"bowgun": ["crossbow", "#7B8290", "#6E4A28", "#F2762E"], "sniper_bow": ["greatbow", "#4FD1C5", "#6E4A28", "#F2F4F8"],
+	# ammo ladder (head colour = tier; bolts are the short stubby shape)
+	"silver_arrow": ["arrow", "#DDE3EA", "#8A5A32", "#FFFFFF"], "gold_arrow": ["arrow", "#F2C94C", "#8A5A32", "#FFF2B0"],
+	"crystal_arrow": ["arrow", "#9FE3F2", "#8A5A32", "#E8FBFF"], "obsidian_arrow": ["arrow", "#3B2F4A", "#8A5A32", "#8E6BD6"],
+	"mythril_arrow": ["arrow", "#4FD1C5", "#8A5A32", "#BFFFF6"], "wood_bolt": ["bolt", "#C9A87A", "#8A5A32", "#E8E2D0"],
+	"iron_bolt": ["bolt", "#8D98A8", "#8A5A32", "#C9D0D8"], "crystal_bolt": ["bolt", "#9FE3F2", "#4A6E8A", "#E8FBFF"],
+	"magma_arrow": ["arrow", "#E8571F", "#4A3220", "#FFD36B"], "crystal_sniper_arrow": ["arrow", "#9FE3F2", "#6E4A28", "#4FD1C5"],
 	"harpoon": ["spear", "#7FD0F5", "#6E4A28", "#C9A24A"], "explosive_arrow": ["arrow", "#C9D0D8", "#6E4A28", "#F2762E"],
 	"sniper_arrow": ["arrow", "#C9D0D8", "#6E4A28", "#4FD1C5"], "tidal_plate": ["chest", "#4FB3C9", "#2E6E8A", "#E8F8FF"],
 	"tidal_greaves": ["legs", "#4FB3C9", "#2E6E8A", "#E8F8FF"],

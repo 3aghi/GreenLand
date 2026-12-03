@@ -211,6 +211,24 @@ func _charge_warning(ev: Dictionary) -> void:
 	tween.tween_property(mat, "albedo_color:a", 0.75, 1.3)
 	tween.tween_callback(strip.queue_free)
 
+## Arrow / bolt / blast flight: from the shooter's chest to the target's body, then an impact burst (blasts add a ring).
+func _launch_shot(ev: Dictionary) -> void:
+	var ammo := str(ev.get("ammo", ""))
+	var from: Vector3 = ev.get("from", Vector3.ZERO) + Vector3(0, 1.3, 0)
+	var to: Vector3 = ev.get("to", from) + Vector3(0, 0.9, 0)
+	var shot := ProjectileView.new()
+	add_child(shot)
+	shot.setup(ammo, from, to)
+	shot.landed.connect(_on_projectile_landed)
+
+func _on_projectile_landed(at: Vector3, ammo: String) -> void:
+	spark(at)
+	if ammo.contains("explosive") or ammo.contains("magma"):
+		ring(at, ProjectileView.tint_for(ammo), 4.5, 0.6)
+		_burst(at, ProjectileView.tint_for(ammo), 0.7, 5.0, Vector3(0, -4.0, 0), 180.0, 26)
+	elif ammo.contains("frost"):
+		_burst(at, Color("#BDEBFF"), 0.6, 3.0, Vector3(0, -3.0, 0), 120.0, 16)
+
 func _on_event(ev: Dictionary) -> void:
 	if client == null:
 		return
@@ -231,6 +249,8 @@ func _on_event(ev: Dictionary) -> void:
 			if damage > 0:
 				floating_text(creature_pos + Vector3(0, 1.8, 0), str(damage) + ("!" if critical else ""), Color("#FFD45C") if critical else Color("#FFFFFF"))
 			impact(creature_pos + Vector3(0, 1.0, 0), critical)
+		Ids.EVT_SHOT:
+			_launch_shot(ev)
 		Ids.EVT_CANNON_FIRED:
 			var muzzle: Vector3 = ev.get("from", _player_position())
 			var target_at: Vector3 = ev.get("to", muzzle)

@@ -1,0 +1,14 @@
+{
+ "item.silver_arrow": "Silver Arrow",
+ "item.gold_arrow": "Gold Arrow",
+ "item.crystal_arrow": "Crystal Arrow",
+ "item.obsidian_arrow": "Obsidian Arrow",
+ "item.mythril_arrow": "Mythril Arrow",
+ "item.wood_bolt": "Wooden Bolt",
+ "item.iron_bolt": "Iron Bolt",
+ "item.crystal_bolt": "Crystal Bolt",
+ "item.magma_arrow": "Magma Arrow",
+ "item.crystal_sniper_arrow": "Crystal Sniper Arrow",
+ "error.no_ammo_fit": "No ammo this weapon can use.",
+ "ui.ammo_left": "Ammo: {0}"
+}

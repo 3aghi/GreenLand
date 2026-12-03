@@ -32,10 +32,12 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var weapon_id := str(player.get("equip", {}).get("weapon", ""))
 	var weapon := sim.data.get_def("items", weapon_id)
 	var ammo_def := {}
+	var shot_ammo := ""
 	if bool(weapon.get("ranged", false)):
-		var ammo_id := str(weapon.get("ammo", ""))
+		var ammo_id := pick_ammo(sim, player, weapon)
 		if ammo_id.is_empty() or not InventoryOps.remove(player["inv"], ammo_id, 1): return Simulation.fail("no_ammo")
 		ammo_def = sim.data.get_def("items", ammo_id)
+		shot_ammo = ammo_id
 	var skill_level := int(player.get("skills", {}).get("combat", 1))
 	var damage := maxf(1.0, float(stats.damage) * (1.0 + float(skill_level - 1) * 0.02) * ProgressionSystem.damage_bonus(sim, player))
 	damage += float(ammo_def.get("damage", 0.0))          # special arrows add their own punch
@@ -47,11 +49,38 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	damage = roundf(damage)
 	ProgressionSystem.wear(sim, pid, "weapon")
 	player["attack_next_tick"] = sim.world.tick + (cooldown_ticks * 3 / 2 if charged else cooldown_ticks)
+	if not shot_ammo.is_empty(): emit_shot(sim, pid, target_id, "creature", target_pos, shot_ammo, weapon_id)
 	deal_damage(sim, pid, target_id, damage, crit, true)
 	EnchantSystem.on_hit(sim, pid, target_id, damage)
 	var splash := maxf(float(weapon.get("aoe", 0.0)), float(ammo_def.get("aoe", 0.0)))
 	if splash > 0.0: _splash(sim, pid, target_id, target_pos, splash, damage * SPLASH_SHARE)
 	return Simulation.ok()
+
+## Each weapon fires its own ammo class ("arrow" bows, "bolt" crossbows, ...). A weapon of tier N also fires every
+## lower-tier ammo of its class (a stronger bow can use the previous level's arrows); higher-tier ammo is too heavy
+## for it. The best usable ammo in the backpack is used first.
+static func pick_ammo(sim: Simulation, player: Dictionary, weapon: Dictionary) -> String:
+	var cls := str(weapon.get("ammo_class", ""))
+	if cls.is_empty(): return ""
+	var best := ""
+	var best_key := -1.0
+	var inv: Dictionary = player.get("inv", {})
+	for item_id in inv:
+		if int(inv[item_id]) <= 0: continue
+		var def := sim.data.get_def("items", str(item_id))
+		if str(def.get("category", "")) != "ammo" or str(def.get("ammo_class", "")) != cls: continue
+		var tier := int(def.get("ammo_tier", 1))
+		if tier > int(weapon.get("ammo_tier", 1)): continue
+		var key := float(tier) * 1000.0 + float(def.get("damage", 0.0))
+		if key > best_key:
+			best_key = key
+			best = str(item_id)
+	return best
+
+## Public event for the shot's flight visuals (arrow / bolt / blast travelling from the shooter to the target).
+static func emit_shot(sim: Simulation, pid: String, target_id: String, kind: String, target_pos: Vector3, ammo_id: String, weapon_id: String) -> void:
+	var shooter: Dictionary = sim.world.players.get(pid, {})
+	sim.emit_event({"type": Ids.EVT_SHOT, "player": pid, "target": target_id, "target_kind": kind, "from": shooter.get("pos", Vector3.ZERO), "to": target_pos, "ammo": ammo_id, "weapon": weapon_id})
 
 const SPLASH_SHARE := 0.6
 const SPLASH_MAX_VICTIMS := 6

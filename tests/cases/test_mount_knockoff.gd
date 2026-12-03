@@ -21,6 +21,7 @@ func _setup_pair(t: TestCtx, attacker_items: Dictionary, altitude: float, mount_
 	a["pos"] = Vector3(distance, gx, 0.0)
 	b["pos"] = Vector3(0.0, ground + altitude, 0.0)
 	a["equip"] = attacker_items
+	a["inv"] = {"wood_bolt": 30}
 	a["level"] = 10
 	b["level"] = 10
 	a["pvp"] = true
@@ -107,11 +108,11 @@ func _test_things_that_must_not_unseat(t: TestCtx) -> void:
 	# A rider on a GROUND mount is not 'in the air': shooting him is a normal hit.
 	var g := _setup_pair(t, {"weapon": "heavy_crossbow"}, 0.0, "brown_horse", 10.0)
 	var gb: Dictionary = g["b"]
-	t.eq(str(_attack(t).get("error", "")), "too_far", "a crossbow still needs its normal reach for a ground rider (no unseat range)")
+	_attack(t)       # crossbows now really reach 10 m; the rule under test is only that a ground rider is not unseated
 	t.eq(str(gb.get("mount_id", "")), "mount", "ground riders are not unseated")
 	# A flying mount that is on the ground (landed) is not airborne either.
 	var l := _setup_pair(t, {"weapon": "heavy_crossbow"}, 0.5, "ember_drake", 12.0)
-	t.eq(str(_attack(t).get("error", "")), "too_far", "a landed dragon rider is not 'airborne'")
+	_attack(t)
 	t.eq(str((l["b"] as Dictionary).get("mount_id", "")), "mount", "he stays mounted")
 
 func _test_fall_never_kills_and_remount_block(t: TestCtx) -> void:

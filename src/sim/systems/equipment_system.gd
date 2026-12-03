@@ -59,7 +59,7 @@ static func stats_of(sim: Simulation, pid: String) -> Dictionary:
 		result["armor"] = float(result.armor) + float(def.get("armor", 0.0)) * multiplier
 		result["warmth"] = float(result.warmth) + float(def.get("warmth", 0.0)) * multiplier
 		if slot == "weapon":
-			result["reach"] = float(def.get("reach", result.reach))
+			result["reach"] = float(def.get("reach", ranged_default_reach(def) if bool(def.get("ranged", false)) else result.reach))
 			result["speed"] = float(def.get("speed", result.speed))
 	var affixes: Dictionary = player.get("affixes", {})
 	for slot in affixes:
@@ -73,3 +73,11 @@ func _emit(sim: Simulation, pid: String, player: Dictionary) -> void:
 	_emit_look(sim, pid, player)
 	sim.emit_event({"type": Ids.EVT_EQUIPMENT, "player": pid, "equip": player["equip"].duplicate(true), "dur": player.get("dur", {}).duplicate(true), "stats": stats_of(sim, pid), "to": pid})
 	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
+
+## Bows / crossbows without an explicit `reach` used to inherit the 2 m fist reach (they could only "shoot" point blank).
+static func ranged_default_reach(def: Dictionary) -> float:
+	match str(def.get("ammo_class", "")):
+		"arrow": return 16.0 + float(def.get("ammo_tier", 1)) * 0.5
+		"bolt": return 20.0
+		"sniper": return 26.0
+		_: return 14.0

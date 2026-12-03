@@ -1,0 +1,278 @@
+{
+ "items": {
+  "silver_arrow": {
+   "name_key": "item.silver_arrow",
+   "category": "ammo",
+   "rarity": "uncommon",
+   "stack": 99,
+   "icon": "items/silver_arrow",
+   "damage": 12,
+   "ammo_class": "arrow",
+   "ammo_tier": 4,
+   "weight": 0.2
+  },
+  "gold_arrow": {
+   "name_key": "item.gold_arrow",
+   "category": "ammo",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/gold_arrow",
+   "damage": 16,
+   "ammo_class": "arrow",
+   "ammo_tier": 5,
+   "weight": 0.2
+  },
+  "crystal_arrow": {
+   "name_key": "item.crystal_arrow",
+   "category": "ammo",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/crystal_arrow",
+   "damage": 21,
+   "ammo_class": "arrow",
+   "ammo_tier": 6,
+   "weight": 0.2
+  },
+  "obsidian_arrow": {
+   "name_key": "item.obsidian_arrow",
+   "category": "ammo",
+   "rarity": "epic",
+   "stack": 99,
+   "icon": "items/obsidian_arrow",
+   "damage": 27,
+   "ammo_class": "arrow",
+   "ammo_tier": 7,
+   "weight": 0.2
+  },
+  "mythril_arrow": {
+   "name_key": "item.mythril_arrow",
+   "category": "ammo",
+   "rarity": "epic",
+   "stack": 99,
+   "icon": "items/mythril_arrow",
+   "damage": 34,
+   "ammo_class": "arrow",
+   "ammo_tier": 8,
+   "weight": 0.2
+  },
+  "wood_bolt": {
+   "name_key": "item.wood_bolt",
+   "category": "ammo",
+   "rarity": "common",
+   "stack": 99,
+   "icon": "items/wood_bolt",
+   "damage": 5,
+   "ammo_class": "bolt",
+   "ammo_tier": 1,
+   "weight": 0.2
+  },
+  "iron_bolt": {
+   "name_key": "item.iron_bolt",
+   "category": "ammo",
+   "rarity": "common",
+   "stack": 99,
+   "icon": "items/iron_bolt",
+   "damage": 8,
+   "ammo_class": "bolt",
+   "ammo_tier": 2,
+   "weight": 0.2
+  },
+  "crystal_bolt": {
+   "name_key": "item.crystal_bolt",
+   "category": "ammo",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/crystal_bolt",
+   "damage": 20,
+   "ammo_class": "bolt",
+   "ammo_tier": 4,
+   "weight": 0.2
+  },
+  "magma_arrow": {
+   "name_key": "item.magma_arrow",
+   "category": "ammo",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/magma_arrow",
+   "damage": 16,
+   "ammo_class": "explosive",
+   "ammo_tier": 2,
+   "weight": 0.2,
+   "aoe": 4.5
+  },
+  "crystal_sniper_arrow": {
+   "name_key": "item.crystal_sniper_arrow",
+   "category": "ammo",
+   "rarity": "rare",
+   "stack": 99,
+   "icon": "items/crystal_sniper_arrow",
+   "damage": 26,
+   "ammo_class": "sniper",
+   "ammo_tier": 2,
+   "weight": 0.2
+  }
+ },
+ "recipes": {
+  "silver_arrow": {
+   "station": "anvil",
+   "inputs": {
+    "stick": 2,
+    "gl_silver_ingot": 1,
+    "feather": 2
+   },
+   "outputs": {
+    "silver_arrow": 8
+   },
+   "seconds": 5,
+   "skill": "crafting",
+   "min_level": 20,
+   "xp": 30,
+   "player_level": 20
+  },
+  "gold_arrow": {
+   "station": "anvil",
+   "inputs": {
+    "stick": 2,
+    "gold_ingot": 1,
+    "feather": 2
+   },
+   "outputs": {
+    "gold_arrow": 8
+   },
+   "seconds": 5,
+   "skill": "crafting",
+   "min_level": 30,
+   "xp": 40,
+   "player_level": 30
+  },
+  "crystal_arrow": {
+   "station": "anvil",
+   "inputs": {
+    "stick": 2,
+    "crystal": 1,
+    "feather": 2
+   },
+   "outputs": {
+    "crystal_arrow": 8
+   },
+   "seconds": 5,
+   "skill": "crafting",
+   "min_level": 40,
+   "xp": 50,
+   "player_level": 40
+  },
+  "obsidian_arrow": {
+   "station": "anvil",
+   "inputs": {
+    "stick": 2,
+    "gl_obsidian": 1,
+    "feather": 2
+   },
+   "outputs": {
+    "obsidian_arrow": 8
+   },
+   "seconds": 5,
+   "skill": "crafting",
+   "min_level": 50,
+   "xp": 60,
+   "player_level": 50
+  },
+  "mythril_arrow": {
+   "station": "anvil",
+   "inputs": {
+    "stick": 2,
+    "mythril_ingot": 1,
+    "feather": 2
+   },
+   "outputs": {
+    "mythril_arrow": 8
+   },
+   "seconds": 5,
+   "skill": "crafting",
+   "min_level": 60,
+   "xp": 70,
+   "player_level": 60
+  },
+  "wood_bolt": {
+   "station": "workbench",
+   "inputs": {
+    "stick": 2,
+    "flint": 1,
+    "feather": 1
+   },
+   "outputs": {
+    "wood_bolt": 6
+   },
+   "seconds": 5,
+   "skill": "crafting",
+   "min_level": 10,
+   "xp": 20,
+   "player_level": 10
+  },
+  "iron_bolt": {
+   "station": "workbench",
+   "inputs": {
+    "stick": 2,
+    "iron_ingot": 1,
+    "feather": 1
+   },
+   "outputs": {
+    "iron_bolt": 8
+   },
+   "seconds": 5,
+   "skill": "crafting",
+   "min_level": 16,
+   "xp": 26,
+   "player_level": 16
+  },
+  "crystal_bolt": {
+   "station": "anvil",
+   "inputs": {
+    "stick": 2,
+    "crystal": 1,
+    "steel_ingot": 1
+   },
+   "outputs": {
+    "crystal_bolt": 8
+   },
+   "seconds": 5,
+   "skill": "crafting",
+   "min_level": 40,
+   "xp": 50,
+   "player_level": 40
+  },
+  "magma_arrow": {
+   "station": "anvil",
+   "inputs": {
+    "stick": 2,
+    "coal": 2,
+    "gl_obsidian": 1,
+    "feather": 2
+   },
+   "outputs": {
+    "magma_arrow": 5
+   },
+   "seconds": 6,
+   "skill": "crafting",
+   "min_level": 45,
+   "xp": 55,
+   "player_level": 45
+  },
+  "crystal_sniper_arrow": {
+   "station": "anvil",
+   "inputs": {
+    "stick": 2,
+    "crystal": 2,
+    "feather": 2
+   },
+   "outputs": {
+    "crystal_sniper_arrow": 6
+   },
+   "seconds": 5,
+   "skill": "crafting",
+   "min_level": 42,
+   "xp": 52,
+   "player_level": 42
+  }
+ }
+}

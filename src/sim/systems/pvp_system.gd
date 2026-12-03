@@ -77,10 +77,10 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var weapon := sim.data.get_def("items", str(player.get("equip", {}).get("weapon", "")))
 	var ammo_damage := 0.0
 	if bool(weapon.get("ranged", false)):
-		var ammo_id := str(weapon.get("ammo", ""))
-		if not ammo_id.is_empty():          # crossbows / legend bows carry no ammo field: they fire freely
-			if not InventoryOps.remove(player["inv"], ammo_id, 1): return Simulation.fail("no_ammo")
-			ammo_damage = float(sim.data.get_def("items", ammo_id).get("damage", 0.0))
+		var ammo_id := CombatSystem.pick_ammo(sim, player, weapon)
+		if ammo_id.is_empty() or not InventoryOps.remove(player["inv"], ammo_id, 1): return Simulation.fail("no_ammo")
+		ammo_damage = float(sim.data.get_def("items", ammo_id).get("damage", 0.0))
+		CombatSystem.emit_shot(sim, pid, target_id, "player", tpos, ammo_id, str(player.get("equip", {}).get("weapon", "")))
 	if not SurvivalSystem.spend_stamina(player, Rules.STAMINA_ATTACK_COST * 0.5): return Simulation.fail("no_stamina")
 	player["attack_next_tick"] = sim.world.tick + maxi(1, int(float(stats.speed) * Simulation.TICK_RATE))
 	var lock := sim.world.tick + int(float(cfg.get("toggle_cooldown_s", 120.0)) * Simulation.TICK_RATE)
