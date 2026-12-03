@@ -35,6 +35,7 @@ var level_label: Label
 var title_label: Label
 var id_label: Label
 var fps_label: Label
+var _arming_until_ms := 0
 var ammo_label: Label
 var chat_label: Label
 var shortcut_row: Array[RoundButton] = []
@@ -291,7 +292,12 @@ func _on_event(ev: Dictionary) -> void:
 			if not chest.is_empty(): chest["inv"] = ev.get("inv", {})
 			EventBus.storage_menu_requested.emit(str(ev.get("structure", "")))
 	elif t == Ids.EVT_PLAYER_STATE:
-		if str(ev.get("player", "")) == client.player_id and (ev.get("fields", {}) as Dictionary).has("pvp"):
+		var pf: Dictionary = ev.get("fields", {})
+		if str(ev.get("player", "")) == client.player_id and pf.has("pvp_arming"):
+			var secs := float(pf["pvp_arming"])
+			_arming_until_ms = Time.get_ticks_msec() + int(secs * 1000.0) if secs > 0.0 else 0
+			EventBus.toast_requested.emit("toast.pvp_arming_started" if secs > 0.0 else "toast.pvp_cancelled", [])
+		if str(ev.get("player", "")) == client.player_id and (pf.has("pvp") or pf.has("pvp_arming")):
 			_refresh_pvp_badge()
 	elif t == Ids.EVT_PET_LEVEL:
 		var pet: Dictionary = client.mirror.creatures.get(str(ev.get("creature", "")), {})
@@ -394,6 +400,12 @@ func _process(delta: float) -> void:
 	if camera_yaw_source != null and is_instance_valid(camera_yaw_source):
 		minimap.camera_yaw = camera_yaw_source.yaw
 		if tutorial != null: tutorial.camera_yaw = camera_yaw_source.yaw
+	if _arming_until_ms > 0 and peace_text != null:
+		var left := int(ceil(float(_arming_until_ms - Time.get_ticks_msec()) / 1000.0))
+		if left <= 0: _arming_until_ms = 0
+		else:
+			peace_text.text = Localization.tr_key("ui.pvp_arming") % left if "%d" in Localization.tr_key("ui.pvp_arming") else Localization.tr_key("ui.pvp_arming").format([left])
+			peace_text.add_theme_color_override("font_color", Color(1.0, 0.75, 0.3))
 	_fps_timer += delta
 	if _fps_timer >= 0.5:
 		_fps_timer = 0.0
@@ -409,7 +421,7 @@ func _on_peace_pressed() -> void:
 	if client == null or not client.connected: return
 	var me: Dictionary = client.mirror.players.get(client.player_id, {})
 	var min_level := int(Game.data.get_def("progression", "pvp").get("min_level", 10))
-	var now_on := bool(me.get("pvp", false))
+	var now_on := bool(me.get("pvp", false)) or _arming_until_ms > 0       # pressing during the countdown cancels it
 	if not now_on and int(me.get("level", 1)) < min_level:
 		EventBus.toast_requested.emit("ui.pvp_locked", [min_level])
 		return
@@ -419,10 +431,12 @@ func _refresh_pvp_badge() -> void:
 	if peace_button == null or client == null: return
 	var me: Dictionary = client.mirror.players.get(client.player_id, {})
 	var pvp := bool(me.get("pvp", false))
+	if pvp: _arming_until_ms = 0
 	peace_button.kind = "shield_x" if pvp else "shield"
 	peace_button.icon_color = Color(1.0, 0.4, 0.35) if pvp else Color(0.4, 1.0, 0.6)
 	peace_button.queue_redraw()
 	if peace_text != null:
 		peace_text.text = Localization.tr_key("ui.chaos" if pvp else "ui.peace")
 		peace_text.add_theme_color_override("font_color", Color(1.0, 0.45, 0.4) if pvp else Color(0.5, 1.0, 0.65))
+	if _arming_until_ms > 0 and not pvp: return
 	EventBus.toast_requested.emit("ui.pvp_on" if pvp else "ui.pvp_off", [])

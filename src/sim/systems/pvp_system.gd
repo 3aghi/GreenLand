@@ -3,8 +3,10 @@
 # DEPENDS: equipment_system.gd, data/progression.json ("pvp")
 # SPEC: Peace/Chaos like Utopia: Origin. Safe zones around beacons/portal shops:
 #   - Target in safe zone cannot be damaged (name shows white / safe).
-#   - Attacker in safe zone MAY still hit a chaos player outside the zone.
-#   Both must have pvp enabled unless rules below. Death via SurvivalSystem.
+#   - Nobody can attack out of a sanctuary either.
+#   Going chaos takes 15 s ("arming"); everyone nearby is warned when it starts. A chaos player may hit ANYONE, and a
+#   peace player may hit a chaos player (self defence); two peace players can never hurt each other.
+#   The victim's whole backpack goes into a death bag the killer can open at once (SurvivalSystem).
 class_name PvpSystem
 extends SimSystem
 
@@ -38,14 +40,50 @@ static func is_in_safe_zone(sim: Simulation, pos: Vector3) -> bool:
 			return true
 	return false
 
+func tick(sim: Simulation, _dt: float) -> void:
+	if sim.world.tick % 10 != 0: return
+	for pid in sim.world.players:
+		var p: Dictionary = sim.world.players[pid]
+		var arm_at := int(p.get("pvp_arm_tick", 0))
+		if arm_at <= 0 or sim.world.tick < arm_at: continue
+		p["pvp_arm_tick"] = 0
+		p["pvp"] = true
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": str(pid), "fields": {"pvp": true, "pvp_arming": 0}, "to": str(pid)})
+		warn_nearby(sim, str(pid), "toast.pvp_now_chaos")
+
+## Players within earshot get a heads-up so they can run: who, how far.
+static func warn_nearby(sim: Simulation, pid: String, key: String) -> void:
+	var radius := float(sim.data.get_def("progression", "pvp").get("warn_radius", 60.0))
+	var me: Dictionary = sim.world.players.get(pid, {})
+	var mp: Vector3 = me.get("pos", Vector3.ZERO)
+	for other_id in sim.world.players:
+		if str(other_id) == pid: continue
+		var other: Dictionary = sim.world.players[other_id]
+		if not bool(other.get("online", true)) or int(other.get("map_id", 1)) != int(me.get("map_id", 1)): continue
+		var op: Vector3 = other.get("pos", Vector3.ZERO)
+		var dist := Vector2(op.x - mp.x, op.z - mp.z).length()
+		if dist > radius: continue
+		sim.emit_event({"type": "toast", "player": str(other_id), "text": key, "args": [str(me.get("name", "?")), int(dist)], "to": str(other_id)})
+
 func _cmd_set(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var cfg := sim.data.get_def("progression", "pvp")
 	var player: Dictionary = sim.world.players[pid]
 	var enabled := bool(cmd.get("enabled", false))
-	if enabled and int(player.get("level", 1)) < int(cfg.get("min_level", 10)): return Simulation.fail("pvp_locked")
-	if not enabled and sim.world.tick < int(player.get("pvp_lock_tick", 0)): return Simulation.fail("pvp_cooldown")
-	player["pvp"] = enabled
-	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"pvp": enabled}, "to": pid})
+	if enabled:
+		if int(player.get("level", 1)) < int(cfg.get("min_level", 10)): return Simulation.fail("pvp_locked")
+		if bool(player.get("pvp", false)) or int(player.get("pvp_arm_tick", 0)) > 0: return Simulation.ok()
+		var arm_s := float(cfg.get("arm_seconds", 15.0))
+		player["pvp_arm_tick"] = sim.world.tick + int(arm_s * Simulation.TICK_RATE)
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"pvp_arming": arm_s}, "to": pid})
+		warn_nearby(sim, pid, "toast.pvp_arming_near")
+		return Simulation.ok({"arming": arm_s})
+	if int(player.get("pvp_arm_tick", 0)) > 0:           # changed my mind during the countdown
+		player["pvp_arm_tick"] = 0
+		sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"pvp_arming": 0}, "to": pid})
+		return Simulation.ok()
+	if sim.world.tick < int(player.get("pvp_lock_tick", 0)): return Simulation.fail("pvp_cooldown")
+	player["pvp"] = false
+	sim.emit_event({"type": Ids.EVT_PLAYER_STATE, "player": pid, "fields": {"pvp": false}, "to": pid})
 	return Simulation.ok()
 
 func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
@@ -54,9 +92,8 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var cfg := sim.data.get_def("progression", "pvp")
 	var player: Dictionary = sim.world.players[pid]
 	var target: Dictionary = sim.world.players[target_id]
-	if not bool(player.get("pvp", false)): return Simulation.fail("peace")
-	# Target must be chaos OR attacker is hitting from sanctuary into chaos (Utopia-style)
-	if not bool(target.get("pvp", false)): return Simulation.fail("peace")
+	# Chaos players hit anyone; peace players may only answer a chaos player. Two peace players never fight.
+	if not bool(player.get("pvp", false)) and not bool(target.get("pvp", false)): return Simulation.fail("peace")
 	if not str(player.get("dungeon", "")).is_empty() or not str(target.get("dungeon", "")).is_empty(): return Simulation.fail("in_dungeon")
 	if float(target.get("hp", 0.0)) <= 0.0: return Simulation.fail("already_dead")
 	if not bool(target.get("online", true)): return Simulation.fail("no_such_player")

@@ -26,7 +26,8 @@
   "death": {
     "coin_loss_fraction": 0.1,
     "drop_inventory_fraction": 1.0,
-    "protected_items": [],
+    "protected_items": ["saddle", "collar", "petui_collar", "gl_saddle", "gl_collar", "treasure_map", "recall_scroll"],
+    "protected_categories": ["vehicle", "quest"],
     "respawn_hp_fraction": 0.6
   },
   "repair": {
@@ -55,7 +56,9 @@
     "toggle_cooldown_s": 120,
     "damage_mult": 0.6,
     "kill_xp": 25,
-    "safe_zone_radius": 18.0
+    "safe_zone_radius": 18.0,
+    "arm_seconds": 15,
+    "warn_radius": 60.0
   },
   "beacons": {
     "travel_cooldown_s": 10,

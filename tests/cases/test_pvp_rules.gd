@@ -20,6 +20,8 @@ func _duel() -> Simulation:
 	return sim
 
 func run(t: TestCtx) -> void:
+	run_war_mode(t)
+	run_loot_rules(t)
 	var sim := _duel()
 	var a: Dictionary = sim.world.players["a"]
 	var b: Dictionary = sim.world.players["b"]
@@ -56,3 +58,63 @@ func run(t: TestCtx) -> void:
 	var xp1 := int(a.get("xp", 0))
 	sim.submit("a", atk)
 	t.eq(int(a.get("xp", 0)), xp1, "farming the same victim again gives nothing")
+
+func run_war_mode(t: TestCtx) -> void:
+	var sim := _duel()
+	var a: Dictionary = sim.world.players["a"]
+	var b: Dictionary = sim.world.players["b"]
+	a["pvp"] = false
+	b["pvp"] = false
+	var atk_a := {"type": Ids.CMD_ATTACK_PLAYER, "target_player": "b"}
+	var atk_b := {"type": Ids.CMD_ATTACK_PLAYER, "target_player": "a"}
+	t.eq(str(sim.submit("a", atk_a).get("error", "")), "peace", "two peace players cannot hurt each other")
+	# b starts arming: a (nearby) is warned, b is still peace
+	sim.drain_events()
+	var r := sim.submit("b", {"type": Ids.CMD_SET_PVP, "enabled": true})
+	t.check(bool(r.get("ok", false)) and not bool(b.get("pvp", false)), "arming starts, not chaos yet")
+	var warned := false
+	for ev in sim.drain_events():
+		if str(ev.get("type", "")) == "toast" and str(ev.get("to", "")) == "a" and str(ev.get("text", "")) == "toast.pvp_arming_near": warned = true
+	t.check(warned, "a nearby player is warned that someone is going to war mode")
+	t.eq(str(sim.submit("a", atk_a).get("error", "")), "peace", "still peace during the countdown")
+	sim.world.tick += 100
+	sim.step()
+	t.check(not bool(b.get("pvp", false)), "10 s later he is still arming")
+	# cancel, then arm again and wait it out
+	sim.submit("b", {"type": Ids.CMD_SET_PVP, "enabled": false})
+	t.eq(int(b.get("pvp_arm_tick", 0)), 0, "pressing again cancels the countdown")
+	sim.submit("b", {"type": Ids.CMD_SET_PVP, "enabled": true})
+	sim.world.tick += 400
+	for i in 10: sim.step()
+	t.check(bool(b.get("pvp", false)), "after 15 s he is in war mode")
+	sim.world.tick += 1000
+	a["attack_next_tick"] = 0
+	t.check(bool(sim.submit("a", atk_a).get("ok", false)), "a peace player may defend himself against a war player")
+	# a war player can hit someone who stayed in peace
+	a["pvp"] = false
+	b["attack_next_tick"] = 0
+	sim.world.tick += 1000
+	t.check(bool(sim.submit("b", atk_b).get("ok", false)), "a war player can hit a peace player")
+
+func run_loot_rules(t: TestCtx) -> void:
+	var sim := _duel()
+	var a: Dictionary = sim.world.players["a"]
+	var b: Dictionary = sim.world.players["b"]
+	b["inv"] = {"wood": 30, "iron_ingot": 4, "kit_airship": 1, "saddle": 1, "coin": 100}
+	b["equip"] = {"chest": "iron_chestplate"} if sim.data.has_def("items", "iron_chestplate") else {}
+	b["hp"] = 1.0
+	b["last_attacker"] = "a"
+	b["last_attacked_tick"] = sim.world.tick
+	b["hp"] = 0.0
+	for i in 12: sim.step()
+	var bags: Dictionary = sim.world.flags.get(SurvivalSystem.DEATH_BAGS_KEY, {})
+	t.check(bags.size() == 1, "a death bag exists")
+	var bag: Dictionary = bags.values()[0]
+	t.eq(str(bag.get("killer", "")), "a", "the killer is recorded on the bag")
+	t.check(bag["inv"].has("wood") and bag["inv"].has("iron_ingot"), "the whole backpack is in the bag")
+	t.check(not bag["inv"].has("kit_airship") and not bag["inv"].has("saddle"), "vehicle kits and saddles are never dropped")
+	t.check(int(b["inv"].get("kit_airship", 0)) == 1 and int(b["inv"].get("saddle", 0)) == 1, "he keeps them")
+	a["pos"] = bag["pos"]
+	var rr := sim.submit("a", {"type": Ids.CMD_RECOVER_DEATH_BAG, "bag_id": str(bag["id"])})
+	t.check(bool(rr.get("ok", false)), "the killer loots the bag immediately (%s)" % str(rr))
+	t.check(int(a["inv"].get("iron_ingot", 0)) >= 4, "the loot is in the killer's backpack")

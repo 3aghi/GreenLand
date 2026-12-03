@@ -74,11 +74,14 @@ func run(t: TestCtx) -> void:
 	t.eq(str(shield.get("error", "")), "pvp_locked", "low level players are shielded from chaos mode")
 	q["level"] = 10
 	sim.submit("b", {"type": Ids.CMD_SET_PVP, "enabled": true})
+	t.check(not bool(q.get("pvp", false)), "war mode takes time to arm (still peace right after pressing)")
+	sim.world.tick += 400
+	for i in 10: sim.step()
+	t.check(bool(q.get("pvp", false)), "after 15 s the player is in war mode")
 	p["level"] = 10   # ProgressionSystem recomputes level from xp each tick, so set it right before use
-	sim.submit("a", {"type": Ids.CMD_SET_PVP, "enabled": true})
 	p["attack_next_tick"] = 0
 	var pvp := sim.submit("a", {"type": Ids.CMD_ATTACK_PLAYER, "target_player": "b"})
-	t.check(bool(pvp.get("ok", false)) and float(q["hp"]) < Rules.max_hp(10), "pvp hit lands when both opt in: %s hp=%s" % [str(pvp), str(q["hp"])])
+	t.check(bool(pvp.get("ok", false)) and float(q["hp"]) < Rules.max_hp(10), "a peace player can hit a war player (self defence): %s hp=%s" % [str(pvp), str(q["hp"])])
 	# --- encumbrance
 	var light := Encumbrance.speed_mult(data, {"inv": {"wood": 5}, "level": 1})
 	var heavy := Encumbrance.speed_mult(data, {"inv": {"stone": 400}, "level": 1})

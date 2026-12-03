@@ -107,7 +107,8 @@ func _die(sim: Simulation, p: Dictionary) -> void:
 		bags[bag_id] = {
 			"id": bag_id, "owner": str(p.get("id", "")), "pos": death_pos,
 			"map_id": death_map, "inv": dropped, "created_tick": sim.world.tick,
-			"created_day": sim.world.day, "created_hour": sim.world.hour
+			"created_day": sim.world.day, "created_hour": sim.world.hour,
+			"killer": _killer_of(sim, p)
 		}
 		sim.world.flags[DEATH_BAGS_KEY] = bags
 		# Generic mirror_flags keeps the map marker synchronized and survives snapshots.
@@ -122,6 +123,13 @@ func _die(sim: Simulation, p: Dictionary) -> void:
 	sim.emit_event({"type": Ids.EVT_PLAYER_DIED, "player": p["id"], "coins_lost": lost, "death_bag_id": bag_id, "death_pos": death_pos})
 	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": p["id"], "inv": p["inv"].duplicate(true), "hotbar": p.get("hotbar", []).duplicate(true), "to": p["id"]})
 	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": p["id"], "pos": p["pos"], "yaw": p["yaw"], "to": p["id"]})
+
+## The player who landed the last blow within 10 s (PvP): he may open the bag at once.
+func _killer_of(sim: Simulation, p: Dictionary) -> String:
+	var k := str(p.get("last_attacker", ""))
+	if k.is_empty() or not sim.world.players.has(k): return ""
+	if sim.world.tick - int(p.get("last_attacked_tick", -999999)) > int(10.0 * Simulation.TICK_RATE): return ""
+	return k
 
 ## A plain bow (`drops_on_death`) falls with its owner so anyone can take it from the bag; crossbows and guns stay equipped.
 func _drop_equipped_bow(sim: Simulation, p: Dictionary, dropped: Dictionary) -> void:
@@ -139,12 +147,14 @@ func _drop_equipped_bow(sim: Simulation, p: Dictionary, dropped: Dictionary) -> 
 func _take_death_inventory(sim: Simulation, inv: Dictionary, death: Dictionary) -> Dictionary:
 	var fraction := clampf(float(death.get("drop_inventory_fraction", 1.0)), 0.0, 1.0)
 	var protected: Array = death.get("protected_items", [])
+	var categories: Array = death.get("protected_categories", [])
 	var dropped: Dictionary = {}
 	if fraction <= 0.0: return dropped
 	for raw_id in inv.keys():
 		var item_id := str(raw_id)
 		if item_id == "coin" or item_id in protected: continue
-		if bool(sim.data.get_def("items", item_id).get("death_keep", false)): continue     # crossbows and guns are never lost
+		var idef := sim.data.get_def("items", item_id)
+		if bool(idef.get("death_keep", false)) or str(idef.get("category", "")) in categories: continue   # crossbows, guns, vehicle kits, saddles...
 		var count := int(inv.get(item_id, 0))
 		var amount := mini(count, int(floor(float(count) * fraction)))
 		if amount <= 0: continue
@@ -159,7 +169,7 @@ func _cmd_recover_death_bag(sim: Simulation, pid: String, cmd: Dictionary) -> Di
 	if not bags.has(bag_id): return Simulation.fail("already_recovered")
 	var bag: Dictionary = bags[bag_id]
 	var open_to_all: bool = sim.world.tick >= int(bag.get("created_tick", 0)) + int(LootPileSystem.BAG_OPEN_S * Simulation.TICK_RATE)
-	if str(bag.get("owner", "")) != pid and not open_to_all: return Simulation.fail("not_owner")
+	if str(bag.get("owner", "")) != pid and str(bag.get("killer", "")) != pid and not open_to_all: return Simulation.fail("not_owner")
 	var player: Dictionary = sim.world.players[pid]
 	if int(bag.get("map_id", 1)) != int(player.get("map_id", 1)): return Simulation.fail("wrong_map")
 	var player_pos: Vector3 = player.get("pos", Vector3.ZERO)

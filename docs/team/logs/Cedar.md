@@ -304,3 +304,9 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## Arrow recovery + bow death rules (2026-12-03, owner's Utopia rule)
 - Plain bows (`ammo_recover` 0.6 on short/hunter/tidecaller/legend/greatbow): ~60% of arrows that strike stay on the ground as a stacked, shooter-reserved loot pile (LootPileSystem.add_to_nearby). Crossbow / bowgun / sniper ammo is always spent.
 - Death: a plain bow (`drops_on_death`) falls into the death bag (anyone can take it after the reserve window); crossbow/bowgun/sniper (`death_keep`) never drop, equipped or carried. Tests: test_ammo run_recovery/run_death_rules.
+
+## War/peace system (2026-12-03, owner's design)
+- Peace by default. War mode needs 15 s to arm (`arm_seconds`), cancellable by pressing again; players within `warn_radius` (60 m) get a toast when arming starts and when it goes live (name + distance). HUD button shows "War in N s".
+- Rules: chaos hits anyone; a peace player may hit a chaos player (defence); peace vs peace is impossible; sanctuary protects both ways.
+- Loot: the victim's whole backpack drops into the death bag; the killer (last attacker within 10 s) can open it immediately, others after the usual delay. Never dropped (`protected_categories` vehicle+quest, `protected_items` saddle/collar/treasure_map/recall_scroll, `death_keep` crossbow/guns); pets, mounts, house storage and vehicles are world objects, not inventory, so they never drop. Equipped armour stays on; a plain bow falls.
+- Tests: test_pvp_rules run_war_mode / run_loot_rules; test_gameplay_systems updated.

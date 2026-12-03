@@ -11,5 +11,10 @@
  "item.crystal_sniper_arrow": "Crystal Sniper Arrow",
  "error.no_ammo_fit": "No ammo this weapon can use.",
  "ui.ammo_left": "Ammo: {0}",
- "ui.no_ammo": "No ammo"
+ "ui.no_ammo": "No ammo",
+ "toast.pvp_arming_near": "Warning: {0} is turning on war mode {1} m away! Get out of there.",
+ "toast.pvp_now_chaos": "Danger: {0} is now in war mode, {1} m away!",
+ "ui.pvp_arming": "War in {0}s",
+ "toast.pvp_arming_started": "War mode starts in 15 seconds. Press again to cancel.",
+ "toast.pvp_cancelled": "War mode cancelled."
 }
