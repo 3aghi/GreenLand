@@ -310,3 +310,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - Rules: chaos hits anyone; a peace player may hit a chaos player (defence); peace vs peace is impossible; sanctuary protects both ways.
 - Loot: the victim's whole backpack drops into the death bag; the killer (last attacker within 10 s) can open it immediately, others after the usual delay. Never dropped (`protected_categories` vehicle+quest, `protected_items` saddle/collar/treasure_map/recall_scroll, `death_keep` crossbow/guns); pets, mounts, house storage and vehicles are world objects, not inventory, so they never drop. Equipped armour stays on; a plain bow falls.
 - Tests: test_pvp_rules run_war_mode / run_loot_rules; test_gameplay_systems updated.
+
+## Convenience items (2026-12-03)
+- home_stone: reusable recall to the bound bed/home, 5 s channel (moving > 1.5 m or being hurt cancels), 10 min cooldown. Recall (stone AND scroll) is refused in war mode / arming / within 15 s of being attacked (no PvP escape button).
+- porter_charm (+60) / titan_charm (+160): best charm in the backpack raises carry capacity. spring_flask: 24-sip canteen (from large_waterskin). Module gl_convenience (items+recipes+fa/en). Tests: test_convenience.gd.

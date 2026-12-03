@@ -1,0 +1,11 @@
+{
+ "item.home_stone": "سنگ بازگشت",
+ "item.porter_charm": "طلسم باربر",
+ "item.titan_charm": "طلسم تایتان",
+ "item.spring_flask": "قمقمهٔ چشمه",
+ "toast.recall_started": "در حال تمرکز... {0} ثانیه بی‌حرکت بمان.",
+ "toast.recall_cancelled": "بازگشت قطع شد.",
+ "error.war_mode": "در حالت جنگ نمی‌توانی بازگردی.",
+ "error.in_combat": "بلافاصله بعد از درگیری نمی‌توانی بازگردی.",
+ "error.already_casting": "همین الان در حال تمرکز هستی."
+}

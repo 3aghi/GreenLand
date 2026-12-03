@@ -18,7 +18,10 @@ static func capacity(data: GameData, player: Dictionary) -> float:
 	var cfg := data.get_def("progression", "carry")
 	var level := int(player.get("level", 1))
 	var gather := int(player.get("skills", {}).get("gathering", 1))
-	return float(cfg.get("base_capacity", 80)) + float(cfg.get("per_level", 4)) * float(level - 1) + float(cfg.get("per_gather_level", 1.5)) * float(gather - 1) + float(player.get("petui_mount_capacity_bonus", 0.0))
+	var charm := 0.0
+	for item_id in player.get("inv", {}):          # porter charms: the best one in the backpack counts
+		if int(player["inv"][item_id]) > 0: charm = maxf(charm, float(data.get_def("items", str(item_id)).get("carry_bonus", 0.0)))
+	return charm + float(cfg.get("base_capacity", 80)) + float(cfg.get("per_level", 4)) * float(level - 1) + float(cfg.get("per_gather_level", 1.5)) * float(gather - 1) + float(player.get("petui_mount_capacity_bonus", 0.0))
 
 ## 1.0 when under capacity, falls to min_speed_mult when far over it.
 static func speed_mult(data: GameData, player: Dictionary) -> float:

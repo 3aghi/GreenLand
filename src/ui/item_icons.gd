@@ -111,6 +111,9 @@ const FIXED := {
 	"mythril_arrow": ["arrow", "#4FD1C5", "#8A5A32", "#BFFFF6"], "wood_bolt": ["bolt", "#C9A87A", "#8A5A32", "#E8E2D0"],
 	"iron_bolt": ["bolt", "#8D98A8", "#8A5A32", "#C9D0D8"], "crystal_bolt": ["bolt", "#9FE3F2", "#4A6E8A", "#E8FBFF"],
 	"magma_arrow": ["arrow", "#E8571F", "#4A3220", "#FFD36B"], "crystal_sniper_arrow": ["arrow", "#9FE3F2", "#6E4A28", "#4FD1C5"],
+	# convenience items
+	"home_stone": ["runestone", "#8FE0A8", "#3E7A56", "#E8FFF0"], "porter_charm": ["amulet", "#C9A24A", "#6E4A28", "#F2E4B0"],
+	"titan_charm": ["amulet", "#8E6BD6", "#4A2E7A", "#E8D8FF"], "spring_flask": ["waterskin", "#4FB3C9", "#2E6E8A", "#E8F8FF"],
 	"harpoon": ["spear", "#7FD0F5", "#6E4A28", "#C9A24A"], "explosive_arrow": ["arrow", "#C9D0D8", "#6E4A28", "#F2762E"],
 	"sniper_arrow": ["arrow", "#C9D0D8", "#6E4A28", "#4FD1C5"], "tidal_plate": ["chest", "#4FB3C9", "#2E6E8A", "#E8F8FF"],
 	"tidal_greaves": ["legs", "#4FB3C9", "#2E6E8A", "#E8F8FF"],

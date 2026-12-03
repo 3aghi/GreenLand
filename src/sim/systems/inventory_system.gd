@@ -74,15 +74,7 @@ func _cmd_use_item(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 		_emit_inventory(sim, pid, player)
 		sim.emit_event({"type": "toast", "player": pid, "text": "ui.treasure_found", "args": [], "to": pid})
 		return Simulation.ok()
-	if str(def.get("use", "")) == "recall_home":
-		InventoryOps.remove(player["inv"], item_id, 1)
-		var dest := _recall_point(sim, player)
-		player["pos"] = dest
-		player["last_move_tick"] = sim.world.tick
-		_emit_inventory(sim, pid, player)
-		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": dest, "yaw": player.get("yaw", 0.0), "to": pid})
-		sim.emit_event({"type": "toast", "player": pid, "text": "toast.home", "args": [], "to": pid})
-		return Simulation.ok()
+	if str(def.get("use", "")) == "recall_home": return _use_recall(sim, pid, player, item_id, def)
 	var food := float(def.get("food", 0.0))
 	var water := float(def.get("water", 0.0))
 	var heal := float(def.get("heal", 0.0))
@@ -178,6 +170,58 @@ func _cmd_drink_water(sim: Simulation, pid: String, _cmd: Dictionary) -> Diction
 	sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": player["hp"], "food": player["food"], "water": player["water"], "to": pid})
 	return Simulation.ok()
 
+
+## Why a recall may not start right now ("" = fine). War mode / arming / a fight in the last 15 s block it, so the
+## stone is a convenience, not an escape button from PvP (that is what mounts are for).
+static func recall_block(sim: Simulation, player: Dictionary) -> String:
+	if bool(player.get("pvp", false)) or int(player.get("pvp_arm_tick", 0)) > 0: return "war_mode"
+	if sim.world.tick - int(player.get("last_attacked_tick", -999999)) < int(15.0 * Simulation.TICK_RATE): return "in_combat"
+	return ""
+
+## Scroll: one use, instant. Home stone: reusable, a few seconds of channelling (cancelled by moving or being hurt) and a long cooldown.
+func _use_recall(sim: Simulation, pid: String, player: Dictionary, item_id: String, def: Dictionary) -> Dictionary:
+	var block := recall_block(sim, player)
+	if not block.is_empty(): return Simulation.fail(block)
+	if player.has("recall_cast"): return Simulation.fail("already_casting")
+	var cool: Dictionary = player.get("recall_next_tick", {})
+	if sim.world.tick < int(cool.get(item_id, 0)): return Simulation.fail("cooldown")
+	var cast_s := float(def.get("cast_s", 0.0))
+	if cast_s <= 0.0:
+		InventoryOps.remove(player["inv"], item_id, 1)
+		_finish_recall(sim, pid, player)
+		return Simulation.ok()
+	player["recall_cast"] = {"item": item_id, "until": sim.world.tick + int(cast_s * Simulation.TICK_RATE), "from": player.get("pos", Vector3.ZERO), "hp": float(player.get("hp", 0.0))}
+	sim.emit_event({"type": "toast", "player": pid, "text": "toast.recall_started", "args": [int(cast_s)], "to": pid})
+	return Simulation.ok({"casting": cast_s})
+
+func _finish_recall(sim: Simulation, pid: String, player: Dictionary) -> void:
+	var dest := _recall_point(sim, player)
+	player["pos"] = dest
+	player["last_move_tick"] = sim.world.tick
+	_emit_inventory(sim, pid, player)
+	sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": dest, "yaw": player.get("yaw", 0.0), "to": pid})
+	sim.emit_event({"type": "toast", "player": pid, "text": "toast.home", "args": [], "to": pid})
+
+func tick(sim: Simulation, _dt: float) -> void:
+	if sim.world.tick % 5 != 0: return
+	for pid in sim.world.players:
+		var player: Dictionary = sim.world.players[pid]
+		if not player.has("recall_cast"): continue
+		var cast: Dictionary = player["recall_cast"]
+		var here: Vector3 = player.get("pos", Vector3.ZERO)
+		var start: Vector3 = cast["from"]
+		var hurt := float(player.get("hp", 0.0)) < float(cast["hp"]) - 0.01
+		if Vector2(here.x - start.x, here.z - start.z).length() > 1.5 or hurt or not recall_block(sim, player).is_empty() or InventoryOps.count(player["inv"], str(cast["item"])) < 1:
+			player.erase("recall_cast")
+			sim.emit_event({"type": "toast", "player": str(pid), "text": "toast.recall_cancelled", "args": [], "to": str(pid)})
+			continue
+		if sim.world.tick < int(cast["until"]): continue
+		player.erase("recall_cast")
+		var item_id := str(cast["item"])
+		var cool: Dictionary = player.get("recall_next_tick", {})
+		cool[item_id] = sim.world.tick + int(float(sim.data.get_def("items", item_id).get("cooldown_s", 0.0)) * Simulation.TICK_RATE)
+		player["recall_next_tick"] = cool
+		_finish_recall(sim, str(pid), player)
 
 func _recall_point(sim: Simulation, p: Dictionary) -> Vector3:
 	var bound := str(p.get("respawn_id", ""))

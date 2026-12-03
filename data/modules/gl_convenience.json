@@ -1,0 +1,110 @@
+{
+ "items": {
+  "home_stone": {
+   "name_key": "item.home_stone",
+   "category": "consumable",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "items/home_stone",
+   "weight": 0.3,
+   "use": "recall_home",
+   "cast_s": 5,
+   "cooldown_s": 600
+  },
+  "porter_charm": {
+   "name_key": "item.porter_charm",
+   "category": "material",
+   "rarity": "uncommon",
+   "stack": 1,
+   "icon": "items/porter_charm",
+   "weight": 0.3,
+   "carry_bonus": 60
+  },
+  "titan_charm": {
+   "name_key": "item.titan_charm",
+   "category": "material",
+   "rarity": "epic",
+   "stack": 1,
+   "icon": "items/titan_charm",
+   "weight": 0.3,
+   "carry_bonus": 160
+  },
+  "spring_flask": {
+   "name_key": "item.spring_flask",
+   "category": "consumable",
+   "rarity": "rare",
+   "stack": 1,
+   "icon": "items/spring_flask",
+   "weight": 0.8,
+   "use": "canteen",
+   "canteen_cap": 24
+  }
+ },
+ "recipes": {
+  "home_stone": {
+   "station": "anvil",
+   "inputs": {
+    "stone": 10,
+    "gl_silver_ingot": 2,
+    "crystal": 1
+   },
+   "outputs": {
+    "home_stone": 1
+   },
+   "seconds": 8,
+   "skill": "crafting",
+   "min_level": 22,
+   "xp": 37,
+   "player_level": 22
+  },
+  "porter_charm": {
+   "station": "workbench",
+   "inputs": {
+    "leather": 6,
+    "rope": 4,
+    "iron_ingot": 2
+   },
+   "outputs": {
+    "porter_charm": 1
+   },
+   "seconds": 8,
+   "skill": "crafting",
+   "min_level": 14,
+   "xp": 29,
+   "player_level": 14
+  },
+  "titan_charm": {
+   "station": "anvil",
+   "inputs": {
+    "leather": 10,
+    "rope": 6,
+    "gold_ingot": 2,
+    "crystal": 2
+   },
+   "outputs": {
+    "titan_charm": 1
+   },
+   "seconds": 8,
+   "skill": "crafting",
+   "min_level": 45,
+   "xp": 60,
+   "player_level": 45
+  },
+  "spring_flask": {
+   "station": "anvil",
+   "inputs": {
+    "large_waterskin": 1,
+    "crystal": 1,
+    "gl_silver_ingot": 1
+   },
+   "outputs": {
+    "spring_flask": 1
+   },
+   "seconds": 8,
+   "skill": "crafting",
+   "min_level": 30,
+   "xp": 45,
+   "player_level": 30
+  }
+ }
+}
