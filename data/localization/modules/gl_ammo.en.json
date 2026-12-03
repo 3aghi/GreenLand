@@ -10,5 +10,6 @@
  "item.magma_arrow": "Magma Arrow",
  "item.crystal_sniper_arrow": "Crystal Sniper Arrow",
  "error.no_ammo_fit": "No ammo this weapon can use.",
- "ui.ammo_left": "Ammo: {0}"
+ "ui.ammo_left": "Ammo: {0}",
+ "ui.no_ammo": "No ammo"
 }

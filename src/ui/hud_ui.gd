@@ -35,6 +35,7 @@ var level_label: Label
 var title_label: Label
 var id_label: Label
 var fps_label: Label
+var ammo_label: Label
 var chat_label: Label
 var shortcut_row: Array[RoundButton] = []
 var camera_yaw_source: CameraRig = null
@@ -98,6 +99,11 @@ func _ready() -> void:
 	fps_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	fps_label.visible = false          # the FPS counter now lives in the top-right VitalsUI cluster
 	add_child(fps_label)
+	ammo_label = UiKit.make_label("", 14, Color(1, 1, 1, 0.95), 3)
+	UiKit.place(ammo_label, Vector2(0.5, 1.0), Vector2(-120.0, -138.0), Vector2(240.0, 22.0))
+	ammo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ammo_label.visible = false
+	add_child(ammo_label)
 
 func _round(kind: String, radius: float, anchor: Vector2, offset: Vector2, style_teal: bool = true) -> RoundButton:
 	var b := RoundButton.new()
@@ -248,6 +254,7 @@ func _on_event(ev: Dictionary) -> void:
 		EventBus.ui_panel_requested.emit("map_travel")
 		return
 	if t == Ids.EVT_INVENTORY and str(ev.get("player", "")) == client.player_id:
+		refresh_ammo()
 		var gained: Dictionary = ev.get("gained", {})
 		for item_id in gained:
 			var def := Game.data.get_def("items", str(item_id))
@@ -272,6 +279,8 @@ func _on_event(ev: Dictionary) -> void:
 	elif t == Ids.EVT_BEACON_MENU:
 		if str(ev.get("player", "")) == client.player_id:
 			EventBus.beacon_menu_requested.emit(ev.get("beacons", []), str(ev.get("from", "")))
+	elif t == Ids.EVT_EQUIPMENT and str(ev.get("player", "")) == client.player_id:
+		refresh_ammo()
 	elif t == "toast":
 		_show_server_toast(ev)
 	elif t == Ids.EVT_STRUCTURE_MENU:
@@ -341,8 +350,25 @@ func _update_region(me: Dictionary) -> void:
 	var danger := region_danger(int(me.get("level", 1)), lv.x, lv.y)
 	EventBus.toast_requested.emit("ui.region_" + danger, [rname, lv.x, lv.y])
 
+## Shows the ammo the equipped bow will fire next ("Silver Arrow x12"); red "no ammo" when the backpack has none it can use.
+func refresh_ammo() -> void:
+	if client == null or ammo_label == null: return
+	var me: Dictionary = client.mirror.players.get(client.player_id, {})
+	var weapon: Dictionary = Game.data.get_def("items", str(me.get("equip", {}).get("weapon", "")))
+	ammo_label.visible = bool(weapon.get("ranged", false))
+	if not ammo_label.visible: return
+	var ammo_id := CombatSystem.pick_ammo_from(Game.data, me.get("inv", {}), weapon)
+	if ammo_id.is_empty():
+		ammo_label.text = Localization.tr_key("ui.no_ammo")
+		ammo_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.4))
+		return
+	var def := Game.data.get_def("items", ammo_id)
+	ammo_label.text = "%s ×%d" % [Localization.tr_key(str(def.get("name_key", ammo_id))), int(me["inv"].get(ammo_id, 0))]
+	ammo_label.add_theme_color_override("font_color", ProjectileView.tint_for(ammo_id).lightened(0.3))
+
 func refresh_player() -> void:
 	if client == null: return
+	refresh_ammo()
 	var me: Dictionary = client.mirror.players.get(client.player_id, {})
 	name_label.text = str(me.get("name", ""))
 	# bind() can run before the player id is known (label stayed "ID"), so keep it in sync here too.

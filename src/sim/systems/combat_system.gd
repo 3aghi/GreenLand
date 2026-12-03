@@ -60,14 +60,16 @@ func _cmd_attack(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 ## lower-tier ammo of its class (a stronger bow can use the previous level's arrows); higher-tier ammo is too heavy
 ## for it. The best usable ammo in the backpack is used first.
 static func pick_ammo(sim: Simulation, player: Dictionary, weapon: Dictionary) -> String:
+	return pick_ammo_from(sim.data, player.get("inv", {}), weapon)
+
+static func pick_ammo_from(data: GameData, inv: Dictionary, weapon: Dictionary) -> String:
 	var cls := str(weapon.get("ammo_class", ""))
 	if cls.is_empty(): return ""
 	var best := ""
 	var best_key := -1.0
-	var inv: Dictionary = player.get("inv", {})
 	for item_id in inv:
 		if int(inv[item_id]) <= 0: continue
-		var def := sim.data.get_def("items", str(item_id))
+		var def := data.get_def("items", str(item_id))
 		if str(def.get("category", "")) != "ammo" or str(def.get("ammo_class", "")) != cls: continue
 		var tier := int(def.get("ammo_tier", 1))
 		if tier > int(weapon.get("ammo_tier", 1)): continue

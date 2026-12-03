@@ -10,5 +10,6 @@
  "item.magma_arrow": "تیر گدازه",
  "item.crystal_sniper_arrow": "تیر تک‌تیرانداز کریستالی",
  "error.no_ammo_fit": "مهمات مناسب این سلاح را نداری.",
- "ui.ammo_left": "مهمات: {0}"
+ "ui.ammo_left": "مهمات: {0}",
+ "ui.no_ammo": "مهمات نداری"
 }
