@@ -2,6 +2,7 @@ extends RefCounted
 ## Every ranged weapon fires its own ammo class; stronger weapons also fire the previous tiers; best usable ammo goes first.
 
 func run(t: TestCtx) -> void:
+	run_ai_dry_bow(t)
 	run_flight(t)
 	run_reach(t)
 	var data := GameData.new()
@@ -73,3 +74,11 @@ func run_flight(t: TestCtx) -> void:
 	t.check(shot.point_at(1.0).is_equal_approx(Vector3(20, 1, 0)), "flight ends on the target")
 	t.check(shot.point_at(0.5).y > 1.0, "the arrow arcs up in the middle")
 	shot.free()
+
+func run_ai_dry_bow(t: TestCtx) -> void:
+	var data := GameData.new()
+	data.load_all()
+	var sim := Simulation.new(data)
+	t.check(AiBrain._out_of_ammo(sim, {"inv": {}}, data.get_def("items", "short_bow")), "a bow without arrows counts as out of ammo")
+	t.check(not AiBrain._out_of_ammo(sim, {"inv": {"arrow": 4}}, data.get_def("items", "short_bow")), "with arrows it is fine")
+	t.check(not AiBrain._out_of_ammo(sim, {"inv": {}}, data.get_def("items", "iron_sword")), "melee weapons never need ammo")

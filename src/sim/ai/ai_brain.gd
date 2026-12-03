@@ -252,6 +252,10 @@ static func _find_water(sim: Simulation, pos: Vector3) -> Vector3:
 				return pos + Vector3(cos(an) * (r - 2.0), 0.0, sin(an) * (r - 2.0))
 	return Vector3.INF
 
+## A ranged weapon with no usable ammo in the backpack cannot attack at all (no_ammo).
+static func _out_of_ammo(sim: Simulation, p: Dictionary, weapon: Dictionary) -> bool:
+	return bool(weapon.get("ranged", false)) and CombatSystem.pick_ammo_from(sim.data, p.get("inv", {}), weapon).is_empty()
+
 static func _score(def: Dictionary, slot: String) -> float:
 	if slot == "weapon": return float(def.get("damage", 0)) * 2.0 + float(def.get("tier", 0))
 	if slot == "tool": return float(def.get("tier", 0)) * 2.0 + float(def.get("power", 0))
@@ -264,10 +268,14 @@ static func _gear_up(sim: Simulation, pid: String, a: Dictionary) -> void:
 	for slot in GEAR_SLOTS:
 		var best := ""
 		var best_score := -1.0
-		if equip.has(slot): best_score = _score(sim.data.get_def("items", str(equip[slot])), slot)
+		if equip.has(slot):
+			var cur := sim.data.get_def("items", str(equip[slot]))
+			best_score = _score(cur, slot)
+			if slot == "weapon" and _out_of_ammo(sim, p, cur): best_score = -1.0   # a dry bow is worse than bare fists
 		for item in p["inv"]:
 			var def := sim.data.get_def("items", str(item))
 			if str(def.get("slot", "")) != slot or int(p["inv"][item]) < 1: continue
+			if slot == "weapon" and _out_of_ammo(sim, p, def): continue
 			var s := _score(def, slot)
 			if s > best_score: best = str(item); best_score = s
 		if best != "": _cmd(sim, pid, a, {"type": Ids.CMD_EQUIP, "item_id": best, "slot": slot})

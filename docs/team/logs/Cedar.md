@@ -296,3 +296,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - BUGS: bows/crossbows without `reach` inherited the 2 m fist reach (could only "shoot" point blank); legend_bow/heavy_crossbow/storm_greatbow had no `ammo` so combat refused them (no_ammo); PvP used no ammo.
 - Ammo classes: weapon `ammo_class`+`ammo_tier`; ammo items the same. `CombatSystem.pick_ammo`: same class, tier <= weapon tier, best first (stronger weapon uses previous-level ammo, weaker cannot use stronger ammo). Ladders: arrow 1..8 (arrow, iron, frost/ember, silver, gold, crystal, obsidian, mythril), bolt 1..4 (wood, iron, storm, crystal), explosive 1..2 (+magma), sniper 1..2 (+crystal sniper). New module gl_ammo (items+recipes at workbench/anvil with the tool-ladder ingredients, fa/en). Default ranged reach by class (EquipmentSystem.ranged_default_reach).
 - Public EVT_SHOT; `ProjectileView` (arc, speed per class, trail, spin for blasts) + VfxManager impact (blast ring, frost mist); remote archers play bow/shoot draw. PvP and creature shots share it. Tests: test_ammo.gd.
+
+## Ammo HUD + AI dry bow (2026-12-03)
+- HUD label above the hotbar shows the ammo the equipped ranged weapon fires next ("Silver Arrow x12", red "no ammo"); `CombatSystem.pick_ammo_from(data, inv, weapon)` is the shared picker.
+- AiBrain no longer equips (or keeps) a ranged weapon it has no ammo for. Test: test_ammo run_ai_dry_bow.
