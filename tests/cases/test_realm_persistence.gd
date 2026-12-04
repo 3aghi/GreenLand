@@ -33,8 +33,8 @@ func run(t: TestCtx) -> void:
 	var realm_b := "test_b_" + suffix
 	var account := "test_account_" + suffix
 	var op := "transfer_" + suffix
-	var source := {"world_seed": 44, "players": {"hero": {"id": "hero", "level": 12, "inv": {"wood": 8}}}, "nodes": {"n1": {"hp": 2}}, "structures": {}, "flags": {"realm_marker": "source"}}}
-	var destination := {"world_seed": 44, "players": {}, "nodes": {}, "structures": {}, "flags": {"realm_marker": "destination"}}}
+	var source := {"world_seed": 44, "players": {"hero": {"id": "hero", "level": 12, "inv": {"wood": 8}}}, "nodes": {"n1": {"hp": 2}}, "structures": {}, "flags": {"realm_marker": "source"}}
+	var destination := {"world_seed": 44, "players": {}, "nodes": {}, "structures": {}, "flags": {"realm_marker": "destination"}}
 
 	t.check(RealmPersistence.save_realm(realm_a, source), "source realm snapshot persists")
 	t.check(RealmPersistence.save_realm(realm_b, destination), "destination realm snapshot persists")
