@@ -477,4 +477,5 @@ VERIFY / NEXT:
 
 
 ## Quill — 2026-12-04 analog joystick response audit
-- IN PROGRESS (Quill): extract the joystick radial deadzone/remapping into a deterministic pure helper used by the live update path. Add boundary/curve tests, then extend the offline runtime regression to produce fine-walk input through an actual second ScreenTouch/ScreenDrag sequence rather than assigning joystick.value directly. Keep sprint hysteresis, finger ownership, and current touch zones unchanged.
+- CODED — VERIFY (Quill): extracted `TouchJoystick.analog_value_for_offset()` and routed the production `_update()` path through it. Added deterministic tests for deadzone boundaries, 5% response, mid-travel remapping, rim clamp and invalid radius. The offline runtime regression now releases the normal gesture and feeds a second real `ScreenTouch → ScreenDrag` sequence to create fine analog movement; it no longer assigns `joystick.value` for that check. Commits: `a384917`, `6f3d588`, `afa579a`.
+- VERIFY (Claude): run `ONLY=mobile_controls`, `ONLY=offline_runtime_integration`, then the full scene suite; verify the fine gesture and sprint hysteresis on Android landscape. No tests or device run claimed by Quill.
