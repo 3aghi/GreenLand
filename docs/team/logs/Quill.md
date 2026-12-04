@@ -667,3 +667,15 @@ BLOCKERS / NEXT:
 - Cedar/Atlas: provide a real 3D camera-queryable collider contract (collision layers/masks, object heights, player exclusion); then Quill can implement/test wall and ceiling boom retraction.
 - Cedar: run the Android workflow with the full GDScript suite enabled; artifact delivery and test verification must be for current main.
 - After CI verification, continue mobile landscape profiling and the remaining Quill runtime test coverage. Desktop/headless metrics must not be reported as Android FPS/RSS or real-device verification.
+
+
+## 2026-12-04 — Quill — immediate terrain camera obstruction clamp
+
+DONE (CODED): Hardened the existing terrain-aware camera boom. When the terrain sampler reports a shorter safe distance, CameraRig now retracts directly to that safe distance instead of easing through the ridge for several frames. When the obstruction clears, the boom still extends with the existing exponential smoothing. A zero-delta snap continues to resolve immediately. Player zoom, terrain sampling/cache, underwater constraints, and camera modes remain unchanged.
+
+FILES: `src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`, `docs/team/BOARD.md`, this log.
+COMMITS: `7d30bdf` (claim), `427a9e5` (runtime safety clamp), `becb12b` (regression coverage).
+
+VERIFICATION: Not run by Quill, per owner/team policy. Claude must run the focused camera regression and full `res://tests/run_tests_scene.tscn`; on Android landscape, inspect ridge approach/departure and confirm the immediate retract does not feel excessively abrupt. No Godot install/import, test, render, benchmark, APK, or device result is claimed.
+
+LIMITATION: This only addresses sampled terrain ridges. Camera-queryable 3D wall/ceiling collision remains blocked until Cedar/Atlas provide the real collider/layer/height contract; no false 3D collision support is claimed.
