@@ -71,10 +71,14 @@ func _movement_input() -> Vector2:
 static func speed_for_input(top_speed: float, input_magnitude: float) -> float:
 	return maxf(top_speed, 0.0) * clampf(input_magnitude, 0.0, 1.0)
 
+## The joystick has already applied its radial deadzone; only suppress numerical noise here.
+static func has_movement_input(input_dir: Vector2) -> bool:
+	return input_dir.length_squared() > 0.000001
+
 func _process(delta: float) -> void:
 	if client == null or not client.connected or local_view == null or not is_instance_valid(local_view): return
 	var input_dir := _movement_input()
-	_moving = input_dir.length_squared() > 0.01
+	_moving = has_movement_input(input_dir)
 	if jump_clock >= 0.0:
 		jump_clock += delta
 		if jump_clock >= JUMP_TIME: jump_clock = -1.0
