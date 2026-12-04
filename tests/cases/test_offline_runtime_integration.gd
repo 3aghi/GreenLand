@@ -1,0 +1,152 @@
+extends RefCounted
+## End-to-end client presentation regression for the offline-first game.
+## Exercises the real loopback session and the existing touch/controller/view/camera chain.
+## This is an automated integration check, not a substitute for Android touch/render verification.
+
+const PUMP_FRAMES := 12
+const CONTROL_FRAMES := 12
+const FRAME_DT := 1.0 / 60.0
+
+func run(t: TestCtx) -> void:
+	_test_offline_control_view_camera_chain(t)
+
+func _test_offline_control_view_camera_chain(t: TestCtx) -> void:
+	var old_slot := Game.current_slot
+	var test_slot := "quill_runtime_chain"
+	Game.stop()
+	SaveSystem.delete_slot(test_slot)
+	Game.current_slot = test_slot
+	Game.start_single_player("Quill Runtime Integration")
+	_pump_offline(PUMP_FRAMES)
+
+	if Game.host == null or Game.client == null or not Game.client.connected:
+		t.check(false, "offline loopback session connects before runtime integration")
+		_restore_game(test_slot, old_slot)
+		return
+
+	var sim: Simulation = Game.host.sim
+	var pid := Game.client.player_id
+	if pid.is_empty() or not sim.world.players.has(pid):
+		t.check(false, "offline loopback player exists before runtime integration")
+		_restore_game(test_slot, old_slot)
+		return
+
+	var far_dock: Dictionary = _farthest_world_dock(sim.world.structures)
+	t.check(not far_dock.is_empty(), "offline world contains a generated boat dock on a remote island")
+	if far_dock.is_empty():
+		_restore_game(test_slot, old_slot)
+		return
+
+	var safe_start := _find_safe_inland_position(sim, far_dock)
+	t.check(bool(safe_start.get("found", false)), "remote island has a walkable point beyond its dock")
+	if not bool(safe_start.get("found", false)):
+		_restore_game(test_slot, old_slot)
+		return
+
+	var start := safe_start["pos"] as Vector3
+	var inward := safe_start["inward"] as Vector3
+	var seed := sim.world.world_seed
+	var player: Dictionary = sim.world.players[pid]
+	player["pos"] = start
+	player["yaw"] = atan2(-inward.x, -inward.z)
+	player["inv"] = {}
+	player["vehicle"] = ""
+	player["mount_id"] = ""
+	var mirror_player: Dictionary = Game.client.mirror.players.get(pid, {}).duplicate(true)
+	mirror_player["pos"] = start
+	mirror_player["yaw"] = float(player["yaw"])
+	mirror_player["inv"] = {}
+	mirror_player["vehicle"] = ""
+	mirror_player["mount_id"] = ""
+	Game.client.mirror.players[pid] = mirror_player
+	Game.client.mirror.world_seed = seed
+
+	var root := get_tree().root
+	var view := PlayerView.new()
+	root.add_child(view)
+	view.setup(pid, "Quill Runtime Integration", str(player.get("gender", "male")), str(player.get("outfit", "starter")))
+	view.global_position = start
+	view.rotation.y = float(player["yaw"])
+
+	var rig := CameraRig.new()
+	root.add_child(rig)
+	rig.follow(start, float(player["yaw"]), false)
+	rig.snap_to_target()
+
+	var joystick := TouchJoystick.new()
+	root.add_child(joystick)
+	joystick.value = Vector2(0.0, -1.0)
+
+	var controller := PlayerController.new()
+	root.add_child(controller)
+	controller.bind(Game.client, rig, joystick, view)
+	view._process(FRAME_DT) # establish the displacement baseline before movement
+
+	for _frame in CONTROL_FRAMES:
+		controller._process(FRAME_DT)
+		view._process(FRAME_DT)
+		rig._process(FRAME_DT)
+
+	var travelled := Vector2(
+		controller.predicted_position.x - start.x,
+		controller.predicted_position.z - start.z
+	).length()
+	t.check(travelled > 0.3, "touch input drives real offline PlayerController movement on a far island (%.3f m)" % travelled)
+	t.check(view.global_position.distance_to(controller.predicted_position) < 0.001,
+		"PlayerView stays synchronized with the controller's predicted position")
+	t.check(view.current_move_speed() > PlayerView.MOVE_START_SPEED,
+		"real controller displacement activates PlayerView locomotion")
+	t.eq(view.animation.state, "walk", "normal walking selects the walk animation, not run")
+	t.check(rig._target.distance_to(controller.predicted_position) < 0.001,
+		"CameraRig follows the same authoritative local prediction target")
+	t.check(rig._smoothed.distance_to(controller.predicted_position) < start.distance_to(controller.predicted_position),
+		"camera smoothing advances toward the moving far-world player")
+
+	controller.free()
+	joystick.free()
+	rig.free()
+	view.free()
+	_restore_game(test_slot, old_slot)
+
+func _farthest_world_dock(structures: Dictionary) -> Dictionary:
+	var best: Dictionary = {}
+	var best_distance := -1.0
+	for sid in structures:
+		var structure: Dictionary = structures[sid]
+		if str(structure.get("building_id", "")) != "boat_dock" or not bool(structure.get("world_dock", false)):
+			continue
+		var pos: Vector3 = structure.get("pos", Vector3.ZERO)
+		var distance := Vector2(pos.x, pos.z).length()
+		if distance > best_distance:
+			best_distance = distance
+			best = structure
+	return best
+
+func _find_safe_inland_position(sim: Simulation, dock: Dictionary) -> Dictionary:
+	var land := dock.get("pos", Vector3.ZERO) as Vector3
+	var sea := dock.get("sea_pos", land + Vector3.FORWARD) as Vector3
+	var inward := Vector3(land.x - sea.x, 0.0, land.z - sea.z).normalized()
+	if inward.length_squared() < 0.5:
+		return {"found": false}
+	var seed := sim.world.world_seed
+	for distance in [12.0, 16.0, 20.0, 24.0, 28.0, 32.0, 36.0, 40.0]:
+		var point := land + inward * float(distance)
+		if TerrainSampler.is_water(seed, point.x, point.z):
+			continue
+		if SolidObstacles.blocked(sim.world.structures, sim.world.nodes, point.x, point.z):
+			continue
+		point.y = TerrainSampler.height_at(seed, point.x, point.z)
+		return {"found": true, "pos": point, "inward": inward}
+	return {"found": false}
+
+func _pump_offline(frames: int) -> void:
+	for _frame in frames:
+		if Game.host != null:
+			Game.host.update(Simulation.TICK_DT)
+		if Game.client != null:
+			Game.client.transport.poll()
+
+func _restore_game(test_slot: String, old_slot: String) -> void:
+	Game.stop()
+	SaveSystem.delete_slot(test_slot)
+	Game.current_slot = old_slot
