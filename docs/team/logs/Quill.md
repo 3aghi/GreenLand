@@ -718,3 +718,5 @@ COMMITS: `a384917` (response helper), `6f3d588` (curve tests), `afa579a` (raw to
 TESTS: Not run by Quill; owner policy assigns Godot execution/import/render/device checks to Claude. Required: focused mobile controls + offline runtime integration, full scene suite and Android landscape manual touch check. No pass or device result is claimed.
 
 FOLLOW-UP HARDENING: Invalid/non-positive joystick radius now fails closed in the live `_update()` path as neutral input and clears the sprint latch; it cannot invert the stick direction or spuriously request sprint. Added a regression assertion for both conditions. Commits: `d2dc65f` (guard), `aa072fb` (test).
+
+MULTI-TOUCH HARDENING: Added regression coverage for the `UiKit` finger-ownership contract: one touch ID cannot activate joystick and action button simultaneously, while a second touch ID can independently own the action button. This protects the intended two-thumb/two-finger mobile interaction model. Commit: `a40e07a`.
