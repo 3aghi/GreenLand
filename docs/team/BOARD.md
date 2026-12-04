@@ -459,5 +459,5 @@ VERIFY / NEXT:
 
 
 ## Quill — 2026-12-04 terrain camera obstruction safety
-- IN PROGRESS (Quill): tighten the existing terrain-aware camera boom so obstruction retraction cannot ease through a ridge; preserve the existing smooth extension and player zoom. Scope is limited to Quill-owned `src/client/camera_rig.gd` and `tests/cases/test_camera_rig_smoothing.gd`; no 3D wall/ceiling collision is claimed because the shared 3D collider contract remains unavailable.
-- Acceptance: pure deterministic coverage proves immediate inward safety clamp, eased outward recovery, and unchanged requested zoom; Claude runs the focused camera regression and full scene suite. No runtime/device result is claimed by Quill.
+- CODED — VERIFY (Quill): the existing terrain-aware camera boom now clamps immediately inward when sampled terrain reduces safe clearance, while preserving eased outward recovery and the player's requested zoom. Scope: `src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`.
+- VERIFY (Claude): run the focused camera regression and full scene suite; on Android landscape inspect ridge approach/departure and confirm the retraction feels acceptable. No runtime/device result is claimed by Quill. Wall/ceiling collision remains blocked pending a real shared 3D collider contract.
