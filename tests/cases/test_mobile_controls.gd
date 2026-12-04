@@ -37,6 +37,18 @@ func run(t: TestCtx) -> void:
 	var controller := PlayerController.new()
 	controller.joystick = joystick
 
+	# Multi-touch ownership: one finger belongs to exactly one HUD control, while
+	# a second finger can operate a different control at the same time.
+	var ownership_button := RoundButton.new()
+	t.check(UiKit.claim(31, joystick), "joystick can claim its movement finger")
+	t.check(not UiKit.claim(31, ownership_button), "one finger cannot activate joystick and action button together")
+	t.check(UiKit.claim(32, ownership_button), "a second finger can independently activate an action button")
+	t.check(UiKit.owner_of(31) == joystick and UiKit.owner_of(32) == ownership_button,
+		"multi-touch ownership keeps each finger assigned to its own control")
+	UiKit.release(31, joystick)
+	UiKit.release(32, ownership_button)
+	ownership_button.free()
+
 	UiKit.blocked = true
 	var blocked_input := controller._movement_input()
 	t.check(blocked_input.is_zero_approx(), "modal panels suppress joystick and keyboard movement")
