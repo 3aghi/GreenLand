@@ -27,7 +27,7 @@ func run(t: TestCtx) -> void:
 			"realm %s resolves to the actual canonical world ID" % str(realm_id))
 		var realm_world := WorldDef.load_default()
 		t.eq(realm_world.topology_hash(), expected_topology_hash,
-			"realm %s loads the same canonical topology" % str(realm_id))
+			"realm %s uses the same shared canonical topology" % str(realm_id))
 		t.eq(_sorted_ids(realm_world.regions()), expected_region_ids,
 			"realm %s preserves all authored region IDs" % str(realm_id))
 		t.eq(_sorted_ids(realm_world.landmarks()), expected_landmark_ids,
@@ -72,6 +72,9 @@ func run(t: TestCtx) -> void:
 	t.check(not a_after["players"].has("hero"), "source realm no longer contains transferred character")
 	t.check(b_after["players"].has("hero"), "destination realm contains the same character")
 	t.eq(int(b_after["players"]["hero"]["level"]), 12, "character progression is portable across realms")
+	t.eq(str(a_after.get("flags", {}).get("realm_marker", "")), "source", "character transfer preserves source realm world state")
+	t.eq(str(b_after.get("flags", {}).get("realm_marker", "")), "destination", "character transfer does not overwrite destination realm world state")
+	t.check(a_after.get("nodes", {}).has("n1") and b_after.get("nodes", {}).is_empty(), "realm-local resource state stays in its original realm after transfer")
 	var retried := RealmPersistence.transfer_character(realm_a, realm_b, "hero", op)
 	t.check(bool(retried.get("ok", false)) and bool(retried.get("duplicate", false)), "transfer retry does not duplicate the character")
 	t.eq(RealmPersistence.load_realm(realm_b)["players"].size(), 1, "destination has exactly one character record")
