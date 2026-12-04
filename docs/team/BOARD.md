@@ -481,3 +481,4 @@ VERIFY / NEXT:
 - VERIFY (Claude): run `ONLY=mobile_controls`, `ONLY=offline_runtime_integration`, then the full scene suite; verify the fine gesture and sprint hysteresis on Android landscape. No tests or device run claimed by Quill.
 - FOLLOW-UP HARDENING (Quill): non-positive joystick radius now fails closed to neutral input and clears sprint latch; regression coverage added. Commits: `d2dc65f`, `aa072fb`.
 - MULTI-TOUCH REGRESSION (Quill): `test_mobile_controls.gd` now proves a single touch ID cannot own joystick and action button simultaneously, while a second finger can independently own the action button. Commit: `a40e07a`.
+- DONE Cedar: دوربین/خستگی/لودینگ/برخورد/انیمیشن دست‌تکان‌دادن/براقی هانیه (بازخورد گوشی)

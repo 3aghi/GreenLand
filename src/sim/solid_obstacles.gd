@@ -8,14 +8,21 @@ extends RefCounted
 const STRUCTURE_RADIUS := {
 	"wood_wall": 0.95, "stone_wall": 0.95, "wall_wood": 0.95, "wall_stone": 0.95, "wall_royal": 0.95, "window_wood": 0.95, "fence": 0.7,
 	"workbench": 0.8, "furnace": 0.8, "anvil": 0.5, "well": 0.7, "water_pump": 0.5, "storage_chest": 0.45, "mill": 1.1, "alchemy_table": 0.7,
-	"aquarium": 0.8, "gl_cooking_pot": 0.45, "kitchen_range": 0.85, "rune_table": 0.8, "gl_trophy_stand": 0.4, "hearth_cornerstone": 0.7, "beacon": 0.6, "campfire": 0.35,
+	"aquarium": 0.8, "boss_altar": 1.2, "stone_fountain": 0.7, "flower_planter": 0.5, "garden_lantern_post": 0.2, "banner_pole": 0.2,
+	"gl_animal_trough": 0.5, "gl_pet_house": 0.9, "production_basket": 0.35, "gl_cooking_pot": 0.45, "kitchen_range": 0.85, "rune_table": 0.8, "gl_trophy_stand": 0.4, "hearth_cornerstone": 0.7, "beacon": 0.6, "campfire": 0.35,
 }
+
+const SOLID_ROCKS := ["ember_crystal_node", "frostfang_ice_node", "star_shard_node", "origin_core_node", "prism_geode_node", "frost_salt_deposit", "sky_ore_vein"]
 
 ## Resource nodes that stop walking while they stand (a felled tree or mined-out rock no longer blocks).
 static func node_radius(type_id: String) -> float:
 	if type_id.ends_with("_tree"): return 0.45
-	if type_id == "boulder": return 0.9
+	if type_id.ends_with("boulder"): return 0.9
 	if type_id.ends_with("_vein") or type_id == "crystal_node" or type_id == "clay_bank": return 0.8
+	if type_id == "coral_cluster": return 0.0                       # underwater: divers swim around it, it must not wall them in
+	if type_id.ends_with("_cluster") or type_id.ends_with("_geode") or type_id in SOLID_ROCKS: return 0.8
+	if type_id == "rune_stone" or type_id == "meteor_fragment": return 0.6
+	if type_id == "beehive" or type_id == "gl_honey_hive": return 0.4
 	return 0.0
 
 const BROAD := 3.0

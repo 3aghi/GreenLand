@@ -88,7 +88,7 @@ func _process(delta: float) -> void:
 		var direction3 := basis * Vector3(input_dir.x, 0.0, input_dir.y)
 		var direction := Vector3(direction3.x, 0.0, direction3.z).normalized()
 		var drive := _driven_vessel()
-		var top_speed := float(VesselDeck.def_of(Game.data, drive).get("speed", 6.0)) * 0.97 if not drive.is_empty() else Rules.BOAT_SPEED * 0.97 if _is_sailing() else DiveSystem.CLIENT_SPEED if _is_diving() else mount_speed if mount_speed > 0.0 else (SPRINT_SPEED if (sprint_on or (joystick != null and joystick.sprint_latched)) else WALK_SPEED)
+		var top_speed := float(VesselDeck.def_of(Game.data, drive).get("speed", 6.0)) * 0.97 if not drive.is_empty() else Rules.BOAT_SPEED * 0.97 if _is_sailing() else DiveSystem.CLIENT_SPEED if _is_diving() else mount_speed if mount_speed > 0.0 else (SPRINT_SPEED if _sprinting() else WALK_SPEED)
 		if client.mirror.players.get(client.player_id, {}).get("effects", {}).has("swift"): top_speed *= Rules.SWIFT_MULT
 		if not _is_sailing() and drive.is_empty(): top_speed *= Encumbrance.speed_mult(Game.data, client.mirror.players.get(client.player_id, {}))
 		speed = speed_for_input(top_speed, input_dir.length())
@@ -103,7 +103,7 @@ func _process(delta: float) -> void:
 	_update_boat_hull()
 	local_view.rotation.y = facing_yaw
 	if camera_rig != null:
-		var camera_sprinting := _moving and not _is_sailing() and (sprint_on or (joystick != null and joystick.sprint_latched))
+		var camera_sprinting := _moving and not _is_sailing() and _sprinting()
 		var camera_mode := CameraRig.select_camera_mode(
 			_is_sailing(),
 			local_view.is_falling(),
@@ -201,7 +201,10 @@ func _step(move: Vector3) -> void:
 		else:
 			predicted_position = Vector3(nxt.x, TerrainSampler.height_at(world_seed, nxt.x, nxt.z), nxt.z)
 		return
-	var candidates := [move, Vector3(move.x, 0.0, 0.0), Vector3(0.0, 0.0, move.z)]
+	# Straight, then along each axis, then glancing off round obstacles (trees, rocks, pillars) so the player slides around
+	# them instead of sticking when heading straight at the middle of one.
+	var candidates := [move, Vector3(move.x, 0.0, 0.0), Vector3(0.0, 0.0, move.z),
+		move.rotated(Vector3.UP, 0.7) * 0.8, move.rotated(Vector3.UP, -0.7) * 0.8, move.rotated(Vector3.UP, 1.3) * 0.5, move.rotated(Vector3.UP, -1.3) * 0.5]
 	for c in candidates:
 		var next: Vector3 = predicted_position + (c as Vector3)
 		if (c as Vector3).length_squared() < 0.000001: continue
@@ -219,6 +222,13 @@ func _solid_at(pos: Vector3) -> bool:
 	var lv := get_tree().get_first_node_in_group("landmark_view") as LandmarkView if is_inside_tree() else null
 	if lv != null and lv.is_blocked(pos.x, pos.z): return true
 	return SolidObstacles.blocked(client.mirror.structures, client.mirror.nodes, pos.x, pos.z)
+
+## Sprint requested AND allowed: a tired runner (stamina hit zero) can only walk until it recovers.
+func _sprinting() -> bool:
+	var wants := sprint_on or (joystick != null and joystick.sprint_latched)
+	if not wants: return false
+	var me: Dictionary = client.mirror.players.get(client.player_id, {})
+	return not bool(me.get("tired", false))
 
 func _mount_speed() -> float:
 	var me: Dictionary = client.mirror.players.get(client.player_id, {})

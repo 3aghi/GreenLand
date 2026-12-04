@@ -35,7 +35,7 @@ func run(t: TestCtx) -> void:
 	normal._unhandled_input(drag)
 	reduced._unhandled_input(drag)
 	t.check(absf(normal.yaw - reduced.yaw * 2.0) < 0.001, "camera drag respects sensitivity setting")
-	t.check(absf((normal.pitch - 0.48) - (reduced.pitch - 0.48) * 2.0) < 0.001, "camera pitch drag respects sensitivity setting")
+	t.check(absf((normal.pitch - CameraRig.DEFAULT_PITCH) - (reduced.pitch - CameraRig.DEFAULT_PITCH) * 2.0) < 0.001, "camera pitch drag respects sensitivity setting")
 
 	# Reset the first finger after the drag assertion so the pinch fixture starts
 	# from a known 100 px separation in both rigs.
@@ -243,6 +243,8 @@ func run_look_up(t: TestCtx) -> void:
 	var rig := CameraRig.new()
 	rig.rotate_by(0.0, -10.0)
 	t.check(is_equal_approx(rig.pitch, CameraRig.MIN_PITCH), "pitch can go below the horizon down to MIN_PITCH")
+	rig.rotate_by(0.0, 10.0)
+	t.check(is_equal_approx(rig.pitch, CameraRig.MAX_PITCH) and CameraRig.MAX_PITCH < 1.0, "camera can never go near top-down")
 	rig.free()
 	var job := WorldMapUI.TileJob.new()
 	job.center = Vector2.ZERO

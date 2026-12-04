@@ -191,8 +191,14 @@ func _on_connection_lost() -> void:
 func _on_connection_kicked(_reason: String) -> void:
 	_on_connection_lost()
 
+var _loading_ui: LoadingUI = null
+var _loading_since_ms := 0
+
 func _on_welcomed(pid: String, loading: LoadingUI) -> void:
-	if is_instance_valid(loading): loading.queue_free()
+	# Keep the loading screen up until the ground around the player exists (see _process), so the world never "rises" in view.
+	_loading_ui = loading if is_instance_valid(loading) else null
+	_loading_since_ms = Time.get_ticks_msec()
+	if _loading_ui != null: _loading_ui.set_progress(25.0, "loading.world")
 	world_view.bind(Game.client)
 	weather_view.set_weather(str(Game.client.mirror.flags.get("weather", "clear")))
 	var view := world_view.get_player_view(pid)
@@ -207,6 +213,16 @@ func _on_welcomed(pid: String, loading: LoadingUI) -> void:
 
 func _process(_delta: float) -> void:
 	UiKit.blocked = _has_modal()
+	if _loading_ui != null:
+		if not is_instance_valid(_loading_ui):
+			_loading_ui = null
+		else:
+			var frac := streamer.ready_fraction() if is_instance_valid(streamer) else 1.0
+			_loading_ui.set_progress(25.0 + 75.0 * frac, "loading.world")
+			var waited := Time.get_ticks_msec() - _loading_since_ms
+			if (frac >= 1.0 and waited > 700) or waited > 15000:
+				_loading_ui.queue_free()
+				_loading_ui = null
 	if game_root != null and is_instance_valid(game_root):
 		var quality := _selected_graphics_quality()
 		if quality != _applied_graphics_quality:

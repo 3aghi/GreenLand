@@ -101,12 +101,18 @@ func _cmd_move(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 			and not (LandmarkColliders.blocked(cur_xz.x, cur_xz.z) or SolidObstacles.blocked(sim.world.structures, sim.world.nodes, cur_xz.x, cur_xz.z, map_id)):
 		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": p["pos"], "yaw": p["yaw"], "to": pid})
 		return Simulation.fail("blocked")
+	var on_foot := mount_id.is_empty() and not flying and not driving and not sailing and not drive_air \
+			and not DiveSystem.is_diving(p) and not swim_ride
+	if on_foot and bool(p.get("tired", false)) and sim.world.tick - int(p.get("tired_tick", 0)) > Rules.TIRED_GRACE_TICKS:
+		move_speed = minf(move_speed, Rules.SPRINT_DETECT_SPEED)   # exhausted: walking pace only
 	var allowed := move_speed * float(ticks) * Simulation.TICK_DT + Rules.MOVE_SLACK
 	var cur: Vector3 = p["pos"]
 	var dist := cur.distance_to(target_pos) if not flying else Vector2(cur.x - target_pos.x, cur.z - target_pos.z).length()
 	if dist > allowed:
 		sim.emit_event({"type": Ids.EVT_PLAYER_TELEPORT, "player": pid, "pos": cur, "yaw": p["yaw"], "to": pid})
 		return Simulation.fail("too_fast")
+	if on_foot:
+		_sprint_cost(sim, pid, p, dist, ticks)
 	p["pos"] = target_pos
 	if driving:
 		p["yaw"] = float(cmd.get("yaw", p["yaw"]))
@@ -140,3 +146,19 @@ func tick(sim: Simulation, _dt: float) -> void:
 		if not _last_sent.has(pid) or _last_sent[pid] != pos:
 			_last_sent[pid] = pos
 			sim.emit_event({"type": Ids.EVT_PLAYER_MOVED, "player": pid, "pos": pos, "yaw": p["yaw"], "ack_seq": int(p.get("last_input_seq", 0))})
+
+
+## Running on foot costs stamina; at zero you are "tired" and can only walk until it recovers (SurvivalSystem.regen_stamina).
+func _sprint_cost(sim: Simulation, pid: String, p: Dictionary, dist: float, ticks: int) -> void:
+	var secs := float(ticks) * Simulation.TICK_DT
+	if secs <= 0.0 or dist / secs <= Rules.SPRINT_DETECT_SPEED:
+		return
+	p["sprint_tick"] = sim.world.tick
+	var s := maxf(0.0, float(p.get("stamina", Rules.STAMINA_MAX)) - Rules.STAMINA_SPRINT_DRAIN_PER_S * minf(secs, 1.0))
+	p["stamina"] = s
+	if s <= 0.0 and not bool(p.get("tired", false)):
+		p["tired"] = true
+		p["tired_tick"] = sim.world.tick
+		sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": p["hp"], "food": p["food"], "water": p["water"],
+			"stamina": 0.0, "tired": true, "to": pid})
+		sim.emit_event({"type": "toast", "player": pid, "text": "toast.tired", "args": [], "to": pid})

@@ -39,7 +39,7 @@ func tick(sim: Simulation, dt: float) -> void:
 	for pid in sim.world.players:
 		var p: Dictionary = sim.world.players[pid]
 		var drain_scale := 0.6 if StatusEffectSystem.has(p, "well_fed") else 1.0
-		SurvivalSystem.regen_stamina(p, dt)
+		SurvivalSystem.regen_stamina(p, dt, sim.world.tick)
 		var food := maxf(0.0, float(p["food"]) - FOOD_DRAIN_PER_S * drain_scale * dt)
 		var water := maxf(0.0, float(p["water"]) - WATER_DRAIN_PER_S * dt)
 		var hp := float(p["hp"])
@@ -89,7 +89,7 @@ func tick(sim: Simulation, dt: float) -> void:
 		if hp <= 0.0:
 			_die(sim, p)
 		elif announce:
-			sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": hp, "food": food, "water": water, "body_temp": body_temp, "wetness": wetness, "near_fire": near_fire, "stamina": float(p.get("stamina", 100.0)), "to": pid})
+			sim.emit_event({"type": Ids.EVT_VITALS, "player": pid, "hp": hp, "food": food, "water": water, "body_temp": body_temp, "wetness": wetness, "near_fire": near_fire, "stamina": float(p.get("stamina", 100.0)), "tired": bool(p.get("tired", false)), "to": pid})
 
 func _die(sim: Simulation, p: Dictionary) -> void:
 	var death: Dictionary = sim.data.get_def("progression", "death")
@@ -220,8 +220,13 @@ static func spend_stamina(player: Dictionary, amount: float) -> bool:
 	player["stamina"] = maxf(0.0, s - amount)
 	return true
 
-static func regen_stamina(player: Dictionary, dt: float) -> void:
+static func regen_stamina(player: Dictionary, dt: float, tick: int = -1000) -> void:
 	var s := float(player.get("stamina", Rules.STAMINA_MAX))
 	if s >= Rules.STAMINA_MAX:
+		player["tired"] = false
 		return
+	if tick - int(player.get("sprint_tick", -1000)) < 6:
+		return          # still running: no recovery
+	if bool(player.get("tired", false)) and s >= Rules.STAMINA_TIRED_RESUME:
+		player["tired"] = false
 	player["stamina"] = minf(Rules.STAMINA_MAX, s + Rules.STAMINA_REGEN_PER_S * dt)

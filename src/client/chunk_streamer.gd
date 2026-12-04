@@ -54,6 +54,17 @@ func _process(_delta: float) -> void:
 	_poll_jobs()
 	_start_jobs()
 
+## 0..1: how much of the ground right around the player (3x3 chunks) is built. Used by the loading screen so the world does
+## not rise from nothing after the screen closes.
+func ready_fraction() -> float:
+	if target == null or not is_instance_valid(target): return 1.0
+	var center := _world_chunk(target.global_position)
+	var have := 0
+	for z in range(center.y - 1, center.y + 2):
+		for x in range(center.x - 1, center.x + 2):
+			if _active.has(Vector2i(x, z)): have += 1
+	return float(have) / 9.0
+
 func _refresh_queue() -> void:
 	if target == null: return
 	var center := _world_chunk(target.global_position)

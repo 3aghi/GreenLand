@@ -28,6 +28,7 @@ const HEROES := [
 	# Hanieh: the owner's own stylized heroine (female_character.glb, auto-rigged by tools/autorig/autorig.gd: VRM-named skeleton,
 	# smooth skin weights, red hair recoloured in the texture, horns trimmed). Source: source_assets/model_library/owner_uploads_20261122.
 	{"id": "hanieh", "emote": "curtsy", "gender": "female", "name": "Hanieh", "fa": "هانیه", "file": "hanieh.glb", "height": 1.68, "vrm": true, "flip": true,
+		"matte": true,   # the baked ORM makes the coat/hair look like glossy plastic: flatten the shine
 		"tints": {"object": Color(1.45, 1.3, 1.35)},   # the pale skin reads grey-lilac under the game light: lift it
 		"gait": {"stride": 0.94, "pelvis_yaw": 1.3, "pelvis_roll": 1.35, "torso_yaw": 0.8, "arm": 0.75, "elbow": 0.12, "sway": 1.4, "move_amp": 0.9}},
 ]
@@ -269,6 +270,12 @@ static func _fix_materials(model: Node, id: String) -> void:
 				for key in tints:   # colour variants of a shared model: tint the materials whose name contains the key
 					if str(key) in bm.resource_name.to_lower() or str(key) in m.name.to_lower():
 						bm.albedo_color = tints[key]
+				if bool(get_def(id).get("matte", false)):
+					bm.metallic = 0.0
+					bm.metallic_specular = 0.25
+					bm.roughness = 0.85
+					bm.roughness_texture = null
+					bm.metallic_texture = null
 				if bm.albedo_texture == null:
 					bm.vertex_color_use_as_albedo = true
 				m.mesh.surface_set_material(s, bm)

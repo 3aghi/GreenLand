@@ -623,14 +623,18 @@ func _pose_cast() -> void:
 		_crouch(0.12 * k)
 
 func _pose_wave() -> void:
+	# Friendly wave: upper arm out to the side (~90 deg), forearm bent up beside the head, the hand swings left-right.
 	var t := clampf(_state_time / float(ONE_SHOT_TIME["wave"]), 0.0, 1.0)
 	var up := sin(minf(t * 5.5, 1.0) * PI * 0.5) * (1.0 - maxf(0.0, t - 0.82) / 0.18)
-	_add("arm_r", Vector3(0.1, 0, -2.55 * up + sin(t * 28.0) * 0.35 * up))
-	_add("head", Vector3(0, 0, 0.15 * up))
-	_add("body", Vector3(0, 0, 0.05 * up))
+	var swing := sin(t * 26.0) * up
+	_add("arm_r", Vector3(0.05, 0, -1.75 * up))
+	_add("head", Vector3(0, 0, 0.12 * up))
+	_add("body", Vector3(0, 0, 0.04 * up))
 	if _humanoid:
-		_add("fore_r", Vector3(0.5 * up, 0, sin(t * 28.0) * 0.45 * up))
+		_add("fore_r", Vector3(0, 0, -1.15 * up + swing * 0.42))
 		_add("fore_l", Vector3(0.2, 0, 0))
+	else:
+		_add("arm_r", Vector3(0, 0, swing * 0.3))
 
 func _pose_hurt() -> void:
 	if _armless:

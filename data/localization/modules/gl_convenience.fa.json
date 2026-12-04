@@ -4,5 +4,7 @@
  "item.titan_charm": "طلسم تایتان",
  "item.spring_flask": "قمقمهٔ چشمه",
  "toast.recall_started": "در حال تمرکز... {0} ثانیه بی‌حرکت بمان.",
- "toast.recall_cancelled": "بازگشت قطع شد."
+ "toast.recall_cancelled": "بازگشت قطع شد.",
+ "toast.tired": "نفست بند آمده؛ کمی راه برو تا نفس تازه کنی.",
+ "loading.world": "در حال ساختن دنیای اطرافت..."
 }

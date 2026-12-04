@@ -23,7 +23,10 @@ const MAX_DISTANCE := 16.0
 const MIN_COLLISION_DISTANCE := 1.0
 const MIN_PITCH := -0.7            # below GROUND_PITCH the camera stays at ground level and tilts up towards the sky
 const GROUND_PITCH := 0.12
-const MAX_PITCH := 1.35
+const MAX_PITCH := 0.95            # ~54 degrees: never a top-down view (Utopia-Origin style chase camera)
+const DEFAULT_PITCH := 0.42
+const PITCH_DRAG_FACTOR := 0.5     # vertical swipes are gentler than horizontal ones
+const PITCH_RECENTRE_SPEED := 1.4
 const PIVOT_HEIGHT := 1.6
 const DRAG_SENSITIVITY := 0.006
 const PINCH_SENSITIVITY := 0.03
@@ -55,7 +58,7 @@ var terrain_height: Callable = Callable()
 var sensitivity_multiplier := 1.0
 
 var yaw: float = 0.0
-var pitch: float = 0.48
+var pitch: float = DEFAULT_PITCH
 var distance: float = 7.2
 
 var _target: Vector3 = Vector3.ZERO
@@ -201,6 +204,8 @@ func _process(delta: float) -> void:
 	if _moving and _idle_drag_time > RECENTRE_DELAY:
 		var recenter_weight := 1.0 - exp(-RECENTRE_SPEED * safe_delta)
 		yaw = lerp_angle(yaw, _facing_yaw, recenter_weight)
+		# While running, the tilt eases back to the comfortable default (like Utopia Origin).
+		pitch = lerpf(pitch, DEFAULT_PITCH, 1.0 - exp(-PITCH_RECENTRE_SPEED * safe_delta))
 	_update_underwater_camera_blend(safe_delta)
 	_update_camera_mode(safe_delta)
 	_update_camera_transform(safe_delta)
@@ -367,7 +372,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_touches[sd.index] = sd.position
 		var sensitivity := maxf(sensitivity_multiplier, 0.0)
 		if _touches.size() == 1:
-			rotate_by(-sd.relative.x * DRAG_SENSITIVITY * sensitivity, sd.relative.y * DRAG_SENSITIVITY * sensitivity)
+			rotate_by(-sd.relative.x * DRAG_SENSITIVITY * sensitivity, sd.relative.y * DRAG_SENSITIVITY * sensitivity * PITCH_DRAG_FACTOR)
 		elif _touches.size() >= 2:
 			var pts: Array = _touches.values()
 			var d := (pts[0] as Vector2).distance_to(pts[1] as Vector2)

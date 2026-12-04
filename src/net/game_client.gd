@@ -125,6 +125,8 @@ func _apply_event(ev: Dictionary) -> void:
 				vit["hp"] = ev["hp"]
 				vit["food"] = ev["food"]
 				vit["water"] = ev["water"]
+				if ev.has("stamina"): vit["stamina"] = ev["stamina"]
+				if ev.has("tired"): vit["tired"] = ev["tired"]
 		Ids.EVT_INVENTORY:
 			var owner := _player(str(ev["player"]))
 			if not owner.is_empty():
