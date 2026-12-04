@@ -214,13 +214,7 @@ func _update_camera_transform(delta: float = 0.0) -> void:
 	var dir := Basis(Vector3.UP, yaw) * Vector3(0, sin(eff_pitch), cos(eff_pitch))
 	var requested_distance := clampf(distance + _mode_distance_offset, MIN_DISTANCE, MAX_DISTANCE)
 	var safe_distance := _terrain_safe_distance(pivot, dir, requested_distance)
-	if delta <= 0.0:
-		_resolved_distance = safe_distance
-	else:
-		var retracting := safe_distance < _resolved_distance
-		var response_speed := BOOM_RETRACT_SPEED if retracting else BOOM_EXTEND_SPEED
-		var boom_weight := 1.0 - exp(-response_speed * delta)
-		_resolved_distance = lerpf(_resolved_distance, safe_distance, boom_weight)
+	_resolved_distance = resolve_boom_distance(_resolved_distance, safe_distance, delta)
 	var cam_pos := pivot + dir * _resolved_distance
 	cam_pos = _constrain_camera_position(pivot, cam_pos)
 	camera.global_position = cam_pos
@@ -280,6 +274,15 @@ func _constrain_camera_position(pivot: Vector3, desired_position: Vector3) -> Ve
 	if result.y < floor_y:
 		result.y = floor_y
 	return result
+
+## Resolve terrain clearance without allowing the camera to ease through an obstruction.
+## Retraction is an immediate safety clamp; only extension is smoothed to avoid visible popping
+## when the player clears a ridge. A zero delta is used by snap_to_target and resolves exactly.
+static func resolve_boom_distance(current_distance: float, safe_distance: float, delta: float) -> float:
+	if delta <= 0.0 or safe_distance < current_distance:
+		return safe_distance
+	var extend_weight := 1.0 - exp(-BOOM_EXTEND_SPEED * delta)
+	return lerpf(current_distance, safe_distance, extend_weight)
 
 ## Finds the first terrain ridge along the camera boom and retracts before it.
 ## The canonical terrain relief is smooth at metre scale, so a 1.25 m broad phase plus
