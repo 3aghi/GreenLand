@@ -119,6 +119,20 @@ func _test_offline_control_view_camera_chain(t: TestCtx) -> void:
 	t.check(rig._smoothed.distance_to(controller.predicted_position) < start.distance_to(controller.predicted_position),
 		"camera smoothing advances toward the moving far-world player")
 
+	# A barely-deflected thumb is already outside TouchJoystick's radial deadzone.
+	# It must reach the same live controller path instead of being discarded by a second threshold.
+	joystick.value = Vector2(0.05, 0.0)
+	var fine_start := controller.predicted_position
+	for _frame in CONTROL_FRAMES:
+		controller._process(FRAME_DT)
+	var fine_distance := Vector2(
+		controller.predicted_position.x - fine_start.x,
+		controller.predicted_position.z - fine_start.z
+	).length()
+	t.check(controller._moving, "small valid analog input activates the live movement loop")
+	t.check(fine_distance > 0.015 and fine_distance < 0.04,
+		"small analog input produces a controlled slow-walk displacement (%.4f m)" % fine_distance)
+
 	joystick.cancel_touch()
 	controller.free()
 	joystick.free()
