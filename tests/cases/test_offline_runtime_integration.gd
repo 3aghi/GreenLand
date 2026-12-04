@@ -1,60 +1,64 @@
 extends RefCounted
 ## End-to-end client presentation regression for the offline-first game.
-## Exercises the real loopback session and the existing touch/controller/view/camera chain.
-## This is an automated integration check, not a substitute for Android touch/render verification.
+## Exercises the real loopback session and touch/controller/view/camera chain.
+## This automated check does not replace Android touch/render verification.
 
 const PUMP_FRAMES := 12
 const CONTROL_FRAMES := 12
 const FRAME_DT := 1.0 / 60.0
+const TEST_FINGER := 71
 
 func run(t: TestCtx) -> void:
 	_test_offline_control_view_camera_chain(t)
 
 func _test_offline_control_view_camera_chain(t: TestCtx) -> void:
 	var old_slot := Game.current_slot
+	var old_blocked := UiKit.blocked
 	var test_slot := "quill_runtime_chain"
 	Game.stop()
 	SaveSystem.delete_slot(test_slot)
 	Game.current_slot = test_slot
+	UiKit.blocked = false
 	Game.start_single_player("Quill Runtime Integration")
 	_pump_offline(PUMP_FRAMES)
 
 	if Game.host == null or Game.client == null or not Game.client.connected:
 		t.check(false, "offline loopback session connects before runtime integration")
-		_restore_game(test_slot, old_slot)
+		_restore_game(test_slot, old_slot, old_blocked)
 		return
 
 	var sim: Simulation = Game.host.sim
 	var pid := Game.client.player_id
 	if pid.is_empty() or not sim.world.players.has(pid):
 		t.check(false, "offline loopback player exists before runtime integration")
-		_restore_game(test_slot, old_slot)
+		_restore_game(test_slot, old_slot, old_blocked)
 		return
 
 	var far_dock: Dictionary = _farthest_world_dock(sim.world.structures)
 	t.check(not far_dock.is_empty(), "offline world contains a generated boat dock on a remote island")
 	if far_dock.is_empty():
-		_restore_game(test_slot, old_slot)
+		_restore_game(test_slot, old_slot, old_blocked)
 		return
 
 	var safe_start := _find_safe_inland_position(sim, far_dock)
 	t.check(bool(safe_start.get("found", false)), "remote island has a walkable point beyond its dock")
 	if not bool(safe_start.get("found", false)):
-		_restore_game(test_slot, old_slot)
+		_restore_game(test_slot, old_slot, old_blocked)
 		return
 
-	var start := safe_start["pos"] as Vector3
-	var inward := safe_start["inward"] as Vector3
+	var start: Vector3 = safe_start["pos"]
+	var inward: Vector3 = safe_start["inward"]
 	var seed := sim.world.world_seed
 	var player: Dictionary = sim.world.players[pid]
+	var facing := atan2(-inward.x, -inward.z)
 	player["pos"] = start
-	player["yaw"] = atan2(-inward.x, -inward.z)
+	player["yaw"] = facing
 	player["inv"] = {}
 	player["vehicle"] = ""
 	player["mount_id"] = ""
 	var mirror_player: Dictionary = Game.client.mirror.players.get(pid, {}).duplicate(true)
 	mirror_player["pos"] = start
-	mirror_player["yaw"] = float(player["yaw"])
+	mirror_player["yaw"] = facing
 	mirror_player["inv"] = {}
 	mirror_player["vehicle"] = ""
 	mirror_player["mount_id"] = ""
@@ -66,16 +70,29 @@ func _test_offline_control_view_camera_chain(t: TestCtx) -> void:
 	root.add_child(view)
 	view.setup(pid, "Quill Runtime Integration", str(player.get("gender", "male")), str(player.get("outfit", "starter")))
 	view.global_position = start
-	view.rotation.y = float(player["yaw"])
+	view.rotation.y = facing
 
 	var rig := CameraRig.new()
 	root.add_child(rig)
-	rig.follow(start, float(player["yaw"]), false)
+	rig.follow(start, facing, false)
 	rig.snap_to_target()
 
 	var joystick := TouchJoystick.new()
 	root.add_child(joystick)
-	joystick.value = Vector2(0.0, -1.0)
+	joystick.size = get_viewport().get_visible_rect().size
+	var touch_origin := joystick.base_center()
+	var touch_start := InputEventScreenTouch.new()
+	touch_start.index = TEST_FINGER
+	touch_start.position = touch_origin
+	touch_start.pressed = true
+	joystick._input(touch_start)
+	var touch_drag := InputEventScreenDrag.new()
+	touch_drag.index = TEST_FINGER
+	touch_drag.position = touch_origin + Vector2(0.0, -50.0)
+	touch_drag.relative = Vector2(0.0, -50.0)
+	joystick._input(touch_drag)
+	t.check(joystick.value.length() > 0.5 and not joystick.sprint_latched,
+		"real touch events produce a walking joystick vector without engaging sprint")
 
 	var controller := PlayerController.new()
 	root.add_child(controller)
@@ -98,15 +115,16 @@ func _test_offline_control_view_camera_chain(t: TestCtx) -> void:
 		"real controller displacement activates PlayerView locomotion")
 	t.eq(view.animation.state, "walk", "normal walking selects the walk animation, not run")
 	t.check(rig._target.distance_to(controller.predicted_position) < 0.001,
-		"CameraRig follows the same authoritative local prediction target")
+		"CameraRig follows the same local prediction target")
 	t.check(rig._smoothed.distance_to(controller.predicted_position) < start.distance_to(controller.predicted_position),
 		"camera smoothing advances toward the moving far-world player")
 
+	joystick.cancel_touch()
 	controller.free()
 	joystick.free()
 	rig.free()
 	view.free()
-	_restore_game(test_slot, old_slot)
+	_restore_game(test_slot, old_slot, old_blocked)
 
 func _farthest_world_dock(structures: Dictionary) -> Dictionary:
 	var best: Dictionary = {}
@@ -123,8 +141,8 @@ func _farthest_world_dock(structures: Dictionary) -> Dictionary:
 	return best
 
 func _find_safe_inland_position(sim: Simulation, dock: Dictionary) -> Dictionary:
-	var land := dock.get("pos", Vector3.ZERO) as Vector3
-	var sea := dock.get("sea_pos", land + Vector3.FORWARD) as Vector3
+	var land: Vector3 = dock.get("pos", Vector3.ZERO)
+	var sea: Vector3 = dock.get("sea_pos", land + Vector3.FORWARD)
 	var inward := Vector3(land.x - sea.x, 0.0, land.z - sea.z).normalized()
 	if inward.length_squared() < 0.5:
 		return {"found": false}
@@ -146,7 +164,8 @@ func _pump_offline(frames: int) -> void:
 		if Game.client != null:
 			Game.client.transport.poll()
 
-func _restore_game(test_slot: String, old_slot: String) -> void:
+func _restore_game(test_slot: String, old_slot: String, old_blocked: bool) -> void:
 	Game.stop()
 	SaveSystem.delete_slot(test_slot)
 	Game.current_slot = old_slot
+	UiKit.blocked = old_blocked
