@@ -461,3 +461,8 @@ VERIFY / NEXT:
 ## Quill — 2026-12-04 terrain camera obstruction safety
 - CODED — VERIFY (Quill): the existing terrain-aware camera boom now clamps immediately inward when sampled terrain reduces safe clearance, while preserving eased outward recovery and the player's requested zoom. Scope: `src/client/camera_rig.gd`, `tests/cases/test_camera_rig_smoothing.gd`.
 - VERIFY (Claude): run the focused camera regression and full scene suite; on Android landscape inspect ridge approach/departure and confirm the retraction feels acceptable. No runtime/device result is claimed by Quill. Wall/ceiling collision remains blocked pending a real shared 3D collider contract.
+
+
+## Quill — 2026-12-04 analog locomotion precision
+- IN PROGRESS (Quill): address a concrete P0 mobile-control issue in the owned `src/client/player_controller.gd`: joystick magnitude is currently clamped to a 0.45 minimum, so a thumb barely outside the deadzone immediately drives at 45% of top speed. Replace the artificial floor with true proportional analog speed and add deterministic coverage. Keep the existing default walk/sprint caps, server movement authority, and animation-from-displacement pipeline unchanged.
+- Acceptance: tiny, half and full stick magnitudes map monotonically to 0%, 50% and 100% of the selected movement cap; no movement below deadzone remains enforced by TouchJoystick. Claude runs mobile-control/locomotion tests and checks real phone precision.
