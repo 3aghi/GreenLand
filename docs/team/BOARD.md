@@ -464,5 +464,5 @@ VERIFY / NEXT:
 
 
 ## Quill — 2026-12-04 analog locomotion precision
-- IN PROGRESS (Quill): address a concrete P0 mobile-control issue in the owned `src/client/player_controller.gd`: joystick magnitude is currently clamped to a 0.45 minimum, so a thumb barely outside the deadzone immediately drives at 45% of top speed. Replace the artificial floor with true proportional analog speed and add deterministic coverage. Keep the existing default walk/sprint caps, server movement authority, and animation-from-displacement pipeline unchanged.
-- Acceptance: tiny, half and full stick magnitudes map monotonically to 0%, 50% and 100% of the selected movement cap; no movement below deadzone remains enforced by TouchJoystick. Claude runs mobile-control/locomotion tests and checks real phone precision.
+- CODED — VERIFY (Quill): removed the 0.45 analog-speed floor; the already-deadzoned joystick magnitude now scales movement proportionally from zero to the selected movement cap. Added zero/small/half/full/over-range regression assertions. Existing walk/sprint caps, server authority and displacement-driven animation remain unchanged.
+- VERIFY (Claude): run `ONLY=mobile_controls`, `ONLY=locomotion_distance_driven`, then the full scene suite; on Android landscape verify fine slow-walk control and no touch ownership conflicts. No test/device result is claimed by Quill.
