@@ -716,3 +716,5 @@ REGRESSION: `test_mobile_controls.gd` now checks neutral/inside/exact deadzone, 
 FILES: `src/ui/virtual_joystick.gd`, `tests/cases/test_mobile_controls.gd`, `tests/cases/test_offline_runtime_integration.gd`, `docs/team/BOARD.md`, this log.
 COMMITS: `a384917` (response helper), `6f3d588` (curve tests), `afa579a` (raw touch integration).
 TESTS: Not run by Quill; owner policy assigns Godot execution/import/render/device checks to Claude. Required: focused mobile controls + offline runtime integration, full scene suite and Android landscape manual touch check. No pass or device result is claimed.
+
+FOLLOW-UP HARDENING: Invalid/non-positive joystick radius now fails closed in the live `_update()` path as neutral input and clears the sprint latch; it cannot invert the stick direction or spuriously request sprint. Added a regression assertion for both conditions. Commits: `d2dc65f` (guard), `aa072fb` (test).
