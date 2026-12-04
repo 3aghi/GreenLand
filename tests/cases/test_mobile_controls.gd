@@ -23,6 +23,12 @@ func run(t: TestCtx) -> void:
 	t.check(is_equal_approx(TouchJoystick.analog_value_for_offset(Vector2(35.0, 0.0), 70.0).length(), (0.5 - TouchJoystick.MOVE_DEADZONE) / (1.0 - TouchJoystick.MOVE_DEADZONE)), "joystick response remaps half travel smoothly")
 	t.check(is_equal_approx(TouchJoystick.analog_value_for_offset(Vector2(140.0, 0.0), 70.0).length(), 1.0), "joystick response clamps beyond the physical rim")
 	t.check(TouchJoystick.analog_value_for_offset(Vector2.RIGHT, 0.0).is_zero_approx(), "invalid joystick radius cannot produce NaN input")
+	var invalid_radius_stick := TouchJoystick.new()
+	invalid_radius_stick.radius = 0.0
+	invalid_radius_stick.sprint_latched = true
+	invalid_radius_stick._update(Vector2(100.0, 0.0))
+	t.check(invalid_radius_stick.value.is_zero_approx(), "invalid joystick radius fails closed to neutral input")
+	t.check(not invalid_radius_stick.sprint_latched, "invalid joystick radius cannot latch sprint")
 
 	UiKit.reset()
 	var joystick := TouchJoystick.new()
@@ -97,6 +103,7 @@ func run(t: TestCtx) -> void:
 	t.check(UiKit.owner_of(12) == null, "application focus loss releases action touch claim")
 	t.check(not focus_button_clicked[0], "focus-loss cancellation does not emit a click")
 
+	invalid_radius_stick.free()
 	controller.free()
 	joystick.free()
 	rim_joystick.free()
