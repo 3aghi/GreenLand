@@ -75,20 +75,27 @@ func _input(event: InputEvent) -> void:
 static func analog_value_for_offset(offset: Vector2, stick_radius: float, deadzone: float = MOVE_DEADZONE) -> Vector2:
 	if stick_radius <= 0.0:
 		return Vector2.ZERO
+	var safe_deadzone := clampf(deadzone, 0.0, 0.99)
 	var normalized := offset / stick_radius
 	var magnitude := normalized.length()
-	if magnitude <= clampf(deadzone, 0.0, 0.99):
+	if magnitude <= safe_deadzone:
 		return Vector2.ZERO
 	var direction := normalized / magnitude
-	var output_magnitude := clampf((minf(magnitude, 1.0) - clampf(deadzone, 0.0, 0.99)) / (1.0 - clampf(deadzone, 0.0, 0.99)), 0.0, 1.0)
+	var output_magnitude := clampf((minf(magnitude, 1.0) - safe_deadzone) / (1.0 - safe_deadzone), 0.0, 1.0)
 	return direction * output_magnitude
 
 func _update(point: Vector2) -> void:
+	if radius <= 0.0:
+		_knob = _origin
+		value = Vector2.ZERO
+		sprint_latched = false
+		queue_redraw()
+		return
 	var delta := point - _origin
 	if delta.length() > radius:
 		delta = delta.normalized() * radius
 	_knob = _origin + delta
-	var mag := delta.length() / maxf(radius, 0.001)
+	var mag := delta.length() / radius
 	value = analog_value_for_offset(delta, radius)
 	# A small hysteresis band prevents the sprint latch flickering when a thumb rests at the rim.
 	if sprint_latched:
