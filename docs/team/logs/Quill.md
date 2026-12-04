@@ -700,3 +700,9 @@ COMMITS: `d9d3ed6` (claim), `c86db0b` (controller), `f75b85f` (regression covera
 TESTS: Not run by Quill; owner policy assigns Godot/test execution to Claude. CI and Android landscape touch verification remain required. No runtime/device result is claimed.
 LIMITS: This removes the redundant client-side threshold; the joystick's intentional radial deadzone and server-side movement validation remain unchanged.
 NEXT: Claude — run `ONLY=mobile_controls`, `ONLY=offline_runtime_integration`, then the full scene suite; verify very slow thumb movement on Android landscape and confirm no accidental drift.
+
+### 2026-12-04 — Quill — end-to-end fine-walk regression
+DONE: Extended `test_offline_runtime_integration.gd` to apply a 0.05-magnitude valid joystick vector after the normal touch-driven remote-island movement check. The fixture moves the thumb forward along the safe inland heading, advances the actual PlayerController loop, and asserts both that movement is active and that the resulting displacement stays within a narrow slow-walk range. This covers the complete offline controller path in addition to the pure threshold tests.
+FILES: `tests/cases/test_offline_runtime_integration.gd`.
+COMMITS: `e65c15a` (integration coverage), `5029653` (inland test direction).
+TESTS: Not executed by Quill; Claude verification remains required.
