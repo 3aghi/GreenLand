@@ -13,6 +13,16 @@ func run(t: TestCtx) -> void:
 	t.check(not PlayerController.has_movement_input(Vector2(0.0005, 0.0)), "numerical input noise is ignored")
 	t.check(PlayerController.has_movement_input(Vector2(0.002, 0.0)), "very small valid analog input is not discarded by a second deadzone")
 	t.check(PlayerController.has_movement_input(Vector2(0.05, 0.0)), "fine walking input reaches the movement loop")
+	t.check(TouchJoystick.analog_value_for_offset(Vector2.ZERO, 70.0).is_zero_approx(), "joystick center produces neutral input")
+	t.check(TouchJoystick.analog_value_for_offset(Vector2(0.0, -70.0 * 0.10), 70.0).is_zero_approx(), "joystick travel inside radial deadzone is ignored")
+	t.check(TouchJoystick.analog_value_for_offset(Vector2(0.0, -70.0 * TouchJoystick.MOVE_DEADZONE), 70.0).is_zero_approx(), "exact deadzone boundary remains neutral")
+	var fine_offset := TouchJoystick.MOVE_DEADZONE + (1.0 - TouchJoystick.MOVE_DEADZONE) * 0.05
+	var fine_joystick_value := TouchJoystick.analog_value_for_offset(Vector2(0.0, -70.0 * fine_offset), 70.0)
+	t.check(is_equal_approx(fine_joystick_value.length(), 0.05), "joystick radial curve preserves five-percent post-deadzone input")
+	t.check(PlayerController.has_movement_input(fine_joystick_value), "smallest tested valid joystick response reaches movement loop")
+	t.check(is_equal_approx(TouchJoystick.analog_value_for_offset(Vector2(35.0, 0.0), 70.0).length(), (0.5 - TouchJoystick.MOVE_DEADZONE) / (1.0 - TouchJoystick.MOVE_DEADZONE)), "joystick response remaps half travel smoothly")
+	t.check(is_equal_approx(TouchJoystick.analog_value_for_offset(Vector2(140.0, 0.0), 70.0).length(), 1.0), "joystick response clamps beyond the physical rim")
+	t.check(TouchJoystick.analog_value_for_offset(Vector2.RIGHT, 0.0).is_zero_approx(), "invalid joystick radius cannot produce NaN input")
 
 	UiKit.reset()
 	var joystick := TouchJoystick.new()
