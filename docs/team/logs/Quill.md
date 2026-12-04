@@ -706,3 +706,5 @@ DONE: Extended `test_offline_runtime_integration.gd` to apply a 0.05-magnitude v
 FILES: `tests/cases/test_offline_runtime_integration.gd`.
 COMMITS: `e65c15a` (integration coverage), `5029653` (inland test direction).
 TESTS: Not executed by Quill; Claude verification remains required.
+
+FOLLOW-UP FINDING / HANDOFF TO ATLAS: `src/client/player_view.gd` currently starts locomotion only above `MOVE_START_SPEED = 0.6` m/s (stops below 0.25 m/s). A 0.05 stick vector at the normal 2.4 m/s walk cap yields roughly 0.12 m/s, so the controller now moves but PlayerView may still render idle. Atlas owns humanoid locomotion; this was recorded in BOARD for a slow-walk gait/threshold adjustment. Quill did not modify Atlas-owned source.
