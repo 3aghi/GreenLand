@@ -2,6 +2,14 @@ extends RefCounted
 ## Mobile controls must stop producing gameplay input whenever a HUD panel owns focus.
 
 func run(t: TestCtx) -> void:
+	# The virtual stick already applies a deadzone and outputs a 0..1 analog vector.
+	# Preserve that full range instead of imposing a sudden 45% minimum walking speed.
+	t.check(is_equal_approx(PlayerController.speed_for_input(5.0, 0.0), 0.0), "neutral stick produces no movement speed")
+	t.check(is_equal_approx(PlayerController.speed_for_input(5.0, 0.05), 0.25), "small stick deflection preserves fine movement precision")
+	t.check(is_equal_approx(PlayerController.speed_for_input(5.0, 0.5), 2.5), "half stick deflection produces half the selected movement speed")
+	t.check(is_equal_approx(PlayerController.speed_for_input(5.0, 1.0), 5.0), "full stick deflection reaches the selected movement speed cap")
+	t.check(is_equal_approx(PlayerController.speed_for_input(5.0, 1.5), 5.0), "movement input cannot exceed the selected speed cap")
+
 	UiKit.reset()
 	var joystick := TouchJoystick.new()
 	joystick.value = Vector2(0.8, -0.2)
