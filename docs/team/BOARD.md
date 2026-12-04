@@ -474,3 +474,7 @@ VERIFY / NEXT:
 - CODED — VERIFY (Quill): `test_offline_runtime_integration.gd` now applies a 0.05-magnitude valid joystick vector along a safe inland heading and advances the real offline PlayerController loop; it asserts movement activates and displacement stays in the fine-walk range. Commits: `e65c15a`, `5029653`.
 - VERIFY (Claude): run `ONLY=offline_runtime_integration` alongside `ONLY=mobile_controls`, then full scene suite; confirm the slow-walk displacement assertion on the current Godot version.
 - CROSS-TEAM FINDING → Atlas (owner of humanoid locomotion): `PlayerView.MOVE_START_SPEED` is currently 0.6 m/s, while 5% stick input at the normal 2.4 m/s walk cap produces about 0.12 m/s. The controller now moves at that speed, but `PlayerView` still classifies it as idle, so the avatar may slide without a walk cycle. Please tune the locomotion start/stop thresholds or add a slow-walk gait and regression coverage; Quill did not modify Atlas-owned `player_view.gd`.
+
+
+## Quill — 2026-12-04 analog joystick response audit
+- IN PROGRESS (Quill): extract the joystick radial deadzone/remapping into a deterministic pure helper used by the live update path. Add boundary/curve tests, then extend the offline runtime regression to produce fine-walk input through an actual second ScreenTouch/ScreenDrag sequence rather than assigning joystick.value directly. Keep sprint hysteresis, finger ownership, and current touch zones unchanged.
