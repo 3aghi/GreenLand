@@ -121,7 +121,7 @@ func _test_offline_control_view_camera_chain(t: TestCtx) -> void:
 
 	# A barely-deflected thumb is already outside TouchJoystick's radial deadzone.
 	# It must reach the same live controller path instead of being discarded by a second threshold.
-	joystick.value = Vector2(0.05, 0.0)
+	joystick.value = Vector2(0.0, -0.05)
 	var fine_start := controller.predicted_position
 	for _frame in CONTROL_FRAMES:
 		controller._process(FRAME_DT)
