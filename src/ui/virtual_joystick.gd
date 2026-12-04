@@ -70,17 +70,26 @@ func _input(event: InputEvent) -> void:
 			_update(d.position)
 			get_viewport().set_input_as_handled()
 
+## Pure radial response curve: removes the deadzone, then maps the remaining travel to 0..1.
+## Kept shared with tests so the exact live touch response can be verified without a renderer.
+static func analog_value_for_offset(offset: Vector2, stick_radius: float, deadzone: float = MOVE_DEADZONE) -> Vector2:
+	if stick_radius <= 0.0:
+		return Vector2.ZERO
+	var normalized := offset / stick_radius
+	var magnitude := normalized.length()
+	if magnitude <= clampf(deadzone, 0.0, 0.99):
+		return Vector2.ZERO
+	var direction := normalized / magnitude
+	var output_magnitude := clampf((minf(magnitude, 1.0) - clampf(deadzone, 0.0, 0.99)) / (1.0 - clampf(deadzone, 0.0, 0.99)), 0.0, 1.0)
+	return direction * output_magnitude
+
 func _update(point: Vector2) -> void:
 	var delta := point - _origin
 	if delta.length() > radius:
 		delta = delta.normalized() * radius
 	_knob = _origin + delta
-	var v := delta / radius
-	var mag := v.length()
-	if mag < MOVE_DEADZONE:
-		value = Vector2.ZERO
-	else:
-		value = v.normalized() * clampf((mag - MOVE_DEADZONE) / (1.0 - MOVE_DEADZONE), 0.0, 1.0)
+	var mag := delta.length() / maxf(radius, 0.001)
+	value = analog_value_for_offset(delta, radius)
 	# A small hysteresis band prevents the sprint latch flickering when a thumb rests at the rim.
 	if sprint_latched:
 		sprint_latched = mag > SPRINT_EXIT_MAG
