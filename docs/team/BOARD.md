@@ -456,3 +456,8 @@ VERIFY / NEXT:
 - DONE (Cedar): حالت جنگ ۱۵ ثانیه‌ای + هشدار نزدیکان، قوانین ضربه صلح/جنگ، غنیمت کامل قاتل، آیتم‌های محافظت‌شده.
 - DONE (Cedar): سنگ بازگشت (کانال ۵ ثانیه‌ای، کولداون)، طلسم‌های حمل، قمقمهٔ چشمه.
 - DONE Cedar: دکمهٔ جمع‌کردن وسیله + متن خطاهای بازی (reject.*) fa/en
+
+
+## Quill — 2026-12-04 terrain camera obstruction safety
+- IN PROGRESS (Quill): tighten the existing terrain-aware camera boom so obstruction retraction cannot ease through a ridge; preserve the existing smooth extension and player zoom. Scope is limited to Quill-owned `src/client/camera_rig.gd` and `tests/cases/test_camera_rig_smoothing.gd`; no 3D wall/ceiling collision is claimed because the shared 3D collider contract remains unavailable.
+- Acceptance: pure deterministic coverage proves immediate inward safety clamp, eased outward recovery, and unchanged requested zoom; Claude runs the focused camera regression and full scene suite. No runtime/device result is claimed by Quill.
