@@ -84,6 +84,14 @@ func run(t: TestCtx) -> void:
 	t.check(focus_rig._touches.is_empty(), "application focus loss clears camera fingers")
 	t.check(is_equal_approx(focus_rig._pinch_last, -1.0), "application focus loss resets pinch baseline")
 
+	# A terrain obstruction must retract the camera before it can clip through a ridge;
+	# the boom should only ease outward again after the obstruction clears.
+	var blocked_boom := CameraRig.resolve_boom_distance(10.0, 4.0, 1.0 / 60.0)
+	t.check(is_equal_approx(blocked_boom, 4.0), "camera boom clamps immediately to newly detected terrain clearance")
+	var recovering_boom := CameraRig.resolve_boom_distance(4.0, 10.0, 0.1)
+	t.check(recovering_boom > 4.0 and recovering_boom < 10.0, "camera boom extends smoothly after terrain obstruction clears")
+	t.check(is_equal_approx(CameraRig.resolve_boom_distance(4.0, 10.0, 0.0), 10.0), "camera snap resolves the full safe boom distance immediately")
+
 	var terrain_clear := CameraRig.new()
 	var clear_sample_calls := [0]
 	terrain_clear.terrain_height = func(_x: float, _z: float) -> float:
