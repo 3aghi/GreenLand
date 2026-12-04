@@ -469,4 +469,5 @@ VERIFY / NEXT:
 
 
 ## Quill — 2026-12-04 analog input threshold follow-up
-- IN PROGRESS (Quill): complete the fine-walk fix in `src/client/player_controller.gd`. The recent proportional speed helper is still gated by `_moving`'s 0.1 magnitude threshold, so small valid joystick output is discarded before movement. Add a shared predicate with a threshold below the joystick's post-deadzone output and deterministic tests. Preserve server authority, walk/sprint caps and animation displacement flow.
+- CODED — VERIFY (Quill): removed the second 0.1 input-magnitude gate in `PlayerController`; the movement loop now suppresses only numerical noise (`length_squared() <= 0.000001`). This lets small, valid post-deadzone joystick values reach the proportional speed calculation. Regression checks cover zero, noise, very small valid input and fine-walk activation. Commits: `c86db0b`, `f75b85f`.
+- VERIFY (Claude): run `ONLY=mobile_controls`, `ONLY=offline_runtime_integration`, then the full scene suite; on Android landscape confirm very slow thumb movement is controllable without idle drift or touch conflicts. No test/device result is claimed by Quill.
