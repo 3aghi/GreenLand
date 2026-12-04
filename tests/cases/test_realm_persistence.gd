@@ -33,14 +33,18 @@ func run(t: TestCtx) -> void:
 	var realm_b := "test_b_" + suffix
 	var account := "test_account_" + suffix
 	var op := "transfer_" + suffix
-	var source := {"world_seed": 44, "players": {"hero": {"id": "hero", "level": 12, "inv": {"wood": 8}}}, "nodes": {"n1": {"hp": 2}}, "structures": {}, "flags": {}}
-	var destination := {"world_seed": 44, "players": {}, "nodes": {}, "structures": {}, "flags": {}}
+	var source := {"world_seed": 44, "players": {"hero": {"id": "hero", "level": 12, "inv": {"wood": 8}}}, "nodes": {"n1": {"hp": 2}}, "structures": {}, "flags": {"realm_marker": "source"}}}
+	var destination := {"world_seed": 44, "players": {}, "nodes": {}, "structures": {}, "flags": {"realm_marker": "destination"}}}
 
 	t.check(RealmPersistence.save_realm(realm_a, source), "source realm snapshot persists")
 	t.check(RealmPersistence.save_realm(realm_b, destination), "destination realm snapshot persists")
 	var loaded := RealmPersistence.load_realm(realm_a)
 	t.eq(int(loaded.get("world_seed", 0)), 44, "realm snapshot round-trips")
 	t.eq(int(loaded["players"]["hero"]["level"]), 12, "portable player data survives save")
+	var loaded_destination := RealmPersistence.load_realm(realm_b)
+	t.eq(str(loaded.get("flags", {}).get("realm_marker", "")), "source", "source realm keeps its own mutable world state")
+	t.eq(str(loaded_destination.get("flags", {}).get("realm_marker", "")), "destination", "destination realm keeps independent mutable world state")
+	t.check(loaded.get("nodes", {}).has("n1") and loaded_destination.get("nodes", {}).is_empty(), "resource depletion/state does not leak between realms")
 
 	var first_claim := RealmPersistence.claim_home(account, realm_b, "home_1")
 	t.check(bool(first_claim.get("ok", false)), "account can claim its first home")
