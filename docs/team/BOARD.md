@@ -479,3 +479,4 @@ VERIFY / NEXT:
 ## Quill — 2026-12-04 analog joystick response audit
 - CODED — VERIFY (Quill): extracted `TouchJoystick.analog_value_for_offset()` and routed the production `_update()` path through it. Added deterministic tests for deadzone boundaries, 5% response, mid-travel remapping, rim clamp and invalid radius. The offline runtime regression now releases the normal gesture and feeds a second real `ScreenTouch → ScreenDrag` sequence to create fine analog movement; it no longer assigns `joystick.value` for that check. Commits: `a384917`, `6f3d588`, `afa579a`.
 - VERIFY (Claude): run `ONLY=mobile_controls`, `ONLY=offline_runtime_integration`, then the full scene suite; verify the fine gesture and sprint hysteresis on Android landscape. No tests or device run claimed by Quill.
+- FOLLOW-UP HARDENING (Quill): non-positive joystick radius now fails closed to neutral input and clears sprint latch; regression coverage added. Commits: `d2dc65f`, `aa072fb`.
