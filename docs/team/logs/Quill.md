@@ -679,3 +679,14 @@ COMMITS: `7d30bdf` (claim), `427a9e5` (runtime safety clamp), `becb12b` (regress
 VERIFICATION: Not run by Quill, per owner/team policy. Claude must run the focused camera regression and full `res://tests/run_tests_scene.tscn`; on Android landscape, inspect ridge approach/departure and confirm the immediate retract does not feel excessively abrupt. No Godot install/import, test, render, benchmark, APK, or device result is claimed.
 
 LIMITATION: This only addresses sampled terrain ridges. Camera-queryable 3D wall/ceiling collision remains blocked until Cedar/Atlas provide the real collider/layer/height contract; no false 3D collision support is claimed.
+
+
+## 2026-12-04 — Quill — analog locomotion precision
+
+DONE (CODED): Removed the artificial 0.45 minimum joystick movement multiplier from PlayerController. TouchJoystick already applies a radial deadzone and emits a normalized 0..1 analog vector; clamping its magnitude upward made the avatar jump to 45% of the selected walk/sprint/mount/etc. speed immediately after the deadzone. PlayerController now maps stick magnitude proportionally to the selected movement cap, preserving fine control near the deadzone while keeping the existing top-speed caps, sprint latch, server movement commands, and displacement-driven animation path unchanged.
+
+TEST COVERAGE ADDED: `tests/cases/test_mobile_controls.gd` now checks zero, small, half, full and over-range magnitudes against the movement speed helper. This is authored coverage only, not an executed test result.
+FILES: `src/client/player_controller.gd`, `tests/cases/test_mobile_controls.gd`, `docs/team/BOARD.md`, this log.
+COMMITS: `49046ab` (claim), `330626c` (controller), `86fafb9` (regression coverage).
+
+VERIFY (Claude): run `ONLY=mobile_controls` and `ONLY=locomotion_distance_driven`, then full `res://tests/run_tests_scene.tscn`; on Android landscape, verify slow thumb movement starts gently, the walk/sprint transition remains intentional, and joystick/camera/action fingers do not conflict. No test, Godot import, benchmark, APK, or device result is claimed by Quill.
