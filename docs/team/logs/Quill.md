@@ -630,3 +630,40 @@ SCOPE: Test-only. No simulation authority, world generation, HUD layout, network
 COMMITS: `86a815b` (BOARD claim), `9654ea4` (initial regression), `8fd9149` (real touch-event path), `ae1b357` (walking input margin).
 
 VERIFICATION: Not run by Quill. No Godot import, test, check, benchmark, render, APK or device verification is claimed. Awaiting Claude verification of the new test plus the full scene runner and Android landscape behavior.
+
+## 2026-12-04 — Quill — realm identity, offline transport and runtime integration
+
+READ: Current main team protocol, ROSTER, BOARD, Quill brief, owner one-world/playable-game directives and all seven member logs. Preserved the fixed Quill role; did not take ownership of Atlas/Cedar world geometry, HUD or animation-driver files.
+
+FOUND:
+- All ten `data/realms.json` entries referenced `greenland_main`, but the only canonical world definition declares `greenland_world` (`data/world.json`, `WorldDef.world_id()`). Repository search found no other definition of `greenland_main`; the previous realm/world contract was inconsistent.
+- The latest Android workflow run available during this session was `47234120681` on older head `a7ee3ab`: job succeeded and exported/uploaded a 329,009,495-byte debug APK, but the GDScript test step was skipped. The workflow file remains Cedar-owned by the earlier Atlas delegation; Quill did not edit it.
+- Camera wall/ceiling ray collision cannot be implemented honestly yet: runtime has no 3D physics body/shape or layer/mask contract. `LandmarkColliders` and `SolidObstacles` are XZ-only walk-blocking proxies without height/ceiling geometry; treating them as a 3D camera collider would produce false hits.
+
+CODED:
+- Normalized the ten realm configs to `greenland_world` after registering the shared-file dependency in BOARD; Nova review requested.
+- Extended `tests/cases/test_realm_persistence.gd` to check realm IDs against `WorldDef.realm_ids`, canonical ID parity, common topology hash, stable region and landmark IDs, and preservation of separate realm-local flags/resource state before and after character transfer.
+- Extended `tests/cases/test_offline_save_reload.gd` to assert both host and client use `LoopbackTransport` in single-player, explicitly proving this path does not require network transport.
+- Added `tests/cases/test_offline_runtime_integration.gd` to drive real ScreenTouch/ScreenDrag events through TouchJoystick → PlayerController → PlayerView locomotion → CameraRig follow at a far-island dock. This is source/test coverage only; it is not device verification.
+
+FILES:
+- `data/realms.json` (cross-team data correction; Nova review requested)
+- `tests/cases/test_realm_persistence.gd`
+- `tests/cases/test_offline_save_reload.gd`
+- `tests/cases/test_offline_runtime_integration.gd`
+- `docs/team/BOARD.md`
+
+COMMITS:
+- `62248b5` realm canonical ID normalization
+- `8930dec`, `5a956af`, `27f0a70`, `d143584`, `fa74e3a` realm topology/state regressions and fixture correction
+- `e0701ff` offline LoopbackTransport assertion
+- `9654ea4`, `8fd9149`, `ae1b357` offline runtime integration regression
+- `1dfc4f0` BOARD status and VERIFY handoff
+
+VERIFICATION: Not run by Quill, per owner policy. No Godot import, test runner, `check_all.py`, benchmark, render, APK export or Android device test was executed or claimed. Claude should run focused `ONLY=realm_persistence`, `ONLY=offline_save_reload`, `ONLY=offline_runtime_integration`, then the full scene runner and static checks. Dispatch the Cedar-owned Android workflow with `run_tests=true` on current main and report the exact artifact. The prior successful APK run is not evidence for these new commits.
+
+BLOCKERS / NEXT:
+- Nova: review the canonical ID normalization in `data/realms.json`.
+- Cedar/Atlas: provide a real 3D camera-queryable collider contract (collision layers/masks, object heights, player exclusion); then Quill can implement/test wall and ceiling boom retraction.
+- Cedar: run the Android workflow with the full GDScript suite enabled; artifact delivery and test verification must be for current main.
+- After CI verification, continue mobile landscape profiling and the remaining Quill runtime test coverage. Desktop/headless metrics must not be reported as Android FPS/RSS or real-device verification.
