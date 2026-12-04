@@ -13,6 +13,9 @@ func run(t: TestCtx) -> void:
 	_pump_offline(12)
 	t.eq(Game.mode, Game.Mode.SINGLE_PLAYER, "test session is offline single-player")
 	t.check(Game.host != null and Game.client != null, "offline host and loopback client exist")
+	if Game.host != null and Game.client != null:
+		t.check(Game.host.transport is LoopbackTransport and Game.client.transport is LoopbackTransport,
+			"offline single-player uses only the in-process loopback transport (no network dependency)")
 	if Game.host == null or Game.client == null:
 		Game.stop()
 		Game.current_slot = old_slot
