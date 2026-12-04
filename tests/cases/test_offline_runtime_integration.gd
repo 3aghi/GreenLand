@@ -119,9 +119,26 @@ func _test_offline_control_view_camera_chain(t: TestCtx) -> void:
 	t.check(rig._smoothed.distance_to(controller.predicted_position) < start.distance_to(controller.predicted_position),
 		"camera smoothing advances toward the moving far-world player")
 
-	# A barely-deflected thumb is already outside TouchJoystick's radial deadzone.
-	# It must reach the same live controller path instead of being discarded by a second threshold.
-	joystick.value = Vector2(0.0, -0.05)
+	# Release the normal walking touch, then test fine movement through a fresh raw touch gesture.
+	# This exercises the joystick's real radial response curve instead of assigning its output directly.
+	var touch_end := InputEventScreenTouch.new()
+	touch_end.index = TEST_FINGER
+	touch_end.position = touch_origin + Vector2(0.0, -64.0)
+	touch_end.pressed = false
+	joystick._input(touch_end)
+	var fine_touch_start := InputEventScreenTouch.new()
+	fine_touch_start.index = TEST_FINGER
+	fine_touch_start.position = touch_origin
+	fine_touch_start.pressed = true
+	joystick._input(fine_touch_start)
+	var fine_offset := TouchJoystick.MOVE_DEADZONE + (1.0 - TouchJoystick.MOVE_DEADZONE) * 0.05
+	var fine_touch_drag := InputEventScreenDrag.new()
+	fine_touch_drag.index = TEST_FINGER
+	fine_touch_drag.position = touch_origin + Vector2(0.0, -joystick.radius * fine_offset)
+	fine_touch_drag.relative = fine_touch_drag.position - touch_origin
+	joystick._input(fine_touch_drag)
+	t.check(is_equal_approx(joystick.value.length(), 0.05),
+		"real fine touch gesture produces five-percent post-deadzone joystick output")
 	var fine_start := controller.predicted_position
 	for _frame in CONTROL_FRAMES:
 		controller._process(FRAME_DT)
