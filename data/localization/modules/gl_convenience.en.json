@@ -4,8 +4,5 @@
  "item.titan_charm": "Titan's Charm",
  "item.spring_flask": "Spring Flask",
  "toast.recall_started": "Channelling... stand still for {0} seconds.",
- "toast.recall_cancelled": "The recall was interrupted.",
- "error.war_mode": "You cannot recall while in war mode.",
- "error.in_combat": "You cannot recall right after a fight.",
- "error.already_casting": "You are already channelling."
+ "toast.recall_cancelled": "The recall was interrupted."
 }

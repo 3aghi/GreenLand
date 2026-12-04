@@ -18,6 +18,8 @@ var jump_button: RoundButton
 var sprint_button: RoundButton
 var mount_button: RoundButton
 var camera_button: RoundButton
+var pickup_button: RoundButton      # shows next to your own parked boat / car / airship: fold it back into its kit
+var _pickup_id := ""
 var skill_a: RoundButton
 var skill_b: RoundButton
 var _target: Dictionary = {}
@@ -88,6 +90,11 @@ func _build() -> void:
 	mount_button.fill = Color(0.30, 0.30, 0.34, 0.60)
 	mount_button.ring = Color(0.85, 0.85, 0.9, 0.7)
 	mount_button.pressed.connect(_on_mount)
+	pickup_button = _make("drop", 40.0, Vector2(-232.0, -432.0), false)
+	pickup_button.fill = Color(0.20, 0.32, 0.40, 0.75)
+	pickup_button.ring = Color(0.7, 0.95, 1.0, 0.9)
+	pickup_button.visible = false
+	pickup_button.pressed.connect(func(): client.send_command({"type": Ids.CMD_VESSEL_PICKUP, "structure_id": _pickup_id}))
 	camera_button = _make("eye", 22.0, Vector2(-318.0, -396.0), false)
 	camera_button.fill = Color(0.30, 0.30, 0.34, 0.50)
 	camera_button.ring = Color(0.85, 0.85, 0.9, 0.6)
@@ -110,7 +117,24 @@ func _refresh_skill_icons() -> void:
 		b.kind = str(def.get("icon", "burst"))
 		b.queue_redraw()
 
+## The pick-up button appears only on foot, next to your own empty vessel.
+func _update_pickup() -> void:
+	_pickup_id = ""
+	if client != null and client.connected:
+		var me: Dictionary = client.mirror.players.get(client.player_id, {})
+		if str(me.get("vessel_id", "")).is_empty() and str(me.get("on_vessel", "")).is_empty():
+			var pos: Vector3 = me.get("pos", Vector3.ZERO)
+			for sid in client.mirror.structures:
+				var st: Dictionary = client.mirror.structures[sid]
+				if str(st.get("owner", "")) != client.player_id or not VesselDeck.is_vessel(Game.data, st): continue
+				var sp: Vector3 = st.get("pos", Vector3.ZERO)
+				if Vector2(sp.x - pos.x, sp.z - pos.z).length() <= Rules.INTERACT_REACH + float(VesselDeck.def_of(Game.data, st).get("radius", 2.0)):
+					_pickup_id = str(sid)
+					break
+	if pickup_button != null: pickup_button.visible = not _pickup_id.is_empty()
+
 func _process(_delta: float) -> void:
+	if Engine.get_process_frames() % 15 == 0: _update_pickup()
 	if _charge_from_ms >= 0 and attack_button != null:
 		attack_button.progress = clampf(float(Time.get_ticks_msec() - _charge_from_ms) / 1000.0 / CHARGE_S, 0.0, 1.0)
 		attack_button.progress_color = Color(1.0, 0.8, 0.3, 0.95) if attack_button.progress >= 1.0 else Color(0.6, 0.9, 1.0, 0.8)

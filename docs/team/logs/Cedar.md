@@ -314,3 +314,8 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## Convenience items (2026-12-03)
 - home_stone: reusable recall to the bound bed/home, 5 s channel (moving > 1.5 m or being hurt cancels), 10 min cooldown. Recall (stone AND scroll) is refused in war mode / arming / within 15 s of being attacked (no PvP escape button).
 - porter_charm (+60) / titan_charm (+160): best charm in the backpack raises carry capacity. spring_flask: 24-sip canteen (from large_waterskin). Module gl_convenience (items+recipes+fa/en). Tests: test_convenience.gd.
+
+## Cedar — ممیزی بن‌بست‌ها
+- دکمهٔ «جمع‌کردن وسیله» کنار وسیلهٔ خودی (CMD_VESSEL_PICKUP) در action_buttons_ui اضافه شد.
+- ماژول gl_reject: متن fa/en برای ~۱۰۰ کد خطای قابل‌نمایش (reject.*)؛ کلیدهای اشتباه error.* حذف شد.
+- تست: ۱۳۳۶۱ پاس، check_all/language/validate OK. روی گوشی واقعی تأیید نشده.
