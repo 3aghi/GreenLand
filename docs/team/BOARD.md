@@ -222,6 +222,7 @@
 - TODO P1 بنچ واقعی Android landscape (RAM/RSS، GPU، frame pacing و لمس)؛ به دستگاه و Claude/Godot نیاز دارد.
 
 ## صف تأیید (VERIFY) — GPTها اینجا می‌نویسند، Claudeها اجرا می‌کنند
+- VERIFY (Quill, 2026-12-04): commit `ae1b3570a529aade4790b7f6121d6c6009f43c5f` — import, focused `ONLY=offline_runtime_integration` scene-runner execution, then full `res://tests/run_tests_scene.tscn` and `python3 tools/check_all.py`. Inspect `test_offline_runtime_integration.gd` alongside `test_far_world_runtime.gd` and `test_mobile_controls.gd`; confirm the remote dock safe-point fixture, real ScreenTouch/ScreenDrag → joystick output, 2.4 m/s walk state, PlayerView/controller position agreement and CameraRig follow. Export APK and visually/device-check Android landscape; GPT did not execute any checks.
 - VERIFY (Quill, 2026-11-18): all content model coverage — run `res://tests/run_tests_scene.tscn`; focus `test_content_model_coverage.gd`; report exact count/failures for resource_nodes, creatures, buildings and items. Quill did not execute the test.
 - VERIFY (Quill, 2026-11-18): offline save/reload integration — run `res://tests/run_tests_scene.tscn`; focus `test_offline_save_reload.gd`; confirm temporary slot cleanup and fresh SINGLE_PLAYER restore from disk.
 - VERIFY (Quill, 2026-11-18): far-world streaming benchmark — run `godot --headless --path . res://tools/bench/streaming_bench.tscn -- 6`; capture low/medium/high output exactly. Report it as desktop/headless frame-wait + engine static-memory telemetry, not Android RSS/GPU/FPS.
