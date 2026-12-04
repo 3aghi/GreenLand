@@ -16,6 +16,11 @@ func run(t: TestCtx) -> void:
 	var expected_topology_hash := canonical_world.topology_hash()
 	var expected_region_ids := _sorted_ids(canonical_world.regions())
 	var expected_landmark_ids := _sorted_ids(canonical_world.landmarks())
+	var configured_realm_ids: Array = realms.keys()
+	configured_realm_ids.sort()
+	var canonical_realm_ids: Array = canonical_world.realm_ids().duplicate()
+	canonical_realm_ids.sort()
+	t.eq(configured_realm_ids, canonical_realm_ids, "realm directory and canonical world expose the same realm IDs")
 	for realm_id in realms:
 		var realm_config: Dictionary = realms[realm_id]
 		t.eq(str(realm_config.get("canonical_world_id", "")), canonical_world.world_id(),
