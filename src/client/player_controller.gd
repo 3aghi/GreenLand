@@ -66,6 +66,11 @@ func _movement_input() -> Vector2:
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): input_dir.y += 1.0
 	return input_dir.limit_length(1.0)
 
+## Preserve true analog precision: the stick already removes its deadzone, so do not impose
+## a minimum speed that makes the avatar jump to a brisk pace on the first tiny thumb movement.
+static func speed_for_input(top_speed: float, input_magnitude: float) -> float:
+	return maxf(top_speed, 0.0) * clampf(input_magnitude, 0.0, 1.0)
+
 func _process(delta: float) -> void:
 	if client == null or not client.connected or local_view == null or not is_instance_valid(local_view): return
 	var input_dir := _movement_input()
@@ -82,7 +87,7 @@ func _process(delta: float) -> void:
 		var top_speed := float(VesselDeck.def_of(Game.data, drive).get("speed", 6.0)) * 0.97 if not drive.is_empty() else Rules.BOAT_SPEED * 0.97 if _is_sailing() else DiveSystem.CLIENT_SPEED if _is_diving() else mount_speed if mount_speed > 0.0 else (SPRINT_SPEED if (sprint_on or (joystick != null and joystick.sprint_latched)) else WALK_SPEED)
 		if client.mirror.players.get(client.player_id, {}).get("effects", {}).has("swift"): top_speed *= Rules.SWIFT_MULT
 		if not _is_sailing() and drive.is_empty(): top_speed *= Encumbrance.speed_mult(Game.data, client.mirror.players.get(client.player_id, {}))
-		speed = top_speed * clampf(input_dir.length(), 0.45, 1.0)
+		speed = speed_for_input(top_speed, input_dir.length())
 		_step(direction * speed * delta)
 		facing_yaw = atan2(-direction.x, -direction.z)
 	_update_dive_vertical(delta)
