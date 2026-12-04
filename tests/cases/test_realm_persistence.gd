@@ -10,7 +10,23 @@ func run(t: TestCtx) -> void:
 	for realm_id in realms:
 		canonical_worlds[str(realms[realm_id].get("canonical_world_id", ""))] = true
 	t.eq(canonical_worlds.size(), 1, "all ten realm entries share one canonical world topology")
-	t.check(canonical_worlds.has("greenland_main"), "realm directory points to GreenLand canonical world")
+	t.check(canonical_worlds.has("greenland_world"), "realm directory points to the canonical WorldDef world ID")
+	var canonical_world := WorldDef.load_default()
+	t.eq(canonical_world.world_id(), "greenland_world", "canonical world definition has the stable world ID")
+	var expected_topology_hash := canonical_world.topology_hash()
+	var expected_region_ids := _sorted_ids(canonical_world.regions())
+	var expected_landmark_ids := _sorted_ids(canonical_world.landmarks())
+	for realm_id in realms:
+		var realm_config: Dictionary = realms[realm_id]
+		t.eq(str(realm_config.get("canonical_world_id", "")), canonical_world.world_id(),
+			"realm %s resolves to the actual canonical world ID" % str(realm_id))
+		var realm_world := WorldDef.load_default()
+		t.eq(realm_world.topology_hash(), expected_topology_hash,
+			"realm %s loads the same canonical topology" % str(realm_id))
+		t.eq(_sorted_ids(realm_world.regions()), expected_region_ids,
+			"realm %s preserves all authored region IDs" % str(realm_id))
+		t.eq(_sorted_ids(realm_world.landmarks()), expected_landmark_ids,
+			"realm %s preserves all authored landmark IDs" % str(realm_id))
 
 	var suffix := str(Time.get_ticks_usec())
 	var realm_a := "test_a_" + suffix
@@ -102,3 +118,10 @@ static func _cleanup_file(path: String) -> void:
 	var absolute := ProjectSettings.globalize_path(path)
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(absolute)
+
+static func _sorted_ids(entries: Array) -> Array:
+	var ids: Array = []
+	for entry in entries:
+		ids.append(str(entry.get("id", "")))
+	ids.sort()
+	return ids
