@@ -9,6 +9,10 @@ func run(t: TestCtx) -> void:
 	t.check(is_equal_approx(PlayerController.speed_for_input(5.0, 0.5), 2.5), "half stick deflection produces half the selected movement speed")
 	t.check(is_equal_approx(PlayerController.speed_for_input(5.0, 1.0), 5.0), "full stick deflection reaches the selected movement speed cap")
 	t.check(is_equal_approx(PlayerController.speed_for_input(5.0, 1.5), 5.0), "movement input cannot exceed the selected speed cap")
+	t.check(not PlayerController.has_movement_input(Vector2.ZERO), "neutral stick is not treated as movement")
+	t.check(not PlayerController.has_movement_input(Vector2(0.0005, 0.0)), "numerical input noise is ignored")
+	t.check(PlayerController.has_movement_input(Vector2(0.002, 0.0)), "very small valid analog input is not discarded by a second deadzone")
+	t.check(PlayerController.has_movement_input(Vector2(0.05, 0.0)), "fine walking input reaches the movement loop")
 
 	UiKit.reset()
 	var joystick := TouchJoystick.new()
