@@ -620,3 +620,13 @@ NEXT: Claude should run the baker with Godot 4.7.2 under Xvfb after importing GL
 - Model-specific impostor sprite center now uses the imported model's AABB center; pixel size uses `WorldLod.model_atlas_span`, the same helper as the baker. Added a per-model AABB cache so thousands of repeated instances do not recalculate mesh bounds.
 - Baker SubViewport now owns an isolated `World3D`, uses orthographic KEEP_HEIGHT and the same camera span helper; it freezes idle animation pose before capturing frames. Added parser coverage for the baker and direction-frame regression checks.
 - Code head `dfcc359` includes these corrections. CI run `43728971013` is still in progress at the time of this note; do not call the latest head verified until it finishes.
+
+## 2026-12-04 — Quill — offline runtime control-to-camera integration
+
+DONE (CODED): Added `tests/cases/test_offline_runtime_integration.gd` as a new scene-runner regression. It starts the real SINGLE_PLAYER loopback session, locates a generated remote-island dock, selects a safe inland point, feeds actual ScreenTouch/ScreenDrag events through the existing TouchJoystick, and advances the existing PlayerController → PlayerView locomotion → CameraRig follow chain. It checks movement, walk-state activation, avatar/prediction synchronization and camera-target convergence.
+
+SCOPE: Test-only. No simulation authority, world generation, HUD layout, networking implementation, economy, asset, or other agent-owned implementation file changed. Uses the existing runtime classes and APIs; does not add a parallel controller or camera.
+
+COMMITS: `86a815b` (BOARD claim), `9654ea4` (initial regression), `8fd9149` (real touch-event path), `ae1b357` (walking input margin).
+
+VERIFICATION: Not run by Quill. No Godot import, test, check, benchmark, render, APK or device verification is claimed. Awaiting Claude verification of the new test plus the full scene runner and Android landscape behavior.
