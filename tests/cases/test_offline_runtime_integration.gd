@@ -88,8 +88,8 @@ func _test_offline_control_view_camera_chain(t: TestCtx) -> void:
 	joystick._input(touch_start)
 	var touch_drag := InputEventScreenDrag.new()
 	touch_drag.index = TEST_FINGER
-	touch_drag.position = touch_origin + Vector2(0.0, -50.0)
-	touch_drag.relative = Vector2(0.0, -50.0)
+	touch_drag.position = touch_origin + Vector2(0.0, -64.0)
+	touch_drag.relative = Vector2(0.0, -64.0)
 	joystick._input(touch_drag)
 	t.check(joystick.value.length() > 0.5 and not joystick.sprint_latched,
 		"real touch events produce a walking joystick vector without engaging sprint")
