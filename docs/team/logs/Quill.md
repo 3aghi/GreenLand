@@ -690,3 +690,13 @@ FILES: `src/client/player_controller.gd`, `tests/cases/test_mobile_controls.gd`,
 COMMITS: `49046ab` (claim), `330626c` (controller), `86fafb9` (regression coverage).
 
 VERIFY (Claude): run `ONLY=mobile_controls` and `ONLY=locomotion_distance_driven`, then full `res://tests/run_tests_scene.tscn`; on Android landscape, verify slow thumb movement starts gently, the walk/sprint transition remains intentional, and joystick/camera/action fingers do not conflict. No test, Godot import, benchmark, APK, or device result is claimed by Quill.
+
+
+## 2026-12-04 — Quill — remove the hidden second analog deadzone
+AUDIT: The previous proportional speed fix was incomplete: `PlayerController._process()` still set `_moving` only when input magnitude exceeded 0.1. The joystick had already applied its radial deadzone and emitted a valid 0..1 analog vector, so the movement loop discarded the lowest 10% of that valid range.
+DONE: Added pure `PlayerController.has_movement_input()` with a tiny numerical-noise threshold (squared magnitude > 0.000001) and used it for the movement-loop gate. The existing proportional `speed_for_input()` now receives all meaningful post-deadzone analog values. Added regression checks for neutral input, sub-threshold noise, very small valid input and fine-walk activation.
+FILES: `src/client/player_controller.gd`, `tests/cases/test_mobile_controls.gd`, `docs/team/BOARD.md`, this log.
+COMMITS: `d9d3ed6` (claim), `c86db0b` (controller), `f75b85f` (regression coverage).
+TESTS: Not run by Quill; owner policy assigns Godot/test execution to Claude. CI and Android landscape touch verification remain required. No runtime/device result is claimed.
+LIMITS: This removes the redundant client-side threshold; the joystick's intentional radial deadzone and server-side movement validation remain unchanged.
+NEXT: Claude — run `ONLY=mobile_controls`, `ONLY=offline_runtime_integration`, then the full scene suite; verify very slow thumb movement on Android landscape and confirm no accidental drift.
