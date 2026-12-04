@@ -708,3 +708,11 @@ COMMITS: `e65c15a` (integration coverage), `5029653` (inland test direction).
 TESTS: Not executed by Quill; Claude verification remains required.
 
 FOLLOW-UP FINDING / HANDOFF TO ATLAS: `src/client/player_view.gd` currently starts locomotion only above `MOVE_START_SPEED = 0.6` m/s (stops below 0.25 m/s). A 0.05 stick vector at the normal 2.4 m/s walk cap yields roughly 0.12 m/s, so the controller now moves but PlayerView may still render idle. Atlas owns humanoid locomotion; this was recorded in BOARD for a slow-walk gait/threshold adjustment. Quill did not modify Atlas-owned source.
+
+
+## 2026-12-04 — Quill — deterministic joystick response and real fine-touch path
+AUDIT: The earlier slow-walk integration regression assigned `joystick.value` directly, so it validated the controller but bypassed the radial touch response itself. Extracted the production joystick curve into `TouchJoystick.analog_value_for_offset(offset, radius, deadzone)` and made `_update()` use that exact helper. It preserves the radial deadzone, maps the remaining travel continuously to 0..1, clamps beyond the physical rim, and safely returns zero for invalid radii. Sprint hysteresis and touch ownership are unchanged.
+REGRESSION: `test_mobile_controls.gd` now checks neutral/inside/exact deadzone, five-percent post-deadzone output, smooth half travel, rim clamping, invalid radius and that fine output passes the controller movement predicate. `test_offline_runtime_integration.gd` now releases the ordinary touch, creates a second raw ScreenTouch/ScreenDrag at 5% post-deadzone deflection, and verifies that the live offline controller moves by a controlled amount.
+FILES: `src/ui/virtual_joystick.gd`, `tests/cases/test_mobile_controls.gd`, `tests/cases/test_offline_runtime_integration.gd`, `docs/team/BOARD.md`, this log.
+COMMITS: `a384917` (response helper), `6f3d588` (curve tests), `afa579a` (raw touch integration).
+TESTS: Not run by Quill; owner policy assigns Godot execution/import/render/device checks to Claude. Required: focused mobile controls + offline runtime integration, full scene suite and Android landscape manual touch check. No pass or device result is claimed.
