@@ -32,7 +32,7 @@ func run(t: TestCtx) -> void:
 	var ai := _resident(sim)
 	t.check(ai != "", "AI 3AGHI joins a new world")
 	t.eq(sim.world.players[ai]["name"], "AI 3AGHI", "name")
-	t.check(str(sim.world.players[ai]["outfit"]).begins_with("hero_") and ["hero_kuro", "hero_yuna", "hero_mika", "hero_rin"].has(str(sim.world.players[ai]["outfit"])), "uses one of the four main characters (%s)" % sim.world.players[ai]["outfit"])
+	t.check(str(sim.world.players[ai]["outfit"]).begins_with("hero_") and ["hero_lyra"].has(str(sim.world.players[ai]["outfit"])), "uses one of the four main characters (%s)" % sim.world.players[ai]["outfit"])
 	_run(sim, 60)
 	t.eq(AiBrain.table(sim).size(), 1, "joins only once")
 	var sim_none := _world(false)

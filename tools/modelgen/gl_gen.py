@@ -142,14 +142,14 @@ def export_glb(path, objects):
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True, export_yup=True, export_skins=True,
         export_animations=False, export_apply=False, export_vertex_color='ACTIVE', export_active_vertex_color_when_no_material=True)
 
-def preview(path, yaw_deg=0, size=640, target=(0, 0, 0.9), dist=4.2, lens=50):
+def preview(path, yaw_deg=0, size=640, target=(0, 0, 0.9), dist=4.2, lens=50, elev=0.35):
     sc = bpy.context.scene
     for o in list(bpy.data.objects):
         if o.type in ('CAMERA', 'LIGHT'): bpy.data.objects.remove(o)
     bpy.ops.object.light_add(type='SUN'); s = bpy.context.object; s.data.energy = 3.5; s.rotation_euler = (0.8, 0.1, math.radians(35 + yaw_deg))
     bpy.ops.object.light_add(type='SUN'); f = bpy.context.object; f.data.energy = 1.0; f.rotation_euler = (1.2, 0, math.radians(215 + yaw_deg))
     a = math.radians(yaw_deg)
-    cam_loc = Vector(target) + Vector((math.sin(a) * dist, -math.cos(a) * dist, 0.35))
+    cam_loc = Vector(target) + Vector((math.sin(a) * dist, -math.cos(a) * dist, elev))
     bpy.ops.object.camera_add(location=cam_loc); cam = bpy.context.object; cam.data.lens = lens
     cam.rotation_euler = (Vector(target) - cam_loc).to_track_quat('-Z', 'Y').to_euler(); sc.camera = cam
     w = bpy.data.worlds.new("w"); w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (0.78, 0.86, 0.95, 1); sc.world = w

@@ -22,7 +22,7 @@ const DISENGAGE_RANGE := 70.0
 const POWER_SLOTS := ["weapon", "chest", "legs", "head", "feet"]
 const HOME_PLAN := ["campfire", "hut", "bed", "crop_field"]
 const ACTIVITIES := ["gather", "hunt", "fish", "farm", "mine", "explore", "tame"]
-const HEROES := {"kuro": "male", "yuna": "female", "mika": "female", "rin": "female"}
+const HEROES := {"lyra": "female"}
 const NAME := "AI 3AGHI"
 
 static func new_state_extras() -> Dictionary:

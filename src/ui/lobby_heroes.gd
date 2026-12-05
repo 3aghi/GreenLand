@@ -10,24 +10,9 @@ extends RefCounted
 const CUSTOM := "custom"
 const HEIGHT := 1.78
 
+## Lyra is the only playable character for now (male/female both use her); the player customises her skin tone.
 const HEROES := [
-	{"id": "custom", "name": "Custom Hero", "fa": "قهرمان دلخواه", "path": ""},
-	{"id": "kuro", "name": "Kuro", "fa": "کورو", "path": "", "owner": true},
-	{"id": "yuna", "name": "Yuna", "fa": "یونا", "path": "", "owner": true},
-	{"id": "mika", "name": "Mika", "fa": "میکا", "path": "", "owner": true},
-	{"id": "rin", "name": "Rin", "fa": "رین", "path": "", "owner": true},
-	{"id": "hanieh", "name": "Hanieh", "fa": "هانیه", "path": "", "owner": true},
-	{"id": "aria", "name": "Aria", "fa": "آریا", "path": "", "owner": true},
-	{"id": "selene", "name": "Selene", "fa": "سلنه", "path": "", "owner": true},
-	{"id": "adventurer", "name": "Adventurer", "fa": "ماجراجو", "path": "res://assets/models/heroes/adventurer.glb"},
-	{"id": "witch", "name": "Moon Witch", "fa": "جادوگر ماه", "path": "res://assets/models/heroes/witch.glb"},
-	{"id": "medieval", "name": "Knight Lady", "fa": "بانوی شوالیه", "path": "res://assets/models/heroes/medieval.glb"},
-	{"id": "punk", "name": "Street Rogue", "fa": "یاغی خیابان", "path": "res://assets/models/heroes/punk.glb"},
-	{"id": "sci_fi_character", "name": "Star Pilot", "fa": "خلبان ستاره", "path": "res://assets/models/heroes/sci_fi_character.glb"},
-	{"id": "soldier", "name": "Vanguard", "fa": "پیشرو", "path": "res://assets/models/heroes/soldier.glb"},
-	{"id": "suit", "name": "Noble Envoy", "fa": "فرستادهٔ اشراف", "path": "res://assets/models/heroes/suit.glb"},
-	{"id": "worker", "name": "Builder", "fa": "سازنده", "path": "res://assets/models/heroes/worker.glb"},
-	{"id": "animated_woman", "name": "Wanderer", "fa": "سرگردان", "path": "res://assets/models/heroes/animated_woman.glb"},
+	{"id": "lyra", "name": "Lyra", "fa": "لیرا", "path": "", "owner": true},
 ]
 
 ## Gender of the ready-made (non-owner) heroes; owner heroes read theirs from OwnerHeroes; "custom" shows for both.
@@ -38,6 +23,7 @@ static func gender_of(index: int) -> String:
 	var e := entry(index)
 	var id := str(e["id"])
 	if id == CUSTOM: return "both"
+	if id == "lyra": return "both"
 	if bool(e.get("owner", false)): return OwnerHeroes.gender_of(id)
 	return str(MODEL_GENDER.get(id, "female"))
 

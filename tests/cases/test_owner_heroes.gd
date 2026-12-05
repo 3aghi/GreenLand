@@ -6,11 +6,11 @@ const BONES := ["root", "pelvis", "spine", "chest", "neck", "head", "hair", "arm
 	"leg_l", "shin_l", "foot_l", "leg_r", "shin_r", "foot_r", "skirt_f", "skirt_b", "skirt_l", "skirt_r"]
 
 func run(t) -> void:
-	t.check(OwnerHeroes.ids().size() == 7, "seven heroes registered (kuro, yuna, mika, rin, hanieh + owner-supplied aria, selene)")
-	t.check(OwnerHeroes.default_id("male") == "kuro" and OwnerHeroes.default_id("female") == "yuna", "defaults: Kuro male, Yuna female")
-	t.check(OwnerHeroes.id_from_outfit("hero_mika") == "mika" and OwnerHeroes.id_from_outfit("starter") == "", "outfit id parsing")
-	var dec := CharacterLook.decode(CharacterLook.encode(OwnerHeroes.outfit_for("rin"), {"hair_style": 1}))
-	t.check(str(dec["outfit"]) == "hero_rin", "hero outfit survives the network string")
+	t.check(OwnerHeroes.ids().size() == 1, "only Lyra is registered for now")
+	t.check(OwnerHeroes.default_id("male") == "lyra" and OwnerHeroes.default_id("female") == "lyra", "default: Lyra for both genders")
+	t.check(OwnerHeroes.id_from_outfit("hero_lyra") == "lyra" and OwnerHeroes.id_from_outfit("starter") == "", "outfit id parsing")
+	var dec := CharacterLook.decode(CharacterLook.encode(OwnerHeroes.outfit_for("lyra"), {"hair_style": 1}))
+	t.check(str(dec["outfit"]) == "hero_lyra", "hero outfit survives the network string")
 	for id in OwnerHeroes.ids():
 		t.check(OwnerHeroes.available(id), "%s: glb is present" % id)
 		var c := OwnerHeroes.build(id)

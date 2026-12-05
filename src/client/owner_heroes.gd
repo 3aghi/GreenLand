@@ -1,11 +1,10 @@
 # STATUS: DONE
 # PHASE: 9
 # DEPENDS: client/animation_driver.gd, client/rig_sync.gd, assets/characters/owner/*.glb
-# SPEC: The four playable heroes: VRoid / VRM sample anime humanoids kuro (male), yuna, mika, rin (female); sources and
-#   licences in source_assets/model_library/vroid_samples. Registry + loader: every GLB is a skinned VRM humanoid (J_Bip_*
+# SPEC: The playable hero(es): skinned VRM-rigged humanoids. Registry + loader: every GLB is a skinned VRM humanoid (J_Bip_*
 #   bones, T-pose). build() wraps one in the same "parts" proxy layout the procedural characters use and RigSync retargets
 #   the driver's rotations onto the VRM bones (arms hung down from the T-pose), so AnimationDriver / PlayerView animate it
-#   unchanged (IK gait, attacks, emotes ...). Outfit id form: "hero_<id>". Defaults: kuro (male), yuna (female).
+#   unchanged (IK gait, attacks, emotes ...). Outfit id form: "hero_<id>". Only Lyra (our own base woman) is registered for now.
 class_name OwnerHeroes
 extends RefCounted
 
@@ -17,25 +16,7 @@ const HEROES := [
 	# player's slider (material "*_skin" is multiplied by the tone), the ponytail is a separate GLB, and J_Sec_* bones jiggle (see RigSync.springs).
 	{"id": "lyra", "emote": "curtsy", "gender": "female", "name": "Lyra", "fa": "لیرا", "file": "lyra.glb", "height": 1.70, "vrm": true, "flip": false,
 		"hair": "lyra_hair_ponytail.glb", "springs": true, "skin_tone": true,
-		"gait": {"stride": 0.97, "pelvis_yaw": 1.2, "pelvis_roll": 1.25, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.3, "move_amp": 0.95}},
-	{"id": "selene", "heavy": true, "emote": "curtsy", "gender": "female", "name": "Selene", "fa": "سلنه", "file": "selene.glb", "height": 1.72, "vrm": true, "flip": true,
-		"gait": {"stride": 1.0, "pelvis_yaw": 1.0, "pelvis_roll": 1.0, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.0, "move_amp": 1.0}},
-	{"id": "aria", "heavy": true, "emote": "curtsy", "gender": "female", "name": "Aria", "fa": "آریا", "file": "aria.glb", "height": 1.7, "vrm": true, "flip": true,
-		"gait": {"stride": 1.0, "pelvis_yaw": 1.0, "pelvis_roll": 1.0, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.0, "move_amp": 1.0}},
-	{"id": "kuro", "emote": "flex", "gender": "male", "name": "Kuro", "fa": "کورو", "file": "kuro.glb", "height": 1.78, "vrm": true, "flip": false,
-		"gait": {"stride": 1.06, "pelvis_yaw": 0.8, "pelvis_roll": 0.75, "torso_yaw": 1.0, "arm": 1.05, "elbow": 0.0, "lean": 0.015, "sway": 0.9, "move_amp": 1.0}},
-	{"id": "yuna", "emote": "curtsy", "gender": "female", "name": "Yuna", "fa": "یونا", "file": "yuna.glb", "height": 1.66, "vrm": true, "flip": false,
-		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
-	{"id": "mika", "emote": "curtsy", "gender": "female", "name": "Mika", "fa": "میکا", "file": "mika.glb", "height": 1.64, "vrm": true, "flip": false,
-		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
-	{"id": "rin", "emote": "curtsy", "gender": "female", "name": "Rin", "fa": "رین", "file": "rin.glb", "height": 1.66, "vrm": true, "flip": true,
-		"gait": {"stride": 0.94, "pelvis_yaw": 1.25, "pelvis_roll": 1.3, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.35, "move_amp": 0.9}},
-	# Hanieh: the owner's own stylized heroine (female_character.glb, auto-rigged by tools/autorig/autorig.gd: VRM-named skeleton,
-	# smooth skin weights, red hair recoloured in the texture, horns trimmed). Source: source_assets/model_library/owner_uploads_20261122.
-	{"id": "hanieh", "emote": "curtsy", "gender": "female", "name": "Hanieh", "fa": "هانیه", "file": "hanieh.glb", "height": 1.68, "vrm": true, "flip": true,
-		"matte": true,   # the baked ORM makes the coat/hair look like glossy plastic: flatten the shine
-		"tints": {"object": Color(1.45, 1.3, 1.35)},   # the pale skin reads grey-lilac under the game light: lift it
-		"gait": {"stride": 0.94, "pelvis_yaw": 1.3, "pelvis_roll": 1.35, "torso_yaw": 0.8, "arm": 0.75, "elbow": 0.12, "sway": 1.4, "move_amp": 0.9}},
+		"gait": {"stride": 0.97, "pelvis_yaw": 0.75, "pelvis_roll": 0.55, "torso_yaw": 0.5, "arm": 0.8, "elbow": 0.12, "sway": 0.7, "move_amp": 0.95}},
 ]
 ## Standard VRM humanoid bones behind the contract names the animation layer uses.
 const VRM_MAP := {
@@ -54,8 +35,8 @@ const BIPED_MAP := {
 	"leg_r": "Bip001 R Thigh", "shin_r": "Bip001 R Calf", "foot_r": "Bip001 R Foot",
 }
 const ARM_OUT := 0.2   # sideways lean of the arms in the A-pose the driver's "arms hang down" convention expects
-const DEFAULT_MALE := "kuro"
-const DEFAULT_FEMALE := "yuna"
+const DEFAULT_MALE := "lyra"
+const DEFAULT_FEMALE := "lyra"
 
 static func ids() -> Array:
 	var out := []

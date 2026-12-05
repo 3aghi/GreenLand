@@ -6,5 +6,6 @@
  "toast.recall_started": "در حال تمرکز... {0} ثانیه بی‌حرکت بمان.",
  "toast.recall_cancelled": "بازگشت قطع شد.",
  "toast.tired": "نفست بند آمده؛ کمی راه برو تا نفس تازه کنی.",
- "loading.world": "در حال ساختن دنیای اطرافت..."
+ "loading.world": "در حال ساختن دنیای اطرافت...",
+ "menu.skin_tone": "رنگ پوست"
 }

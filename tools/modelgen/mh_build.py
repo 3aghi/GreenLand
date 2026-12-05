@@ -9,13 +9,24 @@ import gl_gen as G
 import mh_core as M
 
 PRESETS = {
-  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#2b1b14", eyes="#4a8a7a", hair="#2a1a14", hair2="#4a2f22", hair3="#6b4630",
+  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#3a2820", eyes="#4a8a7a", hair="#5a3822", hair2="#7d5434", hair3="#a8774a",
                under="#2b2a33",
                targets=[  # (target, weight): shaping the face / body
-                  ("eyes/l-eye-scale-incr", 0.35), ("eyes/r-eye-scale-incr", 0.35), ("eyes/l-eye-corner2-up", 0.25), ("eyes/r-eye-corner2-up", 0.25),
-                  ("mouth/mouth-upperlip-volume-incr", 0.35), ("mouth/mouth-lowerlip-volume-incr", 0.45), ("mouth/mouth-cupidsbow-incr", 0.3),
-                  ("nose/nose-scale-vert-decr", 0.2), ("nose/nose-point-up", 0.25), ("nose/nose-nostrils-width-decr", 0.3),
-                  ("breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness", 0.8), ("breast/breast-volume-vert-up", 0.25), ("buttocks/buttocks-volume-incr", 1.0), ("hip/hip-scale-horiz-incr", 0.55), ("hip/hip-scale-depth-incr", 0.35), ("hip/hip-waist-down", 0.2)]),
+                  # face: larger open eyes, softer nose, defined cheekbones, fuller but natural lips, slimmer chin
+                  ("eyes/l-eye-scale-incr", 0.55), ("eyes/r-eye-scale-incr", 0.55), ("eyes/l-eye-height1-incr", 0.35), ("eyes/r-eye-height1-incr", 0.35),
+                  ("eyes/l-eye-height2-incr", 0.3), ("eyes/r-eye-height2-incr", 0.3), ("eyes/l-eye-corner2-up", 0.3), ("eyes/r-eye-corner2-up", 0.3),
+                  ("eyes/l-eye-push1-out", 0.2), ("eyes/r-eye-push1-out", 0.2),
+                  ("mouth/mouth-upperlip-volume-incr", 0.15), ("mouth/mouth-lowerlip-volume-incr", 0.25), ("mouth/mouth-cupidsbow-incr", 0.35), ("mouth/mouth-scale-horiz-decr", 0.2),
+                  ("nose/nose-scale-vert-decr", 0.3), ("nose/nose-scale-horiz-decr", 0.3), ("nose/nose-point-up", 0.25), ("nose/nose-nostrils-width-decr", 0.4), ("nose/nose-width1-decr", 0.3),
+                  ("cheek/l-cheek-bones-incr", 0.3), ("cheek/r-cheek-bones-incr", 0.3), ("chin/chin-width-decr", 0.3), ("chin/chin-height-decr", 0.1),
+                  ("head/head-oval", 0.4), ("eyebrows/eyebrows-trans-up", 0.3),
+                  # body: slim waist, firm shapely hips and glutes, slimmer thighs/calves, elegant arms
+                  ("breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness", 0.75), ("breast/breast-volume-vert-up", 0.3), ("breast/breast-dist-incr", 0.15),
+                  ("buttocks/buttocks-volume-incr", 0.75), ("pelvis/pelvis-tone-incr", 0.6), ("stomach/stomach-tone-incr", 0.6),
+                  ("hip/hip-scale-horiz-incr", 0.3), ("hip/hip-scale-depth-incr", 0.15), ("hip/hip-waist-down", 0.15),
+                  ("measure/measure-waist-circ-decr", 1.0), ("measure/measure-thigh-circ-decr", 0.9), ("measure/measure-calf-circ-decr", 0.5), ("measure/measure-knee-circ-decr", 0.4),
+                  ("measure/measure-upperarm-circ-decr", 0.35), ("measure/measure-underbust-circ-decr", 0.4), ("torso/torso-vshape-incr", 0.15),
+                  ("measure/measure-upperleg-height-incr", 0.3), ("measure/measure-lowerleg-height-incr", 0.3)]),
 }
 LAYOUT = None
 
@@ -124,16 +135,15 @@ def add_underwear(ob, by, crotch, nip):
     def cut(geom, co, no, keep_pos=True):
         g = [x for x in geom if x.is_valid]
         bmesh.ops.bisect_plane(bm, geom=g, plane_co=V(co), plane_no=V(no), clear_inner=keep_pos, clear_outer=not keep_pos)
-    for fs, kind in (([f for f in bm.faces if sel_nip(f)], "nip"), (pan, "pan")):
+    pan_f = [f for f in pan if f.calc_center_median().y <= ymid]; pan_b = [f for f in pan if f.calc_center_median().y > ymid]
+    plans = {"nip": [], "front": (((0, 0, crotch + 0.125), (0, 0, 1), False), ((0, 0, crotch - 0.012), (-0.135, 0, 0.1), True), ((0, 0, crotch - 0.012), (0.135, 0, 0.1), True)),
+             "back": (((0, 0, crotch + 0.125), (0, 0, 1), False), ((0.014, 0, crotch - 0.012), (-0.125, 0, 0.016), True), ((-0.014, 0, crotch - 0.012), (0.125, 0, 0.016), True))}
+    for fs, kind in (([f for f in bm.faces if sel_nip(f)], "nip"), (pan_f, "front"), (pan_b, "back")):
         geom = bmesh.ops.duplicate(bm, geom=fs)["geom"]
         bm.normal_update()
-        if kind == "pan":
-            for co, no, kp in (((0, 0, crotch + 0.125), (0, 0, 1), False), ((0, 0, crotch - 0.012), (-0.135, 0, 0.1), True), ((0, 0, crotch - 0.012), (0.135, 0, 0.1), True)):
-                cut(geom, co, no, kp); geom = [x for x in geom if x.is_valid]
+        for co, no, kp in plans[kind]:
+            cut(geom, co, no, kp); geom = [x for x in geom if x.is_valid]
         fl = [x for x in geom if x.is_valid and isinstance(x, bmesh.types.BMFace)]
-        if kind == "pan":      # thong: the back keeps only a narrow strip
-            kill = [f for f in fl if f.calc_center_median().y > ymid and abs(f.calc_center_median().x) > 0.016 + 0.05 * max(0.0, f.calc_center_median().z - crotch) / 0.14]
-            bmesh.ops.delete(bm, geom=kill, context='FACES_ONLY'); fl = [f for f in fl if f.is_valid]
         vs = {v for f in fl for v in f.verts}
         bm.normal_update()
         for g in vs:
@@ -185,19 +195,19 @@ def accessories(ob, P, B, arm, v, off, sk):
     b = G.Builder()
     # eyes
     for sd, s in (("L", 1), ("R", -1)):
-        e = V(to_blender(M.bone_head(sk, v, "eye." + sd), off))
-        r = 0.0128
+        e = V(to_blender(M.bone_head(sk, v, "eye." + sd), off)) + T(0, 0.0012, 0)
+        r = 0.0142
         b.ellipsoid(e, r, r, r, "#f6f3f0", n=20, rings=10, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0068, 0), 0.0100, 0.0072, 0.0100, "#23483f", n=20, rings=8, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0078, 0), 0.0084, 0.0064, 0.0084, P["eyes"], n=20, rings=8, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0105, 0), 0.0050, 0.0042, 0.0050, "#08080b", n=14, rings=6, fixed=HEAD)
-        b.ellipsoid(e + T(s * -0.0035, -0.0128, 0.0035), 0.0022, 0.0015, 0.0022, "#ffffff", n=8, rings=4, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0078, 0), 0.0086, 0.0066, 0.0086, "#23483f", n=20, rings=8, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0090, 0), 0.0084, 0.0062, 0.0084, P["eyes"], n=20, rings=8, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0104, 0), 0.0036, 0.0032, 0.0036, "#08080b", n=14, rings=6, fixed=HEAD)
+        b.ellipsoid(e + T(s * -0.0035, -0.0140, 0.0038), 0.0022, 0.0015, 0.0022, "#ffffff", n=8, rings=4, fixed=HEAD)
         # upper lashes: a dark arc along the lid
         lp = []
         for k in range(7):
             ang = math.radians(168 - k * 21)
             lp.append(e + T(-s * math.cos(ang) * 0.0142 * -1 * -1, -0.0112, math.sin(ang) * 0.0142 + 0.0008))
-        rr = [(q, T(0, 0, 0.0016 + 0.0012 * math.sin(i / 6.0 * math.pi)), T(0, 0.0012, 0)) for i, q in enumerate(lp)]
+        rr = [(q, T(0, 0, 0.0020 + 0.0014 * math.sin(i / 6.0 * math.pi)), T(0, 0.0012, 0)) for i, q in enumerate(lp)]
         b.loft(rr, "#120c0c", cap0=True, cap1=True, n=4, fixed=HEAD)
         # brows: follow the face surface
         pts = []
@@ -209,8 +219,8 @@ def accessories(ob, P, B, arm, v, off, sk):
             hh = G.rgba(P["brow"])
             rings = []
             for i, p in enumerate(pts):
-                tt = i / (len(pts) - 1); wd = 0.0042 * (1.0 - 0.55 * tt) + 0.0012
-                rings.append((p, T(0, 0, wd), T(1 if s > 0 else -1, 0, 0) * 0.0022))
+                tt = i / (len(pts) - 1); wd = 0.0024 * (1.0 - 0.7 * tt ** 1.5) * (0.55 + 0.9 * min(tt * 4, 1.0)) + 0.0004
+                rings.append((p, T(0, 0, wd), T(1 if s > 0 else -1, 0, 0) * 0.0011))
             b.loft(rings, P["brow"], cap0=True, cap1=True, n=6, fixed=HEAD)
     acc = b.finish("acc")
     G.skin_by_distance(acc, arm, b, B)
@@ -237,7 +247,7 @@ def build_hair(style, ob, P, arm, B, D):
         if abs(c.x) > 0.1 or c.z < zt - 0.17: return False
         hl = zt - 0.045 - 0.03 * min(1.0, abs(c.x) / 0.06)
         return c.z > hl if c.y < yfront + 0.04 else c.z > zt - 0.15
-    hc = G.rgba(P["hair"]); vm = {}
+    hc = G.rgba("#5a3822"); vm = {}
     for f in bm0.faces:
         if not inside(f): continue
         vs = []
@@ -266,39 +276,65 @@ def build_hair(style, ob, P, arm, B, D):
         vs = b.loft(rings, col, cap0=False, cap1=True, n=6, tag=None if fixed else tag)
         if fixed:
             for q in vs: b.fixed[q] = fixed
-    tie = T(0, yback + 0.02, zt - 0.035)
-    # scalp strands, combed from the hairline back to the tie
-    for i in range(46):
-        a = (i / 45.0 - 0.5) * 2.0; x0 = a * (xside + 0.002)
-        z0 = zt - 0.05 - 0.035 * abs(a) ** 1.5
-        p = [T(x0, yfront + 0.03 + 0.03 * abs(a), z0), T(x0 * 0.92, yfront + 0.07, zt - 0.012 - 0.02 * abs(a)), T(x0 * 0.7, yc + 0.01, zt + 0.004 - 0.02 * abs(a)),
-             T(x0 * 0.35, yback - 0.02, zt - 0.006), T(x0 * 0.1, tie.y - 0.005, tie.z + 0.004)]
-        strand(p, 0.0105, 0.004, 0.0024, cols[i % 4], fixed=HEAD)
-    # swept fringe over the forehead
-    for i in range(16):
-        x = -0.062 + i * 0.0072
-        p = [T(x * 0.5, yfront + 0.07, zt - 0.006), T(x * 0.95, yfront + 0.025, zt - 0.025), T(x * 1.1 + 0.014, yfront + 0.004, zt - 0.05 - 0.05 * max(0.0, -x) / 0.06 - 0.01),
-             T(x * 1.14 + 0.03 + 0.012, yfront + 0.022, zt - 0.082 - 0.035 * max(0.0, x + 0.03) / 0.09)]
-        strand(p, 0.0085, 0.0018, 0.0022, cols[i % 4], fixed=HEAD)
-    # face-framing locks
+    tie = T(0, yback + 0.022, zt - 0.03)
+    hcen = T(0, yc, zt - 0.088); rx, ry, rz = xside + 0.0095, (yback - yfront) / 2 + 0.0095, 0.100
+    def rgb(c): return G.rgba(c)
+    def mixc(c0, c1, t):
+        a_, b_ = rgb(c0), rgb(c1); return tuple(a_[i] + (b_[i] - a_[i]) * t for i in range(4))
+    def paint_strand(vs, root, tip, z0, span):
+        for q in vs:
+            t = max(0.0, min(1.0, (z0 - q.co.z) / span))
+            col = mixc(root, tip, t)
+            for l in q.link_loops: l[b.col] = col
+    def dome(a, sgn):   # point on the skull ellipsoid (top-down parameters a = lateral, s = front(-1) .. back(+1))
+        z_f = math.sqrt(max(0.0, 1.0 - a * a - sgn * sgn))
+        return T(rx * a, hcen.y + ry * sgn, hcen.z + rz * z_f)
+    # combed-back scalp ribbons: overlapping, root-dark to lighter ends, converging on the tie
+    NS = 60
+    for i in range(NS):
+        a = (i / (NS - 1.0) - 0.5) * 2.0 * 0.96
+        s0 = -math.sqrt(max(0.05, 1.0 - a * a - 0.34)); s1 = math.sqrt(max(0.05, 1.0 - a * a - 0.30))
+        p = [dome(a, s0 + 0.0), dome(a, s0 * 0.5 + 0.0), dome(a * 0.95, 0.0), dome(a * 0.8, s1 * 0.6)]
+        end = dome(a * 0.55, s1)
+        p.append(end); p.append(T(a * 0.05, tie.y - 0.004, tie.z + 0.004))
+        strand(p, 0.0105, 0.006, 0.0016, "#5a3822", fixed=HEAD)
+    # side-swept fringe over the forehead, parted a little off-centre
+    for i in range(18):
+        f_ = i / 17.0; x = 0.026 - 0.092 * f_
+        p = [T(0.026 + x * 0.1, yfront + 0.085, zt - 0.004), T(x * 0.8 + 0.018, yfront + 0.032, zt - 0.02),
+             T(x * 1.0 + 0.004, yfront + 0.008, zt - 0.052 - 0.026 * f_), T(x * 1.02 - 0.012 - 0.01 * f_, yfront + 0.022, zt - 0.082 - 0.03 * f_),
+             T(x * 1.0 - 0.02 - 0.02 * f_, yc - 0.03, zt - 0.1 - 0.02 * f_)]
+        strand(p, 0.0095, 0.0016, 0.0016, cols[i % 4], fixed=HEAD)
+    # two soft face-framing locks
     for s_ in (1, -1):
-        for k in range(3):
-            p = [T(s_ * (xside - 0.003), yc - 0.03 - k * 0.006, zt - 0.06 - k * 0.012), T(s_ * (xside + 0.007 + k * 0.002), yc - 0.036, zt - 0.14), T(s_ * (xside + 0.01 + k * 0.004), yc - 0.03 + k * 0.004, zt - 0.23 - k * 0.01),
-                 T(s_ * (xside + 0.004 + k * 0.003), yc - 0.012 + k * 0.005, zt - 0.31 - k * 0.02)]
-            strand(p, 0.0075, 0.0018, 0.0022, cols[(k + 1) % 4], fixed=HEAD)
-    # the tail: clumps around the tie, layered lengths, waves
-    n = 64
+        for k in range(2):
+            p = [T(s_ * (xside - 0.006), yc - 0.045 - k * 0.005, zt - 0.062 - k * 0.012), T(s_ * (xside + 0.006 + k * 0.002), yc - 0.05, zt - 0.14), T(s_ * (xside + 0.008 + k * 0.003), yc - 0.045, zt - 0.225 - k * 0.012),
+                 T(s_ * (xside + 0.001 + k * 0.002), yc - 0.03 + k * 0.004, zt - 0.3 - k * 0.02)]
+            strand(p, 0.0125, 0.0025, 0.0022, cols[(k + 1) % 4], fixed=HEAD)
+    # the tail: flat overlapping locks with a shared S-wave so neighbours flow together; inner locks longer
+    n = 84
     for i in range(n):
-        ang = i * 2.399963; rad = 0.006 + 0.03 * ((i * 0.618) % 1.0) ** 0.7
-        ox = math.cos(ang) * rad; oy = math.sin(ang) * rad * 0.8
-        ph = i * 1.37; L = 0.46 + 0.13 * ((i * 0.37) % 1.0); amp = 0.012 + 0.012 * ((i * 0.53) % 1.0)
-        sw = (1 if i % 2 else -1)
-        pts = [tie + T(ox * 0.4, oy * 0.4, 0.012), tie + T(ox * 0.5, 0.045 + oy * 0.5, -0.03), tie + T(ox * 1.1 + math.sin(ph) * amp * 0.5, 0.085 + oy, -0.12 + 0.01 * sw)]
-        for k, fz in enumerate((0.26, 0.4, 0.55, 0.7)):
-            f = min(fz, L / 0.6 * 0.7 / 0.7)
-            z = -min(fz * (L / 0.7) + 0.0, L)
-            pts.append(tie + T(ox * (1.3 + k * 0.1) + math.sin(ph + k * 1.3) * amp * (1 + k * 0.7), 0.1 + oy * 0.6 - 0.007 * k, z))
-        strand(pts, 0.0125 + 0.004 * ((i * 0.29) % 1.0), 0.0016, 0.0036, cols[i % 4], wmid=0.35)
+        ang = i * 2.399963; rad = 0.004 + 0.034 * ((i + 0.5) / n) ** 0.6
+        ox = math.cos(ang) * rad; oy = math.sin(ang) * rad * 0.75
+        L = (0.50 + 0.1 * (1.0 - rad / 0.038)) * (0.94 + 0.12 * math.sin(i * 1.7))
+        ph = ox * 28.0 + oy * 9.0
+        pts = []
+        for k in range(8):
+            t = k / 7.0
+            ease = t * t * (3 - 2 * t)
+            wave = 0.016 * math.sin(2 * math.pi * (t * 1.15) + ph) * (0.3 + t)
+            y = 0.012 + 0.092 * math.sin(min(t * 1.5, 1.0) * math.pi * 0.5) - 0.008 * t
+            pts.append(tie + T(ox * (0.5 + 1.1 * t) + wave, oy * 0.7 + y, 0.01 - L * ease - 0.02 * t))
+        strand(pts, 0.0125 * (0.85 + 0.3 * ((i * 0.37) % 1.0)), 0.0016, 0.0018, "#5a3822")
+        vs = [v_ for v_ in b.bm.verts if False]
+    # per-vertex gradient on the tail ribbons (dark roots, warm lighter ends)
+    for q in b.bm.verts:
+        if q in b.fixed or q.co.z > tie.z + 0.02: continue
+        t = max(0.0, min(1.0, (tie.z - q.co.z) / 0.5))
+        col = mixc(P["hair"], P["hair3"], t ** 0.9)
+        k_ = (hash((round(q.co.x * 400), round(q.co.y * 400))) % 100) / 100.0
+        col = tuple(min(1.0, c * (0.88 + 0.24 * k_)) for c in col[:3]) + (1.0,)
+        for l in q.link_loops: l[b.col] = col
     # hair tie
     b.ellipsoid(tie + T(0, 0.012, -0.004), 0.034, 0.03, 0.014, "#7a2630", n=14, rings=8, fixed=HEAD)
     h = b.finish("hair_" + style)
@@ -385,9 +421,11 @@ if __name__ == "__main__":
         out = os.path.join(os.path.dirname(__file__), "out")
         G.preview(os.path.join(out, f"{pid}_bald.png"), yaw_deg=25, size=620, target=(0, 0, 0.9), dist=3.2)
         G.preview(os.path.join(out, f"{pid}_torso.png"), yaw_deg=25, size=620, target=(0, 0, 1.15), dist=1.5, lens=60)
-        G.preview(os.path.join(out, f"{pid}_face.png"), yaw_deg=15, size=620, target=(0, 0, 1.5), dist=1.1, lens=85)
+        G.preview(os.path.join(out, f"{pid}_face.png"), yaw_deg=12, size=620, target=(0, 0, 1.505), dist=0.75, lens=85, elev=0.02)
         for st, h in hairs.items():
             h.hide_viewport = False; h.hide_render = False
+            for yaw, nm in ((0, "f"), (160, "b"), (90, "s")):
+                G.preview(os.path.join(out, f"{pid}_full_{nm}.png"), yaw_deg=yaw, size=620, target=(0, 0, 0.9), dist=3.0)
             for yaw, nm in ((0, "f"), (160, "b"), (90, "s")):
                 G.preview(os.path.join(out, f"{pid}_h_{st}_{nm}.png"), yaw_deg=yaw, size=620, target=(0, 0, 1.35), dist=1.7, lens=70)
             h.hide_viewport = True; h.hide_render = True

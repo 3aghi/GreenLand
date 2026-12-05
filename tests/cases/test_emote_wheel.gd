@@ -2,10 +2,9 @@ extends RefCounted
 ## Emote wheel entries / geometry and the photo file name.
 
 func run(t) -> void:
-	var boy := EmoteWheelUI.items_for("kuro")
-	var girl := EmoteWheelUI.items_for("yuna")
-	t.check("flex" in boy and not ("curtsy" in boy), "the male hero gets the flex emote")
-	t.check("curtsy" in girl and not ("flex" in girl), "female heroes get the curtsy emote")
+	var boy := EmoteWheelUI.items_for("")
+	var girl := EmoteWheelUI.items_for("lyra")
+	t.check("curtsy" in girl and not ("flex" in girl), "Lyra gets the curtsy emote")
 	for items in [boy, girl, EmoteWheelUI.items_for("")]:
 		t.check("sit" in items and "stand" in items and "photo" in items and "dance" in items, "wheel has the shared entries")
 		for id in items:

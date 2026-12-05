@@ -126,12 +126,26 @@ func _build_profile() -> void:
 	gender_select.add_item(Localization.tr_key("menu.female"), 1)
 	gender_select.select(1 if str(SettingsStore.get_value("character", "gender", "male")) == "female" else 0)
 	gender_select.item_selected.connect(_on_gender_selected)
+	gender_select.visible = false      # one playable character for now (Lyra); the selector stays for later
 	col.add_child(gender_select)
+	var tone_row := VBoxContainer.new()
+	var tone_label := Label.new()
+	tone_label.text = Localization.tr_key("menu.skin_tone")
+	tone_label.add_theme_color_override("font_color", LobbyPalette.GOLD)
+	tone_row.add_child(tone_label)
+	var tone := HSlider.new()
+	tone.min_value = 0.0; tone.max_value = 1.0; tone.step = 0.01
+	tone.value = float(SettingsStore.get_value("character", "skin_tone", 0.3))
+	tone.custom_minimum_size = Vector2(240, 36)
+	tone.value_changed.connect(_on_skin_tone)
+	tone_row.add_child(tone)
+	col.add_child(tone_row)
 	outfit_select = OptionButton.new()
 	for i in OUTFITS.size(): outfit_select.add_item(Localization.tr_key("outfit." + str(OUTFITS[i])), i)
 	var outfit_index := OUTFITS.find(str(SettingsStore.get_value("character", "outfit", "starter")))
 	outfit_select.select(maxi(0, outfit_index))
 	outfit_select.item_selected.connect(_on_outfit_selected)
+	outfit_select.visible = false
 	col.add_child(outfit_select)
 
 func _build_hero_switcher() -> void:
@@ -385,6 +399,10 @@ func _on_gender_selected(index: int) -> void:
 		hero_index = LobbyHeroes.index_of(OwnerHeroes.default_id(g))
 		SettingsStore.set_value("character", "hero", str(LobbyHeroes.entry(hero_index)["id"]))
 	_refresh_preview()
+
+func _on_skin_tone(v: float) -> void:
+	SettingsStore.set_value("character", "skin_tone", v)
+	if preview_character != null: OwnerHeroes.apply_skin_tone(preview_character, v)
 
 func _on_outfit_selected(index: int) -> void:
 	if index >= 0 and index < OUTFITS.size():
