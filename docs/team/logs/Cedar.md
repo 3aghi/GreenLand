@@ -334,3 +334,9 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - `tools/modelgen/mh_core.py` + `mh_build.py`: بدن CC0 MakeHuman + استخوان VRM + وزن‌ها + چشم/ابرو/موی پهن/لباس زیر منطبق (برش صفحه‌ای)، خروجی GLB تک‌متریال با رنگ رأس (~29k مثلث).
 - وضعیت: بدن و لباس زیر قابل‌قبول؛ موی کلاه‌گونه (shell) رنگ نمی‌گیرد و رشته‌ها خشن است؛ صورت ناقص. هنوز در HEROES ثبت نشده و روی گوشی تست نشده.
 - MH_DATA باید به پوشهٔ makehuman/data اشاره کند (targets حجیم commit نشده).
+
+## 2026-12-06 — Cedar: Lyra (شخصیت اصلی پیشنهادی) در بازی
+- مولد: `tools/modelgen/mh_build.py` → `lyra.glb` (بدن کچل، پوشش حداقلی: دو نیپل‌پوش + شورت نخی؛ ۱۵k مثلث) + `lyra_hair_ponytail.glb` (مو جدا، یک مدل دم‌اسبی).
+- استخوان‌های ثانویه J_Sec_Breast/Butt/Hair_1..4 + فنر در `RigSync.setup_springs/_step_springs` (فقط وقتی def `springs: true`).
+- رنگ پوست: متریال `*_skin` × `OwnerHeroes.skin_tone_color(0..1)`؛ تنظیم `character/skin_tone`؛ `apply_skin_tone()` برای اسلایدر لابی.
+- تست: `tests/cases/test_lyra_hero.gd`. ثبت‌شده کنار قهرمان‌های قبلی؛ هنوز پیش‌فرض نیست و روی گوشی تست نشده.

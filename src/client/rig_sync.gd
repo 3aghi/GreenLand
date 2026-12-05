@@ -13,6 +13,11 @@ var leg_scale := 0.7             # skirted imported female damps the leg swing; 
 var secondary := false           # also drive foot / hand / hair / skirt bones (owner heroes)
 var retarget: Dictionary = {}    # VRM rigs: contract bone -> {i, rest, a, h} (see OwnerHeroes._vrm_retarget); empty = contract skeleton
 var sway_bones: Array = []       # VRM hair strands: {i, rest, ph}; swung gently + with the walking speed
+var springs: Array = []          # J_Sec_* jiggle bones: {i, rest, kind, x:Vector2, v:Vector2, k, c, g, lim, lag}
+var _hip_idx := -1
+var _hip_last := Vector3.ZERO
+var _vel_last := Vector3.ZERO
+var _acc := Vector3.ZERO
 var _t := 0.0
 var _bone := {}                  # bone name -> index
 
@@ -20,6 +25,51 @@ func setup(p_skeleton: Skeleton3D, p_proxies: Dictionary) -> void:
 	skeleton = p_skeleton
 	proxies = p_proxies
 	for i in skeleton.get_bone_count(): _bone[skeleton.get_bone_name(i)] = i
+
+## Finds the breast / glute / ponytail bones of a model that has them and prepares their damped springs.
+func setup_springs() -> void:
+	springs.clear()
+	_hip_idx = int(_bone.get("J_Bip_C_Hips", -1))
+	for n in _bone:
+		var nm := str(n)
+		if not nm.begins_with("J_Sec_"): continue
+		var d := {"i": int(_bone[nm]), "rest": skeleton.get_bone_rest(int(_bone[nm])).basis.get_rotation_quaternion(), "x": Vector2.ZERO, "v": Vector2.ZERO}
+		if nm.begins_with("J_Sec_Breast"):   # heavy and soft: slow wobble that overshoots
+			d.merge({"kind": "breast", "k": 120.0, "c": 5.5, "g": 0.020, "lim": 0.40, "lag": 0.0})
+		elif nm.begins_with("J_Sec_Butt"):
+			d.merge({"kind": "butt", "k": 150.0, "c": 7.5, "g": 0.012, "lim": 0.26, "lag": 0.0})
+		elif nm.begins_with("J_Sec_Hair"):   # chain: every link a little softer and later than the previous
+			var li := int(nm.substr(nm.length() - 1))
+			d.merge({"kind": "hair", "k": 70.0 - 9.0 * float(li), "c": 3.2, "g": 0.020 + 0.004 * float(li), "lim": 0.55, "lag": float(li)})
+		else: continue
+		springs.append(d)
+
+func _step_springs(dt: float) -> void:
+	if springs.is_empty() or skeleton == null or dt <= 0.0: return
+	dt = minf(dt, 0.033)
+	var basis := skeleton.global_transform.basis.orthonormalized()
+	var pos := skeleton.global_transform * skeleton.get_bone_global_pose(_hip_idx).origin if _hip_idx >= 0 else skeleton.global_position
+	var vel := (pos - _hip_last) / dt
+	var acc := (vel - _vel_last) / dt
+	_hip_last = pos; _vel_last = vel
+	_acc = _acc.lerp(acc, clampf(dt * 28.0, 0.0, 1.0))
+	var a: Vector3 = basis.inverse() * _acc                  # in the character's own frame (x right, y up, z back/forward per model)
+	a = Vector3(clampf(a.x, -60.0, 60.0), clampf(a.y, -60.0, 60.0), clampf(a.z, -60.0, 60.0))
+	var run := clampf(vel.length() / 6.0, 0.0, 1.0)
+	for sp in springs:
+		var force := Vector2(-a.y, a.z)                      # drive: vertical -> pitch, forward/back -> pitch, lateral -> roll
+		var kind: String = sp["kind"]
+		var g: float = sp["g"]
+		var f := Vector2(force.x + force.y, -a.x)
+		if kind == "hair": f = Vector2(force.y, -a.x * 0.8) + Vector2(0.0, 0.0)
+		var x: Vector2 = sp["x"]; var v: Vector2 = sp["v"]
+		var acc2 := f * g * float(sp["k"]) - x * float(sp["k"]) - v * float(sp["c"])
+		v += acc2 * dt; x += v * dt
+		var lim: float = sp["lim"]
+		x = Vector2(clampf(x.x, -lim, lim), clampf(x.y, -lim, lim))
+		sp["x"] = x; sp["v"] = v
+		var idle := 0.012 * sin(_t * 1.4 + float(sp["i"])) * (1.0 + run)   # breathing / slight life when standing
+		skeleton.set_bone_pose_rotation(int(sp["i"]), (sp["rest"] as Quaternion) * Quaternion.from_euler(Vector3(x.x + idle, 0.0, x.y)))
 
 func _rot(part: String) -> Vector3:
 	var n := proxies.get(part) as Node3D
@@ -64,6 +114,7 @@ func _process(_dt: float) -> void:
 
 func _process_secondary(dt: float) -> void:
 	_t += dt
+	_step_springs(dt)
 	if not sway_bones.is_empty():
 		var sp := (absf(_rot("leg_l").x) + absf(_rot("leg_r").x)) * 0.5
 		for sb in sway_bones:

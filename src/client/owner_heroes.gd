@@ -13,6 +13,11 @@ const PREFIX := "hero_"
 const DIR := "res://assets/characters/vrm/"
 
 const HEROES := [
+	# Lyra: our own base woman (tools/modelgen/mh_build.py, CC0 MakeHuman body). Minimal cover so any outfit fits the real body; skin tone is the
+	# player's slider (material "*_skin" is multiplied by the tone), the ponytail is a separate GLB, and J_Sec_* bones jiggle (see RigSync.springs).
+	{"id": "lyra", "emote": "curtsy", "gender": "female", "name": "Lyra", "fa": "لیرا", "file": "lyra.glb", "height": 1.70, "vrm": true, "flip": false,
+		"hair": "lyra_hair_ponytail.glb", "springs": true, "skin_tone": true,
+		"gait": {"stride": 0.97, "pelvis_yaw": 1.2, "pelvis_roll": 1.25, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.3, "move_amp": 0.95}},
 	{"id": "selene", "heavy": true, "emote": "curtsy", "gender": "female", "name": "Selene", "fa": "سلنه", "file": "selene.glb", "height": 1.72, "vrm": true, "flip": true,
 		"gait": {"stride": 1.0, "pelvis_yaw": 1.0, "pelvis_roll": 1.0, "torso_yaw": 0.8, "arm": 0.8, "elbow": 0.12, "sway": 1.0, "move_amp": 1.0}},
 	{"id": "aria", "heavy": true, "emote": "curtsy", "gender": "female", "name": "Aria", "fa": "آریا", "file": "aria.glb", "height": 1.7, "vrm": true, "flip": true,
@@ -104,6 +109,7 @@ static func build(id: String) -> Node3D:
 	var model := scene.instantiate() as Node3D
 	var skel := _find_skeleton(model)
 	if skel == null: return null
+	_attach_hair(model, skel, def)
 	_fix_materials(model, id)
 	var root := Node3D.new()
 	root.name = "Character"
@@ -147,10 +153,11 @@ static func build(id: String) -> Node3D:
 	sync.secondary = true
 	root.add_child(sync)
 	sync.setup(skel, proxies)
+	if bool(def.get("springs", false)): sync.setup_springs()
 	if vrm:
 		sync.retarget = _vrm_retarget(skel, skel_in_rig, bmap)
 		for k in skel.get_bone_count():       # loose hair strands sway (VRM spring bones are not simulated)
-			if skel.get_bone_name(k).begins_with("J_Sec_Hair") and not skel.get_bone_name(k).ends_with("_end"):
+			if not bool(def.get("springs", false)) and skel.get_bone_name(k).begins_with("J_Sec_Hair") and not skel.get_bone_name(k).ends_with("_end"):
 				sync.sway_bones.append({"i": k, "rest": skel.get_bone_rest(k).basis.get_rotation_quaternion(), "ph": float(k) * 0.7})
 	rig.add_child(CharacterBuilder._blob_shadow(0.5))
 	var parts := {"root": rig}
@@ -255,6 +262,37 @@ static func _find_skeleton(node: Node) -> Skeleton3D:
 
 ## glTF import leaves vertex colours unused and culls back faces; the baked colours / textures are the look, and thin
 ## cloth must show from both sides.
+## 0..1 slider (0 = lightest, 1 = darkest) -> skin colour the vertex-colour multipliers (lips, blush) sit on.
+const SKIN_TONES := [Color("f4d8c3"), Color("e3b997"), Color("c58d68"), Color("90603f"), Color("5a3724"), Color("341e15")]
+static func skin_tone_color(t: float) -> Color:
+	var f := clampf(t, 0.0, 1.0) * float(SKIN_TONES.size() - 1)
+	var i := mini(int(f), SKIN_TONES.size() - 2)
+	return (SKIN_TONES[i] as Color).lerp(SKIN_TONES[i + 1] as Color, f - float(i))
+
+## Re-tints a built character's skin (lobby slider); safe on heroes without a tone slot.
+static func apply_skin_tone(character: Node, t: float) -> void:
+	for mi in character.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null: continue
+		for s in m.mesh.get_surface_count():
+			var mat := m.mesh.surface_get_material(s) as BaseMaterial3D
+			if mat != null and "_skin" in mat.resource_name: mat.albedo_color = skin_tone_color(t)
+
+## Hair is its own GLB skinned to the same bone names: re-parent its mesh under the body skeleton so it follows (and springs with) it.
+static func _attach_hair(model: Node3D, skel: Skeleton3D, def: Dictionary) -> void:
+	var hf := str(def.get("hair", ""))
+	if hf == "": return
+	var ps := load(str(def.get("dir", DIR)) + hf) as PackedScene
+	if ps == null: return
+	var hs := ps.instantiate()
+	for mi in hs.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		m.get_parent().remove_child(m)
+		skel.add_child(m)
+		m.skeleton = NodePath("..")
+		m.name = "Hair"
+	hs.queue_free()
+
 static func _fix_materials(model: Node, id: String) -> void:
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
@@ -278,6 +316,9 @@ static func _fix_materials(model: Node, id: String) -> void:
 					bm.metallic_texture = null
 				if bm.albedo_texture == null:
 					bm.vertex_color_use_as_albedo = true
+				if bool(get_def(id).get("skin_tone", false)) and "_skin" in bm.resource_name:
+					bm.albedo_color = skin_tone_color(float(SettingsStore.get_value("character", "skin_tone", 0.3)))
+					bm.roughness = 0.62
 				m.mesh.surface_set_material(s, bm)
 
 ## Plays an idle loop on a lobby preview (the driver is normally ticked by PlayerView).
