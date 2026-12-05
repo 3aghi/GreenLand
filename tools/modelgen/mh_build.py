@@ -9,13 +9,13 @@ import gl_gen as G
 import mh_core as M
 
 PRESETS = {
-  "lyra": dict(skin="#cf9a76", blush="#c9786a", lips="#b9504f", brow="#2b1b14", eyes="#4a8a7a", hair="#2a1a14", hair2="#4a2f22", hair3="#6b4630",
+  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#2b1b14", eyes="#4a8a7a", hair="#2a1a14", hair2="#4a2f22", hair3="#6b4630",
                under="#efe7e0",
                targets=[  # (target, weight): shaping the face / body
                   ("eyes/l-eye-scale-incr", 0.35), ("eyes/r-eye-scale-incr", 0.35), ("eyes/l-eye-corner2-up", 0.25), ("eyes/r-eye-corner2-up", 0.25),
                   ("mouth/mouth-upperlip-volume-incr", 0.35), ("mouth/mouth-lowerlip-volume-incr", 0.45), ("mouth/mouth-cupidsbow-incr", 0.3),
                   ("nose/nose-scale-vert-decr", 0.2), ("nose/nose-point-up", 0.25), ("nose/nose-nostrils-width-decr", 0.3),
-                  ("breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness", 0.35), ("buttocks/buttocks-volume-incr", 0.3)]),
+                  ("breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness", 0.8), ("breast/breast-volume-vert-up", 0.25), ("buttocks/buttocks-volume-incr", 1.0), ("hip/hip-scale-horiz-incr", 0.55), ("hip/hip-scale-depth-incr", 0.35), ("hip/hip-waist-down", 0.2)]),
 }
 LAYOUT = None
 
@@ -104,8 +104,13 @@ def add_underwear(ob, by, crotch, hair_top, hair_front):
     def cut(geom, co, no, keep_pos=True):
         g = [x for x in geom if x.is_valid]
         r = bmesh.ops.bisect_plane(bm, geom=g, plane_co=V(co), plane_no=V(no), clear_inner=keep_pos, clear_outer=not keep_pos)
-    for fs, grp, d, kind in (([f for f in bm.faces if sel_bra(f)], gi, 0.0032, "bra"), ([f for f in bm.faces if sel_pan(f)], gi, 0.0032, "pan"), ([f for f in bm.faces if sel_hair(f)], gh, 0.0045, "hair")):
+    for fs, grp, d, kind in (([f for f in bm.faces if sel_bra(f)], gi, 0.0032, "bra"), ([f for f in bm.faces if sel_pan(f)], gi, 0.0032, "pan")):
+        if kind == "hair":
+            for f in fs:
+                for vv in f.verts: vv[dl][grp] = 1.0
+            continue
         geom = bmesh.ops.duplicate(bm, geom=fs)["geom"]
+        bm.normal_update()
         if kind != "hair":
             if kind == "bra":
                 for co, no, kp in (((0, 0, by - 0.05), (0, 0, 1), True), ((0, 0, by + 0.062), (0, 0, 1), False)):
@@ -146,6 +151,14 @@ def paint(ob, P):
                 c = c.lerp(blush, min(0.45, w("m_levator", vtx) * 0.9))
                 c = c.lerp(blush, min(0.35, w("J_Bip_L_Hand", vtx) * 0.3 + w("J_Bip_R_Hand", vtx) * 0.3))
             ca.data[li].color = (c.x, c.y, c.z, 1.0)
+    hv=[me.vertices[i].co for i in range(len(me.vertices)) if w("m_hair", me.vertices[i])>0.05]
+    print("hairbox", len(hv), (min(x.z for x in hv), max(x.z for x in hv), min(x.y for x in hv), max(x.y for x in hv)) if hv else None)
+    import collections
+    cc=collections.Counter()
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            if w("m_hair", me.vertices[me.loops[li].vertex_index])>0.05: cc[tuple(round(x,2) for x in ca.data[li].color)]+=1
+    print("hcol", cc.most_common(3))
     print("hairpaint", nh[0], [g.name for g in ob.vertex_groups][-6:])
 
 def _noop(): pass
@@ -185,24 +198,51 @@ def accessories(ob, P, B, arm, v, off, sk):
                 tt = i / (len(pts) - 1); wd = 0.0042 * (1.0 - 0.55 * tt) + 0.0012
                 rings.append((p, T(0, 0, wd), T(1 if s > 0 else -1, 0, 0) * 0.0022))
             b.loft(rings, P["brow"], cap0=True, cap1=True, n=6, fixed=HEAD)
-    # hair: fit to the skull measured with rays
-    top = V((0, 0, 2.2)); hit = bvh.ray_cast(top, V((0, 0, -1)))[0]
-    ztop = hit.z if hit else 1.69
-    yb = bvh.ray_cast(V((0, 2, ztop - 0.07)), V((0, -1, 0)))[0]; yback = yb.y if yb else 0.1
-    xs = bvh.ray_cast(V((2, 0, ztop - 0.08)), V((-1, 0, 0)))[0]; xside = xs.x if xs else 0.078
-    yf = bvh.ray_cast(V((0, -2, ztop - 0.09)), V((0, 1, 0)))[0]; yfront = yf.y if yf else -0.1
-    hc = T(0, (yback + yfront) / 2, ztop - 0.105); rx, ry, rz = xside + 0.006, (yback - yfront) / 2 + 0.008, 0.108
-    print("skull", [round(x, 3) for x in (ztop, yback, yfront, xside)])
-    cols = [P["hair"], P["hair2"], P["hair3"]]
+    acc = b.finish("acc")
+    G.skin_by_distance(acc, arm, b, B)
+    return acc
+
+def head_dims(ob):
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
+    hit = bvh.ray_cast(V((0, 0, 2.2)), V((0, 0, -1)))[0]; zt = hit.z if hit else 1.69
+    yb = bvh.ray_cast(V((0, 2, zt - 0.07)), V((0, -1, 0)))[0]; xs = bvh.ray_cast(V((2, 0, zt - 0.08)), V((-1, 0, 0)))[0]
+    yf = bvh.ray_cast(V((0, -2, zt - 0.09)), V((0, 1, 0)))[0]
+    return dict(zt=zt, yback=yb.y if yb else 0.05, yfront=yf.y if yf else -0.13, xside=xs.x if xs else 0.067)
+
+def build_hair(style, ob, P, arm, B, D):
+    T = lambda *a: V(a)
+    HEAD = "J_Bip_C_Head"; zt, yback, yfront, xside = D["zt"], D["yback"], D["yfront"], D["xside"]
+    yc = (yback + yfront) / 2
+    b = G.Builder(); cols = [P["hair"], P["hair2"], P["hair3"]]
+    # scalp cap = body head faces above the hairline, lifted off the skin
+    bm0 = bmesh.new(); bm0.from_mesh(ob.data); bm0.normal_update()
+    def inside(f):
+        c = f.calc_center_median()
+        if abs(c.x) > 0.1 or c.z < zt - 0.17: return False
+        hl = zt - 0.05 - 0.025 * min(1.0, abs(c.x) / 0.06)
+        return c.z > hl if c.y < yfront + 0.04 else c.z > zt - 0.15
+    hc = G.rgba(P["hair2"]); vm = {}
+    for f in bm0.faces:
+        if not inside(f): continue
+        vs = []
+        for vv in f.verts:
+            if vv.index not in vm:
+                q = b.bm.verts.new(vv.co + vv.normal * 0.006); b.fixed[q] = HEAD; vm[vv.index] = q
+            vs.append(vm[vv.index])
+        try:
+            nf = b.bm.faces.new(vs)
+            for l in nf.loops: l[b.col] = hc
+        except ValueError: pass
+    bm0.free()
     def strand(pts, w0, w1, d, col, tag="hairlong", fixed=None):
-        rings = []
         up = []
         for i in range(len(pts) - 1):
             p0 = pts[max(i - 1, 0)]; p1 = pts[i]; p2 = pts[i + 1]; p3 = pts[min(i + 2, len(pts) - 1)]
             for k in range(3):
                 t = k / 3.0
                 up.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-        up.append(pts[-1]); pts = up; m = len(pts)
+        up.append(pts[-1]); pts = up; m = len(pts); rings = []
         for i, p in enumerate(pts):
             t = i / (m - 1); wd = w0 + (w1 - w0) * t
             tan = (pts[min(i + 1, m - 1)] - pts[max(i - 1, 0)]).normalized()
@@ -211,30 +251,53 @@ def accessories(ob, P, B, arm, v, off, sk):
         vs = b.loft(rings, col, cap0=True, cap1=True, n=8, tag=None if fixed else tag)
         if fixed:
             for q in vs: b.fixed[q] = fixed
-    zt = ztop
-    # fringe sweeping to the side
-    for i in range(14):
-        x = -0.07 + i * 0.0108
-        p = [T(x * 0.5 + 0.012, yfront + 0.045, zt - 0.012), T(x * 0.95 + 0.012, yfront + 0.012, zt - 0.03),
-             T(x * 1.3 + 0.016, yfront + 0.0, zt - 0.05 - abs(x) * 0.1), T(x * 1.6 + 0.03, yfront + 0.012, zt - 0.075 - abs(x) * 0.2)]
-        strand(p, 0.0105, 0.0025, 0.0022, cols[i % 3], fixed=HEAD)
-    # long layered hair with soft waves
-    for i in range(34):
-        a = (i / 33.0 - 0.5) * 2.0; x0 = a * (xside + 0.004); ph = i * 1.37
-        y0 = yback - 0.055 + 0.02 * (1 - abs(a)); amp = 0.012
-        pts = [T(x0 * 0.9, y0 - 0.02, zt - 0.02), T(x0, yback + 0.003, zt - 0.09),
-               T(x0 * 1.12 + math.sin(ph) * amp, yback + 0.012, zt - 0.2), T(x0 * 1.14 + math.sin(ph + 1.2) * amp * 1.6, yback + 0.014, zt - 0.34),
-               T(x0 * 1.06 + math.sin(ph + 2.4) * amp * 2.0, yback + 0.008, zt - 0.5 + 0.03 * abs(a)), T(x0 * 0.98 + math.sin(ph + 3.6) * amp * 2.2, yback - 0.004, zt - 0.6 + 0.07 * abs(a))]
-        strand(pts, 0.021, 0.004, 0.0028, cols[i % 3])
-    for s in (1, -1):    # locks falling in front of the shoulders
-        for k in range(4):
-            pts = [T(s * (xside - 0.004), hc.y - 0.004 - k * 0.004, zt - 0.075 - k * 0.012), T(s * (xside + 0.012 + k * 0.004), hc.y - 0.012, zt - 0.17),
-                   T(s * (xside + 0.02 + k * 0.006), hc.y - 0.02 + k * 0.004, zt - 0.3), T(s * (xside + 0.016 + k * 0.008), hc.y - 0.026 + k * 0.006, zt - 0.43 - k * 0.025), T(s * (xside + 0.006 + k * 0.007), hc.y - 0.022, zt - 0.52 - k * 0.04)]
-            strand(pts, 0.016, 0.004, 0.0028, cols[(k + 1) % 3])
-    acc = b.finish("acc")
+    def fringe(n, spread, low):
+        for i in range(n):
+            x = -spread + i * (2 * spread / (n - 1))
+            p = [T(x * 0.4 + 0.01, yfront + 0.07, zt - 0.006), T(x * 0.9 + 0.012, yfront + 0.02, zt - 0.03),
+                 T(x * 1.08 + 0.004, yfront + 0.004, zt - 0.05 - abs(x) * low), T(x * 1.12, yfront + 0.03, zt - 0.09 - abs(x) * low * 2)]
+            strand(p, 0.0105, 0.0025, 0.0022, cols[i % 3], fixed=HEAD)
+    def back(n, length, curl, wid, tuck=0.0):
+        for i in range(n):
+            a = (i / (n - 1) - 0.5) * 2.0; x0 = a * (xside + 0.004); ph = i * 1.37; amp = 0.012 * curl
+            pts = [T(x0 * 0.9, yback - 0.075 + 0.02 * (1 - abs(a)), zt - 0.02), T(x0, yback + 0.003, zt - 0.09)]
+            for k, fz in enumerate((0.2, 0.34, 0.5, 0.6)):
+                z = zt - min(fz, length) if fz <= length else zt - length
+                f = fz / 0.6
+                pts.append(T(x0 * (1.1 - tuck * f) + math.sin(ph + k * 1.2) * amp * (1 + k * 0.5), yback + 0.012 - 0.01 * k * (1 if tuck else 0), z + 0.06 * abs(a) * f))
+                if fz >= length: break
+            strand(pts, wid, 0.003, 0.0028, cols[i % 3])
+    def sidelocks(count, length):
+        for s in (1, -1):
+            for k in range(count):
+                pts = [T(s * (xside - 0.004), yc - 0.004 - k * 0.004, zt - 0.075 - k * 0.012), T(s * (xside + 0.012 + k * 0.004), yc - 0.012, zt - 0.17),
+                       T(s * (xside + 0.02 + k * 0.006), yc - 0.02 + k * 0.004, zt - 0.3 * length / 0.6), T(s * (xside + 0.016 + k * 0.008), yc - 0.026 + k * 0.006, zt - length - k * 0.02)]
+                strand(pts, 0.016, 0.004, 0.0028, cols[(k + 1) % 3])
+    if style == "long":
+        fringe(14, 0.07, 0.1); back(56, 0.6, 1.0, 0.021); sidelocks(4, 0.52)
+    elif style == "bob":
+        fringe(16, 0.072, 0.06); back(44, 0.2, 0.3, 0.019, tuck=0.18)
+    elif style == "ponytail":
+        fringe(12, 0.07, 0.12)
+        for i in range(18):
+            ph = i * 1.9; r = (i % 6 - 2.5) * 0.004
+            pts = [T(r, yback - 0.01, zt - 0.035), T(r * 1.2, yback + 0.035, zt - 0.02), T(r * 2 + math.sin(ph) * 0.01, yback + 0.075, zt - 0.1), T(r * 3 + math.sin(ph + 1) * 0.02, yback + 0.095, zt - 0.28),
+                   T(r * 3 + math.sin(ph + 2) * 0.03, yback + 0.085, zt - 0.46 + (i % 5) * 0.015), T(r * 2.5 + math.sin(ph + 3) * 0.035, yback + 0.07, zt - 0.58 + (i % 5) * 0.02)]
+            strand(pts, 0.012, 0.0028, 0.006, cols[i % 3])
+        back(14, 0.08, 0.2, 0.016, tuck=0.0)
+    elif style == "bun":
+        fringe(12, 0.07, 0.04)
+        b.ellipsoid(T(0, yback - 0.005, zt + 0.045), 0.05, 0.05, 0.045, P["hair2"], n=18, rings=10, fixed=HEAD)
+        for i in range(10):
+            ph = i * 0.7
+            strand([T((i - 4.5) * 0.012, yc + 0.03, zt + 0.005), T((i - 4.5) * 0.01, yback - 0.02, zt + 0.015), T((i - 4.5) * 0.008, yback - 0.005, zt + 0.04)], 0.011, 0.006, 0.004, cols[i % 3], fixed=HEAD)
+        back(24, 0.07, 0.1, 0.017, tuck=0.2)
+    h = b.finish("hair_" + style)
     G.TAGS.update({"hairlong": ["J_Bip_C_Head", "J_Bip_C_Neck", "J_Bip_C_Chest", "J_Bip_C_Spine"]})
-    G.skin_by_distance(acc, arm, b, B)
-    return acc
+    G.skin_by_distance(h, arm, b, B)
+    return h
+
+HAIR_STYLES = ("long", "bob", "ponytail", "bun")
 
 def export(pid, ob, B, v, off, sk, P):
     out = os.path.join(os.path.dirname(__file__), "out"); os.makedirs(out, exist_ok=True)
@@ -242,18 +305,26 @@ def export(pid, ob, B, v, off, sk, P):
     paint(ob, P)
     ob.parent = arm; mod = ob.modifiers.new("Armature", 'ARMATURE'); mod.object = arm
     acc = accessories(ob, P, B, arm, v, off, sk)
+    D = head_dims(ob); print("head", {k: round(x, 3) for k, x in D.items()})
+    hairs = {st: build_hair(st, ob, P, arm, B, D) for st in HAIR_STYLES}
     mat = bpy.data.materials.new(pid + "_mat"); mat.use_nodes = True
-    nt = mat.node_tree; bsdf = nt.nodes["Principled BSDF"]; bsdf.inputs["Roughness"].default_value = 0.72
+    nt = mat.node_tree; bsdf = nt.nodes["Principled BSDF"]; bsdf.inputs["Roughness"].default_value = 0.6
     vc = nt.nodes.new("ShaderNodeVertexColor"); vc.layer_name = "Col"; nt.links.new(vc.outputs["Color"], bsdf.inputs["Base Color"])
-    for o in (ob, acc):
+    for o in [ob, acc] + list(hairs.values()):
         o.data.materials.clear(); o.data.materials.append(mat)
         for p in o.data.polygons: p.use_smooth = True
+    for h in hairs.values():
+        h.parent = arm; m2 = h.modifiers.new("Armature", 'ARMATURE'); m2.object = arm; h.hide_render = True; h.hide_viewport = True
     for g in [g for g in ob.vertex_groups if g.name.startswith("m_")]: ob.vertex_groups.remove(g)
     bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); acc.select_set(True); bpy.context.view_layer.objects.active = ob
     bpy.ops.object.join()
     ob = bpy.context.view_layer.objects.active; ob.name = pid
     G.export_glb(os.path.join(out, pid + ".glb"), [ob, arm])
-    return ob, arm
+    for st, h in hairs.items():
+        h.hide_viewport = False; h.hide_render = False
+        G.export_glb(os.path.join(out, "%s_hair_%s.glb" % (pid, st)), [h, arm])
+        h.hide_viewport = True; h.hide_render = True
+    return ob, arm, hairs
 
 if __name__ == "__main__":
     pid = sys.argv[1]
@@ -273,11 +344,15 @@ if __name__ == "__main__":
     bpy.ops.object.select_all(action='DESELECT')
     for o in parts: o.select_set(True)
     bpy.context.view_layer.objects.active = big; bpy.ops.object.join(); ob = big
-    ob, arm = export(pid, ob, B, v, off, sk, P)
+    ob, arm, hairs = export(pid, ob, B, v, off, sk, P)
     print("tris", sum(len(p.vertices) - 2 for p in ob.data.polygons))
     if len(sys.argv) > 2:
         out = os.path.join(os.path.dirname(__file__), "out")
-        for yaw in (0, 35, 90, 180):
-            G.preview(os.path.join(out, f"{pid}_{yaw}.png"), yaw_deg=yaw, size=620, target=(0, 0, 0.9), dist=3.2)
-        G.preview(os.path.join(out, f"{pid}_face.png"), yaw_deg=15, size=620, target=(0, 0, 1.5), dist=1.1, lens=85)
+        G.preview(os.path.join(out, f"{pid}_bald.png"), yaw_deg=25, size=620, target=(0, 0, 0.9), dist=3.2)
         G.preview(os.path.join(out, f"{pid}_torso.png"), yaw_deg=25, size=620, target=(0, 0, 1.15), dist=1.5, lens=60)
+        G.preview(os.path.join(out, f"{pid}_face.png"), yaw_deg=15, size=620, target=(0, 0, 1.5), dist=1.1, lens=85)
+        for st, h in hairs.items():
+            h.hide_viewport = False; h.hide_render = False
+            for yaw, nm in ((0, "f"), (160, "b")):
+                G.preview(os.path.join(out, f"{pid}_h_{st}_{nm}.png"), yaw_deg=yaw, size=620, target=(0, 0, 1.35), dist=1.7, lens=70)
+            h.hide_viewport = True; h.hide_render = True
