@@ -69,7 +69,21 @@ class Builder:
             rr.append((c + Vector((0, 0, z)), Vector((rx * s, 0, 0)), Vector((0, ry * s, 0))))
         return self.loft(rr, color, cap0=False, cap1=False, n=n, **kw)
 
+    def add_body_mesh(self, me, color_fn):
+        """Append an existing mesh (e.g. the skin-modifier body); color_fn(co: Vector) -> colour for each corner."""
+        bm = self.bm
+        start = len(bm.verts)
+        bm.from_mesh(me)
+        bm.verts.ensure_lookup_table()
+        for v in bm.verts[start:]:
+            c = color_fn(v.co.copy()); c = rgba(c) if isinstance(c, str) else c
+            for l in v.link_loops: l[self.col] = c
+        return start
+
     def finish(self, name):
+        self.bm.verts.index_update()
+        self.fixed = {v.index: n for v, n in self.fixed.items()}      # BMVert -> final vertex index
+        self.tags = {v.index: n for v, n in self.tags.items()}
         self.bm.normal_update()
         me = bpy.data.meshes.new(name); self.bm.to_mesh(me); self.bm.free()
         for p in me.polygons: p.use_smooth = True
