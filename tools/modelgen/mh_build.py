@@ -9,7 +9,7 @@ import gl_gen as G
 import mh_core as M
 
 PRESETS = {
-  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#3a2820", eyes="#4a8a7a", hair="#5a3822", hair2="#7d5434", hair3="#a8774a",
+  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#3a2820", eyes="#4a8a7a", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
                under="#2b2a33",
                targets=[  # (target, weight): shaping the face / body
                   # face: larger open eyes, softer nose, defined cheekbones, fuller but natural lips, slimmer chin
@@ -138,7 +138,7 @@ def add_underwear(ob, by, crotch, nip):
     pan_f = [f for f in pan if f.calc_center_median().y <= ymid]; pan_b = [f for f in pan if f.calc_center_median().y > ymid]
     plans = {"nip": [], "front": (((0, 0, crotch + 0.125), (0, 0, 1), False), ((0, 0, crotch - 0.012), (-0.135, 0, 0.1), True), ((0, 0, crotch - 0.012), (0.135, 0, 0.1), True)),
              "back": (((0, 0, crotch + 0.125), (0, 0, 1), False), ((0.014, 0, crotch - 0.012), (-0.125, 0, 0.016), True), ((-0.014, 0, crotch - 0.012), (0.125, 0, 0.016), True))}
-    for fs, kind in (([f for f in bm.faces if sel_nip(f)], "nip"), (pan_f, "front"), (pan_b, "back")):
+    for fs, kind in (([f for f in bm.faces if sel_nip(f)], "nip"), (pan_f, "front")):
         geom = bmesh.ops.duplicate(bm, geom=fs)["geom"]
         bm.normal_update()
         for co, no, kp in plans[kind]:
@@ -247,7 +247,7 @@ def build_hair(style, ob, P, arm, B, D):
         if abs(c.x) > 0.1 or c.z < zt - 0.17: return False
         hl = zt - 0.045 - 0.03 * min(1.0, abs(c.x) / 0.06)
         return c.z > hl if c.y < yfront + 0.04 else c.z > zt - 0.15
-    hc = G.rgba("#5a3822"); vm = {}
+    hc = G.rgba("#7a4e30"); vm = {}
     for f in bm0.faces:
         if not inside(f): continue
         vs = []
@@ -291,7 +291,7 @@ def build_hair(style, ob, P, arm, B, D):
         return T(rx * a, hcen.y + ry * sgn, hcen.z + rz * z_f)
     # combed-back scalp ribbons: overlapping, root-dark to lighter ends, converging on the tie
     NS = 150
-    shades = ["#%02x%02x%02x" % tuple(int(a_ + (b_ - a_) * k / 5.0) for a_, b_ in zip((0x36, 0x20, 0x12), (0x9c, 0x6a, 0x44))) for k in range(6)]
+    shades = ["#%02x%02x%02x" % tuple(int(a_ + (b_ - a_) * k / 5.0) for a_, b_ in zip((0x58, 0x36, 0x20), (0xc0, 0x88, 0x56))) for k in range(6)]
     for i in range(NS):
         a = (i / (NS - 1.0) - 0.5) * 2.0 * 0.96
         s0 = -math.sqrt(max(0.05, 1.0 - a * a - 0.34)); s1 = math.sqrt(max(0.05, 1.0 - a * a - 0.30))
@@ -326,7 +326,7 @@ def build_hair(style, ob, P, arm, B, D):
             wave = 0.016 * math.sin(2 * math.pi * (t * 1.15) + ph) * (0.3 + t)
             y = 0.012 + 0.092 * math.sin(min(t * 1.5, 1.0) * math.pi * 0.5) - 0.008 * t
             pts.append(tie + T(ox * (0.5 + 1.1 * t) + wave, oy * 0.7 + y, 0.01 - L * ease - 0.02 * t))
-        strand(pts, 0.0125 * (0.85 + 0.3 * ((i * 0.37) % 1.0)), 0.0016, 0.0018, "#5a3822")
+        strand(pts, 0.0125 * (0.85 + 0.3 * ((i * 0.37) % 1.0)), 0.0016, 0.0018, "#7a4e30")
         vs = [v_ for v_ in b.bm.verts if False]
     # per-vertex gradient on the tail ribbons (dark roots, warm lighter ends)
     for q in b.bm.verts:

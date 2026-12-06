@@ -14,7 +14,7 @@ const DIR := "res://assets/characters/vrm/"
 const HEROES := [
 	# Lyra: our own base woman (tools/modelgen/mh_build.py, CC0 MakeHuman body). Minimal cover so any outfit fits the real body; skin tone is the
 	# player's slider (material "*_skin" is multiplied by the tone), the ponytail is a separate GLB, and J_Sec_* bones jiggle (see RigSync.springs).
-	{"id": "lyra", "emote": "curtsy", "gender": "female", "name": "Lyra", "fa": "لیرا", "file": "lyra.glb", "height": 1.70, "vrm": true, "flip": false,
+	{"id": "lyra", "emote": "curtsy", "gender": "female", "name": "Lyra", "fa": "لیرا", "file": "lyra.glb", "height": 1.70, "vrm": true, "flip": true,
 		"hair": "lyra_hair_ponytail.glb", "springs": true, "skin_tone": true,
 		"gait": {"stride": 0.97, "pelvis_yaw": 0.75, "pelvis_roll": 0.55, "torso_yaw": 0.5, "arm": 0.8, "elbow": 0.12, "sway": 0.7, "move_amp": 0.95}},
 ]
