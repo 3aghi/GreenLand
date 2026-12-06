@@ -244,9 +244,9 @@ def build_hair(style, ob, P, arm, B, D):
     bm0 = bmesh.new(); bm0.from_mesh(ob.data); bm0.normal_update()
     def inside(f):
         c = f.calc_center_median()
-        if abs(c.x) > 0.1 or c.z < zt - 0.17: return False
-        hl = zt - 0.045 - 0.03 * min(1.0, abs(c.x) / 0.06)
-        return c.z > hl if c.y < yfront + 0.04 else c.z > zt - 0.15
+        if abs(c.x) > 0.1 or c.z < zt - 0.095: return False
+        hl = zt - 0.02 - 0.02 * min(1.0, abs(c.x) / 0.06)
+        return c.z > hl if c.y < yfront + 0.05 else c.z > zt - 0.095
     hc = G.rgba("#7a4e30"); vm = {}
     for f in bm0.faces:
         if not inside(f): continue
@@ -259,6 +259,8 @@ def build_hair(style, ob, P, arm, B, D):
             nf = b.bm.faces.new(vs)
             for l in nf.loops: l[b.col] = hc
         except ValueError: pass
+    from mathutils.bvhtree import BVHTree
+    skull = BVHTree.FromBMesh(bm0)
     bm0.free()
     def strand(pts, w0, w1, d, col, tag="hairtail", fixed=None, wmid=None):
         up = []
@@ -290,24 +292,55 @@ def build_hair(style, ob, P, arm, B, D):
         z_f = math.sqrt(max(0.0, 1.0 - a * a - sgn * sgn))
         return T(rx * a, hcen.y + ry * sgn, hcen.z + rz * z_f)
     # combed-back scalp ribbons: overlapping, root-dark to lighter ends, converging on the tie
-    shades = ["#%02x%02x%02x" % tuple(int(a_ + (b_ - a_) * k / 5.0) for a_, b_ in zip((0x58, 0x36, 0x20), (0xc0, 0x88, 0x56))) for k in range(6)]
-    for layer, (grow, NS, wd, thick) in enumerate(((0.0, 190, 0.0075, 0.0026), (0.003, 120, 0.0085, 0.0028))):
-        for i in range(NS):
-            a = (i / (NS - 1.0) - 0.5) * 2.0 * (0.96 - 0.1 * layer) + 0.004 * math.sin(i * 12.9 + layer)
-            front = 0.20 + 0.16 * layer
-            s0 = -math.sqrt(max(0.05, 1.0 - a * a - front)); s1 = math.sqrt(max(0.05, 1.0 - a * a - 0.30))
-            def dm(aa, ss):
-                q = dome(aa, ss); n_ = (q - hcen); n_.x /= rx * rx; n_.y /= ry * ry; n_.z /= rz * rz; n_.normalize()
-                return q + n_ * grow
-            p = [dm(a, s0), dm(a, s0 * 0.5), dm(a * 0.95, 0.0), dm(a * 0.8, s1 * 0.6), dm(a * 0.55, s1), T(a * 0.05, tie.y - 0.004, tie.z + 0.004 + grow * 0.5)]
-            strand(p, wd + 0.002 * ((i * 0.37) % 1.0), 0.0035, thick, shades[(i * 7 + layer * 2) % 6], fixed=HEAD)
+    # scalp: one continuous sheet over the skull (polar angle from the crown, azimuth around), hairline cut irregularly, strand streaks painted per column
+    NA, NT = 260, 30
+    def noise(x):
+        return 0.5 + 0.28 * math.sin(x * 1.0 + 1.3) + 0.14 * math.sin(x * 2.7 + 0.4) + 0.08 * math.sin(x * 6.1 + 2.0)
+    dark, light = (0x4a, 0x2a, 0x18), (0xb4, 0x7c, 0x4a)
+    def hexmix(t):
+        t = max(0.0, min(1.0, t)); return tuple(((dark[k] + (light[k] - dark[k]) * t) / 255.0) for k in range(3))
+    def hairline(al):   # polar-angle limit around the head: 0 = front (face), pi = back
+        ar = abs(math.atan2(math.sin(al), math.cos(al)))
+        base = 0.84 + 0.8 * min(1.0, ar / 1.25) ** 1.3          # forehead high, temples lower
+        if ar > 1.25: base = 1.64 + 0.55 * ((ar - 1.25) / (math.pi - 1.25)) ** 0.8
+        peak = -0.06 * math.exp(-(ar / 0.18) ** 2)                # widow's peak
+        ear = -0.13 * math.exp(-((ar - 1.66) / 0.15) ** 2)        # keep the ears clear
+        jag = 0.012 * math.sin(al * 23.0) + 0.008 * math.sin(al * 51.0)
+        return base + peak + ear + jag
+    grow = 0.0075
+    rows = []
+    for i in range(NA):
+        al = -math.pi + 2 * math.pi * i / NA            # al = 0 -> front (-y), pi -> back (+y)
+        col = []
+        lim = hairline(al)
+        for j in range(NT + 1):
+            th = lim * j / NT
+            dx = math.sin(th) * math.sin(al); dy = -math.sin(th) * math.cos(al); dz = math.cos(th)
+            dirv = T(dx, dy, dz).normalized()
+            hit = skull.ray_cast(hcen + dirv * 0.2, -dirv, 0.2) if j > 0 else (None, None, None, None)
+            if hit[0] is None:
+                q = T(rx * dx, hcen.y + ry * dy, hcen.z + rz * dz); nrm = T(dx / rx, dy / ry, dz / rz).normalized(); pos = q - nrm * 0.012 + nrm * grow
+            else:
+                pos = hit[0] + hit[1].normalized() * grow
+            col.append(b.bm.verts.new(pos)); b.fixed[col[-1]] = HEAD
+        rows.append(col)
+    for i in range(NA):
+        i2 = (i + 1) % NA
+        shade = noise(i * 0.5) * 0.6 + 0.4 * (((i * 2654435761) % 1000) / 1000.0)
+        for j in range(NT):
+            tt = (j + 0.5) / NT
+            c = hexmix(0.12 + 0.55 * shade + 0.25 * tt * tt)
+            try:
+                f = b.bm.faces.new((rows[i][j], rows[i2][j], rows[i2][j + 1], rows[i][j + 1]))
+                for l in f.loops: l[b.col] = (c[0], c[1], c[2], 1.0)
+            except ValueError: pass
     # side-swept fringe over the forehead, parted a little off-centre
-    for i in range(18):
-        f_ = i / 17.0; x = 0.026 - 0.092 * f_
+    for i in range(11):
+        f_ = i / 10.0; x = 0.022 - 0.07 * f_
         p = [T(0.026 + x * 0.1, yfront + 0.085, zt - 0.004), T(x * 0.8 + 0.018, yfront + 0.032, zt - 0.02),
              T(x * 1.0 + 0.004, yfront + 0.008, zt - 0.052 - 0.026 * f_), T(x * 1.02 - 0.012 - 0.01 * f_, yfront + 0.022, zt - 0.082 - 0.03 * f_),
              T(x * 1.0 - 0.02 - 0.02 * f_, yc - 0.03, zt - 0.1 - 0.02 * f_)]
-        strand(p, 0.0095, 0.0016, 0.0016, cols[i % 4], fixed=HEAD)
+        strand(p, 0.0062, 0.0014, 0.0014, cols[i % 4], fixed=HEAD)
     # two soft face-framing locks
     for s_ in (1, -1):
         for k in range(2):
