@@ -329,7 +329,7 @@ def build_hair(style, ob, P, arm, B, D):
         shade = noise(i * 0.5) * 0.6 + 0.4 * (((i * 2654435761) % 1000) / 1000.0)
         for j in range(NT):
             tt = (j + 0.5) / NT
-            c = hexmix(0.30 + 0.30 * shade + 0.08 * tt)
+            c = hexmix(0.40 + 0.12 * shade)
             try:
                 f = b.bm.faces.new((rows[i][j], rows[i2][j], rows[i2][j + 1], rows[i][j + 1]))
                 for l in f.loops: l[b.col] = (c[0], c[1], c[2], 1.0)
@@ -379,10 +379,11 @@ def build_hair(style, ob, P, arm, B, D):
         hit = skull.ray_cast(hcen + d_ * 0.25, -d_, 0.25)
         return (hit[0] + hit[1].normalized() * g) if hit[0] is not None else q + d_ * g
     NL = 190
-    for i in range(NL):
-        col = rows[(i * NA) // NL]; al = -math.pi + 2 * math.pi * ((i * NA) // NL) / NA
+    for i2 in range(NL * 2):
+        i = i2 % NL; lay = i2 // NL
+        col = rows[((i * NA) // NL + lay * 3) % NA]; al = -math.pi + 2 * math.pi * (((i * NA) // NL + lay * 3) % NA) / NA
         P0 = col[NT].co.copy()
-        grow_ = 0.004 + 0.004 * ((i * 0.618) % 1.0)
+        grow_ = 0.004 + 0.004 * ((i * 0.618) % 1.0) + 0.0035 * lay
         rad = 0.004 + 0.03 * ((i + 0.5) / NL) ** 0.55
         ox = math.sin(al) * rad; oy = -math.cos(al) * rad * 0.75
         tie_p = tie + T(ox * 0.5, oy * 0.5, 0.008)
@@ -391,7 +392,7 @@ def build_hair(style, ob, P, arm, B, D):
             pts.append(onskull(P0.lerp(tie_p, fr), grow_ + 0.003))
         pts.append(tie_p)
         Ln = (0.5 + 0.11 * (1.0 - rad / 0.034)) * (0.95 + 0.1 * math.sin(i * 1.7))
-        ph = ox * 28.0 + oy * 9.0
+        ph = ox * 28.0 + oy * 9.0 + lay * 0.9
         for k in range(1, 8):
             t = k / 7.0; ease = t * t * (3 - 2 * t)
             wave = 0.016 * math.sin(2 * math.pi * (t * 1.15) + ph) * (0.3 + t)
@@ -455,7 +456,6 @@ def export(pid, ob, B, v, off, sk, P):
     hairs = {"ponytail": build_hair("ponytail", ob, P, arm, B, D)}
     skin_m, det_m = make_mats(pid, P, True)
     hair_m = make_hair_mat(pid)
-    for h in hairs.values(): print('HAIRDBG', len(h.data.uv_layers), sum(1 for q in h.data.polygons if q.material_index == 1), len(h.data.polygons), hair_m.node_tree.nodes['Image Texture'].image.size[:], hair_m.node_tree.nodes['Image Texture'].image.has_data)
     for o in (ob, acc): set_mats([o], [skin_m, det_m])
     for q in acc.data.polygons: q.material_index = 1
     for h in hairs.values(): set_mats([h], [det_m, hair_m])

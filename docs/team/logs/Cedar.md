@@ -340,3 +340,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - استخوان‌های ثانویه J_Sec_Breast/Butt/Hair_1..4 + فنر در `RigSync.setup_springs/_step_springs` (فقط وقتی def `springs: true`).
 - رنگ پوست: متریال `*_skin` × `OwnerHeroes.skin_tone_color(0..1)`؛ تنظیم `character/skin_tone`؛ `apply_skin_tone()` برای اسلایدر لابی.
 - تست: `tests/cases/test_lyra_hero.gd`. ثبت‌شده کنار قهرمان‌های قبلی؛ هنوز پیش‌فرض نیست و روی گوشی تست نشده.
+
+## Lyra hair — یک‌دست (دو لایه)
+- موها دو لایهٔ پیوسته از خط رویش تا نوک دم‌اسبی، رنگ/بافت یکنواخت‌تر (hair_tex.py)؛ GLBها دوباره ساخته و import شد. APK هنوز ساخته نشده (منتظر تأیید مالک).
