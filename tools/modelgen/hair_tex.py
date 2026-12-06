@@ -2,7 +2,7 @@
 import math, random, os
 from PIL import Image, ImageDraw, ImageFilter
 
-def make(path, w=512, h=1024, seed=7, root=(0x3a, 0x22, 0x14), mid=(0x7a, 0x4e, 0x2e), tip=(0xb8, 0x82, 0x50)):
+def make(path, w=512, h=1024, seed=7, root=(0x55, 0x36, 0x20), mid=(0x7a, 0x4e, 0x2e), tip=(0xb8, 0x82, 0x50)):
     rnd = random.Random(seed)
     S = 2
     img = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))

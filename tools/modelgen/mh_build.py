@@ -329,13 +329,13 @@ def build_hair(style, ob, P, arm, B, D):
         shade = noise(i * 0.5) * 0.6 + 0.4 * (((i * 2654435761) % 1000) / 1000.0)
         for j in range(NT):
             tt = (j + 0.5) / NT
-            c = hexmix(0.12 + 0.55 * shade + 0.25 * tt * tt)
+            c = hexmix(0.30 + 0.30 * shade + 0.08 * tt)
             try:
                 f = b.bm.faces.new((rows[i][j], rows[i2][j], rows[i2][j + 1], rows[i][j + 1]))
                 for l in f.loops: l[b.col] = (c[0], c[1], c[2], 1.0)
             except ValueError: pass
     uvl = b.bm.loops.layers.uv.verify()
-    def card(pts, hw0, hw1, hint, tag=None, fixed=None):
+    def card(pts, hw0, hw1, hint, tag=None, fixed=None, wfun=None):
         """Alpha-cut hair card (strand texture): a ribbon along pts, flat to the surface (hint = outward normal)."""
         up = []
         for i in range(len(pts) - 1):
@@ -348,7 +348,7 @@ def build_hair(style, ob, P, arm, B, D):
             t = i / (m - 1); tan = (pts[min(i + 1, m - 1)] - pts[max(i - 1, 0)]).normalized()
             hv = hint(q) if callable(hint) else hint
             side = tan.cross(hv); side = side.normalized() if side.length > 1e-6 else V((1, 0, 0))
-            w = hw0 + (hw1 - hw0) * t
+            w = (hw0 * wfun(t)) if wfun else hw0 + (hw1 - hw0) * t
             L.append(b.bm.verts.new(q - side * w)); R.append(b.bm.verts.new(q + side * w))
         for v_ in L + R:
             if fixed: b.fixed[v_] = fixed
@@ -360,23 +360,6 @@ def build_hair(style, ob, P, arm, B, D):
             for l, (u_, v_) in zip(f.loops, ((0, i / (m - 1)), (1, i / (m - 1)), (1, (i + 1) / (m - 1)), (0, (i + 1) / (m - 1)))):
                 l[uvl].uv = (u_, 1.0 - v_); l[b.col] = (1.0, 1.0, 1.0, 1.0)
     out_n = lambda q: (q - hcen).normalized()
-    # volume cards over the scalp: grown from the crown, combed back to the tie (two layers)
-    for layer, (grow, NS) in enumerate(((0.004, 150), (0.008, 110))):
-        for i in range(NS):
-            a = (i / (NS - 1.0) - 0.5) * 2.0 * 0.95 + 0.012 * math.sin(i * 9.1 + layer)
-            s0 = -math.sqrt(max(0.05, 1.0 - a * a - 0.55 - 0.1 * layer)); s1 = math.sqrt(max(0.05, 1.0 - a * a - 0.30))
-            def dm(aa, ss):
-                q = dome(aa, ss) - out_n(dome(aa, ss)) * 0.0  ; return q + out_n(q) * grow
-            p = [dm(a, s0), dm(a * 0.97, s0 * 0.4), dm(a * 0.9, 0.1), dm(a * 0.75, s1 * 0.7), dm(a * 0.5, s1), T(a * 0.05, tie.y - 0.003, tie.z + 0.006)]
-            card(p, 0.011 + 0.003 * ((i * 0.37) % 1.0), 0.006, out_n, fixed=HEAD)
-    # soft hairline: cards running down every meridian of the scalp sheet and overhanging its lower edge
-    for i in range(0, NA, 3):
-        col = rows[i]; al = -math.pi + 2 * math.pi * i / NA; ar = abs(math.atan2(math.sin(al), math.cos(al)))
-        js = [3, 9, 16, 22, NT]
-        p = [col[j].co.copy() for j in js]
-        tan = (p[-1] - p[-2]).normalized(); ext = 0.03 if ar > 1.0 else 0.012
-        p.append(p[-1] + tan * ext + V((0, 0.004 if ar > 1.0 else 0.0, -ext * 0.5)))
-        card(p, 0.0105 + 0.003 * ((i * 0.37) % 1.0), 0.005, out_n, fixed=HEAD)
     # side-swept fringe: roots at the parting, falling across the forehead
     for i in range(18):
         f_ = i / 17.0; x = 0.024 - 0.095 * f_
@@ -390,19 +373,33 @@ def build_hair(style, ob, P, arm, B, D):
             p = [T(s_ * (xside - 0.006), yc - 0.045 - k * 0.005, zt - 0.062 - k * 0.012), T(s_ * (xside + 0.007 + k * 0.002), yc - 0.05, zt - 0.14), T(s_ * (xside + 0.01 + k * 0.003), yc - 0.045, zt - 0.23 - k * 0.012),
                  T(s_ * (xside + 0.003 + k * 0.002), yc - 0.03 + k * 0.004, zt - 0.32 - k * 0.02)]
             card(p, 0.011, 0.002, T(s_, 0, 0), fixed=HEAD)
-    # the tail: cards fanned around the tie, shared S-wave, inner ones longer; they swing with the J_Sec_Hair chain
-    n = 70
-    for i in range(n):
-        ang = i * 2.399963; rad = 0.004 + 0.032 * ((i + 0.5) / n) ** 0.6
-        ox = math.cos(ang) * rad; oy = math.sin(ang) * rad * 0.75
-        Ln = (0.52 + 0.1 * (1.0 - rad / 0.036)) * (0.95 + 0.1 * math.sin(i * 1.7))
-        ph = ox * 28.0 + oy * 9.0; pts = []
-        for k in range(8):
+    # ONE continuous lock per strand: from the hairline over the skull to the tie and on down the tail (a real ponytail)
+    def onskull(q, g):
+        d_ = (q - hcen); d_ = d_.normalized()
+        hit = skull.ray_cast(hcen + d_ * 0.25, -d_, 0.25)
+        return (hit[0] + hit[1].normalized() * g) if hit[0] is not None else q + d_ * g
+    NL = 190
+    for i in range(NL):
+        col = rows[(i * NA) // NL]; al = -math.pi + 2 * math.pi * ((i * NA) // NL) / NA
+        P0 = col[NT].co.copy()
+        grow_ = 0.004 + 0.004 * ((i * 0.618) % 1.0)
+        rad = 0.004 + 0.03 * ((i + 0.5) / NL) ** 0.55
+        ox = math.sin(al) * rad; oy = -math.cos(al) * rad * 0.75
+        tie_p = tie + T(ox * 0.5, oy * 0.5, 0.008)
+        pts = [P0]
+        for fr in (0.25, 0.5, 0.75):
+            pts.append(onskull(P0.lerp(tie_p, fr), grow_ + 0.003))
+        pts.append(tie_p)
+        Ln = (0.5 + 0.11 * (1.0 - rad / 0.034)) * (0.95 + 0.1 * math.sin(i * 1.7))
+        ph = ox * 28.0 + oy * 9.0
+        for k in range(1, 8):
             t = k / 7.0; ease = t * t * (3 - 2 * t)
             wave = 0.016 * math.sin(2 * math.pi * (t * 1.15) + ph) * (0.3 + t)
             y = 0.012 + 0.092 * math.sin(min(t * 1.5, 1.0) * math.pi * 0.5) - 0.008 * t
             pts.append(tie + T(ox * (0.5 + 1.1 * t) + wave, oy * 0.7 + y, 0.01 - Ln * ease - 0.02 * t))
-        card(pts, 0.021 + 0.007 * ((i * 0.29) % 1.0), 0.005, T(math.cos(ang), math.sin(ang), 0), tag="hairtail")
+        ang = al
+        hintf = (lambda q, ang=ang: out_n(q) if q.z > tie.z - 0.04 else T(math.cos(ang), math.sin(ang), 0))
+        card(pts, 0.012 + 0.006 * ((i * 0.29) % 1.0), 0.004, hintf, tag="hairtail", wfun=lambda t: 1.0 if t < 0.8 else 1.0 - 0.8 * (t - 0.8) / 0.2)
     # hair tie
     b.ellipsoid(tie + T(0, 0.012, -0.004), 0.034, 0.03, 0.014, "#7a2630", n=14, rings=8, fixed=HEAD)
     h = b.finish("hair_" + style)
