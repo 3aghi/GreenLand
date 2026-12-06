@@ -207,7 +207,7 @@ def accessories(ob, P, B, arm, v, off, sk):
         for k in range(7):
             ang = math.radians(168 - k * 21)
             lp.append(e + T(-s * math.cos(ang) * 0.0142 * -1 * -1, -0.0112, math.sin(ang) * 0.0142 + 0.0008))
-        rr = [(q, T(0, 0, 0.0020 + 0.0014 * math.sin(i / 6.0 * math.pi)), T(0, 0.0012, 0)) for i, q in enumerate(lp)]
+        rr = [(q, T(0, 0, 0.0030 + 0.0016 * math.sin(i / 6.0 * math.pi)), T(0, 0.0016, 0)) for i, q in enumerate(lp)]
         b.loft(rr, "#120c0c", cap0=True, cap1=True, n=4, fixed=HEAD)
         # brows: follow the face surface
         pts = []
@@ -290,14 +290,15 @@ def build_hair(style, ob, P, arm, B, D):
         z_f = math.sqrt(max(0.0, 1.0 - a * a - sgn * sgn))
         return T(rx * a, hcen.y + ry * sgn, hcen.z + rz * z_f)
     # combed-back scalp ribbons: overlapping, root-dark to lighter ends, converging on the tie
-    NS = 60
+    NS = 150
+    shades = ["#%02x%02x%02x" % tuple(int(a_ + (b_ - a_) * k / 5.0) for a_, b_ in zip((0x36, 0x20, 0x12), (0x9c, 0x6a, 0x44))) for k in range(6)]
     for i in range(NS):
         a = (i / (NS - 1.0) - 0.5) * 2.0 * 0.96
         s0 = -math.sqrt(max(0.05, 1.0 - a * a - 0.34)); s1 = math.sqrt(max(0.05, 1.0 - a * a - 0.30))
         p = [dome(a, s0 + 0.0), dome(a, s0 * 0.5 + 0.0), dome(a * 0.95, 0.0), dome(a * 0.8, s1 * 0.6)]
         end = dome(a * 0.55, s1)
         p.append(end); p.append(T(a * 0.05, tie.y - 0.004, tie.z + 0.004))
-        strand(p, 0.0105, 0.006, 0.0016, "#5a3822", fixed=HEAD)
+        strand(p, 0.0062 + 0.0018 * ((i * 0.37) % 1.0), 0.0035, 0.0026, shades[(i * 7) % 6], fixed=HEAD)
     # side-swept fringe over the forehead, parted a little off-centre
     for i in range(18):
         f_ = i / 17.0; x = 0.026 - 0.092 * f_
