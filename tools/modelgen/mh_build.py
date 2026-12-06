@@ -305,7 +305,7 @@ def build_hair(style, ob, P, arm, B, D):
         if ar > 1.25: base = 1.64 + 0.55 * ((ar - 1.25) / (math.pi - 1.25)) ** 0.8
         peak = -0.06 * math.exp(-(ar / 0.18) ** 2)                # widow's peak
         ear = -0.13 * math.exp(-((ar - 1.66) / 0.15) ** 2)        # keep the ears clear
-        jag = 0.012 * math.sin(al * 23.0) + 0.008 * math.sin(al * 51.0)
+        jag = 0.0
         return base + peak + ear + jag
     grow = 0.0075
     rows = []
@@ -322,18 +322,8 @@ def build_hair(style, ob, P, arm, B, D):
                 q = T(rx * dx, hcen.y + ry * dy, hcen.z + rz * dz); nrm = T(dx / rx, dy / ry, dz / rz).normalized(); pos = q - nrm * 0.012 + nrm * grow
             else:
                 pos = hit[0] + hit[1].normalized() * grow
-            col.append(b.bm.verts.new(pos)); b.fixed[col[-1]] = HEAD
+            col.append(pos)
         rows.append(col)
-    for i in range(NA):
-        i2 = (i + 1) % NA
-        shade = noise(i * 0.5) * 0.6 + 0.4 * (((i * 2654435761) % 1000) / 1000.0)
-        for j in range(NT):
-            tt = (j + 0.5) / NT
-            c = hexmix(0.40 + 0.12 * shade)
-            try:
-                f = b.bm.faces.new((rows[i][j], rows[i2][j], rows[i2][j + 1], rows[i][j + 1]))
-                for l in f.loops: l[b.col] = (c[0], c[1], c[2], 1.0)
-            except ValueError: pass
     uvl = b.bm.loops.layers.uv.verify()
     def card(pts, hw0, hw1, hint, tag=None, fixed=None, wfun=None):
         """Alpha-cut hair card (strand texture): a ribbon along pts, flat to the surface (hint = outward normal)."""
@@ -359,50 +349,74 @@ def build_hair(style, ob, P, arm, B, D):
             f.material_index = 1
             for l, (u_, v_) in zip(f.loops, ((0, i / (m - 1)), (1, i / (m - 1)), (1, (i + 1) / (m - 1)), (0, (i + 1) / (m - 1)))):
                 l[uvl].uv = (u_, 1.0 - v_); l[b.col] = (1.0, 1.0, 1.0, 1.0)
-    out_n = lambda q: (q - hcen).normalized()
-    # side-swept fringe: roots at the parting, falling across the forehead
-    for i in range(18):
-        f_ = i / 17.0; x = 0.024 - 0.095 * f_
-        p = [T(0.024 + x * 0.1, yfront + 0.09, zt - 0.002), T(x * 0.8 + 0.016, yfront + 0.034, zt - 0.02),
-             T(x * 1.0 + 0.002, yfront + 0.012, zt - 0.05 - 0.02 * f_), T(x * 1.04 - 0.012 - 0.012 * f_, yfront + 0.026, zt - 0.088 - 0.03 * f_),
-             T(x * 1.0 - 0.02 - 0.02 * f_, yc - 0.03, zt - 0.115 - 0.02 * f_)]
-        card(p, 0.0085, 0.004, out_n, fixed=HEAD)
-    # face-framing locks
-    for s_ in (1, -1):
-        for k in range(3):
-            p = [T(s_ * (xside - 0.006), yc - 0.045 - k * 0.005, zt - 0.062 - k * 0.012), T(s_ * (xside + 0.007 + k * 0.002), yc - 0.05, zt - 0.14), T(s_ * (xside + 0.01 + k * 0.003), yc - 0.045, zt - 0.23 - k * 0.012),
-                 T(s_ * (xside + 0.003 + k * 0.002), yc - 0.03 + k * 0.004, zt - 0.32 - k * 0.02)]
-            card(p, 0.011, 0.002, T(s_, 0, 0), fixed=HEAD)
-    # ONE continuous lock per strand: from the hairline over the skull to the tie and on down the tail (a real ponytail)
+    # ONE continuous hair surface: columns run from the hairline over the skull to the tie and on down a tapered tube (the ponytail)
+    NC = 132; UR = 3.0
+    def crom(pts, sub):
+        up = []
+        for i in range(len(pts) - 1):
+            p0 = pts[max(i - 1, 0)]; p1 = pts[i]; p2 = pts[i + 1]; p3 = pts[min(i + 2, len(pts) - 1)]
+            for k in range(sub):
+                t = k / float(sub)
+                up.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+        up.append(pts[-1]); return up
     def onskull(q, g):
         d_ = (q - hcen); d_ = d_.normalized()
         hit = skull.ray_cast(hcen + d_ * 0.25, -d_, 0.25)
         return (hit[0] + hit[1].normalized() * g) if hit[0] is not None else q + d_ * g
-    NL = 190
-    for i2 in range(NL * 2):
-        i = i2 % NL; lay = i2 // NL
-        col = rows[((i * NA) // NL + lay * 3) % NA]; al = -math.pi + 2 * math.pi * (((i * NA) // NL + lay * 3) % NA) / NA
-        P0 = col[NT].co.copy()
-        grow_ = 0.004 + 0.004 * ((i * 0.618) % 1.0) + 0.0035 * lay
-        rad = 0.004 + 0.03 * ((i + 0.5) / NL) ** 0.55
-        ox = math.sin(al) * rad; oy = -math.cos(al) * rad * 0.75
-        tie_p = tie + T(ox * 0.5, oy * 0.5, 0.008)
+    def rprof(t):
+        return (0.030 + 0.007 * math.sin(min(t / 0.25, 1.0) * math.pi * 0.5)) * (1.0 - 0.72 * t ** 1.7)
+    cols_v = []; NS = None
+    for i in range(NC):
+        al = -math.pi + 2 * math.pi * i / NC
+        P0 = rows[int(i * NA / NC) % NA][NT]
+        grow_ = 0.0055 + 0.0015 * math.sin(al * 5.0)
+        r0 = rprof(0.0)
+        tie_p = tie + T(math.sin(al) * r0 * 0.75, -math.cos(al) * r0 * 0.6, 0.010)
         pts = [P0]
-        for fr in (0.25, 0.5, 0.75):
-            pts.append(onskull(P0.lerp(tie_p, fr), grow_ + 0.003))
+        for fr in (0.22, 0.45, 0.7, 0.88):
+            pts.append(onskull(P0.lerp(tie_p, fr), grow_))
         pts.append(tie_p)
-        Ln = (0.5 + 0.11 * (1.0 - rad / 0.034)) * (0.95 + 0.1 * math.sin(i * 1.7))
-        ph = ox * 28.0 + oy * 9.0 + lay * 0.9
-        for k in range(1, 8):
-            t = k / 7.0; ease = t * t * (3 - 2 * t)
-            wave = 0.016 * math.sin(2 * math.pi * (t * 1.15) + ph) * (0.3 + t)
+        Ln = 0.56 * (0.97 + 0.05 * math.sin(al * 3.0 + 1.0))
+        for k in range(1, 9):
+            t = k / 8.0; ease = t * t * (3 - 2 * t) * 0.35 + t * 0.65
+            wave = 0.012 * math.sin(2 * math.pi * (t * 1.1) + 0.6) * (0.3 + t)
             y = 0.012 + 0.092 * math.sin(min(t * 1.5, 1.0) * math.pi * 0.5) - 0.008 * t
-            pts.append(tie + T(ox * (0.5 + 1.1 * t) + wave, oy * 0.7 + y, 0.01 - Ln * ease - 0.02 * t))
-        ang = al
-        hintf = (lambda q, ang=ang: out_n(q) if q.z > tie.z - 0.04 else T(math.cos(ang), math.sin(ang), 0))
-        card(pts, 0.012 + 0.006 * ((i * 0.29) % 1.0), 0.004, hintf, tag="hairtail", wfun=lambda t: 1.0 if t < 0.8 else 1.0 - 0.8 * (t - 0.8) / 0.2)
+            r = rprof(t) * (1.0 + 0.05 * math.sin(al * 7.0 + t * 4.0))
+            pts.append(tie + T(math.sin(al) * r * 1.12 + wave, y - math.cos(al) * r * 0.82, 0.01 - Ln * ease - 0.02 * t))
+        sm = crom(pts, 4)
+        cols_v.append(sm)
+    NS = len(cols_v[0])
+    vv = []
+    for i in range(NC):
+        sm = cols_v[i]; col = []
+        for q in sm:
+            v_ = b.bm.verts.new(q); b.fixed[v_] = HEAD; b.tags[v_] = "hairtail"; col.append(v_)
+        vv.append(col)
+    # arc-length v per column
+    vpar = []
+    for i in range(NC):
+        sm = cols_v[i]; cum = [0.0]
+        for k in range(1, NS): cum.append(cum[-1] + (sm[k] - sm[k - 1]).length)
+        vpar.append([c_ / cum[-1] for c_ in cum])
+    for i in range(NC):
+        i2 = (i + 1) % NC
+        ua, ub = i / NC * UR, (i + 1) / NC * UR
+        for k in range(NS - 1):
+            try: f = b.bm.faces.new((vv[i][k], vv[i2][k], vv[i2][k + 1], vv[i][k + 1]))
+            except ValueError: continue
+            f.material_index = 1
+            uvs = ((ua, vpar[i][k]), (ub, vpar[i2][k]), (ub, vpar[i2][k + 1]), (ua, vpar[i][k + 1]))
+            for l, (u_, v_) in zip(f.loops, uvs):
+                l[uvl].uv = (u_, 1.0 - v_); l[b.col] = (1.0, 1.0, 1.0, 1.0)
+    # close the tail tip
+    tipc = b.bm.verts.new(sum((cols_v[i][-1] for i in range(NC)), V((0, 0, 0))) / NC + T(0, 0, -0.012)); b.fixed[tipc] = HEAD; b.tags[tipc] = "hairtail"
+    for i in range(NC):
+        try: f = b.bm.faces.new((vv[i][-1], vv[(i + 1) % NC][-1], tipc))
+        except ValueError: continue
+        f.material_index = 1
+        for l in f.loops: l[uvl].uv = (0.0, 0.0); l[b.col] = (1.0, 1.0, 1.0, 1.0)
     # hair tie
-    b.ellipsoid(tie + T(0, 0.012, -0.004), 0.034, 0.03, 0.014, "#7a2630", n=14, rings=8, fixed=HEAD)
+    b.ellipsoid(tie + T(0, 0.012, -0.004), 0.040, 0.034, 0.013, "#7a2630", n=14, rings=8, fixed=HEAD)
     h = b.finish("hair_" + style)
     G.TAGS.update({"hairtail": ["J_Bip_C_Head", "J_Sec_Hair_1", "J_Sec_Hair_2", "J_Sec_Hair_3", "J_Sec_Hair_4"]})
     G.skin_by_distance(h, arm, b, B)
@@ -423,8 +437,8 @@ def make_mats(pid, P, tinted):
 
 def make_hair_mat(pid):
     import hair_tex
-    out = os.path.join(os.path.dirname(__file__), "out"); path = os.path.join(out, "hair_strands.png")
-    if not os.path.exists(path): hair_tex.make(path)
+    out = os.path.join(os.path.dirname(__file__), "out"); path = os.path.join(out, "hair_solid.png")
+    if not os.path.exists(path): hair_tex.make_solid(path)
     mat = bpy.data.materials.new(pid + "_hair"); mat.use_nodes = True
     nt = mat.node_tree; bsdf = nt.nodes["Principled BSDF"]; bsdf.inputs["Roughness"].default_value = 0.45
     tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(path); tx.image.alpha_mode = 'STRAIGHT'
