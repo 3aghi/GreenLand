@@ -295,7 +295,14 @@ static func _fix_materials(model: Node, id: String) -> void:
 					bm.roughness = 0.85
 					bm.roughness_texture = null
 					bm.metallic_texture = null
-				if bm.albedo_texture == null:
+				if "_hair" in bm.resource_name:   # strand-texture hair cards: alpha cut-out, double sided, no vertex colour
+					bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+					bm.alpha_scissor_threshold = 0.45
+					bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+					bm.vertex_color_use_as_albedo = false
+					bm.roughness = 0.5
+					bm.metallic_specular = 0.3
+				elif bm.albedo_texture == null:
 					bm.vertex_color_use_as_albedo = true
 				if bool(get_def(id).get("skin_tone", false)) and "_skin" in bm.resource_name:
 					bm.albedo_color = skin_tone_color(float(SettingsStore.get_value("character", "skin_tone", 0.3)))

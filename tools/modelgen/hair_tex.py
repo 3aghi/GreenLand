@@ -1,0 +1,42 @@
+"""Procedural hair-card texture: many fine strands (alpha cut-out), dark roots to warm tips, subtle highlights. Writes out/hair_strands.png."""
+import math, random, os
+from PIL import Image, ImageDraw, ImageFilter
+
+def make(path, w=512, h=1024, seed=7, root=(0x3a, 0x22, 0x14), mid=(0x7a, 0x4e, 0x2e), tip=(0xb8, 0x82, 0x50)):
+    rnd = random.Random(seed)
+    S = 2
+    img = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    def lerp(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+    def colour(t, k):
+        c = lerp(root, mid, min(1.0, t * 1.6)) if t < 0.62 else lerp(mid, tip, (t - 0.62) / 0.38)
+        hl = 1.0 + 0.22 * math.exp(-((t - 0.35) / 0.12) ** 2)        # soft highlight band
+        return tuple(max(0, min(255, int(c[i] * hl * k))) for i in range(3))
+    n = 150
+    for s in range(n):
+        x0 = rnd.uniform(0.02, 0.98) * w * S
+        wid = rnd.uniform(1.6, 3.4) * S
+        end = rnd.uniform(0.55, 1.0) if s % 3 else rnd.uniform(0.85, 1.0)
+        fr = rnd.uniform(1.5, 4.0); ph = rnd.uniform(0, 6.28); amp = rnd.uniform(1.5, 6.0) * S
+        shade = rnd.uniform(0.8, 1.2)
+        steps = 90
+        pts = []
+        start = rnd.uniform(0.0, 0.1) if s % 2 else rnd.uniform(0.0, 0.03)
+        for i in range(steps + 1):
+            t = i / steps
+            if t < start: continue
+            if t > end: break
+            y = t * h * S
+            x = x0 + amp * math.sin(t * fr * math.pi + ph) * (0.3 + t)
+            pts.append((x, y, t))
+        for (xa, ya, ta), (xb, yb, tb) in zip(pts, pts[1:]):
+            ww = wid * (1.0 - 0.8 * (tb / end) ** 3) + 0.6
+            d.line([(xa, ya), (xb, yb)], fill=colour(tb, shade) + (255,), width=max(1, int(ww)))
+    img = img.resize((w, h), Image.LANCZOS)
+    a = img.getchannel("A").point(lambda v: 255 if v > 90 else int(v * 2.8))
+    img.putalpha(a)
+    img.save(path)
+
+if __name__ == "__main__":
+    out = os.path.join(os.path.dirname(__file__), "out"); os.makedirs(out, exist_ok=True)
+    make(os.path.join(out, "hair_strands.png"))

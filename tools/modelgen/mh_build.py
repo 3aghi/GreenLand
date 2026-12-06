@@ -334,43 +334,75 @@ def build_hair(style, ob, P, arm, B, D):
                 f = b.bm.faces.new((rows[i][j], rows[i2][j], rows[i2][j + 1], rows[i][j + 1]))
                 for l in f.loops: l[b.col] = (c[0], c[1], c[2], 1.0)
             except ValueError: pass
-    # side-swept fringe over the forehead, parted a little off-centre
-    for i in range(11):
-        f_ = i / 10.0; x = 0.022 - 0.07 * f_
-        p = [T(0.026 + x * 0.1, yfront + 0.085, zt - 0.004), T(x * 0.8 + 0.018, yfront + 0.032, zt - 0.02),
-             T(x * 1.0 + 0.004, yfront + 0.008, zt - 0.052 - 0.026 * f_), T(x * 1.02 - 0.012 - 0.01 * f_, yfront + 0.022, zt - 0.082 - 0.03 * f_),
-             T(x * 1.0 - 0.02 - 0.02 * f_, yc - 0.03, zt - 0.1 - 0.02 * f_)]
-        strand(p, 0.0062, 0.0014, 0.0014, cols[i % 4], fixed=HEAD)
-    # two soft face-framing locks
+    uvl = b.bm.loops.layers.uv.verify()
+    def card(pts, hw0, hw1, hint, tag=None, fixed=None):
+        """Alpha-cut hair card (strand texture): a ribbon along pts, flat to the surface (hint = outward normal)."""
+        up = []
+        for i in range(len(pts) - 1):
+            p0 = pts[max(i - 1, 0)]; p1 = pts[i]; p2 = pts[i + 1]; p3 = pts[min(i + 2, len(pts) - 1)]
+            for k in range(3):
+                t = k / 3.0
+                up.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+        up.append(pts[-1]); pts = up; m = len(pts); L = []; R = []
+        for i, q in enumerate(pts):
+            t = i / (m - 1); tan = (pts[min(i + 1, m - 1)] - pts[max(i - 1, 0)]).normalized()
+            hv = hint(q) if callable(hint) else hint
+            side = tan.cross(hv); side = side.normalized() if side.length > 1e-6 else V((1, 0, 0))
+            w = hw0 + (hw1 - hw0) * t
+            L.append(b.bm.verts.new(q - side * w)); R.append(b.bm.verts.new(q + side * w))
+        for v_ in L + R:
+            if fixed: b.fixed[v_] = fixed
+            if tag: b.tags[v_] = tag
+        for i in range(m - 1):
+            try: f = b.bm.faces.new((L[i], R[i], R[i + 1], L[i + 1]))
+            except ValueError: continue
+            f.material_index = 1
+            for l, (u_, v_) in zip(f.loops, ((0, i / (m - 1)), (1, i / (m - 1)), (1, (i + 1) / (m - 1)), (0, (i + 1) / (m - 1)))):
+                l[uvl].uv = (u_, 1.0 - v_); l[b.col] = (1.0, 1.0, 1.0, 1.0)
+    out_n = lambda q: (q - hcen).normalized()
+    # volume cards over the scalp: grown from the crown, combed back to the tie (two layers)
+    for layer, (grow, NS) in enumerate(((0.004, 150), (0.008, 110))):
+        for i in range(NS):
+            a = (i / (NS - 1.0) - 0.5) * 2.0 * 0.95 + 0.012 * math.sin(i * 9.1 + layer)
+            s0 = -math.sqrt(max(0.05, 1.0 - a * a - 0.55 - 0.1 * layer)); s1 = math.sqrt(max(0.05, 1.0 - a * a - 0.30))
+            def dm(aa, ss):
+                q = dome(aa, ss) - out_n(dome(aa, ss)) * 0.0  ; return q + out_n(q) * grow
+            p = [dm(a, s0), dm(a * 0.97, s0 * 0.4), dm(a * 0.9, 0.1), dm(a * 0.75, s1 * 0.7), dm(a * 0.5, s1), T(a * 0.05, tie.y - 0.003, tie.z + 0.006)]
+            card(p, 0.011 + 0.003 * ((i * 0.37) % 1.0), 0.006, out_n, fixed=HEAD)
+    # soft hairline: cards running down every meridian of the scalp sheet and overhanging its lower edge
+    for i in range(0, NA, 3):
+        col = rows[i]; al = -math.pi + 2 * math.pi * i / NA; ar = abs(math.atan2(math.sin(al), math.cos(al)))
+        js = [3, 9, 16, 22, NT]
+        p = [col[j].co.copy() for j in js]
+        tan = (p[-1] - p[-2]).normalized(); ext = 0.03 if ar > 1.0 else 0.012
+        p.append(p[-1] + tan * ext + V((0, 0.004 if ar > 1.0 else 0.0, -ext * 0.5)))
+        card(p, 0.0105 + 0.003 * ((i * 0.37) % 1.0), 0.005, out_n, fixed=HEAD)
+    # side-swept fringe: roots at the parting, falling across the forehead
+    for i in range(18):
+        f_ = i / 17.0; x = 0.024 - 0.095 * f_
+        p = [T(0.024 + x * 0.1, yfront + 0.09, zt - 0.002), T(x * 0.8 + 0.016, yfront + 0.034, zt - 0.02),
+             T(x * 1.0 + 0.002, yfront + 0.012, zt - 0.05 - 0.02 * f_), T(x * 1.04 - 0.012 - 0.012 * f_, yfront + 0.026, zt - 0.088 - 0.03 * f_),
+             T(x * 1.0 - 0.02 - 0.02 * f_, yc - 0.03, zt - 0.115 - 0.02 * f_)]
+        card(p, 0.0085, 0.004, out_n, fixed=HEAD)
+    # face-framing locks
     for s_ in (1, -1):
-        for k in range(2):
-            p = [T(s_ * (xside - 0.006), yc - 0.045 - k * 0.005, zt - 0.062 - k * 0.012), T(s_ * (xside + 0.006 + k * 0.002), yc - 0.05, zt - 0.14), T(s_ * (xside + 0.008 + k * 0.003), yc - 0.045, zt - 0.225 - k * 0.012),
-                 T(s_ * (xside + 0.001 + k * 0.002), yc - 0.03 + k * 0.004, zt - 0.3 - k * 0.02)]
-            strand(p, 0.0125, 0.0025, 0.0022, cols[(k + 1) % 4], fixed=HEAD)
-    # the tail: flat overlapping locks with a shared S-wave so neighbours flow together; inner locks longer
-    n = 84
+        for k in range(3):
+            p = [T(s_ * (xside - 0.006), yc - 0.045 - k * 0.005, zt - 0.062 - k * 0.012), T(s_ * (xside + 0.007 + k * 0.002), yc - 0.05, zt - 0.14), T(s_ * (xside + 0.01 + k * 0.003), yc - 0.045, zt - 0.23 - k * 0.012),
+                 T(s_ * (xside + 0.003 + k * 0.002), yc - 0.03 + k * 0.004, zt - 0.32 - k * 0.02)]
+            card(p, 0.011, 0.002, T(s_, 0, 0), fixed=HEAD)
+    # the tail: cards fanned around the tie, shared S-wave, inner ones longer; they swing with the J_Sec_Hair chain
+    n = 70
     for i in range(n):
-        ang = i * 2.399963; rad = 0.004 + 0.034 * ((i + 0.5) / n) ** 0.6
+        ang = i * 2.399963; rad = 0.004 + 0.032 * ((i + 0.5) / n) ** 0.6
         ox = math.cos(ang) * rad; oy = math.sin(ang) * rad * 0.75
-        L = (0.50 + 0.1 * (1.0 - rad / 0.038)) * (0.94 + 0.12 * math.sin(i * 1.7))
-        ph = ox * 28.0 + oy * 9.0
-        pts = []
+        Ln = (0.52 + 0.1 * (1.0 - rad / 0.036)) * (0.95 + 0.1 * math.sin(i * 1.7))
+        ph = ox * 28.0 + oy * 9.0; pts = []
         for k in range(8):
-            t = k / 7.0
-            ease = t * t * (3 - 2 * t)
+            t = k / 7.0; ease = t * t * (3 - 2 * t)
             wave = 0.016 * math.sin(2 * math.pi * (t * 1.15) + ph) * (0.3 + t)
             y = 0.012 + 0.092 * math.sin(min(t * 1.5, 1.0) * math.pi * 0.5) - 0.008 * t
-            pts.append(tie + T(ox * (0.5 + 1.1 * t) + wave, oy * 0.7 + y, 0.01 - L * ease - 0.02 * t))
-        strand(pts, 0.0125 * (0.85 + 0.3 * ((i * 0.37) % 1.0)), 0.0016, 0.0018, "#7a4e30")
-        vs = [v_ for v_ in b.bm.verts if False]
-    # per-vertex gradient on the tail ribbons (dark roots, warm lighter ends)
-    for q in b.bm.verts:
-        if q in b.fixed or q.co.z > tie.z + 0.02: continue
-        t = max(0.0, min(1.0, (tie.z - q.co.z) / 0.5))
-        col = mixc(P["hair"], P["hair3"], t ** 0.9)
-        k_ = (hash((round(q.co.x * 400), round(q.co.y * 400))) % 100) / 100.0
-        col = tuple(min(1.0, c * (0.88 + 0.24 * k_)) for c in col[:3]) + (1.0,)
-        for l in q.link_loops: l[b.col] = col
+            pts.append(tie + T(ox * (0.5 + 1.1 * t) + wave, oy * 0.7 + y, 0.01 - Ln * ease - 0.02 * t))
+        card(pts, 0.021 + 0.007 * ((i * 0.29) % 1.0), 0.005, T(math.cos(ang), math.sin(ang), 0), tag="hairtail")
     # hair tie
     b.ellipsoid(tie + T(0, 0.012, -0.004), 0.034, 0.03, 0.014, "#7a2630", n=14, rings=8, fixed=HEAD)
     h = b.finish("hair_" + style)
@@ -391,10 +423,26 @@ def make_mats(pid, P, tinted):
         out.append(mat)
     return out
 
+def make_hair_mat(pid):
+    import hair_tex
+    out = os.path.join(os.path.dirname(__file__), "out"); path = os.path.join(out, "hair_strands.png")
+    if not os.path.exists(path): hair_tex.make(path)
+    mat = bpy.data.materials.new(pid + "_hair"); mat.use_nodes = True
+    nt = mat.node_tree; bsdf = nt.nodes["Principled BSDF"]; bsdf.inputs["Roughness"].default_value = 0.45
+    tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(path); tx.image.alpha_mode = 'STRAIGHT'
+    nt.links.new(tx.outputs["Color"], bsdf.inputs["Base Color"]); nt.links.new(tx.outputs["Alpha"], bsdf.inputs["Alpha"])
+    try: mat.surface_render_method = 'DITHERED'
+    except Exception: pass
+    try: mat.blend_method = 'CLIP'
+    except Exception: pass
+    return mat
+
 def set_mats(objs, mats):
     for o in objs:
+        idx = [q.material_index for q in o.data.polygons]       # clear() resets the per-face slots
         o.data.materials.clear()
         for m in mats: o.data.materials.append(m)
+        for q, i in zip(o.data.polygons, idx): q.material_index = min(i, len(mats) - 1)
 
 def export(pid, ob, B, v, off, sk, P):
     out = os.path.join(os.path.dirname(__file__), "out"); os.makedirs(out, exist_ok=True)
@@ -409,10 +457,11 @@ def export(pid, ob, B, v, off, sk, P):
     acc = accessories(ob, P, B, arm, v, off, sk)
     hairs = {"ponytail": build_hair("ponytail", ob, P, arm, B, D)}
     skin_m, det_m = make_mats(pid, P, True)
-    for o in (ob, acc, *hairs.values()): set_mats([o], [skin_m, det_m])
-    for p in acc.data.polygons: p.material_index = 1
-    for h in hairs.values():
-        for p in h.data.polygons: p.material_index = 1
+    hair_m = make_hair_mat(pid)
+    for h in hairs.values(): print('HAIRDBG', len(h.data.uv_layers), sum(1 for q in h.data.polygons if q.material_index == 1), len(h.data.polygons), hair_m.node_tree.nodes['Image Texture'].image.size[:], hair_m.node_tree.nodes['Image Texture'].image.has_data)
+    for o in (ob, acc): set_mats([o], [skin_m, det_m])
+    for q in acc.data.polygons: q.material_index = 1
+    for h in hairs.values(): set_mats([h], [det_m, hair_m])
     for o in [ob, acc] + list(hairs.values()):
         for p in o.data.polygons: p.use_smooth = True
     for h in hairs.values():
@@ -423,13 +472,15 @@ def export(pid, ob, B, v, off, sk, P):
     ob = bpy.context.view_layer.objects.active; ob.name = pid
     # GLB: untinted materials (the game multiplies the skin material by the player's chosen tone)
     gl_m = make_mats(pid, P, False)
-    set_mats([ob] + list(hairs.values()), gl_m); prev_mats = None
+    set_mats([ob], gl_m)
+    for h in hairs.values(): set_mats([h], [gl_m[1], hair_m])
     G.export_glb(os.path.join(out, pid + ".glb"), [ob, arm])
     for st, h in hairs.items():
         h.hide_viewport = False; h.hide_render = False
         G.export_glb(os.path.join(out, "%s_hair_%s.glb" % (pid, st)), [h, arm])
         h.hide_viewport = True; h.hide_render = True
-    set_mats([ob] + list(hairs.values()), [skin_m, det_m])
+    set_mats([ob], [skin_m, det_m])
+    for h in hairs.values(): set_mats([h], [det_m, hair_m])
     return ob, arm, hairs
 
 if __name__ == "__main__":
