@@ -253,7 +253,7 @@ def build_hair(style, ob, P, arm, B, D):
         vs = []
         for vv in f.verts:
             if vv.index not in vm:
-                q = b.bm.verts.new(vv.co + vv.normal * 0.0065); b.fixed[q] = HEAD; vm[vv.index] = q
+                q = b.bm.verts.new(vv.co + vv.normal * 0.0015); b.fixed[q] = HEAD; vm[vv.index] = q
             vs.append(vm[vv.index])
         try:
             nf = b.bm.faces.new(vs)
@@ -277,7 +277,7 @@ def build_hair(style, ob, P, arm, B, D):
         if fixed:
             for q in vs: b.fixed[q] = fixed
     tie = T(0, yback + 0.022, zt - 0.03)
-    hcen = T(0, yc, zt - 0.088); rx, ry, rz = xside + 0.0095, (yback - yfront) / 2 + 0.0095, 0.100
+    hcen = T(0, yc, zt - 0.088); rx, ry, rz = xside + 0.0125, (yback - yfront) / 2 + 0.0125, 0.104
     def rgb(c): return G.rgba(c)
     def mixc(c0, c1, t):
         a_, b_ = rgb(c0), rgb(c1); return tuple(a_[i] + (b_[i] - a_[i]) * t for i in range(4))
@@ -290,15 +290,17 @@ def build_hair(style, ob, P, arm, B, D):
         z_f = math.sqrt(max(0.0, 1.0 - a * a - sgn * sgn))
         return T(rx * a, hcen.y + ry * sgn, hcen.z + rz * z_f)
     # combed-back scalp ribbons: overlapping, root-dark to lighter ends, converging on the tie
-    NS = 150
     shades = ["#%02x%02x%02x" % tuple(int(a_ + (b_ - a_) * k / 5.0) for a_, b_ in zip((0x58, 0x36, 0x20), (0xc0, 0x88, 0x56))) for k in range(6)]
-    for i in range(NS):
-        a = (i / (NS - 1.0) - 0.5) * 2.0 * 0.96
-        s0 = -math.sqrt(max(0.05, 1.0 - a * a - 0.34)); s1 = math.sqrt(max(0.05, 1.0 - a * a - 0.30))
-        p = [dome(a, s0 + 0.0), dome(a, s0 * 0.5 + 0.0), dome(a * 0.95, 0.0), dome(a * 0.8, s1 * 0.6)]
-        end = dome(a * 0.55, s1)
-        p.append(end); p.append(T(a * 0.05, tie.y - 0.004, tie.z + 0.004))
-        strand(p, 0.0062 + 0.0018 * ((i * 0.37) % 1.0), 0.0035, 0.0026, shades[(i * 7) % 6], fixed=HEAD)
+    for layer, (grow, NS, wd, thick) in enumerate(((0.0, 190, 0.0075, 0.0026), (0.003, 120, 0.0085, 0.0028))):
+        for i in range(NS):
+            a = (i / (NS - 1.0) - 0.5) * 2.0 * (0.96 - 0.1 * layer) + 0.004 * math.sin(i * 12.9 + layer)
+            front = 0.20 + 0.16 * layer
+            s0 = -math.sqrt(max(0.05, 1.0 - a * a - front)); s1 = math.sqrt(max(0.05, 1.0 - a * a - 0.30))
+            def dm(aa, ss):
+                q = dome(aa, ss); n_ = (q - hcen); n_.x /= rx * rx; n_.y /= ry * ry; n_.z /= rz * rz; n_.normalize()
+                return q + n_ * grow
+            p = [dm(a, s0), dm(a, s0 * 0.5), dm(a * 0.95, 0.0), dm(a * 0.8, s1 * 0.6), dm(a * 0.55, s1), T(a * 0.05, tie.y - 0.004, tie.z + 0.004 + grow * 0.5)]
+            strand(p, wd + 0.002 * ((i * 0.37) % 1.0), 0.0035, thick, shades[(i * 7 + layer * 2) % 6], fixed=HEAD)
     # side-swept fringe over the forehead, parted a little off-centre
     for i in range(18):
         f_ = i / 17.0; x = 0.026 - 0.092 * f_
@@ -427,6 +429,7 @@ if __name__ == "__main__":
             h.hide_viewport = False; h.hide_render = False
             for yaw, nm in ((0, "f"), (160, "b"), (90, "s")):
                 G.preview(os.path.join(out, f"{pid}_full_{nm}.png"), yaw_deg=yaw, size=620, target=(0, 0, 0.9), dist=3.0)
+            G.preview(os.path.join(out, f"{pid}_h_top.png"), yaw_deg=35, size=620, target=(0, 0, 1.55), dist=0.7, lens=70, elev=0.28)
             for yaw, nm in ((0, "f"), (160, "b"), (90, "s")):
                 G.preview(os.path.join(out, f"{pid}_h_{st}_{nm}.png"), yaw_deg=yaw, size=620, target=(0, 0, 1.35), dist=1.7, lens=70)
             h.hide_viewport = True; h.hide_render = True
