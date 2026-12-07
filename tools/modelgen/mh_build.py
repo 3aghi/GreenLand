@@ -307,7 +307,7 @@ def build_hair(style, ob, P, arm, B, D):
         ear = -0.16 * math.exp(-((ar - 1.62) / 0.17) ** 2)        # keep the ears clear
         jag = 0.0
         return base + peak + ear + jag
-    grow = 0.0075
+    grow = 0.0018
     rows = []
     for i in range(NA):
         al = -math.pi + 2 * math.pi * i / NA            # al = 0 -> front (-y), pi -> back (+y)
@@ -370,11 +370,11 @@ def build_hair(style, ob, P, arm, B, D):
     for i in range(NC):
         al = -math.pi + 2 * math.pi * i / NC
         P0 = rows[int(i * NA / NC) % NA][NT]
-        grow_ = 0.0075 + 0.0015 * math.sin(al * 5.0) + 0.0022 * math.sin(al * 37.0 + 0.7) + 0.0012 * math.sin(al * 91.0 + 2.1)
+        grow_ = 0.0090 + 0.004 * abs(math.sin(al)) + 0.0015 * math.sin(al * 5.0) + 0.0022 * math.sin(al * 37.0 + 0.7) + 0.0012 * math.sin(al * 91.0 + 2.1)
         r0 = rprof(0.0)
         tie_p = tie + T(math.sin(al) * r0 * 0.75, -math.cos(al) * r0 * 0.6, 0.010)
         pts = [P0]
-        for fr, gm in ((0.22, 0.6), (0.45, 1.25), (0.7, 1.5), (0.88, 1.0)):
+        for fr, gm in ((0.22, 0.75), (0.45, 1.45), (0.7, 1.8), (0.88, 1.2)):
             pq = onskull(P0.lerp(tie_p, fr), grow_ * gm)
             pq = pq + T(0.011 * max(0.0, math.cos(al)) * math.sin(fr * math.pi), 0, 0)
             pts.append(pq)
@@ -393,7 +393,8 @@ def build_hair(style, ob, P, arm, B, D):
     for i in range(NC):
         sm = cols_v[i]; col = []
         for q in sm:
-            v_ = b.bm.verts.new(q); b.fixed[v_] = HEAD; b.tags[v_] = "hairtail"; col.append(v_)
+            v_ = b.bm.verts.new(q); b.tags[v_] = "hairtail"; col.append(v_)
+            if len(col) <= 21: b.fixed[v_] = HEAD
         vv.append(col)
     # arc-length v per column
     vpar = []
@@ -412,7 +413,7 @@ def build_hair(style, ob, P, arm, B, D):
             for l, (u_, v_) in zip(f.loops, uvs):
                 l[uvl].uv = (u_, 1.0 - v_); l[b.col] = (1.0, 1.0, 1.0, 1.0)
     # close the tail tip
-    tipc = b.bm.verts.new(sum((cols_v[i][-1] for i in range(NC)), V((0, 0, 0))) / NC + T(0, 0, -0.012)); b.fixed[tipc] = HEAD; b.tags[tipc] = "hairtail"
+    tipc = b.bm.verts.new(sum((cols_v[i][-1] for i in range(NC)), V((0, 0, 0))) / NC + T(0, 0, -0.012)); b.tags[tipc] = "hairtail"
     for i in range(NC):
         try: f = b.bm.faces.new((vv[i][-1], vv[(i + 1) % NC][-1], tipc))
         except ValueError: continue
@@ -437,6 +438,18 @@ def build_hair(style, ob, P, arm, B, D):
         dx = rng.uniform(-0.012, 0.012); dy = rng.uniform(-0.01, 0.01); Lx = rng.uniform(0.02, 0.07)
         p = [sm[int(NS * 0.82)], sm[NS - 6], sm[-1] + T(dx * 0.5, dy * 0.5, -Lx * 0.4), sm[-1] + T(dx, dy, -Lx)]
         card(p, 0.0026 + rng.uniform(0, 0.0014), 0.0005, T(1, 0, 0), tag="hairtail", vr=(0.78, 0.95))
+    # two long face-framing locks (round bundles of crossed ribbons) that hang in front of the ears and swing on their own bones
+    for s_, nm in ((1, "L"), (-1, "R")):
+        for k in range(8):
+            th = 2 * math.pi * k / 8.0; ox_ = math.cos(th) * 0.006; oy_ = math.sin(th) * 0.006
+            hint = T(s_, 0, 0) if k % 2 == 0 else T(0, -1, 0)
+            p = [T(s_ * (xside - 0.026) + ox_, yc - 0.040 + oy_, zt - 0.03),
+                 T(s_ * (xside - 0.006) + ox_, yc - 0.052 + oy_, zt - 0.12),
+                 T(s_ * (xside + 0.006) + ox_ * 0.8, yc - 0.060 + oy_ * 0.8 + 0.002 * k, zt - 0.24 - 0.005 * (k % 3)),
+                 T(s_ * (xside + 0.008) + ox_ * 0.5, yc - 0.056 + oy_ * 0.5 + 0.003 * k, zt - 0.34 - 0.008 * (k % 3)),
+                 T(s_ * (xside + 0.007), yc - 0.050 + 0.003 * k, zt - 0.41 - 0.012 * (k % 4))]
+            card(p, 0.0070, 0.0012, hint, tag="lock" + nm, vr=(0.05, 0.8))
+        G.TAGS["lock" + nm] = ["J_Bip_C_Head", "J_Sec_Lock%s_1" % nm, "J_Sec_Lock%s_2" % nm]
     # hair tie
     b.ellipsoid(tie + T(0, 0.012, -0.004), 0.040, 0.034, 0.013, "#7a2630", n=14, rings=8, fixed=HEAD)
     h = b.finish("hair_" + style)
@@ -485,6 +498,11 @@ def export(pid, ob, B, v, off, sk, P):
     for i, (dy, dz) in enumerate(((0.075, -0.10), (0.105, -0.26), (0.105, -0.42), (0.095, -0.58))):
         nxt = V((0, D["yback"] + dy + 0.02 * (i == 0), D["zt"] - 0.035 + dz))
         B.append((f"J_Sec_Hair_{i+1}", prev, hb.copy(), nxt)); prev = f"J_Sec_Hair_{i+1}"; hb = nxt
+    for s_, nm in ((1, "L"), (-1, "R")):
+        hb2 = V((s_ * (D["xside"] - 0.004), (D["yback"] + D["yfront"]) / 2 - 0.045, D["zt"] - 0.06)); prev2 = "J_Bip_C_Head"
+        for i, dz in enumerate((-0.2, -0.36)):
+            nx = V((s_ * (D["xside"] + 0.012), (D["yback"] + D["yfront"]) / 2 - 0.05, D["zt"] + dz))
+            B.append((f"J_Sec_Lock{nm}_{i+1}", prev2, hb2.copy(), nx)); prev2 = f"J_Sec_Lock{nm}_{i+1}"; hb2 = nx
     arm = G.make_armature(B, "Armature")
     paint(ob, P)
     ob.parent = arm; mod = ob.modifiers.new("Armature", 'ARMATURE'); mod.object = arm

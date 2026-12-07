@@ -38,7 +38,7 @@ func setup_springs() -> void:
 			d.merge({"kind": "breast", "k": 120.0, "c": 5.5, "g": 0.020, "lim": 0.40, "lag": 0.0})
 		elif nm.begins_with("J_Sec_Butt"):
 			d.merge({"kind": "butt", "k": 150.0, "c": 7.5, "g": 0.012, "lim": 0.26, "lag": 0.0})
-		elif nm.begins_with("J_Sec_Hair"):   # chain: every link a little softer and later than the previous
+		elif nm.begins_with("J_Sec_Hair") or nm.begins_with("J_Sec_Lock"):   # chain: every link a little softer and later than the previous
 			var li := int(nm.substr(nm.length() - 1))
 			d.merge({"kind": "hair", "k": 70.0 - 9.0 * float(li), "c": 3.2, "g": 0.020 + 0.004 * float(li), "lim": 0.55, "lag": float(li)})
 		else: continue
