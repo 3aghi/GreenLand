@@ -57,7 +57,7 @@ def make_solid(path, w=512, h=1024, seed=11):
         x0 = rnd.uniform(0, W); wid = rnd.uniform(0.7, 1.7) * S
         start = rnd.uniform(0.0, 0.012); end = rnd.uniform(0.9, 1.0)
         fr = rnd.uniform(0.8, 2.4); ph = rnd.uniform(0, 6.28); amp = rnd.uniform(1.0, 5.0) * S
-        shade = rnd.uniform(0.9, 1.1)
+        shade = rnd.uniform(0.86, 1.14) * (0.88 + 0.24 * (0.5 + 0.5 * math.sin(x0 / W * 2 * math.pi * 7 + 1.3 * math.sin(x0 / W * 2 * math.pi * 3)))) * (1.22 if rnd.random() < 0.06 else 1.0)
         steps = 120; pts = []
         for i in range(steps + 1):
             t = start + (end - start) * i / steps

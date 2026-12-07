@@ -325,7 +325,7 @@ def build_hair(style, ob, P, arm, B, D):
             col.append(pos)
         rows.append(col)
     uvl = b.bm.loops.layers.uv.verify()
-    def card(pts, hw0, hw1, hint, tag=None, fixed=None, wfun=None):
+    def card(pts, hw0, hw1, hint, tag=None, fixed=None, wfun=None, vr=(0.0, 1.0)):
         """Alpha-cut hair card (strand texture): a ribbon along pts, flat to the surface (hint = outward normal)."""
         up = []
         for i in range(len(pts) - 1):
@@ -347,7 +347,8 @@ def build_hair(style, ob, P, arm, B, D):
             try: f = b.bm.faces.new((L[i], R[i], R[i + 1], L[i + 1]))
             except ValueError: continue
             f.material_index = 1
-            for l, (u_, v_) in zip(f.loops, ((0, i / (m - 1)), (1, i / (m - 1)), (1, (i + 1) / (m - 1)), (0, (i + 1) / (m - 1)))):
+            va = vr[0] + (vr[1] - vr[0]) * i / (m - 1); vb = vr[0] + (vr[1] - vr[0]) * (i + 1) / (m - 1)
+            for l, (u_, v_) in zip(f.loops, ((0.3, va), (0.45, va), (0.45, vb), (0.3, vb))):
                 l[uvl].uv = (u_, 1.0 - v_); l[b.col] = (1.0, 1.0, 1.0, 1.0)
     # ONE continuous hair surface: columns run from the hairline over the skull to the tie and on down a tapered tube (the ponytail)
     NC = 132; UR = 3.0
@@ -364,7 +365,7 @@ def build_hair(style, ob, P, arm, B, D):
         hit = skull.ray_cast(hcen + d_ * 0.25, -d_, 0.25)
         return (hit[0] + hit[1].normalized() * g) if hit[0] is not None else q + d_ * g
     def rprof(t):
-        return (0.030 + 0.007 * math.sin(min(t / 0.25, 1.0) * math.pi * 0.5)) * (1.0 - 0.72 * t ** 1.7)
+        return (0.033 + 0.009 * math.sin(min(t / 0.25, 1.0) * math.pi * 0.5)) * (1.0 - 0.70 * t ** 2.0)
     cols_v = []; NS = None
     for i in range(NC):
         al = -math.pi + 2 * math.pi * i / NC
@@ -429,7 +430,13 @@ def build_hair(style, ob, P, arm, B, D):
         p = [onskull(P0 + T(0, 0, 0.004), 0.007), onskull(P0 + dirs * 0.3 + T(0, 0, -0.012), 0.009),
              P0 + dirs * 0.6 + T(rng.uniform(-0.01, 0.01), rng.uniform(-0.004, 0.004), -Lw * 0.6),
              P0 + dirs * 0.8 + T(rng.uniform(-0.016, 0.016), rng.uniform(-0.006, 0.006), -Lw)]
-        card(p, 0.0022 + rng.uniform(0, 0.0016), 0.0006, out_n, tag="hairtail")
+        card(p, 0.0022 + rng.uniform(0, 0.0016), 0.0006, out_n, tag="hairtail", vr=(0.1, 0.6))
+    # frayed tip: a few fine strands that extend past the blunt end
+    for k in range(34):
+        i = rng.randrange(NC); sm = cols_v[i]
+        dx = rng.uniform(-0.012, 0.012); dy = rng.uniform(-0.01, 0.01); Lx = rng.uniform(0.02, 0.07)
+        p = [sm[int(NS * 0.82)], sm[NS - 6], sm[-1] + T(dx * 0.5, dy * 0.5, -Lx * 0.4), sm[-1] + T(dx, dy, -Lx)]
+        card(p, 0.0026 + rng.uniform(0, 0.0014), 0.0005, T(1, 0, 0), tag="hairtail", vr=(0.78, 0.95))
     # hair tie
     b.ellipsoid(tie + T(0, 0.012, -0.004), 0.040, 0.034, 0.013, "#7a2630", n=14, rings=8, fixed=HEAD)
     h = b.finish("hair_" + style)
