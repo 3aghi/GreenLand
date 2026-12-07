@@ -15,6 +15,8 @@ var retarget: Dictionary = {}    # VRM rigs: contract bone -> {i, rest, a, h} (s
 var sway_bones: Array = []       # VRM hair strands: {i, rest, ph}; swung gently + with the walking speed
 var springs: Array = []          # J_Sec_* jiggle bones: {i, rest, kind, x:Vector2, v:Vector2, k, c, g, lim, lag}
 var _hip_idx := -1
+var _chest := -1
+var _col_groups: Array = []      # hair / lock chains that must not sink into the body: {sp:[indices into springs], m:[margin per sample]}
 var _hip_last := Vector3.ZERO
 var _vel_last := Vector3.ZERO
 var _acc := Vector3.ZERO
@@ -33,7 +35,7 @@ func setup_springs() -> void:
 	for n in _bone:
 		var nm := str(n)
 		if not nm.begins_with("J_Sec_"): continue
-		var d := {"i": int(_bone[nm]), "rest": skeleton.get_bone_rest(int(_bone[nm])).basis.get_rotation_quaternion(), "x": Vector2.ZERO, "v": Vector2.ZERO}
+		var d := {"name": nm, "i": int(_bone[nm]), "rest": skeleton.get_bone_rest(int(_bone[nm])).basis.get_rotation_quaternion(), "x": Vector2.ZERO, "v": Vector2.ZERO}
 		if nm.begins_with("J_Sec_Breast"):   # heavy and soft: slow wobble that overshoots
 			d.merge({"kind": "breast", "k": 120.0, "c": 5.5, "g": 0.020, "lim": 0.40, "lag": 0.0})
 		elif nm.begins_with("J_Sec_Butt"):
@@ -43,6 +45,68 @@ func setup_springs() -> void:
 			d.merge({"kind": "hair", "k": 70.0 - 9.0 * float(li), "c": 3.2, "g": 0.020 + 0.004 * float(li), "lim": 0.55, "lag": float(li)})
 		else: continue
 		springs.append(d)
+	_build_collision_groups()
+
+func _build_collision_groups() -> void:
+	_col_groups.clear()
+	_chest = int(_bone.get("J_Bip_C_Chest", -1))
+	if _chest < 0: return
+	# ponytail links hang behind the head/back (wide, so a bigger margin); face locks are thin
+	for spec in [["J_Sec_Hair_", [0.0, 0.012, 0.02, 0.026, 0.026]], ["J_Sec_LockL_", [0.0, 0.01, 0.012, 0.012]], ["J_Sec_LockR_", [0.0, 0.01, 0.012, 0.012]]]:
+		var idxs: Array = []
+		for k in springs.size():
+			if str(springs[k]["name"]).begins_with(str(spec[0])): idxs.append(k)
+		idxs.sort_custom(func(a, b): return str(springs[a]["name"]) < str(springs[b]["name"]))
+		if idxs.size() >= 2: _col_groups.append({"sp": idxs, "m": spec[1]})
+
+## Occupancy of the torso / neck / head in the chest's rest frame (generated table, see lyra_collision.gd).
+func _body_inside(q: Vector3, margin: float) -> bool:
+	var fx := absf(q.x) / LyraCollision.DX
+	var fy := (q.y - LyraCollision.Y0) / LyraCollision.DY
+	var x0 := int(floorf(fx)); var y0 := int(floorf(fy))
+	var tx := fx - float(x0); var ty := fy - float(y0)
+	var lo := 0.0; var hi := 0.0; var all := true
+	var wsum := 0.0
+	for dx in 2:
+		for dy in 2:
+			var ix := x0 + dx; var iy := y0 + dy
+			var w := (tx if dx == 1 else 1.0 - tx) * (ty if dy == 1 else 1.0 - ty)
+			if ix < 0 or ix >= LyraCollision.NX or iy < 0 or iy >= LyraCollision.NY: all = false; continue
+			var c := ix * LyraCollision.NY + iy
+			var l: float = LyraCollision.ZMIN[c]; var h: float = LyraCollision.ZMAX[c]
+			if l > h: all = false; continue
+			lo += l * w; hi += h * w; wsum += w
+	if not all:                       # an empty neighbour: only trust a nearby occupied cell
+		if wsum < 0.55: return false
+		lo /= wsum; hi /= wsum
+	return q.z > lo - margin and q.z < hi + margin
+
+func _chain_hits(g: Dictionary) -> bool:
+	var grest := skeleton.get_bone_global_rest(_chest)
+	var inv := skeleton.get_bone_global_pose(_chest).affine_inverse()
+	var pts: Array = []
+	for k in g["sp"]: pts.append(skeleton.get_bone_global_pose(int(springs[k]["i"])).origin)
+	pts.append((pts[pts.size() - 1] as Vector3) + ((pts[pts.size() - 1] as Vector3) - (pts[pts.size() - 2] as Vector3)) * 0.9)      # tip of the last link
+	var ms: Array = g["m"]
+	for i in range(1, pts.size()):
+		var q: Vector3 = grest * (inv * (pts[i] as Vector3))
+		var q2: Vector3 = grest * (inv * ((pts[i] as Vector3).lerp(pts[i - 1] as Vector3, 0.5)))
+		var m := float(ms[mini(i, ms.size() - 1)])
+		if _body_inside(q, m) or _body_inside(q2, m): return true
+	return false
+
+func _apply_spring(sp: Dictionary) -> void:
+	var x: Vector2 = sp["x"]
+	skeleton.set_bone_pose_rotation(int(sp["i"]), (sp["rest"] as Quaternion) * Quaternion.from_euler(Vector3(x.x + float(sp.get("idle", 0.0)), 0.0, x.y)))
+
+func _resolve_collisions() -> void:
+	for g in _col_groups:
+		for _it in 6:
+			if not _chain_hits(g): break
+			for k in g["sp"]:
+				var sp: Dictionary = springs[k]
+				sp["x"] = (sp["x"] as Vector2) * 0.55; sp["v"] = (sp["v"] as Vector2) * 0.3
+				_apply_spring(sp)
 
 func _step_springs(dt: float) -> void:
 	if springs.is_empty() or skeleton == null or dt <= 0.0: return
@@ -69,7 +133,9 @@ func _step_springs(dt: float) -> void:
 		x = Vector2(clampf(x.x, -lim, lim), clampf(x.y, -lim, lim))
 		sp["x"] = x; sp["v"] = v
 		var idle := 0.012 * sin(_t * 1.4 + float(sp["i"])) * (1.0 + run)   # breathing / slight life when standing
+		sp["idle"] = idle
 		skeleton.set_bone_pose_rotation(int(sp["i"]), (sp["rest"] as Quaternion) * Quaternion.from_euler(Vector3(x.x + idle, 0.0, x.y)))
+	_resolve_collisions()
 
 func _rot(part: String) -> Vector3:
 	var n := proxies.get(part) as Node3D

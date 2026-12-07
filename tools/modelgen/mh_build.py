@@ -9,7 +9,7 @@ import gl_gen as G
 import mh_core as M
 
 PRESETS = {
-  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#3a2820", eyes="#4a8a7a", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
+  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#4a3427", eyes="#4a8a7a", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
                under="#2b2a33",
                targets=[  # (target, weight): shaping the face / body
                   # face: larger open eyes, softer nose, defined cheekbones, fuller but natural lips, slimmer chin
@@ -19,7 +19,12 @@ PRESETS = {
                   ("mouth/mouth-upperlip-volume-incr", 0.15), ("mouth/mouth-lowerlip-volume-incr", 0.25), ("mouth/mouth-cupidsbow-incr", 0.35), ("mouth/mouth-scale-horiz-decr", 0.2),
                   ("nose/nose-scale-vert-decr", 0.3), ("nose/nose-scale-horiz-decr", 0.3), ("nose/nose-point-up", 0.25), ("nose/nose-nostrils-width-decr", 0.4), ("nose/nose-width1-decr", 0.3),
                   ("cheek/l-cheek-bones-incr", 0.3), ("cheek/r-cheek-bones-incr", 0.3), ("chin/chin-width-decr", 0.3), ("chin/chin-height-decr", 0.1),
-                  ("head/head-oval", 0.4), ("eyebrows/eyebrows-trans-up", 0.3),
+                  ("head/head-oval", 0.4), ("eyebrows/eyebrows-trans-up", 0.1),
+                  ("forehead/forehead-scale-vert-decr", 0.45), ("forehead/forehead-temple-decr", 0.2),
+                  ("cheek/l-cheek-volume-incr", 0.3), ("cheek/r-cheek-volume-incr", 0.3), ("cheek/l-cheek-inner-incr", 0.15), ("cheek/r-cheek-inner-incr", 0.15),
+                  ("eyes/l-eye-eyefold-convex", 0.4), ("eyes/r-eye-eyefold-convex", 0.4), ("eyes/l-eye-eyefold-up", 0.25), ("eyes/r-eye-eyefold-up", 0.25),
+                  ("mouth/mouth-lowerlip-height-incr", 0.3), ("mouth/mouth-upperlip-height-incr", 0.2), ("mouth/mouth-philtrum-volume-incr", 0.25), ("mouth/mouth-angles-up", 0.2),
+                  ("nose/nose-volume-decr", 0.2), ("nose/nose-point-width-decr", 0.25), ("chin/chin-prominent-incr", 0.15),
                   # body: slim waist, firm shapely hips and glutes, slimmer thighs/calves, elegant arms
                   ("breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness", 0.75), ("breast/breast-volume-vert-up", 0.3), ("breast/breast-dist-incr", 0.15),
                   ("buttocks/buttocks-volume-incr", 0.75), ("pelvis/pelvis-tone-incr", 0.6), ("stomach/stomach-tone-incr", 0.6),
@@ -150,7 +155,7 @@ def add_underwear(ob, by, crotch, nip):
             g.co += g.normal * 0.0032; g[dl][gi] = 1.0
     bm.to_mesh(me); bm.free()
 
-def paint(ob, P):
+def paint(ob, P, lm=None):
     """Skin = multiplier colours (white = plain skin, tinted by the material colour in game); the cover pieces carry absolute colours."""
     me = ob.data
     ca = me.color_attributes.new("Col", 'FLOAT_COLOR', 'CORNER'); me.color_attributes.active_color = ca
@@ -164,6 +169,9 @@ def paint(ob, P):
     skin = V(G.rgba(P["skin"])[:3]); lips = V(G.rgba(P["lips"])[:3]); under = V(G.rgba(P["under"])[:3]); blush = V(G.rgba(P["blush"])[:3])
     ratio = lambda c: V((min(1.0, c.x / skin.x), min(1.0, c.y / skin.y), min(1.0, c.z / skin.z)))
     lipm = ratio(lips); blm = ratio(blush); white = V((1.0, 1.0, 1.0))
+    lipw = [(me.vertices[i].co, w("m_lips", me.vertices[i])) for i in range(len(me.vertices))]
+    lz = [c.z for c, ww in lipw if ww > 0.5]; zm = sum(lz) / len(lz) if lz else None
+    dark_lip = ratio(V((0.40, 0.17, 0.18))); nostril = V((0.50, 0.36, 0.34)); socket = V((0.90, 0.86, 0.86)); lidc = V((0.93, 0.86, 0.85))
     for poly in me.polygons:
         isu = sum(1 for vi in poly.vertices if w("m_under", me.vertices[vi]) > 0.5) >= 2
         poly.material_index = 1 if isu else 0
@@ -175,6 +183,18 @@ def paint(ob, P):
                 lip = max(0.0, min(1.0, (w("m_lips", vtx) - 0.25) * 3.0)); c = c.lerp(lipm, lip)
                 c = c.lerp(blm, min(0.45, w("m_levator", vtx) * 0.9))
                 c = c.lerp(blm, min(0.3, w("J_Bip_L_Hand", vtx) * 0.25 + w("J_Bip_R_Hand", vtx) * 0.25))
+                if lm:
+                    co = vtx.co
+                    if zm is not None and w("m_lips", vtx) > 0.15 and abs(co.x) < 0.024:       # the parting line between the lips, fading to the corners
+                        k = math.exp(-((co.z - zm) / 0.0022) ** 2) * (1.0 - min(1.0, abs(co.x) / 0.03) ** 2)
+                        c = c.lerp(dark_lip, 0.8 * k)
+                    for pe in lm["eyes"]:
+                        d = (co - pe).length
+                        if d < 0.032: c = c.lerp(socket, 0.55 * (1.0 - d / 0.032) ** 1.5)
+                        if d < 0.022 and co.z > pe.z + 0.006: c = c.lerp(lidc, 0.35 * (1.0 - d / 0.022))      # a touch of shadow on the lid
+                    for pn in lm["nostrils"]:
+                        d = (co - pn).length
+                        if d < 0.0065: c = c.lerp(nostril, (1.0 - d / 0.0065) ** 0.7)
             ca.data[li].color = (c.x, c.y, c.z, 1.0)
 
 def _noop(): pass
@@ -194,21 +214,45 @@ def accessories(ob, P, B, arm, v, off, sk):
     HEAD = "J_Bip_C_Head"
     b = G.Builder()
     # eyes
+    lid_faces = []
     for sd, s in (("L", 1), ("R", -1)):
-        e = V(to_blender(M.bone_head(sk, v, "eye." + sd), off)) + T(0, 0.0012, 0)
+        e = V(to_blender(M.bone_head(sk, v, "eye." + sd), off)) + T(0, -0.0042, 0)
         r = 0.0142
-        b.ellipsoid(e, r, r, r, "#f6f3f0", n=20, rings=10, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0078, 0), 0.0086, 0.0066, 0.0086, "#23483f", n=20, rings=8, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0090, 0), 0.0084, 0.0062, 0.0084, P["eyes"], n=20, rings=8, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0104, 0), 0.0036, 0.0032, 0.0036, "#08080b", n=14, rings=6, fixed=HEAD)
-        b.ellipsoid(e + T(s * -0.0035, -0.0140, 0.0038), 0.0022, 0.0015, 0.0022, "#ffffff", n=8, rings=4, fixed=HEAD)
-        # upper lashes: a dark arc along the lid
-        lp = []
-        for k in range(7):
-            ang = math.radians(168 - k * 21)
-            lp.append(e + T(-s * math.cos(ang) * 0.0142 * -1 * -1, -0.0112, math.sin(ang) * 0.0142 + 0.0008))
-        rr = [(q, T(0, 0, 0.0030 + 0.0016 * math.sin(i / 6.0 * math.pi)), T(0, 0.0016, 0)) for i, q in enumerate(lp)]
-        b.loft(rr, "#120c0c", cap0=True, cap1=True, n=4, fixed=HEAD)
+        b.ellipsoid(e, r, r, r, "#f4f0ec", n=22, rings=12, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0078, 0), 0.0092, 0.0066, 0.0092, "#1d3f38", n=22, rings=8, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0090, 0), 0.0090, 0.0062, 0.0090, P["eyes"], n=22, rings=8, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0104, 0), 0.0040, 0.0032, 0.0040, "#08080b", n=14, rings=6, fixed=HEAD)
+        b.ellipsoid(e + T(s * -0.0035, -0.0140, 0.0038), 0.0022, 0.0015, 0.0022, "#fefefe", n=8, rings=4, fixed=HEAD)
+        # eyelids: skin-coloured shells over the top and bottom of the ball (skin material, so they follow the skin tone)
+        rl = r * 1.11
+        def lp_(phi, th): return e + T(s * rl * math.cos(th) * math.sin(phi), -rl * math.cos(th) * math.cos(phi), rl * math.sin(th))
+        def edge_up(phi): return math.radians(27 - 20 * (phi / 1.35) ** 2 + 5 * (phi / 1.35))      # upper lid edge: arched, a bit lower at the inner corner
+        def edge_lo(phi): return math.radians(-19 + 10 * (phi / 1.35) ** 2)
+        NU, NV = 16, 5
+        for up in (True, False):
+            grid = []
+            for i in range(NU + 1):
+                phi = -1.35 + 2.7 * i / NU; col = []
+                for j in range(NV + 1):
+                    t = j / NV
+                    th = edge_up(phi) + (math.radians(95) - edge_up(phi)) * t if up else edge_lo(phi) + (math.radians(-95) - edge_lo(phi)) * t
+                    q = b.bm.verts.new(lp_(phi, th)); b.fixed[q] = HEAD; col.append(q)
+                grid.append(col)
+            for i in range(NU):
+                for j in range(NV):
+                    try: f = b.bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]) if up else (grid[i][j], grid[i][j + 1], grid[i + 1][j + 1], grid[i + 1][j]))
+                    except ValueError: continue
+                    for l in f.loops: l[b.col] = (1.0, 1.0, 1.0, 1.0)
+                    lid_faces.append(f)
+        # eyeliner along the upper lid edge + lashes that fan out from it
+        edge = [lp_(phi, edge_up(phi) + 0.02) for phi in [-1.25 + 2.5 * k / 14 for k in range(15)]]
+        rr = [(q, T(0, 0, 0.0011), T(0, -0.0009, 0)) for q in edge]
+        b.loft(rr, "#150e0e", cap0=True, cap1=True, n=4, fixed=HEAD)
+        for k in range(13):
+            phi = -1.1 + 2.3 * k / 12; q0 = lp_(phi, edge_up(phi) + 0.025)
+            outw = (q0 - e).normalized(); L_ = 0.0042 + 0.0040 * max(0.0, phi / 1.35) + 0.0012 * math.sin(k * 2.3)
+            q1 = q0 + outw * L_ * 0.55 + T(s * 0.0005 * phi, -0.0004, 0.0014); q2 = q0 + outw * L_ + T(s * 0.0014 * phi, -0.0008, 0.0030)
+            b.loft([(q0, T(s * 0.00055, 0, 0), T(0, 0.0002, 0)), (q1, T(s * 0.0004, 0, 0), T(0, 0.00016, 0)), (q2, T(s * 0.0001, 0, 0), T(0, 0.00008, 0))], "#120c0c", cap0=False, cap1=True, n=3, fixed=HEAD)
         # brows: follow the face surface
         pts = []
         for t in (0.0, 0.25, 0.5, 0.75, 1.0):
@@ -219,7 +263,7 @@ def accessories(ob, P, B, arm, v, off, sk):
             hh = G.rgba(P["brow"])
             rings = []
             for i, p in enumerate(pts):
-                tt = i / (len(pts) - 1); wd = 0.0024 * (1.0 - 0.7 * tt ** 1.5) * (0.55 + 0.9 * min(tt * 4, 1.0)) + 0.0004
+                tt = i / (len(pts) - 1); wd = 0.0019 * (1.0 - 0.75 * tt ** 1.4) * (0.5 + 0.9 * min(tt * 4, 1.0)) + 0.0003
                 rings.append((p, T(0, 0, wd), T(1 if s > 0 else -1, 0, 0) * 0.0011))
             b.loft(rings, P["brow"], cap0=True, cap1=True, n=6, fixed=HEAD)
     acc = b.finish("acc")
@@ -445,9 +489,9 @@ def build_hair(style, ob, P, arm, B, D):
             hint = T(s_, 0, 0) if k % 2 == 0 else T(0, -1, 0)
             p = [T(s_ * (xside - 0.026) + ox_, yc - 0.040 + oy_, zt - 0.03),
                  T(s_ * (xside - 0.006) + ox_, yc - 0.052 + oy_, zt - 0.12),
-                 T(s_ * (xside + 0.006) + ox_ * 0.8, yc - 0.060 + oy_ * 0.8 + 0.002 * k, zt - 0.24 - 0.005 * (k % 3)),
-                 T(s_ * (xside + 0.008) + ox_ * 0.5, yc - 0.056 + oy_ * 0.5 + 0.003 * k, zt - 0.34 - 0.008 * (k % 3)),
-                 T(s_ * (xside + 0.007), yc - 0.050 + 0.003 * k, zt - 0.41 - 0.012 * (k % 4))]
+                 T(s_ * (xside + 0.006) + ox_ * 0.8, yc - 0.072 + oy_ * 0.8 + 0.002 * k, zt - 0.24 - 0.005 * (k % 3)),
+                 T(s_ * (xside + 0.008) + ox_ * 0.5, yc - 0.090 + oy_ * 0.5 + 0.003 * k, zt - 0.34 - 0.008 * (k % 3)),
+                 T(s_ * (xside + 0.007), yc - 0.100 + 0.003 * k, zt - 0.40 - 0.012 * (k % 4))]
             card(p, 0.0070, 0.0012, hint, tag="lock" + nm, vr=(0.05, 0.8))
         G.TAGS["lock" + nm] = ["J_Bip_C_Head", "J_Sec_Lock%s_1" % nm, "J_Sec_Lock%s_2" % nm]
     # hair tie
@@ -491,6 +535,21 @@ def set_mats(objs, mats):
         for m in mats: o.data.materials.append(m)
         for q, i in zip(o.data.polygons, idx): q.material_index = min(i, len(mats) - 1)
 
+def write_collision(ob, pid):
+    """Torso/neck/head occupancy table in rest space (x = |lateral|, y up) -> z interval, used by RigSync so hair never sinks into the body."""
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get(); bvh = BVHTree.FromObject(ob, dg)
+    xs = [0.02 * i for i in range(0, 10)]; ys = [0.9 + 0.02 * j for j in range(0, 41)]
+    zmin, zmax = [], []
+    for x in xs:
+        for y in ys:
+            lo = bvh.ray_cast(V((x, -2.0, y)), V((0, 1, 0))); hi = bvh.ray_cast(V((x, 2.0, y)), V((0, -1, 0)))
+            if lo[0] is None or hi[0] is None: zmin.append(9.0); zmax.append(-9.0)      # nothing here (empty)
+            else: zmin.append(round(-hi[0].y, 4)); zmax.append(round(-lo[0].y, 4))       # glTF z = -blender y
+    path = os.path.join(os.path.dirname(__file__), "..", "..", "src", "client", "lyra_collision.gd")
+    f = lambda a: "PackedFloat32Array([" + ", ".join(str(q) for q in a) + "])"
+    open(path, "w").write("# STATUS: DONE\n# PHASE: 6\n# DEPENDS: none\n# SPEC: Generated by tools/modelgen/mh_build.py (write_collision) - do not edit. Torso/neck/head occupancy of Lyra in rest space for RigSync hair collision.\nclass_name LyraCollision\nextends RefCounted\n\nconst X0 := 0.0\nconst DX := 0.02\nconst NX := %d\nconst Y0 := 0.9\nconst DY := 0.02\nconst NY := %d\nstatic var ZMIN := %s\nstatic var ZMAX := %s\n" % (len(xs), len(ys), f(zmin), f(zmax)))
+
 def export(pid, ob, B, v, off, sk, P):
     out = os.path.join(os.path.dirname(__file__), "out"); os.makedirs(out, exist_ok=True)
     D = head_dims(ob); print("head", {k: round(x, 3) for k, x in D.items()})
@@ -501,10 +560,15 @@ def export(pid, ob, B, v, off, sk, P):
     for s_, nm in ((1, "L"), (-1, "R")):
         hb2 = V((s_ * (D["xside"] - 0.004), (D["yback"] + D["yfront"]) / 2 - 0.045, D["zt"] - 0.06)); prev2 = "J_Bip_C_Head"
         for i, dz in enumerate((-0.2, -0.36)):
-            nx = V((s_ * (D["xside"] + 0.012), (D["yback"] + D["yfront"]) / 2 - 0.05, D["zt"] + dz))
+            nx = V((s_ * (D["xside"] + 0.012), (D["yback"] + D["yfront"]) / 2 - (0.075 if i == 0 else 0.10), D["zt"] + dz))
             B.append((f"J_Sec_Lock{nm}_{i+1}", prev2, hb2.copy(), nx)); prev2 = f"J_Sec_Lock{nm}_{i+1}"; hb2 = nx
     arm = G.make_armature(B, "Armature")
-    paint(ob, P)
+    eyesL = [V(to_blender(M.bone_head(sk, v, "eye." + sd), off)) for sd in ("L", "R")]
+    xs = [(q.co, 0) for q in ob.data.vertices if abs(q.co.x) < 0.012 and eyesL[0].z - 0.065 < q.co.z < eyesL[0].z - 0.012 and q.co.y < D["yfront"] + 0.06]
+    tipv = min(xs, key=lambda t: t[0].y)[0] if xs else V((0, D["yfront"], eyesL[0].z - 0.04))
+    nost = [tipv + V((sx * 0.0095, 0.012, -0.011)) for sx in (1, -1)]
+    paint(ob, P, {"eyes": eyesL, "nostrils": nost})
+    write_collision(ob, pid)
     ob.parent = arm; mod = ob.modifiers.new("Armature", 'ARMATURE'); mod.object = arm
     acc = accessories(ob, P, B, arm, v, off, sk)
     hairs = {"ponytail": build_hair("ponytail", ob, P, arm, B, D)}
@@ -512,6 +576,10 @@ def export(pid, ob, B, v, off, sk, P):
     hair_m = make_hair_mat(pid)
     for o in (ob, acc): set_mats([o], [skin_m, det_m])
     for q in acc.data.polygons: q.material_index = 1
+    cl = acc.data.color_attributes.get("Col")
+    if cl is not None:      # eyelids carry the exact white sentinel -> they use the skin material (tinted with the skin tone)
+        for q in acc.data.polygons:
+            if all(min(cl.data[li].color[:3]) > 0.9999 for li in q.loop_indices): q.material_index = 0
     for h in hairs.values(): set_mats([h], [det_m, hair_m])
     for o in [ob, acc] + list(hairs.values()):
         for p in o.data.polygons: p.use_smooth = True
@@ -560,6 +628,8 @@ if __name__ == "__main__":
         G.preview(os.path.join(out, f"{pid}_bald.png"), yaw_deg=25, size=620, target=(0, 0, 0.9), dist=3.2)
         G.preview(os.path.join(out, f"{pid}_torso.png"), yaw_deg=25, size=620, target=(0, 0, 1.15), dist=1.5, lens=60)
         G.preview(os.path.join(out, f"{pid}_face.png"), yaw_deg=12, size=620, target=(0, 0, 1.505), dist=0.75, lens=85, elev=0.02)
+        G.preview(os.path.join(out, f"{pid}_eye_f.png"), yaw_deg=0, size=620, target=(0.03, 0, 1.545), dist=0.32, lens=85, elev=0.0)
+        G.preview(os.path.join(out, f"{pid}_eye_s.png"), yaw_deg=70, size=620, target=(0.03, -0.1, 1.545), dist=0.32, lens=85, elev=0.0)
         for st, h in hairs.items():
             h.hide_viewport = False; h.hide_render = False
             for yaw, nm in ((0, "f"), (160, "b"), (90, "s")):
