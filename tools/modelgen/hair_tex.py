@@ -40,7 +40,7 @@ def make(path, w=512, h=1024, seed=7, root=(0x66, 0x42, 0x28), mid=(0x7c, 0x52, 
 def make_solid(path, w=512, h=1024, seed=11):
     """Opaque, seamless (horizontally) strand texture for the one-piece hair surface; v = root(top) -> tip(bottom). Feathered start and ragged tip only."""
     rnd = random.Random(seed); S = 2
-    root, mid, tip = (0x58, 0x38, 0x22), (0x78, 0x4c, 0x2c), (0x92, 0x62, 0x38)
+    root, mid, tip = (0x56, 0x37, 0x22), (0x70, 0x47, 0x2a), (0x84, 0x58, 0x34)
     W, H = w * S, h * S
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     def lerp(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
@@ -52,12 +52,12 @@ def make_solid(path, w=512, h=1024, seed=11):
     for y in range(y0, y1):
         t = y / H; c = colour(t, 0.9)
         d.line([(0, y), (W, y)], fill=c + (255,), width=1)
-    n = 520
+    n = 1500
     for s in range(n):
-        x0 = rnd.uniform(0, W); wid = rnd.uniform(1.2, 3.2) * S
+        x0 = rnd.uniform(0, W); wid = rnd.uniform(0.7, 1.7) * S
         start = rnd.uniform(0.0, 0.012); end = rnd.uniform(0.9, 1.0)
         fr = rnd.uniform(0.8, 2.4); ph = rnd.uniform(0, 6.28); amp = rnd.uniform(1.0, 5.0) * S
-        shade = rnd.uniform(0.82, 1.18)
+        shade = rnd.uniform(0.9, 1.1)
         steps = 120; pts = []
         for i in range(steps + 1):
             t = start + (end - start) * i / steps

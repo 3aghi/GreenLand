@@ -301,10 +301,10 @@ def build_hair(style, ob, P, arm, B, D):
         t = max(0.0, min(1.0, t)); return tuple(((dark[k] + (light[k] - dark[k]) * t) / 255.0) for k in range(3))
     def hairline(al):   # polar-angle limit around the head: 0 = front (face), pi = back
         ar = abs(math.atan2(math.sin(al), math.cos(al)))
-        base = 0.84 + 0.8 * min(1.0, ar / 1.25) ** 1.3          # forehead high, temples lower
-        if ar > 1.25: base = 1.64 + 0.55 * ((ar - 1.25) / (math.pi - 1.25)) ** 0.8
+        base = 0.92 + 0.78 * min(1.0, ar / 1.25) ** 1.2          # forehead high, temples lower
+        if ar > 1.25: base = 1.70 + 0.62 * ((ar - 1.25) / (math.pi - 1.25)) ** 0.8
         peak = -0.06 * math.exp(-(ar / 0.18) ** 2)                # widow's peak
-        ear = -0.13 * math.exp(-((ar - 1.66) / 0.15) ** 2)        # keep the ears clear
+        ear = -0.16 * math.exp(-((ar - 1.62) / 0.17) ** 2)        # keep the ears clear
         jag = 0.0
         return base + peak + ear + jag
     grow = 0.0075
@@ -369,12 +369,12 @@ def build_hair(style, ob, P, arm, B, D):
     for i in range(NC):
         al = -math.pi + 2 * math.pi * i / NC
         P0 = rows[int(i * NA / NC) % NA][NT]
-        grow_ = 0.0055 + 0.0015 * math.sin(al * 5.0)
+        grow_ = 0.0075 + 0.0015 * math.sin(al * 5.0)
         r0 = rprof(0.0)
         tie_p = tie + T(math.sin(al) * r0 * 0.75, -math.cos(al) * r0 * 0.6, 0.010)
         pts = [P0]
-        for fr in (0.22, 0.45, 0.7, 0.88):
-            pts.append(onskull(P0.lerp(tie_p, fr), grow_))
+        for fr, gm in ((0.22, 0.6), (0.45, 1.25), (0.7, 1.5), (0.88, 1.0)):
+            pts.append(onskull(P0.lerp(tie_p, fr), grow_ * gm))
         pts.append(tie_p)
         Ln = 0.56 * (0.97 + 0.05 * math.sin(al * 3.0 + 1.0))
         for k in range(1, 9):
