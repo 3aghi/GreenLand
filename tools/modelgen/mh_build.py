@@ -1,6 +1,6 @@
 """Beautiful adult female base body from the CC0 MakeHuman assets -> VRM-bone skinned GLB for GreenLand.
 Usage: python mh_build.py <id> [preview]"""
-import sys, os, math, json
+import random, sys, os, math, json
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 import bpy, bmesh
@@ -369,19 +369,21 @@ def build_hair(style, ob, P, arm, B, D):
     for i in range(NC):
         al = -math.pi + 2 * math.pi * i / NC
         P0 = rows[int(i * NA / NC) % NA][NT]
-        grow_ = 0.0075 + 0.0015 * math.sin(al * 5.0)
+        grow_ = 0.0075 + 0.0015 * math.sin(al * 5.0) + 0.0022 * math.sin(al * 37.0 + 0.7) + 0.0012 * math.sin(al * 91.0 + 2.1)
         r0 = rprof(0.0)
         tie_p = tie + T(math.sin(al) * r0 * 0.75, -math.cos(al) * r0 * 0.6, 0.010)
         pts = [P0]
         for fr, gm in ((0.22, 0.6), (0.45, 1.25), (0.7, 1.5), (0.88, 1.0)):
-            pts.append(onskull(P0.lerp(tie_p, fr), grow_ * gm))
+            pq = onskull(P0.lerp(tie_p, fr), grow_ * gm)
+            pq = pq + T(0.011 * max(0.0, math.cos(al)) * math.sin(fr * math.pi), 0, 0)
+            pts.append(pq)
         pts.append(tie_p)
         Ln = 0.56 * (0.97 + 0.05 * math.sin(al * 3.0 + 1.0))
         for k in range(1, 9):
             t = k / 8.0; ease = t * t * (3 - 2 * t) * 0.35 + t * 0.65
             wave = 0.012 * math.sin(2 * math.pi * (t * 1.1) + 0.6) * (0.3 + t)
             y = 0.012 + 0.092 * math.sin(min(t * 1.5, 1.0) * math.pi * 0.5) - 0.008 * t
-            r = rprof(t) * (1.0 + 0.05 * math.sin(al * 7.0 + t * 4.0))
+            r = rprof(t) * (1.0 + 0.05 * math.sin(al * 7.0 + t * 4.0) + 0.05 * math.sin(al * 19.0 + t * 3.0) + 0.03 * math.sin(al * 43.0))
             pts.append(tie + T(math.sin(al) * r * 1.12 + wave, y - math.cos(al) * r * 0.82, 0.01 - Ln * ease - 0.02 * t))
         sm = crom(pts, 4)
         cols_v.append(sm)
@@ -415,6 +417,19 @@ def build_hair(style, ob, P, arm, B, D):
         except ValueError: continue
         f.material_index = 1
         for l in f.loops: l[uvl].uv = (0.0, 0.0); l[b.col] = (1.0, 1.0, 1.0, 1.0)
+    # a few fine loose wisps along the hairline and temples (breaks the cap-like outline)
+    out_n = lambda q: (q - hcen).normalized()
+    rng = random.Random(5)
+    for k in range(16):
+        al_i = rng.choice((-1, 1)) * rng.uniform(0.9, 1.9)
+        jj = int((al_i + math.pi) / (2 * math.pi) * NA) % NA
+        P0 = rows[jj][NT]
+        dirs = T(math.sin(al_i) * 0.03, -math.cos(al_i) * 0.012, 0)
+        Lw = rng.uniform(0.025, 0.05)
+        p = [onskull(P0 + T(0, 0, 0.004), 0.007), onskull(P0 + dirs * 0.3 + T(0, 0, -0.012), 0.009),
+             P0 + dirs * 0.6 + T(rng.uniform(-0.01, 0.01), rng.uniform(-0.004, 0.004), -Lw * 0.6),
+             P0 + dirs * 0.8 + T(rng.uniform(-0.016, 0.016), rng.uniform(-0.006, 0.006), -Lw)]
+        card(p, 0.0022 + rng.uniform(0, 0.0016), 0.0006, out_n, tag="hairtail")
     # hair tie
     b.ellipsoid(tie + T(0, 0.012, -0.004), 0.040, 0.034, 0.013, "#7a2630", n=14, rings=8, fixed=HEAD)
     h = b.finish("hair_" + style)
