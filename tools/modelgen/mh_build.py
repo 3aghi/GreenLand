@@ -9,7 +9,7 @@ import gl_gen as G
 import mh_core as M
 
 PRESETS = {
-  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#4a3427", eyes="#4a8a7a", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
+  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#8f6a52", eyes="#4a8a7a", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
                under="#2b2a33",
                targets=[  # (target, weight): shaping the face / body
                   # face: larger open eyes, softer nose, defined cheekbones, fuller but natural lips, slimmer chin
@@ -61,6 +61,10 @@ def build(pid):
     co = [to_blender(v[i], off) for i in used]
     me.from_pydata(co, [], [[remap[i] for i in f] for f, _ in body_f])
     me.update()
+    uvl = me.uv_layers.new(name="UVMap")
+    for poly, (f, u) in zip(me.polygons, body_f):
+        for li, ui in zip(poly.loop_indices, u):
+            uvl.data[li].uv = (float(vt[ui][0]), float(vt[ui][1])) if ui >= 0 else (0.0, 0.0)
     ob = bpy.data.objects.new("body", me); bpy.context.collection.objects.link(ob)
     # vertex groups: VRM bones + semantic masks (lips / brows / lids) that survive decimation
     vgw, masks = M.collapse_weights(weights, len(v), ("oris01", "oris02", "oris03", "oris04", "levator"))
@@ -123,8 +127,13 @@ def finish_mesh(ob, ratio):
     bpy.context.view_layer.objects.active = ob
     if ratio < 1.0:
         md = ob.modifiers.new("Decimate", 'DECIMATE'); md.decimate_type = 'COLLAPSE'; md.ratio = ratio; md.use_collapse_triangulate = True
+        keep = ob.vertex_groups.new(name="tmp_keep")      # the head keeps its full resolution (face detail), the body is decimated
+        for q in ob.data.vertices:
+            keep.add([q.index], max(0.05, min(1.0, (q.co.z - 1.30) / 0.09)), 'REPLACE')
+        md.vertex_group = "tmp_keep"; md.vertex_group_factor = 1.0; md.invert_vertex_group = True
         md.use_symmetry = True; md.symmetry_axis = 'X'
         bpy.ops.object.modifier_apply(modifier="Decimate")
+        ob.vertex_groups.remove(ob.vertex_groups["tmp_keep"])
 
 def add_underwear(ob, by, crotch, nip):
     """Minimal conforming cover: two nipple pasties + a small thong-style brief. Everything else stays bare skin so any outfit can sit on the real body."""
@@ -180,21 +189,7 @@ def paint(ob, P, lm=None):
             if isu: c = under
             else:
                 c = white.copy()
-                lip = max(0.0, min(1.0, (w("m_lips", vtx) - 0.25) * 3.0)); c = c.lerp(lipm, lip)
-                c = c.lerp(blm, min(0.45, w("m_levator", vtx) * 0.9))
-                c = c.lerp(blm, min(0.3, w("J_Bip_L_Hand", vtx) * 0.25 + w("J_Bip_R_Hand", vtx) * 0.25))
-                if lm:
-                    co = vtx.co
-                    if zm is not None and w("m_lips", vtx) > 0.15 and abs(co.x) < 0.024:       # the parting line between the lips, fading to the corners
-                        k = math.exp(-((co.z - zm) / 0.0022) ** 2) * (1.0 - min(1.0, abs(co.x) / 0.03) ** 2)
-                        c = c.lerp(dark_lip, 0.8 * k)
-                    for pe in lm["eyes"]:
-                        d = (co - pe).length
-                        if d < 0.032: c = c.lerp(socket, 0.55 * (1.0 - d / 0.032) ** 1.5)
-                        if d < 0.022 and co.z > pe.z + 0.006: c = c.lerp(lidc, 0.35 * (1.0 - d / 0.022))      # a touch of shadow on the lid
-                    for pn in lm["nostrils"]:
-                        d = (co - pn).length
-                        if d < 0.0065: c = c.lerp(nostril, (1.0 - d / 0.0065) ** 0.7)
+                c = c.lerp(blm, min(0.3, w("J_Bip_L_Hand", vtx) * 0.25 + w("J_Bip_R_Hand", vtx) * 0.25))      # face detail lives in the UV texture (face_tex.py)
             ca.data[li].color = (c.x, c.y, c.z, 1.0)
 
 def _noop(): pass
@@ -345,12 +340,13 @@ def build_hair(style, ob, P, arm, B, D):
         t = max(0.0, min(1.0, t)); return tuple(((dark[k] + (light[k] - dark[k]) * t) / 255.0) for k in range(3))
     def hairline(al):   # polar-angle limit around the head: 0 = front (face), pi = back
         ar = abs(math.atan2(math.sin(al), math.cos(al)))
-        base = 0.92 + 0.78 * min(1.0, ar / 1.25) ** 1.2          # forehead high, temples lower
+        u_ = min(1.0, ar / 1.25); base = 1.10 + 0.60 * u_ * u_ * (3 - 2 * u_)     # a rounded arch over the forehead, lower at the temples
         if ar > 1.25: base = 1.70 + 0.62 * ((ar - 1.25) / (math.pi - 1.25)) ** 0.8
-        peak = -0.06 * math.exp(-(ar / 0.18) ** 2)                # widow's peak
+        peak = 0.0
         ear = -0.16 * math.exp(-((ar - 1.62) / 0.17) ** 2)        # keep the ears clear
+        nape = 0.20 * math.exp(-((ar - math.pi) / 0.55) ** 2)       # soft rounded hairline at the nape (hair reaches a bit lower in the middle)
         jag = 0.0
-        return base + peak + ear + jag
+        return base + peak + ear + jag + nape
     grow = 0.0018
     rows = []
     for i in range(NA):
@@ -414,7 +410,7 @@ def build_hair(style, ob, P, arm, B, D):
     for i in range(NC):
         al = -math.pi + 2 * math.pi * i / NC
         P0 = rows[int(i * NA / NC) % NA][NT]
-        grow_ = 0.0090 + 0.004 * abs(math.sin(al)) + 0.0015 * math.sin(al * 5.0) + 0.0022 * math.sin(al * 37.0 + 0.7) + 0.0012 * math.sin(al * 91.0 + 2.1)
+        grow_ = 0.0090 + 0.004 * abs(math.sin(al)) + 0.0015 * math.sin(al * 5.0) + 0.0008 * math.sin(al * 37.0 + 0.7) + 0.0004 * math.sin(al * 91.0 + 2.1)
         r0 = rprof(0.0)
         tie_p = tie + T(math.sin(al) * r0 * 0.75, -math.cos(al) * r0 * 0.6, 0.010)
         pts = [P0]
@@ -431,6 +427,12 @@ def build_hair(style, ob, P, arm, B, D):
             r = rprof(t) * (1.0 + 0.05 * math.sin(al * 7.0 + t * 4.0) + 0.05 * math.sin(al * 19.0 + t * 3.0) + 0.03 * math.sin(al * 43.0))
             pts.append(tie + T(math.sin(al) * r * 1.12 + wave, y - math.cos(al) * r * 0.82, 0.01 - Ln * ease - 0.02 * t))
         sm = crom(pts, 4)
+        for idx in range(1, 21):      # the spline chords across the convex skull: lift any sample that sank below a safe clearance
+            q = sm[idx]; d_ = (q - hcen).normalized()
+            hit = skull.ray_cast(hcen + d_ * 0.25, -d_, 0.25)
+            if hit[0] is not None:
+                gap = (q - hcen).length - (hit[0] - hcen).length
+                if gap < 0.0055: sm[idx] = hit[0] + d_ * 0.0055
         cols_v.append(sm)
     NS = len(cols_v[0])
     vv = []
@@ -466,8 +468,8 @@ def build_hair(style, ob, P, arm, B, D):
     # a few fine loose wisps along the hairline and temples (breaks the cap-like outline)
     out_n = lambda q: (q - hcen).normalized()
     rng = random.Random(5)
-    for k in range(16):
-        al_i = rng.choice((-1, 1)) * rng.uniform(0.9, 1.9)
+    for k in range(9):
+        al_i = rng.choice((-1, 1)) * rng.uniform(0.7, 1.3)
         jj = int((al_i + math.pi) / (2 * math.pi) * NA) % NA
         P0 = rows[jj][NT]
         dirs = T(math.sin(al_i) * 0.03, -math.cos(al_i) * 0.012, 0)
@@ -475,7 +477,7 @@ def build_hair(style, ob, P, arm, B, D):
         p = [onskull(P0 + T(0, 0, 0.004), 0.007), onskull(P0 + dirs * 0.3 + T(0, 0, -0.012), 0.009),
              P0 + dirs * 0.6 + T(rng.uniform(-0.01, 0.01), rng.uniform(-0.004, 0.004), -Lw * 0.6),
              P0 + dirs * 0.8 + T(rng.uniform(-0.016, 0.016), rng.uniform(-0.006, 0.006), -Lw)]
-        card(p, 0.0022 + rng.uniform(0, 0.0016), 0.0006, out_n, tag="hairtail", vr=(0.1, 0.6))
+        card(p, 0.0022 + rng.uniform(0, 0.0016), 0.0006, out_n, tag="hairtail", vr=(0.35, 0.75))
     # frayed tip: a few fine strands that extend past the blunt end
     for k in range(34):
         i = rng.randrange(NC); sm = cols_v[i]
@@ -487,15 +489,15 @@ def build_hair(style, ob, P, arm, B, D):
         for k in range(8):
             th = 2 * math.pi * k / 8.0; ox_ = math.cos(th) * 0.006; oy_ = math.sin(th) * 0.006
             hint = T(s_, 0, 0) if k % 2 == 0 else T(0, -1, 0)
-            p = [T(s_ * (xside - 0.026) + ox_, yc - 0.040 + oy_, zt - 0.03),
-                 T(s_ * (xside - 0.006) + ox_, yc - 0.052 + oy_, zt - 0.12),
+            p = [T(s_ * (xside - 0.022) + ox_, yc - 0.030 + oy_, zt - 0.06),
+                 T(s_ * (xside - 0.004) + ox_, yc - 0.048 + oy_, zt - 0.11),
                  T(s_ * (xside + 0.006) + ox_ * 0.8, yc - 0.072 + oy_ * 0.8 + 0.002 * k, zt - 0.24 - 0.005 * (k % 3)),
                  T(s_ * (xside + 0.008) + ox_ * 0.5, yc - 0.090 + oy_ * 0.5 + 0.003 * k, zt - 0.34 - 0.008 * (k % 3)),
                  T(s_ * (xside + 0.007), yc - 0.100 + 0.003 * k, zt - 0.40 - 0.012 * (k % 4))]
-            card(p, 0.0070, 0.0012, hint, tag="lock" + nm, vr=(0.05, 0.8))
+            card(p, 0.0100, 0.0016, hint, tag="lock" + nm, vr=(0.22, 0.85))
         G.TAGS["lock" + nm] = ["J_Bip_C_Head", "J_Sec_Lock%s_1" % nm, "J_Sec_Lock%s_2" % nm]
     # hair tie
-    b.ellipsoid(tie + T(0, 0.012, -0.004), 0.040, 0.034, 0.013, "#7a2630", n=14, rings=8, fixed=HEAD)
+    b.ellipsoid(tie + T(0, 0.012, -0.006), 0.039, 0.033, 0.0075, "#4a2d26", n=14, rings=8, fixed=HEAD)
     h = b.finish("hair_" + style)
     G.TAGS.update({"hairtail": ["J_Bip_C_Head", "J_Sec_Hair_1", "J_Sec_Hair_2", "J_Sec_Hair_3", "J_Sec_Hair_4"]})
     G.skin_by_distance(h, arm, b, B)
@@ -567,7 +569,14 @@ def export(pid, ob, B, v, off, sk, P):
     xs = [(q.co, 0) for q in ob.data.vertices if abs(q.co.x) < 0.012 and eyesL[0].z - 0.065 < q.co.z < eyesL[0].z - 0.012 and q.co.y < D["yfront"] + 0.06]
     tipv = min(xs, key=lambda t: t[0].y)[0] if xs else V((0, D["yfront"], eyesL[0].z - 0.04))
     nost = [tipv + V((sx * 0.0095, 0.012, -0.011)) for sx in (1, -1)]
-    paint(ob, P, {"eyes": eyesL, "nostrils": nost})
+    paint(ob, P)
+    import face_tex
+    vgi = {g.name: g.index for g in ob.vertex_groups}
+    lipsw = [next((g.weight for g in q.groups if g.group == vgi["m_lips"]), 0.0) for q in ob.data.vertices]
+    lz = [ob.data.vertices[i].co.z for i, ww in enumerate(lipsw) if ww > 0.5]
+    lm = {"eyes": [tuple(e) for e in eyesL], "nostrils": [tuple(n) for n in nost], "lip_z": sum(lz) / len(lz), "lip_y": min(ob.data.vertices[i].co.y for i, ww in enumerate(lipsw) if ww > 0.5)}
+    tex_path = os.path.join(os.path.dirname(__file__), "out", pid + "_skin.png")
+    face_tex.paint(ob.data, {"m_lips": np.array(lipsw)}, lm, G.rgba(P["skin"])[:3], G.rgba(P["lips"])[:3], G.rgba(P["blush"])[:3], tex_path)
     write_collision(ob, pid)
     ob.parent = arm; mod = ob.modifiers.new("Armature", 'ARMATURE'); mod.object = arm
     acc = accessories(ob, P, B, arm, v, off, sk)
@@ -623,6 +632,14 @@ if __name__ == "__main__":
     bpy.context.view_layer.objects.active = big; bpy.ops.object.join(); ob = big
     ob, arm, hairs = export(pid, ob, B, v, off, sk, P)
     print("tris", sum(len(p.vertices) - 2 for p in ob.data.polygons))
+    tpath = os.path.join(os.path.dirname(__file__), "out", pid + "_skin.png")
+    if os.path.exists(tpath):      # previews only: show the painted face texture in the Blender renders (the game applies it in owner_heroes.gd)
+        for mt in ob.data.materials:
+            if mt and mt.name.endswith("_skin"):
+                nt = mt.node_tree; tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(tpath)
+                mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1.0
+                bsdf = nt.nodes["Principled BSDF"]; link = bsdf.inputs["Base Color"].links[0]
+                nt.links.new(link.from_socket, mx.inputs[6]); nt.links.new(tx.outputs["Color"], mx.inputs[7]); nt.links.new(mx.outputs[2], bsdf.inputs["Base Color"])
     if len(sys.argv) > 2:
         out = os.path.join(os.path.dirname(__file__), "out")
         G.preview(os.path.join(out, f"{pid}_bald.png"), yaw_deg=25, size=620, target=(0, 0, 0.9), dist=3.2)
@@ -635,6 +652,8 @@ if __name__ == "__main__":
             for yaw, nm in ((0, "f"), (160, "b"), (90, "s")):
                 G.preview(os.path.join(out, f"{pid}_full_{nm}.png"), yaw_deg=yaw, size=620, target=(0, 0, 0.9), dist=3.0)
             G.preview(os.path.join(out, f"{pid}_h_top.png"), yaw_deg=35, size=620, target=(0, 0, 1.55), dist=0.7, lens=70, elev=0.28)
+            for yaw, nm in ((-40, "ta"), (0, "tb"), (-80, "tc")):
+                G.preview(os.path.join(out, f"{pid}_h_{nm}.png"), yaw_deg=yaw, size=620, target=(0, 0, 1.55), dist=0.7, lens=70, elev=0.35)
             for yaw, nm in ((0, "f"), (160, "b"), (90, "s")):
                 G.preview(os.path.join(out, f"{pid}_h_{st}_{nm}.png"), yaw_deg=yaw, size=620, target=(0, 0, 1.35), dist=1.7, lens=70)
             h.hide_viewport = True; h.hide_render = True

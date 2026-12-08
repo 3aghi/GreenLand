@@ -35,6 +35,8 @@ func _ready() -> void:
 	var d := Vector3(sin(deg_to_rad(yaw)), 0.1, cos(deg_to_rad(yaw))).normalized()
 	cam.position = Vector3(0, 1.0, 0) + d * 4.2
 	cam.look_at(Vector3(0, 0.95, 0), Vector3.UP)
+	if OS.has_environment("FACE"):   # head close-up for hair / face checks
+		cam.fov = 18; cam.position = Vector3(0, 1.55, 0) + d * 1.5; cam.look_at(Vector3(0, 1.52, 0), Vector3.UP)
 	var sun := DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-35, 30, 0); add_child(sun)
 	var env := WorldEnvironment.new(); env.environment = Environment.new()
 	env.environment.background_mode = Environment.BG_COLOR; env.environment.background_color = Color(0.55, 0.62, 0.7)

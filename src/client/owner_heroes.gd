@@ -307,6 +307,8 @@ static func _fix_materials(model: Node, id: String) -> void:
 				if bool(get_def(id).get("skin_tone", false)) and "_skin" in bm.resource_name:
 					bm.albedo_color = skin_tone_color(float(SettingsStore.get_value("character", "skin_tone", 0.3)))
 					bm.roughness = 0.62
+					var tp := str(get_def(id).get("dir", DIR)) + id + "_skin.png"   # face detail (lips, lids, nostrils, pores) painted in UV space
+					if ResourceLoader.exists(tp): bm.albedo_texture = load(tp) as Texture2D
 				m.mesh.surface_set_material(s, bm)
 
 ## Plays an idle loop on a lobby preview (the driver is normally ticked by PlayerView).
