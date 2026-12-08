@@ -52,7 +52,7 @@ func _build_collision_groups() -> void:
 	_chest = int(_bone.get("J_Bip_C_Chest", -1))
 	if _chest < 0: return
 	# ponytail links hang behind the head/back (wide, so a bigger margin); face locks are thin
-	for spec in [["J_Sec_Hair_", [0.0, 0.012, 0.02, 0.026, 0.026]], ["J_Sec_LockL_", [0.0, 0.01, 0.012, 0.012]], ["J_Sec_LockR_", [0.0, 0.01, 0.012, 0.012]]]:
+	for spec in [["J_Sec_Hair_", [0.0, 0.025, 0.038, 0.042, 0.04]], ["J_Sec_LockL_", [0.0, 0.012, 0.016, 0.016]], ["J_Sec_LockR_", [0.0, 0.012, 0.016, 0.016]]]:
 		var idxs: Array = []
 		for k in springs.size():
 			if str(springs[k]["name"]).begins_with(str(spec[0])): idxs.append(k)
@@ -131,6 +131,13 @@ func _step_springs(dt: float) -> void:
 		v += acc2 * dt; x += v * dt
 		var lim: float = sp["lim"]
 		x = Vector2(clampf(x.x, -lim, lim), clampf(x.y, -lim, lim))
+		# hanging hair must never swing into the head/body: ponytail pitch x<0 and lock pitch x>0 go into the body
+		var nm2: String = str(sp.get("name", ""))
+		if nm2.begins_with("J_Sec_Hair"):
+			x = Vector2(clampf(x.x, -0.05, lim), clampf(x.y, -0.25, 0.25))
+		elif nm2.begins_with("J_Sec_Lock"):
+			x = Vector2(clampf(x.x, -lim, 0.02), clampf(x.y, -0.08, 0.08))
+		if (nm2.begins_with("J_Sec_Hair") and x.x <= -0.05) or (nm2.begins_with("J_Sec_Lock") and x.x >= 0.02): v.x *= 0.3
 		sp["x"] = x; sp["v"] = v
 		var idle := 0.012 * sin(_t * 1.4 + float(sp["i"])) * (1.0 + run)   # breathing / slight life when standing
 		sp["idle"] = idle

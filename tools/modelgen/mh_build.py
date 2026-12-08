@@ -491,9 +491,9 @@ def build_hair(style, ob, P, arm, B, D):
             hint = T(s_, 0, 0) if k % 2 == 0 else T(0, -1, 0)
             p = [T(s_ * (xside - 0.022) + ox_, yc - 0.030 + oy_, zt - 0.06),
                  T(s_ * (xside - 0.004) + ox_, yc - 0.048 + oy_, zt - 0.11),
-                 T(s_ * (xside + 0.006) + ox_ * 0.8, yc - 0.072 + oy_ * 0.8 + 0.002 * k, zt - 0.24 - 0.005 * (k % 3)),
-                 T(s_ * (xside + 0.008) + ox_ * 0.5, yc - 0.090 + oy_ * 0.5 + 0.003 * k, zt - 0.34 - 0.008 * (k % 3)),
-                 T(s_ * (xside + 0.007), yc - 0.100 + 0.003 * k, zt - 0.40 - 0.012 * (k % 4))]
+                 T(s_ * (xside + 0.006) + ox_ * 0.8, yc - 0.074 + oy_ * 0.8 + 0.002 * k, zt - 0.22 - 0.005 * (k % 3)),
+                 T(s_ * (xside + 0.008) + ox_ * 0.5, yc - 0.100 + oy_ * 0.5 + 0.003 * k, zt - 0.29 - 0.008 * (k % 3)),
+                 T(s_ * (xside + 0.007), yc - 0.112 + 0.003 * k, zt - 0.335 - 0.012 * (k % 4))]
             card(p, 0.0100, 0.0016, hint, tag="lock" + nm, vr=(0.22, 0.85))
         G.TAGS["lock" + nm] = ["J_Bip_C_Head", "J_Sec_Lock%s_1" % nm, "J_Sec_Lock%s_2" % nm]
     # hair tie
@@ -561,7 +561,7 @@ def export(pid, ob, B, v, off, sk, P):
         B.append((f"J_Sec_Hair_{i+1}", prev, hb.copy(), nxt)); prev = f"J_Sec_Hair_{i+1}"; hb = nxt
     for s_, nm in ((1, "L"), (-1, "R")):
         hb2 = V((s_ * (D["xside"] - 0.004), (D["yback"] + D["yfront"]) / 2 - 0.045, D["zt"] - 0.06)); prev2 = "J_Bip_C_Head"
-        for i, dz in enumerate((-0.2, -0.36)):
+        for i, dz in enumerate((-0.17, -0.31)):
             nx = V((s_ * (D["xside"] + 0.012), (D["yback"] + D["yfront"]) / 2 - (0.075 if i == 0 else 0.10), D["zt"] + dz))
             B.append((f"J_Sec_Lock{nm}_{i+1}", prev2, hb2.copy(), nx)); prev2 = f"J_Sec_Lock{nm}_{i+1}"; hb2 = nx
     arm = G.make_armature(B, "Armature")
@@ -632,6 +632,17 @@ if __name__ == "__main__":
     bpy.context.view_layer.objects.active = big; bpy.ops.object.join(); ob = big
     ob, arm, hairs = export(pid, ob, B, v, off, sk, P)
     print("tris", sum(len(p.vertices) - 2 for p in ob.data.polygons))
+    if os.environ.get("DEBUGCLIP"):
+        from mathutils.bvhtree import BVHTree
+        dgc = bpy.context.evaluated_depsgraph_get(); bvc = BVHTree.FromObject(ob, dgc)
+        for st, h in hairs.items():
+            inside = []
+            for q in h.data.vertices:
+                loc, nrm, idx, dist = bvc.find_nearest(q.co)
+                if loc is not None and (q.co - loc).dot(nrm) < 0.0012: inside.append((round(q.co.x, 3), round(q.co.y, 3), round(q.co.z, 3), round(dist, 4)))
+            print("CLIP count", len(inside), "of", len(h.data.vertices))
+            zs = sorted(inside, key=lambda t: -t[2])
+            for t in zs[:: max(1, len(zs) // 25)]: print("CLIP", t)
     tpath = os.path.join(os.path.dirname(__file__), "out", pid + "_skin.png")
     if os.path.exists(tpath):      # previews only: show the painted face texture in the Blender renders (the game applies it in owner_heroes.gd)
         for mt in ob.data.materials:

@@ -368,3 +368,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - UV بدن از MakeHuman منتقل شد؛ `tools/modelgen/face_tex.py` بافت `lyra_skin.png` را در فضای UV می‌کشد (لب با شکل تحلیلی، خط وسط لب، سوراخ بینی، سایهٔ چشم، گونه، منافذ) و `owner_heroes.gd` آن را روی متریال `_skin` می‌گذارد (رنگ پوست همچنان با اسلایدر).
 - مو: خط رویش گرد (قبلاً V شکل)، سوراخ سطح مو (فرورفتگی spline داخل جمجمه) رفع شد، برجستگی‌های خوشه‌ای کم شد، گیرهٔ باریک، دسته‌موهای پهن‌تر، لبهٔ گردن نرم‌تر.
 - `FACE=1` در anim_strip برای نمای نزدیک سر. APK ساخته نشد.
+
+## 2026-12-08 — Cedar: hanging-hair clipping fix
+- rig_sync.gd: asymmetric spring limits (ponytail pitch ≥ -0.05 toward body, free backward, roll ±0.25; locks pitch ≤ +0.02, roll ±0.08). Vertex probe at clamped extremes: ponytail ≤22 verts inside (baseline 2), locks ~0–25 (baseline 2). Not verified on a real phone.
+- col_probe.gd now probes the clamped range. ONLY=lyra 13 passed, check_all OK. No APK.
