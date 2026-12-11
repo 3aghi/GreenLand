@@ -9,7 +9,7 @@ import gl_gen as G
 import mh_core as M
 
 PRESETS = {
-  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#8f6a52", eyes="#4a8a7a", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
+  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#5e4030", eyes="#7a5a30", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
                under="#2b2a33",
                targets=[  # (target, weight): shaping the face / body
                   # face: larger open eyes, softer nose, defined cheekbones, fuller but natural lips, slimmer chin
@@ -212,12 +212,12 @@ def accessories(ob, P, B, arm, v, off, sk):
     lid_faces = []
     for sd, s in (("L", 1), ("R", -1)):
         e = V(to_blender(M.bone_head(sk, v, "eye." + sd), off)) + T(0, -0.0042, 0)
-        r = 0.0142
+        r = 0.0152
         b.ellipsoid(e, r, r, r, "#f4f0ec", n=22, rings=12, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0078, 0), 0.0092, 0.0066, 0.0092, "#1d3f38", n=22, rings=8, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0090, 0), 0.0090, 0.0062, 0.0090, P["eyes"], n=22, rings=8, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0104, 0), 0.0040, 0.0032, 0.0040, "#08080b", n=14, rings=6, fixed=HEAD)
-        b.ellipsoid(e + T(s * -0.0035, -0.0140, 0.0038), 0.0022, 0.0015, 0.0022, "#fefefe", n=8, rings=4, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0084, 0), 0.0105, 0.0066, 0.0105, "#2a1c10", n=22, rings=8, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0097, 0), 0.0096, 0.0062, 0.0096, P["eyes"], n=22, rings=8, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0112, 0), 0.0042, 0.0032, 0.0042, "#08080b", n=14, rings=6, fixed=HEAD)
+        b.ellipsoid(e + T(s * -0.0035, -0.0150, 0.0040), 0.0022, 0.0015, 0.0022, "#fefefe", n=8, rings=4, fixed=HEAD)
         # eyelids: skin-coloured shells over the top and bottom of the ball (skin material, so they follow the skin tone)
         rl = r * 1.11
         def lp_(phi, th): return e + T(s * rl * math.cos(th) * math.sin(phi), -rl * math.cos(th) * math.cos(phi), rl * math.sin(th))
@@ -258,7 +258,7 @@ def accessories(ob, P, B, arm, v, off, sk):
             hh = G.rgba(P["brow"])
             rings = []
             for i, p in enumerate(pts):
-                tt = i / (len(pts) - 1); wd = 0.0019 * (1.0 - 0.75 * tt ** 1.4) * (0.5 + 0.9 * min(tt * 4, 1.0)) + 0.0003
+                tt = i / (len(pts) - 1); wd = 0.0027 * (1.0 - 0.75 * tt ** 1.4) * (0.5 + 0.9 * min(tt * 4, 1.0)) + 0.0003
                 rings.append((p, T(0, 0, wd), T(1 if s > 0 else -1, 0, 0) * 0.0011))
             b.loft(rings, P["brow"], cap0=True, cap1=True, n=6, fixed=HEAD)
     acc = b.finish("acc")

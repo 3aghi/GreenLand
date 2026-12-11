@@ -375,3 +375,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## 2026-12-11 — Cedar: hairline raised
 - mh_build.py hairline front 1.10→0.97 rad (taller forehead, softer arch); GLBs re-exported/copied. Engine close-up checked; not on phone. No APK.
+
+## 2026-12-11 — Cedar: eyes/brows pass
+- Eyes bigger (r 0.0152), larger warm-brown iris, darker limbal ring; brows fuller/darker (#5e4030). Engine close-up checked; not on phone. No APK.
