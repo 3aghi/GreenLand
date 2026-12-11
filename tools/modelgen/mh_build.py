@@ -10,7 +10,7 @@ import mh_core as M
 
 PRESETS = {
   "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#5e4030", eyes="#9fb8bd", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
-               under="#2b2a33",
+               under="#2b2a33", sculpt=dict(nose_slim=0.16, lips_out=0.007, lips_tall=0.18, cheek_out=0.004, cheek_fwd=0.005, jaw_slim=0.08, socket=0.003),
                targets=[  # (target, weight): shaping the face / body
                   # face: larger open eyes, softer nose, defined cheekbones, fuller but natural lips, slimmer chin
                   ("eyes/l-eye-scale-incr", 0.55), ("eyes/r-eye-scale-incr", 0.55), ("eyes/l-eye-height1-incr", 0.35), ("eyes/r-eye-height1-incr", 0.35),
@@ -48,7 +48,36 @@ def build_numpy(P):
         M.apply(v, "macrodetails/%s-female-young" % r, 1.0 / 3)
     for t, w in P["targets"]:
         if w: M.apply(v, t, w)
+    if P.get("sculpt"): sculpt_face(v, sk, P["sculpt"])
     return v, vt, faces, fuv, fgroup, sk, weights
+
+def sculpt_face(v, sk, k):
+    """Hand-tuned face sculpt on top of the MakeHuman targets (smooth gaussian falloffs around landmarks): slimmer nose, fuller lips, higher cheekbones, tapered jaw."""
+    ec = np.asarray(M.bone_head(sk, v, "eye.L"), dtype=float)
+    ex, ey, ez = abs(ec[0]), ec[1], ec[2]
+    g = lambda d, r: np.exp(-(d / r) ** 2)
+    x, y, z = v[:, 0], v[:, 1], v[:, 2]
+    head = (y > ey - 0.20) & (y < ey + 0.25)
+    front = np.clip((z - (ez - 0.055)) / 0.04, 0.0, 1.0)                    # only the face side, fading toward the ears
+    # nose: narrower bridge and wings, a little longer/finer
+    wn = head * front * g(y - (ey - 0.040), 0.035) * g(x, 0.032)
+    v[:, 0] = x * (1 - k["nose_slim"] * wn)
+    # lips: fuller, slightly pushed out, upper lip a bit taller
+    ly = ey - 0.083
+    wl = head * front * g(y - ly, 0.017) * g(x, 0.034)
+    v[:, 2] = z + k["lips_out"] * wl
+    v[:, 1] = y + (y - ly) * k["lips_tall"] * wl
+    # cheekbones: up/out/forward
+    wc = head * front * g(y - (ey - 0.022), 0.030) * g(abs(x) - ex * 1.05, 0.030)
+    v[:, 0] = v[:, 0] + np.sign(x) * k["cheek_out"] * wc
+    v[:, 2] = v[:, 2] + k["cheek_fwd"] * wc
+    # jaw / chin: tapered, softly pointed
+    wj = head * np.clip((ey - 0.085 - y) / 0.04, 0.0, 1.0) * np.clip((y - (ey - 0.215)) / 0.03, 0.0, 1.0)
+    v[:, 0] = v[:, 0] * (1 - k["jaw_slim"] * wj)
+    # eye sockets slightly deeper (brow ridge reads stronger)
+    for sx in (1, -1):
+        we = head * front * g(y - (ey + 0.012), 0.016) * g(x - sx * ex, 0.028)
+        v[:, 2] = v[:, 2] - k["socket"] * we
 
 def build(pid):
     P = PRESETS[pid]

@@ -381,3 +381,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## 2026-12-11 — Cedar: face direction (original, not a real person)
 - Owner likes a "Sydney Sweeney-style" beautiful face; I do NOT replicate a real person's likeness — original face with general traits: light grey-blue eyes, higher cheekbones, fuller lips, oval/slimmer head. Heavier head budget accepted by owner (game is heavy-OK).
+
+## 2026-12-11 — Cedar: sculpt_face
+- mh_build.py: sculpt_face() (nose slimmer, lips fuller, cheekbones, jaw taper, eye sockets) on top of MH targets, params in PRESETS["lyra"]["sculpt"]. Reference from owner: AI-generated glamour portrait (full lips, thick arched brows, big light eyes, heavy lashes). Effect still subtle; needs real head-mesh detail (higher res + normal map). Not on phone.
