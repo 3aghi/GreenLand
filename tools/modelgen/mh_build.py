@@ -340,7 +340,7 @@ def build_hair(style, ob, P, arm, B, D):
         t = max(0.0, min(1.0, t)); return tuple(((dark[k] + (light[k] - dark[k]) * t) / 255.0) for k in range(3))
     def hairline(al):   # polar-angle limit around the head: 0 = front (face), pi = back
         ar = abs(math.atan2(math.sin(al), math.cos(al)))
-        u_ = min(1.0, ar / 1.25); base = 1.10 + 0.60 * u_ * u_ * (3 - 2 * u_)     # a rounded arch over the forehead, lower at the temples
+        u_ = min(1.0, ar / 1.25); base = 0.97 + 0.73 * u_ ** 1.5 * (3 - 2 * u_)     # a rounded arch over the forehead, lower at the temples
         if ar > 1.25: base = 1.70 + 0.62 * ((ar - 1.25) / (math.pi - 1.25)) ** 0.8
         peak = 0.0
         ear = -0.16 * math.exp(-((ar - 1.62) / 0.17) ** 2)        # keep the ears clear

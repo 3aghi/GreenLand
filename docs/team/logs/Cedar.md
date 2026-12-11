@@ -372,3 +372,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## 2026-12-08 — Cedar: hanging-hair clipping fix
 - rig_sync.gd: asymmetric spring limits (ponytail pitch ≥ -0.05 toward body, free backward, roll ±0.25; locks pitch ≤ +0.02, roll ±0.08). Vertex probe at clamped extremes: ponytail ≤22 verts inside (baseline 2), locks ~0–25 (baseline 2). Not verified on a real phone.
 - col_probe.gd now probes the clamped range. ONLY=lyra 13 passed, check_all OK. No APK.
+
+## 2026-12-11 — Cedar: hairline raised
+- mh_build.py hairline front 1.10→0.97 rad (taller forehead, softer arch); GLBs re-exported/copied. Engine close-up checked; not on phone. No APK.
