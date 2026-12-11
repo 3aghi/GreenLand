@@ -384,3 +384,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## 2026-12-11 — Cedar: sculpt_face
 - mh_build.py: sculpt_face() (nose slimmer, lips fuller, cheekbones, jaw taper, eye sockets) on top of MH targets, params in PRESETS["lyra"]["sculpt"]. Reference from owner: AI-generated glamour portrait (full lips, thick arched brows, big light eyes, heavy lashes). Effect still subtle; needs real head-mesh detail (higher res + normal map). Not on phone.
+
+## 2026-12-11 — Cedar: toward owner's reference (AI glamour character sheet)
+- Owner supplied reference sheets (AI-generated adult woman) + an image-to-3D API key (unreachable from sandbox: host not allowlisted; key NOT stored). Owner wants the CURRENT Lyra edited toward that look, nude base (minimal cover on sensitive points), outfits later.
+- Stronger sculpt_face (nose, lips wider/fuller, cheeks, jaw, narrower face), richer face texture (blush, freckles, softer nostrils, gloss), honey-blonde hair texture with darker roots, lighter brows, light grey-blue eyes. Honest gap: still far from the reference; next = denser head mesh + normal/detail maps + real iris + lash/brow cards + layered wavy hair.

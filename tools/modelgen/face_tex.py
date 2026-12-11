@@ -50,7 +50,7 @@ def paint(me, vgmasks, lm, skin_rgb, lip_rgb, blush_rgb, path, N=2048, zmin=1.36
     # cheeks and a little warmth on the nose tip
     for s in (1, -1):
         d = np.sqrt((X - s * 0.046) ** 2 + (Z - (lm["eyes"][0][2] - 0.034)) ** 2)
-        col = mix(col, 0.34 * np.clip(1 - d / 0.034, 0, 1) ** 1.6, blm)
+        col = mix(col, 0.50 * np.clip(1 - d / 0.040, 0, 1) ** 1.3, blm)
     # eyes: socket shading, lid shadow, shade under the eye
     for pe in lm["eyes"]:
         dx = X - pe[0]; dz = Z - pe[2]; d = np.sqrt(dx * dx + dz * dz + (Y - pe[1]) ** 2 * 0.3)
@@ -62,7 +62,7 @@ def paint(me, vgmasks, lm, skin_rgb, lip_rgb, blush_rgb, path, N=2048, zmin=1.36
     # nostrils
     for pn in lm["nostrils"]:
         d = np.sqrt((X - pn[0]) ** 2 + (Y - pn[1]) ** 2 + (Z - pn[2]) ** 2)
-        col = mix(col, np.clip(1 - d / 0.0042, 0, 1) ** 0.6, nostril)
+        col = mix(col, 0.55 * np.clip(1 - d / 0.0050, 0, 1) ** 1.4, nostril)
     # lips
     xr = np.clip(np.abs(X) / 0.027, 0, 1.6)
     zl = zm + 0.0028 * xr ** 2                      # the mouth line curves up toward the corners
@@ -74,7 +74,7 @@ def paint(me, vgmasks, lm, skin_rgb, lip_rgb, blush_rgb, path, N=2048, zmin=1.36
     win = lw; L = lw        # reuse as the shape mask for the rim / line effects
     col = mix(col, 0.82 * lw, lipm)
     hl = np.exp(-((X / 0.010) ** 2 + ((Z - (zm - 0.0065)) / 0.0042) ** 2)) * lw
-    col = mix(col, 0.8 * hl, lipl)
+    col = mix(col, 0.95 * hl, np.minimum(1.0, lipl * 1.12 + 0.05))
     edge = _smooth(0.0, 0.25, lw) * (1 - _smooth(0.25, 0.6, lw))
     col *= (1 - 0.10 * edge)[..., None]
     nz = _noise(N, 64, 3)
@@ -82,6 +82,13 @@ def paint(me, vgmasks, lm, skin_rgb, lip_rgb, blush_rgb, path, N=2048, zmin=1.36
     col *= (1 - 0.04 * lines * lw)[..., None]
     k = np.exp(-((Z - zl) / 0.0010) ** 2) * np.clip(1 - np.abs(X) / 0.027, 0, 1) ** 0.7 * win
     col = mix(col, 0.88 * k, darklip)
+    # a scatter of fine freckles across nose and cheeks
+    fr = _noise(N, 520, 9)
+    fm = np.clip((fr - 0.74) / 0.12, 0, 1)
+    area = np.zeros_like(X)
+    for s_ in (1, -1):
+        area = np.maximum(area, np.clip(1 - np.sqrt((X - s_ * 0.030) ** 2 + (Z - (lm["eyes"][0][2] - 0.030)) ** 2) / 0.034, 0, 1))
+    col = mix(col, 0.22 * fm * area, ratio((0.62, 0.40, 0.32)))
     # pores / fine skin variation (darkens only; white stays plain skin)
     fine = _noise(N, 700, 5) * 0.6 + _noise(N, 180, 6) * 0.4
     col *= (0.975 + 0.025 * fine)[..., None]

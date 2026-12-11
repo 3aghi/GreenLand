@@ -9,14 +9,14 @@ import gl_gen as G
 import mh_core as M
 
 PRESETS = {
-  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#b9504f", brow="#5e4030", eyes="#9fb8bd", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
-               under="#2b2a33", sculpt=dict(nose_slim=0.16, lips_out=0.007, lips_tall=0.18, cheek_out=0.004, cheek_fwd=0.005, jaw_slim=0.08, socket=0.003),
+  "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#c0606a", brow="#7a5236", eyes="#9fb8bd", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
+               under="#2b2a33", sculpt=dict(nose_slim=0.30, lips_out=0.012, lips_tall=0.32, cheek_out=0.006, cheek_fwd=0.008, jaw_slim=0.16, socket=0.005, face_narrow=0.07),
                targets=[  # (target, weight): shaping the face / body
                   # face: larger open eyes, softer nose, defined cheekbones, fuller but natural lips, slimmer chin
                   ("eyes/l-eye-scale-incr", 0.55), ("eyes/r-eye-scale-incr", 0.55), ("eyes/l-eye-height1-incr", 0.35), ("eyes/r-eye-height1-incr", 0.35),
                   ("eyes/l-eye-height2-incr", 0.3), ("eyes/r-eye-height2-incr", 0.3), ("eyes/l-eye-corner2-up", 0.3), ("eyes/r-eye-corner2-up", 0.3),
                   ("eyes/l-eye-push1-out", 0.2), ("eyes/r-eye-push1-out", 0.2),
-                  ("mouth/mouth-upperlip-volume-incr", 0.3), ("mouth/mouth-lowerlip-volume-incr", 0.4), ("mouth/mouth-cupidsbow-incr", 0.35), ("mouth/mouth-scale-horiz-decr", 0.2),
+                  ("mouth/mouth-upperlip-volume-incr", 0.3), ("mouth/mouth-lowerlip-volume-incr", 0.4), ("mouth/mouth-cupidsbow-incr", 0.35), ("mouth/mouth-scale-horiz-incr", 0.35),
                   ("nose/nose-scale-vert-decr", 0.3), ("nose/nose-scale-horiz-decr", 0.3), ("nose/nose-point-up", 0.25), ("nose/nose-nostrils-width-decr", 0.4), ("nose/nose-width1-decr", 0.3),
                   ("cheek/l-cheek-bones-incr", 0.5), ("cheek/r-cheek-bones-incr", 0.5), ("chin/chin-width-decr", 0.3), ("chin/chin-height-decr", 0.1),
                   ("head/head-oval", 0.5), ("head/head-fat-decr", 0.15), ("eyes/l-eye-corner1-down", 0.2), ("eyes/r-eye-corner1-down", 0.2), ("eyes/l-eye-bag-decr", 0.2), ("eyes/r-eye-bag-decr", 0.2), ("eyebrows/eyebrows-trans-up", 0.1),
@@ -74,6 +74,9 @@ def sculpt_face(v, sk, k):
     # jaw / chin: tapered, softly pointed
     wj = head * np.clip((ey - 0.085 - y) / 0.04, 0.0, 1.0) * np.clip((y - (ey - 0.215)) / 0.03, 0.0, 1.0)
     v[:, 0] = v[:, 0] * (1 - k["jaw_slim"] * wj)
+    # overall face width a little narrower (front of the head only) so the eyes/lips read larger
+    wf = head * front * np.clip((ey + 0.06 - y) / 0.12, 0.0, 1.0)
+    v[:, 0] = v[:, 0] * (1 - k["face_narrow"] * wf)
     # eye sockets slightly deeper (brow ridge reads stronger)
     for sx in (1, -1):
         we = head * front * g(y - (ey + 0.012), 0.016) * g(x - sx * ex, 0.028)
@@ -364,7 +367,7 @@ def build_hair(style, ob, P, arm, B, D):
     NA, NT = 260, 30
     def noise(x):
         return 0.5 + 0.28 * math.sin(x * 1.0 + 1.3) + 0.14 * math.sin(x * 2.7 + 0.4) + 0.08 * math.sin(x * 6.1 + 2.0)
-    dark, light = (0x4a, 0x2a, 0x18), (0xb4, 0x7c, 0x4a)
+    dark, light = (0x8a, 0x5c, 0x32), (0xec, 0xc8, 0x8c)
     def hexmix(t):
         t = max(0.0, min(1.0, t)); return tuple(((dark[k] + (light[k] - dark[k]) * t) / 255.0) for k in range(3))
     def hairline(al):   # polar-angle limit around the head: 0 = front (face), pi = back

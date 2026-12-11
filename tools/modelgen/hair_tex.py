@@ -40,7 +40,7 @@ def make(path, w=512, h=1024, seed=7, root=(0x66, 0x42, 0x28), mid=(0x7c, 0x52, 
 def make_solid(path, w=512, h=1024, seed=11):
     """Opaque, seamless (horizontally) strand texture for the one-piece hair surface; v = root(top) -> tip(bottom). Feathered start and ragged tip only."""
     rnd = random.Random(seed); S = 2
-    root, mid, tip = (0x56, 0x37, 0x22), (0x70, 0x47, 0x2a), (0x84, 0x58, 0x34)
+    root, mid, tip = (0x70, 0x4c, 0x2c), (0xbc, 0x8e, 0x54), (0xe0, 0xb8, 0x7a)
     W, H = w * S, h * S
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     def lerp(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
