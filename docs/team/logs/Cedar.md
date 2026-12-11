@@ -378,3 +378,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## 2026-12-11 — Cedar: eyes/brows pass
 - Eyes bigger (r 0.0152), larger warm-brown iris, darker limbal ring; brows fuller/darker (#5e4030). Engine close-up checked; not on phone. No APK.
+
+## 2026-12-11 — Cedar: face direction (original, not a real person)
+- Owner likes a "Sydney Sweeney-style" beautiful face; I do NOT replicate a real person's likeness — original face with general traits: light grey-blue eyes, higher cheekbones, fuller lips, oval/slimmer head. Heavier head budget accepted by owner (game is heavy-OK).
