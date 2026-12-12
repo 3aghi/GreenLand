@@ -388,3 +388,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## 2026-12-11 — Cedar: toward owner's reference (AI glamour character sheet)
 - Owner supplied reference sheets (AI-generated adult woman) + an image-to-3D API key (unreachable from sandbox: host not allowlisted; key NOT stored). Owner wants the CURRENT Lyra edited toward that look, nude base (minimal cover on sensitive points), outfits later.
 - Stronger sculpt_face (nose, lips wider/fuller, cheeks, jaw, narrower face), richer face texture (blush, freckles, softer nostrils, gloss), honey-blonde hair texture with darker roots, lighter brows, light grey-blue eyes. Honest gap: still far from the reference; next = denser head mesh + normal/detail maps + real iris + lash/brow cards + layered wavy hair.
+
+## 2026-12-13 — Cedar: head subdivision
+- finish_mesh: one smooth subdivision level on head edges (z>1.40), env HEADSUB=0 disables. Body tris 16.7k -> 42k, lyra.glb 1.6 MB. Tests 13 passed, check_all OK. Added tools/tripo/tripo_make.py (owner-run image->3D script; untested, host blocked in sandbox). Not on phone.

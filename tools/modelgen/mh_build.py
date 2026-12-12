@@ -166,6 +166,13 @@ def finish_mesh(ob, ratio):
         md.use_symmetry = True; md.symmetry_axis = 'X'
         bpy.ops.object.modifier_apply(modifier="Decimate")
         ob.vertex_groups.remove(ob.vertex_groups["tmp_keep"])
+    if os.environ.get("HEADSUB", "1") != "0":
+        # one extra level of smooth subdivision on the head only: rounder lips/nose/lids, more room for the sculpt and the face texture
+        bm = bmesh.new(); bm.from_mesh(ob.data)
+        edges = [e for e in bm.edges if e.verts[0].co.z > 1.40 and e.verts[1].co.z > 1.40]
+        bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True, smooth=0.35, use_smooth_even=True)
+        bmesh.ops.triangulate(bm, faces=bm.faces[:], quad_method='BEAUTY')
+        bm.to_mesh(ob.data); bm.free(); ob.data.update()
 
 def add_underwear(ob, by, crotch, nip):
     """Minimal conforming cover: two nipple pasties + a small thong-style brief. Everything else stays bare skin so any outfit can sit on the real body."""
