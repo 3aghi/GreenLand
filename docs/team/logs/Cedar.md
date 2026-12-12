@@ -391,3 +391,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## 2026-12-13 — Cedar: head subdivision
 - finish_mesh: one smooth subdivision level on head edges (z>1.40), env HEADSUB=0 disables. Body tris 16.7k -> 42k, lyra.glb 1.6 MB. Tests 13 passed, check_all OK. Added tools/tripo/tripo_make.py (owner-run image->3D script; untested, host blocked in sandbox). Not on phone.
+
+## 2026-12-13 — Cedar: eyes/lashes/brows/locks
+- Iris collarette rings; 26 upper + 10 lower lashes per eye; 46 individual brow hairs per brow; locks wavy/wider (S-wave, 0.0118). Probe: clamped lock ranges unchanged (~0-30 inside at extremes). Tests 13 passed, check_all OK. Not on phone. Still missing: normal/pore maps, layered wavy main hair.

@@ -255,6 +255,9 @@ def accessories(ob, P, B, arm, v, off, sk):
         b.ellipsoid(e, r, r, r, "#f4f0ec", n=22, rings=12, fixed=HEAD)
         b.ellipsoid(e + T(0, -0.0084, 0), 0.0105, 0.0066, 0.0105, "#2a1c10", n=22, rings=8, fixed=HEAD)
         b.ellipsoid(e + T(0, -0.0097, 0), 0.0096, 0.0062, 0.0096, P["eyes"], n=22, rings=8, fixed=HEAD)
+        ir = G.rgba(P["eyes"])
+        b.ellipsoid(e + T(0, -0.0102, 0), 0.0072, 0.0058, 0.0072, "#d9c7a0", n=22, rings=6, fixed=HEAD)     # warm collarette ring around the pupil
+        b.ellipsoid(e + T(0, -0.0106, 0), 0.0056, 0.0056, 0.0056, "#8fa3a3", n=22, rings=6, fixed=HEAD)
         b.ellipsoid(e + T(0, -0.0112, 0), 0.0042, 0.0032, 0.0042, "#08080b", n=14, rings=6, fixed=HEAD)
         b.ellipsoid(e + T(s * -0.0035, -0.0150, 0.0040), 0.0022, 0.0015, 0.0022, "#fefefe", n=8, rings=4, fixed=HEAD)
         # eyelids: skin-coloured shells over the top and bottom of the ball (skin material, so they follow the skin tone)
@@ -282,11 +285,16 @@ def accessories(ob, P, B, arm, v, off, sk):
         edge = [lp_(phi, edge_up(phi) + 0.02) for phi in [-1.25 + 2.5 * k / 14 for k in range(15)]]
         rr = [(q, T(0, 0, 0.0011), T(0, -0.0009, 0)) for q in edge]
         b.loft(rr, "#150e0e", cap0=True, cap1=True, n=4, fixed=HEAD)
-        for k in range(13):
-            phi = -1.1 + 2.3 * k / 12; q0 = lp_(phi, edge_up(phi) + 0.025)
-            outw = (q0 - e).normalized(); L_ = 0.0042 + 0.0040 * max(0.0, phi / 1.35) + 0.0012 * math.sin(k * 2.3)
-            q1 = q0 + outw * L_ * 0.55 + T(s * 0.0005 * phi, -0.0004, 0.0014); q2 = q0 + outw * L_ + T(s * 0.0014 * phi, -0.0008, 0.0030)
-            b.loft([(q0, T(s * 0.00055, 0, 0), T(0, 0.0002, 0)), (q1, T(s * 0.0004, 0, 0), T(0, 0.00016, 0)), (q2, T(s * 0.0001, 0, 0), T(0, 0.00008, 0))], "#120c0c", cap0=False, cap1=True, n=3, fixed=HEAD)
+        rl_ = random.Random(31 + s)
+        for k in range(26):
+            phi = -1.15 + 2.4 * k / 25; q0 = lp_(phi, edge_up(phi) + 0.025)
+            outw = (q0 - e).normalized(); L_ = (0.0050 + 0.0046 * max(0.0, phi / 1.35) + 0.0018 * math.sin(k * 2.3)) * rl_.uniform(0.85, 1.15)
+            q1 = q0 + outw * L_ * 0.55 + T(s * 0.0005 * phi, -0.0004, 0.0016); q2 = q0 + outw * L_ + T(s * 0.0016 * phi, -0.0010, 0.0036)
+            b.loft([(q0, T(s * 0.00045, 0, 0), T(0, 0.0002, 0)), (q1, T(s * 0.00032, 0, 0), T(0, 0.00014, 0)), (q2, T(s * 0.00008, 0, 0), T(0, 0.00006, 0))], "#120c0c", cap0=False, cap1=True, n=3, fixed=HEAD)
+        for k in range(10):     # short, sparse lower lashes
+            phi = -0.9 + 2.0 * k / 9; q0 = lp_(phi, edge_lo(phi) - 0.02); outw = (q0 - e).normalized(); L_ = 0.0028 * rl_.uniform(0.8, 1.2)
+            q2 = q0 + outw * L_ + T(0, -0.0003, -0.0012)
+            b.loft([(q0, T(s * 0.0003, 0, 0), T(0, 0.00015, 0)), (q2, T(s * 0.00006, 0, 0), T(0, 0.00005, 0))], "#2a1a16", cap0=False, cap1=True, n=3, fixed=HEAD)
         # brows: follow the face surface
         pts = []
         for t in (0.0, 0.25, 0.5, 0.75, 1.0):
@@ -300,6 +308,14 @@ def accessories(ob, P, B, arm, v, off, sk):
                 tt = i / (len(pts) - 1); wd = 0.0027 * (1.0 - 0.75 * tt ** 1.4) * (0.5 + 0.9 * min(tt * 4, 1.0)) + 0.0003
                 rings.append((p, T(0, 0, wd), T(1 if s > 0 else -1, 0, 0) * 0.0011))
             b.loft(rings, P["brow"], cap0=True, cap1=True, n=6, fixed=HEAD)
+            rb = random.Random(77 + s)
+            for k in range(46):     # individual brow hairs: sweep up and outward, thicker toward the inner end
+                t = rb.uniform(0.0, 0.97); i = min(len(pts) - 2, int(t * (len(pts) - 1))); fr = t * (len(pts) - 1) - i
+                base = pts[i] * (1 - fr) + pts[i + 1] * fr
+                base = base + T(0, 0, rb.uniform(-0.0020, 0.0021) * (1.0 - 0.6 * t))
+                tip = base + T(s * 0.0042 * rb.uniform(0.7, 1.2), -0.0004, 0.0026 * rb.uniform(0.2, 1.0) * (1 if base.z > pts[i].z else 0.35))
+                mid_ = (base + tip) * 0.5 + T(0, -0.0003, 0.0004)
+                b.loft([(base, T(0, 0, 0.00034), T(0, 0.0002, 0)), (mid_, T(0, 0, 0.00022), T(0, 0.00016, 0)), (tip, T(0, 0, 0.00006), T(0, 0.00005, 0))], rb.choice([P["brow"], "#5f4129", "#8c6446"]), cap0=False, cap1=True, n=3, fixed=HEAD)
     acc = b.finish("acc")
     G.skin_by_distance(acc, arm, b, B)
     return acc
@@ -533,7 +549,8 @@ def build_hair(style, ob, P, arm, B, D):
                  T(s_ * (xside + 0.006) + ox_ * 0.8, yc - 0.074 + oy_ * 0.8 + 0.002 * k, zt - 0.22 - 0.005 * (k % 3)),
                  T(s_ * (xside + 0.008) + ox_ * 0.5, yc - 0.100 + oy_ * 0.5 + 0.003 * k, zt - 0.29 - 0.008 * (k % 3)),
                  T(s_ * (xside + 0.007), yc - 0.112 + 0.003 * k, zt - 0.335 - 0.012 * (k % 4))]
-            card(p, 0.0100, 0.0016, hint, tag="lock" + nm, vr=(0.22, 0.85))
+            p = [q + T(s_ * 0.0042 * math.sin(i_ * 1.9 + k * 0.9) * (i_ >= 2), 0, 0) for i_, q in enumerate(p)]     # gentle S-wave, like the reference's loose waves
+            card(p, 0.0118, 0.0020, hint, tag="lock" + nm, vr=(0.22, 0.85))
         G.TAGS["lock" + nm] = ["J_Bip_C_Head", "J_Sec_Lock%s_1" % nm, "J_Sec_Lock%s_2" % nm]
     # hair tie
     b.ellipsoid(tie + T(0, 0.012, -0.006), 0.039, 0.033, 0.0075, "#4a2d26", n=14, rings=8, fixed=HEAD)
