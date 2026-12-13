@@ -17,6 +17,8 @@ func _ready() -> void:
 	_n = int(a[4]) if a.size() > 4 else 8
 	_char = OwnerHeroes.build(a[0])
 	add_child(_char)
+	if OS.has_environment("OUTFIT"):
+		for gid in OS.get_environment("OUTFIT").split(","): print("garment ", gid, OwnerHeroes.attach_garment(_char, gid))
 	_sync = _char.get_node("RigSync")
 	_drv = AnimationDriver.new()
 	var parts := _char.get_meta("parts") as Dictionary

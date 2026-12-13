@@ -666,6 +666,9 @@ def export(pid, ob, B, v, off, sk, P):
         h.hide_viewport = False; h.hide_render = False
         G.export_glb(os.path.join(out, "%s_hair_%s.glb" % (pid, st)), [h, arm])
         h.hide_viewport = True; h.hide_render = True
+    if os.environ.get("OUTFITS", "1") != "0":
+        import outfits
+        outfits.make(ob, arm, B, gl_m[1], out)
     set_mats([ob], [skin_m, det_m])
     for h in hairs.values(): set_mats([h], [det_m, hair_m])
     return ob, arm, hairs

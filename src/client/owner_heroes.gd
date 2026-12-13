@@ -274,6 +274,32 @@ static func _attach_hair(model: Node3D, skel: Skeleton3D, def: Dictionary) -> vo
 		m.name = "Hair"
 	hs.queue_free()
 
+## Puts a garment (lyra_g_<gid>.glb: a skinned mesh cut to the body, same bone names) on a built character. Returns false if it can't.
+static func attach_garment(character: Node, gid: String, hero_id: String = "lyra") -> bool:
+	var skel := _find_skeleton(character)
+	if skel == null: return false
+	remove_garment(character, gid)
+	var ps := load(str(get_def(hero_id).get("dir", DIR)) + hero_id + "_g_" + gid + ".glb") as PackedScene
+	if ps == null: return false
+	var gs := ps.instantiate()
+	for mi in gs.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		m.get_parent().remove_child(m)
+		skel.add_child(m)
+		m.skeleton = NodePath("..")
+		m.name = "G_" + gid
+	_fix_materials(skel, hero_id)
+	gs.queue_free()
+	return true
+
+static func remove_garment(character: Node, gid: String) -> void:
+	var skel := _find_skeleton(character)
+	if skel == null: return
+	var old := skel.get_node_or_null("G_" + gid)
+	if old != null:
+		skel.remove_child(old)
+		old.queue_free()
+
 static func _fix_materials(model: Node, id: String) -> void:
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
