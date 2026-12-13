@@ -397,3 +397,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## 2026-12-13 — Cedar: Tripo white mesh evaluated, body proportions
 - Owner gave Tripo white mesh GLB (88k verts, no UV/colour). Parsed with numpy (bpy gltf importer crashes in this env), rendered: body decent, head a blob (no eyes/lips), hair lumpy -> NOT used. Used only as proportion reference: hips horiz 0.3->0.6, depth 0.15->0.3, thigh-circ-decr 0.9->0.3, calf 0.5->0.3, buttocks 1.0. Collision table + GLBs regenerated. Owner approved ("اندام این خوش‌استایل‌تره").
+
+## 2026-12-13 — Cedar: bigger bust/glutes, face tweak
+- breast maxcup 1.0 (+vol-vert-up 0.4, dist 0.25), buttocks 1.35, hip horiz 0.75; face sculpt nose_slim .34 lips_out .015 cheek_fwd .010; hair roots lighter (0x9a7040). Walk strip checked in-engine: bust/butt/ponytail move, no clipping seen. Tests 13 passed, check_all OK. Not on phone.

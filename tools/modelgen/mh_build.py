@@ -10,7 +10,7 @@ import mh_core as M
 
 PRESETS = {
   "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#c0606a", brow="#7a5236", eyes="#9fb8bd", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
-               under="#2b2a33", sculpt=dict(nose_slim=0.30, lips_out=0.012, lips_tall=0.32, cheek_out=0.006, cheek_fwd=0.008, jaw_slim=0.16, socket=0.005, face_narrow=0.07),
+               under="#2b2a33", sculpt=dict(nose_slim=0.34, lips_out=0.015, lips_tall=0.32, cheek_out=0.006, cheek_fwd=0.010, jaw_slim=0.16, socket=0.005, face_narrow=0.07),
                targets=[  # (target, weight): shaping the face / body
                   # face: larger open eyes, softer nose, defined cheekbones, fuller but natural lips, slimmer chin
                   ("eyes/l-eye-scale-incr", 0.55), ("eyes/r-eye-scale-incr", 0.55), ("eyes/l-eye-height1-incr", 0.35), ("eyes/r-eye-height1-incr", 0.35),
@@ -26,9 +26,9 @@ PRESETS = {
                   ("mouth/mouth-lowerlip-height-incr", 0.3), ("mouth/mouth-upperlip-height-incr", 0.2), ("mouth/mouth-philtrum-volume-incr", 0.25), ("mouth/mouth-angles-up", 0.2),
                   ("nose/nose-volume-decr", 0.2), ("nose/nose-point-width-decr", 0.25), ("chin/chin-prominent-incr", 0.15),
                   # body: slim waist, firm shapely hips and glutes, slimmer thighs/calves, elegant arms
-                  ("breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness", 0.75), ("breast/breast-volume-vert-up", 0.3), ("breast/breast-dist-incr", 0.15),
-                  ("buttocks/buttocks-volume-incr", 1.0), ("pelvis/pelvis-tone-incr", 0.6), ("stomach/stomach-tone-incr", 0.6),
-                  ("hip/hip-scale-horiz-incr", 0.6), ("hip/hip-scale-depth-incr", 0.3), ("hip/hip-waist-down", 0.15),
+                  ("breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness", 1.0), ("breast/breast-volume-vert-up", 0.4), ("breast/breast-dist-incr", 0.25),
+                  ("buttocks/buttocks-volume-incr", 1.35), ("pelvis/pelvis-tone-incr", 0.6), ("stomach/stomach-tone-incr", 0.6),
+                  ("hip/hip-scale-horiz-incr", 0.75), ("hip/hip-scale-depth-incr", 0.3), ("hip/hip-waist-down", 0.15),
                   ("measure/measure-waist-circ-decr", 1.0), ("measure/measure-thigh-circ-decr", 0.3), ("measure/measure-calf-circ-decr", 0.3), ("measure/measure-knee-circ-decr", 0.4),
                   ("measure/measure-upperarm-circ-decr", 0.35), ("measure/measure-underbust-circ-decr", 0.4), ("torso/torso-vshape-incr", 0.15),
                   ("measure/measure-upperleg-height-incr", 0.3), ("measure/measure-lowerleg-height-incr", 0.3)]),
