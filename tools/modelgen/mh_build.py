@@ -10,7 +10,7 @@ import mh_core as M
 
 PRESETS = {
   "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#c0606a", brow="#7a5236", eyes="#9fb8bd", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
-               under="#2b2a33", sculpt=dict(nose_slim=0.34, lips_out=0.015, lips_tall=0.32, cheek_out=0.006, cheek_fwd=0.010, jaw_slim=0.28, chin_back=0.012, chin_up=0.008, socket=0.005, face_narrow=0.07),
+               under="#2b2a33", sculpt=dict(nose_slim=0.46, lips_out=0.015, lips_tall=0.32, cheek_out=0.006, cheek_fwd=0.010, jaw_slim=0.28, chin_back=0.012, chin_up=0.008, socket=0.005, face_narrow=0.07),
                targets=[  # (target, weight): shaping the face / body
                   # face: larger open eyes, softer nose, defined cheekbones, fuller but natural lips, slimmer chin
                   ("eyes/l-eye-scale-incr", 0.55), ("eyes/r-eye-scale-incr", 0.55), ("eyes/l-eye-height1-incr", 0.35), ("eyes/r-eye-height1-incr", 0.35),
@@ -254,15 +254,15 @@ def accessories(ob, P, B, arm, v, off, sk):
     lid_faces = []
     for sd, s in (("L", 1), ("R", -1)):
         e = V(to_blender(M.bone_head(sk, v, "eye." + sd), off)) + T(0, -0.0042, 0)
-        r = 0.0152
+        r = 0.0172
         b.ellipsoid(e, r, r, r, "#f4f0ec", n=22, rings=12, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0084, 0), 0.0105, 0.0066, 0.0105, "#2a1c10", n=22, rings=8, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0097, 0), 0.0096, 0.0062, 0.0096, P["eyes"], n=22, rings=8, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0104, 0), 0.0119, 0.0066, 0.0119, "#2a1c10", n=22, rings=8, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0117, 0), 0.0109, 0.0062, 0.0109, P["eyes"], n=22, rings=8, fixed=HEAD)
         ir = G.rgba(P["eyes"])
-        b.ellipsoid(e + T(0, -0.0102, 0), 0.0072, 0.0058, 0.0072, "#d9c7a0", n=22, rings=6, fixed=HEAD)     # warm collarette ring around the pupil
-        b.ellipsoid(e + T(0, -0.0106, 0), 0.0056, 0.0056, 0.0056, "#8fa3a3", n=22, rings=6, fixed=HEAD)
-        b.ellipsoid(e + T(0, -0.0112, 0), 0.0042, 0.0032, 0.0042, "#08080b", n=14, rings=6, fixed=HEAD)
-        b.ellipsoid(e + T(s * -0.0035, -0.0150, 0.0040), 0.0022, 0.0015, 0.0022, "#fefefe", n=8, rings=4, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0122, 0), 0.0082, 0.0058, 0.0082, "#d9c7a0", n=22, rings=6, fixed=HEAD)     # warm collarette ring around the pupil
+        b.ellipsoid(e + T(0, -0.0126, 0), 0.0064, 0.0056, 0.0064, "#8fa3a3", n=22, rings=6, fixed=HEAD)
+        b.ellipsoid(e + T(0, -0.0132, 0), 0.0048, 0.0032, 0.0048, "#08080b", n=14, rings=6, fixed=HEAD)
+        b.ellipsoid(e + T(s * -0.0035, -0.0172, 0.0044), 0.0022, 0.0015, 0.0022, "#fefefe", n=8, rings=4, fixed=HEAD)
         # eyelids: skin-coloured shells over the top and bottom of the ball (skin material, so they follow the skin tone)
         rl = r * 1.11
         def lp_(phi, th): return e + T(s * rl * math.cos(th) * math.sin(phi), -rl * math.cos(th) * math.cos(phi), rl * math.sin(th))
