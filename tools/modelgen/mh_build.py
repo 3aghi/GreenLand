@@ -27,9 +27,9 @@ PRESETS = {
                   ("nose/nose-volume-decr", 0.2), ("nose/nose-point-width-decr", 0.25), ("chin/chin-prominent-incr", 0.15),
                   # body: slim waist, firm shapely hips and glutes, slimmer thighs/calves, elegant arms
                   ("breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness", 0.75), ("breast/breast-volume-vert-up", 0.3), ("breast/breast-dist-incr", 0.15),
-                  ("buttocks/buttocks-volume-incr", 0.75), ("pelvis/pelvis-tone-incr", 0.6), ("stomach/stomach-tone-incr", 0.6),
-                  ("hip/hip-scale-horiz-incr", 0.3), ("hip/hip-scale-depth-incr", 0.15), ("hip/hip-waist-down", 0.15),
-                  ("measure/measure-waist-circ-decr", 1.0), ("measure/measure-thigh-circ-decr", 0.9), ("measure/measure-calf-circ-decr", 0.5), ("measure/measure-knee-circ-decr", 0.4),
+                  ("buttocks/buttocks-volume-incr", 1.0), ("pelvis/pelvis-tone-incr", 0.6), ("stomach/stomach-tone-incr", 0.6),
+                  ("hip/hip-scale-horiz-incr", 0.6), ("hip/hip-scale-depth-incr", 0.3), ("hip/hip-waist-down", 0.15),
+                  ("measure/measure-waist-circ-decr", 1.0), ("measure/measure-thigh-circ-decr", 0.3), ("measure/measure-calf-circ-decr", 0.3), ("measure/measure-knee-circ-decr", 0.4),
                   ("measure/measure-upperarm-circ-decr", 0.35), ("measure/measure-underbust-circ-decr", 0.4), ("torso/torso-vshape-incr", 0.15),
                   ("measure/measure-upperleg-height-incr", 0.3), ("measure/measure-lowerleg-height-incr", 0.3)]),
 }

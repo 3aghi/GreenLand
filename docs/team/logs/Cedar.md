@@ -394,3 +394,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## 2026-12-13 — Cedar: eyes/lashes/brows/locks
 - Iris collarette rings; 26 upper + 10 lower lashes per eye; 46 individual brow hairs per brow; locks wavy/wider (S-wave, 0.0118). Probe: clamped lock ranges unchanged (~0-30 inside at extremes). Tests 13 passed, check_all OK. Not on phone. Still missing: normal/pore maps, layered wavy main hair.
+
+## 2026-12-13 — Cedar: Tripo white mesh evaluated, body proportions
+- Owner gave Tripo white mesh GLB (88k verts, no UV/colour). Parsed with numpy (bpy gltf importer crashes in this env), rendered: body decent, head a blob (no eyes/lips), hair lumpy -> NOT used. Used only as proportion reference: hips horiz 0.3->0.6, depth 0.15->0.3, thigh-circ-decr 0.9->0.3, calf 0.5->0.3, buttocks 1.0. Collision table + GLBs regenerated. Owner approved ("اندام این خوش‌استایل‌تره").
