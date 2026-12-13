@@ -403,3 +403,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## 2026-12-13 — Cedar: smaller chin/jaw
 - chin prominent/prognathism/height/width decr, jaw_slim .28, sculpt chin_back/chin_up. Owner said jaw big/forward ("devil"). Engine close-up checked; not on phone.
+
+## 2026-12-13 — Cedar: garments + push-up bra behaviour
+- tools/modelgen/outfits.py: 5 garments cut from the body (shares skin weights/jiggle bones): bra_pushup, top_crop (+sleeves, off-shoulder), skirt_mini (procedural pleated plaid), shorts, stockings -> assets/characters/vrm/lyra_g_<id>.glb. OwnerHeroes.attach_garment/remove_garment. NOT yet wired to inventory/equipment/UI/network (needs a wardrobe design decision). 
+- RigSync.set_breast_support(0..1): breast bones translate up/in (+rotate) = lift + cleavage; visible but modest in engine. anim_strip env OUTFIT=a,b / SUPPORT=1. Faces/eyes: larger eyes, slimmer nose. Not on phone. Tests 13 passed, check_all OK.

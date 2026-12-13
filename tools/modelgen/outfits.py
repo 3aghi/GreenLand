@@ -142,7 +142,7 @@ def make(ob, arm, B, mat, outdir):
     def bra_keep(c, n, nm):
         if not no_limbs(nm) or abs(c.x) > 0.17: return False
         if c.z < zb - 0.060: return True                                     # under-bust band all round
-        return n.y < -0.05 and c.y < L_cy
+        return c.y < L_cy
     out["bra_pushup"] = shell(ob, arm, mat, "bra_pushup", bra_keep, lambda p: 0.0065 if p.z > zb - 0.060 else 0.004,
                               lambda p: _rgba(PAL["black"]),
                               cuts=[(*zc(zb - 0.095), True), (*zc(zb + 0.078), False)])

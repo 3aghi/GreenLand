@@ -21,6 +21,12 @@ var _hip_last := Vector3.ZERO
 var _vel_last := Vector3.ZERO
 var _acc := Vector3.ZERO
 var _t := 0.0
+var breast_support := 0.0        # 0..1: a push-up bra holds the breasts up and together (set via set_breast_support)
+const SUPPORT_LIFT := 0.22      # extra pitch of each breast bone at full support (rad)
+const SUPPORT_CENTER := 0.10    # extra roll toward the chest centre at full support (rad)
+const SUPPORT_UP := 0.032       # a push-up bra lifts each breast this far (m, skeleton space)
+const SUPPORT_IN := 0.028       # ... and squeezes it toward the centre line (cleavage)
+const SUPPORT_FWD := 0.006
 var _bone := {}                  # bone name -> index
 
 func setup(p_skeleton: Skeleton3D, p_proxies: Dictionary) -> void:
@@ -29,13 +35,33 @@ func setup(p_skeleton: Skeleton3D, p_proxies: Dictionary) -> void:
 	for i in skeleton.get_bone_count(): _bone[skeleton.get_bone_name(i)] = i
 
 ## Finds the breast / glute / ponytail bones of a model that has them and prepares their damped springs.
+func set_breast_support(v: float) -> void:
+	breast_support = clampf(v, 0.0, 1.0)
+
+## Rest-pose offset of a spring from a worn garment (breast lift + squeeze); zero for everything else.
+func _support_offset(sp: Dictionary) -> Vector2:
+	if breast_support <= 0.0 or str(sp["kind"]) != "breast": return Vector2.ZERO
+	var side := 1.0 if str(sp["name"]).ends_with("_L") else -1.0
+	return Vector2(SUPPORT_LIFT, SUPPORT_CENTER * side) * breast_support
+
+## Translation of a breast bone held by a worn bra (the bone moves, the soft mesh follows it): up and toward the centre line.
+func _write_support_pos(sp: Dictionary) -> void:
+	if str(sp["kind"]) != "breast": return
+	var i := int(sp["i"])
+	var rp: Vector3 = sp.get("rest_pos", Vector3.ZERO)
+	var side := 1.0 if str(sp["name"]).ends_with("_L") else -1.0
+	var d := Vector3(-side * SUPPORT_IN, SUPPORT_UP, SUPPORT_FWD) * breast_support
+	var par := skeleton.get_bone_parent(i)
+	var pb := skeleton.get_bone_global_rest(par).basis if par >= 0 else Basis.IDENTITY
+	skeleton.set_bone_pose_position(i, rp + pb.inverse() * d)
+
 func setup_springs() -> void:
 	springs.clear()
 	_hip_idx = int(_bone.get("J_Bip_C_Hips", -1))
 	for n in _bone:
 		var nm := str(n)
 		if not nm.begins_with("J_Sec_"): continue
-		var d := {"name": nm, "i": int(_bone[nm]), "rest": skeleton.get_bone_rest(int(_bone[nm])).basis.get_rotation_quaternion(), "x": Vector2.ZERO, "v": Vector2.ZERO}
+		var d := {"name": nm, "i": int(_bone[nm]), "rest": skeleton.get_bone_rest(int(_bone[nm])).basis.get_rotation_quaternion(), "rest_pos": skeleton.get_bone_rest(int(_bone[nm])).origin, "x": Vector2.ZERO, "v": Vector2.ZERO}
 		if nm.begins_with("J_Sec_Breast"):   # heavy and soft: slow wobble that overshoots
 			d.merge({"kind": "breast", "k": 120.0, "c": 5.5, "g": 0.020, "lim": 0.40, "lag": 0.0})
 		elif nm.begins_with("J_Sec_Butt"):
@@ -97,7 +123,8 @@ func _chain_hits(g: Dictionary) -> bool:
 
 func _apply_spring(sp: Dictionary) -> void:
 	var x: Vector2 = sp["x"]
-	skeleton.set_bone_pose_rotation(int(sp["i"]), (sp["rest"] as Quaternion) * Quaternion.from_euler(Vector3(x.x + float(sp.get("idle", 0.0)), 0.0, x.y)))
+	_write_support_pos(sp)
+	skeleton.set_bone_pose_rotation(int(sp["i"]), (sp["rest"] as Quaternion) * Quaternion.from_euler(Vector3(x.x + float(sp.get("idle", 0.0)) + _support_offset(sp).x, 0.0, x.y + _support_offset(sp).y)))
 
 func _resolve_collisions() -> void:
 	for g in _col_groups:
@@ -141,7 +168,8 @@ func _step_springs(dt: float) -> void:
 		sp["x"] = x; sp["v"] = v
 		var idle := 0.012 * sin(_t * 1.4 + float(sp["i"])) * (1.0 + run)   # breathing / slight life when standing
 		sp["idle"] = idle
-		skeleton.set_bone_pose_rotation(int(sp["i"]), (sp["rest"] as Quaternion) * Quaternion.from_euler(Vector3(x.x + idle, 0.0, x.y)))
+		_write_support_pos(sp)
+		skeleton.set_bone_pose_rotation(int(sp["i"]), (sp["rest"] as Quaternion) * Quaternion.from_euler(Vector3(x.x + idle + _support_offset(sp).x, 0.0, x.y + _support_offset(sp).y)))
 	_resolve_collisions()
 
 func _rot(part: String) -> Vector3:

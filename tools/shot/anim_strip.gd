@@ -20,6 +20,7 @@ func _ready() -> void:
 	if OS.has_environment("OUTFIT"):
 		for gid in OS.get_environment("OUTFIT").split(","): print("garment ", gid, OwnerHeroes.attach_garment(_char, gid))
 	_sync = _char.get_node("RigSync")
+	if OS.has_environment("SUPPORT"): _sync.set_breast_support(float(OS.get_environment("SUPPORT")))
 	_drv = AnimationDriver.new()
 	var parts := _char.get_meta("parts") as Dictionary
 	_drv.bind(parts)
