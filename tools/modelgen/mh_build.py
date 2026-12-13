@@ -10,7 +10,7 @@ import mh_core as M
 
 PRESETS = {
   "lyra": dict(skin="#c58d68", blush="#c9786a", lips="#c0606a", brow="#7a5236", eyes="#9fb8bd", hair="#7a4e30", hair2="#9a6a40", hair3="#c4905a",
-               under="#2b2a33", sculpt=dict(nose_slim=0.34, lips_out=0.015, lips_tall=0.32, cheek_out=0.006, cheek_fwd=0.010, jaw_slim=0.16, socket=0.005, face_narrow=0.07),
+               under="#2b2a33", sculpt=dict(nose_slim=0.34, lips_out=0.015, lips_tall=0.32, cheek_out=0.006, cheek_fwd=0.010, jaw_slim=0.28, chin_back=0.012, chin_up=0.008, socket=0.005, face_narrow=0.07),
                targets=[  # (target, weight): shaping the face / body
                   # face: larger open eyes, softer nose, defined cheekbones, fuller but natural lips, slimmer chin
                   ("eyes/l-eye-scale-incr", 0.55), ("eyes/r-eye-scale-incr", 0.55), ("eyes/l-eye-height1-incr", 0.35), ("eyes/r-eye-height1-incr", 0.35),
@@ -18,13 +18,13 @@ PRESETS = {
                   ("eyes/l-eye-push1-out", 0.2), ("eyes/r-eye-push1-out", 0.2),
                   ("mouth/mouth-upperlip-volume-incr", 0.3), ("mouth/mouth-lowerlip-volume-incr", 0.4), ("mouth/mouth-cupidsbow-incr", 0.35), ("mouth/mouth-scale-horiz-incr", 0.35),
                   ("nose/nose-scale-vert-decr", 0.3), ("nose/nose-scale-horiz-decr", 0.3), ("nose/nose-point-up", 0.25), ("nose/nose-nostrils-width-decr", 0.4), ("nose/nose-width1-decr", 0.3),
-                  ("cheek/l-cheek-bones-incr", 0.5), ("cheek/r-cheek-bones-incr", 0.5), ("chin/chin-width-decr", 0.3), ("chin/chin-height-decr", 0.1),
+                  ("cheek/l-cheek-bones-incr", 0.5), ("cheek/r-cheek-bones-incr", 0.5), ("chin/chin-width-decr", 0.6), ("chin/chin-height-decr", 0.45), ("chin/chin-prognathism-decr", 0.6), ("chin/chin-jaw-drop-decr", 0.3),
                   ("head/head-oval", 0.5), ("head/head-fat-decr", 0.15), ("eyes/l-eye-corner1-down", 0.2), ("eyes/r-eye-corner1-down", 0.2), ("eyes/l-eye-bag-decr", 0.2), ("eyes/r-eye-bag-decr", 0.2), ("eyebrows/eyebrows-trans-up", 0.1),
                   ("forehead/forehead-scale-vert-decr", 0.45), ("forehead/forehead-temple-decr", 0.2),
                   ("cheek/l-cheek-volume-incr", 0.3), ("cheek/r-cheek-volume-incr", 0.3), ("cheek/l-cheek-inner-incr", 0.15), ("cheek/r-cheek-inner-incr", 0.15),
                   ("eyes/l-eye-eyefold-convex", 0.4), ("eyes/r-eye-eyefold-convex", 0.4), ("eyes/l-eye-eyefold-up", 0.25), ("eyes/r-eye-eyefold-up", 0.25),
                   ("mouth/mouth-lowerlip-height-incr", 0.3), ("mouth/mouth-upperlip-height-incr", 0.2), ("mouth/mouth-philtrum-volume-incr", 0.25), ("mouth/mouth-angles-up", 0.2),
-                  ("nose/nose-volume-decr", 0.2), ("nose/nose-point-width-decr", 0.25), ("chin/chin-prominent-incr", 0.15),
+                  ("nose/nose-volume-decr", 0.2), ("nose/nose-point-width-decr", 0.25), ("chin/chin-prominent-decr", 0.5),
                   # body: slim waist, firm shapely hips and glutes, slimmer thighs/calves, elegant arms
                   ("breast/female-young-averagemuscle-averageweight-maxcup-averagefirmness", 1.0), ("breast/breast-volume-vert-up", 0.4), ("breast/breast-dist-incr", 0.25),
                   ("buttocks/buttocks-volume-incr", 1.35), ("pelvis/pelvis-tone-incr", 0.6), ("stomach/stomach-tone-incr", 0.6),
@@ -74,6 +74,9 @@ def sculpt_face(v, sk, k):
     # jaw / chin: tapered, softly pointed
     wj = head * np.clip((ey - 0.085 - y) / 0.04, 0.0, 1.0) * np.clip((y - (ey - 0.215)) / 0.03, 0.0, 1.0)
     v[:, 0] = v[:, 0] * (1 - k["jaw_slim"] * wj)
+    wch = head * front * g(y - (ey - 0.185), 0.032) * g(x, 0.05)
+    v[:, 2] = v[:, 2] - k["chin_back"] * wch
+    v[:, 1] = v[:, 1] + k["chin_up"] * wch
     # overall face width a little narrower (front of the head only) so the eyes/lips read larger
     wf = head * front * np.clip((ey + 0.06 - y) / 0.12, 0.0, 1.0)
     v[:, 0] = v[:, 0] * (1 - k["face_narrow"] * wf)

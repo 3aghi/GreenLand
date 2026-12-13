@@ -400,3 +400,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## 2026-12-13 — Cedar: bigger bust/glutes, face tweak
 - breast maxcup 1.0 (+vol-vert-up 0.4, dist 0.25), buttocks 1.35, hip horiz 0.75; face sculpt nose_slim .34 lips_out .015 cheek_fwd .010; hair roots lighter (0x9a7040). Walk strip checked in-engine: bust/butt/ponytail move, no clipping seen. Tests 13 passed, check_all OK. Not on phone.
+
+## 2026-12-13 — Cedar: smaller chin/jaw
+- chin prominent/prognathism/height/width decr, jaw_slim .28, sculpt chin_back/chin_up. Owner said jaw big/forward ("devil"). Engine close-up checked; not on phone.
