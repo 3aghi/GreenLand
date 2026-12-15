@@ -96,6 +96,19 @@ def bra(U, V, zb):
     # picot edge along the bottom of the band
     return np.clip(rgb, 0, 1), np.where(band, 0.2, lace * 0.8), None
 
+def briefs(U, V, zt):
+    """Plum satin briefs with a black floral-lace waistband and a thin pink piping (V = z, zt = top edge)."""
+    sat = hexc("#6a2142"); blk = hexc("#0f0b10"); pink = hexc("#d8708e")
+    sheen = _noise(U.shape, (6, 14), 11)
+    rgb = sat[None, None, :] * (1 + 0.07 * sheen[..., None]) + 0.03
+    d = zt - V
+    lace = _lace(U, V, 0.5 / 32); lm = np.clip((lace - 0.35) * 2.2, 0, 1)
+    band = d < 0.036
+    rgb = np.where(band[..., None], rgb * (1 - 0.94 * lm[..., None]) + blk * 0.94 * lm[..., None], rgb)
+    line = np.abs(d - 0.036) < 0.0012
+    rgb = np.where(line[..., None], pink, rgb)
+    return np.clip(rgb, 0, 1), np.where(band, lace * 0.8, 0.0 * d), None
+
 def stocking(U, V, zt, zb):
     """Sheer black thigh-highs: fine knit, reinforced toe-less cuff, wide lace garter band with a scalloped edge (alpha-cut)."""
     n = _noise(U.shape, 0.7, 8)

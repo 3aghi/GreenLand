@@ -248,6 +248,13 @@ def make(ob, arm, B, mat, outdir):
     out["shorts"] = shell(ob, arm, m_den, "shorts", sh_keep, lambda p: 0.006, W,
                           cuts=[(*zc(zb_sh), True), (*zc(zt_sh), False)],
                           uvf=lambda co: ((uv_leg(co)[0] + 0.25) / 0.5, (uv_leg(co)[1] - (zb_sh - 0.005)) / (zt_sh - zb_sh + 0.01)), wrap=1.0)
+    # 4b) briefs (the body underneath stays bare skin): high-waisted, leg openings cut in a gentle V
+    zt_br = L["hips"] + 0.035; zb_br = zcr - 0.12
+    br_bake = T.bake(os.path.join(OUT, "tex_briefs"), lambda U, V_: T.briefs(U, V_, zt_br), (-0.25, 0.25, zb_br, zt_br + 0.005), 2400, 0.6)
+    m_br = cloth_mat("lyra_cloth_briefs", br_bake, 0.4)
+    out["briefs"] = shell(ob, arm, m_br, "briefs", lambda c, n, nm: no_limbs(nm), lambda p: 0.0045, W,
+                          cuts=[(V((0, 0, zt_br)), Z, False), (V((0, 0, zcr - 0.05)), V((-0.030, 0, 0.1)), True), (V((0, 0, zcr - 0.05)), V((0.030, 0, 0.1)), True)],
+                          uvf=lambda co: ((uv_leg(co)[0] + 0.25) / 0.5, (uv_leg(co)[1] - zb_br) / (zt_br + 0.005 - zb_br)), wrap=1.0)
     # 5) thigh-high stockings with a floral lace garter
     zt_st = L["hips"] - 0.17; zb_st = L["ankle"] + 0.035
     st_bake = T.bake(os.path.join(OUT, "tex_stock"), lambda U, V_: T.stocking(U, V_, zt_st, zb_st), (-0.25, 0.25, zb_st - 0.005, zt_st + 0.005), 2000, 0.8)

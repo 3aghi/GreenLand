@@ -413,3 +413,6 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - Garments are now real skins: per-loop UVs, procedural baked textures + normal maps (`tools/modelgen/cloth_tex.py`: rib knit, tartan twill with studded belt, denim twill with stitching, satin+lace bra, thigh-high with scalloped alpha-cut lace). Materials embedded in the GLBs.
 - Fixed build bug: accessory BYTE colours made the body GLB export a wrong COLOR_0 (eyes/brows lost) -> converted to FLOAT before join. Fixed garment UV layer order (body UV copy removed).
 - Tests: ONLY=lyra 13 passed; check_all OK. Not verified on a phone. No APK.
+
+## 2026-12-15 — black crotch patch removed, real briefs garment
+- The black thong patch was part of the body mesh (add_underwear); removed: the body there is plain skin now (nipple pasties unchanged). New garment `briefs` (lyra_g_briefs.glb): plum satin + lace waistband, boy-short cut, same skin weights. Not verified on a phone. No APK.
