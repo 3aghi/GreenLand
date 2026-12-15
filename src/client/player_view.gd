@@ -251,7 +251,7 @@ static func action_anim(kind: String, gather: bool) -> String:
 	return "attack"
 
 var _equip: Dictionary = {}
-var _show_armor := false
+var _show_armor := true
 var _sway_nodes: Array = []
 var _sway_t := 0.0
 var _held_slot := "weapon"
@@ -265,7 +265,7 @@ func set_equipment(equip: Dictionary, data: GameData) -> void:
 	_refresh_held(data)
 	_refresh_worn(data)
 
-## Armour is worn under the clothes by default; the backpack button (CMD_SHOW_ARMOR) makes it visible to everyone.
+## Armour is drawn by default; the backpack button (CMD_SHOW_ARMOR) hides it to show the bare body, for everyone nearby.
 func set_show_armor(on: bool, data: GameData) -> void:
 	if on == _show_armor: return
 	_show_armor = on

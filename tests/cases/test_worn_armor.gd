@@ -43,20 +43,22 @@ func run(t: TestCtx) -> void:
 	av2.free()
 	_run_visibility(t, data)
 
-## Armour is hidden by default; the backpack toggle (CMD_SHOW_ARMOR) is host state, goes out as a public EVT_LOOK, and PlayerView honours it.
+## Armour is drawn by default; the backpack toggle (CMD_SHOW_ARMOR) is host state, goes out as a public EVT_LOOK, and PlayerView honours it.
 func _run_visibility(t: TestCtx, data: GameData) -> void:
 	var sim := Simulation.new(data)
 	sim.add_player("vain", "Vain")
 	var player: Dictionary = sim.world.players["vain"]
-	t.eq(bool(player.get("show_armor", true)), false, "armour is hidden by default")
+	t.eq(bool(player.get("show_armor", false)), true, "armour is shown by default")
 	player["inv"]["iron_plate"] = 1
 	sim.submit("vain", {"type": Ids.CMD_EQUIP, "item_id": "iron_plate", "slot": "chest"})
 	var looks: Array = []
 	for ev in sim.drain_events():
 		if str(ev.get("type", "")) == Ids.EVT_LOOK: looks.append(ev)
 	t.check(not looks.is_empty(), "equipping emits a public look event (other players see equipment)")
-	t.check(not looks.is_empty() and not looks[0].has("to") and not bool(looks[0]["show_armor"]), "look event is public and says armour hidden")
-	var r := sim.submit("vain", {"type": Ids.CMD_SHOW_ARMOR, "value": true})
+	t.check(not looks.is_empty() and not looks[0].has("to") and bool(looks[0]["show_armor"]), "look event is public and says armour shown")
+	var r := sim.submit("vain", {"type": Ids.CMD_SHOW_ARMOR, "value": false})
+	t.check(bool(r.get("ok", false)) and not bool(player["show_armor"]), "hide-armour command clears the flag")
+	r = sim.submit("vain", {"type": Ids.CMD_SHOW_ARMOR, "value": true})
 	t.check(bool(r.get("ok", false)) and bool(player["show_armor"]), "show-armour command sets the flag")
 	var seen := false
 	for ev in sim.drain_events():
@@ -66,6 +68,8 @@ func _run_visibility(t: TestCtx, data: GameData) -> void:
 	pv.setup("vain", "Vain", "male", "starter")
 	pv.set_equipment({"chest": "iron_plate", "offhand": "reinforced_shield"}, data)
 	var parts := PlaceholderFactory.parts_of(pv.avatar)
+	t.check(_worn_count(parts) > 0, "PlayerView draws armour by default")
+	pv.set_show_armor(false, data)
 	t.eq(_worn_count(parts), 0, "PlayerView draws no armour while hidden")
 	pv.set_show_armor(true, data)
 	t.check(_worn_count(parts) > 0, "PlayerView draws armour once shown")

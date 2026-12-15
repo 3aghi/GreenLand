@@ -18,7 +18,7 @@ var item_preview: ModelPreview
 var category := "all"
 var selected := ""
 var gear_mode := "armor"
-var show_armor := false          # mirrors the host flag: draw worn armour on the 3D character (hidden under clothes by default)
+var show_armor := true           # mirrors the host flag: draw worn armour on the 3D character (drawn by default; the toggle hides it to show the bare body)
 var _player: Dictionary = {}
 
 const EQUIPMENT_SLOTS := ["head", "chest", "legs", "feet", "weapon", "tool"]
@@ -112,7 +112,7 @@ func _ready() -> void:
 	right.add_child(outfit_label)
 	armor_toggle = CheckBox.new()
 	armor_toggle.text = Localization.tr_key("bag.show_armor")
-	armor_toggle.button_pressed = false
+	armor_toggle.button_pressed = true
 	armor_toggle.toggled.connect(_toggle_armor)
 	right.add_child(armor_toggle)
 	var equipment_title := Label.new()
@@ -164,7 +164,7 @@ func refresh() -> void:
 		var empty := Label.new()
 		empty.text = Localization.tr_key("bag.empty")
 		grid.add_child(empty)
-	show_armor = bool(_player.get("show_armor", false))
+	show_armor = bool(_player.get("show_armor", true))
 	if armor_toggle != null: armor_toggle.set_pressed_no_signal(show_armor)
 	if preview != null: preview.show_player(_player, data)
 	_refresh_equipment()

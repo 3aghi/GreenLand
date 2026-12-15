@@ -209,6 +209,7 @@ def add_underwear(ob, by, crotch, nip):
 def paint(ob, P, lm=None):
     """Skin = multiplier colours (white = plain skin, tinted by the material colour in game); the cover pieces carry absolute colours."""
     me = ob.data
+    for a_ in list(me.color_attributes): me.color_attributes.remove(a_)      # exactly one colour attribute, so the GLB has just COLOR_0
     ca = me.color_attributes.new("Col", 'FLOAT_COLOR', 'CORNER'); me.color_attributes.active_color = ca
     vg = {g.name: g.index for g in ob.vertex_groups}
     def w(name, vtx):
@@ -654,6 +655,10 @@ def export(pid, ob, B, v, off, sk, P):
     for h in hairs.values():
         h.parent = arm; m2 = h.modifiers.new("Armature", 'ARMATURE'); m2.object = arm; h.hide_render = True; h.hide_viewport = True
     for g in [g for g in ob.vertex_groups if g.name.startswith("m_")]: ob.vertex_groups.remove(g)
+    # the accessory colours come as BYTE_COLOR: convert to FLOAT_COLOR 'Col' first, or join() keeps two attributes and the GLB gets the wrong COLOR_0
+    ca_ = acc.data.color_attributes["Col"]; flat_ = np.empty(len(acc.data.loops) * 4, np.float32); ca_.data.foreach_get("color", flat_)
+    for a_ in list(acc.data.color_attributes): acc.data.color_attributes.remove(a_)
+    cf_ = acc.data.color_attributes.new("Col", 'FLOAT_COLOR', 'CORNER'); cf_.data.foreach_set("color", flat_); acc.data.color_attributes.active_color = cf_
     bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); acc.select_set(True); bpy.context.view_layer.objects.active = ob
     bpy.ops.object.join()
     ob = bpy.context.view_layer.objects.active; ob.name = pid

@@ -4,6 +4,8 @@ import bpy, bmesh, math, os
 from mathutils import Vector as V
 from mathutils.kdtree import KDTree
 import gl_gen as G
+import cloth_tex as T
+import numpy as np
 
 PAL = dict(black="#16121a", rib="#1d171c", metal="#c9c4bd", plaid_a="#6a1630", plaid_b="#17101a", plaid_c="#a8315a", denim="#35527a", denim_l="#4a6c9a", lace="#0e0b10", stock="#1a1316", white="#ece6e0", pink="#c85a78")
 
@@ -27,8 +29,11 @@ def _dominant(ob, v):
         if g.weight > bw: best, bw = ob.vertex_groups[g.group].name, g.weight
     return best
 
-def _new_obj(name, bm, ob, arm, mat, cols):
+def _new_obj(name, bm, ob, arm, mat, cols, uvs=None):
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for u_ in list(me.uv_layers): me.uv_layers.remove(u_)           # the bmesh copy carries the body's face-texture UVs; the garment's own must be the only/first layer
+    if uvs is not None:
+        ul = me.uv_layers.new(name="UV"); ul.data.foreach_set("uv", [c for uv in uvs for c in uv])
     for a in list(me.color_attributes): me.color_attributes.remove(a)
     ca = me.color_attributes.new("Col", 'FLOAT_COLOR', 'CORNER')
     flat = [c for rgba in cols for c in rgba]
@@ -46,7 +51,7 @@ def _cut(bm, co, no, keep_positive):
     r = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=co, plane_no=no, clear_inner=keep_positive, clear_outer=not keep_positive)
     bm.normal_update()
 
-def shell(ob, arm, mat, name, keep, offset, color, cuts=()):
+def shell(ob, arm, mat, name, keep, offset, color, cuts=(), uvf=None, wrap=None):
     """Copy of the body faces for which keep(centre, normal, dominantGroupOfMajority) is true, pushed out along the normals."""
     bm = bmesh.new(); bm.from_mesh(ob.data); bm.verts.ensure_lookup_table(); bm.faces.ensure_lookup_table()
     dl = bm.verts.layers.deform.verify()
@@ -73,7 +78,26 @@ def shell(ob, arm, mat, name, keep, offset, color, cuts=()):
     bm.normal_update()
     for v in bm.verts: v.co = v.co + v.normal * offset(v.co)
     cols = [_lin(color(l.vert.co)) for f in bm.faces for l in f.loops]
-    return _new_obj(name, bm, ob, arm, mat, cols)
+    uvs = _face_uvs(bm, uvf, wrap) if uvf else None
+    return _new_obj(name, bm, ob, arm, mat, cols, uvs)
+
+def _face_uvs(bm, uvf, wrap):
+    """Per-loop UVs from uvf(co) -> (u, v); u is unwrapped per face so faces across the back seam don't smear the texture."""
+    out = []
+    for f in bm.faces:
+        uv = [list(uvf(l.vert.co)) for l in f.loops]
+        if wrap:
+            r = uv[0][0]
+            for q in uv: q[0] = r + ((q[0] - r + wrap / 2) % wrap) - wrap / 2
+        out.extend(uv)
+    return out
+
+def cyl(cx, cy, R0):
+    """Cylindrical UV about the vertical axis through (cx(co), cy): u = angle*R0 (metres), v = z. Front (−y) = u 0."""
+    def f(co):
+        x0 = cx(co) if callable(cx) else cx
+        return (math.atan2(co.x - x0, -(co.y - cy)) * R0, co.z)
+    return f
 
 def _weights_from_body(ob, o, pts_to_body=None):
     """Skin weights of every vertex of o = weights of the nearest body vertex."""
@@ -86,16 +110,33 @@ def _weights_from_body(ob, o, pts_to_body=None):
         for g in ob.data.vertices[i].groups:
             o.vertex_groups[idx[ob.vertex_groups[g.group].name]].add([v.index], g.weight, 'REPLACE')
 
-def skirt(ob, arm, mat, L, hem=0.21, pleats=44, plaid=True):
+TEX = {}
+
+def cloth_mat(name, bake, rough=0.8, alpha=False):
+    """Principled material with the baked colour + normal map; embedded into the GLB (Godot keeps the texture, vertex colour is white)."""
+    col, nrm = bake
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; bsdf = nt.nodes["Principled BSDF"]
+    ci = nt.nodes.new("ShaderNodeTexImage"); ci.image = bpy.data.images.load(os.path.abspath(col)); ci.image.pack(); ci.extension = 'REPEAT'
+    nt.links.new(ci.outputs["Color"], bsdf.inputs["Base Color"])
+    ni = nt.nodes.new("ShaderNodeTexImage"); ni.image = bpy.data.images.load(os.path.abspath(nrm)); ni.image.colorspace_settings.name = "Non-Color"; ni.image.pack(); ni.extension = 'REPEAT'
+    nm = nt.nodes.new("ShaderNodeNormalMap"); nt.links.new(ni.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    bsdf.inputs["Roughness"].default_value = rough; bsdf.inputs["Metallic"].default_value = 0.0
+    if alpha:
+        nt.links.new(ci.outputs["Alpha"], bsdf.inputs["Alpha"])
+        m.blend_method = 'CLIP'; m.alpha_threshold = 0.5
+        try: m.surface_render_method = 'DITHERED'
+        except Exception: pass
+    return m
+
+def skirt(ob, arm, mat, L, hem=0.21, pleats=44):
     zt = L["hips"] + 0.065; zh = zt - hem
-    # hip ellipse at the waist line from the body itself
     xs = [v.co for v in ob.data.vertices if zh + 0.03 < v.co.z < zt + 0.01 and abs(v.co.x) < 0.30]
     ax = max(abs(p.x) for p in xs) + 0.018
     yf = min(p.y for p in xs if abs(p.x) < 0.2) - 0.016; yb = max(p.y for p in xs if abs(p.x) < 0.2) + 0.022
     cy, by = (yf + yb) / 2, (yb - yf) / 2
-    NS, NR = 128, 9
-    bm = bmesh.new()
-    rings = []
+    NS, NR = 160, 12
+    bm = bmesh.new(); rings = []
     for r in range(NR):
         t = r / (NR - 1); z = zt - hem * t
         flare = 1.0 + 0.28 * t ** 1.3 + (0.08 * t if t > 0.0 else 0)
@@ -103,69 +144,118 @@ def skirt(ob, arm, mat, L, hem=0.21, pleats=44, plaid=True):
         for k in range(NS):
             th = 2 * math.pi * k / NS
             pl = 1 + (0.020 + 0.035 * t) * math.sin(th * pleats) * min(1.0, t * 3)
-            ring.append(bm.verts.new(V((math.sin(th) * ax * flare * pl, cy - math.cos(th) * by * flare * pl * 1.02, z - 0.004 * t * math.sin(th * pleats)))))
+            # a tiny rise at the waist band so it reads as a separate belt
+            bump = 0.0018 if r <= 1 else 0.0
+            ring.append(bm.verts.new(V((math.sin(th) * (ax + bump) * flare * pl, cy - math.cos(th) * (by + bump) * flare * pl * 1.02, z - 0.004 * t * math.sin(th * pleats)))))
         rings.append(ring)
     for r in range(NR - 1):
         for k in range(NS):
-            a, b, c, d = rings[r][k], rings[r][(k + 1) % NS], rings[r + 1][(k + 1) % NS], rings[r + 1][k]
-            bm.faces.new((a, b, c, d))
-    # waistband (belted look) as extra ring faces is implied by a darker colour on the first ring
-    ca, cb, cc = _rgba(PAL["plaid_a"]), _rgba(PAL["plaid_b"]), _rgba(PAL["plaid_c"])
-    cols = []
+            bm.faces.new((rings[r][k], rings[r][(k + 1) % NS], rings[r + 1][(k + 1) % NS], rings[r + 1][k]))
+    P = 0.96
+    def uvf(co): return (((math.atan2(co.x, -(co.y - cy)) / (2 * math.pi)) % 1.0) * P, co.z)
+    # u from the ring index (exact, no atan seam) per loop
+    cols, uvs = [], []
+    ring_of = {}
+    for r, ring in enumerate(rings):
+        for k, vt in enumerate(ring): ring_of[vt.index] = (r, k)
     for f in bm.faces:
-        for l in f.loops:
-            p = l.vert.co; th = math.atan2(p.x, -(p.y - cy)) % (2 * math.pi)
-            u = th / (2 * math.pi) * 18.0; w = (zt - p.z) / hem * 3.5
-            ua, wa = abs(u % 1.0 - 0.5), abs(w % 1.0 - 0.5)
-            col = ca
-            if min(ua, wa) < 0.07: col = cb
-            elif ua < 0.2 or wa < 0.2: col = [ (ca[i] * 0.55 + cb[i] * 0.45) for i in range(3)] + [1.0]
-            if abs(u % 3.0 - 1.5) < 0.06 or abs(w % 3.0 - 1.5) < 0.06: col = cc
-            if p.z > zt - 0.012: col = _rgba(PAL["black"])
-            cols.append(_lin(col))
-    o = _new_obj("skirt", bm, ob, arm, mat, cols)
+        ks = [ring_of[l.vert.index] for l in f.loops]
+        k0 = ks[0][1]
+        for (r, k), l in zip(ks, f.loops):
+            kk = k0 + ((k - k0 + NS // 2) % NS) - NS // 2                 # unwrap across the seam
+            uvs.append((kk / NS * P, l.vert.co.z)); cols.append([1, 1, 1, 1])
+    TEX["skirt"] = T.bake(os.path.join(OUT, "tex_skirt"), lambda U, V: _skirt_pat(U, V, zt), (0, P, zh - 0.002, zt + 0.002), 2000, 1.2)
+    m = cloth_mat("lyra_cloth_skirt", TEX["skirt"], 0.85)
+    o = _new_obj("skirt", bm, ob, arm, m, cols, [(u / P, (z - (zh - 0.002)) / (hem + 0.004)) for (u, z) in uvs])
     _weights_from_body(ob, o)
-    # keep the skirt on the hips (+ a little leg at the hem so it follows the stride)
     return o
 
+def _skirt_pat(U, V, zt):
+    rgb, h, a = T.tartan(U, V)
+    d = zt - V
+    belt = d < 0.016
+    rgb = np.where(belt[..., None], T.hexc("#120d14")[None, None, :] * (0.8 + 0.4 * h[..., None]), rgb)
+    # silver studs on the belt and a stitched edge
+    fu = (U % 0.0768) - 0.0384
+    stud = (np.hypot(fu, d - 0.008) < 0.0033) & belt
+    rgb = np.where(stud[..., None], T.hexc("#cfc9c2"), rgb); h = np.where(stud, 1.5, h)
+    ed = (np.abs(d - 0.016) < 0.0007) & ((np.floor(U / 0.003) % 2) == 0)
+    rgb = np.where(ed[..., None], T.hexc("#6d5560"), rgb)
+    return rgb, h, a
+
 def make(ob, arm, B, mat, outdir):
+    global OUT
+    OUT = os.path.join(outdir, "tex"); os.makedirs(OUT, exist_ok=True)
     L = landmarks(ob, B); print("LANDMARKS", {k: round(v, 3) for k, v in L.items()})
     zb = L["zb"]; zcr = L["hips"] - 0.06
     Z = V((0, 0, 1)); X = V((1, 0, 0))
     def zc(z): return (V((0, 0, z)), Z)
-    def xs_(x): return (V((x, 0, 0)), X)
     limb = lambda n: n and any(k in n for k in ("Arm", "Hand", "Finger", "Thumb", "Index", "Middle", "Ring", "Little"))
     def no_limbs(nm): return not any(limb(x) for x in nm)
     out = {}
-    # 1) push-up bra: cups + band, clean cuts
+    W = lambda p: [1, 1, 1, 1]
+    cy_t = (min(v.co.y for v in ob.data.vertices if abs(v.co.z - zb) < 0.02) + max(v.co.y for v in ob.data.vertices if abs(v.co.z - zb) < 0.02)) / 2
+    # torso cylinder: circumference exactly 0.84 m (= 7 knit tiles of 0.12) so the back seam of tiled patterns is invisible
+    R_T = 0.84 / (2 * math.pi)
+    uv_torso = cyl(0.0, cy_t, R_T)
+    # 1) push-up bra: plum satin + black lace, baked for its own extent (u around the chest, v = z)
     L_cy = min(v.co.y for v in ob.data.vertices if abs(v.co.z - zb) < 0.02) + 0.14
     def bra_keep(c, n, nm):
         if not no_limbs(nm) or abs(c.x) > 0.17: return False
-        if c.z < zb - 0.060: return True                                     # under-bust band all round
+        if c.z < zb - 0.060: return True
         return c.y < L_cy
-    out["bra_pushup"] = shell(ob, arm, mat, "bra_pushup", bra_keep, lambda p: 0.0065 if p.z > zb - 0.060 else 0.004,
-                              lambda p: _rgba(PAL["black"]),
-                              cuts=[(*zc(zb - 0.095), True), (*zc(zb + 0.078), False)])
-    # 2) off-shoulder crop top + long sleeves (two shells joined)
+    bra_bake = T.bake(os.path.join(OUT, "tex_bra"), lambda U, V_: T.bra(U, V_, zb), (-0.42, 0.42, zb - 0.105, zb + 0.09), 2400, 1.0)
+    m_bra = cloth_mat("lyra_cloth_bra", bra_bake, 0.4)
+    def bra_uv(co):
+        u, v = uv_torso(co); return ((u + 0.42) / 0.84, (v - (zb - 0.105)) / 0.195)
+    ub = lambda co: ((uv_torso(co)[0]), uv_torso(co)[1])
+    out["bra_pushup"] = shell(ob, arm, m_bra, "bra_pushup", bra_keep, lambda p: 0.0065 if p.z > zb - 0.060 else 0.004, W,
+                              cuts=[(*zc(zb - 0.095), True), (*zc(zb + 0.078), False)], uvf=lambda co: bra_uv(co), wrap=1.0)
+    # 2) off-shoulder rib-knit crop top + long sleeves
+    knit_bake = T.bake(os.path.join(OUT, "tex_knit"), T.knit, (0, 0.12, 0, 0.12), 4096 / 0.12 / 8, 1.0)
+    m_knit = cloth_mat("lyra_cloth_knit", knit_bake, 0.88)
+    TS = 0.12
     def top_keep(c, n, nm): return no_limbs(nm) and abs(c.x) < 0.24
-    t1 = shell(ob, arm, mat, "top_crop", top_keep, lambda p: 0.0085, lambda p: _rgba(PAL["rib"]),
-               cuts=[(*zc(zb - 0.17), True), (*zc(zb + 0.085), False)])
+    t1 = shell(ob, arm, m_knit, "top_crop", top_keep, lambda p: 0.0085, W,
+               cuts=[(*zc(zb - 0.17), True), (*zc(zb + 0.085), False)],
+               uvf=lambda co: (uv_torso(co)[0] / TS, uv_torso(co)[1] / TS), wrap=0.84 / TS)
     def sl_keep(c, n, nm): return all(limb(x) and "Hand" not in x and "Finger" not in x for x in nm if x)
-    t2 = shell(ob, arm, mat, "sleeves", sl_keep, lambda p: 0.0065, lambda p: _rgba(PAL["rib"]),
-               cuts=[(*zc(L["ua"] - 0.28), True), (*zc(L["ua"] - 0.045), False)])
+    # sleeves: cylinder about the arm axis (x axis through the shoulder height), side-aware
+    zs = L["ua"]
+    R_S = 0.24 / (2 * math.pi)
+    def sl_uv(co):
+        ang = math.atan2(co.z - zs, -(co.y - cy_t * 0.0 - 0.0)) if False else math.atan2(co.z - zs, co.y)
+        return (ang * R_S / TS, abs(co.x) / TS)
+    t2 = shell(ob, arm, m_knit, "sleeves", sl_keep, lambda p: 0.0065, W,
+               cuts=[(*zc(L["ua"] - 0.28), True), (*zc(L["ua"] - 0.045), False)], uvf=sl_uv, wrap=0.24 / TS)
     for o in (t1, t2): o.select_set(True)
     bpy.context.view_layer.objects.active = t1; bpy.ops.object.join()
     out["top_crop"] = t1
-    # 3) pleated plaid mini skirt
-    out["skirt_mini"] = skirt(ob, arm, mat, L)
-    # 4) denim short shorts
+    # 3) pleated tartan mini skirt
+    out["skirt_mini"] = skirt(ob, arm, None, L)
+    # 4) denim short shorts (legs: cylinder about each leg axis; blends to the torso axis above the crotch)
+    zt_sh = L["hips"] + 0.075; zb_sh = zcr - 0.035
+    R_L = 0.5 / (2 * math.pi)
+    def leg_cx(co):
+        k = min(1.0, max(0.0, (L["hips"] - 0.02 - co.z) / 0.10))
+        return 0.095 * k * math.tanh(co.x / 0.03)
+    uv_leg = cyl(leg_cx, cy_t + 0.0, R_L)
+    cy_leg = sum(v.co.y for v in ob.data.vertices if abs(v.co.z - (L["knee"] + 0.1)) < 0.02) / max(1, len([1 for v in ob.data.vertices if abs(v.co.z - (L["knee"] + 0.1)) < 0.02]))
+    uv_leg = cyl(leg_cx, cy_leg, R_L)
+    den_bake = T.bake(os.path.join(OUT, "tex_denim"), lambda U, V_: T.denim(U, V_, zt_sh, zb_sh), (-0.25, 0.25, zb_sh - 0.005, zt_sh + 0.005), 2400, 1.2)
+    m_den = cloth_mat("lyra_cloth_denim", den_bake, 0.85)
     def sh_keep(c, n, nm): return no_limbs(nm)
-    out["shorts"] = shell(ob, arm, mat, "shorts", sh_keep, lambda p: 0.006, lambda p: _rgba(PAL["denim"]) if p.z < L["hips"] + 0.05 else _rgba(PAL["denim_l"]),
-                          cuts=[(*zc(zcr - 0.035), True), (*zc(L["hips"] + 0.075), False)])
-    # 5) thigh-high stockings with a lace top
-    def st_keep(c, n, nm): return no_limbs(nm) and abs(c.x) > 0.0
-    out["stockings"] = shell(ob, arm, mat, "stockings", st_keep, lambda p: 0.0035, lambda p: _rgba(PAL["lace"]) if p.z > L["hips"] - 0.2 else _rgba(PAL["stock"]),
-                             cuts=[(*zc(L["ankle"] + 0.035), True), (*zc(L["hips"] - 0.17), False)])
+    out["shorts"] = shell(ob, arm, m_den, "shorts", sh_keep, lambda p: 0.006, W,
+                          cuts=[(*zc(zb_sh), True), (*zc(zt_sh), False)],
+                          uvf=lambda co: ((uv_leg(co)[0] + 0.25) / 0.5, (uv_leg(co)[1] - (zb_sh - 0.005)) / (zt_sh - zb_sh + 0.01)), wrap=1.0)
+    # 5) thigh-high stockings with a floral lace garter
+    zt_st = L["hips"] - 0.17; zb_st = L["ankle"] + 0.035
+    st_bake = T.bake(os.path.join(OUT, "tex_stock"), lambda U, V_: T.stocking(U, V_, zt_st, zb_st), (-0.25, 0.25, zb_st - 0.005, zt_st + 0.005), 2000, 0.8)
+    m_st = cloth_mat("lyra_cloth_stocking", st_bake, 0.55, alpha=True)
+    def st_keep(c, n, nm): return no_limbs(nm)
+    out["stockings"] = shell(ob, arm, m_st, "stockings", st_keep, lambda p: 0.0035, W,
+                             cuts=[(*zc(zb_st), True), (*zc(zt_st), False)],
+                             uvf=lambda co: ((uv_leg(co)[0] + 0.25) / 0.5, (uv_leg(co)[1] - (zb_st - 0.005)) / (zt_st - zb_st + 0.01)), wrap=1.0)
     for gid, o in out.items():
         o.name = "g_" + gid
         G.export_glb(os.path.join(outdir, "lyra_g_%s.glb" % gid), [o, arm])

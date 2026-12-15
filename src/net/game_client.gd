@@ -188,7 +188,7 @@ func _apply_event(ev: Dictionary) -> void:
 			var looked := _player(str(ev["player"]))
 			if not looked.is_empty():
 				looked["equip"] = ev["equip"]
-				looked["show_armor"] = bool(ev.get("show_armor", false))
+				looked["show_armor"] = bool(ev.get("show_armor", true))
 		Ids.EVT_XP:
 			var leveled := _player(str(ev["player"]))
 			if not leveled.is_empty():

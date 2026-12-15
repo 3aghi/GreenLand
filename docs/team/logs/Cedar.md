@@ -407,3 +407,9 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## 2026-12-13 — Cedar: garments + push-up bra behaviour
 - tools/modelgen/outfits.py: 5 garments cut from the body (shares skin weights/jiggle bones): bra_pushup, top_crop (+sleeves, off-shoulder), skirt_mini (procedural pleated plaid), shorts, stockings -> assets/characters/vrm/lyra_g_<id>.glb. OwnerHeroes.attach_garment/remove_garment. NOT yet wired to inventory/equipment/UI/network (needs a wardrobe design decision). 
 - RigSync.set_breast_support(0..1): breast bones translate up/in (+rotate) = lift + cleavage; visible but modest in engine. anim_strip env OUTFIT=a,b / SUPPORT=1. Faces/eyes: larger eyes, slimmer nose. Not on phone. Tests 13 passed, check_all OK.
+
+## 2026-12-15 — armor default visible + textured garments
+- Worn armour is now drawn by default on the (nude) Lyra; the bag toggle (`bag.show_armor`, CMD_SHOW_ARMOR) hides it to show the bare body. Defaults flipped in simulation/inventory_ui/player_view/game_client/world_view/model_preview/equipment_system; test_worn_armor updated.
+- Garments are now real skins: per-loop UVs, procedural baked textures + normal maps (`tools/modelgen/cloth_tex.py`: rib knit, tartan twill with studded belt, denim twill with stitching, satin+lace bra, thigh-high with scalloped alpha-cut lace). Materials embedded in the GLBs.
+- Fixed build bug: accessory BYTE colours made the body GLB export a wrong COLOR_0 (eyes/brows lost) -> converted to FLOAT before join. Fixed garment UV layer order (body UV copy removed).
+- Tests: ONLY=lyra 13 passed; check_all OK. Not verified on a phone. No APK.

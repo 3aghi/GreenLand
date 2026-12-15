@@ -484,3 +484,4 @@ VERIFY / NEXT:
 - DONE Cedar: دوربین/خستگی/لودینگ/برخورد/انیمیشن دست‌تکان‌دادن/براقی هانیه (بازخورد گوشی)
 - DONE Cedar: Lyra base woman + ponytail + jiggle springs + skin-tone (registered, not default) — see logs/Cedar.md
 - DONE Cedar: Lyra fixes: flip (walked backwards), brighter scalp hair, back thong strip removed
+- DONE Cedar 2026-12-15: armor shown by default + toggle; textured garments (Lyra)

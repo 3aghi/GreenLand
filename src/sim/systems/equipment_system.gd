@@ -40,12 +40,12 @@ func _cmd_unequip(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 
 func _cmd_show_armor(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var player: Dictionary = sim.world.players[pid]
-	player["show_armor"] = bool(cmd.get("value", false))
+	player["show_armor"] = bool(cmd.get("value", true))
 	_emit_look(sim, pid, player)
 	return Simulation.ok()
 
 static func _emit_look(sim: Simulation, pid: String, player: Dictionary) -> void:
-	sim.emit_event({"type": Ids.EVT_LOOK, "player": pid, "equip": player.get("equip", {}).duplicate(true), "show_armor": bool(player.get("show_armor", false))})
+	sim.emit_event({"type": Ids.EVT_LOOK, "player": pid, "equip": player.get("equip", {}).duplicate(true), "show_armor": bool(player.get("show_armor", true))})
 
 static func stats_of(sim: Simulation, pid: String) -> Dictionary:
 	var player: Dictionary = sim.world.players.get(pid, {})
