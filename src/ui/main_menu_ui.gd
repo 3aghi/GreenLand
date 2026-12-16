@@ -18,6 +18,7 @@ var name_input: LineEdit
 var gender_select: OptionButton
 var outfit_select: OptionButton
 var preview_viewport: SubViewport
+var wardrobe_box: VBoxContainer
 var preview_character: Node3D
 var lobby_ambience: LobbyAmbience
 var hero_index := 0
@@ -140,6 +141,18 @@ func _build_profile() -> void:
 	tone.value_changed.connect(_on_skin_tone)
 	tone_row.add_child(tone)
 	col.add_child(tone_row)
+	# wardrobe: Lyra's garments are cosmetic skins on the bare body; the bitmask travels in the look code so other players see them too
+	wardrobe_box = VBoxContainer.new()
+	var wl := Label.new(); wl.text = Localization.tr_key("menu.wardrobe"); wl.add_theme_color_override("font_color", LobbyPalette.GOLD)
+	wardrobe_box.add_child(wl)
+	var wear := int(CharacterLook.from_settings("female")["wear"])
+	for gi in CharacterLook.GARMENTS.size():
+		var cb := CheckBox.new()
+		cb.text = Localization.tr_key("garment." + str(CharacterLook.GARMENTS[gi]))
+		cb.button_pressed = (wear >> gi) & 1 == 1
+		cb.toggled.connect(_on_garment_toggled.bind(gi))
+		wardrobe_box.add_child(cb)
+	col.add_child(wardrobe_box)
 	outfit_select = OptionButton.new()
 	for i in OUTFITS.size(): outfit_select.add_item(Localization.tr_key("outfit." + str(OUTFITS[i])), i)
 	var outfit_index := OUTFITS.find(str(SettingsStore.get_value("character", "outfit", "starter")))
@@ -375,6 +388,7 @@ func _refresh_preview() -> void:
 		var owner := OwnerHeroes.build(str(entry["id"]))
 		if owner != null:
 			OwnerHeroes.attach_idle(owner)
+			OwnerHeroes.apply_look(owner, str(entry["id"]), CharacterLook.from_settings("female"))
 			owner.rotation.y = PI
 			var oh := Node3D.new()
 			oh.add_child(owner)
@@ -399,6 +413,13 @@ func _on_gender_selected(index: int) -> void:
 		hero_index = LobbyHeroes.index_of(OwnerHeroes.default_id(g))
 		SettingsStore.set_value("character", "hero", str(LobbyHeroes.entry(hero_index)["id"]))
 	_refresh_preview()
+
+func _on_garment_toggled(on: bool, gi: int) -> void:
+	var look := CharacterLook.from_settings("female")
+	var wear := int(look["wear"])
+	wear = (wear | (1 << gi)) if on else (wear & ~(1 << gi))
+	CharacterLook.save("female", {"wear": wear})
+	if preview_character != null: OwnerHeroes.apply_look(preview_character, "lyra", {"wear": wear})
 
 func _on_skin_tone(v: float) -> void:
 	SettingsStore.set_value("character", "skin_tone", v)

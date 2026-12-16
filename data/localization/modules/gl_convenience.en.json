@@ -7,5 +7,12 @@
  "toast.recall_cancelled": "The recall was interrupted.",
  "toast.tired": "You are out of breath — walk for a while to recover.",
  "loading.world": "Building the world around you...",
- "menu.skin_tone": "Skin tone"
+ "menu.skin_tone": "Skin tone",
+ "menu.wardrobe": "Wardrobe",
+ "garment.bra_pushup": "Push-up bra",
+ "garment.top_crop": "Crop top",
+ "garment.skirt_mini": "Mini skirt",
+ "garment.shorts": "Denim shorts",
+ "garment.stockings": "Thigh-highs",
+ "garment.briefs": "Briefs"
 }

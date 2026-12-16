@@ -325,7 +325,9 @@ static func build(gender: String, outfit_id: String, look: Dictionary = {}) -> N
 	var hero_id := OwnerHeroes.id_from_outfit(outfit_id)       # "hero_<id>": one of the owner's four characters
 	if hero_id != "":
 		var hero := OwnerHeroes.build(hero_id)
-		if hero != null: return hero
+		if hero != null:
+			OwnerHeroes.apply_look(hero, hero_id, look if not look.is_empty() else CharacterLook.defaults("female"))
+			return hero
 	if gender == "female":
 		var imported := _build_imported_female()
 		if imported != null: return imported

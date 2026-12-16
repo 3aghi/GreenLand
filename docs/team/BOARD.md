@@ -485,3 +485,4 @@ VERIFY / NEXT:
 - DONE Cedar: Lyra base woman + ponytail + jiggle springs + skin-tone (registered, not default) — see logs/Cedar.md
 - DONE Cedar: Lyra fixes: flip (walked backwards), brighter scalp hair, back thong strip removed
 - DONE Cedar 2026-12-15: armor shown by default + toggle; textured garments (Lyra)
+- DONE Cedar 2026-12-16: Lyra wardrobe (tone+wear in look code, menu checkboxes)

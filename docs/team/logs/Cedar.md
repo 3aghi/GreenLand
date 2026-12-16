@@ -416,3 +416,8 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 
 ## 2026-12-15 — black crotch patch removed, real briefs garment
 - The black thong patch was part of the body mesh (add_underwear); removed: the body there is plain skin now (nipple pasties unchanged). New garment `briefs` (lyra_g_briefs.glb): plum satin + lace waistband, boy-short cut, same skin weights. Not verified on a phone. No APK.
+
+## 2026-12-16 — Lyra wardrobe wired into the game
+- CharacterLook gained `tone` (skin slider 0..100) and `wear` (garment bitmask: bra, top, skirt, shorts, stockings, briefs; default bra+briefs) -> travels in the network outfit string, so other players see skin tone + garments.
+- OwnerHeroes.apply_look (per-instance skin material, attach/remove garments, breast support on when bra worn); CharacterBuilder hero branch applies it; main menu has a Wardrobe checkbox list (fa/en) with live preview.
+- Full suite: 13264 passed, 1 failed (teammate's test_offline_runtime_integration, pre-existing). Not verified on a phone. No APK.

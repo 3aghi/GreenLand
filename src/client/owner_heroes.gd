@@ -256,8 +256,23 @@ static func apply_skin_tone(character: Node, t: float) -> void:
 		var m := mi as MeshInstance3D
 		if m.mesh == null: continue
 		for s in m.mesh.get_surface_count():
-			var mat := m.mesh.surface_get_material(s) as BaseMaterial3D
-			if mat != null and "_skin" in mat.resource_name: mat.albedo_color = skin_tone_color(t)
+			var mat := m.get_active_material(s) as BaseMaterial3D
+			if mat != null and "_skin" in mat.resource_name:
+				var own := mat.duplicate() as BaseMaterial3D       # per-instance: the mesh's material is shared by every Lyra on screen
+				own.albedo_color = skin_tone_color(t)
+				m.set_surface_override_material(s, own)
+
+## Applies a decoded CharacterLook to a built owner hero: skin tone + the garments in the "wear" bitmask (only Lyra has garments).
+static func apply_look(character: Node, hero_id: String, look: Dictionary) -> void:
+	if look.has("tone"): apply_skin_tone(character, float(look["tone"]) / 100.0)
+	if hero_id != "lyra": return
+	var wear := int(look.get("wear", CharacterLook.DEFAULT_WEAR))
+	for i in CharacterLook.GARMENTS.size():
+		var gid := str(CharacterLook.GARMENTS[i])
+		if (wear >> i) & 1 == 1: attach_garment(character, gid, hero_id)
+		else: remove_garment(character, gid)
+	var rs := character.find_children("*", "Node", true, false).filter(func(n): return n.has_method("set_breast_support"))
+	for n in rs: n.set_breast_support(1.0 if (wear & 1) == 1 else 0.0)
 
 ## Hair is its own GLB skinned to the same bone names: re-parent its mesh under the body skeleton so it follows (and springs with) it.
 static func _attach_hair(model: Node3D, skel: Skeleton3D, def: Dictionary) -> void:

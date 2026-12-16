@@ -13,8 +13,11 @@
 class_name CharacterLook
 extends RefCounted
 
-const KEYS := ["hair_style", "hair_color", "skin", "eyes", "ears"]
-const CODES := {"hair_style": "h", "hair_color": "c", "skin": "s", "eyes": "e", "ears": "r"}
+const KEYS := ["hair_style", "hair_color", "skin", "eyes", "ears", "tone", "wear"]
+const CODES := {"hair_style": "h", "hair_color": "c", "skin": "s", "eyes": "e", "ears": "r", "tone": "t", "wear": "w"}
+## Owner hero (Lyra) cosmetics: "tone" = skin-tone slider 0..100, "wear" = bitmask of garments (see GARMENTS). Default: bra + briefs.
+const GARMENTS := ["bra_pushup", "top_crop", "skirt_mini", "shorts", "stockings", "briefs"]
+const DEFAULT_WEAR := 33
 
 static func defaults(gender: String) -> Dictionary:
 	var table := CharacterBuilder.look_options()
@@ -22,12 +25,14 @@ static func defaults(gender: String) -> Dictionary:
 	var d: Dictionary = (all.get("female" if gender == "female" else "male", {}) as Dictionary).duplicate()
 	for k in KEYS:
 		d[k] = int(d.get(k, 0))
+	d["tone"] = 30; d["wear"] = DEFAULT_WEAR
 	return d
 
 static func from_settings(gender: String) -> Dictionary:
 	var d := defaults(gender)
 	for k in KEYS:
 		d[k] = int(SettingsStore.get_value("character", "look_%s_%s" % [gender, k], int(d[k])))
+	d["tone"] = clampi(roundi(float(SettingsStore.get_value("character", "skin_tone", 0.3)) * 100.0), 0, 100)
 	return d
 
 static func save(gender: String, look: Dictionary) -> void:
@@ -37,7 +42,7 @@ static func save(gender: String, look: Dictionary) -> void:
 static func encode(outfit_id: String, look: Dictionary) -> String:
 	var s := outfit_id + "#"
 	for k in KEYS:
-		s += "%s%d" % [CODES[k], clampi(int(look.get(k, 0)), 0, 99)]
+		s += "%s%d" % [CODES[k], clampi(int(look.get(k, 0)), 0, 127)]
 	return s
 
 static func decode(packed: String) -> Dictionary:

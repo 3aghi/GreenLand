@@ -7,5 +7,12 @@
  "toast.recall_cancelled": "بازگشت قطع شد.",
  "toast.tired": "نفست بند آمده؛ کمی راه برو تا نفس تازه کنی.",
  "loading.world": "در حال ساختن دنیای اطرافت...",
- "menu.skin_tone": "رنگ پوست"
+ "menu.skin_tone": "رنگ پوست",
+ "menu.wardrobe": "لباس‌ها",
+ "garment.bra_pushup": "سوتین پوشاپ",
+ "garment.top_crop": "تاپ کراپ",
+ "garment.skirt_mini": "دامن مینی",
+ "garment.shorts": "شلوارک جین",
+ "garment.stockings": "جوراب بلند",
+ "garment.briefs": "شورت"
 }
