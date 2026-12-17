@@ -421,3 +421,8 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - CharacterLook gained `tone` (skin slider 0..100) and `wear` (garment bitmask: bra, top, skirt, shorts, stockings, briefs; default bra+briefs) -> travels in the network outfit string, so other players see skin tone + garments.
 - OwnerHeroes.apply_look (per-instance skin material, attach/remove garments, breast support on when bra worn); CharacterBuilder hero branch applies it; main menu has a Wardrobe checkbox list (fa/en) with live preview.
 - Full suite: 13264 passed, 1 failed (teammate's test_offline_runtime_integration, pre-existing). Not verified on a phone. No APK.
+
+## 2026-12-17 — black pasties removed, platform boots
+- Removed the black nipple pasties from the body mesh (they were an offset shell, so the breast form is unchanged); the bare body is plain skin.
+- New garment `boots` (bit 64 in `wear`): leather shaft shell + lofted smooth shoe/platform sole (convex hull), lace front, buckled straps; wardrobe checkbox fa/en. Fixed outfits.py joins (deselect all before join).
+- Tests: 13266 passed, 1 failed (teammate's pre-existing). Not verified on a phone. No APK.

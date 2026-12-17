@@ -16,7 +16,7 @@ extends RefCounted
 const KEYS := ["hair_style", "hair_color", "skin", "eyes", "ears", "tone", "wear"]
 const CODES := {"hair_style": "h", "hair_color": "c", "skin": "s", "eyes": "e", "ears": "r", "tone": "t", "wear": "w"}
 ## Owner hero (Lyra) cosmetics: "tone" = skin-tone slider 0..100, "wear" = bitmask of garments (see GARMENTS). Default: bra + briefs.
-const GARMENTS := ["bra_pushup", "top_crop", "skirt_mini", "shorts", "stockings", "briefs"]
+const GARMENTS := ["bra_pushup", "top_crop", "skirt_mini", "shorts", "stockings", "briefs", "boots"]
 const DEFAULT_WEAR := 33
 
 static func defaults(gender: String) -> Dictionary:

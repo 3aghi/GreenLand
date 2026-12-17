@@ -152,3 +152,34 @@ def bake(path, fn, bbox, ppm, normal_strength=1.0):
     save(path + ".png", rgb, alpha)
     save(path + "_n.png", normal_from_height(h, ppm, normal_strength))
     return path + ".png", path + "_n.png"
+
+
+def boots(U, V, zt):
+    """Black platform lace-up boots: glossy leather grain, white-stitched seams, front lacing, two buckled straps, pale chunky sole (V = z)."""
+    n = _noise(U.shape, 0.8, 21)
+    grain = _noise(U.shape, 1.1, 22)
+    base = hexc("#17141a")
+    rgb = base[None, None, :] * (1 + 0.10 * n[..., None]) + 0.012
+    h = 0.35 * (grain > 0.4)
+    sole = V < 0.026
+    rgb = np.where(sole[..., None], hexc("#cfc6bd")[None, None, :] * (0.9 + 0.1 * n[..., None]), rgb)
+    h = np.where(sole, 0.1, h)
+    welt = (V >= 0.026) & (V < 0.032)
+    rgb = np.where(welt[..., None], hexc("#2a2530"), rgb)
+    # front lacing: tongue strip + criss-cross laces
+    fu = np.abs(U) < 0.016
+    rgb = np.where((fu & (V > 0.07))[..., None], hexc("#0d0b0f"), rgb)
+    lace = ((np.abs(((U + V) * 70) % 1.0 - 0.5) < 0.1) | (np.abs(((U - V) * 70) % 1.0 - 0.5) < 0.1)) & (np.abs(U) < 0.013) & (V > 0.075)
+    rgb = np.where(lace[..., None], hexc("#9b8f86"), rgb); h = np.where(lace, 1.0, h)
+    for ez in (0.075, ):
+        pass
+    # buckled straps (around the leg, two heights below the top edge)
+    for zc_ in (zt - 0.05, zt - 0.13):
+        strap = np.abs(V - zc_) < 0.011
+        rgb = np.where(strap[..., None], hexc("#26212b"), rgb); h = np.where(strap, 0.8, h)
+        buckle = (np.abs(U - 0.0) < 0.011) & (np.abs(V - zc_) < 0.0085) & ~(np.abs(U) < 0.0065) | ((np.abs(U) < 0.011) & (np.abs(V - zc_) < 0.0025))
+        rgb = np.where(buckle[..., None], hexc("#c9c4bd"), rgb); h = np.where(buckle, 1.6, h)
+    # stitching along the top edge
+    st = (np.abs(zt - V - 0.008) < 0.0007) & ((np.floor(U / 0.0035) % 2) == 0)
+    rgb = np.where(st[..., None], hexc("#9b8f86"), rgb)
+    return np.clip(rgb, 0, 1), h, None

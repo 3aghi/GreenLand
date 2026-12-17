@@ -194,7 +194,7 @@ def add_underwear(ob, by, crotch, nip):
     pan_f = [f for f in pan if f.calc_center_median().y <= ymid]; pan_b = [f for f in pan if f.calc_center_median().y > ymid]
     plans = {"nip": [], "front": (((0, 0, crotch + 0.125), (0, 0, 1), False), ((0, 0, crotch - 0.012), (-0.135, 0, 0.1), True), ((0, 0, crotch - 0.012), (0.135, 0, 0.1), True)),
              "back": (((0, 0, crotch + 0.125), (0, 0, 1), False), ((0.014, 0, crotch - 0.012), (-0.125, 0, 0.016), True), ((-0.014, 0, crotch - 0.012), (0.125, 0, 0.016), True))}
-    for fs, kind in (([f for f in bm.faces if sel_nip(f)], "nip"),):     # the brief is a real garment now (outfits.py "briefs"); the bare body stays skin-coloured
+    for fs, kind in ():     # the brief is a real garment now (outfits.py "briefs"); the bare body stays skin-coloured
         geom = bmesh.ops.duplicate(bm, geom=fs)["geom"]
         bm.normal_update()
         for co, no, kp in plans[kind]:

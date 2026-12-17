@@ -183,6 +183,46 @@ def _skirt_pat(U, V, zt):
     rgb = np.where(ed[..., None], T.hexc("#6d5560"), rgb)
     return rgb, h, a
 
+def boot_feet(ob, arm, mat, uvf, zt_cut=0.115, pad=0.022):
+    """Smooth chunky boot foot: convex hull of each foot's vertices (inflated), so toes don't show as separate lumps."""
+    from scipy.spatial import ConvexHull
+    rng = np.random.RandomState(5)
+    dirs = [(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (0, 1) if (x, y, z) != (0, 0, 0)]
+    bm = bmesh.new(); cols = []; uvs = []
+    for side in (-1, 1):
+        pts = np.array([(v.co.x, v.co.y, v.co.z) for v in ob.data.vertices if v.co.z < zt_cut and v.co.x * side > 0.02 and abs(v.co.x) < 0.2])
+        if len(pts) < 10: continue
+        # a clean shoe form lofted over the foot's footprint: round toe box, ankle height at the heel, low toe
+        x0, x1 = pts[:, 0].min() - 0.024, pts[:, 0].max() + 0.024
+        yh, yt = pts[:, 1].max() + 0.030, pts[:, 1].min() - 0.026
+        cx, hw = (x0 + x1) / 2, (x1 - x0) / 2
+        rows = []
+        for t in np.linspace(0, 1, 28):
+            y = yh + (yt - yh) * t
+            w = hw * (1 - abs(2 * t - 1) ** 3.2) ** 0.55 * (0.88 + 0.12 * min(1.0, t * 4))
+            ht = 0.128 - 0.078 * (min(1.0, max(0.0, (t - 0.18) / 0.62)) ** 1.3)
+            for th in np.linspace(0, math.pi, 12):
+                rows.append((cx + w * math.cos(th), y, max(0.0, ht * math.sin(th) ** 0.8)))
+            rows.append((cx - w, y, 0.0)); rows.append((cx + w, y, 0.0))
+        cloud = np.array(rows)
+        h = ConvexHull(cloud); cen = cloud.mean(0)
+        vs = [bm.verts.new(V(tuple(p))) for p in cloud[h.vertices]]
+        idx = {int(g): i for i, g in enumerate(h.vertices)}
+        for s in h.simplices:
+            a, b, c = [int(i) for i in s]
+            n = np.cross(cloud[b] - cloud[a], cloud[c] - cloud[a])
+            if np.dot(n, cloud[a] - cen) < 0: b, c = c, b
+            try: bm.faces.new((vs[idx[a]], vs[idx[b]], vs[idx[c]]))
+            except ValueError: pass
+    bm.faces.ensure_lookup_table()
+    for f in bm.faces:
+        for l in f.loops:
+            cols.append([1, 1, 1, 1]); uvs.append(uvf(l.vert.co))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    ob2 = _new_obj("boot_feet", bm, ob, arm, mat, cols, uvs)
+    _weights_from_body(ob, ob2)
+    return ob2
+
 def make(ob, arm, B, mat, outdir):
     global OUT
     OUT = os.path.join(outdir, "tex"); os.makedirs(OUT, exist_ok=True)
@@ -228,6 +268,7 @@ def make(ob, arm, B, mat, outdir):
         return (ang * R_S / TS, abs(co.x) / TS)
     t2 = shell(ob, arm, m_knit, "sleeves", sl_keep, lambda p: 0.0065, W,
                cuts=[(*zc(L["ua"] - 0.28), True), (*zc(L["ua"] - 0.045), False)], uvf=sl_uv, wrap=0.24 / TS)
+    bpy.ops.object.select_all(action='DESELECT')
     for o in (t1, t2): o.select_set(True)
     bpy.context.view_layer.objects.active = t1; bpy.ops.object.join()
     out["top_crop"] = t1
@@ -263,6 +304,18 @@ def make(ob, arm, B, mat, outdir):
     out["stockings"] = shell(ob, arm, m_st, "stockings", st_keep, lambda p: 0.0035, W,
                              cuts=[(*zc(zb_st), True), (*zc(zt_st), False)],
                              uvf=lambda co: ((uv_leg(co)[0] + 0.25) / 0.5, (uv_leg(co)[1] - (zb_st - 0.005)) / (zt_st - zb_st + 0.01)), wrap=1.0)
+    # 6) platform lace-up boots
+    zt_bt = L["knee"] - 0.025
+    bt_bake = T.bake(os.path.join(OUT, "tex_boots"), lambda U, V_: T.boots(U, V_, zt_bt), (-0.25, 0.25, -0.02, zt_bt + 0.005), 2400, 1.0)
+    m_bt = cloth_mat("lyra_cloth_boots", bt_bake, 0.35)
+    bt_uv = lambda co: ((uv_leg(co)[0] + 0.25) / 0.5, (uv_leg(co)[1] + 0.02) / (zt_bt + 0.025))
+    shaft = shell(ob, arm, m_bt, "boots", lambda c, n, nm: no_limbs(nm), lambda p: 0.012 + 0.008 * min(1.0, max(0.0, (p.z - 0.12) / 0.25)), W,
+                  cuts=[(V((0, 0, zt_bt)), Z, False), (V((0, 0, 0.05)), Z, True)], uvf=bt_uv, wrap=1.0)
+    feet = boot_feet(ob, arm, m_bt, bt_uv)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o_ in (shaft, feet): o_.select_set(True)
+    bpy.context.view_layer.objects.active = shaft; bpy.ops.object.join()
+    out["boots"] = shaft
     for gid, o in out.items():
         o.name = "g_" + gid
         G.export_glb(os.path.join(outdir, "lyra_g_%s.glb" % gid), [o, arm])
