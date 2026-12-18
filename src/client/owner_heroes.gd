@@ -284,6 +284,7 @@ static func _attach_hair(model: Node3D, skel: Skeleton3D, def: Dictionary) -> vo
 	for mi in hs.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
 		m.get_parent().remove_child(m)
+		m.owner = null          # avoids the engine's 'owner inconsistent' warning when reparenting from the instantiated scene
 		skel.add_child(m)
 		m.skeleton = NodePath("..")
 		m.name = "Hair"
@@ -300,6 +301,7 @@ static func attach_garment(character: Node, gid: String, hero_id: String = "lyra
 	for mi in gs.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
 		m.get_parent().remove_child(m)
+		m.owner = null          # avoids the engine's 'owner inconsistent' warning when reparenting from the instantiated scene
 		skel.add_child(m)
 		m.skeleton = NodePath("..")
 		m.name = "G_" + gid

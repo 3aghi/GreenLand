@@ -27,6 +27,7 @@ func _ready() -> void:
 
 var _panel := ""
 var _opened := false
+var _equipped := false
 
 var _teleported := false
 var _spawned := false
@@ -73,6 +74,13 @@ func _process(delta: float) -> void:
 		if zarg.size() > 7 and _flow.world_map_panel != null: _flow.world_map_panel._set_zoom(float(zarg[7]))
 	if _walk and _flow.joystick != null and _t > 1.5:
 		_flow.joystick.value = Vector2(0.0, -1.0)
+	if OS.get_environment("GL_EQUIP") != "" and _t > 2.0 and not _equipped:   # GL_EQUIP=iron_helmet,steel_plate,... : give + equip (armour-on-Lyra check)
+		_equipped = true
+		var pl: Dictionary = Game.host.sim.world.players.values()[0]
+		for iid in OS.get_environment("GL_EQUIP").split(","):
+			pl["inv"][iid] = 1
+			var slot := str(Game.host.sim.data.get_def("items", iid).get("slot", ""))
+			Game.client.send_command({"type": Ids.CMD_EQUIP, "item_id": iid, "slot": slot})
 	if _cam == "close" and _flow.camera_rig != null:
 		_flow.camera_rig.distance = 3.4
 		_flow.camera_rig.pitch = 0.25

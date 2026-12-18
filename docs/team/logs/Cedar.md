@@ -426,3 +426,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - Removed the black nipple pasties from the body mesh (they were an offset shell, so the breast form is unchanged); the bare body is plain skin.
 - New garment `boots` (bit 64 in `wear`): leather shaft shell + lofted smooth shoe/platform sole (convex hull), lace front, buckled straps; wardrobe checkbox fa/en. Fixed outfits.py joins (deselect all before join).
 - Tests: 13266 passed, 1 failed (teammate's pre-existing). Not verified on a phone. No APK.
+
+## 2026-12-19 — in-game check of Lyra (wardrobe + armour)
+- In-world render (tools/shot/shot.gd, new env GL_EQUIP=item,item): Lyra walks the starter map with bra+briefs; with steel helm/plate/greaves/sabatons equipped the armour draws on her (default shown, toggle hides). Silenced the "owner inconsistent" warnings when reparenting hair/garment meshes. frame_bench (dummy renderer): avg 7.1 ms, p99 12 ms.
+- Note: the "AI 3AGHI" bot spawns on the same spot as the player, so standing shots overlap; use the walk arg. Not verified on a phone.
