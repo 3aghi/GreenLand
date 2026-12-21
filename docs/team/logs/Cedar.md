@@ -430,3 +430,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## 2026-12-19 — in-game check of Lyra (wardrobe + armour)
 - In-world render (tools/shot/shot.gd, new env GL_EQUIP=item,item): Lyra walks the starter map with bra+briefs; with steel helm/plate/greaves/sabatons equipped the armour draws on her (default shown, toggle hides). Silenced the "owner inconsistent" warnings when reparenting hair/garment meshes. frame_bench (dummy renderer): avg 7.1 ms, p99 12 ms.
 - Note: the "AI 3AGHI" bot spawns on the same spot as the player, so standing shots overlap; use the walk arg. Not verified on a phone.
+
+## 2026-12-21 — world graphics pass 1
+- Terrain now uses `src/client/terrain.gdshader` (vertex colour + procedural macro/tuft/blade detail, desaturated warmer grass, dry/lush hue drift; no textures, cheap on the Compatibility renderer). Sky: warm fog sun-scatter + mild glow (off on the low quality profile).
+- Tests 13266 passed / 1 pre-existing teammate failure; check_all OK. Only checked on the software renderer, not a phone. No APK.

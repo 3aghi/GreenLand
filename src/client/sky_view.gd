@@ -84,11 +84,15 @@ func set_quality(level: String) -> void:
 	sun.directional_shadow_max_distance = float(profile["shadow_distance"])
 	sun.shadow_blur = float(profile["shadow_blur"])
 	_quality_fog_density = float(profile["fog_density"])
+	if env != null: env.glow_enabled = normalise_level_has_glow(level)
 	_quality_stars_enabled = bool(profile["stars"])
 	_stars.visible = _quality_stars_enabled and float(compute(_hour)["night"]) > 0.02 and _underwater_blend < 0.98
 	if _underwater_bubbles != null:
 		_underwater_bubbles.amount = maxi(4, int(profile["vfx_particle_amount"]))
 	_apply_underwater_fog()
+
+static func normalise_level_has_glow(level: String) -> bool:
+	return GraphicsQuality.normalise(level) != "low"
 
 func _build() -> void:
 	sun = DirectionalLight3D.new()
@@ -112,6 +116,12 @@ func _build() -> void:
 	_quality_fog_density = 0.006
 	env.fog_density = _quality_fog_density
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.fog_sun_scatter = 0.22            # warm halo in the fog toward the sun
+	env.glow_enabled = true               # soft bloom on bright highlights (switched off on the low profile)
+	env.glow_intensity = 0.45
+	env.glow_strength = 0.9
+	env.glow_bloom = 0.04
+	env.glow_hdr_threshold = 0.95
 	env.adjustment_enabled = true
 	env.adjustment_saturation = 1.08
 	env.adjustment_contrast = 1.04

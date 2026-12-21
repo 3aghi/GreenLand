@@ -11,7 +11,7 @@ extends RefCounted
 const CHUNK_SIZE := 32.0
 const STEP := 1.28
 
-static var _material: StandardMaterial3D = null
+static var _material: ShaderMaterial = null
 
 static func build_chunk(world_seed: int, chunk: Vector2i) -> ArrayMesh:
 	var steps := int(round(CHUNK_SIZE / STEP))
@@ -69,13 +69,10 @@ static func build_chunk(world_seed: int, chunk: Vector2i) -> ArrayMesh:
 static func warm_up() -> void:
 	_get_material()
 
-static func _get_material() -> StandardMaterial3D:
+static func _get_material() -> ShaderMaterial:
 	if _material == null:
-		_material = StandardMaterial3D.new()
-		_material.vertex_color_use_as_albedo = true
-		_material.roughness = 0.92
-		_material.metallic_specular = 0.08
-		_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_material = ShaderMaterial.new()
+		_material.shader = load("res://src/client/terrain.gdshader") as Shader      # vertex colour + procedural grass/soil detail
 	return _material
 
 static func _normal(world_seed: int, x: float, z: float) -> Vector3:
