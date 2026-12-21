@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "waterskin",
+      "name": "Leather Waterskin",
+      "path": "source_assets/quill_model_workshop/items/waterskin.glb",
+      "format": "glTF 2.0 binary",
+      "triangles": 5328,
+      "materials": [
+        "Leather",
+        "Raised leather",
+        "Dark leather",
+        "Aged brass",
+        "Waxed thread"
+      ],
+      "dimensions_m_approx": [
+        0.94,
+        1.34,
+        0.72
+      ],
+      "front": "-Z",
+      "up": "+Y",
+      "external_textures": false,
+      "runtime_integrated": false,
+      "verification": "pending_claude_godot_import_and_visual_review"
+    }
+  ]
+}

@@ -56,6 +56,16 @@
 - P0: خروجی APK تازه و تست ۳۰ دقیقه‌ای روی دستگاه واقعی؛ CI/headless و تست خودکار را جدا از REAL DEVICE VERIFIED گزارش کنید. بدون تست دستگاه، وضعیت WAITING FOR DEVICE VERIFY باشد.
 - پیگیری مرکزی: GitHub Issue #10 — https://github.com/3aghi/GreenLand/issues/10
 
+## Quill — isolated model workshop (2026-12-21)
+
+- CLAIMED: `source_assets/quill_model_workshop/` is a Quill-owned, isolated authoring/output area. It does not modify Lyra-owned `assets/models/`, item definitions, runtime factories, or model-loader contracts.
+- First asset: original stylized leather waterskin for existing item ID `waterskin`; deliver a real self-contained GLB plus its source generator and asset notes.
+- Scope: author additional original, mobile-conscious item meshes in this workshop only; check existing library/catalog and `data/items.json` before each new item to avoid duplicates.
+- Handoff: Lyra/Atlas may review and later integrate approved GLBs into runtime override paths. This claim does not grant permission to edit their owned paths.
+- STATUS: first waterskin GLB committed (5,328 authored triangles; five embedded PBR materials); waiting for Claude/Godot import, material/render inspection and scale review. No runtime integration or visual verification claimed.
+
+---
+
 # BOARD — تخته‌ی کار تیم
 
 ## قانون اجباری تیم — Reuse First (مالک، 2026-11-15)
