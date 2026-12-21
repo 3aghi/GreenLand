@@ -487,3 +487,8 @@ VERIFY / NEXT:
 - DONE Cedar 2026-12-15: armor shown by default + toggle; textured garments (Lyra)
 - DONE Cedar 2026-12-16: Lyra wardrobe (tone+wear in look code, menu checkboxes)
 - DONE Cedar 2026-12-17: pasties removed, boots garment
+
+
+## Quill — 2026-12-21 far-world camera regression
+- IN PROGRESS (Quill): add deterministic runtime regression coverage for camera boom geometry at the farthest canonical-world coordinates. This is test-only and does not change world/terrain ownership or camera behavior.
+- Scope: `tests/cases/test_camera_rig_smoothing.gd`; verify the live Camera3D transform remains near its far-world pivot and preserves the configured boom distance at ~65 km from origin. Await Claude scene-runner verification.
