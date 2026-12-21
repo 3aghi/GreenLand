@@ -175,6 +175,24 @@ func run(t: TestCtx) -> void:
 	terrain_cached._terrain_safe_distance(boom_pivot, boom_direction, 7.2)
 	t.check(cached_calls[0] > calls_after_first, "underwater transition invalidates the terrain sample cache")
 
+	# The actual Camera3D transform must retain its boom geometry near the far edge of the canonical world.
+	# This exercises the live Node3D/Camera3D transform path, not only the pure follow math above.
+	var far_tree := Engine.get_main_loop() as SceneTree
+	var far_rig := CameraRig.new()
+	far_tree.root.add_child(far_rig)
+	far_rig.terrain_height = func(_x: float, _z: float) -> float: return -100000.0
+	var far_pivot := Vector3(65000.0, 0.0, -34000.0)
+	far_rig.follow(far_pivot, 0.0, false)
+	far_rig.snap_to_target()
+	t.check(far_rig.camera != null and is_instance_valid(far_rig.camera), "far-world camera rig creates its live camera")
+	if far_rig.camera != null and is_instance_valid(far_rig.camera):
+		var far_boom := far_rig.camera.global_position.distance_to(far_pivot + Vector3(0.0, CameraRig.PIVOT_HEIGHT, 0.0))
+		t.check(absf(far_boom - far_rig.distance) < 0.05,
+			"far-world camera preserves boom distance within float precision (%.4f m)" % far_boom)
+		var far_camera_offset := far_rig.camera.global_position - far_pivot
+		t.check(far_camera_offset.is_finite(), "far-world camera transform remains finite")
+	far_rig.queue_free()
+
 	# Deep swimming moves the camera pivot below the waterline so SkyView can fade underwater.
 	var water_level := Rules.WATER_LEVEL
 	var water_rig := CameraRig.new()
