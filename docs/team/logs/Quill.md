@@ -720,3 +720,15 @@ TESTS: Not run by Quill; owner policy assigns Godot execution/import/render/devi
 FOLLOW-UP HARDENING: Invalid/non-positive joystick radius now fails closed in the live `_update()` path as neutral input and clears the sprint latch; it cannot invert the stick direction or spuriously request sprint. Added a regression assertion for both conditions. Commits: `d2dc65f` (guard), `aa072fb` (test).
 
 MULTI-TOUCH HARDENING: Added regression coverage for the `UiKit` finger-ownership contract: one touch ID cannot activate joystick and action button simultaneously, while a second touch ID can independently own the action button. This protects the intended two-thumb/two-finger mobile interaction model. Commit: `a40e07a`.
+
+
+## 2026-12-21 — Quill — far-world camera transform regression
+
+AUDIT: Current canonical world includes island coordinates beyond 60 km from origin. The existing camera test covered pure interpolation and terrain sampling but did not instantiate the live `Camera3D` at a far-world coordinate. The camera implementation itself already uses the current pivot and terrain sampler; no evidence justified changing runtime behavior.
+
+CODED: Added a focused live-scene regression to `tests/cases/test_camera_rig_smoothing.gd`. It adds a real `CameraRig` to the active SceneTree, snaps it to (65,000 m, 0, -34,000 m), and checks that the camera transform is finite and its boom length remains within 0.05 m of the requested distance. This is diagnostic test coverage only; it does not implement floating-origin shifting or claim mobile precision is solved.
+
+FILES: `tests/cases/test_camera_rig_smoothing.gd`, `docs/team/BOARD.md`, this log.
+BRANCH: `quill/far-world-camera-precision-20261221`.
+VERIFICATION: Not run by Quill, per owner policy. Claude must run `ONLY=camera_rig_smoothing`, the full `res://tests/run_tests_scene.tscn`, and inspect far-island movement/camera behavior on Android. No CI, render, FPS, APK or device result is claimed.
+NEXT: If the regression exposes unacceptable precision, coordinate a measured camera/streaming origin strategy with Cedar before any world-coordinate migration. Also resolve the existing locomotion threshold mismatch with Atlas; no shared-owner movement code was changed.
