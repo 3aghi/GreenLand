@@ -179,7 +179,7 @@ func run(t: TestCtx) -> void:
 	# This exercises the live Node3D/Camera3D transform path, not only the pure follow math above.
 	var far_tree := Engine.get_main_loop() as SceneTree
 	var far_rig := CameraRig.new()
-	far_tree.root.add_child(far_rig)
+	(far_tree.current_scene if far_tree.current_scene != null else far_tree.root).add_child(far_rig)   # root is still busy setting up children while the runner scene is _ready
 	far_rig.terrain_height = func(_x: float, _z: float) -> float: return -100000.0
 	var far_pivot := Vector3(65000.0, 0.0, -34000.0)
 	far_rig.follow(far_pivot, 0.0, false)

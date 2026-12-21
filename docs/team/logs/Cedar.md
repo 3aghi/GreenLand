@@ -434,3 +434,7 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## 2026-12-21 — world graphics pass 1
 - Terrain now uses `src/client/terrain.gdshader` (vertex colour + procedural macro/tuft/blade detail, desaturated warmer grass, dry/lush hue drift; no textures, cheap on the Compatibility renderer). Sky: warm fog sun-scatter + mild glow (off on the low quality profile).
 - Tests 13266 passed / 1 pre-existing teammate failure; check_all OK. Only checked on the software renderer, not a phone. No APK.
+
+## 2026-12-21 — branch survey + merge of Quill's two Dec-21 branches
+- Surveyed all 25 remote branches: all but two are old Nov snapshots with unrelated history; their only unique content is the other heroes' models (assets/characters/vrm, 87-198 MB per branch) that main removed on purpose (only Lyra in game) plus a few older plant/owner files. main already holds the full 104 MB model library (flora, structures, creatures, landmarks, armour).
+- Merged quill/far-world-camera-precision (test) + quill/model-workshop-waterskin (source asset). Fixed the new far-world test fixture (root busy in runner -> add under current_scene); the camera itself had no bug. camera_rig tests 66 passed.
