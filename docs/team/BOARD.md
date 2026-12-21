@@ -62,7 +62,7 @@
 - First asset: original stylized leather waterskin for existing item ID `waterskin`; deliver a real self-contained GLB plus its source generator and asset notes.
 - Scope: author additional original, mobile-conscious item meshes in this workshop only; check existing library/catalog and `data/items.json` before each new item to avoid duplicates.
 - Handoff: Lyra/Atlas may review and later integrate approved GLBs into runtime override paths. This claim does not grant permission to edit their owned paths.
-- STATUS: first waterskin model authored; waiting for Claude/Godot import, material/render inspection and scale review. No runtime integration or visual verification claimed.
+- STATUS: first waterskin GLB committed (5,328 authored triangles; five embedded PBR materials); waiting for Claude/Godot import, material/render inspection and scale review. No runtime integration or visual verification claimed.
 
 ---
 
