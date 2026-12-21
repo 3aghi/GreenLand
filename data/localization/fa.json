@@ -2199,5 +2199,13 @@
   "creature.hearth_valkyrie": "والکیری کانون",
   "item.valkyrie_feather": "پر والکیری",
   "item.valkyrie_helm": "کلاه‌خود والکیری",
-  "ui.codex_title": "دفترچهٔ کشف"
+  "ui.codex_title": "دفترچهٔ کشف",
+  "ui.anvil": "سندان",
+  "ui.anvil_level": "سطح %d از %d",
+  "ui.anvil_cost": "هزینه",
+  "ui.anvil_temper": "آبدیده کن",
+  "ui.anvil_maxed": "حداکثر سطح",
+  "ui.anvil_empty": "چیزی در این خانه نپوشیده‌ای.",
+  "ui.anvil_ok": "آبدیده شد! سطح %d",
+  "ui.anvil_fail": "آبدیده‌کردن شکست خورد؛ مواد از دست رفت."
 }

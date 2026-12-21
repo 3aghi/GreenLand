@@ -333,6 +333,7 @@ func _on_panel_requested(panel_id: String) -> void:
 		"residents": _open_residents()
 		"pets": _open_pets()
 		"rune_table": _open_rune_table()
+		"anvil": _open_anvil()
 		"quests": _open_quests()
 		"equipment": _open_equipment()
 		"map": _open_world_map()
@@ -424,6 +425,12 @@ func _open_player_market() -> void:
 func _open_rune_table() -> void:
 	if Game.client == null: return
 	var panel := RuneTableUI.new()
+	_present(panel, Vector2(480, 520))
+	panel.bind(Game.client)
+
+func _open_anvil() -> void:
+	if Game.client == null: return
+	var panel := AnvilUI.new()
 	_present(panel, Vector2(480, 520))
 	panel.bind(Game.client)
 

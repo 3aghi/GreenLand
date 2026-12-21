@@ -13,7 +13,7 @@ const FORMAT := 1
 const PORTABLE_FIELDS := [
 	"id", "name", "gender", "outfit", "inv", "equip", "show_armor", "hotbar",
 	"level", "xp", "skills", "quests", "quest_flags", "pets",
-	"pet_collection", "mounts", "abilities", "runes", "spellbook"
+	"pet_collection", "mounts", "abilities", "runes", "spellbook", "affixes", "upgrades"
 ]
 
 static func save_realm(realm_id: String, snapshot: Dictionary) -> bool:

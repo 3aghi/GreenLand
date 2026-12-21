@@ -44,6 +44,7 @@ const CMD_CHAT := "chat"
 const CMD_FISH_CAST := "fish_cast"
 const CMD_FISH_REEL := "fish_reel"
 const CMD_ENCHANT := "enchant"
+const CMD_UPGRADE_ITEM := "upgrade_item"   # temper the equipped item of a slot at an anvil (+10%/level)
 const CMD_DUNGEON_ENTER := "dungeon_enter"
 const CMD_DUNGEON_EXIT := "dungeon_exit"
 const CMD_DUNGEON_ADVANCE := "dungeon_advance"   # open the sealed door of the current room (needs the room cleared)

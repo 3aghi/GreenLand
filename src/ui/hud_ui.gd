@@ -251,6 +251,13 @@ func _on_event(ev: Dictionary) -> void:
 	if t == "EVT_RUNE_TABLE" and str(ev.get("player", "")) == client.player_id:
 		EventBus.ui_panel_requested.emit("rune_table")
 		return
+	if t == "EVT_ANVIL" and str(ev.get("player", "")) == client.player_id:
+		EventBus.ui_panel_requested.emit("anvil")
+		return
+	if t == "EVT_ANVIL_RESULT" and str(ev.get("player", "")) == client.player_id:
+		if bool(ev.get("success", false)): EventBus.toast_requested.emit("ui.anvil_ok", [int(ev.get("level", 0))])
+		else: EventBus.toast_requested.emit("ui.anvil_fail", [])
+		return
 	if t == "EVT_MAP_MENU" and str(ev.get("player", "")) == client.player_id:
 		EventBus.ui_panel_requested.emit("map_travel")
 		return

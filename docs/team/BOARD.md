@@ -504,3 +504,4 @@ VERIFY / NEXT:
 - Scope: `tests/cases/test_camera_rig_smoothing.gd`; verify the live Camera3D transform remains near its far-world pivot and preserves the configured boom distance at ~65 km from origin. Await Claude scene-runner verification.
 
 - CODED — VERIFY (Quill, 2026-12-21): extended `test_camera_rig_smoothing.gd` with a live `CameraRig` + `Camera3D` transform regression at a far canonical-world coordinate (65 km east / 34 km north). It checks that the actual camera boom remains within 5 cm of the requested 7.2 m and that the transform stays finite. Test-only; no camera/world behavior changed. Run `ONLY=camera_rig_smoothing` and the full scene suite in Godot; then inspect far-island Android camera behavior. No test/device result claimed by Quill.
+- DONE Cedar 2026-12-21: Anvil tempering (UpgradeSystem + AnvilUI) و رفع باگ ماندن افیکس بعد از درآوردن آیتم — تست 13297/0.

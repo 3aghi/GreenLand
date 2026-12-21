@@ -101,6 +101,9 @@ func _cmd_interact(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if bool(def.get("rune_table", false)):
 		sim.emit_event({"type": "EVT_RUNE_TABLE", "player": pid, "to": pid})
 		return Simulation.ok()
+	if str(structure.get("building_id", "")) == "anvil":
+		sim.emit_event({"type": "EVT_ANVIL", "player": pid, "to": pid})
+		return Simulation.ok()
 	if bool(def.get("beacon", false)): return BeaconSystem.open_menu(sim, pid, structure)
 	if str(structure.get("building_id", "")) == "boat_dock": return SeaTravelSystem.interact_dock(sim, pid, structure)
 	if str(structure.get("building_id", "")) == "dungeon_door": return DungeonSystem.advance(sim, pid)

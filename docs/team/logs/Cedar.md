@@ -443,3 +443,8 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 - Fixed test_offline_runtime_integration.gd (never compiled before: get_tree/get_viewport in a RefCounted); it now runs 12/12. Relaxed the fine-analog check: at far-island coordinates float32 steps (~8 mm) can swallow a 3 mm/frame creep, it must just never overshoot.
 - progression_audit: 427 items reachable, 296 recipes, 0 problems. integration_audit: only `example_berry_jam` unsourced. year_soak (balanced bot, 10 in-game days / 463 s): lvl 15, 0 deaths, 0 stuck-resets, mem flat 40 MB; one 'bot_stuck_while_walking' finding. Rejections seen: no_stamina, skill_too_low, night_only, wrong_weather.
 - Open question for owner: weather system (rain/storm/fog) still exists in sim + some gather nodes need it; my notes say "no weather" -> decide keep/remove.
+
+## 2026-12-21 — آبدیده‌کردن (Tempering) روی سندان + رفع باگ افیکس
+- جدید: `UpgradeSystem` / `CMD_UPGRADE_ITEM {slot}` (سندان ≤۵ متر)، سطح ۰..۶، هر سطح +۱۰٪ دمیج/زره پایه، سطح ۱–۳ تضمینی و ۴–۶ با ۸۰/۶۰/۴۰٪ شانس (شکست مواد را می‌سوزاند، سطح کم نمی‌شود). سطح‌ها به شناسهٔ آیتم بسته‌اند (`player.upgrades`) و ذخیره می‌شوند. پنل `AnvilUI` با تعامل روی سندان (EVT_ANVIL) باز می‌شود، متن fa/en.
+- باگ: افیکس جادو (`affixes`) بعد از درآوردن/عوض‌کردن سلاح و زره می‌ماند و دمیج/زره بی‌خود می‌داد؛ حالا با تغییر آیتم پاک می‌شود و فقط برای اسلات پوشیده حساب می‌شود.
+- تست: `test_upgrade_system.gd`؛ کل مجموعه 13297 پاس / 0 خطا؛ check_all OK. روی گوشی واقعی بررسی نشده.

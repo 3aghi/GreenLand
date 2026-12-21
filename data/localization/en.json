@@ -2199,5 +2199,13 @@
   "creature.hearth_valkyrie": "Hearth Valkyrie",
   "item.valkyrie_feather": "Valkyrie Feather",
   "item.valkyrie_helm": "Valkyrie Helm",
-  "ui.codex_title": "Codex"
+  "ui.codex_title": "Codex",
+  "ui.anvil": "Anvil",
+  "ui.anvil_level": "Level %d of %d",
+  "ui.anvil_cost": "Cost",
+  "ui.anvil_temper": "Temper",
+  "ui.anvil_maxed": "Max level",
+  "ui.anvil_empty": "Nothing equipped here.",
+  "ui.anvil_ok": "Tempered! Level %d",
+  "ui.anvil_fail": "The tempering failed; materials lost."
 }

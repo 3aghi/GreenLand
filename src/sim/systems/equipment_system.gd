@@ -25,6 +25,7 @@ func _cmd_equip(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	InventoryOps.remove(player["inv"], item_id, 1)
 	equip[slot] = item_id
 	player["equip"] = equip
+	_clear_affix(player, slot)
 	_emit(sim, pid, player)
 	return Simulation.ok()
 
@@ -35,8 +36,14 @@ func _cmd_unequip(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	if not equip.has(slot): return Simulation.fail("empty_slot")
 	InventoryOps.add(player["inv"], str(equip[slot]), 1)
 	equip.erase(slot)
+	_clear_affix(player, slot)
 	_emit(sim, pid, player)
 	return Simulation.ok()
+
+## An enchant belongs to the item it was applied to: it is lost when the slot's item changes.
+static func _clear_affix(player: Dictionary, slot: String) -> void:
+	var affixes: Dictionary = player.get("affixes", {})
+	if affixes.has(slot): affixes.erase(slot)
 
 func _cmd_show_armor(sim: Simulation, pid: String, cmd: Dictionary) -> Dictionary:
 	var player: Dictionary = sim.world.players[pid]
@@ -55,14 +62,16 @@ static func stats_of(sim: Simulation, pid: String) -> Dictionary:
 		var def := sim.data.get_def("items", item_id)
 		var rarity := str(def.get("rarity", "common"))
 		var multiplier := float(sim.data.get_def("rarity", rarity).get("stat_multiplier", 1.0))
-		result["damage"] = float(result.damage) + float(def.get("damage", 0.0)) * multiplier
-		result["armor"] = float(result.armor) + float(def.get("armor", 0.0)) * multiplier
+		var temper := 1.0 + UpgradeSystem.BONUS_PER_LEVEL * UpgradeSystem.level_of(player, item_id)
+		result["damage"] = float(result.damage) + float(def.get("damage", 0.0)) * multiplier * temper
+		result["armor"] = float(result.armor) + float(def.get("armor", 0.0)) * multiplier * temper
 		result["warmth"] = float(result.warmth) + float(def.get("warmth", 0.0)) * multiplier
 		if slot == "weapon":
 			result["reach"] = float(def.get("reach", ranged_default_reach(def) if bool(def.get("ranged", false)) else result.reach))
 			result["speed"] = float(def.get("speed", result.speed))
 	var affixes: Dictionary = player.get("affixes", {})
 	for slot in affixes:
+		if not player.get("equip", {}).has(slot): continue
 		var affix: Dictionary = affixes[slot]
 		var power := float(affix.get("power", 1.0))
 		if slot == "weapon": result["damage"] = float(result.damage) + 3.0 * power
@@ -71,7 +80,7 @@ static func stats_of(sim: Simulation, pid: String) -> Dictionary:
 
 func _emit(sim: Simulation, pid: String, player: Dictionary) -> void:
 	_emit_look(sim, pid, player)
-	sim.emit_event({"type": Ids.EVT_EQUIPMENT, "player": pid, "equip": player["equip"].duplicate(true), "dur": player.get("dur", {}).duplicate(true), "stats": stats_of(sim, pid), "to": pid})
+	sim.emit_event({"type": Ids.EVT_EQUIPMENT, "player": pid, "equip": player["equip"].duplicate(true), "dur": player.get("dur", {}).duplicate(true), "affixes": player.get("affixes", {}).duplicate(true), "upgrades": player.get("upgrades", {}).duplicate(true), "stats": stats_of(sim, pid), "to": pid})
 	sim.emit_event({"type": Ids.EVT_INVENTORY, "player": pid, "inv": player["inv"].duplicate(true), "hotbar": player.get("hotbar", []).duplicate(true), "to": pid})
 
 ## Bows / crossbows without an explicit `reach` used to inherit the 2 m fist reach (they could only "shoot" point blank).
