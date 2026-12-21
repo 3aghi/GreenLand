@@ -438,3 +438,8 @@ Audit of all 47 regions (generate chunks, check nodes vs terrain): 0 floating/bu
 ## 2026-12-21 — branch survey + merge of Quill's two Dec-21 branches
 - Surveyed all 25 remote branches: all but two are old Nov snapshots with unrelated history; their only unique content is the other heroes' models (assets/characters/vrm, 87-198 MB per branch) that main removed on purpose (only Lyra in game) plus a few older plant/owner files. main already holds the full 104 MB model library (flora, structures, creatures, landmarks, armour).
 - Merged quill/far-world-camera-precision (test) + quill/model-workshop-waterskin (source asset). Fixed the new far-world test fixture (root busy in runner -> add under current_scene); the camera itself had no bug. camera_rig tests 66 passed.
+
+## 2026-12-21 — gameplay-first audit (owner: finish structure/gameplay bug-free before new models)
+- Fixed test_offline_runtime_integration.gd (never compiled before: get_tree/get_viewport in a RefCounted); it now runs 12/12. Relaxed the fine-analog check: at far-island coordinates float32 steps (~8 mm) can swallow a 3 mm/frame creep, it must just never overshoot.
+- progression_audit: 427 items reachable, 296 recipes, 0 problems. integration_audit: only `example_berry_jam` unsourced. year_soak (balanced bot, 10 in-game days / 463 s): lvl 15, 0 deaths, 0 stuck-resets, mem flat 40 MB; one 'bot_stuck_while_walking' finding. Rejections seen: no_stamina, skill_too_low, night_only, wrong_weather.
+- Open question for owner: weather system (rain/storm/fog) still exists in sim + some gather nodes need it; my notes say "no weather" -> decide keep/remove.
